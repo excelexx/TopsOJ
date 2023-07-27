@@ -1,11 +1,11 @@
-# CTFOJ
+# TopsOJ
 [![Build](https://github.com/jdabtieu/CTFOJ/workflows/build/badge.svg)](https://github.com/jdabtieu/CTFOJ/actions)
 [![CodeQL Analysis](https://github.com/jdabtieu/CTFOJ/workflows/CodeQL/badge.svg)](https://github.com/jdabtieu/CTFOJ/actions)
 [![Codecov Report](https://img.shields.io/codecov/c/github/jdabtieu/CTFOJ)](https://codecov.io/github/jdabtieu/CTFOJ/)
 [![GitHub Release](https://img.shields.io/github/v/release/jdabtieu/CTFOJ)](https://github.com/jdabtieu/CTFOJ/releases)
 [![AGPL-3.0 License](https://img.shields.io/github/license/jdabtieu/CTFOJ)](https://github.com/jdabtieu/CTFOJ/blob/master/LICENSE)
 
-CTFOJ is a open-source online judge to host capture-the-flag problems and contests. It is primarily designed for capture-the-flag clubs who would like to host unlimited contests and practice problems.
+TopsOJ is a open-source online judge to host math problems and contests. It is designed for the TOPS Program in MGCI, which hosts unlimited contests and practice problems.
 
 ## Features
 - Create practice problems
@@ -14,11 +14,11 @@ CTFOJ is a open-source online judge to host capture-the-flag problems and contes
 - Create contests
     - Contest problems support dynamic scoring
     - Contests have a live scoreboard that can be configured to be viewable by admins only or all competitors
-    - CTFtime live scoreboard & export available
+    ~~- CTFtime live scoreboard & export available~~
     - Hints can be added to any problem
     - Mass notify users through email
-- Live Instancing
-    - Create individual instances per team, for pwn and web problems
+~~- Live Instancing~~
+    ~~- Create individual instances per team, for pwn and web problems~~
 - Create announcements
     - Announce anything you want, to all users of the site
 - Custom homepage
@@ -39,6 +39,7 @@ CTFOJ is a open-source online judge to host capture-the-flag problems and contes
 
 ## Installation and Quickstart
 See [INSTALL.md](docs/INSTALL.md).
+**Note: install.md is not completely accurate and may need more actions.**
 
 ## Support
 If you are encountering any issues, please check the repository Wiki first of the issues tab.<br>
