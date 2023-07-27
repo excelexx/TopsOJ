@@ -16,7 +16,7 @@ number can be found [here](https://github.com/jdabtieu/CTFOJ/releases). For
 example, to get version v2.4.3, run
 ```bash
 $ git clone --depth 1 --branch v2.4.3 https://github.com/fireheartjerry/TopsOJ.git
-$ cd TOPSOJ
+$ cd TopsOJ
 ```
 
 # Installation Instructions
