@@ -3,24 +3,24 @@ Prerequisites: Python 3, SQLite 3
 
 For updating instructions, click [here](#updating).
 
-Although CTFOJ can run on Linux and Windows, it is recommended to run it
+Although TOPSOJ can run on Linux and Windows, it is recommended to run it
 on a modern Linux distribution such as Ubuntu 22.04 LTS. This guide assumes that
 you are running Linux. If you're running on Windows, your user account must
 be able to create symlinks. For instructions on enabling this, visit
 [this article](https://portal.perforce.com/s/article/3472)
 
-# Step 0 - Getting a copy of CTFOJ
-The best way to get a copy of CTFOJ is to clone the repository at the version
+# Step 0 - Getting a copy of TOPSOJ
+The best way to get a copy of TOPSOJ is to clone the repository at the version
 you want. It is recommended to use the latest stable release, whose version
 number can be found [here](https://github.com/jdabtieu/CTFOJ/releases). For
 example, to get version v2.4.3, run
 ```bash
-$ git clone --depth 1 --branch v2.4.3 https://github.com/jdabtieu/CTFOJ.git
-$ cd CTFOJ
+$ git clone --depth 1 --branch v2.4.3 https://github.com/fireheartjerry/TopsOJ.git
+$ cd TOPSOJ
 ```
 
 # Installation Instructions
-To install CTFOJ, you must have bash or another shell interpreter installed. For
+To install TOPSOJ, you must have bash or another shell interpreter installed. For
 Windows, this means [Git Bash](https://git-scm.com/downloads) or even better,
 use WSL2.
 
@@ -58,7 +58,7 @@ and then you can kill it with Ctrl+C.
 
 ## Step 2 - Logging in for the first time
 An admin account has been created in step 1. You can log in to it using the
-credentials `admin:CTFOJadmin`. Make sure you change your password immediately
+credentials `admin:TOPSOJadmin`. Make sure you change your password immediately
 after logging in. Enabling 2FA is also recommended for the admin account. You
 can change your password and enable 2FA through the settings page.
 
@@ -74,7 +74,7 @@ helloworld problem:
 The flag for this problem is: `CTF{your_first_ctf_flag}`
 ```
 
-### Step 3 - Running CTFOJ
+### Step 3 - Running TOPSOJ
 To run the application in debug mode, you can use the following command while in
 the src directory. This is for development purposes. You should never expose the
 app to the web using debug mode. You should run the app through a WSGI
@@ -91,15 +91,15 @@ $ gunicorn --bind 0.0.0.0:80 --log-file gunicorn.log --capture-output -w 4 wsgi:
 # Optional Steps
 You may optionally replace the default favicon.png file in the static folder
 with another icon of your choice (must be named favicon.png). This icon will be
-displayed in the title bar of a CTFOJ tab in users' web browsers.
+displayed in the title bar of a TOPSOJ tab in users' web browsers.
 
 `daily_tasks.py` creates automatic backups of the database and splits logs by
 date. To set it up, use your task scheduler to run it once per day, in the src
 directory. For example, for cron, you can use:
 ```cron
-0 0 * * * cd /path/to/install/CTFOJ/src && python3 daily_tasks.py
+0 0 * * * cd /path/to/install/TOPSOJ/src && python3 daily_tasks.py
 ```
-Make sure you replace `/path/to/install` with your CTFOJ installation path.
+Make sure you replace `/path/to/install` with your TOPSOJ installation path.
 
 # Updating
 To update, first fetch the latest changes from GitHub. This can be done with:
