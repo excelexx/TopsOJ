@@ -58,7 +58,7 @@ and then you can kill it with Ctrl+C.
 
 ## Step 2 - Logging in for the first time
 An admin account has been created in step 1. You can log in to it using the
-credentials `admin:TOPSOJadmin`. Make sure you change your password immediately
+credentials `admin:CTFOJadmin`. Make sure you change your password immediately
 after logging in. Enabling 2FA is also recommended for the admin account. You
 can change your password and enable 2FA through the settings page.
 
