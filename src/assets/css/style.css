@@ -253,7 +253,7 @@ input:-webkit-autofill:active{
 
 /****************** MISC CONTAINERS **********************************/
 .default-info-container {
-    background-color: rgba(240, 240, 240, 1);
+    background-color: rgb(240, 240, 240);
     color: black;
     padding: 40px;
     margin: 30px;
