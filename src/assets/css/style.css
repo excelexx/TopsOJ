@@ -162,6 +162,7 @@ textarea.md-preview {
     margin-right: 1%;
     flex: 1;
 }
+
 div.md-preview {
     flex: 1;
     overflow-x: auto;
@@ -256,7 +257,7 @@ input:-webkit-autofill:active{
     background-color: rgb(240, 240, 240);
     color: black;
     padding: 40px;
-    margin: 30px;
+    margin-top: 30px;
 }
 
 /****************** COLOURS **********************************/
@@ -349,7 +350,6 @@ input:-webkit-autofill:active{
     background-image: url("data:image/svg+xml,<svg style='filter: invert(100%)' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/></svg>")
 }
 
-
 #hint-container {
     display: none;
     margin-top: 16px;
@@ -385,4 +385,9 @@ input:-webkit-autofill:active{
 
 .dark .perm-select .multiselect-dropdown-list div:hover {
     background-color: #5d5d5d;
+}
+
+.dark .default-info-container {
+    background-color: rgb(60, 60, 60);
+    color: white;
 }

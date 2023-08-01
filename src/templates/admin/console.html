@@ -84,9 +84,9 @@
 </p>
 <form action="/admin/maintenance" method="POST">
     {% if maintenance_mode %}
-        <input type="submit" class="btn btn-danger" value="Disable Maintenance Mode">
+        <input type="submit" class="btn btn-danger fw-bold" value="Disable Maintenance Mode">
     {% else %}
-        <input type="submit" class="btn btn-danger" value="Enable Maintenance Mode">
+        <input type="submit" class="btn btn-danger fw-bold" value="Enable Maintenance Mode">
     {% endif %}
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>

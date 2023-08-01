@@ -4,7 +4,7 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-<h1>Create Contest</h1>
+<h1>Create Contest</h1> <br>
 <form autocomplete="off" method="post">
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -66,7 +66,7 @@
           });
         </script>
     </div>
-    <input class="btn btn-primary" type="submit" value="Create Contest">
+    <input class="btn btn-primary fw-bold" type="submit" value="Create Contest">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}
