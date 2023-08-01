@@ -134,7 +134,7 @@
         {% endif %}
         <div id="problem-description" class="hidden"></div>
         <div id="hint-container">
-            <btn class="btn btn-secondary" id="togglehint">
+            <btn class="btn btn-secondary fw-bold" id="togglehint">
                 Show/Hide Hints
             </btn>
             <div id="hint" class="card hidden"></div>
@@ -166,7 +166,7 @@
                 <br><a href="{{ request.path }}/download">Download problem</a>
                 <br><a href="#" class="btn-delete">Delete problem</a>
                 {% if data["draft"] %}
-                    <br><a href="#" class="btn-publish">Publish draft</a>
+                    <br><a href="#" class="btn-publish fw-bold">Publish draft</a>
                 {% endif %}
             {% endif %}
         </div>

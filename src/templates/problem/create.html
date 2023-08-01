@@ -4,7 +4,7 @@
 {% block active %}Practice{% endblock %}
 
 {% block main %}
-<h1>Create Problem</h1>
+<h1>Create Problem</h1> <br>
 <form autocomplete="off" method="post" id="create" name="create" enctype="multipart/form-data">
     <div class="form-floating">
         <input class="form-control mb-3" type="text" id="id" name="id" placeholder="Problem ID" required>
@@ -46,7 +46,7 @@
     </div>
     <div class="form-floating">
         <input class="form-control mb-3" type="text" name="flag" id="flag" placeholder="Flag" required>
-        <label for="category">Flag</label>
+        <label for="category">Answer</label>
     </div>
     <div class="mb-3 toggle-input">
         <div>
@@ -67,7 +67,7 @@
         <input type="checkbox" id="draft" name="draft">
         <label for="draft">Draft?</label>
     </div>
-    <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Create">
+    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

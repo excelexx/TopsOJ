@@ -252,7 +252,26 @@ input:-webkit-autofill:active{
     -webkit-background-clip: text;
 }
 
-/****************** MISC CONTAINERS **********************************/
+.dropdown:hover .dropdown-menu {
+    cursor: pointer;
+    display: block;
+    background-color: rgb(40, 40, 40);
+    -webkit-text-fill-color: white;
+}
+
+.dropdown-item:hover {
+    background-color: #3385ff;
+    border-radius: 7px;
+    font-weight: bold
+}
+
+.navbar-nav .nav-link.active {
+    font-weight: bold;
+    background-color: #3385ff;
+    border-radius: 8px;
+    padding: .5rem 0.75rem;
+}
+
 .default-info-container {
     background-color: rgb(240, 240, 240);
     color: black;
