@@ -252,24 +252,94 @@ input:-webkit-autofill:active{
     -webkit-background-clip: text;
 }
 
-.dropdown:hover .dropdown-menu {
-    cursor: pointer;
+.dropdown-menu {
     display: block;
-    background-color: rgb(40, 40, 40);
-    -webkit-text-fill-color: white;
+    background-color: #0D6EFD;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    border: 3px solid #6ea8ff;
+    border-radius: 15px;
+    display: none;
+}
+
+.dropdown-menu.show {
+    height: auto;
+    transition: opacity 0.3s ease;
+    opacity: 1;
+}
+
+.dropdown-item {
+    color: #92BEFE;
+    text-align: center;
 }
 
 .dropdown-item:hover {
-    background-color: #3385ff;
+    font-weight: 525;
+    background-color: #0D6EFD;
+    color: white;
+}
+
+.dropdown-item.active {
+    color: white;
+    font-weight: bold;
+    background-color: #3385FF;
     border-radius: 7px;
-    font-weight: bold
+    text-align: center;
+    width: 90%;
+    height: 90%;
+    transform: translate(5.65%, 0);
+}
+
+.dropdown-item.active:hover {
+    color: white;
+    font-weight: bold;
+    background-color: #448FFF;
+    border-radius: 7px;
+    text-align: center;
+    width: 90%;
+    height: 90%;
+    transform: translate(5.65%, 0);
+}
+
+.dropdown-item.logout {
+    color: white;
+    font-weight: 550;
+    border-radius: 7px;
+    text-align: center;
+    background-color: #e00000;
+    width: 80%;
+    height: 80%;
+    transform: translate(12.5%, 0);
+}
+
+.dropdown-item.logout:hover {
+    background-color: red;
+    font-weight: bold;
+}
+
+.dropdown-divider {
+    width: 85%;
+    transform: translate(7.5%, 0);
+    background-color: #92BEFE;
 }
 
 .navbar-nav .nav-link.active {
     font-weight: bold;
-    background-color: #3385ff;
+    color: white;
+    background-color: #3385FF;
     border-radius: 8px;
     padding: .5rem 0.75rem;
+}
+
+.navbar-nav .nav-link.active:hover {
+    font-weight: bold;
+    background-color: #448FFF;
+    border-radius: 8px;
+    padding: .5rem 0.75rem;
+}
+
+.navbar-nav .nav-link:hover {
+    color: white;
+    font-weight: 550;
 }
 
 .default-info-container {
@@ -277,6 +347,55 @@ input:-webkit-autofill:active{
     color: black;
     padding: 40px;
     margin-top: 30px;
+}
+
+/****************** ANIMATION **********************************/
+@media (min-width: 768px) {
+  .animate {
+    animation-duration: 0.7s;
+    -webkit-animation-duration: 0.7s;
+    animation-fill-mode: both;
+    -webkit-animation-fill-mode: both;
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0rem);
+    opacity: 1;
+  }
+
+  0% {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+}
+
+@-webkit-keyframes slideIn {
+  0% {
+    -webkit-transform: transform;
+    -webkit-opacity: 0;
+  }
+
+  100% {
+    -webkit-transform: translateY(0);
+    -webkit-opacity: 1;
+  }
+
+  0% {
+    -webkit-transform: translateY(1rem);
+    -webkit-opacity: 0;
+  }
+}
+
+.slideIn {
+  -webkit-animation-name: slideIn;
+  animation-name: slideIn;
 }
 
 /****************** COLOURS **********************************/
@@ -378,10 +497,6 @@ input:-webkit-autofill:active{
     color: #3388ff;
 }
 
-.dark a.dropdown-item {
-    color: black;
-}
-
 .dark .form-control:disabled, .dark .form-control[readonly] {
     background-color: #3f3f3f;
 }
@@ -409,4 +524,37 @@ input:-webkit-autofill:active{
 .dark .default-info-container {
     background-color: rgb(60, 60, 60);
     color: white;
+}
+
+.dark .dropdown-item {
+    color: #92BEFE!important;
+}
+
+.dark .dropdown:hover .dropdown-menu {
+    display: block;
+    background-color: #0D6EFD;
+    box-shadow: 0px 8px 16px 0px rgba(255,255,255,0.2)!important;
+}
+
+.dark .dropdown-item {
+    color: #92BEFE!important;}
+
+.dark .dropdown-item:hover {
+    color: white!important;
+}
+
+.dark .dropdown-item.active {
+    color: white!important;
+}
+
+.dark .dropdown-item.active:hover {
+    color: white!important;
+}
+
+.dark .dropdown-item.logout {
+    color: white!important;
+}
+
+.dark .dropdown-item.logout:hover {
+    color: white!important;
 }

@@ -9,6 +9,8 @@
         <link href="/assets/css/style.css" rel="stylesheet">
         <link href="/static/favicon.png" rel="icon">
 
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
         <title>{% block title %}{% endblock %} | {{ CLUB_NAME }}</title>
 
         {% block preload %}{% endblock %}
@@ -39,13 +41,13 @@
                                 <input class="form-check-input dark-toggle"
                                        type="checkbox">
                             </div>
-                            <div class="dropdown">
-                                <button class="btn btn-primary dropdown-toggle" data-bs-hover = "dropdown">Welcome, <b>{{ session.username }}</b>.
-                                <span class="caret"></span></button>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" style = "color: white; padding: 10px; text-align: center; font-weight: bold;" href="/users/{{ session.username }}/profile">Profile</a></li>
-                                    <li><a class="dropdown-item" style = "color: white; padding: 10px; text-align: center; font-weight: bold;" href="/settings">Settings</a></li>
-                                    <li><a class="dropdown-item" style = "color: white; padding: 10px; text-align: center; font-weight: bold; " href="/logout">Log Out</a></li>
+                            <div class="dropdown" id="user-dropdown">
+                                <button class="btn btn-primary dropdown-toggle" data-bs-hover = "dropdown"> Welcome, <b>{{ session.username }}</b>.<span class="caret"></span></button>
+                                <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
+                                    <li><a class="dropdown-item" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
+                                    <li><a class="dropdown-item" style="margin-bottom: 5px;" href="/settings">Settings</a></li>
+                                    <li><div class="dropdown-divider"><div></li>
+                                    <li><a class="dropdown-item logout" href="/logout">Log Out</a></li>
                                 </ul>
                             </div>
                         </ul>
@@ -94,6 +96,7 @@
         <script src="/assets/js/showdown.min.js"></script>
         <script src="/assets/js/purify.min.js"></script>
         <script src="/assets/js/convertMD.js"></script>
+        <script src="/assets/js/dropDownAnimate.js"></script>
         {% block script %}{% endblock %}
         <script src="/assets/js/seeMore.js"></script>
         <script src="/assets/js/newPagination.js"></script>
