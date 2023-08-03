@@ -346,10 +346,35 @@ input:-webkit-autofill:active{
     background-color: rgb(240, 240, 240);
     color: black;
     padding: 40px;
+    border-radius: 20px;
     margin-top: 30px;
 }
 
+.body {
+    padding: 50px;
+}
+
+.container {
+    margin-top: 15px;
+    padding: 20px;
+    background: rgb(250, 250, 250);
+    box-shadow: 0px 0px 35px rgba(0, 0, 0, 0.2);
+    border-radius: 35px;
+}
+
 /****************** ANIMATION **********************************/
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
 @media (min-width: 768px) {
   .animate {
     animation-duration: 0.5s;
@@ -361,7 +386,7 @@ input:-webkit-autofill:active{
 
 @keyframes slideIn {
   0% {
-    transform: translateY(-1rem);
+    transform: translateY(-1.25rem);
     opacity: 0;
   }
 
@@ -404,7 +429,7 @@ input:-webkit-autofill:active{
   }
 
   100% {
-    transform: translateY(-1rem);
+    transform: translateY(-1.25rem);
     opacity: 0;
   }
 }
@@ -416,7 +441,7 @@ input:-webkit-autofill:active{
   }
 
   100% {
-    -webkit-transform: translateY(-1rem);
+    -webkit-transform: translateY(-1.25rem);
     -webkit-opacity: 0;
   }
 }
@@ -551,7 +576,7 @@ input:-webkit-autofill:active{
 }
 
 .dark .default-info-container {
-    background-color: rgb(60, 60, 60);
+    background-color: rgb(50, 50, 50);
     color: white;
 }
 
@@ -562,7 +587,6 @@ input:-webkit-autofill:active{
 .dark .dropdown:hover .dropdown-menu {
     display: block;
     background-color: #0D6EFD;
-    box-shadow: 0px 8px 16px 0px rgba(255,255,255,0.2)!important;
 }
 
 .dark .dropdown-item {
@@ -586,4 +610,8 @@ input:-webkit-autofill:active{
 
 .dark .dropdown-item.logout:hover {
     color: white!important;
+}
+
+.dark .container {
+    background: rgb(65, 65, 65);
 }

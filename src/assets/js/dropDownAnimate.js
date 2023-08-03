@@ -1,15 +1,15 @@
 const drop_down = document.querySelector("#user-dropdown");
 const drop_down_menu = document.querySelector("#user-dropdown-menu");
 
-function slideInAni() {
+function slide_in() {
     drop_down_menu.classList.add("show", "slideIn");
     drop_down_menu.classList.remove("slideOut");
 }
 
-function slideOutAni() {
+function slide_out() {
     drop_down_menu.classList.remove("slideIn");
     drop_down_menu.classList.add("slideOut");
 }
 
-drop_down.addEventListener("mouseover", slideInAni);
-drop_down.addEventListener("mouseout", slideOutAni);
+drop_down.addEventListener("mouseover", slide_in);
+drop_down.addEventListener("mouseout", slide_out);

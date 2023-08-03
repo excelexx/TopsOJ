@@ -63,8 +63,8 @@
                                 <button class="btn btn-primary dropdown-toggle" data-bs-hover = "dropdown"> Welcome, <b>{{ session.username }}</b>.<span class="caret"></span></button>
                                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
                                     <li><a class="dropdown-item" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
-                                    <li><a class="dropdown-item" style="margin-bottom: 5px;" href="/settings">Settings</a></li>
-                                    <li><div class="dropdown-divider"><div></li>
+                                    <li><a class="dropdown-item" href="/settings">Settings</a></li>
+                                    <li><div class="dropdown-divider" style="margin-bottom: 16px;"><div></li>
                                     <li><a class="dropdown-item logout" href="/logout">Log Out</a></li>
                                 </ul>
                             </div>
@@ -104,7 +104,7 @@
             <hr>
             <p class="text-center">
                 &copy; 2020-2023, {{ CLUB_NAME }}.
-                <a href="https://github.com/fireheartjerry/TopsOJ">Source Code</a> -
+                <a href="https://github.com/fireheartjerry/TopsOJ" target="_blank">Source Code</a> -
                 <a href="/terms">Terms of Service</a> -
                 <a href="/privacy">Privacy Policy</a>
             </p>
