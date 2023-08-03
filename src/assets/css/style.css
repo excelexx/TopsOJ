@@ -265,6 +265,7 @@ input:-webkit-autofill:active{
     height: auto;
     transition: opacity 0.3s ease;
     opacity: 1;
+    display: block;
 }
 
 .dropdown-item {
