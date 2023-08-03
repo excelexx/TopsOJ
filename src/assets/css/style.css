@@ -352,8 +352,8 @@ input:-webkit-autofill:active{
 /****************** ANIMATION **********************************/
 @media (min-width: 768px) {
   .animate {
-    animation-duration: 0.7s;
-    -webkit-animation-duration: 0.7s;
+    animation-duration: 0.5s;
+    -webkit-animation-duration: 0.5s;
     animation-fill-mode: both;
     -webkit-animation-fill-mode: both;
   }
@@ -361,18 +361,13 @@ input:-webkit-autofill:active{
 
 @keyframes slideIn {
   0% {
-    transform: translateY(1rem);
+    transform: translateY(-1rem);
     opacity: 0;
   }
 
   100% {
     transform: translateY(0rem);
     opacity: 1;
-  }
-
-  0% {
-    transform: translateY(1rem);
-    opacity: 0;
   }
 }
 
@@ -386,17 +381,51 @@ input:-webkit-autofill:active{
     -webkit-transform: translateY(0);
     -webkit-opacity: 1;
   }
-
-  0% {
-    -webkit-transform: translateY(1rem);
-    -webkit-opacity: 0;
-  }
 }
 
 .slideIn {
   -webkit-animation-name: slideIn;
   animation-name: slideIn;
 }
+
+@media (min-width: 768px) {
+  .animate {
+    animation-duration: 0.5s;
+    -webkit-animation-duration: 0.5s;
+    animation-fill-mode: both;
+    -webkit-animation-fill-mode: both;
+  }
+}
+
+@keyframes slideOut {
+  0% {
+    transform: translateY(0rem);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-1rem);
+    opacity: 0;
+  }
+}
+
+@-webkit-keyframes slideOut {
+  0% {
+    -webkit-transform: translateY(0rem);
+    -webkit-opacity: 1;
+  }
+
+  100% {
+    -webkit-transform: translateY(-1rem);
+    -webkit-opacity: 0;
+  }
+}
+
+.slideOut {
+  -webkit-animation-name: slideOut;
+  animation-name: slideOut;
+}
+  
 
 /****************** COLOURS **********************************/
 .white {
