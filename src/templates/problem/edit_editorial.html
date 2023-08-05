@@ -20,8 +20,8 @@
     const problemId = "{{ request.path.split('/')[2] }}";
     const md_raw = document.querySelector("#rawMD");
     const res_html = document.querySelector("#resultHTML");
-    var stackedit = new Stackedit();
     !async function() {
+        var stackedit = new Stackedit();
         const data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
