@@ -9,7 +9,14 @@
 
 {% block main %}
 <h1>Edit Editorial for {{ data["name"] }}</h1>
-<button class="btn btn-primary" id="openEditor" style="margin-top: 5px;"><b>Open Markdown Editor</b></button>
+<form method="POST" id="editorialForm">
+    <input type="hidden" id="mdInput" name="editorial">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+</form>
+<div class="button-box col-lg-12" style="margin-top: 15px;">
+    <button class="btn btn-primary" id="open"><b>Open Markdown Editor</b></button>
+    <input type="submit" class="btn btn-secondary" id="submit" style="margin-left: 5px; font-weight: bold;" form="editorialForm" value="Submit Markdown"/>
+</div>
 <h4 style="margin-top: 15px;"><u>Raw Markdown Content</u></h4>
 <pre><code id="rawMD"></code></pre><br>
 <h4 style="margin-top: 15px;"><u>Resulting HTML</u></h4>
@@ -35,12 +42,16 @@
         } else {
             md_raw.textContent = data;
             res_html.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
-        } document.querySelector("#openEditor").addEventListener("click", function() {
+        } document.querySelector("#open").addEventListener("click", function() {
             stackedit.openFile({ content: { text: data } });
             stackedit.on('fileChange', (file) => {
                 md_raw.textContent = file.content.text;
                 res_html.innerHTML = file.content.html;
-            }); stackedit.on('close', () => { renderLatex(); });
+            }); stackedit.on('close', () => {
+                renderLatex();
+                document.querySelector("#mdInput").value = md_raw.textContent;
+                document.querySelector("#editorial").submit();
+            });
         });
     } ();
 </script>
