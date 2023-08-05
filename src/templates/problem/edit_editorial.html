@@ -11,7 +11,7 @@
 <h1>Edit Editorial for {{ data["name"] }}</h1>
 <button class="btn btn-primary" id="openEditor" style="margin-top: 5px;"><b>Open Markdown Editor</b></button>
 <h4 style="margin-top: 15px;"><u>Raw Markdown Content</u></h4>
-<pre><code id="rawMD"></code></pre>
+<pre><code id="rawMD"></code></pre><br>
 <h4 style="margin-top: 15px;"><u>Resulting HTML</u></h4>
 <div id="resultHTML"></div>
 {% endblock %}
@@ -29,21 +29,20 @@
                 return;
             } return b['data']['editorial'];
         }).catch(e => { console.error(e); });
-        if (data === "") {
+        if (!data) {
             md_raw.textContent = "Raw markdown goes here...";
             res_html.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
             md_raw.textContent = data;
             res_html.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
-            document.querySelector("#openEditor").addEventListener("click", function() {
-                stackedit.openFile({
-                    content: {
-                        text: data
-                    }
-                });
-            });
-        }
+        } document.querySelector("#openEditor").addEventListener("click", function() {
+            stackedit.openFile({ content: { text: data } });
+            stackedit.on('fileChange', (file) => {
+                md_raw.textContent = file.content.text;
+                res_html.innerHTML = file.content.html;
+            }); stackedit.on('close', () => { renderLatex(); });
+        });
     } ();
 </script>
-<script src="/assets/js/convertMD.js"></script>
+<script src="/assets/js/renderKatex.js"></script>
 {% endblock %}
