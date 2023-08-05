@@ -8,39 +8,42 @@
 {% endblock %}
 
 {% block main %}
-<h1>Edit Editorial for {{ data["name"] }}</h1> <br>
-<form autocomplete="off" method="post">
-	<div style="display: flex;">
-        <textarea class="form-control mb-3 md-preview"
-                  id="editorial"
-                  name="editorial"></textarea>
-        <div id="editorial-out" class="md-preview"></div>
-    </div>
-    <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Submit">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-</form>
+<h1>Edit Editorial for {{ data["name"] }}</h1>
+<button class="btn btn-primary" id="openEditor" style="margin-top: 5px;"><b>Open Markdown Editor</b></button>
+<h4 style="margin-top: 15px;"><u>Raw Markdown Content</u></h4>
+<pre><code id="rawMD"></code></pre>
+<h4 style="margin-top: 15px;"><u>Resulting HTML</u></h4>
+<div id="resultHTML"></div>
 {% endblock %}
 {% block script %}
 <script>
     const problemId = "{{ request.path.split('/')[2] }}";
-    const editorialBox = document.getElementById("editorial");
-    const outputDiv = document.getElementById("editorial-out");
-    outputDiv.attachShadow({mode: "open"});
-
-    function update() {
-        injectEditor(outputDiv, editorialBox.value);
-        editorialBox.style.height = outputDiv.offsetHeight + "px";
-    }
-    editorialBox.addEventListener('input', update);
-
-    fetch("/api/problem?id=" + problemId).then(b => b.text())
-            .then(b => JSON.parse(b)).then(b => {
-        if (b["status"] !== "success") {
-            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-            return;
+    const md_raw = document.querySelector("#rawMD");
+    const res_html = document.querySelector("#resultHTML");
+    var stackedit = new Stackedit();
+    !async function() {
+        const data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
+        .then(b => JSON.parse(b)).then(b => {
+            if (b['status'] !== "success") {
+                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                return;
+            } return b['data']['editorial'];
+        }).catch(e => { console.error(e); });
+        if (data === "") {
+            md_raw.textContent = "Raw markdown goes here...";
+            res_html.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+        } else {
+            md_raw.textContent = data;
+            res_html.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
+            document.querySelector("#openEditor").addEventListener("click", function() {
+                stackedit.openFile({
+                    content: {
+                        text: data
+                    }
+                });
+            });
         }
-        editorialBox.value = b["data"]["editorial"];
-        update();
-    });
+    } ();
 </script>
+<script src="/assets/js/convertMD.js"></script>
 {% endblock %}
