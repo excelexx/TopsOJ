@@ -14,11 +14,11 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 <div class="button-box col-lg-12" style="margin-top: 15px;">
-    <button class="btn btn-primary" id="open"><b>Open Markdown Editor</b></button>
-    <input type="submit" class="btn btn-secondary" id="submit" style="margin-left: 5px; font-weight: bold;" form="editorialForm" value="Submit Markdown"/>
+    <button class="btn btn-secondary fw-bold" id="open">Open Markdown Editor</button>
+    <input type="submit" class="btn btn-primary fw-bold" id="submit" style="margin-left: 5px; font-weight: bold;" form="editorialForm" value="Submit Markdown"/>
 </div>
 <h4 style="margin-top: 15px;"><u>Raw Markdown Content</u></h4>
-<pre><code id="rawMD"></code></pre><br>
+<pre><code id="rawMD"></code></pre>
 <h4 style="margin-top: 15px;"><u>Resulting HTML</u></h4>
 <div id="resultHTML"></div>
 {% endblock %}

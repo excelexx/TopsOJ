@@ -48,7 +48,7 @@
     <div style="position: relative;">
         <div class="form-floating">
             <input class="form-control mb-3" id="flag" name="flag" placeholder="New Flag (optional)">
-            <label for="flag">New Flag (optional)</label>
+            <label for="flag">New Answer (optional)</label>
         </div>
         <div style="position: absolute; right: 0; top: 0; width: initial;" class="form-control">
             <input type="checkbox" id="rejudge" name="rejudge">
@@ -79,7 +79,7 @@
                required>
         <label for="point_value">Point Value</label>
     </div>
-    <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Submit">
+    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}
