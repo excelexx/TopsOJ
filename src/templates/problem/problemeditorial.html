@@ -5,11 +5,31 @@
 
 {% block preload %}
 <link rel="preload" href="/api/problem?id={{ request.path.split('/')[2] }}" as="fetch" crossorigin="anonymous">
+<style>
+    .stackedit-container {
+        opacity: 0;
+    }
+</style>
 {% endblock %}
 
 {% block main %}
 <h1><a href="{{ request.path[:-10] }}">{{ data["name"] }}</a> Editorial</h1>
-<div id="editorial" class="hidden"></div>
+<div id="editorial">
+    The editorial will load soon.<br>
+    If you manage to fully read this extremely long piece of text and the editorial has still not loaded, the server is slow, the site is broken...<br>
+    ...or you froze the webpage out of curiousity.<br><br>
+    Are you still reading? Nice. I would post lorem ipsem here but that wouldn't be very nice of me, and it wouldn't look very good.<br>
+    So, while this VERY SLOW editorial loads, here are some facts about math!<br>
+    <ul>
+        <li>There is no Roman numeral for zero.</li>
+        <li>Every odd number has the letter e in it.</li>
+        <li>A standard piece of paper can only be folded seven times, however, according to mathematical theory, if you could fold a piece of paper in half 103 times its thickness would equal that of the observable universe.</li>
+        <li>x% of y is equal to y% of x.</li>
+        <li>Four is the only number that has the same letters as its numerical value.</li>
+        <li>(6 times 9) + (6 plus 9) = 69.</li>
+        <li>100+100 = 200 (crazy).</li>
+    </ul>
+</div>
 {% endblock %}
 {% block script %}
 <script>
@@ -22,7 +42,13 @@
             return;
         }
         if (b["data"]["editorial"] != "") {
-            inject(editorial, b["data"]["editorial"], false);
+            const stackedit = new Stackedit();
+            stackedit.openFile({ content: { text: b["data"]["editorial"] } });
+            stackedit.on('fileChange', (file) => {
+                editorial.innerHTML = file.content.html;
+                renderLatex();
+                stackedit.close();
+            });
         } else {
             editorial.innerHTML =
                 `This problem does not have an editorial.
@@ -31,4 +57,5 @@
         editorial.classList.remove("hidden");
     });
 </script>
+<script src="/assets/js/renderKatex.js"></script>
 {% endblock %}
