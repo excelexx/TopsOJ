@@ -5,11 +5,6 @@
 
 {% block preload %}
 <link rel="preload" href="/api/problem?id={{ request.path.split('/')[2] }}" as="fetch" crossorigin="anonymous">
-<style>
-    .stackedit-container {
-        display: none;
-    }
-</style>
 {% endblock %}
 
 {% block main %}
@@ -31,6 +26,7 @@
     </ul>
 </div>
 {% endblock %}
+
 {% block script %}
 <script>
     const problemId = "{{ request.path.split('/')[2] }}";
@@ -42,13 +38,10 @@
             return;
         }
         if (b["data"]["editorial"] != "") {
-            const stackedit = new Stackedit();
-            stackedit.openFile({ content: { text: b["data"]["editorial"] } });
-            stackedit.on('fileChange', (file) => {
-                stackedit.close();
-                editorial.innerHTML = file.content.html;
+            md2html_hidden(b["data"]["editorial"]).then((res_html) => {
+                editorial.innerHTML = res_html;
                 renderLatex();
-            });
+            }).catch((e) => {console.error(e)});
         } else {
             editorial.innerHTML =
                 `This problem does not have an editorial.
