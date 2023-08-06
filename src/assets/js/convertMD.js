@@ -19,10 +19,6 @@ function md2html_hidden(markdown) {
     return new Promise((resolve) => {
         const stackedit = new Stackedit();
         stackedit.openFile({ content: { text: markdown } }, true);
-        stackedit.on('fileChange', (file) => {
-            stackedit.close();
-            resolve(file.content.html);
-        });
-        
+        stackedit.on('fileChange', (file) => { resolve(file.content.html); });
     });
 }
