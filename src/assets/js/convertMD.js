@@ -1,3 +1,16 @@
-function md2html(raw_md) {
-    
+function md2html_interactive(start_msg) {
+    return new Promise((resolve) => {
+        var ret_html, ret_md;
+        const stackedit = new Stackedit();
+        stackedit.openFile({ content: { text: start_msg } });
+        stackedit.on("fileChange", (file) => {
+            ret_md = file.content.text;
+            ret_html = file.content.html;
+        }); stackedit.on("close", () => {
+            resolve({
+                md: ret_md,
+                html: ret_html,
+            });
+        });
+    });
 }

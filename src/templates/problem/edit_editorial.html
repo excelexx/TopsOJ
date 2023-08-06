@@ -26,7 +26,7 @@
 <script>
     const problemId = "{{ request.path.split('/')[2] }}";
     const md_raw = document.querySelector("#rawMD");
-    window.res_html = document.querySelector("#resultHTML");
+    const res_html = document.querySelector("#resultHTML");
     !async function() {
         const stackedit = new Stackedit();
         const data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
@@ -43,17 +43,16 @@
             md_raw.textContent = data;
             res_html.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
         } document.querySelector("#open").addEventListener("click", function() {
-            stackedit.openFile({ content: { text: data } });
-            stackedit.on('fileChange', (file) => {
-                md_raw.textContent = file.content.text;
-                res_html.innerHTML = file.content.html;
-            }); stackedit.on('close', () => {
+            md2html_interactive(data).then((result) => {
+                md_raw.textContent = result.md;
+                res_html.innerHTML = result.html;
                 renderLatex();
-                document.querySelector("#mdInput").value = md_raw.textContent;
-                document.querySelector("#editorial").submit();
-            });
+            }).catch((error) => { console.error(error); });
+            document.querySelector("#mdInput").value = md_raw.textContent;
+            document.querySelector("#editorial").submit();
         });
     } ();
 </script>
 <script src="/assets/js/renderKatex.js"></script>
+<script src="/assets/js/convertMD.js"></script>
 {% endblock %}
