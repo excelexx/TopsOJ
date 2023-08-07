@@ -124,8 +124,8 @@ def editproblem(problem_id):
     new_hint = request.form.get("hints")
     new_category = request.form.get("category")
     new_points = int(request.form.get("point_value"))
-    new_flag = request.form.get("flag")
-    new_flag_hint = request.form.get("flag_hint")
+    new_flag = request.form.get("answer")
+    new_flag_hint = request.form.get("hint")
     if not new_flag_hint:
         new_flag_hint = ""
     new_instanced = bool(request.form.get("instanced"))

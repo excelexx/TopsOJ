@@ -10,12 +10,12 @@
 {% block main %}
 <h1>Edit Editorial for {{ data["name"] }}</h1>
 <form method="POST" id="editorialForm">
-    <input type="hidden" id="mdInput" name="editorial">
+    <input type="hidden" id="md_inp" name="editorial">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 <div class="button-box col-lg-12" style="margin-top: 15px;">
     <button class="btn btn-secondary fw-bold" id="open">Open Markdown Editor</button>
-    <input type="submit" class="btn btn-primary fw-bold" id="submit" style="margin-left: 5px; font-weight: bold;" form="editorialForm" value="Submit Markdown"/>
+    <input type="submit" class="btn btn-primary fw-bold" id="submit" style="margin-left: 5px; font-weight: bold;" form="editorialForm" value="Submit"/>
 </div>
 <h4 style="margin-top: 15px;"><u>Raw Markdown Content</u></h4>
 <pre><code id="rawMD"></code></pre>
@@ -28,6 +28,7 @@
     const problemId = "{{ request.path.split('/')[2] }}";
     const md_raw = document.querySelector("#rawMD");
     const res_html = document.querySelector("#resultHTML");
+    var opened = false;
     !async function() {
         const data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
@@ -43,13 +44,15 @@
             md_raw.innerText = data;
             res_html.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
         } document.querySelector("#open").addEventListener("click", function() {
-            md2html_interactive(data).then((result) => {
+            let md_data = data;
+            if (opened) md_data = md_raw.innerText;
+            md2html_interactive(md_data).then((result) => {
                 md_raw.innerText = result.md;
                 res_html.innerHTML = result.html;
                 renderLatex();
+                document.querySelector("#md_inp").value = md_raw.innerText;
+                opened = true;
             }).catch((e) => { console.error(e); });
-            document.querySelector("#mdInput").value = md_raw.innerText;
-            document.querySelector("#editorial").submit();
         });
     } ();
 </script>

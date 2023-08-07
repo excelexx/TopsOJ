@@ -31,19 +31,20 @@
             <div id="description_html"></div>
         </div>
     </div> <hr>
+    <input type="hidden" id="md_inp_desc" name="description">
 
-    <button class="btn btn-secondary fw-bold" id="open_hints" type="button">Open Markdown Editor</button>
-    <div class="row" id="hints" style="margin-top: 7px;">
+    <button class="btn btn-secondary fw-bold" id="open_hint" type="button">Open Markdown Editor</button>
+    <div class="row" id="hint" style="margin-top: 7px;">
         <div class="col-sm">
             <h4><u>Raw Markdown - Hints</u></h4>
-            <div id="hints_md_raw"></div>
+            <div id="hint_md_raw"></div>
         </div>
         <div class="col-sm">
             <h4><u>Resulting HTML - Hints</u></h4>
-            <div id="hints_html" class="md-preview"></div>
+            <div id="hint_html" class="md-preview"></div>
         </div>
     </div> <hr>
-
+    <input type="hidden" id="md_inp_hint" name="hint">
 
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -54,9 +55,10 @@
                required>
         <label for="category">Category</label>
     </div>
+
     <div style="position: relative;">
         <div class="form-floating">
-            <input class="form-control mb-3" id="flag" name="flag" placeholder="New Flag (optional)">
+            <input class="form-control mb-3" id="ans" name="answer" placeholder="New Flag (optional)">
             <label for="flag">New Answer (optional)</label>
         </div>
         <div style="position: absolute; right: 0; top: 0; width: initial;" class="form-control">
@@ -64,20 +66,12 @@
             <label for="rejudge">Rejudge?</label>
         </div>
     </div>
-    <div class="mb-3 toggle-input">
-        <div>
-            <span>Manual</span>
-            <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" id="toggle-flag-hint" checked>
-            </div>
-            <span>Automatic</span>
-        </div>
-        <input class="form-control" name="flag_hint" placeholder="Flag Hint" readonly>
-    </div>
-    <div class="form-control mb-3" style="border: 0;">
+
+    <!--<div class="hidden">
         Requires Instancing? You must create an entry in CTFOJ-Instancer with this this key: "<span id="instancedkey"></span>"
         <input type="checkbox" name="instanced" {{ 'checked' if data['instanced'] }}>
-    </div>
+    </div>-->
+    
     <div class="form-floating">
         <input class="form-control mb-3"
                type="number"
@@ -117,11 +111,12 @@
                 html_description.innerHTML = result.html;
                 renderLatex();
             }).catch((e) => { console.error(e); });
+            document.querySelector("#md_inp_desc").value
         });
     } ();
 
-    const md_raw_hint = document.querySelector("#hints_md_raw");
-    const html_hint = document.querySelector("#hints_html");
+    const md_raw_hint = document.querySelector("#hint_md_raw");
+    const html_hint = document.querySelector("#hint_html");
     !async function() {
         const hints_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
@@ -131,12 +126,12 @@
             } return b["data"]["hints"];
         }).catch(e => { console.error(e); });
         if (hints_data === "") {
-            md_raw_hint.innerText = "The markdown for the hints goes here...";
+            md_raw_hint.innerText = "The markdown for the hint goes here...";
             html_hint.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
             md_raw_hint.innerText = hints_data;
             html_hint.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
-        } document.querySelector("#open_hints").addEventListener("click", function() {
+        } document.querySelector("#open_hint").addEventListener("click", function() {
             md2html_interactive(hints_data).then((result) => {
                 md_raw_hint.innerText = result.md;
                 html_hint.innerHTML = result.html;
@@ -144,58 +139,6 @@
             }).catch((e) => { console.error(e); });
         });
     } ();
-
-/*
-    let autoFlagHint = true;
-    function updateFlagHint() {
-        if (!autoFlagHint) return;
-        let flag = document.querySelector("input[name=flag]").value;
-        const regex = /^(.*\{).+\}$/;
-        if (regex.test(flag)) {
-            document.querySelector("input[name=flag_hint]").value = flag.replace(regex, "$1...}");
-        } else {
-            document.querySelector("input[name=flag_hint]").value = "";
-        }
-    }
-    document.getElementById("toggle-flag-hint").addEventListener("input", function() {
-        autoFlagHint = !autoFlagHint;
-        document.querySelector("input[name=flag_hint]").toggleAttribute("readonly");
-        updateFlagHint();
-    });
-    document.querySelector("input[name=flag]").addEventListener("input", updateFlagHint);
-    
-    const description = document.getElementById("description");
-    const hints = document.getElementById("hints");
-    document.getElementById("description-out").attachShadow({mode: "open"});
-    document.getElementById("hints-out").attachShadow({mode: "open"});
-    document.getElementById("instancedkey").innerText = problemId;
-
-    function updateDescription() {
-        const outputDiv = document.getElementById("description-out");
-        injectEditor(outputDiv, description.value);
-        description.style.height = outputDiv.offsetHeight + "px";
-    }
-    description.addEventListener('input', updateDescription);
-
-    function updateHints() {
-        const outputDiv = document.getElementById("hints-out");
-        injectEditor(outputDiv, hints.value);
-        hints.style.height = outputDiv.offsetHeight + "px";
-    }
-    hints.addEventListener('input', updateHints);
-    
-    fetch("/api/problem?id=" + problemId).then(b => b.text())
-            .then(b => JSON.parse(b)).then(b => {
-        if (b["status"] !== "success") {
-            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-            return;
-        }
-        description.value = b["data"]["description"];
-        updateDescription();
-        hints.value = b["data"]["hints"];
-        updateHints();
-    });
-    */
 </script>
 <script src="/assets/js/renderKatex.js"></script>
 {% endblock %}
