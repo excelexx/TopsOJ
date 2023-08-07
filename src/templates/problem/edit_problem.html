@@ -18,16 +18,16 @@
                placeholder="Name"
                required>
         <label for="name">Problem Name</label>
-    </div>
-    <div style="display: flex;">
-        <textarea class="form-control mb-3 md-preview"
-                  id="description"
-                  name="description"
-                  rows="20"
-                  placeholder="Description"
-                  required></textarea>
-        <div id="description-out" class="md-preview"></div>
-    </div>
+    </div> <hr>
+
+    <div id="description">
+        <button class="btn btn-secondary fw-bold" id="open_description">Open Markdown Editor</button>
+        <h4 style="margin-top: 15px;"><u>Raw Markdown - Description</u></h4>
+        <div id="description_md_raw"></div>
+        <h4 style="margin-top: 15px;"><u>Resulting HTML - Description</u></h4>
+        <div id="description_html" class="md-preview"></div>
+    </div> <hr>
+
     <div style="display: flex;">
         <textarea class="form-control mb-3 md-preview"
                   id="hints"
@@ -85,6 +85,33 @@
 {% endblock %}
 {% block script %}
 <script>
+    const problemId = "{{ request.path.split('/')[2] }}";
+    const md_raw_description = document.querySelector("#description_md_raw");
+    const html_description = document.querySelector("#description_html");
+    !async function() {
+        const description_data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
+        .then(b => JSON.parse(b)).then(b => {
+            if (b['status'] !== "success") {
+                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                return;
+            } return b["data"]["description"];
+        }).catch(e => { console.error(e); });
+        if (description_data === "") {
+            md_raw_description.innerText = "The markdown for the description goes here...";
+            html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+        } else {
+            md_raw_description.innerText = description_data;
+            html_description.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
+        } document.querySelector("#open_description").addEventListener("click", function() {
+            md2html_interactive(description_data).then((result) => {
+                md_raw_description.innerText = result.md;
+                html_description.innerHTML = result.html;
+                renderLatex();
+            }).catch((e) => { console.error(e); });
+        });
+    } ();
+
+/*
     let autoFlagHint = true;
     function updateFlagHint() {
         if (!autoFlagHint) return;
@@ -103,7 +130,6 @@
     });
     document.querySelector("input[name=flag]").addEventListener("input", updateFlagHint);
     
-    const problemId = "{{ request.path.split('/')[2] }}";
     const description = document.getElementById("description");
     const hints = document.getElementById("hints");
     document.getElementById("description-out").attachShadow({mode: "open"});
@@ -135,5 +161,7 @@
         hints.value = b["data"]["hints"];
         updateHints();
     });
+    */
 </script>
+<script src="/assets/js/renderKatex.js"></script>
 {% endblock %}

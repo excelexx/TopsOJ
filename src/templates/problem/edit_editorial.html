@@ -29,7 +29,6 @@
     const md_raw = document.querySelector("#rawMD");
     const res_html = document.querySelector("#resultHTML");
     !async function() {
-        const stackedit = new Stackedit();
         const data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
@@ -37,22 +36,21 @@
                 return;
             } return b["data"]["editorial"];
         }).catch(e => { console.error(e); });
-        if (!data) {
-            md_raw.textContent = "Raw markdown goes here...";
+        if (data === "") {
+            md_raw.innerText = "Raw markdown goes here...";
             res_html.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
-            md_raw.textContent = data;
+            md_raw.innerText = data;
             res_html.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
         } document.querySelector("#open").addEventListener("click", function() {
             md2html_interactive(data).then((result) => {
-                md_raw.textContent = result.md;
+                md_raw.innerText = result.md;
                 res_html.innerHTML = result.html;
                 renderLatex();
             }).catch((e) => { console.error(e); });
-            document.querySelector("#mdInput").value = md_raw.textContent;
+            document.querySelector("#mdInput").value = md_raw.innerText;
             document.querySelector("#editorial").submit();
         });
     } ();
 </script>
-<script src="/assets/js/renderKatex.js"></script>
 {% endblock %}
