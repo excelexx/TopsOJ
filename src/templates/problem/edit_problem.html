@@ -20,22 +20,31 @@
         <label for="name">Problem Name</label>
     </div> <hr>
 
-    <div id="description">
-        <button class="btn btn-secondary fw-bold" id="open_description">Open Markdown Editor</button>
-        <h4 style="margin-top: 15px;"><u>Raw Markdown - Description</u></h4>
-        <div id="description_md_raw"></div>
-        <h4 style="margin-top: 15px;"><u>Resulting HTML - Description</u></h4>
-        <div id="description_html" class="md-preview"></div>
+    <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
+    <div class="row" id="description" style="margin-top: 7px;">
+        <div class="col-sm">
+            <h4><u>Raw Markdown - Description</u></h4>
+            <div id="description_md_raw"></div>
+        </div>
+        <div class="col-sm">
+            <h4><u>Resulting HTML - Description</u></h4>
+            <div id="description_html"></div>
+        </div>
     </div> <hr>
 
-    <div style="display: flex;">
-        <textarea class="form-control mb-3 md-preview"
-                  id="hints"
-                  name="hints"
-                  rows="20"
-                  placeholder="Hints"></textarea>
-        <div id="hints-out" class="md-preview"></div>
-    </div>
+    <button class="btn btn-secondary fw-bold" id="open_hints" type="button">Open Markdown Editor</button>
+    <div class="row" id="hints" style="margin-top: 7px;">
+        <div class="col-sm">
+            <h4><u>Raw Markdown - Hints</u></h4>
+            <div id="hints_md_raw"></div>
+        </div>
+        <div class="col-sm">
+            <h4><u>Resulting HTML - Hints</u></h4>
+            <div id="hints_html" class="md-preview"></div>
+        </div>
+    </div> <hr>
+
+
     <div class="form-floating">
         <input class="form-control mb-3"
                name="category"
@@ -89,7 +98,7 @@
     const md_raw_description = document.querySelector("#description_md_raw");
     const html_description = document.querySelector("#description_html");
     !async function() {
-        const description_data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
+        const description_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
@@ -106,6 +115,31 @@
             md2html_interactive(description_data).then((result) => {
                 md_raw_description.innerText = result.md;
                 html_description.innerHTML = result.html;
+                renderLatex();
+            }).catch((e) => { console.error(e); });
+        });
+    } ();
+
+    const md_raw_hint = document.querySelector("#hints_md_raw");
+    const html_hint = document.querySelector("#hints_html");
+    !async function() {
+        const hints_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
+        .then(b => JSON.parse(b)).then(b => {
+            if (b['status'] !== "success") {
+                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                return;
+            } return b["data"]["hints"];
+        }).catch(e => { console.error(e); });
+        if (hints_data === "") {
+            md_raw_hint.innerText = "The markdown for the hints goes here...";
+            html_hint.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+        } else {
+            md_raw_hint.innerText = hints_data;
+            html_hint.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
+        } document.querySelector("#open_hints").addEventListener("click", function() {
+            md2html_interactive(hints_data).then((result) => {
+                md_raw_hint.innerText = result.md;
+                html_hint.innerHTML = result.html;
                 renderLatex();
             }).catch((e) => { console.error(e); });
         });
