@@ -25,7 +25,7 @@
 {% endif %}
 <div class="flex">
     <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
-        {% if data["instanced"] %}
+        <!--{% if data["instanced"] %}
         <div class="card mb-3">
             <div class="card-body">
                 <h3 class="card-title">Live Instance</h3>
@@ -131,7 +131,7 @@
                 })();
             </script>
         </div>
-        {% endif %}
+        {% endif %}-->
         <div id="problem-description">
             The page will load soon.<br>
             If you manage to fully read this extremely long piece of text and the page has still not loaded, the server is slow, the site is broken...<br>
@@ -179,7 +179,7 @@
                 <br><a href="{{ request.path }}/editeditorial">Create/edit editorial</a>
                 <br><a href="{{ request.path }}/edit">Edit problem</a>
                 <br><a href="{{ request.path }}/download">Download problem</a>
-                <br><a href="#" class="btn-delete">Delete problem</a>
+                <br><a href="#" class="btn-delete fw-bold text-danger">Delete problem</a>
                 {% if data["draft"] %}
                     <br><a href="#" class="btn-publish fw-bold">Publish draft</a>
                 {% endif %}
@@ -191,23 +191,26 @@
 {% block script %}
 <script>
     const problemId = "{{ request.path.split('/')[2] }}";
+    const hints = document.getElementById("hint");
     fetch("/api/problem?id=" + problemId).then(b => b.text())
             .then(b => JSON.parse(b)).then(b => {
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;
-        }
-        inject(document.getElementById("problem-description"), b["data"]["description"], true)
+        } md2html_hidden(b["data"]["description"]).then((res_html) => {
+            document.getElementById("problem-description").innerHTML = res_html;
+            renderLatex();
+        }).catch((e) => {console.error(e)});
         if (b["data"]["hints"] != "") {
             document.getElementById("hint-container").style.display = "block";
-            inject(document.getElementById("hint"), b["data"]["hints"], false);
-        }
-        if (b["data"]["flag_hint"]) {
-            document.querySelector("input[name=flag]").setAttribute("placeholder", b["data"]["flag_hint"])
+            md2html_hidden(b["data"]["hints"]).then((res_html) => {
+                hints.innerHTML = res_html;
+                renderLatex();
+            }).catch((e) => {console.error(e)});
         }
     });
     document.getElementById("togglehint").addEventListener("click", function() {
-        document.getElementById("hint").classList.toggle("hidden");
+        hints.classList.toggle("hidden");
     });
 </script>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"]) %}
