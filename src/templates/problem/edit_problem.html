@@ -44,7 +44,7 @@
             <div id="hint_html" class="md-preview"></div>
         </div>
     </div> <hr>
-    <input type="hidden" id="md_inp_hint" name="hint">
+    <input type="hidden" id="md_inp_hint" name="hints">
 
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -58,7 +58,7 @@
 
     <div style="position: relative;">
         <div class="form-floating">
-            <input class="form-control mb-3" id="ans" name="answer" placeholder="New Flag (optional)">
+            <input class="form-control mb-3" id="ans" name="flag" placeholder="New Flag (optional)">
             <label for="flag">New Answer (optional)</label>
         </div>
         <div style="position: absolute; right: 0; top: 0; width: initial;" class="form-control">
@@ -82,6 +82,7 @@
                required>
         <label for="point_value">Point Value</label>
     </div>
+
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
@@ -91,6 +92,7 @@
     const problemId = "{{ request.path.split('/')[2] }}";
     const md_raw_description = document.querySelector("#description_md_raw");
     const html_description = document.querySelector("#description_html");
+    var desc_opened = false;
     !async function() {
         const description_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
@@ -106,37 +108,45 @@
             md_raw_description.innerText = description_data;
             html_description.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
         } document.querySelector("#open_description").addEventListener("click", function() {
-            md2html_interactive(description_data).then((result) => {
+            let md_desc_data = description_data;
+            if (desc_opened) md_desc_data = md_raw_description.innerText;
+            md2html_interactive(md_desc_data).then((result) => {
                 md_raw_description.innerText = result.md;
                 html_description.innerHTML = result.html;
                 renderLatex();
+                document.querySelector("#md_inp_desc").value = md_raw_description.innerText;
+                desc_opened = true;
             }).catch((e) => { console.error(e); });
-            document.querySelector("#md_inp_desc").value
         });
     } ();
 
     const md_raw_hint = document.querySelector("#hint_md_raw");
     const html_hint = document.querySelector("#hint_html");
+    var hint_opened = false;
     !async function() {
-        const hints_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
+        const hint_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
             } return b["data"]["hints"];
         }).catch(e => { console.error(e); });
-        if (hints_data === "") {
+        if (hint_data === "") {
             md_raw_hint.innerText = "The markdown for the hint goes here...";
             html_hint.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
-            md_raw_hint.innerText = hints_data;
+            md_raw_hint.innerText = hint_data;
             html_hint.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
         } document.querySelector("#open_hint").addEventListener("click", function() {
-            md2html_interactive(hints_data).then((result) => {
+            let md_hint_data = hint_data;
+            if (hint_opened) md_hint_data = md_raw_hint.innerText;
+            md2html_interactive(md_hint_data).then((result) => {
                 md_raw_hint.innerText = result.md;
                 html_hint.innerHTML = result.html;
                 renderLatex();
-            }).catch((e) => { console.error(e); });
+                document.querySelector("#md_inp_hint").value = md_raw_hint.innerText;
+                hint_opened = true;
+            }).catch((e) => { console.error(e); });            
         });
     } ();
 </script>

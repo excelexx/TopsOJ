@@ -124,14 +124,14 @@ def editproblem(problem_id):
     new_hint = request.form.get("hints")
     new_category = request.form.get("category")
     new_points = int(request.form.get("point_value"))
-    new_flag = request.form.get("answer")
-    new_flag_hint = request.form.get("hint")
-    if not new_flag_hint:
-        new_flag_hint = ""
+    new_flag = request.form.get("flag")
+    # new_flag_hint = request.form.get("hint")
+    # if not new_flag_hint:
+    #     new_flag_hint = ""
     new_instanced = bool(request.form.get("instanced"))
 
     if not new_name or not new_description or not new_category or not new_points:
-        flash('You have not entered all required fields', 'danger')
+        flash('You have not entered all required fields.', 'danger')
         return render_template('problem/edit_problem.html', data=data[0]), 400
 
     if new_flag:
@@ -162,7 +162,7 @@ def editproblem(problem_id):
             )
     else:
         new_flag = data[0]["flag"]
-        new_flag_hint = data[0]["flag_hint"]
+        #new_flag_hint = data[0]["flag_hint"]
 
     new_description = new_description.replace('\r', '')
     if not new_hint:
@@ -171,7 +171,7 @@ def editproblem(problem_id):
     db.execute(("UPDATE problems SET name=:name, category=:category, point_value=:pv, "
                 "flag=:flag, flag_hint=:fhint, instanced=:inst WHERE id=:problem_id"),
                name=new_name, category=new_category, pv=new_points,
-               problem_id=problem_id, flag=new_flag, fhint=new_flag_hint,
+               problem_id=problem_id, flag=new_flag, fhint="",
                inst=new_instanced)
     db.execute(
         ("UPDATE users SET total_points=total_points+:dpv WHERE id IN "
