@@ -33,20 +33,20 @@ def problem(problem_id):
         return render_template('problem/problem.html', data=data[0])
 
     # Reached via POST
-    flag = request.form.get("flag")
+    ans = request.form.get("answer")
 
-    if not flag:
-        flash('Cannot submit an empty flag', 'danger')
+    if not ans:
+        flash('Cannot submit an empty answer', 'danger')
         return render_template('problem/problem.html', data=data[0]), 400
 
-    if not verify_flag(flag):
+    if not verify_flag(ans):
         flash('Invalid flag', 'danger')
         return render_template('problem/problem.html', data=data[0]), 400
 
-    check = data[0]["flag"] == flag
+    check = data[0]["flag"] == ans
     db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
                 "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
-               user_id=session["user_id"], problem_id=problem_id, check=check, flag=flag)
+               user_id=session["user_id"], problem_id=problem_id, check=check, flag=ans)
 
     if not check:
         flash('The flag you submitted was incorrect', 'danger')

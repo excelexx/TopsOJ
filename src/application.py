@@ -695,19 +695,21 @@ def create_problem():
 
     problem_id = request.form.get("id")
     name = request.form.get("name")
-    description = request.form.get("description")
-    hints = request.form.get("hints")
+    description_md = request.form.get("description_md")
+    description_html = request.form.get("description_html")
+    hints_md = request.form.get("hints_md")
+    hints_html = request.form.get("hints_html")
     point_value = request.form.get("point_value")
     category = request.form.get("category")
-    flag = request.form.get("flag")
+    ans = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
     if not flag_hint:
         flag_hint = ""
     instanced = bool(request.form.get("instanced"))
 
-    if (not problem_id or not name or not description or not point_value
-            or not category or not flag):
+    if (not problem_id or not name or not description_md or not point_value
+            or not category or not ans):
         flash('You have not entered all required fields', 'danger')
         return render_template("problem/create.html"), 400
 
@@ -717,13 +719,13 @@ def create_problem():
         return render_template("problem/create.html"), 400
 
     # Check if flag is valid
-    if not verify_flag(flag):
+    if not verify_flag(ans):
         flash('Invalid flag', 'danger')
         return render_template("problem/create.html"), 400
 
-    description = description.replace('\r', '')
-    if not hints:
-        hints = ""
+    description_md = description_md.replace('\r', '')
+    if not hints_md:
+        hints_md = ""
 
     # Ensure problem does not already exist
     problem_info = db.execute("SELECT * FROM problems WHERE id=:problem_id OR name=:name",
@@ -744,13 +746,14 @@ def create_problem():
                 "flag_hint, instanced) VALUES (:id, :name, :point_value, :category, "
                 ":flag, :draft, :fhint, :inst)"),
                id=problem_id, name=name, point_value=point_value, category=category,
-               flag=flag, draft=draft, fhint=flag_hint, inst=instanced)
+               flag=ans, draft=draft, fhint=flag_hint, inst=instanced)
 
     os.makedirs('metadata/problems/' + problem_id)
-    write_file('metadata/problems/' + problem_id + '/description.md', description)
-    write_file('metadata/problems/' + problem_id + '/hints.md', hints)
+    write_file('metadata/problems/' + problem_id + '/description.md', description_md)
+    write_file('metadata/problems/' + problem_id + '/description.html', description_html)
+    write_file('metadata/problems/' + problem_id + '/hints.md', hints_md)
+    write_file('metadata/problems/' + problem_id + '/hints.html', hints_html)
     open('metadata/problems/' + problem_id + '/editorial.md', 'w').close()
-
     logger.info((f"User #{session['user_id']} ({session['username']}) created "
                  f"problem {problem_id}"), extra={"section": "problem"})
     flash('Problem successfully created', 'success')

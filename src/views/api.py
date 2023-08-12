@@ -1,4 +1,5 @@
 from flask import Blueprint, redirect, current_app as app
+from os.path import exists
 import uuid
 import logging
 
@@ -39,7 +40,7 @@ def problem():
     hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")
     hints_html = read_file(f"metadata/problems/{problem_id}/hints.html")
     editorial_md = read_file(f"metadata/problems/{problem_id}/editorial.md")
-    editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html")
+    editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html") if exists(f"metadata/problems/{problem_id}/editorial.html") else ""
     description_md = read_file(f"metadata/problems/{problem_id}/description.md")
     description_html = read_file(f"metadata/problems/{problem_id}/description.html")
 

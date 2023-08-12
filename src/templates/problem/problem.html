@@ -25,129 +25,7 @@
 {% endif %}
 <div class="flex">
     <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
-        <!--{% if data["instanced"] %}
-        <div class="card mb-3">
-            <div class="card-body">
-                <h3 class="card-title">Live Instance</h3>
-                <div class="card-text" id="instanceBody">Checking details...</div>
-            </div>
-            <script>
-                (function instancer() {
-                    const output = document.getElementById("instanceBody");
-                    const id = "{{ request.path.split('/')[2] }}";
-                    let interval = null;
-
-                    function populate(b) {
-                        if (b["status"] !== "success") {
-                            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-                            output.innerHTML = "<b>Error</b><div>There was an error getting your instance: " + b["message"] + "</div>";
-                            return;
-                        }
-                        let data = b["data"];
-                        if (data["status"] !== "success") {
-                            output.innerHTML = "<b>Error</b><div>There was an error getting your instance: " + data["message"] + "</div>";
-                            return;
-                        }
-                        data = data["data"];
-                        if (!data["active"]) {
-                            output.innerHTML = "<b>Not Running</b><div>You don't have an active instance.</div>";
-                            let btn = document.createElement("button");
-                            btn.classList.add("btn");
-                            btn.classList.add("btn-primary");
-                            btn.classList.add("m-1");
-                            btn.innerText = "Launch Instance";
-                            btn.addEventListener("click", create);
-                            output.append(btn);
-                            return;
-                        }
-                        output.innerHTML = `<b>Running</b><div class="text-center"><code>${ data["conn"] }</code></div>`;
-                        let timer = document.createElement("p");
-                        let exp = new Date(data["expiry"] * 1000);
-                        output.append(timer);
-                        if (interval) clearInterval(interval);
-                        interval = setInterval(() => {
-                            let s = Math.floor((exp - new Date()) / 1000);
-                            if (s < 0) {
-                                clearInterval(interval);
-                                interval = null;
-                                output.innerHTML = "<b>Not Running</b><div>You don't have an active instance.</div>";
-                                let btn = document.createElement("button");
-                                btn.classList.add("btn");
-                                btn.classList.add("btn-primary");
-                                btn.classList.add("m-1");
-                                btn.innerText = "Launch Instance";
-                                btn.addEventListener("click", create);
-                                output.append(btn);
-                                return;
-                            }
-                            timer.innerText = `${s} seconds remaining`;
-                        }, 200);
-                        let btn = document.createElement("button");
-                        btn.classList.add("btn");
-                        btn.classList.add("btn-secondary");
-                        btn.classList.add("m-1");
-                        btn.innerText = "Refresh Status";
-                        btn.addEventListener("click", query);
-                        output.append(btn);
-                        btn = document.createElement("button");
-                        btn.classList.add("btn");
-                        btn.classList.add("btn-danger");
-                        btn.classList.add("m-1");
-                        btn.innerText = "Destroy Instance";
-                        btn.addEventListener("click", destroy);
-                        output.append(btn);
-                        return;
-                    }
-
-                    function query() {
-                        output.innerText = "Checking details...";
-                        fetch("/api/instancer/query?id=" + id).then(b => b.text()).then(b => JSON.parse(b)).then(b => populate(b));
-                    }
-
-                    function create() {
-                        output.innerText = "Launching instance...";
-                        fetch("/api/instancer/create?id=" + id).then(b => b.text()).then(b => JSON.parse(b)).then(b => populate(b));
-                    }
-
-                    function destroy() {
-                        fetch("/api/instancer/destroy?id=" + id).then(b => b.text()).then(b => JSON.parse(b)).then(b => {
-                            if (b["status"] !== "success") {
-                                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-                                output.innerHTML = "<b>Error</b><div>There was an error getting your instance: " + b["message"] + "</div>";
-                                return;
-                            }
-                            output.innerHTML = "<b>Not Running</b><div>You don't have an active instance.</div>";
-                            let btn = document.createElement("button");
-                            btn.classList.add("btn");
-                            btn.classList.add("btn-primary");
-                            btn.innerText = "Launch Instance";
-                            btn.addEventListener("click", create);
-                            output.append(btn);
-                            if (interval) clearInterval(interval);
-                            interval = null;
-                        });
-                    }
-                    query();
-                })();
-            </script>
-        </div>
-        {% endif %}-->
-        <div id="problem-description">
-            The page will load soon.<br>
-            If you manage to fully read this extremely long piece of text and the page has still not loaded, the server is slow, the site is broken...<br>
-            ...or you froze the webpage out of curiousity.<br><br>
-            Are you still reading? Nice. I would post lorem ipsem here but that wouldn't be very nice of me, and it wouldn't look very good.<br>
-            So, while this VERY SLOW page loads, here are some facts about math!<br>
-            <ul>
-                <li>There is no Roman numeral for zero.</li>
-                <li>Every odd number has the letter e in it.</li>
-                <li>A standard piece of paper can only be folded seven times, however, according to mathematical theory, if you could fold a piece of paper in half 103 times its thickness would equal that of the observable universe.</li>
-                <li>x% of y is equal to y% of x.</li>
-                <li>Four is the only number that has the same letters as its numerical value.</li>
-                <li>(6 times 9) + (6 plus 9) = 69.</li>
-                <li>100+100 = 200 (crazy).</li>
-            </ul>
-        </div>
+        <div id="problem-description"></div>
         <div id="hint-container">
             <btn class="btn btn-secondary fw-bold" id="togglehint">
                 Show/Hide Hints
@@ -158,7 +36,7 @@
     <div style="flex: 1; padding: 4px;">
         <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">
             <input class="form-control"
-                   name="flag"
+                   name="answer"
                    placeholder="Answer"
                    style="margin-bottom: 0.5rem;"
                    required>
