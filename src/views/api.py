@@ -38,12 +38,14 @@ def problem():
 
     description = read_file(f"metadata/problems/{problem_id}/description.md")
     hints = read_file(f"metadata/problems/{problem_id}/hints.md")
-    editorial = read_file(f"metadata/problems/{problem_id}/editorial.md")
+    editorial_md = read_file(f"metadata/problems/{problem_id}/editorial.md")
+    editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html")
 
     returns = {
         "description": description,
         "hints": hints,
-        "editorial": editorial,
+        "editorial_md": editorial_md,
+        "editorial_html": editorial_html,
         "flag_hint": data[0]["flag_hint"],
     }
     return json_success(returns)

@@ -10,7 +10,8 @@
 {% block main %}
 <h1>Edit Editorial for {{ data["name"] }}</h1>
 <form method="POST" id="editorialForm">
-    <input type="hidden" id="md_inp" name="editorial">
+    <input type="hidden" id="md_inp" name="editorial_md">
+    <input type="hidden" id="html_inp" name="editorial_html">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 <div class="button-box col-lg-12" style="margin-top: 15px;">
@@ -30,27 +31,28 @@
     const res_html = document.querySelector("#resultHTML");
     var opened = false;
     !async function() {
-        const data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
+        const md_data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
-            } return b["data"]["editorial"];
+            } return b["data"]["editorial_md"];
         }).catch(e => { console.error(e); });
-        if (data === "") {
+        if (md_data === "") {
             md_raw.innerText = "Raw markdown goes here...";
             res_html.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
-            md_raw.innerText = data;
+            md_raw.innerText = md_data;
             res_html.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
         } document.querySelector("#open").addEventListener("click", function() {
-            let md_data = data;
-            if (opened) md_data = md_raw.innerText;
-            md2html_interactive(md_data).then((result) => {
+            let inp_data = md_data;
+            if (opened) inp_data = md_raw.innerText;
+            md2html_interactive(inp_data).then((result) => {
                 md_raw.innerText = result.md;
                 res_html.innerHTML = result.html;
                 renderLatex();
-                document.querySelector("#md_inp").value = md_raw.innerText;
+                document.querySelector("#md_inp").value = result.md;
+                document.querySelector("#html_inp").value = result.html
                 opened = true;
             }).catch((e) => { console.error(e); });
         });

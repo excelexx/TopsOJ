@@ -204,12 +204,18 @@ def problem_editeditorial(problem_id):
 
     # Reached via POST
 
-    new_editorial = request.form.get("editorial")
-    if not new_editorial:
-        new_editorial = ""
-    new_editorial = new_editorial.replace('\r', '')
+    new_editorial_md = request.form.get("editorial_md")
+    if not new_editorial_md:
+        new_editorial_md = ""
+    new_editorial_md = new_editorial_md.replace('\r', '')
 
-    write_file('metadata/problems/' + problem_id + '/editorial.md', new_editorial)
+    new_editorial_html = request.form.get("editorial_html")
+    if not new_editorial_html:
+        new_editorial_html = ""
+    new_editorial_html = new_editorial_html.replace('\r', '')
+
+    write_file('metadata/problems/' + problem_id + '/editorial.md', new_editorial_md)
+    write_file('metadata/problems/' + problem_id + '/editorial.html', new_editorial_html)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) updated the "
                  f"editorial for problem {problem_id}"), extra={"section": "problem"})
