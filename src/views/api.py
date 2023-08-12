@@ -288,7 +288,8 @@ def _announcement():
     res = db.execute("SELECT * FROM announcements WHERE id IN (?)", nums)
     returns = {}
     for item in res:
-        returns[item["id"]] = read_file(f"metadata/announcements/{item['id']}.md")
+        returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
+        returns[item["id"]+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
     return json_success(returns)
 
 

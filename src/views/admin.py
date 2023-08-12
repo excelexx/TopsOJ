@@ -223,18 +223,20 @@ def createannouncement():
 
     # Reached via POST
 
-    if not request.form.get("name") or not request.form.get("description"):
+    if not request.form.get("name") or not request.form.get("description_md"):
         flash('You have not entered all required fields', 'danger')
         return render_template("admin/createannouncement.html"), 400
 
     name = request.form.get("name")
-    description = request.form.get("description").replace('\r', '')
+    description_md = request.form.get("description_md").replace('\r', '')
+    description_html = request.form.get("description_html").replace('\r', '')
 
     db.execute("INSERT INTO announcements (name, date) VALUES (:name, datetime('now'))",
                name=name)
     aid = db.execute("SELECT * FROM announcements ORDER BY date DESC")[0]["id"]
 
-    write_file('metadata/announcements/' + str(aid) + '.md', description)
+    write_file('metadata/announcements/' + str(aid) + '.md', description_md)
+    write_file('metadata/announcements/' + str(aid) + '.html', description_html)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) created "
                  f"announcement {aid}"), extra={"section": "announcement"})
