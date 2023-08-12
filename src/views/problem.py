@@ -120,17 +120,19 @@ def editproblem(problem_id):
     # Reached via POST
 
     new_name = request.form.get("name")
-    new_description = request.form.get("description")
-    new_hint = request.form.get("hints")
+    new_description_md = request.form.get("description_md")
+    new_description_html = request.form.get("description_html")
+    new_hint_md = request.form.get("hints_md")
+    new_hint_html = request.form.get("hints_html")
     new_category = request.form.get("category")
     new_points = int(request.form.get("point_value"))
-    new_flag = request.form.get("flag")
+    new_flag = request.form.get("answer")
     # new_flag_hint = request.form.get("hint")
     # if not new_flag_hint:
     #     new_flag_hint = ""
     new_instanced = bool(request.form.get("instanced"))
 
-    if not new_name or not new_description or not new_category or not new_points:
+    if not new_name or not new_description_md or not new_category or not new_points:
         flash('You have not entered all required fields.', 'danger')
         return render_template('problem/edit_problem.html', data=data[0]), 400
 
@@ -164,9 +166,9 @@ def editproblem(problem_id):
         new_flag = data[0]["flag"]
         #new_flag_hint = data[0]["flag_hint"]
 
-    new_description = new_description.replace('\r', '')
-    if not new_hint:
-        new_hint = ""
+    new_description_md = new_description_md.replace('\r', '')
+    if not new_hint_md:
+        new_hint_md = ""
 
     db.execute(("UPDATE problems SET name=:name, category=:category, point_value=:pv, "
                 "flag=:flag, flag_hint=:fhint, instanced=:inst WHERE id=:problem_id"),
@@ -178,8 +180,10 @@ def editproblem(problem_id):
          "(SELECT user_id FROM problem_solved WHERE problem_id=:pid)"),
         dpv=new_points - data[0]["point_value"], pid=problem_id
     )
-    write_file('metadata/problems/' + problem_id + '/description.md', new_description)
-    write_file('metadata/problems/' + problem_id + '/hints.md', new_hint)
+    write_file('metadata/problems/' + problem_id + '/description.md', new_description_md)
+    write_file('metadata/problems/' + problem_id + '/hints.md', new_hint_md)
+    write_file('metadata/problems/' + problem_id + '/description.md', new_description_html)
+    write_file('metadata/problems/' + problem_id + '/hints.md', new_hint_html)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) updated problem "
                  f"{problem_id}"), extra={"section": "problem"})

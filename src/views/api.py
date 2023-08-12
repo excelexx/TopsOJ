@@ -36,14 +36,18 @@ def problem():
     if len(data) == 0 or (data[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"], api_get_perms())):
         return json_fail("Problem not found", 404)
 
-    description = read_file(f"metadata/problems/{problem_id}/description.md")
-    hints = read_file(f"metadata/problems/{problem_id}/hints.md")
+    hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")
+    hints_html = read_file(f"metadata/problems/{problem_id}/hints.html")
     editorial_md = read_file(f"metadata/problems/{problem_id}/editorial.md")
     editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html")
+    description_md = read_file(f"metadata/problems/{problem_id}/description.md")
+    description_html = read_file(f"metadata/problems/{problem_id}/description.html")
 
     returns = {
-        "description": description,
-        "hints": hints,
+        "description_md": description_md,
+        "description_html": description_html,
+        "hints_md": hints_md,
+        "hints_html": hints_html,
         "editorial_md": editorial_md,
         "editorial_html": editorial_html,
         "flag_hint": data[0]["flag_hint"],

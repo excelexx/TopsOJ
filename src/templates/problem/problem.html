@@ -197,16 +197,12 @@
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;
-        } md2html_hidden(b["data"]["description"]).then((res_html) => {
-            document.getElementById("problem-description").innerHTML = res_html;
-            renderLatex();
-        }).catch((e) => {console.error(e)});
-        if (b["data"]["hints"] != "") {
+        } document.getElementById("problem-description").innerHTML = b["data"]["description_html"];
+        renderLatex();
+        if (b["data"]["hints_html"] != "") {
             document.getElementById("hint-container").style.display = "block";
-            md2html_hidden(b["data"]["hints"]).then((res_html) => {
-                hints.innerHTML = res_html;
-                renderLatex();
-            }).catch((e) => {console.error(e)});
+            hints.innerHTML = b["data"]["hints_html"];
+            renderLatex();
         }
     });
     document.getElementById("togglehint").addEventListener("click", function() {

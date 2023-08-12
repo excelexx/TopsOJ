@@ -31,7 +31,8 @@
             <div id="description_html"></div>
         </div>
     </div> <hr>
-    <input type="hidden" id="md_inp_desc" name="description">
+    <input type="hidden" id="md_inp_desc" name="description_md">
+    <input type="hidden" id="html_inp_desc" name="description_html">
 
     <button class="btn btn-secondary fw-bold" id="open_hint" type="button">Open Markdown Editor</button>
     <div class="row" id="hint" style="margin-top: 7px;">
@@ -44,7 +45,8 @@
             <div id="hint_html" class="md-preview"></div>
         </div>
     </div> <hr>
-    <input type="hidden" id="md_inp_hint" name="hints">
+    <input type="hidden" id="md_inp_hint" name="hints_md">
+    <input type="hidden" id="html_inp_hint" name="hints_html">
 
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -58,7 +60,7 @@
 
     <div style="position: relative;">
         <div class="form-floating">
-            <input class="form-control mb-3" id="ans" name="flag" placeholder="New Flag (optional)">
+            <input class="form-control mb-3" id="ans" name="answer" placeholder="New Flag (optional)">
             <label for="flag">New Answer (optional)</label>
         </div>
         <div style="position: absolute; right: 0; top: 0; width: initial;" class="form-control">
@@ -94,28 +96,29 @@
     const html_description = document.querySelector("#description_html");
     var desc_opened = false;
     !async function() {
-        const description_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
+        const md_desc_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
-            } return b["data"]["description"];
+            } return b["data"]["description_md"];
         }).catch(e => { console.error(e); });
-        if (description_data === "") {
+        if (md_desc_data === "") {
             md_raw_description.innerText = "The markdown for the description goes here...";
             html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
-            md_raw_description.innerText = description_data;
+            md_raw_description.innerText = md_desc_data;
             html_description.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
         } document.querySelector("#open_description").addEventListener("click", function() {
-            let md_desc_data = description_data;
-            if (desc_opened) md_desc_data = md_raw_description.innerText;
-            md2html_interactive(md_desc_data).then((result) => {
+            let inp_desc_data = md_desc_data;
+            if (desc_opened) inp_desc_data = md_raw_description.innerText;
+            md2html_interactive(inp_desc_data).then((result) => {
                 md_raw_description.innerText = result.md;
                 html_description.innerHTML = result.html;
                 renderLatex();
-                document.querySelector("#md_inp_desc").value = md_raw_description.innerText;
-                desc_opened = true;
+                document.querySelector("#md_inp_desc").value = result.md;
+                document.querySelector("#html_inp_desc").value = result.html;
+                if (!desc_opened) desc_opened = true;
             }).catch((e) => { console.error(e); });
         });
     } ();
@@ -124,28 +127,29 @@
     const html_hint = document.querySelector("#hint_html");
     var hint_opened = false;
     !async function() {
-        const hint_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
+        const md_hint_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
-            } return b["data"]["hints"];
+            } return b["data"]["hints_md"];
         }).catch(e => { console.error(e); });
-        if (hint_data === "") {
+        if (md_hint_data === "") {
             md_raw_hint.innerText = "The markdown for the hint goes here...";
             html_hint.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
-            md_raw_hint.innerText = hint_data;
+            md_raw_hint.innerText = md_hint_data;
             html_hint.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
         } document.querySelector("#open_hint").addEventListener("click", function() {
-            let md_hint_data = hint_data;
-            if (hint_opened) md_hint_data = md_raw_hint.innerText;
-            md2html_interactive(md_hint_data).then((result) => {
+            let inp_hint_data = md_hint_data;
+            if (hint_opened) inp_hint_data = md_raw_hint.innerText;
+            md2html_interactive(inp_hint_data).then((result) => {
                 md_raw_hint.innerText = result.md;
                 html_hint.innerHTML = result.html;
                 renderLatex();
-                document.querySelector("#md_inp_hint").value = md_raw_hint.innerText;
-                hint_opened = true;
+                document.querySelector("#md_inp_hint").value = result.md;
+                document.querySelector("#html_inp_hint").value = result.html;
+                if (!hint_opened) hint_opened = true;
             }).catch((e) => { console.error(e); });            
         });
     } ();

@@ -53,7 +53,7 @@
                 renderLatex();
                 document.querySelector("#md_inp").value = result.md;
                 document.querySelector("#html_inp").value = result.html
-                opened = true;
+                if (!opened) opened = true;
             }).catch((e) => { console.error(e); });
         });
     } ();
