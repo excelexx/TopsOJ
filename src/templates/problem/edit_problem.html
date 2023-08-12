@@ -98,12 +98,20 @@
                 return;
             } return b["data"]["description_md"];
         }).catch(e => { console.error(e); });
+        const html_desc_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
+        .then(b => JSON.parse(b)).then(b => {
+            if (b['status'] !== "success") {
+                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                return;
+            } return b["data"]["description_html"];
+        }).catch(e => { console.error(e); });
         if (md_desc_data === "") {
             md_raw_description.innerText = "The markdown for the description goes here...";
             html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
             md_raw_description.innerText = md_desc_data;
-            html_description.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
+            html_description.innerHTML = html_desc_data;
+            renderLatex();
         } document.querySelector("#open_description").addEventListener("click", function() {
             let inp_desc_data = md_desc_data;
             if (desc_opened) inp_desc_data = md_raw_description.innerText;
@@ -129,12 +137,20 @@
                 return;
             } return b["data"]["hints_md"];
         }).catch(e => { console.error(e); });
+        const html_hint_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
+        .then(b => JSON.parse(b)).then(b => {
+            if (b['status'] !== "success") {
+                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                return;
+            } return b["data"]["hints_html"];
+        }).catch(e => { console.error(e); });
         if (md_hint_data === "") {
             md_raw_hint.innerText = "The markdown for the hint goes here...";
             html_hint.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
             md_raw_hint.innerText = md_hint_data;
-            html_hint.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
+            html_hint.innerHTML = html_hint_data;
+            renderLatex();
         } document.querySelector("#open_hint").addEventListener("click", function() {
             let inp_hint_data = md_hint_data;
             if (hint_opened) inp_hint_data = md_raw_hint.innerText;

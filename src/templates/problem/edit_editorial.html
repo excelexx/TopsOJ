@@ -38,12 +38,20 @@
                 return;
             } return b["data"]["editorial_md"];
         }).catch(e => { console.error(e); });
+        const html_data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
+        .then(b => JSON.parse(b)).then(b => {
+            if (b['status'] !== "success") {
+                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                return;
+            } return b["data"]["editorial_html"];
+        }).catch(e => { console.error(e); });
         if (md_data === "") {
             md_raw.innerText = "Raw markdown goes here...";
             res_html.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {
             md_raw.innerText = md_data;
-            res_html.innerHTML = "<p>Rendered HTML will appear here after opening the editor.</p>";
+            res_html.innerHTML = html_data;
+            renderLatex();
         } document.querySelector("#open").addEventListener("click", function() {
             let inp_data = md_data;
             if (opened) inp_data = md_raw.innerText;

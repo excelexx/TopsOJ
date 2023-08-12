@@ -133,7 +133,7 @@ def editproblem(problem_id):
     new_instanced = bool(request.form.get("instanced"))
 
     if not new_name or not new_description_md or not new_category or not new_points:
-        flash('You have not entered all required fields.', 'danger')
+        flash('You have not entered all required fields. To submit the hints or the description, you must open the markdown editor at least once.', 'danger')
         return render_template('problem/edit_problem.html', data=data[0]), 400
 
     if new_flag:
@@ -182,8 +182,8 @@ def editproblem(problem_id):
     )
     write_file('metadata/problems/' + problem_id + '/description.md', new_description_md)
     write_file('metadata/problems/' + problem_id + '/hints.md', new_hint_md)
-    write_file('metadata/problems/' + problem_id + '/description.md', new_description_html)
-    write_file('metadata/problems/' + problem_id + '/hints.md', new_hint_html)
+    write_file('metadata/problems/' + problem_id + '/description.html', new_description_html)
+    write_file('metadata/problems/' + problem_id + '/hints.html', new_hint_html)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) updated problem "
                  f"{problem_id}"), extra={"section": "problem"})
@@ -209,14 +209,14 @@ def problem_editeditorial(problem_id):
     # Reached via POST
 
     new_editorial_md = request.form.get("editorial_md")
-    if not new_editorial_md:
-        new_editorial_md = ""
     new_editorial_md = new_editorial_md.replace('\r', '')
 
     new_editorial_html = request.form.get("editorial_html")
-    if not new_editorial_html:
-        new_editorial_html = ""
     new_editorial_html = new_editorial_html.replace('\r', '')
+    
+    if not new_editorial_md or not new_editorial_html:
+        flash('You have not entered all required fields. To submit the editorial, you must open the markdown editor at least once.', 'danger')
+        return render_template('problem/edit_editorial.html', data=data[0]), 400
 
     write_file('metadata/problems/' + problem_id + '/editorial.md', new_editorial_md)
     write_file('metadata/problems/' + problem_id + '/editorial.html', new_editorial_html)
