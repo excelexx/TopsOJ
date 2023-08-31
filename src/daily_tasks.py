@@ -13,8 +13,8 @@ if os.path.exists('metadata'):
     # remove older folder
     try:
         shutil.rmtree('backups/metadata/')
-    except Exception:
-        pass
+    except Exception as e:
+        print(e)
     shutil.copytree('metadata/', 'backups/metadata/')
 
 # rotate logs
