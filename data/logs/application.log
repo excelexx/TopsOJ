@@ -2090,3 +2090,24 @@ Traceback (most recent call last):
     returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
             ~~~~~~~~~~^~~~~~
 TypeError: unsupported operand type(s) for +: 'int' and 'str'
+2023-09-04 14:52:37,444 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 291, in _announcement
+    returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
+            ~~~~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
