@@ -2111,3 +2111,5 @@ Traceback (most recent call last):
     returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
             ~~~~~~~~~~^~~~~~
 TypeError: unsupported operand type(s) for +: 'int' and 'str'
+[CTFOJ] [problem] [INFO] [2023-09-04 15:06:00,225] User #1 (admin) updated problem test
+[CTFOJ] [problem] [INFO] [2023-09-04 15:13:40,260] User #1 (admin) updated problem test
