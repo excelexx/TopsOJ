@@ -1,0 +1,106 @@
+[CTFOJ] [auth] [INFO] [2023-07-28 14:14:47,967] User #2 (fireheartjerry) tried to login but has not comfirmed their account
+[CTFOJ] [auth] [INFO] [2023-07-28 14:14:55,324] User #2 (fireheartjerry) initiated a password reset from IP 99.228.220.108
+2023-07-28 14:14:55,464 ERROR application MainThread : Exception on /forgotpassword [POST]
+Traceback (most recent call last):
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 533, in forgotpassword
+    send_email('CTFOJ Password Reset',
+  File "/root/TopsOJ/src/helpers.py", line 177, in send_email
+    mail.send(message)
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask_mail.py", line 491, in send
+    with self.connect() as connection:
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask_mail.py", line 144, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask_mail.py", line 165, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "/usr/lib/python3.11/smtplib.py", line 750, in login
+    raise last_exception
+  File "/usr/lib/python3.11/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials f9-20020a0caa89000000b0063c7037f85fsm1266773qvb.73 - gsmtp')
+[CTFOJ] [auth] [INFO] [2023-07-28 14:16:43,412] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-28 14:17:18,224] User #2 (fireheartjerry)'s password reset by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-07-28 14:17:31,805] User #2 (fireheartjerry) tried to login but has not comfirmed their account
+2023-07-28 14:17:40,925 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[CTFOJ] [auth] [INFO] [2023-07-28 14:17:50,927] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-28 20:50:29,193] User #1 (admin) initiated a password reset from IP 99.228.220.108
+2023-07-28 20:50:29,365 ERROR application MainThread : Exception on /forgotpassword [POST]
+Traceback (most recent call last):
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 533, in forgotpassword
+    send_email('CTFOJ Password Reset',
+  File "/root/TopsOJ/src/helpers.py", line 177, in send_email
+    mail.send(message)
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask_mail.py", line 491, in send
+    with self.connect() as connection:
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask_mail.py", line 144, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/.venv/lib/python3.11/site-packages/flask_mail.py", line 165, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "/usr/lib/python3.11/smtplib.py", line 750, in login
+    raise last_exception
+  File "/usr/lib/python3.11/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials cx14-20020a05620a51ce00b00767f6391ccesm1370119qkb.135 - gsmtp')
+2023-07-28 23:31:48,842 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-07-28 23:31:48,843 WARNING root MainThread : {'=?utf-8?q?sender_name?= <sender email>': (553, b'5.1.3 The recipient address <sender email> is not a valid RFC-5321 address.\n5.1.3 Learn more at\n5.1.3  https://support.google.com/mail/answer/6596 s12-20020ac8758c000000b004009f6e7e7csm1518615qtq.31 - gsmtp')}
+2023-07-28 23:31:48,843 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-07-29 00:54:38,507] User #1 (admin) initiated a password reset from IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 00:56:49,533] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 00:57:01,866] Permissions changed for user #2 (fireheartjerry). Granted [], revoked []. Performed by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-07-29 00:57:11,056] User #2 (fireheartjerry)'s password reset by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-07-29 00:57:20,697] User #2 (fireheartjerry) tried to login but has not comfirmed their account
+[CTFOJ] [auth] [INFO] [2023-07-29 00:58:29,107] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 00:59:03,617] User ZHZHL (lilyzhanca@gmail.com) has initiated a registration request on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 01:00:17,853] User #5 (ZHZHL) has successfully registered on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 01:01:04,795] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 01:01:15,343] User #5 (ZHZHL) banned by user #1 (admin)
+2023-07-29 01:02:06,914 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[CTFOJ] [auth] [INFO] [2023-07-29 01:02:17,113] User #5 (ZHZHL) unbanned by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-07-29 01:04:20,499] User #2 (fireheartjerry) initiated a password reset from IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 01:05:33,741] Incorrect login attempt from IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 01:05:40,404] Incorrect login attempt from IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 01:05:50,317] User #2 completed a password reset from IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 01:05:57,020] User #2 (fireheartjerry) tried to login but has not comfirmed their account
+[CTFOJ] [auth] [INFO] [2023-07-29 01:08:01,784] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [announcement] [INFO] [2023-07-29 01:08:21,784] User #1 (admin) updated the homepage 
+[CTFOJ] [auth] [INFO] [2023-07-29 15:33:45,940] Permissions changed for user #1 (admin). Granted ['ADMIN', 'PROBLEM_MANAGER'], revoked []. Performed by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-07-29 15:34:44,118] Permissions changed for user #1 (admin). Granted [], revoked []. Performed by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-07-29 15:35:46,457] User fireheartjerry (biteacookie9@gmail.com) has initiated a registration request on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 15:36:35,688] User #2 (fireheartjerry) has successfully registered on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 15:37:18,254] User #1 (admin) logged in on IP 99.228.220.108
+2023-07-29 15:38:07,216 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-07-29 15:38:07,216 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-07-29 17:58:30,673] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 17:58:38,793] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-07-29 17:58:47,191] Permissions changed for user #2 (fireheartjerry). Granted ['SUPERADMIN', 'ADMIN', 'PROBLEM_MANAGER'], revoked []. Performed by user #1 (admin)

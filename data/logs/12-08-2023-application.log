@@ -1,0 +1,222 @@
+[2023-08-12 02:27:34 +0000] [216069] [INFO] Worker exiting (pid: 216069)
+[2023-08-12 02:27:34 +0000] [216066] [INFO] Handling signal: term
+[2023-08-12 02:27:34 +0000] [216071] [INFO] Worker exiting (pid: 216071)
+[2023-08-12 02:27:34 +0000] [216070] [INFO] Worker exiting (pid: 216070)
+[2023-08-12 02:27:34 +0000] [216066] [ERROR] Worker (pid:216069) was sent SIGTERM!
+[2023-08-12 02:27:34 +0000] [216066] [INFO] Shutting down: Master
+[2023-08-12 02:27:34 +0000] [217303] [INFO] Starting gunicorn 21.2.0
+[2023-08-12 02:27:34 +0000] [217303] [INFO] Listening at: unix:/topsoj.sock (217303)
+[2023-08-12 02:27:34 +0000] [217303] [INFO] Using worker: sync
+[2023-08-12 02:27:34 +0000] [217306] [INFO] Booting worker with pid: 217306
+[2023-08-12 02:27:34 +0000] [217307] [INFO] Booting worker with pid: 217307
+[2023-08-12 02:27:34 +0000] [217308] [INFO] Booting worker with pid: 217308
+2023-08-12 02:27:35,789 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 02:27:35,790 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials oo17-20020a05620a531100b007592f2016f4sm1567262qkn.110 - gsmtp')
+2023-08-12 02:27:35,790 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 02:27:35,794 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 02:27:35,795 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials h19-20020a05620a10b300b007682af2c8aasm1571649qkk.126 - gsmtp')
+2023-08-12 02:27:35,795 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 02:27:35,860 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 02:27:35,861 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials n15-20020a0c9d4f000000b006418daf9ac5sm934033qvf.132 - gsmtp')
+2023-08-12 02:27:35,861 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [problem] [INFO] [2023-08-12 02:31:36,201] User #2 (fireheartjerry) created problem test
+2023-08-12 02:31:36,507 ERROR application MainThread : Exception on /api/problem [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 83, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 42, in problem
+    editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/problems/test/editorial.html'
+[2023-08-12 02:34:03 +0000] [217303] [INFO] Handling signal: term
+[2023-08-12 02:34:03 +0000] [217306] [INFO] Worker exiting (pid: 217306)
+[2023-08-12 02:34:03 +0000] [217308] [INFO] Worker exiting (pid: 217308)
+[2023-08-12 02:34:03 +0000] [217307] [INFO] Worker exiting (pid: 217307)
+[2023-08-12 02:34:03 +0000] [217303] [INFO] Shutting down: Master
+[2023-08-12 02:34:03 +0000] [217587] [INFO] Starting gunicorn 21.2.0
+[2023-08-12 02:34:03 +0000] [217587] [INFO] Listening at: unix:/topsoj.sock (217587)
+[2023-08-12 02:34:03 +0000] [217587] [INFO] Using worker: sync
+[2023-08-12 02:34:03 +0000] [217590] [INFO] Booting worker with pid: 217590
+[2023-08-12 02:34:03 +0000] [217591] [INFO] Booting worker with pid: 217591
+[2023-08-12 02:34:04 +0000] [217592] [INFO] Booting worker with pid: 217592
+2023-08-12 02:34:05,175 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 02:34:05,175 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials l1-20020a0cac01000000b0063cfc393c0csm1677766qvb.86 - gsmtp')
+2023-08-12 02:34:05,175 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 02:34:05,187 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 02:34:05,187 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials g10-20020a0ce4ca000000b0063d412a6154sm1650893qvm.133 - gsmtp')
+2023-08-12 02:34:05,188 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 02:34:05,198 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 02:34:05,199 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials s7-20020a0cdc07000000b0063d152e5d9asm1641777qvk.120 - gsmtp')
+2023-08-12 02:34:05,199 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-08-12 02:35:05 +0000] [217587] [INFO] Handling signal: term
+[2023-08-12 02:35:05 +0000] [217590] [INFO] Worker exiting (pid: 217590)
+[2023-08-12 02:35:05 +0000] [217592] [INFO] Worker exiting (pid: 217592)
+[2023-08-12 02:35:05 +0000] [217591] [INFO] Worker exiting (pid: 217591)
+[2023-08-12 02:35:05 +0000] [217587] [INFO] Shutting down: Master
+[2023-08-12 02:35:05 +0000] [217660] [INFO] Starting gunicorn 21.2.0
+[2023-08-12 02:35:05 +0000] [217660] [INFO] Listening at: unix:/topsoj.sock (217660)
+[2023-08-12 02:35:05 +0000] [217660] [INFO] Using worker: sync
+[2023-08-12 02:35:05 +0000] [217662] [INFO] Booting worker with pid: 217662
+[2023-08-12 02:35:05 +0000] [217663] [INFO] Booting worker with pid: 217663
+[2023-08-12 02:35:05 +0000] [217664] [INFO] Booting worker with pid: 217664
+2023-08-12 02:35:06,768 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 02:35:06,769 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials s23-20020ac85297000000b003ff654694b6sm1578511qtn.46 - gsmtp')
+2023-08-12 02:35:06,769 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 02:35:06,844 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 02:35:06,845 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials p2-20020ac84602000000b004052f71f79bsm1578411qtn.74 - gsmtp')
+2023-08-12 02:35:06,845 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 02:35:06,850 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 02:35:06,850 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials o12-20020a05620a130c00b00767d2870e39sm1579914qkj.41 - gsmtp')
+2023-08-12 02:35:06,850 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [problem] [INFO] [2023-08-12 02:35:43,786] User #2 (fireheartjerry) deleted problem test
+[CTFOJ] [problem] [INFO] [2023-08-12 02:36:59,423] User #2 (fireheartjerry) created problem e
+[CTFOJ] [problem] [INFO] [2023-08-12 02:37:46,597] User #2 (fireheartjerry) deleted problem e
+[CTFOJ] [problem] [INFO] [2023-08-12 02:37:59,443] User #2 (fireheartjerry) created problem e
+[CTFOJ] [problem] [INFO] [2023-08-12 02:38:05,602] User #2 (fireheartjerry) deleted problem e
+[2023-08-12 13:41:35 +0000] [217660] [INFO] Handling signal: term
+[2023-08-12 13:41:35 +0000] [217662] [INFO] Worker exiting (pid: 217662)
+[2023-08-12 13:41:35 +0000] [217663] [INFO] Worker exiting (pid: 217663)
+[2023-08-12 13:41:35 +0000] [217664] [INFO] Worker exiting (pid: 217664)
+[2023-08-12 13:41:35 +0000] [217660] [ERROR] Worker (pid:217662) was sent SIGTERM!
+[2023-08-12 13:41:35 +0000] [217660] [ERROR] Worker (pid:217663) was sent SIGTERM!
+[2023-08-12 13:41:35 +0000] [217660] [INFO] Shutting down: Master
+[2023-08-12 13:41:35 +0000] [233506] [INFO] Starting gunicorn 21.2.0
+[2023-08-12 13:41:35 +0000] [233506] [INFO] Listening at: unix:/topsoj.sock (233506)
+[2023-08-12 13:41:35 +0000] [233506] [INFO] Using worker: sync
+[2023-08-12 13:41:35 +0000] [233509] [INFO] Booting worker with pid: 233509
+[2023-08-12 13:41:35 +0000] [233510] [INFO] Booting worker with pid: 233510
+[2023-08-12 13:41:35 +0000] [233511] [INFO] Booting worker with pid: 233511
+2023-08-12 13:41:36,805 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 13:41:36,806 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials c1-20020ae9e201000000b0076ca9269de7sm1779849qkc.124 - gsmtp')
+2023-08-12 13:41:36,806 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 13:41:36,852 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 13:41:36,852 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials s7-20020a0cdc07000000b0063d152e5d9asm1949003qvk.120 - gsmtp')
+2023-08-12 13:41:36,852 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 13:41:36,951 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 13:41:36,951 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials t7-20020a0ce2c7000000b0063d585225e0sm1135776qvl.61 - gsmtp')
+2023-08-12 13:41:36,952 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [problem] [INFO] [2023-08-12 13:45:32,325] User #2 (fireheartjerry) updated problem helloworld
+[2023-08-12 13:49:24 +0000] [233509] [INFO] Worker exiting (pid: 233509)
+[2023-08-12 13:49:24 +0000] [233510] [INFO] Worker exiting (pid: 233510)
+[2023-08-12 13:49:24 +0000] [233506] [INFO] Handling signal: term
+[2023-08-12 13:49:24 +0000] [233511] [INFO] Worker exiting (pid: 233511)
+[2023-08-12 13:49:24 +0000] [233506] [ERROR] Worker (pid:233510) was sent SIGTERM!
+[2023-08-12 13:49:24 +0000] [233506] [ERROR] Worker (pid:233509) was sent SIGTERM!
+[2023-08-12 13:49:24 +0000] [233506] [INFO] Shutting down: Master
+[2023-08-12 13:49:25 +0000] [233973] [INFO] Starting gunicorn 21.2.0
+[2023-08-12 13:49:25 +0000] [233973] [INFO] Listening at: unix:/topsoj.sock (233973)
+[2023-08-12 13:49:25 +0000] [233973] [INFO] Using worker: sync
+[2023-08-12 13:49:25 +0000] [233976] [INFO] Booting worker with pid: 233976
+[2023-08-12 13:49:25 +0000] [233977] [INFO] Booting worker with pid: 233977
+[2023-08-12 13:49:25 +0000] [233978] [INFO] Booting worker with pid: 233978
+2023-08-12 13:49:26,244 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 13:49:26,244 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials n13-20020a0cdc8d000000b006300e92ea02sm1968195qvk.121 - gsmtp')
+2023-08-12 13:49:26,244 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 13:49:26,423 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 13:49:26,423 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials p2-20020ac84602000000b004052f71f79bsm1850724qtn.74 - gsmtp')
+2023-08-12 13:49:26,423 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 13:49:26,424 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 13:49:26,424 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials h13-20020a0cab0d000000b0063d67548802sm1981541qvb.137 - gsmtp')
+2023-08-12 13:49:26,425 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [problem] [INFO] [2023-08-12 13:50:20,304] User #2 (fireheartjerry) updated the editorial for problem helloworld
+[CTFOJ] [problem] [INFO] [2023-08-12 13:57:09,527] User #2 (fireheartjerry) updated the editorial for problem helloworld
+[2023-08-12 13:57:29 +0000] [233973] [INFO] Handling signal: term
+[2023-08-12 13:57:29 +0000] [233976] [INFO] Worker exiting (pid: 233976)
+[2023-08-12 13:57:29 +0000] [233978] [INFO] Worker exiting (pid: 233978)
+[2023-08-12 13:57:29 +0000] [233977] [INFO] Worker exiting (pid: 233977)
+[2023-08-12 13:57:29 +0000] [233973] [INFO] Shutting down: Master
+[2023-08-12 13:57:30 +0000] [234496] [INFO] Starting gunicorn 21.2.0
+[2023-08-12 13:57:30 +0000] [234496] [INFO] Listening at: unix:/topsoj.sock (234496)
+[2023-08-12 13:57:30 +0000] [234496] [INFO] Using worker: sync
+[2023-08-12 13:57:30 +0000] [234499] [INFO] Booting worker with pid: 234499
+[2023-08-12 13:57:30 +0000] [234500] [INFO] Booting worker with pid: 234500
+[2023-08-12 13:57:30 +0000] [234501] [INFO] Booting worker with pid: 234501
+2023-08-12 13:57:31,456 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 13:57:31,456 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials h3-20020a37c443000000b0076825e43d98sm1780070qkm.125 - gsmtp')
+2023-08-12 13:57:31,456 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 13:57:31,564 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 13:57:31,565 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials q11-20020ae9e40b000000b0076c9e981b6bsm1774348qkc.57 - gsmtp')
+2023-08-12 13:57:31,565 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 13:57:31,713 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 13:57:31,713 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials i16-20020a0cf490000000b0063d0b792469sm1984869qvm.136 - gsmtp')
+2023-08-12 13:57:31,713 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-08-12 14:32:37 +0000] [234496] [INFO] Handling signal: term
+[2023-08-12 14:32:37 +0000] [234499] [INFO] Worker exiting (pid: 234499)
+[2023-08-12 14:32:37 +0000] [234501] [INFO] Worker exiting (pid: 234501)
+[2023-08-12 14:32:37 +0000] [234500] [INFO] Worker exiting (pid: 234500)
+[2023-08-12 14:32:37 +0000] [234496] [ERROR] Worker (pid:234501) was sent SIGTERM!
+[2023-08-12 14:32:37 +0000] [234496] [INFO] Shutting down: Master
+[2023-08-12 14:32:37 +0000] [235776] [INFO] Starting gunicorn 21.2.0
+[2023-08-12 14:32:37 +0000] [235776] [INFO] Listening at: unix:/topsoj.sock (235776)
+[2023-08-12 14:32:37 +0000] [235776] [INFO] Using worker: sync
+[2023-08-12 14:32:37 +0000] [235779] [INFO] Booting worker with pid: 235779
+[2023-08-12 14:32:37 +0000] [235780] [INFO] Booting worker with pid: 235780
+[2023-08-12 14:32:37 +0000] [235781] [INFO] Booting worker with pid: 235781
+2023-08-12 14:32:38,783 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 14:32:38,784 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials k7-20020ac80747000000b0040378535dccsm1850928qth.43 - gsmtp')
+2023-08-12 14:32:38,785 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 14:32:38,862 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 14:32:38,862 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials c23-20020a0ca9d7000000b0063007ccaf42sm2017530qvb.57 - gsmtp')
+2023-08-12 14:32:38,862 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 14:32:39,361 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 14:32:39,361 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials y22-20020a37e316000000b00767dcf6f4adsm1788781qki.51 - gsmtp')
+2023-08-12 14:32:39,361 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 14:32:45,075 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 291, in _announcement
+    returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
+            ~~~~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+[2023-08-12 14:33:23 +0000] [235776] [INFO] Handling signal: term
+[2023-08-12 14:33:23 +0000] [235779] [INFO] Worker exiting (pid: 235779)
+[2023-08-12 14:33:23 +0000] [235781] [INFO] Worker exiting (pid: 235781)
+[2023-08-12 14:33:23 +0000] [235780] [INFO] Worker exiting (pid: 235780)
+[2023-08-12 14:33:23 +0000] [235776] [INFO] Shutting down: Master
+[2023-08-12 14:33:23 +0000] [235880] [INFO] Starting gunicorn 21.2.0
+[2023-08-12 14:33:23 +0000] [235880] [INFO] Listening at: unix:/topsoj.sock (235880)
+[2023-08-12 14:33:23 +0000] [235880] [INFO] Using worker: sync
+[2023-08-12 14:33:23 +0000] [235883] [INFO] Booting worker with pid: 235883
+[2023-08-12 14:33:23 +0000] [235884] [INFO] Booting worker with pid: 235884
+[2023-08-12 14:33:23 +0000] [235885] [INFO] Booting worker with pid: 235885
+2023-08-12 14:33:24,968 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 14:33:24,968 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials f7-20020a0cf3c7000000b00632209f7157sm1952665qvm.143 - gsmtp')
+2023-08-12 14:33:24,972 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 14:33:24,985 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 14:33:24,986 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials c5-20020a05620a134500b0076c89639526sm1805111qkl.93 - gsmtp')
+2023-08-12 14:33:24,986 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-08-12 14:33:25,100 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-08-12 14:33:25,101 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials o13-20020ae9f50d000000b00767cd764ecfsm1817132qkg.33 - gsmtp')
+2023-08-12 14:33:25,101 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [problem] [INFO] [2023-08-12 14:34:25,735] User #2 (fireheartjerry) updated the editorial for problem helloworld
+[CTFOJ] [problem] [INFO] [2023-08-12 14:34:42,235] User #2 (fireheartjerry) updated the editorial for problem helloworld
