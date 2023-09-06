@@ -3045,3 +3045,153 @@ Traceback (most recent call last):
   File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
     raise e
 RuntimeError: attempt to write a readonly database
+2023-09-06 20:32:59,733 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 291, in _announcement
+    returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
+            ~~~~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+2023-09-06 20:36:35,114 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 291, in _announcement
+    returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
+            ~~~~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+2023-09-06 20:36:39,710 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 291, in _announcement
+    returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
+            ~~~~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+[CTFOJ] [announcement] [INFO] [2023-09-06 20:37:26,219] User #1 (admin) created announcement 3
+2023-09-06 20:37:26,445 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 291, in _announcement
+    returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
+            ~~~~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+2023-09-06 20:41:42,728 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 291, in _announcement
+    returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
+            ~~~~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+2023-09-06 20:41:44,142 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 291, in _announcement
+    returns[item["id"]+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
+            ~~~~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+[2023-09-06 20:47:30 +0000] [235884] [INFO] Worker exiting (pid: 235884)
+[2023-09-06 20:47:30 +0000] [235883] [INFO] Worker exiting (pid: 235883)
+[2023-09-06 20:47:30 +0000] [235885] [INFO] Worker exiting (pid: 235885)
+[2023-09-06 20:47:30 +0000] [235880] [INFO] Handling signal: term
+[2023-09-06 20:47:30 +0000] [235880] [ERROR] Worker (pid:235885) was sent SIGTERM!
+[2023-09-06 20:47:30 +0000] [235880] [ERROR] Worker (pid:235884) was sent SIGTERM!
+[2023-09-06 20:47:30 +0000] [235880] [ERROR] Worker (pid:235883) was sent SIGTERM!
+[2023-09-06 20:47:30 +0000] [235880] [INFO] Shutting down: Master
+[2023-09-06 20:47:31 +0000] [512975] [INFO] Starting gunicorn 21.2.0
+[2023-09-06 20:47:31 +0000] [512975] [INFO] Listening at: unix:/topsoj.sock (512975)
+[2023-09-06 20:47:31 +0000] [512975] [INFO] Using worker: sync
+[2023-09-06 20:47:31 +0000] [512978] [INFO] Booting worker with pid: 512978
+[2023-09-06 20:47:31 +0000] [512979] [INFO] Booting worker with pid: 512979
+[2023-09-06 20:47:31 +0000] [512980] [INFO] Booting worker with pid: 512980
+2023-09-06 20:47:32,507 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 20:47:32,509 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials b19-20020a0cf053000000b0063d0159e1f6sm5656454qvl.109 - gsmtp')
+2023-09-06 20:47:32,509 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 20:47:32,513 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 20:47:32,513 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials d19-20020a0cdb13000000b0064f49d13fe3sm5740908qvk.95 - gsmtp')
+2023-09-06 20:47:32,513 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 20:47:32,583 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 20:47:32,583 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials k4-20020a0cf284000000b0065160a2c8f0sm5724055qvl.138 - gsmtp')
+2023-09-06 20:47:32,583 DEBUG root MainThread : Settings validation: Homepage file exists.
