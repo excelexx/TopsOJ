@@ -3195,3 +3195,23 @@ TypeError: unsupported operand type(s) for +: 'int' and 'str'
 2023-09-06 20:47:32,583 WARNING root MainThread : Settings validation: Email credentials invalid.
 2023-09-06 20:47:32,583 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials k4-20020a0cf284000000b0065160a2c8f0sm5724055qvl.138 - gsmtp')
 2023-09-06 20:47:32,583 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-09-06 20:49:34 +0000] [512979] [INFO] Worker exiting (pid: 512979)
+[2023-09-06 20:49:34 +0000] [512975] [INFO] Handling signal: term
+[2023-09-06 20:49:34 +0000] [512980] [INFO] Worker exiting (pid: 512980)
+[2023-09-06 20:49:34 +0000] [512978] [INFO] Worker exiting (pid: 512978)
+[2023-09-06 20:49:34 +0000] [512975] [INFO] Shutting down: Master
+[2023-09-06 20:49:34 +0000] [513343] [INFO] Starting gunicorn 21.2.0
+[2023-09-06 20:49:34 +0000] [513343] [INFO] Listening at: unix:/topsoj.sock (513343)
+[2023-09-06 20:49:34 +0000] [513343] [INFO] Using worker: sync
+[2023-09-06 20:49:34 +0000] [513346] [INFO] Booting worker with pid: 513346
+[2023-09-06 20:49:34 +0000] [513347] [INFO] Booting worker with pid: 513347
+[2023-09-06 20:49:35 +0000] [513348] [INFO] Booting worker with pid: 513348
+2023-09-06 20:49:36,003 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 20:49:36,003 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials z14-20020a0cda8e000000b0063cfe9adb2csm5714102qvj.108 - gsmtp')
+2023-09-06 20:49:36,004 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 20:49:36,010 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 20:49:36,011 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials n8-20020a0cdc88000000b0064f523836fdsm5761164qvk.123 - gsmtp')
+2023-09-06 20:49:36,011 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 20:49:36,241 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 20:49:36,241 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials s1-20020ae9f701000000b0076d25b11b62sm5252707qkg.38 - gsmtp')
+2023-09-06 20:49:36,241 DEBUG root MainThread : Settings validation: Homepage file exists.

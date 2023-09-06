@@ -50,14 +50,14 @@
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
-            } return b["data"]["description_md"];
+            } return b["data"][announcementId+"_md"];
         }).catch(e => { console.error(e); });
         const html_desc_data = await fetch("/api/announcements?id="+announcementId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
-            } return b["data"]["description_html"];
+            } return b["data"][announcementId+"_html"];
         }).catch(e => { console.error(e); });
         if (md_desc_data === "") {
             md_raw_description.innerText = "The markdown for the description goes here...";
