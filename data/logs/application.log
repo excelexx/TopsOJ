@@ -3215,3 +3215,1687 @@ TypeError: unsupported operand type(s) for +: 'int' and 'str'
 2023-09-06 20:49:36,241 WARNING root MainThread : Settings validation: Email credentials invalid.
 2023-09-06 20:49:36,241 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials s1-20020ae9f701000000b0076d25b11b62sm5252707qkg.38 - gsmtp')
 2023-09-06 20:49:36,241 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 20:52:31,066 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 292, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-06 20:55:22,304 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 292, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-06 20:55:22,451 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 292, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-06 20:55:40,056 ERROR application MainThread : Exception on /admin/editannouncement/2 [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/admin.py", line 280, in editannouncement
+    new_description = request.form.get("description").replace('\r', '')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+2023-09-06 20:56:01,234 ERROR application MainThread : Exception on /admin/editannouncement/3 [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/admin.py", line 280, in editannouncement
+    new_description = request.form.get("description").replace('\r', '')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+2023-09-06 20:58:19,841 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 292, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-06 20:58:29,076 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 292, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-06 20:58:38,113 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 292, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+[2023-09-06 21:04:23 +0000] [513343] [INFO] Handling signal: term
+[2023-09-06 21:04:23 +0000] [513346] [INFO] Worker exiting (pid: 513346)
+[2023-09-06 21:04:23 +0000] [513348] [INFO] Worker exiting (pid: 513348)
+[2023-09-06 21:04:23 +0000] [513347] [INFO] Worker exiting (pid: 513347)
+[2023-09-06 21:04:23 +0000] [513343] [ERROR] Worker (pid:513348) was sent SIGTERM!
+[2023-09-06 21:04:23 +0000] [513343] [ERROR] Worker (pid:513346) was sent SIGTERM!
+[2023-09-06 21:04:23 +0000] [513343] [INFO] Shutting down: Master
+[2023-09-06 21:04:23 +0000] [514835] [INFO] Starting gunicorn 21.2.0
+[2023-09-06 21:04:23 +0000] [514835] [INFO] Listening at: unix:/topsoj.sock (514835)
+[2023-09-06 21:04:23 +0000] [514835] [INFO] Using worker: sync
+[2023-09-06 21:04:23 +0000] [514838] [INFO] Booting worker with pid: 514838
+[2023-09-06 21:04:23 +0000] [514839] [INFO] Booting worker with pid: 514839
+[2023-09-06 21:04:24 +0000] [514840] [INFO] Booting worker with pid: 514840
+2023-09-06 21:04:25,244 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:04:25,244 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials 3-20020ac85643000000b0040f8ac751a5sm5545278qtt.96 - gsmtp')
+2023-09-06 21:04:25,244 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:04:25,328 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:04:25,329 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials u3-20020a0cb403000000b0064c71d67362sm5792104qve.118 - gsmtp')
+2023-09-06 21:04:25,329 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:04:25,411 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:04:25,411 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials l4-20020ac84cc4000000b0040c72cae9f9sm5559993qtv.93 - gsmtp')
+2023-09-06 21:04:25,411 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:04:26,052 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 139, in index
+    data = db.execute(
+           ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such table: fs
+2023-09-06 21:04:28,024 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 139, in index
+    data = db.execute(
+           ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such table: fs
+2023-09-06 21:04:29,230 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 139, in index
+    data = db.execute(
+           ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such table: fs
+[2023-09-06 21:05:55 +0000] [514835] [INFO] Handling signal: term
+[2023-09-06 21:05:55 +0000] [514838] [INFO] Worker exiting (pid: 514838)
+[2023-09-06 21:05:55 +0000] [514839] [INFO] Worker exiting (pid: 514839)
+[2023-09-06 21:05:55 +0000] [514840] [INFO] Worker exiting (pid: 514840)
+[2023-09-06 21:05:55 +0000] [514835] [ERROR] Worker (pid:514839) was sent SIGTERM!
+[2023-09-06 21:05:55 +0000] [514835] [INFO] Shutting down: Master
+[2023-09-06 21:05:55 +0000] [514931] [INFO] Starting gunicorn 21.2.0
+[2023-09-06 21:05:55 +0000] [514931] [INFO] Listening at: unix:/topsoj.sock (514931)
+[2023-09-06 21:05:55 +0000] [514931] [INFO] Using worker: sync
+[2023-09-06 21:05:55 +0000] [514935] [INFO] Booting worker with pid: 514935
+[2023-09-06 21:05:55 +0000] [514936] [INFO] Booting worker with pid: 514936
+[2023-09-06 21:05:55 +0000] [514937] [INFO] Booting worker with pid: 514937
+2023-09-06 21:05:57,078 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:05:57,078 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials h3-20020a05620a13e300b0076d9f2d4fabsm5242222qkl.15 - gsmtp')
+2023-09-06 21:05:57,078 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:05:57,161 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:05:57,162 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials 22-20020a05620a071600b0076c701c3e71sm5250465qkc.121 - gsmtp')
+2023-09-06 21:05:57,162 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:05:57,230 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 139, in index
+    data = db.execute(
+           ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such table: fs
+2023-09-06 21:05:57,245 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:05:57,245 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials g25-20020a0caad9000000b0064f778c8165sm5724009qvb.64 - gsmtp')
+2023-09-06 21:05:57,246 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:05:59,389 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 139, in index
+    data = db.execute(
+           ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such table: fs
+2023-09-06 21:06:00,072 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 139, in index
+    data = db.execute(
+           ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such table: fs
+2023-09-06 21:06:00,635 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 139, in index
+    data = db.execute(
+           ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such table: fs
+[2023-09-06 21:06:33 +0000] [514931] [INFO] Handling signal: term
+[2023-09-06 21:06:33 +0000] [514936] [INFO] Worker exiting (pid: 514936)
+[2023-09-06 21:06:33 +0000] [514935] [INFO] Worker exiting (pid: 514935)
+[2023-09-06 21:06:33 +0000] [514937] [INFO] Worker exiting (pid: 514937)
+[2023-09-06 21:06:33 +0000] [514931] [ERROR] Worker (pid:514935) was sent SIGTERM!
+[2023-09-06 21:06:33 +0000] [514931] [ERROR] Worker (pid:514937) was sent SIGTERM!
+[2023-09-06 21:06:33 +0000] [514931] [INFO] Shutting down: Master
+[2023-09-06 21:06:33 +0000] [515137] [INFO] Starting gunicorn 21.2.0
+[2023-09-06 21:06:33 +0000] [515137] [INFO] Listening at: unix:/topsoj.sock (515137)
+[2023-09-06 21:06:33 +0000] [515137] [INFO] Using worker: sync
+[2023-09-06 21:06:33 +0000] [515139] [INFO] Booting worker with pid: 515139
+[2023-09-06 21:06:33 +0000] [515140] [INFO] Booting worker with pid: 515140
+[2023-09-06 21:06:34 +0000] [515141] [INFO] Booting worker with pid: 515141
+2023-09-06 21:06:35,586 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:06:35,586 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:06:35,587 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials s29-20020a05620a031d00b007671cfe8a18sm5229513qkm.13 - gsmtp')
+2023-09-06 21:06:35,587 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:06:35,587 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials r5-20020a0ce285000000b0063c71b62239sm5779945qvl.42 - gsmtp')
+2023-09-06 21:06:35,588 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:06:35,676 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:06:35,677 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials ir11-20020a05622a6dcb00b0040f200feb4fsm5609386qtb.80 - gsmtp')
+2023-09-06 21:06:35,677 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:06:35,829 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 292, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+[2023-09-06 21:07:43 +0000] [515137] [INFO] Handling signal: term
+[2023-09-06 21:07:43 +0000] [515140] [INFO] Worker exiting (pid: 515140)
+[2023-09-06 21:07:43 +0000] [515139] [INFO] Worker exiting (pid: 515139)
+[2023-09-06 21:07:43 +0000] [515141] [INFO] Worker exiting (pid: 515141)
+[2023-09-06 21:07:43 +0000] [515137] [ERROR] Worker (pid:515139) was sent SIGTERM!
+[2023-09-06 21:07:43 +0000] [515137] [ERROR] Worker (pid:515141) was sent SIGTERM!
+[2023-09-06 21:07:43 +0000] [515137] [ERROR] Worker (pid:515140) was sent SIGTERM!
+[2023-09-06 21:07:43 +0000] [515137] [INFO] Shutting down: Master
+[2023-09-06 21:07:43 +0000] [515389] [INFO] Starting gunicorn 21.2.0
+[2023-09-06 21:07:43 +0000] [515389] [INFO] Listening at: unix:/topsoj.sock (515389)
+[2023-09-06 21:07:43 +0000] [515389] [INFO] Using worker: sync
+[2023-09-06 21:07:43 +0000] [515392] [INFO] Booting worker with pid: 515392
+[2023-09-06 21:07:43 +0000] [515393] [INFO] Booting worker with pid: 515393
+[2023-09-06 21:07:43 +0000] [515394] [INFO] Booting worker with pid: 515394
+2023-09-06 21:07:45,073 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:07:45,074 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials z8-20020ae9c108000000b0076f15f2918fsm5223809qki.63 - gsmtp')
+2023-09-06 21:07:45,074 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:07:45,143 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:07:45,144 WARNING root MainThread : Settings validation: Email credentials invalid.
+2023-09-06 21:07:45,144 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials a2-20020a05620a16c200b0076d08d5f93asm5236572qkn.60 - gsmtp')
+2023-09-06 21:07:45,144 WARNING root MainThread : (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials j6-20020a0c9cc6000000b0064f72cc5f4csm5814475qvf.11 - gsmtp')
+2023-09-06 21:07:45,144 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:07:45,144 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-06 21:07:45,275 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-07 00:01:47,385 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-07 00:03:00,219 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-07 00:03:24,116 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-07 00:10:07,418 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-07 00:10:40,976 ERROR application MainThread : Exception on /register [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 340, in register
+    send_email('CTFOJ Account Confirmation',
+  File "/root/TopsOJ/src/helpers.py", line 177, in send_email
+    mail.send(message)
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 491, in send
+    with self.connect() as connection:
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 144, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 165, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "/usr/lib/python3.11/smtplib.py", line 750, in login
+    raise last_exception
+  File "/usr/lib/python3.11/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials pc26-20020a05620a841a00b0076c707f3bafsm5327232qkn.94 - gsmtp')
+2023-09-07 00:11:06,181 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-07 00:13:05,698 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+[CTFOJ] [auth] [INFO] [2023-09-07 00:13:51,227] User #6 (lizzybear) tried to login but has not comfirmed their account
+2023-09-07 00:14:45,942 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-07 00:15:11,559 ERROR application MainThread : Exception on /register [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 340, in register
+    send_email('CTFOJ Account Confirmation',
+  File "/root/TopsOJ/src/helpers.py", line 177, in send_email
+    mail.send(message)
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 491, in send
+    with self.connect() as connection:
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 144, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 165, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "/usr/lib/python3.11/smtplib.py", line 750, in login
+    raise last_exception
+  File "/usr/lib/python3.11/smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials q4-20020ac87344000000b004108ce94882sm5699431qtp.83 - gsmtp')
+[CTFOJ] [auth] [INFO] [2023-09-07 00:16:14,863] User #4 (Retix) logged in on IP 142.198.215.150
+2023-09-07 00:16:14,942 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+[CTFOJ] [problem] [INFO] [2023-09-07 00:16:39,708] User #4 (Retix) updated problem test
+2023-09-07 00:17:11,879 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-07 21:29:03,171 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+[2023-09-09 12:50:12 +0000] [515389] [INFO] Handling signal: term
+[2023-09-09 12:50:12 +0000] [515392] [INFO] Worker exiting (pid: 515392)
+[2023-09-09 12:50:12 +0000] [515393] [INFO] Worker exiting (pid: 515393)
+[2023-09-09 12:50:12 +0000] [515394] [INFO] Worker exiting (pid: 515394)
+[2023-09-09 12:50:13 +0000] [515389] [INFO] Shutting down: Master
+[2023-09-09 12:50:13 +0000] [527354] [INFO] Starting gunicorn 21.2.0
+[2023-09-09 12:50:13 +0000] [527354] [INFO] Listening at: unix:/topsoj.sock (527354)
+[2023-09-09 12:50:13 +0000] [527354] [INFO] Using worker: sync
+[2023-09-09 12:50:13 +0000] [527356] [INFO] Booting worker with pid: 527356
+[2023-09-09 12:50:13 +0000] [527357] [INFO] Booting worker with pid: 527357
+[2023-09-09 12:50:14 +0000] [527358] [INFO] Booting worker with pid: 527358
+2023-09-09 12:50:15,564 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-09 12:50:15,565 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-09 12:50:15,830 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-09 12:50:15,830 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-09 12:50:16,676 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-09 12:50:16,676 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-09 12:50:22,090 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 17:55:05,298 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 17:55:14,153 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 17:55:21,151 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 17:55:28,691 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 17:55:32,608 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 17:55:33,994 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 17:55:55,321 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 17:56:13,472 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 23:33:42,081 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-09 23:33:46,350 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+[CTFOJ] [auth] [INFO] [2023-09-09 23:34:23,316] User AAAA (shatteredstudious@gmail.com) has initiated a registration request on IP 142.198.215.150
+[CTFOJ] [auth] [INFO] [2023-09-10 02:28:12,568] User #4 (Retix) logged in on IP 142.198.215.150
+2023-09-10 02:28:12,665 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 02:57:44,593 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:07:21,786 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:07:24,318 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:12:58,195 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:13:11,808 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:13:38,305 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:14:10,115 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:22:24,032 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:23:29,645 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:23:43,172 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 03:32:16,974 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-10 12:54:49,077 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 13:09:21,915 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 16:30:57,468 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 16:31:13,675 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 21:52:08,079 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 21:56:39,073 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+[CTFOJ] [auth] [INFO] [2023-09-11 22:03:28,441] Incorrect login attempt from IP 142.198.245.160
+[CTFOJ] [auth] [INFO] [2023-09-11 22:03:50,698] User lizzybear (elizabeth.soutchanski@student.tdsb.on.ca) has initiated a registration request on IP 142.198.245.160
+[CTFOJ] [auth] [INFO] [2023-09-11 22:04:06,184] User #7 (lizzybear) has successfully registered on IP 142.198.245.160
+[CTFOJ] [auth] [INFO] [2023-09-11 22:04:09,004] User #7 (lizzybear) logged in on IP 142.198.245.160
+2023-09-11 22:04:43,994 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 22:06:48,841 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 22:06:51,900 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 22:07:05,328 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 22:08:34,678 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-11 22:08:38,464 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+2023-09-12 10:24:17,229 INFO flask_wtf.csrf MainThread : The CSRF token is missing.
+[2023-09-12 10:46:28 +0000] [527356] [WARNING] Invalid request from ip=: Request Line is too large (7771 > 4094)
+[2023-09-12 11:15:07 +0000] [527356] [WARNING] Invalid request from ip=: Request Line is too large (7770 > 4094)
+[2023-09-12 14:24:55 +0000] [527356] [WARNING] Invalid request from ip=: Request Line is too large (7772 > 4094)
+2023-09-12 14:32:48,809 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
+[CTFOJ] [problem] [INFO] [2023-09-12 14:33:23,738] User #1 (admin) updated problem nt1

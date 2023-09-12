@@ -253,9 +253,9 @@ input:-webkit-autofill:active{
 }
 
 .dropdown-menu {
-    background-color: #0D6EFD;
+    background-color: #741f22;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    border: 3px solid #6ea8ff;
+    border: 3px solid #d8d1be;
     border-radius: 15px;
     right: 0;
     display: none;
@@ -269,20 +269,20 @@ input:-webkit-autofill:active{
 }
 
 .dropdown-item {
-    color: #92BEFE;
+    color: #ffffff;
     text-align: center;
 }
 
 .dropdown-item:hover {
     font-weight: 525;
-    background-color: #0D6EFD;
+    background-color: #d8d1be;
     color: white;
 }
 
 .dropdown-item.active {
     color: white;
     font-weight: bold;
-    background-color: #3385FF;
+    background-color: #d8d1be;
     border-radius: 7px;
     text-align: center;
     width: 90%;
@@ -313,27 +313,27 @@ input:-webkit-autofill:active{
 }
 
 .dropdown-item.logout:hover {
-    background-color: red;
+    background-color: #291617;
     font-weight: bold;
 }
 
 .dropdown-divider {
     width: 85%;
     transform: translate(7.5%, 0);
-    background-color: #92BEFE;
+    background-color: #ffffff;
 }
 
 .navbar-nav .nav-link.active {
     font-weight: bold;
     color: white;
-    background-color: #3385FF;
+    background-color: #d8d1be;
     border-radius: 8px;
     padding: .5rem 0.75rem;
 }
 
 .navbar-nav .nav-link.active:hover {
     font-weight: bold;
-    background-color: #448FFF;
+    background-color: #d8d1be;
     border-radius: 8px;
     padding: .5rem 0.75rem;
 }

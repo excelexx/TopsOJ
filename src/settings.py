@@ -28,7 +28,7 @@ MAIL_SERVER = "smtp.gmail.com"
 MAIL_PORT = 587
 MAIL_USE_TLS = True
 MAIL_USERNAME = "topsojnoreply@gmail.com"
-MAIL_PASSWORD = "syngusdlfsnkggqy"
+MAIL_PASSWORD = "eeunxepbrkwotwvn"
 MAIL_DEFAULT_SENDER = ("Tops Online Judge", "topsojnoreply@gmail.com")
 
 # Configure your hcaptcha settings here
