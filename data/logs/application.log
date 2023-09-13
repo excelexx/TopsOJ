@@ -5074,3 +5074,27 @@ FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/
 [CTFOJ] [problem] [INFO] [2023-09-13 01:09:35,534] User #1 (admin) deleted problem 02_amc10A_p1
 [CTFOJ] [problem] [INFO] [2023-09-13 01:09:57,810] User #1 (admin) deleted problem 02_amc10A_p10
 [CTFOJ] [problem] [INFO] [2023-09-13 01:10:42,278] User #1 (admin) deleted problem 15_amc10A_p20
+2023-09-13 01:18:02,102 ERROR application MainThread : Exception on /api/announcements [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 278, in announcement
+    return _announcement()
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 293, in _announcement
+    returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/1.html'
