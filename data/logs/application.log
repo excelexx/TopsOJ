@@ -8177,3 +8177,24 @@ FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/
 2023-09-16 13:10:07,741 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-09-16 13:10:07,995 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-09-16 13:10:07,995 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-16 13:26:47,411 ERROR application MainThread : Exception on /admin/editannouncement/1 [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/admin.py", line 280, in editannouncement
+    new_description = request.form.get("description").replace('\r', '')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'

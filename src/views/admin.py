@@ -277,12 +277,13 @@ def editannouncement(aid):
 
     # Reached via POST
     new_name = request.form.get("name")
-    new_description = request.form.get("description").replace('\r', '')
+    new_description_md = request.form.get("description_md").replace('\r', '')
+    new_description_html = request.form.get("description_html").replace('\r', '')
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
         return render_template('admin/editannouncement.html', data=data[0]), 400
-    if not new_description:
+    if not new_description_md:
         flash('Description cannot be empty', 'danger')
         return render_template('admin/editannouncement.html', data=data[0]), 400
 
@@ -290,7 +291,8 @@ def editannouncement(aid):
     db.execute("UPDATE announcements SET name=:name WHERE id=:aid",
                name=new_name, aid=aid)
 
-    write_file('metadata/announcements/' + aid + '.md', new_description)
+    write_file('metadata/announcements/' + aid + '.md', new_description_md)
+    write_file('metadata/announcements/' + aid + '.html', new_description_html)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) updated "
                  f"announcement {aid}"), extra={"section": "announcement"})

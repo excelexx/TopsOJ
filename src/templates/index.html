@@ -60,7 +60,7 @@
         }
         for (let id of idList) {
             document.getElementById("announcement-" + id).innerHTML = b["data"][id+"_html"];
-            console.log(b["data"][id+"_html"]);
+            document.getElementById("announcement-" + id).classList.remove("hidden");
         }
         seeMore();
     });
