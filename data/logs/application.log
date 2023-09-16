@@ -8198,3 +8198,68 @@ Traceback (most recent call last):
     new_description = request.form.get("description").replace('\r', '')
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'replace'
+2023-09-16 13:33:27,034 ERROR application MainThread : Exception on /admin/editannouncement/1 [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/admin.py", line 280, in editannouncement
+    new_description_md = request.form.get("description_md").replace('\r', '')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+2023-09-16 13:33:39,964 ERROR application MainThread : Exception on /admin/editannouncement/1 [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/admin.py", line 280, in editannouncement
+    new_description_md = request.form.get("description_md").replace('\r', '')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+[2023-09-16 13:34:42 +0000] [611647] [INFO] Handling signal: term
+[2023-09-16 13:34:42 +0000] [611652] [INFO] Worker exiting (pid: 611652)
+[2023-09-16 13:34:42 +0000] [611650] [INFO] Worker exiting (pid: 611650)
+[2023-09-16 13:34:42 +0000] [611651] [INFO] Worker exiting (pid: 611651)
+[2023-09-16 13:34:42 +0000] [611647] [ERROR] Worker (pid:611650) was sent SIGTERM!
+[2023-09-16 13:34:42 +0000] [611647] [ERROR] Worker (pid:611652) was sent SIGTERM!
+[2023-09-16 13:34:42 +0000] [611647] [INFO] Shutting down: Master
+[2023-09-16 13:34:43 +0000] [614003] [INFO] Starting gunicorn 21.2.0
+[2023-09-16 13:34:43 +0000] [614003] [INFO] Listening at: unix:/topsoj.sock (614003)
+[2023-09-16 13:34:43 +0000] [614003] [INFO] Using worker: sync
+[2023-09-16 13:34:43 +0000] [614006] [INFO] Booting worker with pid: 614006
+[2023-09-16 13:34:43 +0000] [614007] [INFO] Booting worker with pid: 614007
+[2023-09-16 13:34:43 +0000] [614008] [INFO] Booting worker with pid: 614008
+2023-09-16 13:34:44,997 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-16 13:34:44,997 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-16 13:34:45,232 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-16 13:34:45,234 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-16 13:34:45,425 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-16 13:34:45,425 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [announcement] [INFO] [2023-09-16 13:34:58,695] User #1 (admin) updated announcement 1
+[CTFOJ] [announcement] [INFO] [2023-09-16 13:35:12,476] User #1 (admin) updated announcement 1
+[CTFOJ] [announcement] [INFO] [2023-09-16 13:35:19,698] User #1 (admin) deleted announcement 1
+[CTFOJ] [announcement] [INFO] [2023-09-16 13:35:21,929] User #1 (admin) deleted announcement 2
