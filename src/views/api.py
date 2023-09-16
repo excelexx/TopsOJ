@@ -290,7 +290,6 @@ def _announcement():
     for item in res:
         returns[str(item["id"])+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
         returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
-    write_file("test.txt", str(returns))
     return json_success(returns)
 
 
