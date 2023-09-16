@@ -286,11 +286,11 @@ def _announcement():
         return json_fail("Must specify ids", 400)
     nums = [int(e) for e in request.args["id"].split(",") if e.isdigit()][:10]
     res = db.execute("SELECT * FROM announcements WHERE id IN (?)", nums)
-    write_file("test.txt", str(nums))
     returns = {}
     for item in res:
         returns[str(item["id"])+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
         returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+    write_file("test.txt", str(returns))
     return json_success(returns)
 
 
