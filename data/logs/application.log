@@ -8160,3 +8160,20 @@ FileNotFoundError: [Errno 2] No such file or directory: 'metadata/announcements/
 [CTFOJ] [announcement] [INFO] [2023-09-16 13:00:25,770] User #1 (admin) deleted announcement 1
 [CTFOJ] [announcement] [INFO] [2023-09-16 13:05:01,370] User #1 (admin) created announcement 1
 [CTFOJ] [announcement] [INFO] [2023-09-16 13:07:11,423] User #1 (admin) created announcement 2
+[2023-09-16 13:10:05 +0000] [609732] [INFO] Worker exiting (pid: 609732)
+[2023-09-16 13:10:05 +0000] [609729] [INFO] Handling signal: term
+[2023-09-16 13:10:05 +0000] [609733] [INFO] Worker exiting (pid: 609733)
+[2023-09-16 13:10:05 +0000] [609734] [INFO] Worker exiting (pid: 609734)
+[2023-09-16 13:10:05 +0000] [609729] [INFO] Shutting down: Master
+[2023-09-16 13:10:05 +0000] [611647] [INFO] Starting gunicorn 21.2.0
+[2023-09-16 13:10:05 +0000] [611647] [INFO] Listening at: unix:/topsoj.sock (611647)
+[2023-09-16 13:10:05 +0000] [611647] [INFO] Using worker: sync
+[2023-09-16 13:10:05 +0000] [611650] [INFO] Booting worker with pid: 611650
+[2023-09-16 13:10:05 +0000] [611651] [INFO] Booting worker with pid: 611651
+[2023-09-16 13:10:05 +0000] [611652] [INFO] Booting worker with pid: 611652
+2023-09-16 13:10:07,505 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-16 13:10:07,506 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-16 13:10:07,741 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-16 13:10:07,741 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-16 13:10:07,995 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-16 13:10:07,995 DEBUG root MainThread : Settings validation: Homepage file exists.

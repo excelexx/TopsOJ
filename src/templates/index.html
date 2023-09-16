@@ -59,7 +59,8 @@
             return;
         }
         for (let id of idList) {
-            document.getElementById("announcement-" + id).innerHTML = b["data"][id];
+            document.getElementById("announcement-" + id).innerHTML = b["data"][id+"_html"];
+            console.log(b["data"][id+"_html"]);
         }
         seeMore();
     });
