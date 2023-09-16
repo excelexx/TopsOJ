@@ -23,18 +23,18 @@
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
     <div class="row" id="description" style="margin-top: 7px;">
         <div class="col-sm">
-            <h4><u>Raw Markdown - Announcement</u></h4>
+            <h4><u>Raw Markdown</u></h4>
             <div id="description_md_raw"></div>
         </div>
         <div class="col-sm">
-            <h4><u>Resulting HTML - Announcement</u></h4>
+            <h4><u>Resulting HTML</u></h4>
             <div id="description_html"></div>
         </div>
     </div> <hr>
     <input type="hidden" id="md_inp_desc" name="description_md">
     <input type="hidden" id="html_inp_desc" name="description_html">
 
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
+    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}
