@@ -20,7 +20,7 @@
             {% for i in range(user_data | length) %}
             <tr>
                 <td>{{ i + 1 }}</td>
-                <td class="username">{{ user_data[i]["username"] }}</td>
+                <td class="username"><a href="https://topsoj.smart180.org/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
                 <td>{{ user_data[i]["total_points"] }}</td>
                 <td>{{ user_data[i]["contests_completed"] }}</td>
                 <td>{{ user_data[i]["problems_solved"] }}</td>

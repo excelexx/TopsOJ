@@ -8433,3 +8433,198 @@ ValueError: invalid literal for int() with base 10: 'Last'
 [CTFOJ] [auth] [INFO] [2023-09-18 00:34:10,061] Permissions changed for user #2 (fireheartjerry). Granted [], revoked ['PROBLEM_MANAGER']. Performed by user #1 (admin)
 [CTFOJ] [auth] [INFO] [2023-09-18 00:34:14,210] Permissions changed for user #19 (Munch). Granted [], revoked ['ADMIN']. Performed by user #1 (admin)
 [CTFOJ] [problem] [INFO] [2023-09-18 00:49:29,278] User #16 (qgek) created problem sum_of_cubes
+[CTFOJ] [auth] [INFO] [2023-09-18 02:03:57,977] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+2023-09-18 13:02:16,076 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[CTFOJ] [auth] [INFO] [2023-09-18 13:08:29,880] User #2 (fireheartjerry) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-09-18 13:08:36,446] User #1 (admin) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-09-18 13:10:17,101] Incorrect login attempt from IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-09-18 13:10:25,042] User #9 (botman) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-09-18 21:07:47,433] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-09-18 21:12:00,612] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [problem] [INFO] [2023-09-18 21:12:49,829] User #1 (admin) updated problem sum_of_cubes
+[CTFOJ] [problem] [INFO] [2023-09-18 21:13:47,851] User #1 (admin) updated problem sum_of_cubes
+[CTFOJ] [auth] [INFO] [2023-09-19 00:24:21,188] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-09-19 01:08:16,128] User #8 (chop) logged in on IP 184.147.71.6
+[2023-09-19 01:32:28 +0000] [614006] [INFO] Worker exiting (pid: 614006)
+[2023-09-19 01:32:28 +0000] [614007] [INFO] Worker exiting (pid: 614007)
+[2023-09-19 01:32:28 +0000] [614008] [INFO] Worker exiting (pid: 614008)
+[2023-09-19 01:32:28 +0000] [614003] [INFO] Handling signal: term
+[2023-09-19 01:32:28 +0000] [614003] [ERROR] Worker (pid:614006) was sent SIGTERM!
+[2023-09-19 01:32:28 +0000] [614003] [ERROR] Worker (pid:614007) was sent SIGTERM!
+[2023-09-19 01:32:28 +0000] [614003] [ERROR] Worker (pid:614008) was sent SIGTERM!
+[2023-09-19 01:32:28 +0000] [614003] [INFO] Shutting down: Master
+[2023-09-19 01:41:39 +0000] [481] [INFO] Starting gunicorn 21.2.0
+[2023-09-19 01:41:39 +0000] [481] [INFO] Listening at: unix:/topsoj.sock (481)
+[2023-09-19 01:41:39 +0000] [481] [INFO] Using worker: sync
+[2023-09-19 01:41:39 +0000] [536] [INFO] Booting worker with pid: 536
+[2023-09-19 01:41:39 +0000] [537] [INFO] Booting worker with pid: 537
+[2023-09-19 01:41:39 +0000] [539] [INFO] Booting worker with pid: 539
+2023-09-19 01:41:47,348 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-19 01:41:47,351 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-19 01:41:47,552 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-19 01:41:47,554 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-19 01:41:48,663 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-19 01:41:48,665 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-09-19 13:13:43,706] User #8 (chop) logged in on IP 76.9.209.70
+2023-09-19 13:14:14,820 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 651, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Last'
+2023-09-19 13:14:20,930 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 651, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Last'
+[CTFOJ] [auth] [INFO] [2023-09-19 16:41:42,968] Incorrect login attempt from IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-09-19 16:41:46,867] User #8 (chop) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-09-19 19:13:44,197] User #1 (admin) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-09-20 02:11:31,220] User kanyesblackheads (cheezoof123@gmail.com) has initiated a registration request on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-09-20 02:11:36,871] User #27 (kanyesblackheads) tried to login but has not comfirmed their account
+[CTFOJ] [auth] [INFO] [2023-09-20 02:11:59,980] User #27 (kanyesblackheads) has successfully registered on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-09-20 02:12:02,716] User #27 (kanyesblackheads) logged in on IP 209.202.192.20
+[CTFOJ] [problem] [INFO] [2023-09-20 02:51:50,372] User #19 (Munch) created problem munch3
+2023-09-20 14:58:44,746 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 651, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Last'
+2023-09-20 14:58:51,541 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 651, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Last'
+[CTFOJ] [auth] [INFO] [2023-09-20 23:53:03,297] User #12 (MaximMoharab) banned by user #4 (Retix)
+[CTFOJ] [auth] [INFO] [2023-09-21 02:19:09,054] User #27 (kanyesblackheads) logged in on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-09-21 12:43:42,546] User #4 (Retix) logged in on IP 72.143.206.72
+[CTFOJ] [auth] [INFO] [2023-09-22 17:23:44,765] User #27 (kanyesblackheads) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-09-22 17:28:25,053] User #4 (Retix) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-09-22 19:31:24,097] User Andyzhou019 (andy.zhou019@gmail.com) has initiated a registration request on IP 72.2.26.74
+[CTFOJ] [auth] [INFO] [2023-09-22 19:32:03,962] Incorrect login attempt from IP 72.2.26.74
+[CTFOJ] [auth] [INFO] [2023-09-22 19:34:45,338] User #28 (Andyzhou019) has successfully registered on IP 72.2.26.74
+[CTFOJ] [auth] [INFO] [2023-09-22 19:34:56,318] User #28 (Andyzhou019) logged in on IP 72.2.26.74
+[CTFOJ] [auth] [INFO] [2023-09-22 19:40:42,791] User #28 (Andyzhou019) logged in on IP 72.2.26.74
+[CTFOJ] [auth] [INFO] [2023-09-22 19:55:28,913] User #28 (Andyzhou019) has successfully registered on IP 209.145.112.196
+[CTFOJ] [auth] [INFO] [2023-09-23 16:21:26,532] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-09-23 16:30:21,339] User #28 (Andyzhou019) logged in on IP 64.229.253.50
+2023-09-23 16:30:21,480 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[CTFOJ] [auth] [INFO] [2023-09-23 16:30:25,808] User #28 (Andyzhou019) logged in on IP 64.229.253.50
+[CTFOJ] [auth] [INFO] [2023-09-23 16:31:52,629] User Abrar (abrar.tarek@student.tdsb.on.ca) has initiated a registration request on IP 74.15.251.121
+[CTFOJ] [auth] [INFO] [2023-09-23 16:33:46,212] User qwakfgiwoe (daniel21cn2016@gmail.com) has initiated a registration request on IP 173.32.64.64
+[CTFOJ] [auth] [INFO] [2023-09-23 16:33:58,104] User #29 (Abrar) has successfully registered on IP 74.15.251.121
+[CTFOJ] [auth] [INFO] [2023-09-23 16:34:01,340] User #30 (qwakfgiwoe) has successfully registered on IP 173.32.64.64
+[CTFOJ] [auth] [INFO] [2023-09-23 16:34:02,652] User #29 (Abrar) logged in on IP 74.15.251.121
+[CTFOJ] [auth] [INFO] [2023-09-23 16:34:06,642] User #30 (qwakfgiwoe) logged in on IP 173.32.64.64
+[CTFOJ] [auth] [INFO] [2023-09-23 16:34:51,586] User #29 (Abrar) logged in on IP 74.15.251.121
+[CTFOJ] [auth] [INFO] [2023-09-23 16:37:30,713] User notjing (ethan.lin17@student.tdsb.on.ca) has initiated a registration request on IP 142.198.21.8
+[CTFOJ] [auth] [INFO] [2023-09-23 16:37:47,078] User #31 (notjing) has successfully registered on IP 142.198.21.8
+[CTFOJ] [auth] [INFO] [2023-09-23 16:37:52,076] User #31 (notjing) logged in on IP 142.198.21.8
+[CTFOJ] [auth] [INFO] [2023-09-23 16:38:24,474] User #31 (notjing) has changed their password
+[CTFOJ] [auth] [INFO] [2023-09-23 16:38:53,567] Incorrect login attempt from IP 142.198.21.8
+[CTFOJ] [auth] [INFO] [2023-09-23 16:38:57,022] User #31 (notjing) logged in on IP 142.198.21.8
+[CTFOJ] [auth] [INFO] [2023-09-23 16:40:40,955] Incorrect login attempt from IP 74.12.55.175
+[CTFOJ] [auth] [INFO] [2023-09-23 16:40:46,948] Incorrect login attempt from IP 74.12.55.175
+[CTFOJ] [auth] [INFO] [2023-09-23 16:41:16,921] User #18 (John_Bot) logged in on IP 74.12.55.175
+[CTFOJ] [auth] [INFO] [2023-09-23 16:43:48,702] User #28 (Andyzhou019) logged in on IP 64.229.253.50
+[CTFOJ] [auth] [INFO] [2023-09-23 16:43:49,022] User #28 (Andyzhou019) logged in on IP 64.229.253.50
+[CTFOJ] [auth] [INFO] [2023-09-23 16:51:02,347] User #26 (rod22) logged in on IP 142.113.138.52
+[CTFOJ] [auth] [INFO] [2023-09-23 16:57:02,285] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [problem] [INFO] [2023-09-23 16:57:45,443] User #1 (admin) updated problem munch3
+[CTFOJ] [problem] [INFO] [2023-09-23 16:59:50,017] User #1 (admin) updated problem munch3
+[CTFOJ] [auth] [INFO] [2023-09-23 17:57:56,166] User #27 (kanyesblackheads) logged in on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-09-23 18:00:54,701] User #27 (kanyesblackheads) logged in on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-09-23 20:50:11,948] User shamma (shamma.alam@student.tdsb.on.ca) has initiated a registration request on IP 174.92.143.161
+[CTFOJ] [auth] [INFO] [2023-09-23 20:50:31,481] User #32 (shamma) has successfully registered on IP 174.92.143.161
+[CTFOJ] [auth] [INFO] [2023-09-23 20:50:44,080] Incorrect login attempt from IP 174.92.143.161
+[CTFOJ] [auth] [INFO] [2023-09-23 20:50:57,251] Incorrect login attempt from IP 174.92.143.161
+[CTFOJ] [auth] [INFO] [2023-09-23 20:51:01,042] Incorrect login attempt from IP 174.92.143.161
+2023-09-23 20:51:01,174 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[CTFOJ] [auth] [INFO] [2023-09-23 20:51:16,425] User #32 (shamma) logged in on IP 174.92.143.161
+2023-09-24 02:39:52,235 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[CTFOJ] [auth] [INFO] [2023-09-24 22:45:24,600] Incorrect login attempt from IP 76.68.126.125
+[CTFOJ] [auth] [INFO] [2023-09-24 22:45:31,681] Incorrect login attempt from IP 76.68.126.125
+[CTFOJ] [auth] [INFO] [2023-09-24 22:46:21,607] User #17 (0FFBELLS) logged in on IP 76.68.126.125
+[CTFOJ] [auth] [INFO] [2023-09-24 22:47:51,527] User #28 (Andyzhou019) logged in on IP 99.227.88.181
+[CTFOJ] [auth] [INFO] [2023-09-25 20:54:29,833] User #27 (kanyesblackheads) logged in on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-09-25 21:01:44,934] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [contest] [INFO] [2023-09-25 21:02:49,225] User #1 (admin) created contest test
+[CTFOJ] [auth] [INFO] [2023-09-25 21:02:53,885] User #19 (Munch) logged in on IP 142.114.32.221
+[CTFOJ] [auth] [INFO] [2023-09-25 21:03:11,009] User #16 (qgek) logged in on IP 99.241.203.216
+[CTFOJ] [contest] [INFO] [2023-09-25 21:03:16,364] User #1 (admin) updated contest test
+[CTFOJ] [contest] [INFO] [2023-09-25 21:03:49,247] User #1 (admin) deleted contest test
+[CTFOJ] [contest] [INFO] [2023-09-25 21:06:47,786] User #1 (admin) created contest test
+[CTFOJ] [contest] [INFO] [2023-09-25 21:07:20,193] User #1 (admin) added problem test_1 to contest test
+[CTFOJ] [auth] [INFO] [2023-09-25 21:07:56,111] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-09-25 21:08:29,146] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [contest] [INFO] [2023-09-25 21:08:42,425] User #1 (admin) updated contest test
+[CTFOJ] [contest] [INFO] [2023-09-25 21:09:19,546] User #1 (admin) added problem e to contest test
+[CTFOJ] [auth] [INFO] [2023-09-25 21:09:32,895] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-09-25 21:11:29,915] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-09-25 21:11:39,165] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [problem] [INFO] [2023-09-25 21:12:06,324] User #1 (admin) sent a notification email to participants of contest test
+[CTFOJ] [contest] [INFO] [2023-09-25 21:14:25,393] User #1 (admin) deleted contest test
+[CTFOJ] [auth] [INFO] [2023-09-26 14:27:57,470] User #2 (fireheartjerry) logged in on IP 194.34.105.228
