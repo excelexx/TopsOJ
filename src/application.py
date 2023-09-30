@@ -622,9 +622,10 @@ def create_contest():
         flash('Contest cannot end before it starts!', 'danger')
         return render_template("contest/create.html"), 400
 
-    description = request.form.get("description").replace('\r', '')
+    description_md = request.form.get("description_md").replace('\r', '')
+    description_html = request.form.get("description_html").replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
-    if not description:
+    if not description_md:
         flash('Description cannot be empty', 'danger')
         return render_template("contest/create.html"), 400
 
@@ -634,7 +635,8 @@ def create_contest():
         contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key)
 
     os.makedirs('metadata/contests/' + contest_id)
-    write_file('metadata/contests/' + contest_id + '/description.md', description)
+    write_file('metadata/contests/' + contest_id + '/description.md', description_md)
+    write_file('metadata/contests/' + contest_id + '/description.html', description_html)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) created "
                  f"contest {contest_id}"), extra={"section": "contest"})
@@ -825,3 +827,4 @@ def security_policies(response):
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
+    

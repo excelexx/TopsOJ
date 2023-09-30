@@ -6,6 +6,7 @@
 {% block main %}
 <h1>Create Contest</h1> <br>
 <form autocomplete="off" method="post">
+
     <div class="form-floating">
         <input class="form-control mb-3"
                name="contest_id"
@@ -14,6 +15,7 @@
                required>
         <label for="id">Contest ID</label>
     </div>
+
     <div class="form-floating">
         <input class="form-control mb-3"
         name="contest_name"
@@ -21,45 +23,43 @@
         placeholder="Contest Name"
         required>
         <label for="name">Contest Name</label>
-    </div>
+    </div> <br>
 
-    <div style="display: flex;">
-        <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
-        <div class="row" id="description" style="margin-top: 7px;">
-            <div class="col-sm">
-                <h4><u>Raw Markdown - Description</u></h4>
-                <div id="description_md_raw"></div>
-            </div>
-            <div class="col-sm">
-                <h4><u>Resulting HTML - Description</u></h4>
-                <div id="description_html"></div>
-            </div>
-        </div> <hr>
-        <input type="hidden" id="md_inp_desc" name="description_md">
-        <input type="hidden" id="html_inp_desc" name="description_html">
-    </div>
+    <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
+    <div class="row" id="description" style="margin-top: 7px;">
+        <div class="col-sm">
+            <h4><u>Raw Markdown - Description</u></h4>
+            <div id="description_md_raw"></div>
+        </div>
+        <div class="col-sm">
+            <h4><u>Resulting HTML - Description</u></h4>
+            <div id="description_html"></div>
+        </div>
+    </div> <hr>
+    <input type="hidden" id="md_inp_desc" name="description_md">
+    <input type="hidden" id="html_inp_desc" name="description_html">
 
-    <div class="form-floating">
+    <div class="form">
+        <label for="start"><b>Start Date & Time</b></label>
         <input class="form-control mb-3"
                type="datetime-local"
                id="start"
                name="start"
                placeholder="Start Date & Time"
                required>
-        <label for="start">Start Date & Time</label>
     </div>
 
-    <div class="form-floating">
+    <div class="form">
+        <label for="end"><b>End Date & Time</b></label>
         <input class="form-control mb-3"
                type="datetime-local"
                id="end"
                name="end"
                placeholder="End Date & Time"
                required>
-        <label for="end">End Date & Time</label>
     </div>
 
-    <div class="form-control mb-3" style="border: 0;">
+    <!--<div class="form-control mb-3" style="border: 0;">
         <div>
             <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible">
             <label for="scoreboard_visible">Scoreboard Visible?</label>
@@ -75,7 +75,8 @@
               document.querySelector("#lsf_cid").innerText = e.target.value;
           });
         </script>
-    </div>
+    </div>-->
+
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create Contest">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>

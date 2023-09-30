@@ -111,6 +111,8 @@
         } else {
             md_raw_description.innerText = md_desc_data;
             html_description.innerHTML = html_desc_data;
+            document.querySelector("#md_inp_desc").value = md_desc_data;
+            document.querySelector("#html_inp_desc").value = html_desc_data;
             renderLatex();
         } document.querySelector("#open_description").addEventListener("click", function() {
             let inp_desc_data = md_desc_data;
@@ -151,6 +153,8 @@
             md_raw_hint.innerText = md_hint_data;
             html_hint.innerHTML = html_hint_data;
             renderLatex();
+            document.querySelector("#md_inp_hint").value = md_hint_data;
+            document.querySelector("#html_inp_hint").value = html_hint_data;
         } document.querySelector("#open_hint").addEventListener("click", function() {
             let inp_hint_data = md_hint_data;
             if (hint_opened) inp_hint_data = md_raw_hint.innerText;

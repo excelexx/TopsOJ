@@ -51,6 +51,8 @@
         } else {
             md_raw.innerText = md_data;
             res_html.innerHTML = html_data;
+            document.querySelector("#md_inp").value = md_data;
+            document.querySelector("#html_inp").value = html_data;
             renderLatex();
         } document.querySelector("#open").addEventListener("click", function() {
             let inp_data = md_data;

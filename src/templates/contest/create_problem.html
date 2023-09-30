@@ -14,23 +14,35 @@
         <input class="form-control mb-3" type="text" id="name" name="name" placeholder="Problem Name" required>
         <label for="name">Problem Name</label>
     </div>
-    <div style="display: flex;">
-        <textarea class="form-control mb-3 md-preview"
-                  id="description"
-                  name="description"
-                  rows="20"
-                  placeholder="Description"
-                  required></textarea>
-        <div id="description-out" class="md-preview"></div>
-    </div>
-    <div style="display: flex;">
-        <textarea class="form-control mb-3 md-preview"
-                  id="hints"
-                  name="hints"
-                  rows="20"
-                  placeholder="Hints"></textarea>
-        <div id="hints-out" class="md-preview"></div>
-    </div>
+
+    <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
+    <div class="row" id="description" style="margin-top: 7px;">
+        <div class="col-sm">
+            <h4><u>Raw Markdown - Description</u></h4>
+            <div id="description_md_raw"></div>
+        </div>
+        <div class="col-sm">
+            <h4><u>Resulting HTML - Description</u></h4>
+            <div id="description_html"></div>
+        </div>
+    </div> <hr>
+    <input type="hidden" id="md_inp_desc" name="description_md">
+    <input type="hidden" id="html_inp_desc" name="description_html">
+
+    <button class="btn btn-secondary fw-bold" id="open_hint" type="button">Open Markdown Editor</button>
+    <div class="row" id="hint" style="margin-top: 7px;">
+        <div class="col-sm">
+            <h4><u>Raw Markdown - Hints</u></h4>
+            <div id="hint_md_raw"></div>
+        </div>
+        <div class="col-sm">
+            <h4><u>Resulting HTML - Hints</u></h4>
+            <div id="hint_html" class="md-preview"></div>
+        </div>
+    </div> <hr>
+    <input type="hidden" id="md_inp_hint" name="hints_md">
+    <input type="hidden" id="html_inp_hint" name="hints_html">
+
     <div class="mb-3">
         Scoring: 
         <input class="form-check-input"
@@ -117,43 +129,40 @@
 {% endblock %}
 {% block script %}
 <script>
-    let autoFlagHint = true;
-    function updateFlagHint() {
-        if (!autoFlagHint) return;
-        let flag = document.querySelector("input[name=flag]").value;
-        const regex = /^(.*\{).+\}$/;
-        if (regex.test(flag)) {
-            document.querySelector("input[name=flag_hint]").value = flag.replace(regex, "$1...}");
-        } else {
-            document.querySelector("input[name=flag_hint]").value = "";
-        }
-    }
-    document.getElementById("toggle-flag-hint").addEventListener("input", function() {
-        autoFlagHint = !autoFlagHint;
-        document.querySelector("input[name=flag_hint]").toggleAttribute("readonly");
-        updateFlagHint();
+    const md_raw_description = document.querySelector("#description_md_raw");
+    const html_description = document.querySelector("#description_html");
+    var desc_opened = false;
+    md_raw_description.innerText = "The markdown for the description goes here...";
+    html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+    document.querySelector("#open_description").addEventListener("click", function() {
+        let inp_desc_data = "Type your description markdown here...";
+        if (desc_opened) inp_desc_data = md_raw_description.innerText;
+        md2html_interactive(inp_desc_data).then((result) => {
+            md_raw_description.innerText = result.md;
+            html_description.innerHTML = result.html;
+            renderLatex();
+            document.querySelector("#md_inp_desc").value = result.md;
+            document.querySelector("#html_inp_desc").value = result.html;
+            if (!desc_opened) desc_opened = true;
+        }).catch((e) => { console.error(e); });
     });
-    document.querySelector("input[name=flag]").addEventListener("input", updateFlagHint);
 
-    function instancedKey(e) {
-        const output = document.getElementById("instancedkey");
-        const contestId = location.pathname.split("/")[2];
-        output.innerText = contestId + "/" + e.target.value;
-    }
-    document.querySelector("input[name=id]").addEventListener("input", instancedKey);
-    instancedKey({target: document.querySelector("input[name=id]")});
-
-    document.getElementById("description-out").attachShadow({mode: "open"});
-    document.getElementById("hints-out").attachShadow({mode: "open"});
-    document.getElementById("description").addEventListener("input", function() {
-        const outputDiv = document.getElementById("description-out");
-        injectEditor(outputDiv, this.value);
-        this.style.height = outputDiv.offsetHeight + "px";
-    });
-    document.getElementById("hints").addEventListener("input", function() {
-        const outputDiv = document.getElementById("hints-out");
-        injectEditor(outputDiv, this.value);
-        this.style.height = outputDiv.offsetHeight + "px";
+    const md_raw_hint = document.querySelector("#hint_md_raw");
+    const html_hint = document.querySelector("#hint_html");
+    var hint_opened = false;
+    md_raw_hint.innerText = "The markdown for the hint goes here...";
+    html_hint.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+    document.querySelector("#open_hint").addEventListener("click", function() {
+        let inp_hint_data = "Type your hints markdown here...";
+        if (hint_opened) inp_hint_data = md_raw_hint.innerText;
+        md2html_interactive(inp_hint_data).then((result) => {
+            md_raw_hint.innerText = result.md;
+            html_hint.innerHTML = result.html;
+            renderLatex();
+            document.querySelector("#md_inp_hint").value = result.md;
+            document.querySelector("#html_inp_hint").value = result.html;
+            if (!hint_opened) hint_opened = true;
+        }).catch((e) => { console.error(e); });            
     });
 
     let score_types = document.querySelectorAll("input[name='score_type']");
