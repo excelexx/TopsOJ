@@ -19,15 +19,21 @@
            required>
         <label for="name">Contest Name</label>
     </div>
-    <div style="display: flex;">
-        <textarea class="form-control mb-3 md-preview"
-                  id="description"
-                  name="description"
-                  rows="20"
-                  placeholder="Description"
-                  required></textarea>
-        <div id="description-out" class="md-preview"></div>
-    </div>
+
+    <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
+    <div class="row" id="description" style="margin-top: 7px;">
+        <div class="col-sm">
+            <h4><u>Raw Markdown - Description</u></h4>
+            <div id="description_md_raw"></div>
+        </div>
+        <div class="col-sm">
+            <h4><u>Resulting HTML - Description</u></h4>
+            <div id="description_html"></div>
+        </div>
+    </div> <hr>
+    <input type="hidden" id="md_inp_desc" name="description_md">
+    <input type="hidden" id="html_inp_desc" name="description_html">
+
     <div class="form-floating">
         <input class="form-control mb-3 dtl"
                type="datetime-local"

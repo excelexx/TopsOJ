@@ -119,7 +119,8 @@
             return;
         }
         for (let id of idList) {
-            inject(document.getElementById("contest-" + id), b["data"][id], true);
+            document.getElementById("contest-" + id).innerHTML = b["data"][id+"_html"];
+            document.getElementById("contest-" + id).classList.remove("hidden");
         }
         seeMore();
     });

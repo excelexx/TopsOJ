@@ -262,13 +262,15 @@ def contest_scoreboard(contest_id):
 @api.route("/contests")
 @api_login_required
 def contests():
+    
     if "id" not in request.args:
         return json_fail("Must specify ids", 400)
     ids = request.args["id"].split(",")
     res = db.execute("SELECT * FROM contests WHERE id IN (?)", ids)
     returns = {}
     for item in res:
-        returns[item["id"]] = read_file(f"metadata/contests/{item['id']}/description.md")
+        returns[str(item["id"])+"_md"] = read_file(f"metadata/contests/{item['id']}/description.md")
+        returns[str(item["id"])+"_html"] = read_file(f"metadata/contests/{item['id']}/description.html")
     return json_success(returns)
 
 

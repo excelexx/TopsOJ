@@ -8825,3 +8825,184 @@ NameError: name 'description' is not defined
 2023-09-30 13:03:13,520 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-09-30 13:03:13,522 DEBUG root MainThread : Settings validation: Homepage file exists.
 [CTFOJ] [contest] [INFO] [2023-09-30 13:04:24,066] User #1 (admin) created contest test
+[2023-09-30 13:18:47 +0000] [184559] [INFO] Worker exiting (pid: 184559)
+[2023-09-30 13:18:47 +0000] [184557] [INFO] Worker exiting (pid: 184557)
+[2023-09-30 13:18:47 +0000] [184558] [INFO] Worker exiting (pid: 184558)
+[2023-09-30 13:18:47 +0000] [184555] [INFO] Handling signal: term
+[2023-09-30 13:18:48 +0000] [184555] [ERROR] Worker (pid:184558) was sent SIGTERM!
+[2023-09-30 13:18:48 +0000] [184555] [ERROR] Worker (pid:184559) was sent SIGTERM!
+[2023-09-30 13:18:53 +0000] [184555] [INFO] Shutting down: Master
+[2023-09-30 13:18:55 +0000] [185525] [INFO] Starting gunicorn 21.2.0
+[2023-09-30 13:18:55 +0000] [185525] [INFO] Listening at: unix:/topsoj.sock (185525)
+[2023-09-30 13:18:55 +0000] [185525] [INFO] Using worker: sync
+[2023-09-30 13:18:55 +0000] [185537] [INFO] Booting worker with pid: 185537
+[2023-09-30 13:18:55 +0000] [185538] [INFO] Booting worker with pid: 185538
+[2023-09-30 13:18:55 +0000] [185539] [INFO] Booting worker with pid: 185539
+[2023-09-30 13:19:08 +0000] [185539] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 67, in <module>
+    from views.api import api as view_api  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 271
+    returns[str(item["id"])+"_md"] = read_file(f"metadata/contests/{item['id']}/description.md")returns[str(item["id"])+"_html"] = read_file(f"metadata/contests/{item['id']}/description.html")
+                                                                                                ^^^^^^^
+SyntaxError: invalid syntax
+[2023-09-30 13:19:08 +0000] [185537] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 67, in <module>
+    from views.api import api as view_api  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 271
+    returns[str(item["id"])+"_md"] = read_file(f"metadata/contests/{item['id']}/description.md")returns[str(item["id"])+"_html"] = read_file(f"metadata/contests/{item['id']}/description.html")
+                                                                                                ^^^^^^^
+SyntaxError: invalid syntax
+[2023-09-30 13:19:08 +0000] [185538] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 67, in <module>
+    from views.api import api as view_api  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 271
+    returns[str(item["id"])+"_md"] = read_file(f"metadata/contests/{item['id']}/description.md")returns[str(item["id"])+"_html"] = read_file(f"metadata/contests/{item['id']}/description.html")
+                                                                                                ^^^^^^^
+SyntaxError: invalid syntax
+[2023-09-30 13:19:09 +0000] [185537] [INFO] Worker exiting (pid: 185537)
+[2023-09-30 13:19:09 +0000] [185538] [INFO] Worker exiting (pid: 185538)
+[2023-09-30 13:19:09 +0000] [185539] [INFO] Worker exiting (pid: 185539)
+[2023-09-30 13:19:16 +0000] [185525] [ERROR] Worker (pid:185537) exited with code 3
+[2023-09-30 13:19:47 +0000] [185525] [ERROR] Shutting down: Master
+[2023-09-30 13:19:47 +0000] [185525] [ERROR] Reason: Worker failed to boot.
+[2023-09-30 13:20:26 +0000] [185754] [INFO] Starting gunicorn 21.2.0
+[2023-09-30 13:20:26 +0000] [185754] [INFO] Listening at: unix:/topsoj.sock (185754)
+[2023-09-30 13:20:26 +0000] [185754] [INFO] Using worker: sync
+[2023-09-30 13:20:26 +0000] [185765] [INFO] Booting worker with pid: 185765
+[2023-09-30 13:20:26 +0000] [185766] [INFO] Booting worker with pid: 185766
+[2023-09-30 13:20:26 +0000] [185767] [INFO] Booting worker with pid: 185767
+[2023-09-30 13:20:57 +0000] [185754] [CRITICAL] WORKER TIMEOUT (pid:185765)
+[2023-09-30 13:21:07 +0000] [185754] [CRITICAL] WORKER TIMEOUT (pid:185766)
+[2023-09-30 13:21:07 +0000] [185754] [CRITICAL] WORKER TIMEOUT (pid:185767)
+[2023-09-30 13:21:07 +0000] [185766] [INFO] Worker exiting (pid: 185766)
+[2023-09-30 13:21:07 +0000] [185765] [INFO] Worker exiting (pid: 185765)
+[2023-09-30 13:21:07 +0000] [185767] [INFO] Worker exiting (pid: 185767)
+[2023-09-30 13:21:08 +0000] [185754] [ERROR] Worker (pid:185767) was sent SIGKILL! Perhaps out of memory?
+[2023-09-30 13:21:08 +0000] [185754] [ERROR] Worker (pid:185766) was sent SIGKILL! Perhaps out of memory?
+[2023-09-30 13:21:08 +0000] [185793] [INFO] Booting worker with pid: 185793
+[2023-09-30 13:21:08 +0000] [185754] [ERROR] Worker (pid:185765) was sent SIGKILL! Perhaps out of memory?
+[2023-09-30 13:21:08 +0000] [185794] [INFO] Booting worker with pid: 185794
+[2023-09-30 13:21:08 +0000] [185795] [INFO] Booting worker with pid: 185795
+2023-09-30 13:21:21,633 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-30 13:21:21,634 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-30 13:21:21,883 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-30 13:21:21,885 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-09-30 13:21:22,215 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-09-30 13:21:22,217 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-09-30 19:47:36,814] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-01 00:05:47,669] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [problem] [INFO] [2023-10-01 00:22:30,579] User #1 (admin) created problem munch4
+[CTFOJ] [auth] [INFO] [2023-10-01 01:24:00,300] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-01 03:48:55,234] Incorrect login attempt from IP 74.12.55.175
+[CTFOJ] [auth] [INFO] [2023-10-01 03:48:57,404] User #18 (John_Bot) logged in on IP 74.12.55.175
+[CTFOJ] [auth] [INFO] [2023-10-01 14:20:53,800] User #16 (qgek) logged in on IP 99.241.203.216
+[CTFOJ] [auth] [INFO] [2023-10-01 14:35:17,028] User #21 (excelex) logged in on IP 70.50.194.64
+[CTFOJ] [auth] [INFO] [2023-10-01 14:38:16,116] User AvenJohn (evanzhang08@gmail.com) has initiated a registration request on IP 104.28.196.77
+[CTFOJ] [auth] [INFO] [2023-10-01 14:40:46,988] User #33 (AvenJohn) has successfully registered on IP 104.28.228.77
+[CTFOJ] [auth] [INFO] [2023-10-01 14:40:53,338] Incorrect login attempt from IP 104.28.228.77
+[CTFOJ] [auth] [INFO] [2023-10-01 14:41:01,623] Incorrect login attempt from IP 104.28.228.77
+[CTFOJ] [auth] [INFO] [2023-10-02 23:01:40,547] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-03 00:19:44,658] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-04 18:06:34,755] User #4 (Retix) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-10-05 00:22:01,282] User #21 (excelex) logged in on IP 70.50.194.64
+[CTFOJ] [auth] [INFO] [2023-10-05 01:45:38,808] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-05 01:46:07,087] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-05 02:15:11,354] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [contest] [INFO] [2023-10-05 19:54:33,379] User #1 (admin) deleted contest test
+[CTFOJ] [contest] [INFO] [2023-10-05 19:55:55,255] User #1 (admin) created contest test
