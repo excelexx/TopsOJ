@@ -101,7 +101,8 @@ def editcontest(contest_id):
 
     # Reached via POST
     new_name = request.form.get("name")
-    new_description = request.form.get("description").replace('\r', '')
+    new_description_md = request.form.get("description_md").replace('\r', '')
+    new_description_html = request.form.get("description_html").replace('\r', '')
     start = request.form.get("start")
     end = request.form.get("end")
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
@@ -109,7 +110,7 @@ def editcontest(contest_id):
     if not new_name:
         flash('Name cannot be empty', 'danger')
         return render_template('contest/edit.html', data=data[0]), 400
-    if not new_description:
+    if not new_description_md or new_description_html:
         flash('Description cannot be empty', 'danger')
         return render_template('contest/edit.html', data=data[0]), 400
 
@@ -124,7 +125,8 @@ def editcontest(contest_id):
                 "scoreboard_visible=? WHERE id=?"),
                new_name, start, end, scoreboard_visible, contest_id)
 
-    write_file(f'metadata/contests/{contest_id}/description.md', new_description)
+    write_file(f'metadata/contests/{contest_id}/description.md', new_description_md)
+    write_file(f'metadata/contests/{contest_id}/description.html', new_description_html)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) updated "
                  f"contest {contest_id}"), extra={"section": "contest"})

@@ -9006,3 +9006,304 @@ SyntaxError: invalid syntax
 [CTFOJ] [auth] [INFO] [2023-10-05 02:15:11,354] User #1 (admin) logged in on IP 99.228.220.108
 [CTFOJ] [contest] [INFO] [2023-10-05 19:54:33,379] User #1 (admin) deleted contest test
 [CTFOJ] [contest] [INFO] [2023-10-05 19:55:55,255] User #1 (admin) created contest test
+[2023-10-05 20:01:53 +0000] [185754] [CRITICAL] WORKER TIMEOUT (pid:185793)
+[2023-10-05 20:02:20 +0000] [185754] [ERROR] Worker (pid:185793) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:02:21 +0000] [282750] [INFO] Booting worker with pid: 282750
+2023-10-05 20:02:26,903 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:02:26,919 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:03:11 +0000] [185754] [CRITICAL] WORKER TIMEOUT (pid:185795)
+[2023-10-05 20:03:24 +0000] [185754] [CRITICAL] WORKER TIMEOUT (pid:185794)
+[2023-10-05 20:03:36 +0000] [185794] [INFO] Worker exiting (pid: 185794)
+[2023-10-05 20:03:37 +0000] [185754] [ERROR] Worker (pid:185795) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:03:37 +0000] [185754] [ERROR] Worker (pid:185794) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:03:38 +0000] [282777] [INFO] Booting worker with pid: 282777
+[2023-10-05 20:03:38 +0000] [282778] [INFO] Booting worker with pid: 282778
+2023-10-05 20:03:49,259 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:03:49,261 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:03:49,469 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:03:49,470 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:05:41 +0000] [185754] [INFO] Handling signal: term
+[2023-10-05 20:05:41 +0000] [282750] [INFO] Worker exiting (pid: 282750)
+[2023-10-05 20:05:41 +0000] [282778] [INFO] Worker exiting (pid: 282778)
+[2023-10-05 20:05:41 +0000] [282777] [INFO] Worker exiting (pid: 282777)
+[2023-10-05 20:05:55 +0000] [185754] [INFO] Shutting down: Master
+[2023-10-05 20:05:56 +0000] [283216] [INFO] Starting gunicorn 21.2.0
+[2023-10-05 20:05:56 +0000] [283216] [INFO] Listening at: unix:/topsoj.sock (283216)
+[2023-10-05 20:05:56 +0000] [283216] [INFO] Using worker: sync
+[2023-10-05 20:05:56 +0000] [283218] [INFO] Booting worker with pid: 283218
+[2023-10-05 20:05:56 +0000] [283219] [INFO] Booting worker with pid: 283219
+[2023-10-05 20:05:56 +0000] [283220] [INFO] Booting worker with pid: 283220
+[2023-10-05 20:06:29 +0000] [283216] [CRITICAL] WORKER TIMEOUT (pid:283218)
+[2023-10-05 20:06:42 +0000] [283216] [CRITICAL] WORKER TIMEOUT (pid:283219)
+[2023-10-05 20:06:48 +0000] [283216] [CRITICAL] WORKER TIMEOUT (pid:283220)
+[2023-10-05 20:06:49 +0000] [283218] [INFO] Worker exiting (pid: 283218)
+[2023-10-05 20:06:52 +0000] [283216] [ERROR] Worker (pid:283218) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:06:52 +0000] [283216] [ERROR] Worker (pid:283219) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:06:52 +0000] [283216] [ERROR] Worker (pid:283220) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:06:52 +0000] [283246] [INFO] Booting worker with pid: 283246
+[2023-10-05 20:06:52 +0000] [283247] [INFO] Booting worker with pid: 283247
+[2023-10-05 20:06:52 +0000] [283253] [INFO] Booting worker with pid: 283253
+[2023-10-05 20:07:24 +0000] [283216] [CRITICAL] WORKER TIMEOUT (pid:283246)
+[2023-10-05 20:07:25 +0000] [283216] [CRITICAL] WORKER TIMEOUT (pid:283247)
+[2023-10-05 20:07:25 +0000] [283216] [CRITICAL] WORKER TIMEOUT (pid:283253)
+[2023-10-05 20:07:26 +0000] [283246] [INFO] Worker exiting (pid: 283246)
+[2023-10-05 20:07:27 +0000] [283216] [ERROR] Worker (pid:283246) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:07:27 +0000] [283216] [ERROR] Worker (pid:283247) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:07:27 +0000] [283216] [ERROR] Worker (pid:283253) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:07:27 +0000] [283291] [INFO] Booting worker with pid: 283291
+[2023-10-05 20:07:27 +0000] [283292] [INFO] Booting worker with pid: 283292
+[2023-10-05 20:07:27 +0000] [283293] [INFO] Booting worker with pid: 283293
+[2023-10-05 20:07:59 +0000] [283216] [CRITICAL] WORKER TIMEOUT (pid:283293)
+[2023-10-05 20:09:16 +0000] [283216] [CRITICAL] WORKER TIMEOUT (pid:283291)
+[2023-10-05 20:10:38 +0000] [283216] [CRITICAL] WORKER TIMEOUT (pid:283292)
+[2023-10-05 20:10:57 +0000] [283216] [ERROR] Worker (pid:283293) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:10:57 +0000] [283291] [INFO] Worker exiting (pid: 283291)
+[2023-10-05 20:10:57 +0000] [283292] [INFO] Worker exiting (pid: 283292)
+[2023-10-05 20:10:58 +0000] [283216] [ERROR] Worker (pid:283291) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:10:58 +0000] [283216] [ERROR] Worker (pid:283292) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:10:58 +0000] [283317] [INFO] Booting worker with pid: 283317
+[2023-10-05 20:10:58 +0000] [283319] [INFO] Booting worker with pid: 283319
+[2023-10-05 20:10:58 +0000] [283323] [INFO] Booting worker with pid: 283323
+2023-10-05 20:11:11,755 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:11:11,758 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:11:11,854 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:11:11,854 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:11:12,089 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:11:12,090 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:11:16 +0000] [283319] [INFO] Worker exiting (pid: 283319)
+[2023-10-05 20:11:16 +0000] [283317] [INFO] Worker exiting (pid: 283317)
+[2023-10-05 20:11:16 +0000] [283323] [INFO] Worker exiting (pid: 283323)
+[2023-10-05 20:11:17 +0000] [283216] [INFO] Handling signal: term
+[2023-10-05 20:11:17 +0000] [283216] [ERROR] Worker (pid:283317) was sent SIGTERM!
+[2023-10-05 20:11:17 +0000] [283216] [ERROR] Worker (pid:283319) was sent SIGTERM!
+[2023-10-05 20:11:17 +0000] [283216] [ERROR] Worker (pid:283323) was sent SIGTERM!
+[2023-10-05 20:11:17 +0000] [283216] [INFO] Shutting down: Master
+[2023-10-05 20:11:53 +0000] [481] [INFO] Starting gunicorn 21.2.0
+[2023-10-05 20:11:53 +0000] [481] [INFO] Listening at: unix:/topsoj.sock (481)
+[2023-10-05 20:11:53 +0000] [481] [INFO] Using worker: sync
+[2023-10-05 20:11:53 +0000] [532] [INFO] Booting worker with pid: 532
+[2023-10-05 20:11:53 +0000] [533] [INFO] Booting worker with pid: 533
+[2023-10-05 20:11:53 +0000] [534] [INFO] Booting worker with pid: 534
+2023-10-05 20:11:57,666 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:11:57,669 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:11:57,914 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:11:57,914 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:11:58,121 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:11:58,123 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:18:04 +0000] [481] [CRITICAL] WORKER TIMEOUT (pid:532)
+[2023-10-05 20:18:08 +0000] [481] [CRITICAL] WORKER TIMEOUT (pid:533)
+[2023-10-05 20:18:12 +0000] [481] [ERROR] Worker (pid:532) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:18:12 +0000] [481] [ERROR] Worker (pid:533) was sent SIGKILL! Perhaps out of memory?
+[2023-10-05 20:18:12 +0000] [1176] [INFO] Booting worker with pid: 1176
+[2023-10-05 20:18:12 +0000] [1179] [INFO] Booting worker with pid: 1179
+2023-10-05 20:18:19,425 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:18:19,428 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:18:19,696 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:18:19,698 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:18:46,525 ERROR application MainThread : Exception on /contest/test/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 104, in editcontest
+    new_description = request.form.get("description").replace('\r', '')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+[2023-10-05 20:21:01 +0000] [481] [INFO] Handling signal: term
+[2023-10-05 20:21:01 +0000] [1176] [INFO] Worker exiting (pid: 1176)
+[2023-10-05 20:21:01 +0000] [1179] [INFO] Worker exiting (pid: 1179)
+[2023-10-05 20:21:01 +0000] [534] [INFO] Worker exiting (pid: 534)
+[2023-10-05 20:21:05 +0000] [481] [INFO] Shutting down: Master
+[2023-10-05 20:21:06 +0000] [1861] [INFO] Starting gunicorn 21.2.0
+[2023-10-05 20:21:06 +0000] [1861] [INFO] Listening at: unix:/topsoj.sock (1861)
+[2023-10-05 20:21:06 +0000] [1861] [INFO] Using worker: sync
+[2023-10-05 20:21:06 +0000] [1868] [INFO] Booting worker with pid: 1868
+[2023-10-05 20:21:06 +0000] [1869] [INFO] Booting worker with pid: 1869
+[2023-10-05 20:21:06 +0000] [1870] [INFO] Booting worker with pid: 1870
+2023-10-05 20:21:13,517 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:21:13,519 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:21:13,746 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:21:13,752 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:21:14,000 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:21:14,001 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:21:18,883 ERROR application MainThread : Exception on /contest/test/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 113, in editcontest
+    if not new_description:
+           ^^^^^^^^^^^^^^^
+NameError: name 'new_description' is not defined
+2023-10-05 20:21:30,246 ERROR application MainThread : Exception on /contest/test/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 113, in editcontest
+    if not new_description:
+           ^^^^^^^^^^^^^^^
+NameError: name 'new_description' is not defined
+[2023-10-05 20:22:25 +0000] [1861] [CRITICAL] WORKER TIMEOUT (pid:1869)
+[2023-10-05 20:22:52 +0000] [1869] [INFO] Worker exiting (pid: 1869)
+[2023-10-05 20:22:53 +0000] [1861] [ERROR] Worker (pid:1869) exited with code 1
+[2023-10-05 20:22:53 +0000] [1861] [ERROR] Worker (pid:1869) exited with code 1.
+[2023-10-05 20:22:53 +0000] [1914] [INFO] Booting worker with pid: 1914
+2023-10-05 20:22:56,950 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:22:56,951 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:25:42 +0000] [1861] [INFO] Handling signal: term
+[2023-10-05 20:25:42 +0000] [1914] [INFO] Worker exiting (pid: 1914)
+[2023-10-05 20:25:42 +0000] [1868] [INFO] Worker exiting (pid: 1868)
+[2023-10-05 20:25:42 +0000] [1870] [INFO] Worker exiting (pid: 1870)
+[2023-10-05 20:25:42 +0000] [1861] [ERROR] Worker (pid:1914) was sent SIGTERM!
+[2023-10-05 20:25:43 +0000] [1861] [INFO] Shutting down: Master
+[2023-10-05 20:25:43 +0000] [1971] [INFO] Starting gunicorn 21.2.0
+[2023-10-05 20:25:43 +0000] [1971] [INFO] Listening at: unix:/topsoj.sock (1971)
+[2023-10-05 20:25:43 +0000] [1971] [INFO] Using worker: sync
+[2023-10-05 20:25:43 +0000] [1973] [INFO] Booting worker with pid: 1973
+[2023-10-05 20:25:43 +0000] [1974] [INFO] Booting worker with pid: 1974
+[2023-10-05 20:25:43 +0000] [1975] [INFO] Booting worker with pid: 1975
+2023-10-05 20:25:47,106 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:25:47,108 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:25:47,337 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:25:47,338 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:25:47,682 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:25:47,684 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:25:50 +0000] [1971] [INFO] Handling signal: term
+[2023-10-05 20:25:50 +0000] [1974] [INFO] Worker exiting (pid: 1974)
+[2023-10-05 20:25:50 +0000] [1975] [INFO] Worker exiting (pid: 1975)
+[2023-10-05 20:25:50 +0000] [1973] [INFO] Worker exiting (pid: 1973)
+[2023-10-05 20:25:50 +0000] [1971] [ERROR] Worker (pid:1974) was sent SIGTERM!
+[2023-10-05 20:25:50 +0000] [1971] [ERROR] Worker (pid:1975) was sent SIGTERM!
+[2023-10-05 20:25:50 +0000] [1971] [INFO] Shutting down: Master
+[2023-10-05 20:25:50 +0000] [1978] [INFO] Starting gunicorn 21.2.0
+[2023-10-05 20:25:50 +0000] [1978] [INFO] Listening at: unix:/topsoj.sock (1978)
+[2023-10-05 20:25:50 +0000] [1978] [INFO] Using worker: sync
+[2023-10-05 20:25:50 +0000] [1979] [INFO] Booting worker with pid: 1979
+[2023-10-05 20:25:50 +0000] [1980] [INFO] Booting worker with pid: 1980
+[2023-10-05 20:25:50 +0000] [1981] [INFO] Booting worker with pid: 1981
+2023-10-05 20:25:54,107 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:25:54,110 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:25:54,264 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:25:54,266 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:25:54,506 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:25:54,508 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:26:13 +0000] [1978] [INFO] Handling signal: term
+[2023-10-05 20:26:13 +0000] [1979] [INFO] Worker exiting (pid: 1979)
+[2023-10-05 20:26:13 +0000] [1980] [INFO] Worker exiting (pid: 1980)
+[2023-10-05 20:26:13 +0000] [1981] [INFO] Worker exiting (pid: 1981)
+[2023-10-05 20:26:13 +0000] [1978] [ERROR] Worker (pid:1980) was sent SIGTERM!
+[2023-10-05 20:26:13 +0000] [1978] [ERROR] Worker (pid:1981) was sent SIGTERM!
+[2023-10-05 20:26:13 +0000] [1978] [ERROR] Worker (pid:1979) was sent SIGTERM!
+[2023-10-05 20:26:13 +0000] [1978] [INFO] Shutting down: Master
+[2023-10-05 20:26:13 +0000] [1986] [INFO] Starting gunicorn 21.2.0
+[2023-10-05 20:26:13 +0000] [1986] [INFO] Listening at: unix:/topsoj.sock (1986)
+[2023-10-05 20:26:13 +0000] [1986] [INFO] Using worker: sync
+[2023-10-05 20:26:13 +0000] [1987] [INFO] Booting worker with pid: 1987
+[2023-10-05 20:26:13 +0000] [1988] [INFO] Booting worker with pid: 1988
+[2023-10-05 20:26:13 +0000] [1989] [INFO] Booting worker with pid: 1989
+[2023-10-05 20:26:14 +0000] [1986] [INFO] Handling signal: term
+2023-10-05 20:26:16,908 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:26:16,910 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:26:16 +0000] [1989] [INFO] Worker exiting (pid: 1989)
+2023-10-05 20:26:17,129 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:26:17,130 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:26:17 +0000] [1988] [INFO] Worker exiting (pid: 1988)
+2023-10-05 20:26:17,421 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:26:17,422 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:26:17 +0000] [1987] [INFO] Worker exiting (pid: 1987)
+[2023-10-05 20:26:17 +0000] [1986] [INFO] Shutting down: Master
+[2023-10-05 20:26:17 +0000] [1994] [INFO] Starting gunicorn 21.2.0
+[2023-10-05 20:26:17 +0000] [1994] [INFO] Listening at: unix:/topsoj.sock (1994)
+[2023-10-05 20:26:17 +0000] [1994] [INFO] Using worker: sync
+[2023-10-05 20:26:18 +0000] [1995] [INFO] Booting worker with pid: 1995
+[2023-10-05 20:26:18 +0000] [1996] [INFO] Booting worker with pid: 1996
+[2023-10-05 20:26:18 +0000] [1997] [INFO] Booting worker with pid: 1997
+2023-10-05 20:26:21,557 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:26:21,558 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:26:21,834 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:26:21,835 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:26:22,058 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:26:22,060 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-05 20:37:18 +0000] [482] [INFO] Starting gunicorn 21.2.0
+[2023-10-05 20:37:18 +0000] [482] [INFO] Listening at: unix:/topsoj.sock (482)
+[2023-10-05 20:37:18 +0000] [482] [INFO] Using worker: sync
+[2023-10-05 20:37:18 +0000] [522] [INFO] Booting worker with pid: 522
+[2023-10-05 20:37:18 +0000] [527] [INFO] Booting worker with pid: 527
+[2023-10-05 20:37:18 +0000] [536] [INFO] Booting worker with pid: 536
+2023-10-05 20:37:22,872 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:37:22,873 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:37:23,270 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:37:23,271 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-05 20:37:23,389 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-05 20:37:23,390 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-10-05 22:08:18,372] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-05 22:09:21,643] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-05 22:09:28,986] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [problem] [INFO] [2023-10-05 22:11:08,741] User #1 (admin) created problem sum_of_squares
+[CTFOJ] [auth] [INFO] [2023-10-05 22:11:16,984] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-05 22:11:47,652] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [problem] [INFO] [2023-10-05 22:43:34,819] User #1 (admin) created problem geo1
+[CTFOJ] [auth] [INFO] [2023-10-05 22:43:42,372] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+2023-10-06 02:20:15,469 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-10-06 02:20:17,764 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-10-06 02:20:18,297 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-10-06 02:20:18,976 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[CTFOJ] [auth] [INFO] [2023-10-06 15:24:18,262] User #4 (Retix) logged in on IP 184.146.17.138
+[CTFOJ] [auth] [INFO] [2023-10-06 16:15:18,223] User #1 (admin) logged in on IP 99.228.220.108
+[2023-10-06 18:02:17 +0000] [482] [CRITICAL] WORKER TIMEOUT (pid:522)
+[2023-10-06 18:02:21 +0000] [482] [ERROR] Worker (pid:522) was sent SIGKILL! Perhaps out of memory?
+[2023-10-06 18:02:21 +0000] [13316] [INFO] Booting worker with pid: 13316
+[2023-10-06 18:02:52 +0000] [482] [CRITICAL] WORKER TIMEOUT (pid:13316)
+[2023-10-06 18:02:57 +0000] [482] [ERROR] Worker (pid:13316) was sent SIGKILL! Perhaps out of memory?
+[2023-10-06 18:02:57 +0000] [13319] [INFO] Booting worker with pid: 13319
+2023-10-06 18:03:03,279 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-06 18:03:03,282 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-06 18:17:50 +0000] [487] [INFO] Starting gunicorn 21.2.0
+[2023-10-06 18:17:50 +0000] [487] [INFO] Listening at: unix:/topsoj.sock (487)
+[2023-10-06 18:17:50 +0000] [487] [INFO] Using worker: sync
+[2023-10-06 18:17:50 +0000] [515] [INFO] Booting worker with pid: 515
+[2023-10-06 18:17:50 +0000] [516] [INFO] Booting worker with pid: 516
+[2023-10-06 18:17:50 +0000] [525] [INFO] Booting worker with pid: 525
+2023-10-06 18:17:54,673 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-06 18:17:54,674 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-06 18:17:54,883 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-06 18:17:54,883 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-06 18:17:55,098 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-06 18:17:55,099 DEBUG root MainThread : Settings validation: Homepage file exists.

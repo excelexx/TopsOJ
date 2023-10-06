@@ -6,26 +6,23 @@
 
 {% block main %}
 <div class="profileDiv">
-    <h1>{{ user_data["username"] }}</h1>
+    <h1><a style="color: #741F22" href="#"><b>{{ user_data["username"]|title }}</b></a>'s Profile</h1>
     <hr>
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
         <details>
             <summary>User Info</summary>
-            <div>Email: {{ user_data["email"] }}</div>
-            <div>Banned: {{ user_data["banned"] == 1 }}</div>
-            <div>Verified: {{ user_data["verified"] == 1 }}</div>
+            <div><b>Email:</b> {{ user_data["email"] }}</div>
+            <div><b>Banned:</b> {{ user_data["banned"] == 1 }}</div>
+            <div><b>Verified:</b> {{ user_data["verified"] == 1 }}</div>
         </details>
         <br>
     {% endif %}
-    📅 Joined {{ user_data["join_date"] }}
-    <br>
-    <br>
-    🎯 Collected {{ user_data["total_points"] }} {{ 'Point' if user_data["total_points"] == 1 else 'Points' }}
-    <br>
-    <br>
-    🚩 Captured {{ user_data["problems_solved"] }} {{ 'Flag' if user_data["problems_solved"] == 1 else 'Flags' }}
-    <br>
-    <br>
-    🏆 Participated in {{ user_data["contests_completed"] }} {{ 'Contest' if user_data["contests_completed"] == 1 else 'Contests' }}
+    📅 Joined <b>{{ user_data["join_date"] }}</b>
+    <br><br>
+    🎯 Collected <b>{{ user_data["total_points"] }}</b> {{ 'Point' if user_data["total_points"] == 1 else 'Points' }}
+    <br><br>
+    💯 Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'Problem' if user_data["problems_solved"] == 1 else 'Problems' }}
+    <br><br>
+    🏆 Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'Contest' if user_data["contests_completed"] == 1 else 'Contests' }}
 </div>
 {% endblock %}

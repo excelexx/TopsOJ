@@ -21,6 +21,7 @@
     </div>
 
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
+
     <div class="row" id="description" style="margin-top: 7px;">
         <div class="col-sm">
             <h4><u>Raw Markdown - Description</u></h4>
@@ -44,6 +45,7 @@
                required>
         <label for="start">Start Date & Time</label>
     </div>
+
     <div class="form-floating">
         <input class="form-control mb-3 dtl"
                type="datetime-local"
@@ -54,6 +56,7 @@
                required>
         <label for="end">End Date & Time</label>
     </div>
+
     <div class="form-control mb-3" style="border: 0;">
         <div>
             <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible" {% if data['scoreboard_visible'] %}checked{% endif %}>
@@ -71,14 +74,46 @@
 {% block script %}
 <script>
     const contestId = "{{ data['id'] }}";
-    const description = document.getElementById("description");
-    const outputDiv = document.getElementById("description-out");
-    outputDiv.attachShadow({mode: "open"});
-    function update() {
-        injectEditor(outputDiv, description.value);
-        description.style.height = outputDiv.offsetHeight + "px";
-    }
-    description.addEventListener("input", update);
+    const md_raw_description = document.querySelector("#description_md_raw");
+    const html_description = document.querySelector("#description_html");
+    var desc_opened = false;
+    !async function() {
+        const md_desc_data = await fetch("/api/contests?id="+contestId).then(b => b.text())
+        .then(b => JSON.parse(b)).then(b => {
+            if (b['status'] !== "success") {
+                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                return;
+            } return b["data"][contestId+"_md"];
+        }).catch(e => { console.error(e); });
+        const html_desc_data = await fetch("/api/contests?id="+contestId).then(b => b.text())
+        .then(b => JSON.parse(b)).then(b => {
+            if (b['status'] !== "success") {
+                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                return;
+            } return b["data"][contestId+"_html"];
+        }).catch(e => { console.error(e); });
+        if (md_desc_data === "") {
+            md_raw_description.innerText = "The markdown for the description goes here...";
+            html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+        } else {
+            md_raw_description.innerText = md_desc_data;
+            html_description.innerHTML = html_desc_data;
+            document.querySelector("#md_inp_desc").value = md_desc_data;
+            document.querySelector("#html_inp_desc").value = html_desc_data;
+            renderLatex();
+        } document.querySelector("#open_description").addEventListener("click", function() {
+            let inp_desc_data = md_desc_data;
+            if (desc_opened) inp_desc_data = md_raw_description.innerText;
+            md2html_interactive(inp_desc_data).then((result) => {
+                md_raw_description.innerText = result.md;
+                html_description.innerHTML = result.html;
+                renderLatex();
+                document.querySelector("#md_inp_desc").value = result.md;
+                document.querySelector("#html_inp_desc").value = result.html;
+                if (!desc_opened) desc_opened = true;
+            }).catch((e) => { console.error(e); });
+        });
+    } ();
 
     document.querySelectorAll(".dtl").forEach(function (e) {
         var split = e.getAttribute("value").split(" ");
@@ -104,15 +139,5 @@
         formEnd.setAttribute("type", "text");
         formEnd.value = end;
     }
-
-    fetch("/api/contests?id=" + contestId).then(b => b.text())
-        .then(b => JSON.parse(b)).then(b => {
-            if (b["status"] !== "success") {
-                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-                return;
-            }
-            description.value = b["data"][contestId];
-            update();
-        });
 </script>
 {% endblock %}
