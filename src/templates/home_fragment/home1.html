@@ -19,7 +19,8 @@
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;
         }
-        inject(document.getElementById("home"), b["data"]["data"], true)
+        document.getElementById("home").innerHTML = b["data"]["data"];
+        document.getElementById("home").classList.remove("hidden");
     });
 </script>
 {% endblock %}

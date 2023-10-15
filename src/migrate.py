@@ -22,19 +22,8 @@ db = cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
 # Create new columns
-db.execute("ALTER TABLE problems ADD COLUMN 'flag_hint' varchar(256) NOT NULL DEFAULT('')")
-db.execute("ALTER TABLE problems ADD COLUMN 'instanced' boolean NOT NULL DEFAULT(0)")
-db.execute("ALTER TABLE contest_problems ADD COLUMN 'instanced' boolean NOT NULL DEFAULT(0)")
-db.execute("ALTER TABLE contests ADD COLUMN 'scoreboard_key' varchar(36)")
-for e in db.execute("SELECT id FROM contests"):
-    db.execute("UPDATE contests SET scoreboard_key=? WHERE id=?", str(uuid.uuid4()), e["id"])
-db.execute(("CREATE TABLE user_perms ('id' integer PRIMARY KEY NOT NULL, "
-            "'user_id' integer NOT NULL, 'perm_id' integer NOT NULL)"))
-for user in db.execute("SELECT * FROM users WHERE admin=1 AND NOT id=1"):
-    db.execute("INSERT INTO user_perms (user_id, perm_id) VALUES(?, ?)",
-               user["id"], USER_PERM["ADMIN"])
-db.execute("INSERT INTO user_perms (user_id, perm_id) VALUES(1, ?)", USER_PERM["SUPERADMIN"])
-db.execute("ALTER TABLE users DROP COLUMN admin")
+db.execute("ALTER TABLE contest_users ADD COLUMN 'time_end' datetime")
+db.execute("ALTER TABLE contests ADD COLUMN 'duration_seconds' integer")
 
 db.execute("COMMIT")
 

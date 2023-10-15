@@ -55,14 +55,14 @@ def database():
         ("CREATE TABLE 'contests' ('id' varchar(32) NOT NULL, "
          "'name' varchar(256) NOT NULL, 'start' datetime NOT NULL, "
          "'end' datetime NOT NULL, 'scoreboard_visible' boolean NOT NULL DEFAULT (1), "
-         "'scoreboard_key' varchar(36))"))
+         "'scoreboard_key' varchar(36), 'duration_seconds', integer)"))
     db.execute(
         ("CREATE TABLE 'announcements' ('id' integer PRIMARY KEY NOT NULL, "
          "'name' varchar(256) NOT NULL, 'date' datetime NOT NULL)"))
     db.execute(
         ("CREATE TABLE 'contest_users' ('contest_id' varchar(32) NOT NULL, "
          "'user_id' integer NOT NULL, 'points' integer NOT NULL DEFAULT(0), "
-         "'lastAC' datetime, 'hidden' integer NOT NULL DEFAULT(0))"))
+         "'lastAC' datetime, 'hidden' integer NOT NULL DEFAULT(0), 'time_end' datetime)"))
     db.execute(
         ("CREATE TABLE 'contest_solved' ('contest_id' varchar(32) NOT NULL, "
          "'user_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL)"))

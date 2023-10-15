@@ -25,26 +25,27 @@
 {% endblock %}
 {% block script %}
 <script>
-    fetch("/api/homepage").then(b => b.text())
-            .then(b => JSON.parse(b)).then(b => {
+    fetch("/api/homepage").then(b => b.text()).then(b => JSON.parse(b)).then(b => {
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;
         }
-        inject(document.getElementById("home"), b["data"]["data"], true)
+        document.getElementById("home").innerHTML = b["data"]["data"];
+        document.getElementById("home").classList.remove("hidden");
     });
     const idList = []
     {% for announcement in data %}
         idList.push({{ announcement['id'] }})
     {% endfor %}
-    fetch("/api/announcements?id=" + idList).then(b => b.text())
-            .then(b => JSON.parse(b)).then(b => {
+    fetch("/api/announcements?id=" + idList).then(b => b.text()).then(b => JSON.parse(b)).
+    then(b => {
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;
         }
         for (let id of idList) {
-            inject(document.getElementById("announcement-" + id), b["data"][id], true);
+            document.getElementById("announcement-" + id).innerHTML = b["data"][id+"_html"];
+            document.getElementById("announcement-" + id).classList.remove("hidden");
         }
         seeMore();
     });

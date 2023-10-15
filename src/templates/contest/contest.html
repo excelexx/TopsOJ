@@ -4,32 +4,27 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
+<div style="display: flex; align-items: center;">
 <div style="position: relative; margin-bottom: 0.5rem;">
     <h1 style="display: inline;">{{ title }}</h1>
     {% if scoreboard or check_perm(["ADMIN", "SUPERADMIN"]) %}
-        <div class="dropdown" style="display: inline; margin-left: 4px;">
-            <button class="btn btn-secondary dropdown-toggle" type="button"
-                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                    style="margin-top: -18px;">Actions</button>
-            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                {% if scoreboard %}
-                    <a class="dropdown-item" href="{{ request.path }}/scoreboard">Scoreboard</a>
-                {% endif %}
-                {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                    <a class="dropdown-item"
-                       href="/admin/submissions?contest_id={{ request.path[9:] }}">Submissions</a>
-                    <a class="dropdown-item"
-                       href="{{ request.path }}/addproblem">Add Problem</a>
-                    <a class="dropdown-item"
-                       href="{{ request.path }}/drafts">View Draft Problems</a>
-                    <a class="dropdown-item"
-                       href="{{ request.path }}/notify">Notify Participants</a>
-                    <a class="dropdown-item"
-                       href="/api/contest/scoreboard/{{ request.path[9:] }}?key={{ scoreboard_key }}">Export CTFtime Scoreboard</a>
-                {% endif %}
+            <div class="dropdown" id="contest-dropdown" style="display: inline; margin-left: 15px;">
+       	        <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
+                <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">                                
+                    {% if scoreboard %}
+                        <li><a class="dropdown-item" href="{{ request.path }}/scoreboard">View Scoreboard</a></li>
+                    {% endif %}
+                    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+		        <li><div class="dropdown-divider" style="margin-bottom: 10px;"><div></li
+                        <li><a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:] }}">Submissions</a></li>
+                        <li><a class="dropdown-item" href="{{ request.path }}/addproblem">Add Problem</a></li>
+                        <li><a class="dropdown-item" href="{{ request.path }}/drafts">View Draft Problems</a></li>
+                        <li><a class="dropdown-item" href="{{ request.path }}/notify">Notify Participants</a></li>
+                    {% endif %}
+	        </ul>
             </div>
-        </div>
-    {% endif %}
+        {% endif %}
+    </div>
 </div>
 <div style="overflow-x: auto;">
     <table class="table table-hover table-full-width">

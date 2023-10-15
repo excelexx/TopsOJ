@@ -214,12 +214,16 @@ def contest_problem():
     if len(data) == 0 or (data[0]["draft"] and not api_admin()):
         return json_fail("Problem not found", 404)
 
-    description = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.md")
-    hints = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.md")
+    description_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.md")
+    description_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.html")
+    hints_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.md")
+    hints_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.html")
 
     returns = {
-        "description": description,
-        "hints": hints,
+        "description_md": description_md,
+        "description_html": description_html,
+        "hints_md": hints_md,
+        "hints_html": hints_html,
         "flag_hint": data[0]["flag_hint"],
     }
     return json_success(returns)
@@ -276,7 +280,7 @@ def contests():
 
 @api.route("/announcements")
 def announcement():
-    if app.config["USE_HOMEPAGE"] and read_file(app.config['HOMEPAGE_FILE'])[0] == '2':
+    if app.config["USE_HOMEPAGE"] and read_file(app.config['HOMEPAGE_FILE'])[20] == '2':
         return _announcement()
     elif not api_logged_in():
         return json_fail("Unauthorized", 401)
@@ -305,4 +309,8 @@ def homepage():
 
 
 def _homepage():
-    return json_success({"data": read_file(app.config['HOMEPAGE_FILE'])[2:]})
+    returns = {
+	"data_md" : read_file(f"metadata/homepage.md"),
+	"data_html" : read_file(f"metadata/homepage.html")
+    }
+    return json_success(returns)

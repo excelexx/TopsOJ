@@ -110,7 +110,7 @@ def editcontest(contest_id):
     if not new_name:
         flash('Name cannot be empty', 'danger')
         return render_template('contest/edit.html', data=data[0]), 400
-    if not new_description_md or new_description_html:
+    if not new_description_md or not new_description_html:
         flash('Description cannot be empty', 'danger')
         return render_template('contest/edit.html', data=data[0]), 400
 
@@ -513,17 +513,19 @@ def contest_add_problem(contest_id):
 
     problem_id = request.form.get("id")
     name = request.form.get("name")
-    description = request.form.get("description")
-    hints = request.form.get("hints")
+    description_md = request.form.get("description_md")
+    description_html = request.form.get("description_html")
+    hints_md = request.form.get("hints_md")
+    hints_html = request.form.get("hints_html")
     category = request.form.get("category")
-    flag = request.form.get("flag")
+    answer = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
     if not flag_hint:
         flag_hint = ""
     instanced = bool(request.form.get("instanced"))
 
-    if not problem_id or not name or not description or not category or not flag:
+    if not problem_id or not name or not description_md or not description_html or not category or not answer:
         flash('You have not entered all required fields', 'danger')
         return render_template("contest/create_problem.html"), 400
 
@@ -533,7 +535,7 @@ def contest_add_problem(contest_id):
         return render_template("contest/create_problem.html"), 400
 
     # Check if flag is valid
-    if not verify_flag(flag):
+    if not verify_flag(answer):
         flash('Invalid flag', 'danger')
         return render_template("contest/create_problem.html"), 400
 
@@ -545,7 +547,8 @@ def contest_add_problem(contest_id):
         flash('A problem with this name or ID already exists', 'danger')
         return render_template("contest/create_problem.html"), 409
 
-    description = description.replace('\r', '')
+    description_md = description_md.replace('\r', '')
+    description_html = description_html.replace('\r', '')
 
     # Check for static vs dynamic scoring
     score_type = request.form.get("score_type")
@@ -561,7 +564,7 @@ def contest_add_problem(contest_id):
         db.execute(("INSERT INTO contest_problems VALUES(:cid, :pid, :name, :pv, "
                     ":category, :flag, :draft, :min, :max, :users, :fhint, :inst)"),
                    cid=contest_id, pid=problem_id, name=name, pv=max_points,
-                   category=category, flag=flag, draft=draft, min=min_points,
+                   category=category, flag=answer, draft=draft, min=min_points,
                    max=max_points, users=users_decay, fhint=flag_hint, inst=instanced)
     else:  # assume static
         point_value = request.form.get("point_value")
@@ -575,7 +578,7 @@ def contest_add_problem(contest_id):
                     "VALUES(:cid, :pid, :name, :pv, :category, :flag, :draft, "
                     ":fhint, :inst)"),
                    cid=contest_id, pid=problem_id, name=name, pv=point_value,
-                   category=category, flag=flag, draft=draft, fhint=flag_hint,
+                   category=category, flag=answer, draft=draft, fhint=flag_hint,
                    inst=instanced)
 
     # Check if file exists & upload if it does
@@ -586,11 +589,13 @@ def contest_add_problem(contest_id):
         filename = problem_id + ".zip"
         filepath = "dl/" + contest_id + "/"
         file.save(filepath + filename)
-        description += f'\n\n[{filename}](/{filepath + filename})'
+        description_md += f'\n\n[{filename}](/{filepath + filename})'
 
     os.makedirs(f'metadata/contests/{contest_id}/{problem_id}')
-    write_file(f'metadata/contests/{contest_id}/{problem_id}/description.md', description)
-    write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.md', hints)
+    write_file(f'metadata/contests/{contest_id}/{problem_id}/description.md', description_md)
+    write_file(f'metadata/contests/{contest_id}/{problem_id}/description.html', description_html)
+    write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.md', hints_md)
+    write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.html', hints_html)
 
     # Go to contest page on success
     flash('Problem successfully created', 'success')
