@@ -18,11 +18,20 @@
 
     <div class="form-floating">
         <input class="form-control mb-3"
-        name="contest_name"
-        id="name"
-        placeholder="Contest Name"
-        required>
+            name="contest_name"
+            id="name"
+            placeholder="Contest Name"
+            required>
         <label for="name">Contest Name</label>
+    </div>
+
+    <div class="form-floating">
+        <input class="form-control mb-3"
+            name="contest_name"
+            id="duration"
+            placeholder="Duration"
+            required>
+        <label for="name">Contest Duration</label>
     </div> <br>
 
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
@@ -60,10 +69,6 @@
     </div>
 
     <!--<div class="form-control mb-3" style="border: 0;">
-        <div>
-            <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible">
-            <label for="scoreboard_visible">Scoreboard Visible?</label>
-        </div>
         <div>Live scoreboard feed (for CTFtime): <span id="lsf_host"></span>/api/contest/scoreboard/<span id="lsf_cid"></span>?key=<span id="lsf_key"></span></div>
         <input type="hidden" name="scoreboard_key">
         <script>
@@ -76,6 +81,16 @@
           });
         </script>
     </div>-->
+
+    <div>
+        <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible">
+        <label for="scoreboard_visible">Scoreboard Visible?</label>
+    </div>
+
+    <div>
+        <input type="checkbox" id="use_window_clock" name="use_window_clock">
+        <label for="scoreboard_visible">Use Window Clock?</label>
+    </div> <br>
 
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create Contest">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
