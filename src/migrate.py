@@ -22,8 +22,7 @@ db = cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
 # Create new columns
-db.execute("ALTER TABLE contest_users ADD COLUMN 'time_end' datetime")
-db.execute("ALTER TABLE contests ADD COLUMN 'duration_seconds' integer")
+db.execute("ALTER TABLE contests ADD COLUMN 'use_window_timer' boolean NOT NULL DEFAULT(1)")
 
 db.execute("COMMIT")
 

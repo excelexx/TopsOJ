@@ -4,6 +4,17 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
+{% if ended %}
+<div class="alert alert-info alert-dismissible fade show" role="alert">
+    This contest has ended, so solving a question will not contribute to your points or scoreboard.
+    The submission limit has also been lifted.
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+    </button>
+</div>
+{% endif %}
 <div style="display: flex; align-items: center;">
     <h1><a href="{{ request.path[:-11] }}">{{ title }}</a></h1>
     <div class="dropdown" id="contest-dropdown" style="display: inline-block; margin-left: 15px;">

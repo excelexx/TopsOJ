@@ -39,13 +39,21 @@
 <h1>Ongoing Contests</h1>
 {% if current | length == 0 %}
 	There are no ongoing contests.
+{% else %}
+	<div class="alert alert-primary alert-dismissible fade show" role="alert">
+		Clicking into a contest will <b>automatically</b> register you for the contest.
+        	<button type="button"
+                	class="btn-close"
+                	data-bs-dismiss="alert"
+        	        aria-label="Close"></button>
+	</div>
 {% endif %}
 {% for contest in current %}
     <div class="card post-card" style="max-height: 600px;">
         <div class="see-more-wrapper">
             <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
         </div>
-        <h3><a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a></h3>
+        <h3><a href="/contest/{{ contest['id'] }}" id="contest-{{ contest['id'] }}-link">{{ contest["name"] }}</a></h3>
         <p style="margin-bottom: 0;">Start: <span class="dt">{{ contest["start"] }}</span></p>
         <p style="margin-bottom: 0;">End: <span class="dt">{{ contest["end"] }}</span></p>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
@@ -119,15 +127,17 @@
             return;
         }
         for (let id of idList) {
-            document.getElementById("contest-" + id).innerHTML = b["data"][id+"_html"];
-            document.getElementById("contest-" + id).classList.remove("hidden");
-        }
+	    contest_element = document.querySelector("#contest-" + id)
+            contest_element.innerHTML = b["data"][id+"_html"];
+            contest_element.classList.remove("hidden");
+       	}
+        renderLatex();
         seeMore();
     });
     for (let node of document.getElementsByClassName("btn-delete")) {
         node.addEventListener("click", function() {
             let id = this.getAttribute("data-id");
-            document.getElementById("confirm").style.display = "block";
+            document.querySelector("#confirm").style.display = "block";
             document.querySelector("#confirm input[name='aid']").setAttribute("value", id);
         });
     }

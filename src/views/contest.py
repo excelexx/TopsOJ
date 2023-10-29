@@ -82,8 +82,10 @@ def contest(contest_id):
         }
         data.append(keys)
 
+    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+
     return render_template("contest/contest.html", title=title, scoreboard=scoreboard,
-                           scoreboard_key=scoreboard_key, data=data)
+                           scoreboard_key=scoreboard_key, data=data, ended=ended)
 
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
@@ -112,7 +114,7 @@ def editcontest(contest_id):
         return render_template('contest/edit.html', data=data[0]), 400
     if not new_description_md or not new_description_html:
         flash('Description cannot be empty', 'danger')
-        return render_template('contest/edit.html', data=data[0]), 400
+        return render_template('../templates/contest/edit.html', data=data[0]), 400
 
     # Ensure start and end dates are valid
     check_start = datetime.strptime(start, "%Y-%m-%dT%H:%M:%S.%fZ")
@@ -225,6 +227,8 @@ def contest_problem(contest_id, problem_id):
     if len(check) != 1 or (check[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN"])):
         return render_template("contest/contest_problem_noexist.html"), 404
 
+    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+
     # Check if problem is solved
     check[0]["solved"] = len(db.execute(
         ("SELECT * FROM contest_solved WHERE contest_id=:cid AND "
@@ -232,15 +236,9 @@ def contest_problem(contest_id, problem_id):
         cid=contest_id, pid=problem_id, uid=session["user_id"])) == 1
 
     if request.method == "GET":
-        return render_template("contest/contest_problem.html", data=check[0])
+        return render_template("contest/contest_problem.html", data=check[0], ended=ended)
 
     # Reached via POST
-
-    # Ensure contest hasn't ended
-    if contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id)):
-        flash('This contest has ended', 'danger')
-        return render_template("contest/contest_problem.html", data=check[0]), 400
-
     # Check if user is disqualified and in the contest
     user = db.execute(
         "SELECT * FROM contest_users WHERE user_id=:uid AND contest_id=:cid",
@@ -252,20 +250,55 @@ def contest_problem(contest_id, problem_id):
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=session["user_id"])
 
-    flag = request.form.get("flag")
-    if not flag or not verify_flag(flag):
-        flash('Invalid flag', 'danger')
+    ans = request.form.get("answer")
+    if not ans or not verify_flag(ans):
+        flash('Invalid answer', 'danger')
         return render_template("contest/contest_problem.html", data=check[0]), 400
+
+    # Ensure contest hasn't ended
+    if ended:
+        if ans != check[0]["flag"]:
+            flash('Your answer is incorrect', 'danger')
+            return render_template("contest/contest_problem.html", data=check[0])
+        flash('Congratulations! You have solved this problem!', 'success')
+
+        check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
+                         "AND user_id=:uid AND problem_id=:pid"),
+                        cid=contest_id, uid=session["user_id"], pid=problem_id)
+        if len(check1) == 0:
+            db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
+                        "VALUES(:cid, :uid, :pid)"),
+                       cid=contest_id, pid=problem_id, uid=session["user_id"])
+            points = 0
+            db.execute(("UPDATE contest_users SET lastAC=datetime('now'), "
+                        "points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
+                       cid=contest_id, points=points, uid=session["user_id"])
+
+
+        check[0]["solved"] = True
+        return render_template("contest/contest_problem.html", data=check[0]), 400
+
+    sub_cnt = db.execute(("SELECT COUNT(*) FROM submissions WHERE user_id=:uid "
+                      "AND contest_id=:cid AND problem_id=:pid"),
+                     uid=session["user_id"], cid=contest_id, pid=problem_id)[0]["COUNT(*)"]+1
+    limit = 15 # the submission limit is 15
+
+    if sub_cnt > limit and not check_perm(["ADMIN", "SUPERADMIN"]):
+        flash(f'You have reached your submission limit of {limit} for this question.', 'warning')
+        return render_template("contest/contest_problem.html", data=check[0])
 
     db.execute(
         ("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
          "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
         uid=session["user_id"], pid=problem_id, cid=contest_id,
-        correct=(flag == check[0]["flag"]), flag=flag)
+        correct=(ans == check[0]["flag"]), flag=ans)
 
     # Check if flag is correct
-    if flag != check[0]["flag"]:
-        flash('Your flag is incorrect', 'danger')
+    if ans != check[0]["flag"]:
+        left = str(limit-sub_cnt)
+        if check_perm(["ADMIN", "SUPERADMIN"]):
+            left = '\u221e'
+        flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
         return render_template("contest/contest_problem.html", data=check[0])
 
     # Check if user has already found this flag
@@ -286,8 +319,11 @@ def contest_problem(contest_id, problem_id):
                        cid=contest_id, points=points, uid=session["user_id"])
 
     check[0]["solved"] = True
-    flash('Congratulations! You have solved this problem!', 'success')
-    return render_template("contest/contest_problem.html", data=check[0])
+    left = str(limit-sub_cnt)
+    if check_perm(["ADMIN", "SUPERADMIN"]):
+        left = '\u221e'
+    flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
+    return render_template("contest/contest_problem.html", data=check[0], ended=ended)
 
 
 @api.route("/<contest_id>/problem/<problem_id>/publish", methods=["POST"])
@@ -334,24 +370,23 @@ def edit_contest_problem(contest_id, problem_id):
     # Reached via POST
 
     new_name = request.form.get("name")
-    new_description = request.form.get("description")
-    new_hint = request.form.get("hints")
+    new_description_md = request.form.get("description_md")
+    new_description_html = request.form.get("description_html")
+    new_hint_md = request.form.get("hints_md")
+    new_hint_html = request.form.get("hints_html")
     new_category = request.form.get("category")
     new_points = request.form.get("point_value")
-    new_flag = request.form.get("flag")
-    new_flag_hint = request.form.get("flag_hint")
-    if not new_flag_hint:
-        new_flag_hint = ""
+    new_flag = request.form.get("answer")
     new_instanced = bool(request.form.get("instanced"))
 
-    if (not new_name or not new_description or not new_category
+    if (not new_name or not new_description_md or not new_category
             or (not new_points and data[0]["score_users"] == -1)):
         flash('You have not entered all required fields', 'danger')
         return render_template('contest/edit_problem.html', data=data[0]), 400
 
     if new_flag:
         if not verify_flag(new_flag):
-            flash('Invalid flag', 'danger')
+            flash('Invalid answer', 'danger')
             return render_template('contest/edit_problem.html', data=data[0]), 400
         if request.form.get("rejudge"):
             rejudge_contest_problem(contest_id, problem_id, new_flag)
@@ -359,9 +394,11 @@ def edit_contest_problem(contest_id, problem_id):
         new_flag = data[0]["flag"]
         new_flag_hint = data[0]["flag_hint"]
 
-    new_description = new_description.replace('\r', '')
-    if not new_hint:
-        new_hint = ""
+    new_description_md = new_description_md.replace('\r', '')
+    new_description_html = new_description_html.replace('\r', '')
+    if not new_hint_md:
+        new_hint_md = ""
+        new_hint_html = ""
 
     # Only edit score for statically scored problems whose value has changed
     if data[0]["score_users"] == -1 and data[0]["point_value"] != new_points:
@@ -377,11 +414,13 @@ def edit_contest_problem(contest_id, problem_id):
     db.execute(("UPDATE contest_problems SET name=:name, category=:category, flag=:flag, "
                 "flag_hint=:fhint, instanced=:inst WHERE contest_id=:cid AND problem_id=:pid"),
                name=new_name, category=new_category, flag=new_flag, cid=contest_id,
-               pid=problem_id, fhint=new_flag_hint, inst=new_instanced)
+               pid=problem_id, fhint="", inst=new_instanced)
 
-    write_file(
-        f'metadata/contests/{contest_id}/{problem_id}/description.md', new_description)
-    write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.md', new_hint)
+    write_file(f'metadata/contests/{contest_id}/{problem_id}/description.md', new_description_md)
+    write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.md', new_hint_md)
+    write_file(f'metadata/contests/{contest_id}/{problem_id}/description.html', new_description_html)
+    write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.html', new_hint_html)
+
 
     logger.info((f"User #{session['user_id']} ({session['username']}) edited problem "
                  f"{problem_id} in contest {contest_id}"),
@@ -422,8 +461,10 @@ def contest_scoreboard(contest_id):
              "hidden=1 AND user_id=:uid ORDER BY points DESC, lastAC ASC"),
             cid=contest_id, uid=session["user_id"])
 
+    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+
     return render_template("contest/scoreboard.html",
-                           title=contest_info[0]["name"], data=data, hidden=hidden)
+                           title=contest_info[0]["name"], data=data, hidden=hidden, ended=ended)
 
 
 @api.route("/<contest_id>/scoreboard/ban", methods=["POST"])

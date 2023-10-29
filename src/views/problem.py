@@ -40,7 +40,7 @@ def problem(problem_id):
         return render_template('problem/problem.html', data=data[0]), 400
 
     if not verify_flag(ans):
-        flash('Invalid flag', 'danger')
+        flash('Invalid answer', 'danger')
         return render_template('problem/problem.html', data=data[0]), 400
 
     check = data[0]["flag"] == ans
@@ -49,7 +49,7 @@ def problem(problem_id):
                user_id=session["user_id"], problem_id=problem_id, check=check, flag=ans)
 
     if not check:
-        flash('The flag you submitted was incorrect', 'danger')
+        flash('The answer you submitted was incorrect', 'danger')
         return render_template('problem/problem.html', data=data[0])
 
     # Check if user already solved this problem
@@ -127,9 +127,6 @@ def editproblem(problem_id):
     new_category = request.form.get("category")
     new_points = int(request.form.get("point_value"))
     new_flag = request.form.get("answer")
-    # new_flag_hint = request.form.get("hint")
-    # if not new_flag_hint:
-    #     new_flag_hint = ""
     new_instanced = bool(request.form.get("instanced"))
 
     if not new_name or not new_description_md or not new_category or not new_points:
@@ -138,7 +135,7 @@ def editproblem(problem_id):
 
     if new_flag:
         if not verify_flag(new_flag):
-            flash('Invalid flag', 'danger')
+            flash('Invalid answer', 'danger')
             return render_template('problem/edit_problem.html', data=data[0]), 400
         if request.form.get("rejudge"):
             db.execute("UPDATE submissions SET correct=0 WHERE problem_id=:pid",

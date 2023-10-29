@@ -30,9 +30,10 @@
                             <li><a class="nav-link" href="/">Home</a></li>
                             <li><a class="nav-link" href="/problems">Practice</a></li>
                             <li><a class="nav-link" href="/contests">Contests</a></li>
-                            <li><a class="nav-link" href="/ranking">Rankings</a></li>
+                            <li><a class="nav-link" href="/rankings">Rankings</a></li>
+                            <li><a class="nav-link" href="/team">Our Team</a></li>
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"]) %}
-                                <li><a class="nav-link" href="/admin/console">Admin Console</a></li>
+                                <li class="spacer-link"><a class="nav-link" href="/admin/console">Admin Console</a></li>
                             {% endif %}
                         </ul>
                         <ul class="navbar-nav">

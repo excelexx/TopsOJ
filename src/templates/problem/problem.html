@@ -26,6 +26,7 @@
 <div class="flex">
     <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
         <div id="problem-description"></div>
+        <hr> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f" style="color: green;">Discord server</a></b>
         <div id="hint-container">
             <btn class="btn btn-secondary fw-bold" id="togglehint">
                 Show/Hide Hints
@@ -37,10 +38,11 @@
         <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">
             <input class="form-control"
                    name="answer"
+                   id="answer"
                    placeholder="Answer"
                    style="margin-bottom: 0.5rem;"
                    required>
-            <input class="btn btn-primary problem-submit-button" type="submit" value="Submit">
+            <input class="btn btn-primary problem-submit-button" type="submit" id="submit" value="Submit">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
 
@@ -85,6 +87,19 @@
     });
     document.getElementById("togglehint").addEventListener("click", function() {
         hints.classList.toggle("hidden");
+    });
+
+    const answerInput = document.getElementById("answer");
+    const submitButton = document.getElementById("submit");
+
+    answerInput.addEventListener("input", function() {
+        if (answerInput.value.trim() === "") {
+            submitButton.style.transition = "background-color 0.5s";
+            submitButton.style.backgroundColor = "";
+        } else {
+            submitButton.style.transition = "background-color 0.5s";
+            submitButton.style.backgroundColor = "#741F22";
+        }
     });
 </script>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"]) %}

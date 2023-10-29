@@ -30,7 +30,7 @@
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;
         }
-        document.getElementById("home").innerHTML = b["data"]["data"];
+        document.getElementById("home").innerHTML = b["data"]["data_html"];
         document.getElementById("home").classList.remove("hidden");
     });
     const idList = []

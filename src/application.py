@@ -147,7 +147,10 @@ def index():
                                data=data,
                                length=-(-length // 10))
     else:
-        return render_template("index.html", data=data, length=-(-length // 10))
+        is_ongoing_contest = len(db.execute(
+            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+             "start <= datetime('now') ORDER BY end DESC")))
+        return render_template("index.html", data=data, length=-(-length // 10), is_ongoing_contest=is_ongoing_contest)
 
 
 @app.route("/privacy")
@@ -682,9 +685,13 @@ def problems():
     categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0")
     categories.sort(key=lambda x: x['category'])
 
+    is_ongoing_contest = len(db.execute(
+        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+         "start <= datetime('now') ORDER BY end DESC")))
+
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
-                           categories=categories, selected=category)
+                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
@@ -741,7 +748,7 @@ def create_problem():
     if file.filename:
         filename = problem_id + ".zip"
         file.save("dl/" + filename)
-        description += f'\n\n[{filename}](/dl/{filename})'
+        description_md += f'\n\n[{filename}](/dl/{filename})'
 
     # Modify problems table
     db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
@@ -786,11 +793,19 @@ def profile(username):
     return render_template("profile/profile.html", user_data=user_info[0])
 
 
-@app.route("/ranking")
+@app.route("/rankings")
 @login_required
-def ranking():
+def rankings():
     user_info = db.execute("SELECT * FROM users WHERE verified=1 ORDER BY total_points DESC")
-    return render_template("ranking.html", user_data=user_info)
+    is_ongoing_contest = len(db.execute(
+        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+         "start <= datetime('now') ORDER BY end DESC")))
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest)
+
+@app.route("/team")
+@login_required
+def team():
+    return render_template("team.html")
 
 
 # Error handling

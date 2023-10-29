@@ -147,6 +147,20 @@
     font-size: 0.75rem;
 }
 
+.spacer-link {
+    display: flex;
+    align-items: center; /* Center vertically within the flex container */
+}
+
+.spacer-link::before {
+    content: "";
+    display: inline-block;
+    width: 1px; /* Width of the vertical line */
+    height: 30px; /* Height of the vertical line */
+    background-color: rgba(255, 255, 255, 0.55); /* Change to the desired color (e.g., red) */
+    margin: 0 5px; /* Adjust the horizontal margin to create space */
+}
+
 /****************** OTHER PAGES ******************************/
 .profileDiv {
     border-style: solid;
@@ -155,6 +169,27 @@
     border-radius: 5px;
     border-color: lightgray;
     overflow-wrap: break-word;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  color: #90EE90; /* If you want dots under the hoverable text */
+}
+
+/* Tooltip text */
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  padding: 5px 0;
+  border-radius: 6px;
+ 
+  /* Position the tooltip text - see examples below! */
+  position: absolute;
+  z-index: 1;
 }
 
 /****************** MISC DISPLAY FIXES ***********************/
@@ -170,6 +205,10 @@
 .card {
     padding: 16px;
     background-color: #F6F6F6!important;
+}
+
+.alert {
+    border-radius: 15px;
 }
 
 .flex {
@@ -317,24 +356,20 @@ input:-webkit-autofill:active{
     background-color: #ffffff;
 }
 
-.navbar-nav .nav-link.active {
-    font-weight: bold;
-    color: white;
-    background-color: #d8d1be;
-    border-radius: 8px;
-    padding: .5rem 0.75rem;
+.nav-link{
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55)!important;
 }
 
-.navbar-nav .nav-link.active:hover {
+.navbar-nav .nav-link.active {
     font-weight: bold;
+    color: white!important;
     background-color: #d8d1be;
     border-radius: 8px;
-    padding: .5rem 0.75rem;
 }
 
 .navbar-nav .nav-link:hover {
-    color: white;
-    font-weight: 550;
+    color: white!important;
 }
 
 .default-info-container {

@@ -25,15 +25,6 @@
         <label for="name">Contest Name</label>
     </div>
 
-    <div class="form-floating">
-        <input class="form-control mb-3"
-            name="contest_name"
-            id="duration"
-            placeholder="Duration"
-            required>
-        <label for="name">Contest Duration</label>
-    </div> <br>
-
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
     <div class="row" id="description" style="margin-top: 7px;">
         <div class="col-sm">
@@ -68,29 +59,10 @@
                required>
     </div>
 
-    <!--<div class="form-control mb-3" style="border: 0;">
-        <div>Live scoreboard feed (for CTFtime): <span id="lsf_host"></span>/api/contest/scoreboard/<span id="lsf_cid"></span>?key=<span id="lsf_key"></span></div>
-        <input type="hidden" name="scoreboard_key">
-        <script>
-          document.querySelector("#lsf_host").innerText = location.origin;
-          let lsf_key = crypto.randomUUID();
-          document.querySelector("#lsf_key").innerText = lsf_key;
-          document.querySelector("input[name=scoreboard_key]").value = lsf_key;
-          document.querySelector("input[name=contest_id]").addEventListener("change", e => {
-              document.querySelector("#lsf_cid").innerText = e.target.value;
-          });
-        </script>
-    </div>-->
-
     <div style="margin-bottom: 7px; margin-top: 15px;">
         <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible">
         <label for="scoreboard_visible">Scoreboard Visible?</label>
     </div>
-
-    <div>
-        <input type="checkbox" id="use_window_clock" name="use_window_clock">
-        <label for="scoreboard_visible">Use Window Clock?</label>
-    </div> <br>
 
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create Contest">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>

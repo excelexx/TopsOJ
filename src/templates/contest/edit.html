@@ -57,16 +57,11 @@
         <label for="end">End Date & Time</label>
     </div>
 
-    <div class="form-control mb-3" style="border: 0;">
-        <div>
-            <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible" {% if data['scoreboard_visible'] %}checked{% endif %}>
-            <label for="scoreboard_visible">Scoreboard Visible?</label>
-        </div>
-        <div>Live scoreboard feed (for CTFtime): <span id="lsf_host"></span>/api/contest/scoreboard/{{ data['id'] }}?key=<span id="lsf_key">{{ data['scoreboard_key'] }}</span></div>
-        <script>
-          document.querySelector("#lsf_host").innerText = location.origin;
-        </script>
+    <div style="margin-bottom: 7px; margin-top: 15px;">
+        <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible" {% if data['scoreboard_visible'] %}checked{% endif %}>
+        <label for="scoreboard_visible">Scoreboard Visible?</label>
     </div>
+
     <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Edit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>

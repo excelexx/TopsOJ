@@ -8,6 +8,17 @@
 {% endblock %}
 
 {% block main %}
+{% if ended %}
+<div class="alert alert-info alert-dismissible fade show" role="alert">
+    This contest has ended, so solving a question will not contribute to your points or scoreboard.
+    The submission limit has also been lifted.
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+    </button>
+</div>
+{% endif %}
 <h1>
     {% if data["solved"] %}
         <img class="svg-green icon" src="/assets/images/check.svg"
@@ -28,6 +39,8 @@
 <div class="flex">
     <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
         <div id="problem-description" class="hidden"></div>
+        <hr> <b style="color: red;">Reloading the tab will re-submit your current answer to the problem.</b>
+        <br> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f" style="color: green;">Discord server</a></b>
         <div id="hint-container">
             <btn class="btn btn-secondary" id="togglehint">
                 Show/Hide Hints
@@ -38,17 +51,21 @@
     <div style="flex: 1; padding: 4px;">
         <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">
             <input class="form-control"
-                   name="flag"
+                   name="answer"
+                   id="answer"
                    placeholder="Answer"
                    style="margin-bottom: 0.5rem;"
                    required>
-            <input class="btn btn-primary problem-submit-button" type="submit" value="Submit">
+            <input class="btn btn-primary problem-submit-button" type="submit" id="submit" value="Submit">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
 
         <div>
             <b>Category:</b> {{ data["category"] }}<br>
             <b>Points:</b> {{ data["point_value"] }}<br>
+            {% if not ended %}
+                <p style="color: red;"><b>Submission Limit:</b> 15</p><br>
+            {% endif %}
             <a href="/contest/{{ request.path.split("/")[2] }}">Back to contest</a>
             {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                 <br><a href="/admin/submissions?contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">
@@ -89,6 +106,20 @@
     document.getElementById("togglehint").addEventListener("click", function() {
         document.getElementById("hint").classList.toggle("hidden");
     });
+
+    const answerInput = document.getElementById("answer");
+    const submitButton = document.getElementById("submit");
+
+    answerInput.addEventListener("input", function() {
+        if (answerInput.value.trim() === "") {
+            submitButton.style.transition = "background-color 0.5s";
+            submitButton.style.backgroundColor = "";
+        } else {
+            submitButton.style.transition = "background-color 0.5s";
+            submitButton.style.backgroundColor = "#741F22";
+        }
+    });
+
 </script>
 {% if data["draft"] %}
     <script>
