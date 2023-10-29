@@ -19,11 +19,12 @@
     <table class="table table-hover table-full-width">
         <thead class="table-dark">
             <tr>
-                <th scope="col" style="width: 13%;">Rank</th>
-                <th scope="col" style="width: 40%;">Username</th>
-                <th scope="col" style="width: 19%;">Points</th>
-                <th scope="col" style="width: 19%;">Contests Participated</th>
-                <th scope="col" style="width: 19%">Problems Solved</th>
+                <th scope="col" style="width: 10%;">Rank</th>
+                <th scope="col" style="width: 30%;">Username</th>
+                <th scope="col" style="width: 15%;">Points</th>
+                <th scope="col" style="width: 20%;">Contests Participated</th>
+                <th scope="col" style="width: 15%">Problems Solved</th>
+                <th scope="col" style="width: 20%">Efficiency</th>
             </tr>
         </thead>
         <tbody>
@@ -34,6 +35,7 @@
                 <td>{{ user_data[i]["total_points"] }}</td>
                 <td>{{ user_data[i]["contests_completed"] }}</td>
                 <td>{{ user_data[i]["problems_solved"] }}</td>
+                <td>{{ "%.4f"|format((user_data[i]["total_points"]/user_data[i]["problems_solved"])|round(4)) if user_data[i]["problems_solved"] != 0 else "0.0000" }}</td>
             </tr>
             {% endfor %}
         </tbody>
