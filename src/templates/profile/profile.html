@@ -10,7 +10,7 @@
     <hr>
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
         <details>
-            <summary>User Info</summary>
+            <summary><b>User Info</b></summary>
             <div><b>Email:</b> {{ user_data["email"] }}</div>
             <div><b>Banned:</b> {{ user_data["banned"] == 1 }}</div>
             <div><b>Verified:</b> {{ user_data["verified"] == 1 }}</div>
@@ -23,8 +23,13 @@
     <br><br>
     💯 <span title="The amount of problems {{ user_data["username"] }} has solved.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'Problem' if user_data["problems_solved"] == 1 else 'Problems' }}</span>
     <br><br>
-    🏆 <span title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'Contest' if user_data["contests_completed"] == 1 else 'Contests' }}</span>
-    <br><br>
-    ✨ <span title="The efficiency of {{ user_data["username"] }} is their total solved problems divided by their total points. A higher efficiency means harder problems solved.">Efficiency of <b>{{ "%.4f"|format( (user_data["total_points"]/user_data["problems_solved"])|round(4)) if user_data["problems_solved"] != 0 else "0.0000" }}</b></span>
+
+    <details>
+        <summary><b>Advanced Statistics</b></summary><br>
+        🏆 <span title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'Contest' if user_data["contests_completed"] == 1 else 'Contests' }}</span>
+        <br><br>
+        ✨ <span title="The efficiency of {{ user_data["username"] }} is their total solved problems divided by their total points. A higher efficiency means harder problems solved.">Efficiency of <b>{{ "%.4f"|format( (user_data["total_points"]/user_data["problems_solved"])|round(4)) if user_data["problems_solved"] != 0 else "0.0000" }}</b></span>
+    </details>
+    <br>
 </div>
 {% endblock %}

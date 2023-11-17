@@ -27,12 +27,12 @@
                 <div class="collapse navbar-collapse" id="navbar" data-active="{% block active %}{% endblock %}">
                     {% if session.user_id %}
                         <ul class="navbar-nav me-auto">
-                            <li><a class="nav-link" href="/">Home</a></li>
-                            <li><a class="nav-link" href="/problems">Practice</a></li>
-                            <li><a class="nav-link" href="/contests">Contests</a></li>
-                            <li><a class="nav-link" href="/rankings">Rankings</a></li>
-                            <li><a class="nav-link" href="/team">Our Team</a></li>
+                            <li><a class="nav-link" href="/" title="Go to the homepage of TopsOJ.">Home</a></li>
+                            <li><a class="nav-link" href="/problems" title="Go to practice problems.">Practice</a></li>
+                            <li><a class="nav-link" href="/contests" title="Go to the contest lists and contest scoreboards.">Contests</a></li>
+                            <li><a class="nav-link" href="/rankings" title="Go to regular rankings (unrelated to contests).">Regular Rankings</a></li>
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"]) %}
+                                <li><a class="nav-link" href="/team" title="View the TopsOJ Team">Our Team</a></li>
                                 <li class="spacer-link"><a class="nav-link" href="/admin/console">Admin Console</a></li>
                             {% endif %}
                         </ul>
