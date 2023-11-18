@@ -28,9 +28,11 @@
         <summary><b>Advanced Statistics</b></summary><br>
         📜 <span title="How many submissions {{ user_data["username"] }} has.">Has <b>{{ submissions }}</b> submissions</span>
         <br><br>
-        🏆 <span title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'Contest' if user_data["contests_completed"] == 1 else 'Contests' }}</span>
+        💎 <span title="How many submissions {{ user_data["username"] }} has per problem">Has <b>{{ "%.2f"|format(submissions/user_data["problems_solved"]) }}</b> submissions per problem</span>
         <br><br>
-        ✨ <span title="The efficiency of {{ user_data["username"] }} is their total solved problems divided by their total points. A higher efficiency means harder problems solved.">Efficiency of <b>{{ "%.4f"|format( (user_data["total_points"]/user_data["problems_solved"])|round(4)) if user_data["problems_solved"] != 0 else "0.0000" }}</b></span>
+        🏆 <span title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'contest' if user_data["contests_completed"] == 1 else 'contests' }}</span>
+        <br><br>
+        ✨ <span title="The efficiency of {{ user_data["username"] }} is an advanced weighted statistic that depends on points, problems solved, and submissions."> Efficiency of <b>{{ "%.3f"|format((2*submissions+3*user_data["total_points"]+user_data["problems_solved"])/6) if user_data["problems_solved"] != 0 else "0.000" }}</b></span>        
     </details>
     <br>
 </div>

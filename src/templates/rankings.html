@@ -35,10 +35,11 @@
                 <td>{{ user_data[i]["total_points"] }}</td>
                 <td>{{ user_data[i]["contests_completed"] }}</td>
                 <td>{{ user_data[i]["problems_solved"] }}</td>
-                <td>{{ "%.4f"|format((user_data[i]["total_points"]/user_data[i]["problems_solved"])|round(4)) if user_data[i]["problems_solved"] != 0 else "0.0000" }}</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
+
+
 {% endblock %}

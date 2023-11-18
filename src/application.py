@@ -792,7 +792,7 @@ def profile(username):
         return render_template("error/404.html"), 404
     uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
     submissions = db.execute(("SELECT COUNT(*) FROM submissions WHERE user_id=:uid"), uid=uid)[0]["COUNT(*)"]+1
-    return render_template("profile/profile.html", user_data=user_info[0], submissions=submissions)
+    return render_template("profile/profile.html", user_data=user_info[0], submissions=int(submissions))
 
 
 @app.route("/rankings")
@@ -802,7 +802,7 @@ def rankings():
     is_ongoing_contest = len(db.execute(
         ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
          "start <= datetime('now') ORDER BY end DESC")))
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest)
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, submissions=submissions)
 
 @app.route("/team")
 @login_required
