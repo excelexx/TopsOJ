@@ -2922,3 +2922,95 @@ jinja2.exceptions.TemplateNotFound: home_fragment/home<.html
 2023-11-16 16:50:45,088 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
 [CTFOJ] [auth] [INFO] [2023-11-16 18:12:06,642] User #163 (dnialh) logged in on IP 163.114.132.134
 2023-11-17 04:15:33,453 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[2023-11-17 16:18:26 +0000] [210174] [INFO] Worker exiting (pid: 210174)
+[2023-11-17 16:18:26 +0000] [210176] [INFO] Worker exiting (pid: 210176)
+[2023-11-17 16:18:26 +0000] [210172] [INFO] Handling signal: term
+[2023-11-17 16:18:26 +0000] [210178] [INFO] Worker exiting (pid: 210178)
+[2023-11-17 16:18:26 +0000] [210172] [ERROR] Worker (pid:210174) was sent SIGTERM!
+[2023-11-17 16:18:26 +0000] [210172] [ERROR] Worker (pid:210176) was sent SIGTERM!
+[2023-11-17 16:18:28 +0000] [210172] [INFO] Shutting down: Master
+[2023-11-17 16:18:29 +0000] [293285] [INFO] Starting gunicorn 21.2.0
+[2023-11-17 16:18:29 +0000] [293285] [INFO] Listening at: unix:/topsoj.sock (293285)
+[2023-11-17 16:18:29 +0000] [293285] [INFO] Using worker: sync
+[2023-11-17 16:18:29 +0000] [293287] [INFO] Booting worker with pid: 293287
+[2023-11-17 16:18:29 +0000] [293288] [INFO] Booting worker with pid: 293288
+[2023-11-17 16:18:29 +0000] [293289] [INFO] Booting worker with pid: 293289
+2023-11-17 16:18:37,569 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-17 16:18:37,571 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-17 16:18:37,781 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-17 16:18:37,783 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-17 16:18:39,671 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-17 16:18:39,672 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-17 16:20:04 +0000] [293287] [INFO] Worker exiting (pid: 293287)
+[2023-11-17 16:20:04 +0000] [293289] [INFO] Worker exiting (pid: 293289)
+[2023-11-17 16:20:04 +0000] [293288] [INFO] Worker exiting (pid: 293288)
+[2023-11-17 16:20:04 +0000] [293285] [INFO] Handling signal: term
+[2023-11-17 16:20:04 +0000] [293285] [ERROR] Worker (pid:293288) was sent SIGTERM!
+[2023-11-17 16:20:04 +0000] [293285] [ERROR] Worker (pid:293289) was sent SIGTERM!
+[2023-11-17 16:20:04 +0000] [293285] [ERROR] Worker (pid:293287) was sent SIGTERM!
+[2023-11-17 16:20:04 +0000] [293285] [INFO] Shutting down: Master
+[2023-11-17 16:20:05 +0000] [293514] [INFO] Starting gunicorn 21.2.0
+[2023-11-17 16:20:05 +0000] [293514] [INFO] Listening at: unix:/topsoj.sock (293514)
+[2023-11-17 16:20:05 +0000] [293514] [INFO] Using worker: sync
+[2023-11-17 16:20:05 +0000] [293524] [INFO] Booting worker with pid: 293524
+[2023-11-17 16:20:05 +0000] [293525] [INFO] Booting worker with pid: 293525
+[2023-11-17 16:20:05 +0000] [293526] [INFO] Booting worker with pid: 293526
+2023-11-17 16:20:12,968 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-17 16:20:12,972 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-17 16:20:13,159 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-17 16:20:13,161 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-17 16:20:13,409 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-17 16:20:13,410 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-17 16:20:15,875 ERROR application MainThread : Exception on /users/lw202277/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 793, in profile
+    submissions = db.execute(("SELECT COUNT(*) FROM submissions WHERE username=:username"),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such column: username
+[2023-11-17 16:25:07 +0000] [293526] [INFO] Worker exiting (pid: 293526)
+[2023-11-17 16:25:07 +0000] [293525] [INFO] Worker exiting (pid: 293525)
+[2023-11-17 16:25:07 +0000] [293524] [INFO] Worker exiting (pid: 293524)
+[2023-11-17 16:25:07 +0000] [293514] [INFO] Handling signal: term
+[2023-11-17 16:25:11 +0000] [293514] [INFO] Shutting down: Master
+[2023-11-17 16:25:12 +0000] [294017] [INFO] Starting gunicorn 21.2.0
+[2023-11-17 16:25:12 +0000] [294017] [INFO] Listening at: unix:/topsoj.sock (294017)
+[2023-11-17 16:25:12 +0000] [294017] [INFO] Using worker: sync
+[2023-11-17 16:25:12 +0000] [294026] [INFO] Booting worker with pid: 294026
+[2023-11-17 16:25:12 +0000] [294028] [INFO] Booting worker with pid: 294028
+[2023-11-17 16:25:12 +0000] [294031] [INFO] Booting worker with pid: 294031
+2023-11-17 16:25:19,207 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-17 16:25:19,209 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-17 16:25:19,408 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-17 16:25:19,408 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-17 16:25:19,673 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-17 16:25:19,673 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-17 16:25:35,111 DEBUG urllib3.connectionpool MainThread : Starting new HTTPS connection (1): www.topsoj.com:443
+2023-11-17 16:25:35,902 DEBUG urllib3.connectionpool MainThread : https://www.topsoj.com:443 "GET /admin/submissions?username=lw202277&problem_id=&contest_id=&correct= HTTP/1.1" 302 247
+2023-11-17 16:25:36,006 DEBUG urllib3.connectionpool MainThread : https://www.topsoj.com:443 "GET /login?next=/admin/submissions HTTP/1.1" 200 None
+[CTFOJ] [auth] [INFO] [2023-11-17 16:51:38,406] Incorrect login attempt from IP 163.114.132.4
+2023-11-17 16:51:41,468 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[CTFOJ] [auth] [INFO] [2023-11-17 16:51:50,166] User #163 (dnialh) logged in on IP 163.114.132.4
+[CTFOJ] [auth] [INFO] [2023-11-17 19:14:46,277] User #43 (pro37_497) logged in on IP 174.88.147.152
+[CTFOJ] [auth] [INFO] [2023-11-18 03:39:56,385] Incorrect login attempt from IP 142.198.223.139
+[CTFOJ] [auth] [INFO] [2023-11-18 03:40:09,165] Incorrect login attempt from IP 142.198.223.139
+[CTFOJ] [auth] [INFO] [2023-11-18 17:19:15,475] User #51 (ninja888) logged in on IP 72.140.1.223

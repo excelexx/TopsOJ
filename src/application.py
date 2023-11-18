@@ -790,7 +790,9 @@ def profile(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
-    return render_template("profile/profile.html", user_data=user_info[0])
+    r = requests.get(url="https://www.topsoj.com/admin/submissions?username=lw202277&problem_id=&contest_id=&correct=")
+    write_file("test.txt", str(r))
+    return render_template("profile/profile.html", user_data=user_info[0], submissions=1)
 
 
 @app.route("/rankings")
