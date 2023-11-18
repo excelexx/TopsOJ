@@ -3014,3 +3014,237 @@ RuntimeError: no such column: username
 [CTFOJ] [auth] [INFO] [2023-11-18 03:39:56,385] Incorrect login attempt from IP 142.198.223.139
 [CTFOJ] [auth] [INFO] [2023-11-18 03:40:09,165] Incorrect login attempt from IP 142.198.223.139
 [CTFOJ] [auth] [INFO] [2023-11-18 17:19:15,475] User #51 (ninja888) logged in on IP 72.140.1.223
+[CTFOJ] [auth] [INFO] [2023-11-18 18:36:29,559] User #60 (NotHere) logged in on IP 184.147.75.57
+[2023-11-18 18:52:13 +0000] [512] [INFO] Starting gunicorn 21.2.0
+[2023-11-18 18:52:13 +0000] [512] [INFO] Listening at: unix:/topsoj.sock (512)
+[2023-11-18 18:52:13 +0000] [512] [INFO] Using worker: sync
+[2023-11-18 18:52:13 +0000] [618] [INFO] Booting worker with pid: 618
+[2023-11-18 18:52:13 +0000] [620] [INFO] Booting worker with pid: 620
+[2023-11-18 18:52:13 +0000] [621] [INFO] Booting worker with pid: 621
+2023-11-18 18:52:19,745 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 18:52:19,747 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 18:52:20,034 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 18:52:20,035 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 18:52:20,372 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 18:52:20,374 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-18 21:27:44 +0000] [512] [INFO] Handling signal: term
+[2023-11-18 21:27:44 +0000] [621] [INFO] Worker exiting (pid: 621)
+[2023-11-18 21:27:44 +0000] [620] [INFO] Worker exiting (pid: 620)
+[2023-11-18 21:27:44 +0000] [618] [INFO] Worker exiting (pid: 618)
+[2023-11-18 21:27:47 +0000] [512] [INFO] Shutting down: Master
+[2023-11-18 21:27:47 +0000] [2622] [INFO] Starting gunicorn 21.2.0
+[2023-11-18 21:27:47 +0000] [2622] [INFO] Listening at: unix:/topsoj.sock (2622)
+[2023-11-18 21:27:47 +0000] [2622] [INFO] Using worker: sync
+[2023-11-18 21:27:47 +0000] [2632] [INFO] Booting worker with pid: 2632
+[2023-11-18 21:27:47 +0000] [2633] [INFO] Booting worker with pid: 2633
+[2023-11-18 21:27:47 +0000] [2634] [INFO] Booting worker with pid: 2634
+2023-11-18 21:27:53,916 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:27:53,917 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:27:54,200 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:27:54,201 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:27:54,360 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:27:54,361 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:27:56,570 ERROR application MainThread : Exception on /users/lw202277/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 794, in profile
+    submissions = db.execute(("SELECT COUNT(*) FROM submissions WHERE user_id=:uid"), uid=uid)[0]["COUNT(*)"]+1
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 239, in execute
+    tokens[index] = self._escape(kwargs[name])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 497, in _escape
+    return sqlparse.sql.TokenList(sqlparse.parse(", ".join([str(__escape(v)) for v in value])))
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 497, in <listcomp>
+    return sqlparse.sql.TokenList(sqlparse.parse(", ".join([str(__escape(v)) for v in value])))
+                                                                ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 493, in __escape
+    raise RuntimeError("unsupported value: {}".format(value))
+RuntimeError: unsupported value: {'id': 76}
+[2023-11-18 21:30:00 +0000] [2632] [INFO] Worker exiting (pid: 2632)
+[2023-11-18 21:30:00 +0000] [2634] [INFO] Worker exiting (pid: 2634)
+[2023-11-18 21:30:00 +0000] [2633] [INFO] Worker exiting (pid: 2633)
+[2023-11-18 21:30:00 +0000] [2622] [INFO] Handling signal: term
+[2023-11-18 21:30:00 +0000] [2622] [ERROR] Worker (pid:2634) was sent SIGTERM!
+[2023-11-18 21:30:00 +0000] [2622] [ERROR] Worker (pid:2633) was sent SIGTERM!
+[2023-11-18 21:30:00 +0000] [2622] [ERROR] Worker (pid:2632) was sent SIGTERM!
+[2023-11-18 21:30:00 +0000] [2622] [INFO] Shutting down: Master
+[2023-11-18 21:30:01 +0000] [2708] [INFO] Starting gunicorn 21.2.0
+[2023-11-18 21:30:01 +0000] [2708] [INFO] Listening at: unix:/topsoj.sock (2708)
+[2023-11-18 21:30:01 +0000] [2708] [INFO] Using worker: sync
+[2023-11-18 21:30:01 +0000] [2714] [INFO] Booting worker with pid: 2714
+[2023-11-18 21:30:01 +0000] [2715] [INFO] Booting worker with pid: 2715
+[2023-11-18 21:30:01 +0000] [2717] [INFO] Booting worker with pid: 2717
+2023-11-18 21:30:07,722 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:30:07,724 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:30:07,933 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:30:07,934 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:30:08,136 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:30:08,137 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:30:09,066 ERROR application MainThread : Exception on /users/lw202277/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 794, in profile
+    submissions = db.execute(("SELECT COUNT(*) FROM submissions WHERE user_id=:uid"), uid=uid)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 239, in execute
+    tokens[index] = self._escape(kwargs[name])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 497, in _escape
+    return sqlparse.sql.TokenList(sqlparse.parse(", ".join([str(__escape(v)) for v in value])))
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 497, in <listcomp>
+    return sqlparse.sql.TokenList(sqlparse.parse(", ".join([str(__escape(v)) for v in value])))
+                                                                ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 493, in __escape
+    raise RuntimeError("unsupported value: {}".format(value))
+RuntimeError: unsupported value: {'id': 76}
+[2023-11-18 21:32:09 +0000] [2714] [INFO] Worker exiting (pid: 2714)
+[2023-11-18 21:32:09 +0000] [2708] [INFO] Handling signal: term
+[2023-11-18 21:32:09 +0000] [2717] [INFO] Worker exiting (pid: 2717)
+[2023-11-18 21:32:09 +0000] [2715] [INFO] Worker exiting (pid: 2715)
+[2023-11-18 21:32:09 +0000] [2708] [ERROR] Worker (pid:2714) was sent SIGTERM!
+[2023-11-18 21:32:10 +0000] [2708] [INFO] Shutting down: Master
+[2023-11-18 21:32:11 +0000] [2925] [INFO] Starting gunicorn 21.2.0
+[2023-11-18 21:32:11 +0000] [2925] [INFO] Listening at: unix:/topsoj.sock (2925)
+[2023-11-18 21:32:11 +0000] [2925] [INFO] Using worker: sync
+[2023-11-18 21:32:11 +0000] [2936] [INFO] Booting worker with pid: 2936
+[2023-11-18 21:32:11 +0000] [2937] [INFO] Booting worker with pid: 2937
+[2023-11-18 21:32:11 +0000] [2938] [INFO] Booting worker with pid: 2938
+2023-11-18 21:32:19,154 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:32:19,155 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:32:19,335 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:32:19,336 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:32:19,604 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:32:19,604 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:32:20,748 ERROR application MainThread : Exception on /users/lw202277/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 795, in profile
+    submissions = db.execute(("SELECT COUNT(*) FROM submissions WHERE user_id=:uid"), uid=uid)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 239, in execute
+    tokens[index] = self._escape(kwargs[name])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 497, in _escape
+    return sqlparse.sql.TokenList(sqlparse.parse(", ".join([str(__escape(v)) for v in value])))
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 497, in <listcomp>
+    return sqlparse.sql.TokenList(sqlparse.parse(", ".join([str(__escape(v)) for v in value])))
+                                                                ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 493, in __escape
+    raise RuntimeError("unsupported value: {}".format(value))
+RuntimeError: unsupported value: {'id': 76}
+[2023-11-18 21:32:55 +0000] [2925] [INFO] Handling signal: term
+[2023-11-18 21:32:55 +0000] [2936] [INFO] Worker exiting (pid: 2936)
+[2023-11-18 21:32:55 +0000] [2938] [INFO] Worker exiting (pid: 2938)
+[2023-11-18 21:32:55 +0000] [2937] [INFO] Worker exiting (pid: 2937)
+[2023-11-18 21:32:55 +0000] [2925] [ERROR] Worker (pid:2936) was sent SIGTERM!
+[2023-11-18 21:32:55 +0000] [2925] [ERROR] Worker (pid:2937) was sent SIGTERM!
+[2023-11-18 21:32:55 +0000] [2925] [ERROR] Worker (pid:2938) was sent SIGTERM!
+[2023-11-18 21:32:55 +0000] [2925] [INFO] Shutting down: Master
+[2023-11-18 21:32:55 +0000] [3003] [INFO] Starting gunicorn 21.2.0
+[2023-11-18 21:32:55 +0000] [3003] [INFO] Listening at: unix:/topsoj.sock (3003)
+[2023-11-18 21:32:55 +0000] [3003] [INFO] Using worker: sync
+[2023-11-18 21:32:55 +0000] [3005] [INFO] Booting worker with pid: 3005
+[2023-11-18 21:32:55 +0000] [3006] [INFO] Booting worker with pid: 3006
+[2023-11-18 21:32:55 +0000] [3007] [INFO] Booting worker with pid: 3007
+2023-11-18 21:33:01,073 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:33:01,073 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:33:01,325 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:33:01,325 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:33:01,507 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:33:01,507 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:33:02,605 ERROR application MainThread : Exception on /users/lw202277/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 793, in profile
+    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)['id']
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: list indices must be integers or slices, not str
+[2023-11-18 21:33:24 +0000] [3003] [INFO] Handling signal: term
+[2023-11-18 21:33:24 +0000] [3005] [INFO] Worker exiting (pid: 3005)
+[2023-11-18 21:33:24 +0000] [3006] [INFO] Worker exiting (pid: 3006)
+[2023-11-18 21:33:24 +0000] [3007] [INFO] Worker exiting (pid: 3007)
+[2023-11-18 21:33:24 +0000] [3003] [ERROR] Worker (pid:3005) was sent SIGTERM!
+[2023-11-18 21:33:24 +0000] [3003] [ERROR] Worker (pid:3007) was sent SIGTERM!
+[2023-11-18 21:33:24 +0000] [3003] [ERROR] Worker (pid:3006) was sent SIGTERM!
+[2023-11-18 21:33:24 +0000] [3003] [INFO] Shutting down: Master
+[2023-11-18 21:33:25 +0000] [3055] [INFO] Starting gunicorn 21.2.0
+[2023-11-18 21:33:25 +0000] [3055] [INFO] Listening at: unix:/topsoj.sock (3055)
+[2023-11-18 21:33:25 +0000] [3055] [INFO] Using worker: sync
+[2023-11-18 21:33:25 +0000] [3058] [INFO] Booting worker with pid: 3058
+[2023-11-18 21:33:25 +0000] [3059] [INFO] Booting worker with pid: 3059
+[2023-11-18 21:33:25 +0000] [3060] [INFO] Booting worker with pid: 3060
+2023-11-18 21:33:30,369 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:33:30,369 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:33:30,594 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:33:30,594 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:33:30,853 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:33:30,853 DEBUG root MainThread : Settings validation: Homepage file exists.
