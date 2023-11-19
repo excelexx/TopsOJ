@@ -1,1 +1,0 @@
-Find the sum of all values of $p$ such that $p$ is a prime and there exist positive integers $a,b$ such that $p^a + p^b$ is a perfect cube.

@@ -1,1 +1,0 @@
-Let $N = \sqrt{20+\sqrt{20+\sqrt{20+\cdots}}}$ . Find $N$.

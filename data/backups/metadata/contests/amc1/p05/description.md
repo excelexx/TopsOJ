@@ -1,1 +1,0 @@
-Find the maximal area of a quadrilateral with side lengths $10$, $13$, $13$, and $20$, in some order.

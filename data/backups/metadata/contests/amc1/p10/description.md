@@ -1,1 +1,0 @@
-$10$ points are placed equidistant on a circle. In how many ways can we draw $5$ line segments which start and end at the points on the circle such that no $2$ lines intersect? If $2$ lines share the same vertex, they intersect.

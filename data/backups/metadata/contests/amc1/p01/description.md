@@ -1,1 +1,0 @@
-A triangle with side lengths in the ratio $20:21:29$ has circumradius $R = 58$. What is the perimeter of the triangle?
