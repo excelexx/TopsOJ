@@ -1,0 +1,684 @@
+[CTFOJ] [auth] [INFO] [2023-10-16 00:58:28,198] User XTL (xiangtaoliu@gmail.com) has initiated a registration request on IP 99.225.125.146
+[CTFOJ] [auth] [INFO] [2023-10-16 00:58:36,673] User #45 (XTL) has successfully registered on IP 99.225.125.146
+[CTFOJ] [auth] [INFO] [2023-10-16 00:58:39,002] User #45 (XTL) logged in on IP 99.225.125.146
+[CTFOJ] [auth] [INFO] [2023-10-16 01:00:31,480] Incorrect login attempt from IP 99.237.58.148
+[CTFOJ] [auth] [INFO] [2023-10-16 01:00:42,087] User #20 (Fuzzy) logged in on IP 99.237.58.148
+[CTFOJ] [auth] [INFO] [2023-10-16 01:06:28,806] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-16 01:06:33,972] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-10-16 01:08:18,326] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [contest] [INFO] [2023-10-16 01:08:39,237] User #1 (admin) created contest test
+[CTFOJ] [auth] [INFO] [2023-10-16 01:08:45,971] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+2023-10-16 01:10:15,109 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[CTFOJ] [auth] [INFO] [2023-10-16 01:10:25,179] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [contest] [INFO] [2023-10-16 01:10:29,639] User #1 (admin) deleted contest test
+[CTFOJ] [contest] [INFO] [2023-10-16 01:11:54,971] User #19 (Munch) added problem p9 to contest amc1
+[CTFOJ] [contest] [INFO] [2023-10-16 01:14:06,282] User #1 (admin) updated contest amc1
+[CTFOJ] [auth] [INFO] [2023-10-16 01:14:37,475] User #8 (chop) logged in on IP 184.147.71.6
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:10,491] User tanofgerine (tanofgerine@gmail.com) has initiated a registration request on IP 142.181.166.177
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:16,839] User CertifiedNoob (acertifiednoob@gmail.com) has initiated a registration request on IP 65.95.235.152
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:20,962] User PrinceZhang (prince.zhang@ucc.on.ca) has initiated a registration request on IP 76.66.128.155
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:29,541] User #46 (tanofgerine) has successfully registered on IP 142.181.166.177
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:30,223] User #47 (CertifiedNoob) has successfully registered on IP 65.95.235.152
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:37,689] User #47 (CertifiedNoob) has successfully registered on IP 66.112.178.70
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:37,891] User #46 (tanofgerine) logged in on IP 142.181.166.177
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:46,775] User #48 (PrinceZhang) has successfully registered on IP 76.66.128.155
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:47,335] User #47 (CertifiedNoob) logged in on IP 65.95.235.152
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:48,927] User El20082 (1016elaineli@gmail.com) has initiated a registration request on IP 76.69.116.133
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:52,194] User chocoglaze (lucy.evedzi@gmail.com) has initiated a registration request on IP 70.27.28.19
+[CTFOJ] [auth] [INFO] [2023-10-16 01:15:52,455] User #48 (PrinceZhang) logged in on IP 76.66.128.155
+[CTFOJ] [auth] [INFO] [2023-10-16 01:16:03,804] User #50 (chocoglaze) has successfully registered on IP 70.27.28.19
+[CTFOJ] [auth] [INFO] [2023-10-16 01:16:07,097] User #49 (El20082) has successfully registered on IP 76.69.116.133
+[CTFOJ] [auth] [INFO] [2023-10-16 01:16:12,617] User #49 (El20082) logged in on IP 76.69.116.133
+[2023-10-16 01:16:20 +0000] [524] [INFO] Handling signal: term
+[2023-10-16 01:16:20 +0000] [568] [INFO] Worker exiting (pid: 568)
+[2023-10-16 01:16:20 +0000] [572] [INFO] Worker exiting (pid: 572)
+[2023-10-16 01:16:20 +0000] [571] [INFO] Worker exiting (pid: 571)
+[2023-10-16 01:16:20 +0000] [524] [ERROR] Worker (pid:572) was sent SIGTERM!
+[2023-10-16 01:16:20 +0000] [524] [INFO] Shutting down: Master
+[2023-10-16 01:16:20 +0000] [1110] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 01:16:20 +0000] [1110] [INFO] Listening at: unix:/topsoj.sock (1110)
+[2023-10-16 01:16:20 +0000] [1110] [INFO] Using worker: sync
+[2023-10-16 01:16:20 +0000] [1112] [INFO] Booting worker with pid: 1112
+[2023-10-16 01:16:20 +0000] [1112] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 610
+    	flash('Duration must be an integer and must be inputted!', 'danger')
+    ^
+TabError: inconsistent use of tabs and spaces in indentation
+[2023-10-16 01:16:20 +0000] [1112] [INFO] Worker exiting (pid: 1112)
+[2023-10-16 01:16:21 +0000] [1110] [ERROR] Worker (pid:1112) exited with code 3
+[2023-10-16 01:16:21 +0000] [1110] [ERROR] Shutting down: Master
+[2023-10-16 01:16:21 +0000] [1110] [ERROR] Reason: Worker failed to boot.
+[2023-10-16 01:16:44 +0000] [1117] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 01:16:44 +0000] [1117] [INFO] Listening at: unix:/topsoj.sock (1117)
+[2023-10-16 01:16:44 +0000] [1117] [INFO] Using worker: sync
+[2023-10-16 01:16:44 +0000] [1118] [INFO] Booting worker with pid: 1118
+[2023-10-16 01:16:44 +0000] [1118] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 610
+    	flash('Duration must be an integer and must be inputted!', 'danger')
+    ^
+TabError: inconsistent use of tabs and spaces in indentation
+[2023-10-16 01:16:44 +0000] [1118] [INFO] Worker exiting (pid: 1118)
+[2023-10-16 01:16:44 +0000] [1117] [ERROR] Worker (pid:1118) exited with code 3
+[2023-10-16 01:16:44 +0000] [1117] [ERROR] Shutting down: Master
+[2023-10-16 01:16:44 +0000] [1117] [ERROR] Reason: Worker failed to boot.
+[2023-10-16 01:19:25 +0000] [1127] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 01:19:25 +0000] [1127] [INFO] Listening at: unix:/topsoj.sock (1127)
+[2023-10-16 01:19:25 +0000] [1127] [INFO] Using worker: sync
+[2023-10-16 01:19:25 +0000] [1128] [INFO] Booting worker with pid: 1128
+[2023-10-16 01:19:25 +0000] [1129] [INFO] Booting worker with pid: 1129
+[2023-10-16 01:19:25 +0000] [1130] [INFO] Booting worker with pid: 1130
+2023-10-16 01:19:28,110 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:19:28,111 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 01:19:28,259 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:19:28,259 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 01:19:28,480 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:19:28,481 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-10-16 01:20:34,629] User ninja888 (ningeric12345@gmail.com) has initiated a registration request on IP 72.140.1.223
+[CTFOJ] [auth] [INFO] [2023-10-16 01:21:11,158] User #51 (ninja888) has successfully registered on IP 72.140.1.223
+[CTFOJ] [auth] [INFO] [2023-10-16 01:21:13,759] User #51 (ninja888) logged in on IP 72.140.1.223
+[CTFOJ] [auth] [INFO] [2023-10-16 01:21:16,592] User OE10x2 (ethanzsoccer@gmail.com) has initiated a registration request on IP 199.7.157.15
+[CTFOJ] [auth] [INFO] [2023-10-16 01:21:41,081] User Iaminnocent4298 (robloxisawesome7380@gmail.com) has initiated a registration request on IP 99.228.176.171
+[CTFOJ] [auth] [INFO] [2023-10-16 01:21:54,461] User #53 (Iaminnocent4298) has successfully registered on IP 99.228.176.171
+[CTFOJ] [auth] [INFO] [2023-10-16 01:21:59,339] User #53 (Iaminnocent4298) logged in on IP 99.228.176.171
+[CTFOJ] [auth] [INFO] [2023-10-16 01:22:11,096] User #46 (tanofgerine) logged in on IP 142.181.166.177
+[CTFOJ] [contest] [INFO] [2023-10-16 01:22:40,300] User #19 (Munch) added problem p10 to contest amc1
+[CTFOJ] [auth] [INFO] [2023-10-16 01:22:49,683] User slxng1758 (sarahling1758@gmail.com) has initiated a registration request on IP 204.14.72.100
+[CTFOJ] [auth] [INFO] [2023-10-16 01:23:05,663] User #54 (slxng1758) has successfully registered on IP 204.14.72.100
+[CTFOJ] [auth] [INFO] [2023-10-16 01:23:06,316] User hedgehog10243 (lukewlh@gmail.com) has initiated a registration request on IP 162.156.31.139
+[CTFOJ] [auth] [INFO] [2023-10-16 01:23:11,301] User #54 (slxng1758) logged in on IP 204.14.72.100
+[CTFOJ] [auth] [INFO] [2023-10-16 01:23:28,846] User #55 (hedgehog10243) has successfully registered on IP 162.156.31.139
+[CTFOJ] [auth] [INFO] [2023-10-16 01:23:31,577] User #55 (hedgehog10243) logged in on IP 162.156.31.139
+[CTFOJ] [auth] [INFO] [2023-10-16 01:24:51,971] User ynot4321 (tonyzhu164@gmail.com) has initiated a registration request on IP 99.228.108.194
+[CTFOJ] [auth] [INFO] [2023-10-16 01:25:08,252] User #56 (ynot4321) has successfully registered on IP 99.228.108.194
+[CTFOJ] [auth] [INFO] [2023-10-16 01:25:11,075] User #56 (ynot4321) logged in on IP 99.228.108.194
+[CTFOJ] [auth] [INFO] [2023-10-16 01:25:41,313] User #49 (El20082) logged in on IP 76.69.116.133
+[2023-10-16 01:25:54 +0000] [1127] [INFO] Handling signal: term
+[2023-10-16 01:25:54 +0000] [1128] [INFO] Worker exiting (pid: 1128)
+[2023-10-16 01:25:54 +0000] [1130] [INFO] Worker exiting (pid: 1130)
+[2023-10-16 01:25:54 +0000] [1129] [INFO] Worker exiting (pid: 1129)
+[2023-10-16 01:25:54 +0000] [1127] [ERROR] Worker (pid:1128) was sent SIGTERM!
+[2023-10-16 01:25:54 +0000] [1127] [INFO] Shutting down: Master
+[2023-10-16 01:25:55 +0000] [1149] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 01:25:55 +0000] [1149] [INFO] Listening at: unix:/topsoj.sock (1149)
+[2023-10-16 01:25:55 +0000] [1149] [INFO] Using worker: sync
+[2023-10-16 01:25:55 +0000] [1151] [INFO] Booting worker with pid: 1151
+[2023-10-16 01:25:55 +0000] [1152] [INFO] Booting worker with pid: 1152
+[2023-10-16 01:25:55 +0000] [1153] [INFO] Booting worker with pid: 1153
+2023-10-16 01:25:58,329 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:25:58,330 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 01:25:58,548 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:25:58,548 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 01:25:58,737 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:25:58,737 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-10-16 01:26:02,719] User alanwang981 (dw349771972@gmail.com) has initiated a registration request on IP 38.15.69.194
+2023-10-16 01:26:18,211 ERROR application MainThread : Exception on /contest/amc1/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 115, in editcontest
+    return render_template("contest/edit.html"), 400
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/edit.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 15, in top-level template code
+    {% block preload %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/edit.html", line 7, in block 'preload'
+    <link rel="preload" href="/api/contests?id={{ data['id'] }}" as="fetch" crossorigin="anonymous">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 466, in getitem
+    return obj[argument]
+           ~~~^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'data' is undefined
+[CTFOJ] [auth] [INFO] [2023-10-16 01:26:22,101] User notkelly (kelly.wangwzs@gmail.com) has initiated a registration request on IP 172.97.157.13
+[CTFOJ] [auth] [INFO] [2023-10-16 01:26:31,596] User #57 (alanwang981) has successfully registered on IP 38.15.69.194
+[CTFOJ] [auth] [INFO] [2023-10-16 01:26:35,666] User #57 (alanwang981) logged in on IP 38.15.69.194
+[2023-10-16 01:28:42 +0000] [1149] [INFO] Handling signal: term
+[2023-10-16 01:28:42 +0000] [1152] [INFO] Worker exiting (pid: 1152)
+[2023-10-16 01:28:42 +0000] [1151] [INFO] Worker exiting (pid: 1151)
+[2023-10-16 01:28:42 +0000] [1153] [INFO] Worker exiting (pid: 1153)
+[2023-10-16 01:28:42 +0000] [1149] [ERROR] Worker (pid:1152) was sent SIGTERM!
+[2023-10-16 01:28:42 +0000] [1149] [INFO] Shutting down: Master
+[2023-10-16 01:28:43 +0000] [1163] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 01:28:43 +0000] [1163] [INFO] Listening at: unix:/topsoj.sock (1163)
+[2023-10-16 01:28:43 +0000] [1163] [INFO] Using worker: sync
+[2023-10-16 01:28:43 +0000] [1165] [INFO] Booting worker with pid: 1165
+[2023-10-16 01:28:43 +0000] [1166] [INFO] Booting worker with pid: 1166
+[2023-10-16 01:28:43 +0000] [1167] [INFO] Booting worker with pid: 1167
+[2023-10-16 01:28:44 +0000] [1163] [INFO] Handling signal: term
+2023-10-16 01:28:46,177 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:28:46,178 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-16 01:28:46 +0000] [1165] [INFO] Worker exiting (pid: 1165)
+2023-10-16 01:28:46,438 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:28:46,439 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-16 01:28:46 +0000] [1166] [INFO] Worker exiting (pid: 1166)
+2023-10-16 01:28:46,697 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:28:46,698 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-16 01:28:46 +0000] [1167] [INFO] Worker exiting (pid: 1167)
+[2023-10-16 01:28:46 +0000] [1163] [INFO] Shutting down: Master
+[2023-10-16 01:28:47 +0000] [1170] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 01:28:47 +0000] [1170] [INFO] Listening at: unix:/topsoj.sock (1170)
+[2023-10-16 01:28:47 +0000] [1170] [INFO] Using worker: sync
+[2023-10-16 01:28:47 +0000] [1171] [INFO] Booting worker with pid: 1171
+[2023-10-16 01:28:47 +0000] [1172] [INFO] Booting worker with pid: 1172
+[2023-10-16 01:28:47 +0000] [1173] [INFO] Booting worker with pid: 1173
+2023-10-16 01:28:50,258 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:28:50,260 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 01:28:50,415 ERROR application MainThread : Exception on /contest/amc1/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 115, in editcontest
+    return render_template("contest/edit.html"), 400
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/edit.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 15, in top-level template code
+    {% block preload %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/edit.html", line 7, in block 'preload'
+    <link rel="preload" href="/api/contests?id={{ data['id'] }}" as="fetch" crossorigin="anonymous">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 466, in getitem
+    return obj[argument]
+           ~~~^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'data' is undefined
+2023-10-16 01:28:50,473 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:28:50,473 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 01:28:50,725 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 01:28:50,727 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-10-16 01:32:04,400] User acise (puyuhuan1@gmail.com) has initiated a registration request on IP 135.0.77.26
+[CTFOJ] [auth] [INFO] [2023-10-16 01:32:17,375] User #59 (acise) has successfully registered on IP 135.0.77.26
+[CTFOJ] [auth] [INFO] [2023-10-16 01:32:24,832] User #59 (acise) logged in on IP 135.0.77.26
+[CTFOJ] [auth] [INFO] [2023-10-16 01:33:02,165] User NotHere (eric.zhang20@student.tdsb.on.ca) has initiated a registration request on IP 184.147.75.57
+[CTFOJ] [auth] [INFO] [2023-10-16 01:33:02,525] User ezhu (ezhu0508@gmail.com) has initiated a registration request on IP 99.228.246.19
+[CTFOJ] [auth] [INFO] [2023-10-16 01:33:21,841] User #61 (ezhu) has successfully registered on IP 99.228.246.19
+[CTFOJ] [contest] [INFO] [2023-10-16 01:33:27,564] User #19 (Munch) added problem p11 to contest amc1
+[CTFOJ] [auth] [INFO] [2023-10-16 01:33:29,377] User #61 (ezhu) logged in on IP 99.228.246.19
+[CTFOJ] [auth] [INFO] [2023-10-16 01:33:39,200] User #60 (NotHere) has successfully registered on IP 184.147.75.57
+[CTFOJ] [auth] [INFO] [2023-10-16 01:33:50,635] User #60 (NotHere) logged in on IP 184.147.75.57
+[CTFOJ] [auth] [INFO] [2023-10-16 01:33:51,629] User #61 (ezhu) logged in on IP 99.228.246.19
+[CTFOJ] [contest] [INFO] [2023-10-16 01:34:30,374] User #19 (Munch) added problem p12 to contest amc1
+[CTFOJ] [contest] [INFO] [2023-10-16 01:35:45,650] User #19 (Munch) added problem p13 to contest amc1
+[CTFOJ] [auth] [INFO] [2023-10-16 01:35:56,681] User TyroneJamal (daniel.shen0987@gmail.com) has initiated a registration request on IP 72.138.28.18
+[CTFOJ] [auth] [INFO] [2023-10-16 01:36:47,985] User #62 (TyroneJamal) tried to login but has not comfirmed their account
+[CTFOJ] [auth] [INFO] [2023-10-16 01:37:02,289] User #62 (TyroneJamal) has successfully registered on IP 72.138.28.18
+[CTFOJ] [contest] [INFO] [2023-10-16 01:37:08,487] User #19 (Munch) added problem p14 to contest amc1
+[CTFOJ] [auth] [INFO] [2023-10-16 01:37:08,509] User #62 (TyroneJamal) logged in on IP 72.138.28.18
+[CTFOJ] [auth] [INFO] [2023-10-16 01:37:14,565] User #62 (TyroneJamal) has successfully registered on IP 209.226.57.199
+[CTFOJ] [auth] [INFO] [2023-10-16 01:37:56,452] User andyzhang12 (andy.jy.zhang@gmail.com) has initiated a registration request on IP 99.254.114.94
+[CTFOJ] [auth] [INFO] [2023-10-16 01:38:10,347] User #63 (andyzhang12) has successfully registered on IP 99.254.114.94
+[CTFOJ] [auth] [INFO] [2023-10-16 01:38:14,698] User #63 (andyzhang12) has successfully registered on IP 206.80.249.106
+[CTFOJ] [auth] [INFO] [2023-10-16 01:38:15,390] User #63 (andyzhang12) logged in on IP 99.254.114.94
+[CTFOJ] [contest] [INFO] [2023-10-16 01:39:35,803] User #19 (Munch) added problem p15 to contest amc1
+[CTFOJ] [auth] [INFO] [2023-10-16 01:41:08,546] User tyg84 (gatewaymichaelsun@gmail.com) has initiated a registration request on IP 170.52.110.53
+[CTFOJ] [auth] [INFO] [2023-10-16 01:41:10,481] User Storntreat (storntreat@gmail.com) has initiated a registration request on IP 99.254.80.24
+[CTFOJ] [auth] [INFO] [2023-10-16 01:41:25,795] User #64 (tyg84) has successfully registered on IP 170.52.110.53
+[CTFOJ] [auth] [INFO] [2023-10-16 01:41:36,072] User #64 (tyg84) logged in on IP 170.52.110.53
+[CTFOJ] [auth] [INFO] [2023-10-16 01:41:43,021] User #65 (Storntreat) has successfully registered on IP 99.254.80.24
+[CTFOJ] [auth] [INFO] [2023-10-16 01:41:46,734] User #65 (Storntreat) logged in on IP 99.254.80.24
+[CTFOJ] [auth] [INFO] [2023-10-16 01:41:55,383] User #65 (Storntreat) has successfully registered on IP 66.187.114.68
+[CTFOJ] [contest] [INFO] [2023-10-16 01:42:13,759] User #4 hidden from contest amc1 by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-10-16 01:42:23,544] Permissions changed for user #16 (qgek). Granted ['ADMIN'], revoked []. Performed by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-10-16 01:43:10,063] User vincent (vincentqu888@gmail.com) has initiated a registration request on IP 136.143.213.125
+[CTFOJ] [auth] [INFO] [2023-10-16 01:43:29,404] User #66 (vincent) has successfully registered on IP 136.143.213.125
+[CTFOJ] [auth] [INFO] [2023-10-16 01:43:32,129] User #66 (vincent) logged in on IP 136.143.213.125
+[CTFOJ] [auth] [INFO] [2023-10-16 01:43:38,616] User #66 (vincent) has successfully registered on IP 216.46.132.38
+[CTFOJ] [auth] [INFO] [2023-10-16 01:44:38,985] User kevin (348930298@gapps.yrdsb.ca) has initiated a registration request on IP 99.254.80.24
+[CTFOJ] [auth] [INFO] [2023-10-16 01:45:06,047] User vlctxriaa (victoriasu0331@gmail.com) has initiated a registration request on IP 99.241.118.124
+[CTFOJ] [auth] [INFO] [2023-10-16 01:45:06,460] User #67 (kevin) has successfully registered on IP 99.254.80.24
+[CTFOJ] [auth] [INFO] [2023-10-16 01:45:15,547] User #50 (chocoglaze) logged in on IP 70.27.28.19
+[CTFOJ] [auth] [INFO] [2023-10-16 01:45:26,052] User #68 (vlctxriaa) has successfully registered on IP 99.241.118.124
+[CTFOJ] [auth] [INFO] [2023-10-16 01:45:32,885] User #67 (kevin) logged in on IP 99.254.80.24
+[CTFOJ] [auth] [INFO] [2023-10-16 01:45:37,169] User Placeholdername (trevorsun0316@gmail.com) has initiated a registration request on IP 99.228.79.122
+[CTFOJ] [auth] [INFO] [2023-10-16 01:45:39,022] User #68 (vlctxriaa) logged in on IP 99.241.118.124
+2023-10-16 01:45:39,826 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[CTFOJ] [auth] [INFO] [2023-10-16 01:46:05,417] User #69 (Placeholdername) has successfully registered on IP 99.228.79.122
+[CTFOJ] [auth] [INFO] [2023-10-16 01:46:06,998] User #16 (qgek) logged in on IP 99.241.203.216
+[CTFOJ] [auth] [INFO] [2023-10-16 01:46:11,325] User #69 (Placeholdername) logged in on IP 99.228.79.122
+[CTFOJ] [auth] [INFO] [2023-10-16 01:48:05,195] User arthurbright (artb1234567@gmail.com) has initiated a registration request on IP 207.237.147.110
+[CTFOJ] [auth] [INFO] [2023-10-16 01:49:16,253] Incorrect login attempt from IP 207.237.147.110
+[CTFOJ] [auth] [INFO] [2023-10-16 01:49:18,640] User theCityCR (raymondouyang2007@gmail.com) has initiated a registration request on IP 99.229.39.22
+[CTFOJ] [auth] [INFO] [2023-10-16 01:49:24,798] Incorrect login attempt from IP 207.237.147.110
+[CTFOJ] [auth] [INFO] [2023-10-16 01:49:28,660] User #71 (theCityCR) has successfully registered on IP 99.229.39.22
+[CTFOJ] [auth] [INFO] [2023-10-16 01:49:30,640] User #70 (arthurbright) initiated a password reset from IP 207.237.147.110
+[CTFOJ] [auth] [INFO] [2023-10-16 01:49:32,804] User #71 (theCityCR) logged in on IP 99.229.39.22
+[CTFOJ] [auth] [INFO] [2023-10-16 01:49:36,946] User bogdan (bogdansbarnaure@gmail.com) has initiated a registration request on IP 99.254.79.179
+[CTFOJ] [auth] [INFO] [2023-10-16 01:49:44,452] User #70 (arthurbright) has successfully registered on IP 207.237.147.110
+[CTFOJ] [auth] [INFO] [2023-10-16 01:49:50,790] Incorrect login attempt from IP 207.237.147.110
+[CTFOJ] [auth] [INFO] [2023-10-16 01:50:05,858] Incorrect login attempt from IP 207.237.147.110
+[CTFOJ] [auth] [INFO] [2023-10-16 01:50:09,667] User #72 (bogdan) tried to login but has not comfirmed their account
+[CTFOJ] [auth] [INFO] [2023-10-16 01:50:23,315] User #70 (arthurbright) logged in on IP 207.237.147.110
+[CTFOJ] [auth] [INFO] [2023-10-16 01:50:32,450] User #72 (bogdan) has successfully registered on IP 99.254.79.179
+[CTFOJ] [auth] [INFO] [2023-10-16 01:50:34,156] User bowloffruit (chenpatrick08@gmail.com) has initiated a registration request on IP 108.168.46.207
+[CTFOJ] [auth] [INFO] [2023-10-16 01:50:40,988] User #72 (bogdan) logged in on IP 99.254.79.179
+[CTFOJ] [auth] [INFO] [2023-10-16 01:50:41,672] User #73 (bowloffruit) has successfully registered on IP 108.168.46.207
+[CTFOJ] [auth] [INFO] [2023-10-16 01:50:47,665] User #73 (bowloffruit) logged in on IP 108.168.46.207
+[CTFOJ] [auth] [INFO] [2023-10-16 01:51:37,105] User timasdasd (timshnayder@gmail.com) has initiated a registration request on IP 108.168.25.12
+[CTFOJ] [auth] [INFO] [2023-10-16 01:51:57,793] User tim (othertimothy@gmail.com) has initiated a registration request on IP 108.168.25.12
+[CTFOJ] [auth] [INFO] [2023-10-16 01:53:02,541] User with email othertimothy@gmail.com has cancelled registration on IP 108.168.25.12
+[CTFOJ] [auth] [INFO] [2023-10-16 01:54:05,785] User tim (othertimothy@gmail.com) has initiated a registration request on IP 108.168.25.12
+[CTFOJ] [auth] [INFO] [2023-10-16 01:54:11,472] User #75 (tim) has successfully registered on IP 108.168.25.12
+[CTFOJ] [auth] [INFO] [2023-10-16 01:54:16,001] User #75 (tim) logged in on IP 108.168.25.12
+[CTFOJ] [auth] [INFO] [2023-10-16 01:58:48,678] User lw202277 (leowu202277@gmail.com) has initiated a registration request on IP 99.229.20.138
+[CTFOJ] [auth] [INFO] [2023-10-16 01:59:02,224] User #76 (lw202277) has successfully registered on IP 99.229.20.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:01:45,224] User andy (348837782@gapps.yrdsb.ca) has initiated a registration request on IP 99.254.114.94
+[CTFOJ] [auth] [INFO] [2023-10-16 02:02:05,075] User tofu (tofunation666@gmail.com) has initiated a registration request on IP 142.126.182.37
+[CTFOJ] [auth] [INFO] [2023-10-16 02:03:42,334] User #78 (tofu) tried to login but has not comfirmed their account
+[CTFOJ] [auth] [INFO] [2023-10-16 02:04:22,302] User awesomeming327 (myang3270@gmail.com) has initiated a registration request on IP 68.0.157.14
+[CTFOJ] [auth] [INFO] [2023-10-16 02:04:39,205] User #79 (awesomeming327) has successfully registered on IP 68.0.157.14
+[CTFOJ] [auth] [INFO] [2023-10-16 02:04:44,175] User #78 (tofu) has successfully registered on IP 142.126.182.37
+[CTFOJ] [auth] [INFO] [2023-10-16 02:04:51,442] User #78 (tofu) logged in on IP 142.126.182.37
+[CTFOJ] [auth] [INFO] [2023-10-16 02:07:52,517] User #3 (jdabtieu) logged in on IP 65.112.8.18
+[CTFOJ] [contest] [INFO] [2023-10-16 02:09:34,018] User #3 hidden from contest amc1 by user #3 (jdabtieu)
+2023-10-16 02:18:37,646 ERROR application MainThread : Exception on /api/contest/problem [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 83, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 217, in contest_problem
+    description_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.md")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 181, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/contests/amc1/p09/description.md'
+[CTFOJ] [contest] [INFO] [2023-10-16 02:20:25,040] User #16 hidden from contest amc1 by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-10-16 02:24:35,903] User Oxfordcomma (5oxfordcomma@gmail.com) has initiated a registration request on IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:28:30,780] User #22 (Eric_Zhou) logged in on IP 142.188.53.168
+[CTFOJ] [auth] [INFO] [2023-10-16 02:29:34,104] User Kiritiop_penguin (wzirui102348@gmail.com) has initiated a registration request on IP 99.241.248.32
+[2023-10-16 02:29:38 +0000] [1170] [INFO] Handling signal: term
+[2023-10-16 02:29:38 +0000] [1173] [INFO] Worker exiting (pid: 1173)
+[2023-10-16 02:29:38 +0000] [1171] [INFO] Worker exiting (pid: 1171)
+[2023-10-16 02:29:38 +0000] [1172] [INFO] Worker exiting (pid: 1172)
+[2023-10-16 02:29:38 +0000] [1170] [ERROR] Worker (pid:1173) was sent SIGTERM!
+[2023-10-16 02:29:38 +0000] [1170] [INFO] Shutting down: Master
+[2023-10-16 02:29:39 +0000] [1579] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 02:29:39 +0000] [1579] [INFO] Listening at: unix:/topsoj.sock (1579)
+[2023-10-16 02:29:39 +0000] [1579] [INFO] Using worker: sync
+[2023-10-16 02:29:39 +0000] [1581] [INFO] Booting worker with pid: 1581
+[2023-10-16 02:29:39 +0000] [1582] [INFO] Booting worker with pid: 1582
+[2023-10-16 02:29:39 +0000] [1583] [INFO] Booting worker with pid: 1583
+2023-10-16 02:29:41,914 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 02:29:41,915 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 02:29:42,293 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 02:29:42,295 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 02:29:42,770 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 02:29:42,771 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-10-16 02:30:00,455] User #81 (Kiritiop_penguin) has successfully registered on IP 99.241.248.32
+[CTFOJ] [auth] [INFO] [2023-10-16 02:30:04,910] User #81 (Kiritiop_penguin) logged in on IP 99.241.248.32
+[CTFOJ] [auth] [INFO] [2023-10-16 02:39:16,404] User Spike (junshan.song@outlook.com) has initiated a registration request on IP 74.14.53.160
+[CTFOJ] [auth] [INFO] [2023-10-16 02:39:35,324] User #82 (Spike) has successfully registered on IP 74.14.53.160
+[CTFOJ] [auth] [INFO] [2023-10-16 02:40:07,784] User #80 (Oxfordcomma) has successfully registered on IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:40:16,430] User #80 (Oxfordcomma) has successfully registered on IP 216.239.90.70
+[CTFOJ] [auth] [INFO] [2023-10-16 02:40:29,589] Incorrect login attempt from IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:40:38,053] Incorrect login attempt from IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:41:21,459] Incorrect login attempt from IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:41:31,520] User #80 (Oxfordcomma) initiated a password reset from IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:42:10,118] User #79 (awesomeming327) logged in on IP 68.0.157.14
+[CTFOJ] [auth] [INFO] [2023-10-16 02:43:14,911] User #80 completed a password reset from IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:43:24,284] Incorrect login attempt from IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:43:36,138] Incorrect login attempt from IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:43:53,935] User #80 (Oxfordcomma) logged in on IP 173.35.119.138
+[CTFOJ] [auth] [INFO] [2023-10-16 02:51:58,218] User #76 (lw202277) logged in on IP 99.229.20.138
+[CTFOJ] [api] [INFO] [2023-10-16 02:57:23,223] User #76 (lw202277) generated a new API key
+[CTFOJ] [auth] [INFO] [2023-10-16 03:09:04,342] User kaibohuang (kaibo.huang@outlook.com) has initiated a registration request on IP 99.227.184.101
+[CTFOJ] [auth] [INFO] [2023-10-16 03:10:14,217] User #83 (kaibohuang) has successfully registered on IP 99.227.184.101
+[CTFOJ] [auth] [INFO] [2023-10-16 03:26:39,289] User #76 (lw202277) logged in on IP 99.229.20.138
+[CTFOJ] [auth] [INFO] [2023-10-16 04:31:29,389] User Micro-phone (michael60255@gmail.com) has initiated a registration request on IP 216.165.197.34
+[CTFOJ] [auth] [INFO] [2023-10-16 04:31:46,248] User #84 (Micro-phone) has successfully registered on IP 216.165.197.34
+[CTFOJ] [auth] [INFO] [2023-10-16 04:31:59,605] User #84 (Micro-phone) logged in on IP 216.165.197.34
+2023-10-16 04:34:45,371 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2023-10-16 04:34:55,658 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[CTFOJ] [auth] [INFO] [2023-10-16 04:35:49,379] User #84 (Micro-phone) logged in on IP 216.165.197.34
+[CTFOJ] [auth] [INFO] [2023-10-16 04:44:40,098] User Daniel (danielxm2009@gmail.com) has initiated a registration request on IP 50.68.127.66
+[CTFOJ] [auth] [INFO] [2023-10-16 04:44:55,478] User #85 (Daniel) has successfully registered on IP 50.68.127.66
+[CTFOJ] [auth] [INFO] [2023-10-16 04:45:05,897] User #85 (Daniel) logged in on IP 50.68.127.66
+[CTFOJ] [auth] [INFO] [2023-10-16 04:45:19,167] User JacobYan (1yanjac@gmail.com) has initiated a registration request on IP 129.97.125.2
+[CTFOJ] [auth] [INFO] [2023-10-16 04:45:34,247] User #86 (JacobYan) has successfully registered on IP 129.97.125.2
+[CTFOJ] [auth] [INFO] [2023-10-16 04:45:44,865] User #86 (JacobYan) logged in on IP 129.97.125.2
+[CTFOJ] [api] [INFO] [2023-10-16 04:50:19,054] User #86 (JacobYan) generated a new API key
+[CTFOJ] [auth] [INFO] [2023-10-16 04:50:30,859] User with email 1yanjac@gmail.com has cancelled registration on IP 129.97.125.2
+[CTFOJ] [auth] [INFO] [2023-10-16 04:50:46,845] User #86 (JacobYan) logged in on IP 129.97.125.2
+[CTFOJ] [auth] [INFO] [2023-10-16 04:52:46,812] User sophialiu (sophia.liu.uwu@gmail.com) has initiated a registration request on IP 198.140.203.142
+[CTFOJ] [auth] [INFO] [2023-10-16 04:53:00,063] User #87 (sophialiu) has successfully registered on IP 198.140.203.142
+[CTFOJ] [auth] [INFO] [2023-10-16 04:53:11,525] User #87 (sophialiu) logged in on IP 198.140.203.142
+[CTFOJ] [auth] [INFO] [2023-10-16 09:11:22,700] User #9 (botman) logged in on IP 99.241.41.155
+[CTFOJ] [auth] [INFO] [2023-10-16 11:17:56,987] User echometer (echometer@disroot.org) has initiated a registration request on IP 135.0.82.251
+[CTFOJ] [auth] [INFO] [2023-10-16 11:25:13,795] User #88 (echometer) has successfully registered on IP 135.0.82.251
+[CTFOJ] [auth] [INFO] [2023-10-16 11:52:10,672] User Buddhathe18th (alexyifanzhu@gmail.com) has initiated a registration request on IP 97.108.114.123
+[CTFOJ] [auth] [INFO] [2023-10-16 12:53:02,292] Incorrect login attempt from IP 199.243.248.202
+[CTFOJ] [auth] [INFO] [2023-10-16 13:05:14,886] Incorrect login attempt from IP 199.243.248.202
+[CTFOJ] [auth] [INFO] [2023-10-16 13:06:02,191] Incorrect login attempt from IP 199.243.248.202
+[CTFOJ] [contest] [INFO] [2023-10-16 13:11:07,464] User #9 hidden from contest amc1 by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-10-16 13:20:14,375] User #8 (chop) logged in on IP 76.9.209.70
+2023-10-16 13:21:02,064 ERROR application MainThread : Exception on /contest/amc1/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 115, in editcontest
+    return render_template('../templates/contest/edit.html', data=data[0]), 400
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/edit.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 15, in top-level template code
+    {% block preload %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/edit.html", line 7, in block 'preload'
+    <link rel="preload" href="/api/contests?id={{ data['id'] }}" as="fetch" crossorigin="anonymous">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 466, in getitem
+    return obj[argument]
+           ~~~^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'data' is undefined
+[2023-10-16 13:21:20 +0000] [1579] [INFO] Handling signal: term
+[2023-10-16 13:21:20 +0000] [1581] [INFO] Worker exiting (pid: 1581)
+[2023-10-16 13:21:20 +0000] [1583] [INFO] Worker exiting (pid: 1583)
+[2023-10-16 13:21:20 +0000] [1582] [INFO] Worker exiting (pid: 1582)
+[2023-10-16 13:21:20 +0000] [1579] [ERROR] Worker (pid:1581) was sent SIGTERM!
+[2023-10-16 13:21:20 +0000] [1579] [ERROR] Worker (pid:1583) was sent SIGTERM!
+[2023-10-16 13:21:20 +0000] [1579] [ERROR] Worker (pid:1582) was sent SIGTERM!
+[2023-10-16 13:21:20 +0000] [1579] [INFO] Shutting down: Master
+[2023-10-16 13:21:20 +0000] [9553] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 13:21:20 +0000] [9553] [INFO] Listening at: unix:/topsoj.sock (9553)
+[2023-10-16 13:21:20 +0000] [9553] [INFO] Using worker: sync
+[2023-10-16 13:21:20 +0000] [9555] [INFO] Booting worker with pid: 9555
+[2023-10-16 13:21:20 +0000] [9556] [INFO] Booting worker with pid: 9556
+[2023-10-16 13:21:20 +0000] [9558] [INFO] Booting worker with pid: 9558
+2023-10-16 13:21:24,318 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:21:24,319 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [contest] [INFO] [2023-10-16 13:21:24,375] User #1 (admin) updated contest amc1
+2023-10-16 13:21:24,627 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:21:24,628 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 13:21:25,609 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:21:25,609 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-10-16 13:25:59 +0000] [9553] [INFO] Handling signal: term
+[2023-10-16 13:25:59 +0000] [9556] [INFO] Worker exiting (pid: 9556)
+[2023-10-16 13:25:59 +0000] [9558] [INFO] Worker exiting (pid: 9558)
+[2023-10-16 13:25:59 +0000] [9555] [INFO] Worker exiting (pid: 9555)
+[2023-10-16 13:25:59 +0000] [9553] [INFO] Shutting down: Master
+[2023-10-16 13:26:00 +0000] [9674] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 13:26:00 +0000] [9674] [INFO] Listening at: unix:/topsoj.sock (9674)
+[2023-10-16 13:26:00 +0000] [9674] [INFO] Using worker: sync
+[2023-10-16 13:26:00 +0000] [9678] [INFO] Booting worker with pid: 9678
+[2023-10-16 13:26:00 +0000] [9679] [INFO] Booting worker with pid: 9679
+[2023-10-16 13:26:00 +0000] [9680] [INFO] Booting worker with pid: 9680
+2023-10-16 13:26:03,516 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:26:03,517 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 13:26:03,782 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:26:03,782 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 13:26:04,350 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:26:04,350 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-10-16 13:32:16,673] User #37 (lptoggled) logged in on IP 199.243.248.194
+[CTFOJ] [auth] [INFO] [2023-10-16 13:43:59,170] User Pear222 (perry.dai16@gmail.com) has initiated a registration request on IP 142.150.32.15
+[CTFOJ] [auth] [INFO] [2023-10-16 13:44:05,831] User #89 (Pear222) has successfully registered on IP 142.150.32.15
+[CTFOJ] [auth] [INFO] [2023-10-16 13:44:09,003] User #89 (Pear222) logged in on IP 142.150.32.15
+[2023-10-16 13:54:14 +0000] [9674] [INFO] Handling signal: term
+[2023-10-16 13:54:14 +0000] [9678] [INFO] Worker exiting (pid: 9678)
+[2023-10-16 13:54:14 +0000] [9680] [INFO] Worker exiting (pid: 9680)
+[2023-10-16 13:54:14 +0000] [9679] [INFO] Worker exiting (pid: 9679)
+[2023-10-16 13:54:14 +0000] [9674] [ERROR] Worker (pid:9678) was sent SIGTERM!
+[2023-10-16 13:54:14 +0000] [9674] [ERROR] Worker (pid:9680) was sent SIGTERM!
+[2023-10-16 13:54:14 +0000] [9674] [INFO] Shutting down: Master
+[2023-10-16 13:54:14 +0000] [10346] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 13:54:14 +0000] [10346] [INFO] Listening at: unix:/topsoj.sock (10346)
+[2023-10-16 13:54:14 +0000] [10346] [INFO] Using worker: sync
+[2023-10-16 13:54:14 +0000] [10349] [INFO] Booting worker with pid: 10349
+[2023-10-16 13:54:14 +0000] [10350] [INFO] Booting worker with pid: 10350
+[2023-10-16 13:54:15 +0000] [10351] [INFO] Booting worker with pid: 10351
+2023-10-16 13:54:18,604 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:54:18,607 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 13:54:18,660 ERROR application MainThread : Exception on /contest/amc1/problem/p14/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 346, in edit_contest_problem
+    if (not new_name or not new_description or not new_category
+                            ^^^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'new_description' where it is not associated with a value
+2023-10-16 13:54:18,859 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:54:18,860 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 13:54:19,200 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:54:19,200 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 13:54:35,239 ERROR application MainThread : Exception on /contest/amc1/problem/p14/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 346, in edit_contest_problem
+    if (not new_name or not new_description or not new_category
+                            ^^^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'new_description' where it is not associated with a value
+[2023-10-16 13:56:12 +0000] [10346] [INFO] Handling signal: term
+[2023-10-16 13:56:12 +0000] [10349] [INFO] Worker exiting (pid: 10349)
+[2023-10-16 13:56:12 +0000] [10351] [INFO] Worker exiting (pid: 10351)
+[2023-10-16 13:56:12 +0000] [10350] [INFO] Worker exiting (pid: 10350)
+[2023-10-16 13:56:12 +0000] [10346] [ERROR] Worker (pid:10350) was sent SIGTERM!
+[2023-10-16 13:56:12 +0000] [10346] [ERROR] Worker (pid:10351) was sent SIGTERM!
+[2023-10-16 13:56:12 +0000] [10346] [ERROR] Worker (pid:10349) was sent SIGTERM!
+[2023-10-16 13:56:12 +0000] [10346] [INFO] Shutting down: Master
+[2023-10-16 13:56:13 +0000] [10404] [INFO] Starting gunicorn 21.2.0
+[2023-10-16 13:56:13 +0000] [10404] [INFO] Listening at: unix:/topsoj.sock (10404)
+[2023-10-16 13:56:13 +0000] [10404] [INFO] Using worker: sync
+[2023-10-16 13:56:13 +0000] [10405] [INFO] Booting worker with pid: 10405
+[2023-10-16 13:56:13 +0000] [10406] [INFO] Booting worker with pid: 10406
+[2023-10-16 13:56:13 +0000] [10407] [INFO] Booting worker with pid: 10407
+2023-10-16 13:56:16,350 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:56:16,351 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 13:56:16,394 ERROR application MainThread : Exception on /contest/amc1/problem/p14/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 363, in edit_contest_problem
+    if not new_hint:
+           ^^^^^^^^
+UnboundLocalError: cannot access local variable 'new_hint' where it is not associated with a value
+2023-10-16 13:56:16,579 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:56:16,580 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 13:56:16,831 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-10-16 13:56:16,832 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-10-16 13:56:31,179 ERROR application MainThread : Exception on /contest/amc1/problem/p14/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 144, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 363, in edit_contest_problem
+    if not new_hint:
+           ^^^^^^^^
+UnboundLocalError: cannot access local variable 'new_hint' where it is not associated with a value

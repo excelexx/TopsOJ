@@ -1,0 +1,1 @@
+Alex and Alvin are playing a game with $N$ slots. Every turn, Alex can either place $1$ coin in $2$ slots, or $2$ coins in $1$ slot. Then, Alvin can remove all the coins from $1$ slot. What is the minimum $N$ such that no matter what Alvin does, Alex can form a stack of $10$ coins in $1$ slot at some point in time?

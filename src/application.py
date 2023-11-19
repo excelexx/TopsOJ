@@ -802,7 +802,7 @@ def rankings():
     is_ongoing_contest = len(db.execute(
         ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
          "start <= datetime('now') ORDER BY end DESC")))
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, submissions=submissions)
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest)
 
 @app.route("/team")
 @login_required

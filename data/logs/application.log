@@ -3768,3 +3768,57 @@ NameError: name 'submissions' is not defined
 2023-11-18 21:47:03,387 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-11-18 21:47:03,603 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-11-18 21:47:03,605 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:47:06,346 ERROR application MainThread : Exception on /rankings [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 130, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 805, in rankings
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, submissions=submissions)
+                                                                                                                    ^^^^^^^^^^^
+NameError: name 'submissions' is not defined
+[2023-11-18 21:47:26 +0000] [3914] [INFO] Worker exiting (pid: 3914)
+[2023-11-18 21:47:26 +0000] [3911] [INFO] Worker exiting (pid: 3911)
+[2023-11-18 21:47:26 +0000] [3912] [INFO] Worker exiting (pid: 3912)
+[2023-11-18 21:47:26 +0000] [3905] [INFO] Handling signal: term
+[2023-11-18 21:47:26 +0000] [3905] [ERROR] Worker (pid:3912) was sent SIGTERM!
+[2023-11-18 21:47:26 +0000] [3905] [ERROR] Worker (pid:3914) was sent SIGTERM!
+[2023-11-18 21:47:26 +0000] [3905] [ERROR] Worker (pid:3911) was sent SIGTERM!
+[2023-11-18 21:47:26 +0000] [3905] [INFO] Shutting down: Master
+[2023-11-18 21:47:27 +0000] [4162] [INFO] Starting gunicorn 21.2.0
+[2023-11-18 21:47:27 +0000] [4162] [INFO] Listening at: unix:/topsoj.sock (4162)
+[2023-11-18 21:47:27 +0000] [4162] [INFO] Using worker: sync
+[2023-11-18 21:47:27 +0000] [4164] [INFO] Booting worker with pid: 4164
+[2023-11-18 21:47:27 +0000] [4165] [INFO] Booting worker with pid: 4165
+[2023-11-18 21:47:27 +0000] [4166] [INFO] Booting worker with pid: 4166
+2023-11-18 21:47:32,180 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:47:32,181 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:47:32,376 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:47:32,377 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-18 21:47:32,605 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:47:32,605 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-18 21:54:49 +0000] [4162] [CRITICAL] WORKER TIMEOUT (pid:4164)
+[2023-11-18 21:54:53 +0000] [4162] [ERROR] Worker (pid:4164) was sent SIGKILL! Perhaps out of memory?
+[2023-11-18 21:54:53 +0000] [4289] [INFO] Booting worker with pid: 4289
+2023-11-18 21:54:57,054 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-18 21:54:57,057 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-11-18 22:02:30,717] User #136 (nexus257) logged in on IP 99.254.122.124
+[CTFOJ] [auth] [INFO] [2023-11-18 22:27:39,747] User #21 (excelex) logged in on IP 70.55.40.128
+[CTFOJ] [auth] [INFO] [2023-11-18 23:13:12,145] User #138 (ShajeenthS) logged in on IP 99.248.108.172
+[CTFOJ] [auth] [INFO] [2023-11-18 23:26:47,581] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-19 00:30:42,650] User #59 (acise) logged in on IP 104.171.52.175
+[CTFOJ] [auth] [INFO] [2023-11-19 00:53:59,545] User #159 (jdabtieu-test) logged in on IP 65.112.8.18
+[CTFOJ] [auth] [INFO] [2023-11-19 00:54:04,633] User #3 (jdabtieu) logged in on IP 65.112.8.18
+[CTFOJ] [auth] [INFO] [2023-11-19 01:10:51,022] User #3 (jdabtieu) logged in on IP 65.112.8.18

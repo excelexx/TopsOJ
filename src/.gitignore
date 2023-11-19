@@ -1,11 +1,11 @@
 # Problem files
-/dl/
-/metadata/
-/metadata.bak/
+#/dl/
+#/metadata/
+#/metadata.bak/
 
 # Database
-/database.db
-/database.db.bak
+#/database.db
+#/database.db.bak
 
 # Python Cache
 /__pycache__/
@@ -13,26 +13,26 @@
 .pytest_cache/
 
 # Private config
-/settings.py
-/secret_key.txt
-/static/favicon.png
-/maintenance_mode
-/templates/unauth_index.html
+#/settings.py
+#/secret_key.txt
+#/static/favicon.png
+#/maintenance_mode
+#/templates/unauth_index.html
 /session
-/backups
-/dl
-/logs
-/metadata
+#/backups
+#/dl
+#/logs
+#/metadata
 
 # Coverage reports
 .coverage
 coverage.xml
 
 # Testing artifacts
-/database_test.db
-/database_test.db-journal
-test_upload.txt
+#/database_test.db
+#/database_test.db-journal
+#test_upload.txt
 
 # Directory structure
-structure.bak
-./data
+#structure.bak
+#./data

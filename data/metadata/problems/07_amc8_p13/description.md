@@ -1,0 +1,1 @@
+<img src="/static/AMC/8/2007/07_amc8_p13.png" width="800px">

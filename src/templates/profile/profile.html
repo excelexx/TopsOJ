@@ -10,19 +10,24 @@
     <hr>
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
         <details>
-            <summary><b>User Info</b></summary>
+            <summary><b>User Info [ADMIN ONLY]</b></summary>
             <div><b>Email:</b> {{ user_data["email"] }}</div>
             <div><b>Banned:</b> {{ user_data["banned"] == 1 }}</div>
             <div><b>Verified:</b> {{ user_data["verified"] == 1 }}</div>
         </details>
         <br>
     {% endif %}
-    📅 <span title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
-    <br><br>
-    🎯 <span title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'Point' if user_data["total_points"] == 1 else 'Points' }}</span>
-    <br><br>
-    💯 <span title="The amount of problems {{ user_data["username"] }} has solved.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'Problem' if user_data["problems_solved"] == 1 else 'Problems' }}</span>
-    <br><br>
+
+    <details>
+        <summary><b>Basic Statistics</b></summary><br>
+        📅 <span title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
+        <br><br>
+        🎯 <span title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
+        <br><br>
+        💯 <span title="The amount of problems {{ user_data["username"] }} has solved.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
+        <br><br>
+    </details>
+    <br>
 
     <details>
         <summary><b>Advanced Statistics</b></summary><br>
@@ -32,7 +37,7 @@
         <br><br>
         🏆 <span title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'contest' if user_data["contests_completed"] == 1 else 'contests' }}</span>
         <br><br>
-        ✨ <span title="The efficiency of {{ user_data["username"] }} is an advanced weighted statistic that depends on points, problems solved, and submissions."> Efficiency of <b>{{ "%.3f"|format((2*submissions+3*user_data["total_points"]+user_data["problems_solved"])/6) if user_data["problems_solved"] != 0 else "0.000" }}</b></span>        
+        ✨ <span title="The efficiency of {{ user_data["username"] }} is an advanced weighted statistic that depends on points, problems solved, and submissions."> Efficiency of <b>{{ "%.3f"|format((3*user_data["total_points"] + 2*user_data["problems_solved"]) / (3*(submissions / user_data["problems_solved"]) + 1)) if user_data["problems_solved"] != 0 else "0.000" }}</b></span>
     </details>
     <br>
 </div>

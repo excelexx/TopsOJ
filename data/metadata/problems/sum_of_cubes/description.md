@@ -1,0 +1,1 @@
+Compute the last $3$ digits of $1^3 + 2^3 + 3^3 + \ldots + 69^3$.

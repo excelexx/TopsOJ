@@ -1,0 +1,1 @@
+Find $\lfloor (3+\sqrt{7})^6\rfloor$.
