@@ -31,6 +31,11 @@ def test_pages(client, database):
     assert result.status_code == 200
     assert b'Future Contests' in result.data
 
+    result = client.get('/ranking')
+    assert result.status_code == 200
+    assert b'Regular Rankings' in result.data
+    assert b'Contest Rankings' not in result.data
+
     result = client.get('/settings/changepassword')
     assert result.status_code == 200
     assert b'Password must be at least 8 characters long.' in result.data

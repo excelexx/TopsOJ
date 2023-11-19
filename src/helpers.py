@@ -28,7 +28,10 @@ def check_perm(required_perms: list, user_perms: Optional[set] = None) -> bool:
     """
     required_perms = set([USER_PERM[x] for x in required_perms])
     if user_perms is None:
-        user_perms = session["perms"]
+        if session.get("perms"):
+            user_perms = session["perms"]
+        else:
+            user_perms = set()
     return bool(user_perms.intersection(required_perms))
 
 
@@ -126,7 +129,7 @@ def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
-            return redirect("/login?next=" + request.path)
+            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
         return f(*args, **kwargs)
     return decorated_function
 
@@ -138,7 +141,7 @@ def admin_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
-            return redirect("/login?next=" + request.path)
+            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
         if not check_perm(["ADMIN", "SUPERADMIN"]):
             return redirect("/")
         return f(*args, **kwargs)
@@ -153,7 +156,7 @@ def perm_required(perms):
         @wraps(f)
         def decorated_function(*args, **kwargs):
             if session.get("user_id") is None:
-                return redirect("/login?next=" + request.path)
+                return redirect("/login?next=" + urllib.parse.quote(request.full_path))
             if not check_perm(perms):
                 return redirect("/")
             return f(*args, **kwargs)

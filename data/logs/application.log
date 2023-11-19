@@ -3822,3 +3822,57 @@ NameError: name 'submissions' is not defined
 [CTFOJ] [auth] [INFO] [2023-11-19 00:53:59,545] User #159 (jdabtieu-test) logged in on IP 65.112.8.18
 [CTFOJ] [auth] [INFO] [2023-11-19 00:54:04,633] User #3 (jdabtieu) logged in on IP 65.112.8.18
 [CTFOJ] [auth] [INFO] [2023-11-19 01:10:51,022] User #3 (jdabtieu) logged in on IP 65.112.8.18
+[CTFOJ] [auth] [INFO] [2023-11-19 15:02:54,495] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [announcement] [INFO] [2023-11-19 15:04:59,572] User #1 (admin) created announcement 2
+[CTFOJ] [auth] [INFO] [2023-11-19 15:05:17,216] User #100 (feign) logged in on IP 216.181.171.6
+[2023-11-19 15:31:25 +0000] [4162] [CRITICAL] WORKER TIMEOUT (pid:4289)
+[2023-11-19 15:31:25 +0000] [4289] [INFO] Worker exiting (pid: 4289)
+[2023-11-19 15:31:26 +0000] [4162] [CRITICAL] WORKER TIMEOUT (pid:4166)
+[2023-11-19 15:31:26 +0000] [4166] [INFO] Worker exiting (pid: 4166)
+[2023-11-19 15:31:27 +0000] [4162] [ERROR] Worker (pid:4289) exited with code 1
+[2023-11-19 15:31:27 +0000] [4162] [ERROR] Worker (pid:4289) exited with code 1.
+[2023-11-19 15:31:27 +0000] [4162] [ERROR] Worker (pid:4166) was sent SIGKILL! Perhaps out of memory?
+[2023-11-19 15:31:27 +0000] [17444] [INFO] Booting worker with pid: 17444
+[2023-11-19 15:31:27 +0000] [17445] [INFO] Booting worker with pid: 17445
+2023-11-19 15:31:30,791 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-19 15:31:30,794 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-19 15:31:31,019 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-19 15:31:31,020 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-19 15:32:11 +0000] [4162] [INFO] Handling signal: term
+[2023-11-19 15:32:11 +0000] [17444] [INFO] Worker exiting (pid: 17444)
+[2023-11-19 15:32:11 +0000] [17445] [INFO] Worker exiting (pid: 17445)
+[2023-11-19 15:32:11 +0000] [4162] [ERROR] Worker (pid:17444) was sent SIGTERM!
+[2023-11-19 15:32:11 +0000] [4165] [INFO] Worker exiting (pid: 4165)
+[2023-11-19 15:32:13 +0000] [4162] [INFO] Shutting down: Master
+[2023-11-19 15:32:13 +0000] [17465] [INFO] Starting gunicorn 21.2.0
+[2023-11-19 15:32:13 +0000] [17465] [INFO] Listening at: unix:/topsoj.sock (17465)
+[2023-11-19 15:32:13 +0000] [17465] [INFO] Using worker: sync
+[2023-11-19 15:32:13 +0000] [17467] [INFO] Booting worker with pid: 17467
+[2023-11-19 15:32:13 +0000] [17468] [INFO] Booting worker with pid: 17468
+[2023-11-19 15:32:13 +0000] [17469] [INFO] Booting worker with pid: 17469
+2023-11-19 15:32:16,566 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-19 15:32:16,568 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-19 15:32:16,798 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-19 15:32:16,800 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-19 15:32:17,018 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-19 15:32:17,018 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-11-19 15:34:55,338] User #145 (MathIsHard) logged in on IP 99.225.156.157
+[CTFOJ] [auth] [INFO] [2023-11-19 15:43:50,866] User #89 (Pear222) logged in on IP 209.141.167.143
+2023-11-19 16:04:33,609 ERROR application MainThread : Exception on /contest/amc1 [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 132, in decorated_function
+    return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+                                     ^^^^^^
+NameError: name 'urllib' is not defined
