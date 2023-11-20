@@ -5,6 +5,7 @@ import math
 import secrets
 import re
 import requests
+import urllib.parse
 from typing import Optional
 from datetime import datetime, timedelta
 from functools import wraps

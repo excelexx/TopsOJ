@@ -48,13 +48,14 @@
 
         <div>
             <b>Category:</b> {{ data["category"] }}<br>
-            <b>Points:</b> {{ data["point_value"] }}
+            <b>Points:</b> {{ data["point_value"] }}<br>
+            <a href="/submissions?username=&problem_id={{ request.path.split('/')[2] }}&correct="><b>View problem submissions</b></a>
             {% if data["editorial"] %}
                 <br><a href="{{ request.path }}/editorial">View editorial</a>
             {% endif %}
             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"]) %}
                 <br><a href="/admin/submissions?problem_id={{ request.path.split('/')[2] }}">
-                        View submissions
+                        View submissions [ADMIN CONSOLE]
                     </a>
                 <br><a href="{{ request.path }}/editeditorial">Create/edit editorial</a>
                 <br><a href="{{ request.path }}/edit">Edit problem</a>

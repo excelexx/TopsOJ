@@ -31,6 +31,7 @@
                             <li><a class="nav-link" href="/problems" title="Go to practice problems.">Practice</a></li>
                             <li><a class="nav-link" href="/contests" title="Go to contests.">Contests</a></li>
                             <li><a class="nav-link" href="/rankings" title="Go to regular rankings (unrelated to contests).">Regular Rankings</a></li>
+                            <li><a class="nav-link" href="/submissions" title="Go to global submissions.">Submissions</a></li>
                             {% block contest_leaderboard %}{% endblock %}
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"]) %}
                                 <li><a class="nav-link" href="/team" title="View the TopsOJ Team">Our Team</a></li>
@@ -86,7 +87,7 @@
         <footer>
             <hr>
             <p class="text-center">
-                &copy; 2023, {{ CLUB_NAME }}.
+                &copy; 2023, {{ CLUB_NAME }} v23.11.3
                 <!--<a href="https://github.com/fireheartjerry/TopsOJ">Source Code</a> - -->
                 <a href="/terms">Terms of Service</a> -
                 <a href="/privacy">Privacy Policy</a> -

@@ -245,7 +245,7 @@ def login():
                                username=request.form.get('username'), token=token)
 
         if not app.config['TESTING']:
-            send_email('CTFOJ Login Confirmation',
+            send_email('TopsOJ Login Confirmation',
                        app.config['MAIL_DEFAULT_SENDER'], [email], text)
 
         flash(('A login confirmation email has been sent to the email address you '
@@ -340,7 +340,7 @@ def register():
                 "VALUES(:username, :password, :email, datetime('now'))"),
                username=username, password=generate_password_hash(password), email=email)
     if not app.config['TESTING']:
-        send_email('CTFOJ Account Confirmation',
+        send_email('TopsOJ Account Confirmation',
                    app.config['MAIL_DEFAULT_SENDER'], [email], text)
 
     flash(('An account creation confirmation email has been sent to the email address '
@@ -533,7 +533,7 @@ def forgotpassword():
                      f"password reset from IP {request.remote_addr}"),
                     extra={"section": "auth"})
         if not app.config['TESTING']:
-            send_email('CTFOJ Password Reset',
+            send_email('TopsOJ Password Reset',
                        app.config['MAIL_DEFAULT_SENDER'], [email], text)
 
     flash(('If there is an account associated with that email, a password reset email '
@@ -809,6 +809,55 @@ def rankings():
 def team():
     return render_template("team.html")
 
+@app.route("/submissions")
+@login_required
+def user_submissions():
+    submissions = None
+
+    modifier = " WHERE"
+    args = []
+
+    # Permission-based overrides
+    query = request.args.copy()
+    if not check_perm(["ADMIN", "SUPERADMIN"]):
+        if check_perm(["PROBLEM_MANAGER"]):
+            query["contest_id"] = "None"
+
+    # Construct query
+    if query.get("username"):
+        modifier += " username=? AND"
+        args.append(query.get("username"))
+
+    if query.get("problem_id"):
+        modifier += " problem_id=? AND"
+        args.append(query.get("problem_id"))
+
+    if query.get("contest_id"):
+        if query.get("contest_id") == "None":
+            modifier += " contest_id IS NULL AND"
+        else:
+            modifier += " contest_id=? AND"
+            args.append(query.get("contest_id"))
+
+    if query.get("correct"):
+        modifier += " correct=? AND"
+        args.append(query.get("correct") == "AC")
+
+    page = request.args.get("page")
+    if not page:
+        page = "1"
+    page = (int(page) - 1) * 50
+    modifier += " 1=1"
+
+    length = len(db.execute(("SELECT submissions.*, users.username FROM submissions "
+                             "LEFT JOIN users ON user_id=users.id") + modifier, *args))
+
+    args.append(page)
+    submissions = db.execute(("SELECT submissions.*, users.username FROM submissions "
+                              f"LEFT JOIN users ON user_id=users.id {modifier}"
+                              " LIMIT 50 OFFSET ?"), *args)
+
+    return render_template("submissions_user.html", data=submissions, length=-(-length // 50))
 
 # Error handling
 def errorhandler(e):
