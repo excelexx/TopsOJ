@@ -273,9 +273,9 @@ def contest_problem(contest_id, problem_id):
         check[0]["solved"] = True
         return render_template("contest/contest_problem.html", data=check[0]), 400
 
-    sub_cnt = db.execute(("SELECT COUNT(*) FROM submissions WHERE user_id=:uid "
+    sub_cnt = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
                       "AND contest_id=:cid AND problem_id=:pid"),
-                     uid=session["user_id"], cid=contest_id, pid=problem_id)[0]["COUNT(*)"]+1
+                     uid=session["user_id"], cid=contest_id, pid=problem_id)[0]["cnt"]+1
     limit = 15 # the submission limit is 15
 
     if sub_cnt > limit and not check_perm(["ADMIN", "SUPERADMIN"]):

@@ -10209,3 +10209,55 @@ jinja2.exceptions.TemplateSyntaxError: unexpected ')'
 [CTFOJ] [auth] [INFO] [2023-11-20 05:17:17,709] User #3 (jdabtieu) logged in on IP 72.53.247.147
 [CTFOJ] [auth] [INFO] [2023-11-20 05:24:52,297] User #55 (hedgehog10243) logged in on IP 162.156.31.139
 [CTFOJ] [auth] [INFO] [2023-11-20 14:43:31,409] User #193 (amenxlncthompson) logged in on IP 72.138.42.98
+[2023-11-20 15:02:50 +0000] [7425] [INFO] Handling signal: term
+[2023-11-20 15:02:50 +0000] [7427] [INFO] Worker exiting (pid: 7427)
+[2023-11-20 15:02:50 +0000] [7429] [INFO] Worker exiting (pid: 7429)
+[2023-11-20 15:02:50 +0000] [7428] [INFO] Worker exiting (pid: 7428)
+[2023-11-20 15:02:54 +0000] [7425] [INFO] Shutting down: Master
+[2023-11-20 15:02:55 +0000] [15195] [INFO] Starting gunicorn 21.2.0
+[2023-11-20 15:02:55 +0000] [15195] [INFO] Listening at: unix:/topsoj.sock (15195)
+[2023-11-20 15:02:55 +0000] [15195] [INFO] Using worker: sync
+[2023-11-20 15:02:55 +0000] [15199] [INFO] Booting worker with pid: 15199
+[2023-11-20 15:02:55 +0000] [15200] [INFO] Booting worker with pid: 15200
+[2023-11-20 15:02:55 +0000] [15201] [INFO] Booting worker with pid: 15201
+2023-11-20 15:03:02,425 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-20 15:03:02,427 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-20 15:03:02,995 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-20 15:03:02,996 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-20 15:03:04,497 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-20 15:03:04,498 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-11-20 15:24:23,562] User #21 (excelex) logged in on IP 70.55.40.128
+[CTFOJ] [auth] [INFO] [2023-11-20 15:24:23,873] User #21 (excelex) logged in on IP 70.55.40.128
+[CTFOJ] [auth] [INFO] [2023-11-20 15:57:44,462] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-20 16:03:42,223] User festyve (ptooyum@gmail.com) has initiated a registration request on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-11-20 16:04:06,693] User #195 (festyve) has successfully registered on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-11-20 16:04:09,272] User #195 (festyve) logged in on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-11-20 16:04:51,351] User #27 (kanyesblackheads)'s password reset by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-11-20 16:05:33,954] Permissions changed for user #195 (festyve). Granted ['ADMIN', 'PROBLEM_MANAGER'], revoked []. Performed by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-11-20 16:05:43,719] Permissions changed for user #195 (festyve). Granted [], revoked ['ADMIN']. Performed by user #1 (admin)
+[CTFOJ] [contest] [INFO] [2023-11-20 16:09:14,678] User #1 (admin) created contest test2
+[CTFOJ] [contest] [INFO] [2023-11-20 16:12:23,503] User #1 (admin) added problem p01 to contest test2
+[CTFOJ] [contest] [INFO] [2023-11-20 16:14:16,604] User #1 (admin) added problem p02 to contest test2
+[CTFOJ] [contest] [INFO] [2023-11-20 16:14:41,882] User #1 (admin) updated contest test2
+[CTFOJ] [contest] [INFO] [2023-11-20 16:15:43,353] User #1 (admin) updated contest test2
+[CTFOJ] [contest] [INFO] [2023-11-20 16:16:27,281] User #1 (admin) updated contest test2
+[CTFOJ] [contest] [INFO] [2023-11-20 16:23:09,227] User #1 (admin) added problem p03 to contest test2
+[CTFOJ] [auth] [INFO] [2023-11-20 17:45:04,644] User #184 (vt) logged in on IP 72.138.172.118
+[CTFOJ] [api] [INFO] [2023-11-20 18:14:55,097] User #184 (vt) generated a new API key
+[CTFOJ] [contest] [INFO] [2023-11-20 18:30:45,369] User #1 (admin) edited problem p01 in contest test2
+[CTFOJ] [contest] [INFO] [2023-11-20 18:34:53,109] User #1 (admin) updated contest test2
+[CTFOJ] [contest] [INFO] [2023-11-20 18:35:46,458] User #1 (admin) updated contest test2
+[CTFOJ] [auth] [INFO] [2023-11-20 19:22:25,013] User #76 (lw202277) logged in on IP 99.209.28.242
+[CTFOJ] [auth] [INFO] [2023-11-20 19:42:25,004] User #40 (herosoulz) logged in on IP 76.9.209.30
+[CTFOJ] [auth] [INFO] [2023-11-20 20:06:00,899] User #3 (jdabtieu) logged in on IP 65.112.8.18
+[CTFOJ] [auth] [INFO] [2023-11-20 20:07:56,162] User #40 (herosoulz) logged in on IP 76.9.209.30
+[CTFOJ] [auth] [INFO] [2023-11-20 20:38:28,677] User #76 (lw202277) logged in on IP 99.228.196.178
+[CTFOJ] [auth] [INFO] [2023-11-20 21:21:16,232] User #40 (herosoulz) logged in on IP 142.114.193.249
+[CTFOJ] [auth] [INFO] [2023-11-20 21:28:04,795] User #166 (seal) logged in on IP 99.245.24.254
+[CTFOJ] [auth] [INFO] [2023-11-20 21:42:11,190] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-20 22:12:51,469] User #40 (herosoulz) logged in on IP 142.114.193.249
+[CTFOJ] [auth] [INFO] [2023-11-20 22:25:26,620] User Somebody4777 (sohammalla3@gmail.com) has initiated a registration request on IP 184.146.227.214
+[CTFOJ] [auth] [INFO] [2023-11-20 22:26:08,635] User #196 (Somebody4777) has successfully registered on IP 172.225.44.225
+[CTFOJ] [auth] [INFO] [2023-11-20 22:26:10,761] User #196 (Somebody4777) has successfully registered on IP 66.187.114.69
+[CTFOJ] [auth] [INFO] [2023-11-20 22:26:26,388] User #196 (Somebody4777) logged in on IP 172.225.44.225
+[CTFOJ] [auth] [INFO] [2023-11-20 22:42:29,423] User #76 (lw202277) logged in on IP 149.57.28.94

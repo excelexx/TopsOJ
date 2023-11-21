@@ -1,0 +1,1 @@
+If $x$ is number of digits in the $69420^{\text{th}}$ prime number, find $x^x$.

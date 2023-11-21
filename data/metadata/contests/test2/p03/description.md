@@ -1,0 +1,1 @@
+Find the first digit in the base 2 representation of $9!!!...!!!$, with $9!$ factorials. The first digit of $234324$ is $2$.
