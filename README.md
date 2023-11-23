@@ -5,7 +5,7 @@
 [![GitHub Release](https://img.shields.io/github/v/release/jdabtieu/CTFOJ)](https://github.com/jdabtieu/CTFOJ/releases)
 [![AGPL-3.0 License](https://img.shields.io/github/license/jdabtieu/CTFOJ)](https://github.com/jdabtieu/CTFOJ/blob/master/LICENSE)
 
-TopsOJ is a open-source online judge to host math problems and contests. It is designed for the TOPS Program in MGCI, which hosts unlimited contests and practice problems.
+TopsOJ is a open-source online judge to host math problems and contests. It can host unlimited contests and practice problems.
 
 ## Features
 - Create practice problems
