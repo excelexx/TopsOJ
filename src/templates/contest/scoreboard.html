@@ -23,7 +23,7 @@
                 <li><a class="dropdown-item" href="{{ request.path[:-11] }}">Back to Contest</a></li>
             {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                 <li><div class="dropdown-divider" style="margin-bottom: 10px;"><div></li>
-                <li><a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:] }}">Submissions</a></li>
+                <li><a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:-11] }}">Submissions [ADMIN]</a></li>
                 <li><a class="dropdown-item" href="{{ request.path }}/addproblem">Add Problem</a></li>
                 <li><a class="dropdown-item" href="{{ request.path }}/drafts">View Draft Problems</a></li>
                 <li><a class="dropdown-item" href="{{ request.path }}/notify">Notify Participants</a></li>

@@ -29,8 +29,11 @@ def problem(problem_id):
     data[0]["solved"] = len(
         db.execute("SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?",
                    session["user_id"], problem_id)) == 1
+
+    username = db.execute("SELECT username FROM users WHERE id=:uid", uid=session["user_id"])[0]['username']
+
     if request.method == "GET":
-        return render_template('problem/problem.html', data=data[0])
+        return render_template('problem/problem.html', data=data[0], username=username)
 
     # Reached via POST
     ans = request.form.get("answer")
@@ -67,7 +70,7 @@ def problem(problem_id):
 
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
-    return render_template('problem/problem.html', data=data[0])
+    return render_template('problem/problem.html', data=data[0], username=username)
 
 
 @api.route('<problem_id>/publish', methods=["POST"])

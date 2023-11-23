@@ -10261,3 +10261,291 @@ jinja2.exceptions.TemplateSyntaxError: unexpected ')'
 [CTFOJ] [auth] [INFO] [2023-11-20 22:26:10,761] User #196 (Somebody4777) has successfully registered on IP 66.187.114.69
 [CTFOJ] [auth] [INFO] [2023-11-20 22:26:26,388] User #196 (Somebody4777) logged in on IP 172.225.44.225
 [CTFOJ] [auth] [INFO] [2023-11-20 22:42:29,423] User #76 (lw202277) logged in on IP 149.57.28.94
+[2023-11-21 00:04:32 +0000] [15195] [INFO] Handling signal: term
+[2023-11-21 00:04:32 +0000] [15200] [INFO] Worker exiting (pid: 15200)
+[2023-11-21 00:04:32 +0000] [15199] [INFO] Worker exiting (pid: 15199)
+[2023-11-21 00:04:32 +0000] [15201] [INFO] Worker exiting (pid: 15201)
+[2023-11-21 00:04:37 +0000] [15195] [INFO] Shutting down: Master
+[2023-11-21 00:04:38 +0000] [21916] [INFO] Starting gunicorn 21.2.0
+[2023-11-21 00:04:38 +0000] [21916] [INFO] Listening at: unix:/topsoj.sock (21916)
+[2023-11-21 00:04:38 +0000] [21916] [INFO] Using worker: sync
+[2023-11-21 00:04:38 +0000] [21918] [INFO] Booting worker with pid: 21918
+[2023-11-21 00:04:38 +0000] [21919] [INFO] Booting worker with pid: 21919
+[2023-11-21 00:04:38 +0000] [21920] [INFO] Booting worker with pid: 21920
+2023-11-21 00:04:45,870 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:04:45,875 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:04:45,929 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:04:45,935 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:04:46,112 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:04:46,113 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-21 00:06:23 +0000] [21919] [INFO] Worker exiting (pid: 21919)
+[2023-11-21 00:06:23 +0000] [21918] [INFO] Worker exiting (pid: 21918)
+[2023-11-21 00:06:23 +0000] [21920] [INFO] Worker exiting (pid: 21920)
+[2023-11-21 00:06:24 +0000] [21916] [INFO] Handling signal: term
+[2023-11-21 00:06:24 +0000] [21916] [ERROR] Worker (pid:21919) was sent SIGTERM!
+[2023-11-21 00:06:24 +0000] [21916] [ERROR] Worker (pid:21920) was sent SIGTERM!
+[2023-11-21 00:06:24 +0000] [21916] [ERROR] Worker (pid:21918) was sent SIGTERM!
+[2023-11-21 00:06:24 +0000] [21916] [INFO] Shutting down: Master
+[2023-11-21 00:06:25 +0000] [21989] [INFO] Starting gunicorn 21.2.0
+[2023-11-21 00:06:25 +0000] [21989] [INFO] Listening at: unix:/topsoj.sock (21989)
+[2023-11-21 00:06:25 +0000] [21989] [INFO] Using worker: sync
+[2023-11-21 00:06:25 +0000] [21996] [INFO] Booting worker with pid: 21996
+[2023-11-21 00:06:25 +0000] [21999] [INFO] Booting worker with pid: 21999
+[2023-11-21 00:06:25 +0000] [22001] [INFO] Booting worker with pid: 22001
+2023-11-21 00:06:31,661 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:06:31,666 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:06:31,835 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:06:31,835 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:06:31,849 ERROR application MainThread : Exception on /contest/test2 [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 83, in contest
+    user_data = db.execute("SELECT * FROM users WHERE user_id=:uid", uid=session["user_id"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such column: user_id
+2023-11-21 00:06:32,052 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:06:32,058 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-21 00:07:33 +0000] [21999] [INFO] Worker exiting (pid: 21999)
+[2023-11-21 00:07:34 +0000] [22001] [INFO] Worker exiting (pid: 22001)
+[2023-11-21 00:07:33 +0000] [21996] [INFO] Worker exiting (pid: 21996)
+[2023-11-21 00:07:34 +0000] [21989] [INFO] Handling signal: term
+[2023-11-21 00:07:34 +0000] [21989] [ERROR] Worker (pid:22001) was sent SIGTERM!
+[2023-11-21 00:07:34 +0000] [21989] [ERROR] Worker (pid:21999) was sent SIGTERM!
+[2023-11-21 00:07:34 +0000] [21989] [ERROR] Worker (pid:21996) was sent SIGTERM!
+[2023-11-21 00:07:34 +0000] [21989] [INFO] Shutting down: Master
+[2023-11-21 00:07:35 +0000] [22122] [INFO] Starting gunicorn 21.2.0
+[2023-11-21 00:07:35 +0000] [22122] [INFO] Listening at: unix:/topsoj.sock (22122)
+[2023-11-21 00:07:35 +0000] [22122] [INFO] Using worker: sync
+[2023-11-21 00:07:35 +0000] [22130] [INFO] Booting worker with pid: 22130
+[2023-11-21 00:07:35 +0000] [22131] [INFO] Booting worker with pid: 22131
+[2023-11-21 00:07:35 +0000] [22132] [INFO] Booting worker with pid: 22132
+2023-11-21 00:07:51,397 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:07:51,405 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:07:51,640 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:07:51,655 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:07:51,752 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:07:51,758 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-11-21 00:12:37,827] User #1 (admin) logged in on IP 99.228.220.108
+[2023-11-21 00:13:48 +0000] [22130] [INFO] Worker exiting (pid: 22130)
+[2023-11-21 00:13:48 +0000] [22131] [INFO] Worker exiting (pid: 22131)
+[2023-11-21 00:13:48 +0000] [22132] [INFO] Worker exiting (pid: 22132)
+[2023-11-21 00:13:49 +0000] [22122] [INFO] Handling signal: term
+[2023-11-21 00:13:49 +0000] [22122] [ERROR] Worker (pid:22130) was sent SIGTERM!
+[2023-11-21 00:13:49 +0000] [22122] [ERROR] Worker (pid:22132) was sent SIGTERM!
+[2023-11-21 00:13:49 +0000] [22122] [ERROR] Worker (pid:22131) was sent SIGTERM!
+[2023-11-21 00:13:49 +0000] [22122] [INFO] Shutting down: Master
+[2023-11-21 00:13:50 +0000] [22325] [INFO] Starting gunicorn 21.2.0
+[2023-11-21 00:13:50 +0000] [22325] [INFO] Listening at: unix:/topsoj.sock (22325)
+[2023-11-21 00:13:50 +0000] [22325] [INFO] Using worker: sync
+[2023-11-21 00:13:50 +0000] [22332] [INFO] Booting worker with pid: 22332
+[2023-11-21 00:13:50 +0000] [22333] [INFO] Booting worker with pid: 22333
+[2023-11-21 00:13:50 +0000] [22334] [INFO] Booting worker with pid: 22334
+2023-11-21 00:13:56,481 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:13:56,483 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:13:56,702 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:13:56,702 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:13:56,928 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:13:56,928 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-11-21 00:14:01,654] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[2023-11-21 00:14:25 +0000] [22334] [INFO] Worker exiting (pid: 22334)
+[2023-11-21 00:14:25 +0000] [22333] [INFO] Worker exiting (pid: 22333)
+[2023-11-21 00:14:25 +0000] [22332] [INFO] Worker exiting (pid: 22332)
+[2023-11-21 00:14:25 +0000] [22325] [INFO] Handling signal: term
+[2023-11-21 00:14:25 +0000] [22325] [ERROR] Worker (pid:22332) was sent SIGTERM!
+[2023-11-21 00:14:25 +0000] [22325] [ERROR] Worker (pid:22333) was sent SIGTERM!
+[2023-11-21 00:14:25 +0000] [22325] [ERROR] Worker (pid:22334) was sent SIGTERM!
+[2023-11-21 00:14:25 +0000] [22325] [INFO] Shutting down: Master
+[2023-11-21 00:14:26 +0000] [22384] [INFO] Starting gunicorn 21.2.0
+[2023-11-21 00:14:26 +0000] [22384] [INFO] Listening at: unix:/topsoj.sock (22384)
+[2023-11-21 00:14:26 +0000] [22384] [INFO] Using worker: sync
+[2023-11-21 00:14:26 +0000] [22391] [INFO] Booting worker with pid: 22391
+[2023-11-21 00:14:26 +0000] [22394] [INFO] Booting worker with pid: 22394
+[2023-11-21 00:14:26 +0000] [22396] [INFO] Booting worker with pid: 22396
+2023-11-21 00:14:33,370 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:14:33,375 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:14:33,549 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:14:33,555 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:14:33,751 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:14:33,751 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-21 00:23:51 +0000] [22391] [INFO] Worker exiting (pid: 22391)
+[2023-11-21 00:23:51 +0000] [22394] [INFO] Worker exiting (pid: 22394)
+[2023-11-21 00:23:51 +0000] [22396] [INFO] Worker exiting (pid: 22396)
+[2023-11-21 00:23:51 +0000] [22384] [INFO] Handling signal: term
+[2023-11-21 00:23:51 +0000] [22384] [ERROR] Worker (pid:22396) was sent SIGTERM!
+[2023-11-21 00:23:51 +0000] [22384] [ERROR] Worker (pid:22391) was sent SIGTERM!
+[2023-11-21 00:23:51 +0000] [22384] [ERROR] Worker (pid:22394) was sent SIGTERM!
+[2023-11-21 00:23:51 +0000] [22384] [INFO] Shutting down: Master
+[2023-11-21 00:23:51 +0000] [22526] [INFO] Starting gunicorn 21.2.0
+[2023-11-21 00:23:51 +0000] [22526] [INFO] Listening at: unix:/topsoj.sock (22526)
+[2023-11-21 00:23:51 +0000] [22526] [INFO] Using worker: sync
+[2023-11-21 00:23:51 +0000] [22528] [INFO] Booting worker with pid: 22528
+[2023-11-21 00:23:51 +0000] [22529] [INFO] Booting worker with pid: 22529
+[2023-11-21 00:23:52 +0000] [22530] [INFO] Booting worker with pid: 22530
+2023-11-21 00:23:55,288 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:23:55,289 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:23:55,503 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:23:55,505 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:23:55,646 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:23:55,647 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-21 00:24:08 +0000] [22526] [INFO] Handling signal: term
+[2023-11-21 00:24:08 +0000] [22529] [INFO] Worker exiting (pid: 22529)
+[2023-11-21 00:24:08 +0000] [22530] [INFO] Worker exiting (pid: 22530)
+[2023-11-21 00:24:08 +0000] [22528] [INFO] Worker exiting (pid: 22528)
+[2023-11-21 00:24:08 +0000] [22526] [ERROR] Worker (pid:22530) was sent SIGTERM!
+[2023-11-21 00:24:08 +0000] [22526] [ERROR] Worker (pid:22529) was sent SIGTERM!
+[2023-11-21 00:24:08 +0000] [22526] [INFO] Shutting down: Master
+[2023-11-21 00:24:08 +0000] [22533] [INFO] Starting gunicorn 21.2.0
+[2023-11-21 00:24:08 +0000] [22533] [INFO] Listening at: unix:/topsoj.sock (22533)
+[2023-11-21 00:24:08 +0000] [22533] [INFO] Using worker: sync
+[2023-11-21 00:24:08 +0000] [22535] [INFO] Booting worker with pid: 22535
+[2023-11-21 00:24:08 +0000] [22536] [INFO] Booting worker with pid: 22536
+[2023-11-21 00:24:08 +0000] [22537] [INFO] Booting worker with pid: 22537
+2023-11-21 00:24:12,023 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:24:12,025 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:24:12,465 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:24:12,466 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:24:13,587 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:24:13,588 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-21 00:33:45 +0000] [22533] [INFO] Handling signal: term
+[2023-11-21 00:33:45 +0000] [22536] [INFO] Worker exiting (pid: 22536)
+[2023-11-21 00:33:45 +0000] [22537] [INFO] Worker exiting (pid: 22537)
+[2023-11-21 00:33:45 +0000] [22535] [INFO] Worker exiting (pid: 22535)
+[2023-11-21 00:33:45 +0000] [22533] [ERROR] Worker (pid:22536) was sent SIGTERM!
+[2023-11-21 00:33:45 +0000] [22533] [ERROR] Worker (pid:22537) was sent SIGTERM!
+[2023-11-21 00:33:45 +0000] [22533] [INFO] Shutting down: Master
+[2023-11-21 00:33:46 +0000] [22612] [INFO] Starting gunicorn 21.2.0
+[2023-11-21 00:33:46 +0000] [22612] [INFO] Listening at: unix:/topsoj.sock (22612)
+[2023-11-21 00:33:46 +0000] [22612] [INFO] Using worker: sync
+[2023-11-21 00:33:46 +0000] [22613] [INFO] Booting worker with pid: 22613
+[2023-11-21 00:33:46 +0000] [22614] [INFO] Booting worker with pid: 22614
+[2023-11-21 00:33:46 +0000] [22615] [INFO] Booting worker with pid: 22615
+2023-11-21 00:33:49,290 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:33:49,291 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:33:49,751 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:33:49,752 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:33:50,414 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:33:50,414 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-11-21 00:41:21 +0000] [22612] [INFO] Handling signal: term
+[2023-11-21 00:41:21 +0000] [22613] [INFO] Worker exiting (pid: 22613)
+[2023-11-21 00:41:21 +0000] [22614] [INFO] Worker exiting (pid: 22614)
+[2023-11-21 00:41:21 +0000] [22615] [INFO] Worker exiting (pid: 22615)
+[2023-11-21 00:41:21 +0000] [22612] [ERROR] Worker (pid:22615) was sent SIGTERM!
+[2023-11-21 00:41:21 +0000] [22612] [ERROR] Worker (pid:22613) was sent SIGTERM!
+[2023-11-21 00:41:21 +0000] [22612] [INFO] Shutting down: Master
+[2023-11-21 00:41:21 +0000] [22853] [INFO] Starting gunicorn 21.2.0
+[2023-11-21 00:41:21 +0000] [22853] [INFO] Listening at: unix:/topsoj.sock (22853)
+[2023-11-21 00:41:21 +0000] [22853] [INFO] Using worker: sync
+[2023-11-21 00:41:21 +0000] [22855] [INFO] Booting worker with pid: 22855
+[2023-11-21 00:41:21 +0000] [22856] [INFO] Booting worker with pid: 22856
+[2023-11-21 00:41:21 +0000] [22857] [INFO] Booting worker with pid: 22857
+2023-11-21 00:41:24,945 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:41:24,947 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:41:25,174 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:41:25,175 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-21 00:41:25,493 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-21 00:41:25,494 DEBUG root MainThread : Settings validation: Homepage file exists.
+[CTFOJ] [auth] [INFO] [2023-11-21 00:43:06,598] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-21 01:29:35,030] User #76 (lw202277) logged in on IP 104.245.146.56
+[CTFOJ] [contest] [INFO] [2023-11-21 01:29:46,800] User #1 (admin) updated contest test2
+[CTFOJ] [auth] [INFO] [2023-11-21 01:33:13,229] User #73 (bowloffruit) logged in on IP 108.168.46.207
+[CTFOJ] [auth] [INFO] [2023-11-21 01:38:38,548] User #16 (qgek) logged in on IP 99.241.203.216
+[CTFOJ] [auth] [INFO] [2023-11-21 01:43:27,112] User #45 (XTL) logged in on IP 99.225.156.157
+[CTFOJ] [auth] [INFO] [2023-11-21 01:44:24,258] User #191 (altgek) logged in on IP 99.241.203.216
+[CTFOJ] [auth] [INFO] [2023-11-21 01:49:02,703] User anyinuo1130 (anyinuo2007@gmail.com) has initiated a registration request on IP 42.3.66.79
+[CTFOJ] [auth] [INFO] [2023-11-21 01:49:20,988] User #197 (anyinuo1130) has successfully registered on IP 27.100.64.228
+[CTFOJ] [auth] [INFO] [2023-11-21 01:49:25,769] User #197 (anyinuo1130) has successfully registered on IP 42.3.66.79
+[CTFOJ] [auth] [INFO] [2023-11-21 01:49:30,845] User #197 (anyinuo1130) has successfully registered on IP 27.100.64.228
+[CTFOJ] [auth] [INFO] [2023-11-21 01:49:30,874] User #197 (anyinuo1130) has successfully registered on IP 27.100.64.228
+[CTFOJ] [auth] [INFO] [2023-11-21 01:49:40,388] User #197 (anyinuo1130) logged in on IP 42.3.66.79
+[CTFOJ] [auth] [INFO] [2023-11-21 02:20:12,088] User #3 (jdabtieu) logged in on IP 72.53.247.147
+[CTFOJ] [auth] [INFO] [2023-11-21 03:44:58,252] Incorrect login attempt from IP 70.52.168.9
+[CTFOJ] [auth] [INFO] [2023-11-21 03:45:08,331] Incorrect login attempt from IP 70.52.168.9
+[CTFOJ] [auth] [INFO] [2023-11-21 03:45:15,137] Incorrect login attempt from IP 70.52.168.9
+[CTFOJ] [auth] [INFO] [2023-11-21 04:24:26,542] Incorrect login attempt from IP 216.174.92.248
+[CTFOJ] [auth] [INFO] [2023-11-21 04:24:40,194] User #168 (okk) logged in on IP 216.174.92.248
+[CTFOJ] [auth] [INFO] [2023-11-21 04:33:31,310] User #107 (yujhtheyujh) logged in on IP 45.74.67.3
+[CTFOJ] [auth] [INFO] [2023-11-21 06:10:17,678] User #125 (Imama4809) logged in on IP 99.250.249.46
+[CTFOJ] [auth] [INFO] [2023-11-21 12:40:36,716] User hamzaberahma (hamzaberahmaofficial@gmail.com) has initiated a registration request on IP 41.249.161.146
+[CTFOJ] [auth] [INFO] [2023-11-21 12:40:50,682] User #198 (hamzaberahma) has successfully registered on IP 41.249.161.146
+[CTFOJ] [auth] [INFO] [2023-11-21 12:40:53,868] User #198 (hamzaberahma) logged in on IP 41.249.161.146
+[CTFOJ] [auth] [INFO] [2023-11-21 12:40:55,765] User #198 (hamzaberahma) has successfully registered on IP 63.117.215.75
+[CTFOJ] [auth] [INFO] [2023-11-21 14:26:01,613] User #82 (Spike) logged in on IP 216.13.80.3
+[CTFOJ] [problem] [INFO] [2023-11-21 14:48:46,586] User #1 (admin) created problem potd_0001
+[CTFOJ] [problem] [INFO] [2023-11-21 14:49:08,668] User #1 (admin) updated problem potd_0001
+[CTFOJ] [problem] [INFO] [2023-11-21 14:49:40,924] User #1 (admin) updated problem potd_0001
+[CTFOJ] [problem] [INFO] [2023-11-21 14:51:51,673] User #1 (admin) updated problem potd_0001
+[CTFOJ] [auth] [INFO] [2023-11-21 14:52:18,765] User #2 (fireheartjerry) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-11-21 14:53:36,534] User #2 (fireheartjerry) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-11-21 14:54:55,140] User #1 (admin) logged in on IP 76.9.209.70
+[CTFOJ] [problem] [INFO] [2023-11-21 14:55:32,361] User #1 (admin) updated problem munch4
+[CTFOJ] [problem] [INFO] [2023-11-21 14:55:44,148] User #1 (admin) published munch4
+[CTFOJ] [problem] [INFO] [2023-11-21 14:55:52,057] User #1 (admin) updated problem munch4
+[CTFOJ] [auth] [INFO] [2023-11-21 17:49:41,450] Incorrect login attempt from IP 163.114.132.134
+[CTFOJ] [auth] [INFO] [2023-11-21 17:49:48,044] User #163 (dnialh) logged in on IP 163.114.132.134
+[CTFOJ] [auth] [INFO] [2023-11-21 17:57:22,546] User SouradipClash_03 (souradipdas.07@gmail.com) has initiated a registration request on IP 103.135.229.26
+[CTFOJ] [auth] [INFO] [2023-11-21 17:57:46,694] User #199 (SouradipClash_03) has successfully registered on IP 103.135.229.26
+[CTFOJ] [auth] [INFO] [2023-11-21 17:57:58,045] User #199 (SouradipClash_03) logged in on IP 103.135.229.26
+[CTFOJ] [auth] [INFO] [2023-11-21 18:04:42,376] User #163 (dnialh) logged in on IP 163.114.132.133
+[CTFOJ] [problem] [INFO] [2023-11-21 19:07:32,916] User #1 (admin) created problem potd_0002
+2023-11-21 19:08:53,327 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[CTFOJ] [auth] [INFO] [2023-11-22 01:33:14,239] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-22 03:14:25,308] User Frostbiiten (frostdev123friday@gmail.com) has initiated a registration request on IP 99.235.204.231
+[CTFOJ] [auth] [INFO] [2023-11-22 03:14:48,702] User #200 (Frostbiiten) has successfully registered on IP 99.235.204.231
+[CTFOJ] [auth] [INFO] [2023-11-22 03:14:53,976] User #200 (Frostbiiten) logged in on IP 99.235.204.231
+[CTFOJ] [auth] [INFO] [2023-11-22 10:31:51,942] User brainage (massfriedpotato@gmail.com) has initiated a registration request on IP 222.164.150.50
+[CTFOJ] [auth] [INFO] [2023-11-22 10:32:41,433] User #201 (brainage) has successfully registered on IP 222.164.150.50
+[CTFOJ] [auth] [INFO] [2023-11-22 10:32:44,243] User #201 (brainage) logged in on IP 222.164.150.50
+[CTFOJ] [auth] [INFO] [2023-11-22 10:32:45,750] User #201 (brainage) has successfully registered on IP 101.100.179.4
+[CTFOJ] [auth] [INFO] [2023-11-22 13:51:02,208] User diamondzpy (1oscarzhou@gmail.com) has initiated a registration request on IP 199.235.175.251
+[CTFOJ] [auth] [INFO] [2023-11-22 13:51:18,335] User #202 (diamondzpy) has successfully registered on IP 199.235.175.251
+[CTFOJ] [auth] [INFO] [2023-11-22 13:51:21,207] User #202 (diamondzpy) logged in on IP 199.235.175.251
+[CTFOJ] [auth] [INFO] [2023-11-22 13:51:27,829] User #202 (diamondzpy) has successfully registered on IP 209.91.176.69
+2023-11-22 14:52:18,416 INFO flask_wtf.csrf MainThread : The CSRF token is missing.
+[CTFOJ] [auth] [INFO] [2023-11-22 14:52:24,036] User #120 (lukas142434) logged in on IP 199.243.248.202
+[CTFOJ] [problem] [INFO] [2023-11-22 14:58:16,626] User #1 (admin) published potd_0002
+[CTFOJ] [auth] [INFO] [2023-11-22 15:00:57,833] User #2 (fireheartjerry) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-11-22 15:02:05,568] User #1 (admin) logged in on IP 76.9.209.70
+[CTFOJ] [problem] [INFO] [2023-11-22 15:12:35,988] User #1 (admin) created problem potd_0003
+[CTFOJ] [problem] [INFO] [2023-11-22 15:14:14,637] User #1 (admin) updated problem potd_0002
+[CTFOJ] [auth] [INFO] [2023-11-22 15:37:58,917] User #2 (fireheartjerry) logged in on IP 76.9.209.70
+[CTFOJ] [auth] [INFO] [2023-11-22 16:21:58,078] User #118 (Maximilian113) logged in on IP 174.198.2.97
+[CTFOJ] [auth] [INFO] [2023-11-22 16:29:06,433] User #1 (admin) logged in on IP 76.9.209.70
+[CTFOJ] [problem] [INFO] [2023-11-22 16:29:19,594] User #1 (admin) updated problem potd_0003
+[CTFOJ] [auth] [INFO] [2023-11-23 00:20:29,862] User #195 (festyve) logged in on IP 209.202.192.20
+[CTFOJ] [auth] [INFO] [2023-11-23 00:34:11,894] User #100 (feign) logged in on IP 216.181.171.6
+[CTFOJ] [auth] [INFO] [2023-11-23 00:34:42,080] User #100 (feign) logged in on IP 216.181.171.6
+[CTFOJ] [auth] [INFO] [2023-11-23 00:36:50,620] User #14 (Cheese_is_good) logged in on IP 69.174.103.204
+[CTFOJ] [auth] [INFO] [2023-11-23 00:57:37,056] User #106 (yunz_qiao) logged in on IP 99.251.21.43
+[CTFOJ] [auth] [INFO] [2023-11-23 01:15:02,932] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-23 01:20:05,852] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-23 01:20:33,354] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-23 01:21:31,316] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-23 01:24:23,572] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-23 01:28:19,357] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-23 01:31:56,515] User #1 (admin) logged in on IP 99.228.220.108
+[CTFOJ] [auth] [INFO] [2023-11-23 01:32:13,633] Permissions changed for user #190 (jerrily). Granted ['PROBLEM_MANAGER'], revoked []. Performed by user #1 (admin)
+[CTFOJ] [auth] [INFO] [2023-11-23 01:55:13,480] User #36 (AndiTse) logged in on IP 104.171.52.171
+[CTFOJ] [auth] [INFO] [2023-11-23 02:21:33,245] Incorrect login attempt from IP 99.229.39.22
+[CTFOJ] [auth] [INFO] [2023-11-23 02:21:39,292] Incorrect login attempt from IP 99.229.39.22
+[CTFOJ] [auth] [INFO] [2023-11-23 02:21:44,584] User #71 (theCityCR) initiated a password reset from IP 99.229.39.22
+[CTFOJ] [auth] [INFO] [2023-11-23 02:22:07,618] User #71 completed a password reset from IP 99.229.39.22
+[CTFOJ] [auth] [INFO] [2023-11-23 02:22:16,487] User #71 (theCityCR) logged in on IP 99.229.39.22

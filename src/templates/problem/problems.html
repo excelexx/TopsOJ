@@ -67,7 +67,9 @@
                         {{ row["sols"] }}
                     </a></td>
                 {% else %}
-                    <td>{{ row["sols"] }}</td>
+                    <td><a href="/submissions?problem_id={{ row["id"] }}&correct=AC">
+                        {{ row["sols"] }}
+                    </a></td>
                 {% endif %}
             </tr>
             {% endfor %}

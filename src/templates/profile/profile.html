@@ -8,7 +8,11 @@
 <div class="profileDiv">
     <h1><a style="color: #741F22" href="#"><b>{{ user_data["username"]|title }}</b></a>'s Profile</h1>
     <hr>
-    <a href="/submissions?username={{ user_data["username"] }}&problem_id=&correct="><b>View {{ user_data["username"] }}'s submissions.</b></a>
+    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+        <a href="/admin/submissions?username={{ user_data["username"] }}&problem_id=&correct="><b>View {{ user_data["username"] }}'s submissions.</b></a>
+    {% else %}
+        <a href="/submissions?username={{ user_data["username"] }}&problem_id=&correct="><b>View {{ user_data["username"] }}'s submissions.</b></a>
+    {% endif %}
     <br><br>
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
         <details>

@@ -63,14 +63,18 @@
         <div>
             <b>Category:</b> {{ data["category"] }}<br>
             <b>Points:</b> {{ data["point_value"] }}<br>
-            {% if not ended %}
-                <p style="color: red;"><b>Submission Limit:</b> 15</p><br>
-            {% endif %}
             <a href="/contest/{{ request.path.split("/")[2] }}"><b>Back to contest</b></a>
+            {% if not ended %}
+                <br> <span style="color: red;"><b>Submission Limit:</b> 15</span>
+            {% endif %}
             {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                <br><a href="/admin/submissions?contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">
-                        View submissions
-                    </a>
+                <br> <a href="/admin/submissions?contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">All Submissions</a>
+                <br> <a href="/admin/submissions?username={{ username }}&contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">My Submissions</a>
+            {% else %}
+                <br> <a href="/submissions?contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">All Submissions</a>
+                <br> <a href="/submissions?username={{ username }}&contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">My Submissions</a>
+            {% endif %}
+            {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                 <br><a href="{{ request.path }}/edit">Edit problem</a>
                 <br><a href="{{ request.path }}/download">Download problem</a>
                 {% if data["draft"] %}

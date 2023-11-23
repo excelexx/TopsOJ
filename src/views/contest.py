@@ -42,7 +42,7 @@ def contest(contest_id):
                    cid=contest_id, uid=session["user_id"])
         db.execute("UPDATE users SET contests_completed=contests_completed+1 WHERE id=?",
                    session["user_id"])
-
+    
     solved_info = db.execute(
         "SELECT problem_id FROM contest_solved WHERE contest_id=:cid AND user_id=:uid",
         cid=contest_id, uid=session["user_id"])
@@ -80,7 +80,9 @@ def contest(contest_id):
         data.append(keys)
 
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended)
+    username = db.execute("SELECT username FROM users WHERE id=:uid", uid=session["user_id"])[0]['username']
+    scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN"])
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=username, scoreboard=scoreboard)
 
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
@@ -230,8 +232,10 @@ def contest_problem(contest_id, problem_id):
          "problem_id=:pid AND user_id=:uid"),
         cid=contest_id, pid=problem_id, uid=session["user_id"])) == 1
 
+    username = db.execute("SELECT username FROM users WHERE id=:uid", uid=session["user_id"])[0]['username']
+
     if request.method == "GET":
-        return render_template("contest/contest_problem.html", data=check[0], ended=ended)
+        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=username)
 
     # Reached via POST
     # Check if user is disqualified and in the contest
@@ -318,7 +322,7 @@ def contest_problem(contest_id, problem_id):
     if check_perm(["ADMIN", "SUPERADMIN"]):
         left = '\u221e'
     flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
-    return render_template("contest/contest_problem.html", data=check[0], ended=ended)
+    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=username)
 
 
 @api.route("/<contest_id>/problem/<problem_id>/publish", methods=["POST"])

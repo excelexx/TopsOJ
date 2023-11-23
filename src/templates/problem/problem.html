@@ -49,14 +49,18 @@
         <div>
             <b>Category:</b> {{ data["category"] }}<br>
             <b>Points:</b> {{ data["point_value"] }}<br>
-            <a href="/submissions?username=&problem_id={{ request.path.split('/')[2] }}&correct="><b>View problem submissions</b></a>
+            <b><a href="/problems">Back to practice</a></b>
+            {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                <br><a href="/admin/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
+                <br><a href="/admin/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
+            {% else %}
+                <br><a href="/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
+                <br><a href="/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
+            {% endif %}
             {% if data["editorial"] %}
                 <br><a href="{{ request.path }}/editorial">View editorial</a>
             {% endif %}
             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"]) %}
-                <br><a href="/admin/submissions?problem_id={{ request.path.split('/')[2] }}">
-                        View submissions [ADMIN CONSOLE]
-                    </a>
                 <br><a href="{{ request.path }}/editeditorial">Create/edit editorial</a>
                 <br><a href="{{ request.path }}/edit">Edit problem</a>
                 <br><a href="{{ request.path }}/download">Download problem</a>
