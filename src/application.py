@@ -817,12 +817,6 @@ def user_submissions():
     modifier = " WHERE"
     args = []
 
-    # Permission-based overrides
-    query = request.args.copy()
-    if not check_perm(["ADMIN", "SUPERADMIN"]):
-        if check_perm(["PROBLEM_MANAGER"]):
-            query["contest_id"] = "None"
-
     # Construct query
     if query.get("username"):
         modifier += " username=? AND"
