@@ -26,7 +26,6 @@ db.execute("CREATE TABLE 'tags' ('id' integer PRIMARY KEY NOT NULL, 'name' varch
 db.execute("CREATE TABLE 'problem_tags' ('id' integer PRIMARY KEY NOT NULL, 'tag_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL);")
 db.execute("CREATE TABLE 'contest_lock' ('id' integer PRIMARY KEY NOT NULL, 'contest_id' varchar(32) NOT NULL, 'problem_id' varchar(64) NOT NULL, 'required_id' varchar(64) NOT NULL);")
 
-
 db.execute("COMMIT")
 
 with open("settings.py", "a") as f:

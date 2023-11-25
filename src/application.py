@@ -77,9 +77,9 @@ app.register_blueprint(view_admin, url_prefix="/admin")
 if not app.config['TESTING']:
     with app.app_context():
         try:
-            send_email('CTFOJ Email Setup', app.config['MAIL_DEFAULT_SENDER'],
+            send_email('TOPSOJ Email Setup', app.config['MAIL_DEFAULT_SENDER'],
                        [app.config['MAIL_DEFAULT_SENDER']],
-                       ('This email tests your configured email settings for CTFOJ. '
+                       ('This email tests your configured email settings for TOPSOJ. '
                         '<b>Please note that HTML is supported.</b> '
                         'Please ignore this email.'))
         except Exception as error:
@@ -853,6 +853,11 @@ def user_submissions():
                               " LIMIT 50 OFFSET ?"), *args)
 
     return render_template("submissions_user.html", data=submissions, length=-(-length // 50))
+
+@app.route("/mathgym")
+@login_required
+def math_gym():
+    return render_template("gym/gym.html")
 
 # Error handling
 def errorhandler(e):

@@ -46,7 +46,7 @@
            required>
         <label for="confirmation">Confirmation</label>
     </div>
-    <button class="btn btn-primary" type="submit">Register</button>
+    <button class="btn btn-primary" type="submit" id="register">Register</button>
     {% if USE_CAPTCHA %}
         <script src="https://hcaptcha.com/1/api.js" async defer></script>
         <hr>
@@ -91,5 +91,28 @@
                          </div>`;
         document.querySelector("main").prepend(tmp.firstChild);
     }
+
+    var username = document.getElementById("username");
+    var email = document.getElementById("email");
+    var password = document.getElementById("password");
+    var confirmation = document.getElementById("confirmation");
+    var registerbtn = document.getElementById("register");
+
+    // Function to update the button style based on input values
+    function updateButtonStyle() {
+        if (username.value.trim() !== "" && email.value.trim() !== "" && username.value.trim() !== "" && confirmation.value.trim() !== "") {
+            registerbtn.style.transition = "background-color 0.5s";
+            registerbtn.style.backgroundColor = "#741F22";
+        } else {
+            registerbtn.style.transition = "background-color 0.5s";
+            registerbtn.style.backgroundColor = "";
+        }
+    }
+
+    // Add input event listeners to both fields
+    username.addEventListener("input", updateButtonStyle);
+    email.addEventListener("input", updateButtonStyle);
+    password.addEventListener("input", updateButtonStyle);
+    confirmation.addEventListener("input", updateButtonStyle);
 </script>
 {% endblock %}
