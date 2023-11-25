@@ -102,7 +102,7 @@ sqlite3 database.db << EOF
 UPDATE 'users' SET email='$ADMIN_EMAIL' WHERE id=1;
 EOF
 nano settings.py
-echo "Success! CTFOJ is now set up."
+echo "Success! TOPSOJ is now set up."
 echo "Running application as debug... You may exit anytime by hitting Ctrl+C"
 python application.py
 deactivate

@@ -10,7 +10,7 @@ from db import db
 
 api = Blueprint("admin", __name__)
 
-logger = logging.getLogger("CTFOJ")
+logger = logging.getLogger("TOPSOJ")
 
 
 @api.route("/console")

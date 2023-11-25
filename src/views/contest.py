@@ -13,7 +13,7 @@ from db import db
 
 api = Blueprint("contest", __name__)
 
-logger = logging.getLogger("CTFOJ")
+logger = logging.getLogger("TOPSOJ")
 
 
 @api.route("/<contest_id>")

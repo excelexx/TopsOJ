@@ -8,12 +8,12 @@ from db import db
 
 api = Blueprint("api", __name__)
 
-logger = logging.getLogger("CTFOJ")
+logger = logging.getLogger("TOPSOJ")
 
 
 @api.route("/")
 def api_documentation():
-    return redirect("https://github.com/jdabtieu/CTFOJ/wiki/CTFOJ-API")
+    return redirect("https://github.com/jdabtieu/TOPSOJ/wiki/TOPSOJ-API")
 
 
 @api.route("/getkey", methods=["POST"])

@@ -39,9 +39,9 @@ if app.config["USE_X_FORWARDED_FOR"]:
 # Configure logging
 LOG_HANDLER = logging.FileHandler(app.config['LOGGING_FILE_LOCATION'])
 LOG_HANDLER.setFormatter(
-    logging.Formatter(fmt="[CTFOJ] [{section}] [{levelname}] [{asctime}] {message}",
+    logging.Formatter(fmt="[TOPSOJ] [{section}] [{levelname}] [{asctime}] {message}",
                       style='{'))
-logger = logging.getLogger("CTFOJ")
+logger = logging.getLogger("TOPSOJ")
 logger.addHandler(LOG_HANDLER)
 logger.propagate = False
 for handler in logging.root.handlers[:]:

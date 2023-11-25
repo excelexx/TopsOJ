@@ -12,7 +12,7 @@ from db import db
 
 api = Blueprint("problem", __name__)
 
-logger = logging.getLogger("CTFOJ")
+logger = logging.getLogger("TOPSOJ")
 
 
 @api.route('<problem_id>', methods=["GET", "POST"])
