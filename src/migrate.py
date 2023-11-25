@@ -22,7 +22,10 @@ db = cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
 # Create new columns
-db.execute("ALTER TABLE contests ADD COLUMN 'use_window_timer' boolean NOT NULL DEFAULT(1)")
+db.execute("CREATE TABLE 'tags' ('id' integer PRIMARY KEY NOT NULL, 'name' varchar(256) NOT NULL);")
+db.execute("CREATE TABLE 'problem_tags' ('id' integer PRIMARY KEY NOT NULL, 'tag_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL);")
+db.execute("CREATE TABLE 'contest_lock' ('id' integer PRIMARY KEY NOT NULL, 'contest_id' varchar(32) NOT NULL, 'problem_id' varchar(64) NOT NULL, 'required_id' varchar(64) NOT NULL);")
+
 
 db.execute("COMMIT")
 

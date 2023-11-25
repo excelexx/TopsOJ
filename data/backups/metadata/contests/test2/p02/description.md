@@ -1,0 +1,1 @@
+Find the number of digits in $9^{9^{9}}$.

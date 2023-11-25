@@ -79,6 +79,9 @@ CREATE TABLE 'problem_solved' ('user_id' integer NOT NULL, 'problem_id' varchar(
 INSERT INTO 'users' VALUES(1, 'admin', 'pbkdf2:sha256:150000\$XoLKRd3I\$2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', datetime('now'), 0, 1, 0, NULL, 0, 0, 0);
 CREATE TABLE 'user_perms' ('id' integer PRIMARY KEY NOT NULL, 'user_id' integer NOT NULL, 'perm_id' integer NOT NULL);
 INSERT INTO 'user_perms' VALUES(1, 1, 0); -- helpers.py: SUPERADMIN
+CREATE TABLE 'tags' ('id' integer PRIMARY KEY NOT NULL, 'name' varchar(256) NOT NULL);
+CREATE TABLE 'problem_tags' ('id' integer PRIMARY KEY NOT NULL, 'tag_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL);
+CREATE TABLE 'contest_lock' ('id' integer PRIMARY KEY NOT NULL, 'contest_id' varchar(32) NOT NULL, 'problem_id' varchar(64) NOT NULL, 'required_id' varchar(64) NOT NULL);
 EOF
 mkdir -p "$DATA_DIR/logs" "$DATA_DIR/dl" "$DATA_DIR/backups" "$DATA_DIR/metadata/contests"
 mkdir -p "$DATA_DIR/metadata/problems" "$DATA_DIR/metadata/announcements"

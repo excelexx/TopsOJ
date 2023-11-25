@@ -805,7 +805,7 @@ def rankings():
     return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest)
 
 @app.route("/team")
-@login_required
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])
 def team():
     return render_template("team.html")
 
@@ -818,6 +818,7 @@ def user_submissions():
     args = []
 
     # Construct query
+    query = request.args.copy()
     if query.get("username"):
         modifier += " username=? AND"
         args.append(query.get("username"))

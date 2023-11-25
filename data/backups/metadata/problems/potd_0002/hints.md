@@ -1,0 +1,1 @@
+Let $P(k)$ be the probability that if Heather starts with $k$ coins, she wins. Then $P(0) = 0$ and $P(4) = 1 ...$

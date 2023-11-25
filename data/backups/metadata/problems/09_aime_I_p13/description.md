@@ -1,0 +1,1 @@
+<img src="/static/AIME/I/2009/09_aime_I_p13.png" width="800px"><br>Leading zeroes must be inputted, so if your answer is 34, then input 034
