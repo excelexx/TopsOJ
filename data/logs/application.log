@@ -2,3 +2,23 @@
 2023-11-24 17:42:11,601 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
 2023-11-24 17:42:17,550 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
 2023-11-24 18:42:34,169 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[CTFOJ] [auth] [INFO] [2023-11-25 03:27:22,317] User #147 (patrickstar666) logged in on IP 72.138.196.62
+[2023-11-25 03:27:44 +0000] [81293] [INFO] Worker exiting (pid: 81293)
+[2023-11-25 03:27:44 +0000] [80618] [INFO] Worker exiting (pid: 80618)
+[2023-11-25 03:27:44 +0000] [80619] [INFO] Worker exiting (pid: 80619)
+[2023-11-25 03:27:44 +0000] [80617] [INFO] Handling signal: term
+[2023-11-25 03:27:44 +0000] [80617] [ERROR] Worker (pid:80618) was sent SIGTERM!
+[2023-11-25 03:27:44 +0000] [80617] [ERROR] Worker (pid:81293) was sent SIGTERM!
+[2023-11-25 03:27:47 +0000] [80617] [INFO] Shutting down: Master
+[2023-11-25 03:27:48 +0000] [102412] [INFO] Starting gunicorn 21.2.0
+[2023-11-25 03:27:48 +0000] [102412] [INFO] Listening at: unix:/topsoj.sock (102412)
+[2023-11-25 03:27:48 +0000] [102412] [INFO] Using worker: sync
+[2023-11-25 03:27:48 +0000] [102414] [INFO] Booting worker with pid: 102414
+[2023-11-25 03:27:48 +0000] [102415] [INFO] Booting worker with pid: 102415
+[2023-11-25 03:27:48 +0000] [102416] [INFO] Booting worker with pid: 102416
+2023-11-25 03:27:58,136 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 03:27:58,139 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-25 03:27:58,294 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 03:27:58,296 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-25 03:27:58,603 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 03:27:58,604 DEBUG root MainThread : Settings validation: Homepage file exists.
