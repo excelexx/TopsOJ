@@ -210,6 +210,19 @@ def contest_problem(contest_id, problem_id):
     # Ensure contest and problem exist
     if not contest_exists(contest_id):
         return render_template("contest/contest_noexist.html"), 404
+    
+    # check if problem is viewable if it is a guts contest
+    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
+    if guts:
+        requirements = set(db.execute("SELECT DISTINCT required_id FROM contest_lock WHERE problem_id=:pid", pid=problem_id))
+        for requirement in requirements:
+            submissions = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
+                      "AND contest_id=:cid AND problem_id=:pid"),
+                     uid=session["user_id"], cid=contest_id, pid=requirement)[0]["cnt"]+1
+            if submissions == 0:
+                flash('You have not solved the required problems to view this question!', 'danger')
+                return render_template("contest") # how to re-direct back to the contest problems
+
 
     # Ensure contest started or user is admin
     check = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
@@ -363,8 +376,14 @@ def edit_contest_problem(contest_id, problem_id):
     if len(data) != 1:
         return render_template("contest/contest_problem_noexist.html"), 404
 
+    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
+    name_list = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
+    id_list = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
+    prob_list = [f"{name} ({id})" for name, id in zip(name_list, id_list)]
+    requirements = set(db.execute("SELECT DISTINCT required_id FROM contest_lock WHERE problem_id=:pid", pid=problem_id))
+
     if request.method == "GET":
-        return render_template('contest/edit_problem.html', data=data[0])
+        return render_template('contest/edit_problem.html', data=data[0], guts=guts, prob_list=prob_list, requirements=requirements)
 
     # Reached via POST
 
@@ -415,11 +434,24 @@ def edit_contest_problem(contest_id, problem_id):
                name=new_name, category=new_category, flag=new_flag, cid=contest_id,
                pid=problem_id, fhint="", inst=new_instanced)
 
+    if guts:
+        required_problems = set(request.form.getList("selected_problems[]"))
+        existing_problems = set(db.execute("SELECT DISTINCT problem_id FROM contest_lock WHERE contest_id=:cid", cid=contest_id))
+        for existing_problem in existing_problems:
+            if existing_problem not in required_problems:
+                db.execute("DELETE FROM contest_lock WHERE contest_id=:cid AND problem_id=:pid",
+                        cid=contest_id, pid=existing_problem)
+        for requirement in required_problems:
+            if requirement in existing_problems:
+                continue
+            db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) ",
+                    " VALUES(:cid, :pid, :rid)"),
+                    cid=contest_id, pid=problem_id, rid=requirement)
+
     write_file(f'metadata/contests/{contest_id}/{problem_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.md', new_hint_md)
     write_file(f'metadata/contests/{contest_id}/{problem_id}/description.html', new_description_html)
     write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.html', new_hint_html)
-
 
     logger.info((f"User #{session['user_id']} ({session['username']}) edited problem "
                  f"{problem_id} in contest {contest_id}"),
@@ -545,9 +577,14 @@ def contest_add_problem(contest_id):
     if contest_ended(contest_info):
         flash('This contest has already ended', 'danger')
         return redirect('/contest/' + contest_id)
-
+    
+    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
+    name_list = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
+    id_list = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
+    prob_list = [f"{name} ({id})" for name, id in zip(name_list, id_list)]
+    
     if request.method == "GET":
-        return render_template("contest/create_problem.html")
+        return render_template("contest/create_problem.html", guts=guts, prob_list=prob_list)
 
     # Reached via POST
 
@@ -561,6 +598,7 @@ def contest_add_problem(contest_id):
     answer = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
+
     if not flag_hint:
         flag_hint = ""
     instanced = bool(request.form.get("instanced"))
@@ -620,6 +658,14 @@ def contest_add_problem(contest_id):
                    cid=contest_id, pid=problem_id, name=name, pv=point_value,
                    category=category, flag=answer, draft=draft, fhint=flag_hint,
                    inst=instanced)
+    
+    # if this problem is in a guts contest, add the requirements to contest_lock
+    if guts:
+        required_problems = request.form.getList("selected_problems[]")
+        for requirement in required_problems:
+            db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) ",
+                    " VALUES(:cid, :pid, :rid)"),
+                    cid=contest_id, pid=problem_id, rid=requirement)
 
     # Check if file exists & upload if it does
     file = request.files["file"]

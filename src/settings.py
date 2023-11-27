@@ -123,4 +123,10 @@ add your Bearer token to the INSTANCER_TOKEN variable.
 Then, update INSTANCER_HOST with the http(s) hostname of the instancer server
 """
 INSTANCER_TOKEN = "Your token here"
+INSTANCER_HOST = "http://localhost:5000""""
+If you would like to use CTFOJ-managed instances (see CTFOJ-Instancer on GitHub for setup,
+add your Bearer token to the INSTANCER_TOKEN variable.
+Then, update INSTANCER_HOST with the http(s) hostname of the instancer server
+"""
+INSTANCER_TOKEN = "Your token here"
 INSTANCER_HOST = "http://localhost:5000"

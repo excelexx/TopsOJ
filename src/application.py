@@ -590,7 +590,7 @@ def contests():
                            past=past, current=current, future=future)
 
 
-@app.route("/contests/create", methods=["GET", "POST"])
+@app.route("/contests/create/standard", methods=["GET", "POST"])
 @admin_required
 def create_contest():
     if request.method == "GET":
@@ -628,14 +628,16 @@ def create_contest():
     description_md = request.form.get("description_md").replace('\r', '')
     description_html = request.form.get("description_html").replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
+    standard = bool(request.form.get("standard"))
+    use_window_timer = bool(request.form.get("use_window_timer"))
     if not description_md:
         flash('Description cannot be empty', 'danger')
         return render_template("contest/create.html"), 400
 
     db.execute(
-        ("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key)"
-         " VALUES (?, ?, datetime(?), datetime(?), ?, ?)"),
-        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key)
+        ("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, use_window_timer, standard)"
+         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?)"),
+        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, use_window_timer, standard)
 
     os.makedirs('metadata/contests/' + contest_id)
     write_file('metadata/contests/' + contest_id + '/description.md', description_md)

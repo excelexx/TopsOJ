@@ -69,24 +69,6 @@
         </div>
     </div>
 
-<!--
-    <div class="mb-3 toggle-input">
-        <div>
-            <span>Manual</span>
-            <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" id="toggle-flag-hint" checked>
-            </div>
-            <span>Automatic</span>
-        </div>
-        <input class="form-control" name="flag_hint" placeholder="Flag Hint" readonly>
-    </div>
-
-    <div class="form-control mb-3" style="border: 0;">
-        Requires Instancing? You must create an entry in CTFOJ-Instancer with this this key: "<span id="instancedkey"></span>"
-        <input type="checkbox" name="instanced" {{ 'checked' if data['instanced'] }}>
-    </div>
--->
-
     <div class="form-floating">
         <input class="form-control mb-3"
                type="number"
@@ -98,6 +80,21 @@
                required>
         <label for="point_value">Point Value</label>
     </div>
+
+    {% if guts %}
+        This problem is part of a contest that is marked as a guts type. Please select the problem id's that you would like to add/remove from this problems required id. Id's that have already been selected are ones in the current requirement list for this problem, de-selecting them will remove them from the problem list.
+        <div class="form-floating">
+            <select class="form-control" name="selected_problems[]" id="selected_problems" multiple required>
+                {% for problem in prob_list %}
+                    <option value="{{ problem|slice:problem.find('(')+1:problem.rfind(')') }}"
+                                      {% if problem in requirements %}selected{% endif %}>
+                    {{ problem }}
+                    </option>
+                {% endfor %}
+            </select>
+            <label for="selected_problems">Select Required Problems</label>
+        </div>
+    {% endif %}
 
     <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
