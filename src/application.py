@@ -590,7 +590,7 @@ def contests():
                            past=past, current=current, future=future)
 
 
-@app.route("/contests/create/standard", methods=["GET", "POST"])
+@app.route("/contests/create", methods=["GET", "POST"])
 @admin_required
 def create_contest():
     if request.method == "GET":
