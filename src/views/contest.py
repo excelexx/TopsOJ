@@ -33,6 +33,8 @@ def contest(contest_id):
     title = contest_info[0]["name"]
     scoreboard_key = contest_info[0]["scoreboard_key"]
 
+    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
+
     user_info = db.execute(
         "SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
         cid=contest_id, uid=session["user_id"])
@@ -82,8 +84,7 @@ def contest(contest_id):
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     username = db.execute("SELECT username FROM users WHERE id=:uid", uid=session["user_id"])[0]['username']
     scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN"])
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=username, scoreboard=scoreboard)
-
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=username, scoreboard=scoreboard, guts=guts)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @admin_required
@@ -214,14 +215,18 @@ def contest_problem(contest_id, problem_id):
     # check if problem is viewable if it is a guts contest
     guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
     if guts:
-        requirements = set(db.execute("SELECT DISTINCT required_id FROM contest_lock WHERE problem_id=:pid", pid=problem_id))
+        requirements = set(db.execute(("SELECT DISTINCT required_id FROM contest_lock "
+                                      "WHERE problem_id=:pid AND contest_id=:cid"),
+                                      pid=problem_id, cid=contest_id))
         for requirement in requirements:
-            submissions = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
-                      "AND contest_id=:cid AND problem_id=:pid"),
-                     uid=session["user_id"], cid=contest_id, pid=requirement)[0]["cnt"]+1
-            if submissions == 0:
+            valid = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
+                                "AND contest_id=:cid AND problem_id IN "
+                                "(SELECT DISTINCT required_id FROM contest_lock WHERE "
+                                "contest_id=:cid_req AND problem_id=:pid)"),
+                                uid=session["user_id"], cid=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]+1
+            if len(valid) != len(requirements):
                 flash('You have not solved the required problems to view this question!', 'danger')
-                return render_template("contest") # how to re-direct back to the contest problems
+                return redirect(f"/contest/{contest_id}")
 
 
     # Ensure contest started or user is admin
@@ -240,10 +245,9 @@ def contest_problem(contest_id, problem_id):
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
 
     # Check if problem is solved
-    check[0]["solved"] = len(db.execute(
-        ("SELECT * FROM contest_solved WHERE contest_id=:cid AND "
-         "problem_id=:pid AND user_id=:uid"),
-        cid=contest_id, pid=problem_id, uid=session["user_id"])) == 1
+    check[0]["solved"] = len(db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid AND "
+                                         "problem_id=:pid AND user_id=:uid"),
+                                         cid=contest_id, pid=problem_id, uid=session["user_id"])) == 1
 
     username = db.execute("SELECT username FROM users WHERE id=:uid", uid=session["user_id"])[0]['username']
 

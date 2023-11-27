@@ -106,7 +106,7 @@
     </div>
 
     {% if guts %}
-        This problem is part of a contest that is marked as a guts type. Please select the problem id's that should be solved before viewing this problem. If no id's are selected, this problem is viewable by default, and if there are no id's listed, then this is the first problem in the contest.
+        This problem is part of a contest that is marked as a guts type. Please select the problem id's that should be solved before viewing this problem. If no id's are selected, this problem is viewable by default.
         <div class="form-floating">
             <select class="form-control" name="selected_problems[]" id="selected_problems" multiple required>
                 {% for problem in prob_list %}

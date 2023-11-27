@@ -91,3 +91,41 @@
 [TOPSOJ] [auth] [INFO] [2023-11-27 03:46:25,841] User #205 (Cappucher) logged in on IP 107.3.179.202
 [TOPSOJ] [misc] [INFO] [2023-11-27 03:51:15,891] Enabled maintenance mode by user #1 (admin)
 [TOPSOJ] [misc] [INFO] [2023-11-27 04:38:41,710] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [problem] [INFO] [2023-11-27 14:01:40,999] User #1 (admin) updated problem potd_0006
+[TOPSOJ] [problem] [INFO] [2023-11-27 14:01:58,618] User #1 (admin) updated problem potd_0007
+[TOPSOJ] [problem] [INFO] [2023-11-27 14:02:01,201] User #1 (admin) published potd_0007
+[TOPSOJ] [problem] [INFO] [2023-11-27 14:02:05,252] User #1 (admin) published potd_0006
+[TOPSOJ] [problem] [INFO] [2023-11-27 14:05:35,289] User #1 (admin) created problem potd_0008
+[TOPSOJ] [auth] [INFO] [2023-11-27 14:05:37,389] User #40 (herosoulz) logged in on IP 76.9.209.30
+[TOPSOJ] [problem] [INFO] [2023-11-27 14:07:18,815] User #1 (admin) updated problem potd_0006
+[TOPSOJ] [problem] [INFO] [2023-11-27 14:07:51,004] User #1 (admin) updated problem potd_0007
+[TOPSOJ] [problem] [INFO] [2023-11-27 14:08:58,116] User #1 (admin) updated problem potd_0007
+[TOPSOJ] [auth] [INFO] [2023-11-27 15:37:30,044] User #8 (chop) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2023-11-27 16:43:34,582] User davis (daviskgriffin@icloud.com) has initiated a registration request on IP 99.29.116.111
+[TOPSOJ] [auth] [INFO] [2023-11-27 16:44:02,989] User #206 (davis) has successfully registered on IP 174.216.2.220
+[TOPSOJ] [auth] [INFO] [2023-11-27 16:44:24,021] User #206 (davis) logged in on IP 99.29.116.111
+[TOPSOJ] [auth] [INFO] [2023-11-27 20:49:25,684] User calculating (catherineji520@gmail.com) has initiated a registration request on IP 108.147.198.5
+[TOPSOJ] [auth] [INFO] [2023-11-27 20:49:38,848] User #207 (calculating) has successfully registered on IP 108.147.198.5
+[TOPSOJ] [auth] [INFO] [2023-11-27 20:49:43,432] User #207 (calculating) logged in on IP 108.147.198.5
+2023-11-27 20:49:44,103 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2023-11-27 20:50:13,462 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 660, in problems
+    if not page:
+            ^^^^^
+ValueError: invalid literal for int() with base 10: 'Last'
