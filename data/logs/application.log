@@ -22,3 +22,67 @@
 2023-11-25 03:27:58,296 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-11-25 03:27:58,603 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-11-25 03:27:58,604 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-11-25 03:28:13,523] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[2023-11-25 03:30:18 +0000] [102415] [INFO] Worker exiting (pid: 102415)
+[2023-11-25 03:30:18 +0000] [102416] [INFO] Worker exiting (pid: 102416)
+[2023-11-25 03:30:18 +0000] [102414] [INFO] Worker exiting (pid: 102414)
+[2023-11-25 03:30:18 +0000] [102412] [INFO] Handling signal: term
+[2023-11-25 03:30:19 +0000] [102412] [ERROR] Worker (pid:102414) was sent SIGTERM!
+[2023-11-25 03:30:19 +0000] [102412] [ERROR] Worker (pid:102415) was sent SIGTERM!
+[2023-11-25 03:30:19 +0000] [102412] [ERROR] Worker (pid:102416) was sent SIGTERM!
+[2023-11-25 03:30:19 +0000] [102412] [INFO] Shutting down: Master
+[2023-11-25 03:30:19 +0000] [102693] [INFO] Starting gunicorn 21.2.0
+[2023-11-25 03:30:19 +0000] [102693] [INFO] Listening at: unix:/topsoj.sock (102693)
+[2023-11-25 03:30:19 +0000] [102693] [INFO] Using worker: sync
+[2023-11-25 03:30:19 +0000] [102706] [INFO] Booting worker with pid: 102706
+[2023-11-25 03:30:19 +0000] [102708] [INFO] Booting worker with pid: 102708
+[2023-11-25 03:30:20 +0000] [102709] [INFO] Booting worker with pid: 102709
+2023-11-25 03:30:27,666 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 03:30:27,667 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-25 03:30:27,994 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 03:30:27,995 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-25 03:30:28,050 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 03:30:28,058 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-11-25 04:07:54,733] User #1 (admin) logged in on IP 99.228.220.108
+[2023-11-25 04:09:27 +0000] [102708] [INFO] Worker exiting (pid: 102708)
+[2023-11-25 04:09:27 +0000] [102709] [INFO] Worker exiting (pid: 102709)
+[2023-11-25 04:09:27 +0000] [102706] [INFO] Worker exiting (pid: 102706)
+[2023-11-25 04:09:27 +0000] [102693] [INFO] Handling signal: term
+[2023-11-25 04:09:27 +0000] [102693] [ERROR] Worker (pid:102708) was sent SIGTERM!
+[2023-11-25 04:09:27 +0000] [102693] [ERROR] Worker (pid:102709) was sent SIGTERM!
+[2023-11-25 04:09:27 +0000] [102693] [ERROR] Worker (pid:102706) was sent SIGTERM!
+[2023-11-25 04:09:27 +0000] [102693] [INFO] Shutting down: Master
+[2023-11-25 04:09:27 +0000] [103184] [INFO] Starting gunicorn 21.2.0
+[2023-11-25 04:09:27 +0000] [103184] [INFO] Listening at: unix:/topsoj.sock (103184)
+[2023-11-25 04:09:27 +0000] [103184] [INFO] Using worker: sync
+[2023-11-25 04:09:27 +0000] [103187] [INFO] Booting worker with pid: 103187
+[2023-11-25 04:09:28 +0000] [103188] [INFO] Booting worker with pid: 103188
+[2023-11-25 04:09:28 +0000] [103189] [INFO] Booting worker with pid: 103189
+2023-11-25 04:09:32,339 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 04:09:32,341 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-25 04:09:32,493 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 04:09:32,494 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-25 04:09:32,819 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 04:09:32,820 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-25 16:12:02,059 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-11-25 16:12:06,086 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [problem] [INFO] [2023-11-25 19:00:07,783] User #1 (admin) published potd_0005
+[TOPSOJ] [problem] [INFO] [2023-11-25 19:01:01,739] User #1 (admin) updated problem potd_0005
+[2023-11-25 19:47:49 +0000] [103184] [CRITICAL] WORKER TIMEOUT (pid:103189)
+[2023-11-25 19:52:38 +0000] [103184] [ERROR] Worker (pid:103189) was sent SIGKILL! Perhaps out of memory?
+[2023-11-25 19:52:40 +0000] [116793] [INFO] Booting worker with pid: 116793
+2023-11-25 19:52:49,588 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-25 19:52:49,600 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-11-25 23:22:36,933] User #69 (Placeholdername) logged in on IP 24.114.50.130
+[TOPSOJ] [auth] [INFO] [2023-11-26 02:12:12,887] User #4 (Retix) logged in on IP 142.198.229.26
+[TOPSOJ] [auth] [INFO] [2023-11-26 14:21:04,611] User #51 (ninja888) logged in on IP 72.140.1.223
+[TOPSOJ] [problem] [INFO] [2023-11-26 15:09:44,878] User #1 (admin) created problem potd_0007
+[TOPSOJ] [problem] [INFO] [2023-11-26 15:10:40,117] User #1 (admin) created problem potd_0006
+[TOPSOJ] [problem] [INFO] [2023-11-26 15:10:59,632] User #1 (admin) updated problem potd_0007
+[TOPSOJ] [problem] [INFO] [2023-11-26 15:14:41,482] User #1 (admin) updated problem potd_0004
+[TOPSOJ] [problem] [INFO] [2023-11-26 15:16:00,750] User #1 (admin) updated problem potd_0005
+[TOPSOJ] [problem] [INFO] [2023-11-26 15:16:51,623] User #1 (admin) updated problem potd_0002
+2023-11-26 20:51:31,721 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2023-11-26 20:52:06,815] User #196 (Somebody4777) logged in on IP 104.28.133.20
+[TOPSOJ] [auth] [INFO] [2023-11-27 02:03:20,944] User #106 (yunz_qiao) logged in on IP 99.250.123.94
+[TOPSOJ] [auth] [INFO] [2023-11-27 02:11:45,841] User #37 (lptoggled) logged in on IP 142.126.201.176

@@ -646,6 +646,10 @@ def create_contest():
     flash('Contest successfully created', 'success')
     return redirect("/contest/" + contest_id)
 
+@app.route("/mathgym")
+@login_required
+def math_gym():
+    return render_template("gym/gym.html")
 
 @app.route('/problems')
 @login_required
@@ -697,8 +701,9 @@ def problems():
 @app.route("/problems/create", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])
 def create_problem():
+    tags = db.execute("SELECT name FROM tags")
     if request.method == "GET":
-        return render_template("problem/create.html")
+        return render_template("problem/create.html", tags=tags)
 
     # Reached via POST
 
@@ -853,11 +858,6 @@ def user_submissions():
                               " LIMIT 50 OFFSET ?"), *args)
 
     return render_template("submissions_user.html", data=submissions, length=-(-length // 50))
-
-@app.route("/mathgym")
-@login_required
-def math_gym():
-    return render_template("gym/gym.html")
 
 # Error handling
 def errorhandler(e):

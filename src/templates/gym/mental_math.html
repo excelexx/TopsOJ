@@ -1,8 +1,10 @@
+{% extends "layout.html" %}
+
+{% block title %}Mental Math Practice{% endblock %}
+{% block active %}Math Gym{% endblock %}
+
 <!DOCTYPE html>
 <html>
-    <head>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.1.0/math.js" integrity="sha512-bJoAPYQ2bOZCtRLkShanIf6IMJAs+8oAmdq5Qjra47q/2ggFXhQeDycgJciFdatpPmS833KvRE7wU/gLqdxz8Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    </head>
     <body>
         <h1>drillgen</h1>
         <table id="drills"></table>
@@ -11,6 +13,7 @@
         <label>Maximum number:</label> <input type="text" id="maxNum"><br>
         <label>Number of operations:</label> <input type="text" id="numOps"><br>
         <button onclick="genDrills();">gen</button>
+        
         <script>
             // helpers and definitions
             var maxNum = 100, minNum = 0, numOps;
@@ -34,23 +37,26 @@
                 numOps = parseInt(document.getElementById("numOps").value);
                 maxNum = parseInt(document.getElementById("maxNum").value);
                 minNum = parseInt(document.getElementById("minNum").value);
-                var final = "<tr><th>Drill</th> <th>Answer</th></tr>";
+                var final = "<tr><th>MENTAL</th> <th>MATH</th></tr>";
                 for (var i=0; i<num; i++) {
                     var res, ans;
                     while (1) {
-                        res = genDrillsUtil();
+                        raw = genDrillsUtil();
+                        res = raw[0];
+                        latex = raw[1];
                         ans = evl(res);
                         if (!(ans == ans + 1) && !isNaN(ans)) {break;}
                     }
                     final += "<tr><td>";
-                    final += res[0];
-                    console.log(res[2]);
+                    final += `<span class="katex--inline">${latex}</span>`;
+                    //console.log(res[2]);
                     final += "</td><td>"
-                    final += ans;
+                    final += `<span class="katex--inline">=${ans}</span>`;
                     final += "</td>";
                     final += "</tr>";
                 }
                 document.getElementById("drills").innerHTML = final;
+                renderLatex();
             }
 
             // generation
@@ -68,13 +74,13 @@
                         machineFriendly += ")";
                         // we don't want 5(3+3)2 because that looks bad
                         // so let's do 5(3+3)+2 or something
-                        var op = ["+", "-", "*", "/"][Math.floor(Math.random() * 4)];
+                        var op = ["+", "-", "*"][Math.floor(Math.random() * 3)];
                         st += op;
                         machineFriendly += op;
                         tokens.push(st[st.length-1]);
                         numOpenBrackets--;
                     } else {
-                        var op = ["(", "+", "-", "*", "/"][Math.floor(Math.random() * 5)];
+                        var op = ["(", "+", "-", "*"][Math.floor(Math.random() * 4)];
                         st += op;
                         tokens.push(op);
                         if (op == "(") {numOpenBrackets++; machineFriendly += "*";}
@@ -91,8 +97,32 @@
                     tokens.push(")");
                 }
                 machineFriendly = machineFriendly.replaceAll("--", "+");
+                machineFriendly = machineFriendly.replace(/\(\d+\)/g, match => match.slice(1, -1));
+                machineFriendly = machineFriendly.replace(/\(\d+\*\d+\)/g, match => match.slice(1, -1));
                 // (tokens is not actually used now because i am using math.js instead)
-                return [st, tokens, machineFriendly];
+                latex = machineFriendly.replace(/\*/g, " \\times ");
+                return [[st, tokens, machineFriendly], [latex]];
+            }
+
+            function convertLatex(expression) {
+                var res = genDrillsUtil();
+                var st = res[0];
+                var machineFriendly = res[2];
+            
+                // Replace all asterisks with LaTeX multiplication symbol
+                machineFriendly = machineFriendly.replace(/\*/g, " \\times ");
+            
+                // Add spaces around operators and operands
+                machineFriendly = machineFriendly.replace(/\)/g, " ) ");
+                machineFriendly = machineFriendly.replace(/\(/g, " ( ");
+                machineFriendly = machineFriendly.replace(/\+/g, " + ");
+                machineFriendly = machineFriendly.replace(/-/g, " - ");
+                machineFriendly = machineFriendly.replace(/\\times/g, " \\times ");
+            
+                // Replace double minus with plus
+                machineFriendly = machineFriendly.replace(/--/g, " + ");
+            
+                return [st, res[3], machineFriendly];
             }
         </script>
     </body>
