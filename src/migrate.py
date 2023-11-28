@@ -22,17 +22,9 @@ db = cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
 # Create new columns
-db.execute("ALTER TABLE contests ADD COLUMN standard boolean NOT NULL DEFAULT (1);")
+db.execute("ALTER TABLE contests ADD COLUMN default_submission_limit integer NOT NULL;")
+db.execute("ALTER TABLE contest_problems ADD COLUMN submission_limit integer NOT NULL;")
 
 db.execute("COMMIT")
-
-with open("settings.py", "a") as f:
-    f.write('''"""
-If you would like to use CTFOJ-managed instances (see CTFOJ-Instancer on GitHub for setup,
-add your Bearer token to the INSTANCER_TOKEN variable.
-Then, update INSTANCER_HOST with the http(s) hostname of the instancer server
-"""
-INSTANCER_TOKEN = "Your token here"
-INSTANCER_HOST = "http://localhost:5000"''')
 
 print('Migration completed.')

@@ -797,7 +797,7 @@ def profile(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
-    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+    uid = session["user_id"]
     submissions = db.execute(("SELECT COUNT(*) FROM submissions WHERE user_id=:uid"), uid=uid)[0]["COUNT(*)"]+1
     return render_template("profile/profile.html", user_data=user_info[0], submissions=int(submissions))
 

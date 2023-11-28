@@ -138,3 +138,22 @@ ValueError: invalid literal for int() with base 10: 'Last'
 [TOPSOJ] [auth] [INFO] [2023-11-28 01:44:57,241] User YeetSkeeter (boleying1031@gmail.com) has initiated a registration request on IP 108.16.3.238
 [TOPSOJ] [auth] [INFO] [2023-11-28 01:45:14,630] User #209 (YeetSkeeter) has successfully registered on IP 108.16.3.238
 [TOPSOJ] [auth] [INFO] [2023-11-28 01:45:16,863] User #209 (YeetSkeeter) logged in on IP 108.16.3.238
+[TOPSOJ] [auth] [INFO] [2023-11-28 04:04:54,451] User throu (throuaway123123321@gmail.com) has initiated a registration request on IP 72.227.226.75
+2023-11-28 04:05:09,530 INFO CTFOJ MainThread : Incorrect login attempt from IP 72.227.226.75
+[TOPSOJ] [auth] [INFO] [2023-11-28 04:05:39,796] User #210 (throu) has successfully registered on IP 174.216.251.36
+[TOPSOJ] [auth] [INFO] [2023-11-28 04:05:48,056] User #210 (throu) has successfully registered on IP 63.117.14.134
+[TOPSOJ] [auth] [INFO] [2023-11-28 04:06:09,568] User #210 (throu) logged in on IP 174.216.251.36
+[2023-11-28 04:09:11 +0000] [103184] [CRITICAL] WORKER TIMEOUT (pid:116793)
+[2023-11-28 04:10:27 +0000] [103184] [CRITICAL] WORKER TIMEOUT (pid:103187)
+[2023-11-28 04:13:18 +0000] [522] [INFO] Starting gunicorn 21.2.0
+[2023-11-28 04:13:18 +0000] [522] [INFO] Listening at: unix:/topsoj.sock (522)
+[2023-11-28 04:13:18 +0000] [522] [INFO] Using worker: sync
+[2023-11-28 04:13:18 +0000] [658] [INFO] Booting worker with pid: 658
+[2023-11-28 04:13:18 +0000] [659] [INFO] Booting worker with pid: 659
+[2023-11-28 04:13:18 +0000] [662] [INFO] Booting worker with pid: 662
+2023-11-28 04:13:25,574 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-28 04:13:25,576 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-28 04:13:25,686 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-28 04:13:25,688 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-11-28 04:13:25,915 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-11-28 04:13:25,919 DEBUG root MainThread : Settings validation: Homepage file exists.

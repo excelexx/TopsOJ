@@ -82,9 +82,8 @@ def contest(contest_id):
         data.append(keys)
 
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
-    username = db.execute("SELECT username FROM users WHERE id=:uid", uid=session["user_id"])[0]['username']
     scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN"])
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=username, scoreboard=scoreboard, guts=guts)
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @admin_required
@@ -212,6 +211,8 @@ def contest_problem(contest_id, problem_id):
     if not contest_exists(contest_id):
         return render_template("contest/contest_noexist.html"), 404
     
+    uid = session["user_id"]
+    
     # check if problem is viewable if it is a guts contest
     guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
     if guts:
@@ -220,10 +221,10 @@ def contest_problem(contest_id, problem_id):
                                       pid=problem_id, cid=contest_id))
         for requirement in requirements:
             valid = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
-                                "AND contest_id=:cid AND problem_id IN "
+                                "AND contest_id=:cid_query AND problem_id IN "
                                 "(SELECT DISTINCT required_id FROM contest_lock WHERE "
                                 "contest_id=:cid_req AND problem_id=:pid)"),
-                                uid=session["user_id"], cid=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]+1
+                                uid=uid, cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]+1
             if len(valid) != len(requirements):
                 flash('You have not solved the required problems to view this question!', 'danger')
                 return redirect(f"/contest/{contest_id}")
@@ -247,24 +248,24 @@ def contest_problem(contest_id, problem_id):
     # Check if problem is solved
     check[0]["solved"] = len(db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid AND "
                                          "problem_id=:pid AND user_id=:uid"),
-                                         cid=contest_id, pid=problem_id, uid=session["user_id"])) == 1
+                                         cid=contest_id, pid=problem_id, uid=uid)) == 1
 
-    username = db.execute("SELECT username FROM users WHERE id=:uid", uid=session["user_id"])[0]['username']
+    username = db.execute("SELECT username FROM users WHERE id=:uid", uid=uid)[0]['username']
 
     if request.method == "GET":
-        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=username)
+        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'])
 
     # Reached via POST
     # Check if user is disqualified and in the contest
     user = db.execute(
         "SELECT * FROM contest_users WHERE user_id=:uid AND contest_id=:cid",
-        uid=session["user_id"], cid=contest_id)
+        uid=uid, cid=contest_id)
     if len(user) > 0 and user[0]["points"] == -999999:
         flash('You are disqualified from this contest', 'danger')
         return render_template("contest/contest_problem.html", data=check[0])
     if len(user) == 0:
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
-                   cid=contest_id, uid=session["user_id"])
+                   cid=contest_id, uid=uid)
 
     ans = request.form.get("answer")
     if not ans or not verify_flag(ans):
@@ -280,15 +281,15 @@ def contest_problem(contest_id, problem_id):
 
         check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
                          "AND user_id=:uid AND problem_id=:pid"),
-                        cid=contest_id, uid=session["user_id"], pid=problem_id)
+                        cid=contest_id, uid=uid, pid=problem_id)
         if len(check1) == 0:
             db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
                         "VALUES(:cid, :uid, :pid)"),
-                       cid=contest_id, pid=problem_id, uid=session["user_id"])
+                       cid=contest_id, pid=problem_id, uid=uid)
             points = 0
             db.execute(("UPDATE contest_users SET lastAC=datetime('now'), "
                         "points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
-                       cid=contest_id, points=points, uid=session["user_id"])
+                       cid=contest_id, points=points, uid=uid)
 
 
         check[0]["solved"] = True
@@ -296,8 +297,8 @@ def contest_problem(contest_id, problem_id):
 
     sub_cnt = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
                       "AND contest_id=:cid AND problem_id=:pid"),
-                     uid=session["user_id"], cid=contest_id, pid=problem_id)[0]["cnt"]+1
-    limit = 15 # the submission limit is 15
+                     uid=uid, cid=contest_id, pid=problem_id)[0]["cnt"]+1
+    limit = 1 if guts else 15
 
     if sub_cnt > limit and not check_perm(["ADMIN", "SUPERADMIN"]):
         flash(f'You have reached your submission limit of {limit} for this question.', 'warning')
@@ -306,7 +307,7 @@ def contest_problem(contest_id, problem_id):
     db.execute(
         ("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
          "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
-        uid=session["user_id"], pid=problem_id, cid=contest_id,
+        uid=uid, pid=problem_id, cid=contest_id,
         correct=(ans == check[0]["flag"]), flag=ans)
 
     # Check if flag is correct
@@ -320,11 +321,11 @@ def contest_problem(contest_id, problem_id):
     # Check if user has already found this flag
     check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
                          "AND user_id=:uid AND problem_id=:pid"),
-                        cid=contest_id, uid=session["user_id"], pid=problem_id)
+                        cid=contest_id, uid=uid, pid=problem_id)
     if len(check1) == 0:
         db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
                     "VALUES(:cid, :uid, :pid)"),
-                   cid=contest_id, pid=problem_id, uid=session["user_id"])
+                   cid=contest_id, pid=problem_id, uid=uid)
 
         if check[0]["score_users"] != -1:  # Dynamic scoring
             update_dyn_score(contest_id, problem_id)
@@ -332,7 +333,7 @@ def contest_problem(contest_id, problem_id):
             points = check[0]["point_value"]
             db.execute(("UPDATE contest_users SET lastAC=datetime('now'), "
                         "points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
-                       cid=contest_id, points=points, uid=session["user_id"])
+                       cid=contest_id, points=points, uid=uid)
 
     check[0]["solved"] = True
     left = str(limit-sub_cnt)
