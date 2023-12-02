@@ -623,3 +623,28 @@ jinja2.exceptions.TemplateNotFound: home_fragment/home<.html
 [TOPSOJ] [auth] [INFO] [2023-12-02 03:20:10,120] User #3 (jdabtieu) logged in on IP 65.112.8.18
 [TOPSOJ] [auth] [INFO] [2023-12-02 03:20:23,142] User #3 (jdabtieu) logged in on IP 65.112.8.18
 [TOPSOJ] [auth] [INFO] [2023-12-02 04:43:03,132] User #3 (jdabtieu) logged in on IP 65.112.8.18
+[2023-12-02 12:22:55 +0000] [63313] [INFO] Handling signal: term
+[2023-12-02 12:22:54 +0000] [63317] [INFO] Worker exiting (pid: 63317)
+[2023-12-02 12:22:54 +0000] [63315] [INFO] Worker exiting (pid: 63315)
+[2023-12-02 12:22:54 +0000] [63316] [INFO] Worker exiting (pid: 63316)
+[2023-12-02 12:22:59 +0000] [63313] [INFO] Shutting down: Master
+[2023-12-02 12:23:00 +0000] [88083] [INFO] Starting gunicorn 21.2.0
+[2023-12-02 12:23:00 +0000] [88083] [INFO] Listening at: unix:/topsoj.sock (88083)
+[2023-12-02 12:23:00 +0000] [88083] [INFO] Using worker: sync
+[2023-12-02 12:23:00 +0000] [88089] [INFO] Booting worker with pid: 88089
+[2023-12-02 12:23:00 +0000] [88090] [INFO] Booting worker with pid: 88090
+[2023-12-02 12:23:00 +0000] [88095] [INFO] Booting worker with pid: 88095
+2023-12-02 12:23:08,949 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-02 12:23:08,951 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-02 12:23:09,149 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-02 12:23:09,150 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-02 12:23:10,146 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-02 12:23:10,147 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-02 12:41:05 +0000] [88083] [CRITICAL] WORKER TIMEOUT (pid:88089)
+[2023-12-02 12:41:07 +0000] [88089] [INFO] Worker exiting (pid: 88089)
+[2023-12-02 12:41:09 +0000] [88083] [ERROR] Worker (pid:88089) exited with code 1
+[2023-12-02 12:41:09 +0000] [88083] [ERROR] Worker (pid:88089) exited with code 1.
+[2023-12-02 12:41:09 +0000] [88595] [INFO] Booting worker with pid: 88595
+2023-12-02 12:41:12,979 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-02 12:41:12,983 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2023-12-02 12:53:59,999] User #1 (admin) created problem potd_0013

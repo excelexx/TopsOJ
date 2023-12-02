@@ -228,7 +228,6 @@ def contest_problem(contest_id, problem_id):
             flash('You have not solved the required problems to view this question!', 'danger')
             return redirect(f"/contest/{contest_id}")
 
-
     # Ensure contest started or user is admin
     check = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
     start = datetime.strptime(check[0]["start"], "%Y-%m-%d %H:%M:%S")
@@ -301,8 +300,7 @@ def contest_problem(contest_id, problem_id):
                         "WHERE contest_id=:cid AND user_id=:uid AND problem_id=:pid"),
                         cid=contest_id, uid=uid, pid=problem_id)[0]["sub_lim"]
     if limit == 0:
-        limit = 1
-        #limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests WHERE contest_id=:cid", cid=contest_id)[0]["sub_lim"]
+        limit = db.execute("SELECT default_submission_limit AS sub_lim FROM contests WHERE contest_id=:cid", cid=contest_id)[0]["sub_lim"]
 
     # if user is not admin or limit is infinite
     if sub_cnt > limit and (not check_perm(["ADMIN", "SUPERADMIN"]) or limit != -1):
