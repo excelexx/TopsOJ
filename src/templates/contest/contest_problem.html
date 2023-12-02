@@ -65,7 +65,7 @@
             <b>Points:</b> {{ data["point_value"] }}<br>
             <a href="/contest/{{ request.path.split("/")[2] }}"><b>Back to contest</b></a>
             {% if not ended %}
-                <br> <span style="color: red;"><b>Submission Limit:</b> 15</span>
+                <br> <span style="color: red;"><b>Submission Limit:</b> {{ sub_lim }} </span>
             {% endif %}
             {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                 <br> <a href="/admin/submissions?contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">All Submissions</a>

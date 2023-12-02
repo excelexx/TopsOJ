@@ -84,10 +84,9 @@
     {% if guts %}
         This problem is part of a contest that is marked as a guts type. Please select the problem id's that you would like to add/remove from this problems required id. Id's that have already been selected are ones in the current requirement list for this problem, de-selecting them will remove them from the problem list.
         <div class="form-floating">
-            <select class="form-control" name="selected_problems[]" id="selected_problems" multiple required>
+            <select class="form-select" name="selected_problems[]" id="selected_problems" style="height: 150px; overflow-y: scroll;" multiple>
                 {% for problem in prob_list %}
-                    <option value="{{ problem|slice:problem.find('(')+1:problem.rfind(')') }}"
-                                      {% if problem in requirements %}selected{% endif %}>
+                    <option value="{{ problem.split('(')[1].split(')')[0] }}" {% if problem.split('(')[1].split(')')[0] in requirements %}selected{% endif %}>
                     {{ problem }}
                     </option>
                 {% endfor %}

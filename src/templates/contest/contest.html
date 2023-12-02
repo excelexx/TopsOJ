@@ -16,7 +16,7 @@
 </div>
 {% else %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
-    You can <b>ONLY</b> submit 15 times to a problem.
+    Each problem may or may not have a different submission limit.
     <button type="button"
             class="btn-close"
             data-bs-dismiss="alert"
@@ -65,37 +65,39 @@
         </thead>
         <tbody>
             {% for row in data %}
-            <tr>
-                <td>
-                    {% if row["solved"] %}
-                        <img class="svg-green icon"
-                             src="/assets/images/check.svg"
-                             alt="Solved"
-                             onerror="this.src='/assets/images/check.png'">
-                    {% else %}
-                        <img class="svg-red icon"
-                             src="/assets/images/times.svg"
-                             alt="Unsolved"
-                             onerror="this.src='/assets/images/times.png'">
-                    {% endif %}
-                </td>
-                <td><a href="{{ request.path }}/problem/{{ row['problem_id'] }}">
-                    {{ row["name"] }}
-                </a></td>
-                <td>{{ row["category"] }}</td>
-                {% if row["dynamic"] %}
-                    <td title="This problem is dynamically scored">{{ row["point_value"] }}D</td>
-                {% else %}
-                    <td>{{ row["point_value"] }}</td>
+                {% if check_perm(["ADMIN", "SUPERADMIN"]) or row["viewable"] %}
+                    <tr>
+                        <td>
+                            {% if row["solved"] %}
+                                <img class="svg-green icon"
+                                    src="/assets/images/check.svg"
+                                    alt="Solved"
+                                    onerror="this.src='/assets/images/check.png'">
+                            {% else %}
+                                <img class="svg-red icon"
+                                    src="/assets/images/times.svg"
+                                    alt="Unsolved"
+                                    onerror="this.src='/assets/images/times.png'">
+                            {% endif %}
+                        </td>
+                        <td><a href="{{ request.path }}/problem/{{ row['problem_id'] }}">
+                            {{ row["name"] }}
+                        </a></td>
+                        <td>{{ row["category"] }}</td>
+                        {% if row["dynamic"] %}
+                            <td title="This problem is dynamically scored">{{ row["point_value"] }}D</td>
+                        {% else %}
+                            <td>{{ row["point_value"] }}</td>
+                        {% endif %}
+                        {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                            <td><a href="/admin/submissions?problem_id={{ row['problem_id'] }}&contest_id={{ request.path[9:] }}&correct=AC">
+                                {{ row["sols"] }}
+                            </a></td>
+                        {% else %}
+                            <td>{{ row["sols"] }}</td>
+                        {% endif %}
+                    </tr>
                 {% endif %}
-                {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                    <td><a href="/admin/submissions?problem_id={{ row['problem_id'] }}&contest_id={{ request.path[9:] }}&correct=AC">
-                        {{ row["sols"] }}
-                    </a></td>
-                {% else %}
-                    <td>{{ row["sols"] }}</td>
-                {% endif %}
-            </tr>
             {% endfor %}
         </tbody>
     </table>

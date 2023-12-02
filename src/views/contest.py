@@ -33,7 +33,7 @@ def contest(contest_id):
     title = contest_info[0]["name"]
     scoreboard_key = contest_info[0]["scoreboard_key"]
 
-    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
+    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)[0]['standard']
 
     user_info = db.execute(
         "SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
@@ -70,11 +70,21 @@ def contest(contest_id):
 
     for row in info:
         problem_id = row["problem_id"]
+        raw = db.execute(("SELECT DISTINCT required_id FROM contest_lock "
+                                      "WHERE problem_id=:pid AND contest_id=:cid"),
+                                      pid=problem_id, cid=contest_id)
+        requirements = set(req["required_id"] for req in raw)
+        valid = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
+                            "AND contest_id=:cid_query AND problem_id IN "
+                            "(SELECT DISTINCT required_id FROM contest_lock WHERE "
+                            "contest_id=:cid_req AND problem_id=:pid)"),
+                            uid=session["user_id"], cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]
         keys = {
             "name": row["name"],
             "category": row["category"],
             "problem_id": problem_id,
             "solved": 1 if problem_id in solved_data else 0,
+            "viewable": 1 if valid == len(requirements) else 0,
             "point_value": row["point_value"],
             "sols": solve_count[problem_id] if problem_id in solve_count else 0,
             "dynamic": 0 if row["score_users"] == -1 else 1,
@@ -214,17 +224,18 @@ def contest_problem(contest_id, problem_id):
     uid = session["user_id"]
     
     # check if problem is viewable if it is a guts contest
-    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
+    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)[0]['standard']
     if guts:
-        requirements = set(db.execute(("SELECT DISTINCT required_id FROM contest_lock "
+        raw = db.execute(("SELECT DISTINCT required_id FROM contest_lock "
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
-                                      pid=problem_id, cid=contest_id))
+                                      pid=problem_id, cid=contest_id)
+        requirements = set(req["required_id"] for req in raw)
         valid = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
                             "AND contest_id=:cid_query AND problem_id IN "
                             "(SELECT DISTINCT required_id FROM contest_lock WHERE "
                             "contest_id=:cid_req AND problem_id=:pid)"),
-                            uid=uid, cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]+1
-        if len(valid) != len(requirements):
+                            uid=session["user_id"], cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]
+        if valid != len(requirements) and not check_perm(["ADMIN", "SUPERADMIN"]):
             flash('You have not solved the required problems to view this question!', 'danger')
             return redirect(f"/contest/{contest_id}")
 
@@ -248,10 +259,14 @@ def contest_problem(contest_id, problem_id):
                                          "problem_id=:pid AND user_id=:uid"),
                                          cid=contest_id, pid=problem_id, uid=uid)) == 1
 
-    username = db.execute("SELECT username FROM users WHERE id=:uid", uid=uid)[0]['username']
+    limit = db.execute(("SELECT submission_limit AS sub_lim FROM contest_problems "
+                        "WHERE contest_id=:cid AND problem_id=:pid"),
+                        cid=contest_id, pid=problem_id)[0]["sub_lim"]
+    if limit == 0:
+        limit = db.execute("SELECT default_submission_limit AS sub_lim FROM contests WHERE id=:cid", cid=contest_id)[0]["sub_lim"]
 
     if request.method == "GET":
-        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'])
+        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], sub_lim=limit)
 
     # Reached via POST
     # Check if user is disqualified and in the contest
@@ -296,11 +311,6 @@ def contest_problem(contest_id, problem_id):
     sub_cnt = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
                           "AND contest_id=:cid AND problem_id=:pid"),
                           uid=uid, cid=contest_id, pid=problem_id)[0]["cnt"]+1
-    limit = db.execute(("SELECT submission_limit AS sub_lim FROM contest_problems "
-                        "WHERE contest_id=:cid AND user_id=:uid AND problem_id=:pid"),
-                        cid=contest_id, uid=uid, pid=problem_id)[0]["sub_lim"]
-    if limit == 0:
-        limit = db.execute("SELECT default_submission_limit AS sub_lim FROM contests WHERE contest_id=:cid", cid=contest_id)[0]["sub_lim"]
 
     # if user is not admin or limit is infinite
     if sub_cnt > limit and (not check_perm(["ADMIN", "SUPERADMIN"]) or limit != -1):
@@ -342,7 +352,7 @@ def contest_problem(contest_id, problem_id):
     if check_perm(["ADMIN", "SUPERADMIN"]):
         left = '\u221e'
     flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
-    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=username)
+    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'])
 
 
 @api.route("/<contest_id>/problem/<problem_id>/publish", methods=["POST"])
@@ -383,11 +393,13 @@ def edit_contest_problem(contest_id, problem_id):
     if len(data) != 1:
         return render_template("contest/contest_problem_noexist.html"), 404
 
-    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
-    name_list = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
-    id_list = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
-    prob_list = [f"{name} ({id})" for name, id in zip(name_list, id_list)]
-    requirements = set(db.execute("SELECT DISTINCT required_id FROM contest_lock WHERE problem_id=:pid", pid=problem_id))
+    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)[0]['standard']
+    names = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
+    ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
+    prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
+    req_raw = db.execute("SELECT DISTINCT required_id FROM contest_lock WHERE problem_id=:pid", pid=problem_id)
+    requirements = [req['required_id'] for req in req_raw]
+    write_file("test.txt", f"{str(prob_list)}\n{str(requirements)}")
 
     if request.method == "GET":
         return render_template('contest/edit_problem.html', data=data[0], guts=guts, prob_list=prob_list, requirements=requirements)
@@ -442,7 +454,7 @@ def edit_contest_problem(contest_id, problem_id):
                pid=problem_id, fhint="", inst=new_instanced)
 
     if guts:
-        required_problems = set(request.form.getList("selected_problems[]"))
+        required_problems = set(request.form.getlist("selected_problems[]"))
         existing_problems = set(db.execute("SELECT DISTINCT problem_id FROM contest_lock WHERE contest_id=:cid", cid=contest_id))
         for existing_problem in existing_problems:
             if existing_problem not in required_problems:
@@ -585,10 +597,10 @@ def contest_add_problem(contest_id):
         flash('This contest has already ended', 'danger')
         return redirect('/contest/' + contest_id)
     
-    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)
-    name_list = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
-    id_list = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
-    prob_list = [f"{name} ({id})" for name, id in zip(name_list, id_list)]
+    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)[0]['standard']
+    names = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
+    ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
+    prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
     
     if request.method == "GET":
         return render_template("contest/create_problem.html", guts=guts, prob_list=prob_list)
@@ -605,7 +617,7 @@ def contest_add_problem(contest_id):
     answer = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
-    submission_limit = request.form.get("submission_limit")
+    submission_limit = int(request.form.get("submission_limit"))
 
     if not flag_hint:
         flag_hint = ""
@@ -629,7 +641,7 @@ def contest_add_problem(contest_id):
         flash('Submission limit must be -1, 0, or a positive integer', 'danger')
         return render_template("contest/create_problem.html"), 400
 
-    if guts and (submission_limit != 0 or submission_limit != 1):
+    if guts and submission_limit not in [0, 1]:
         flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
         return render_template("contest/create_problem.html"), 400
 
@@ -677,11 +689,12 @@ def contest_add_problem(contest_id):
     
     # if this problem is in a guts contest, add the requirements to contest_lock
     if guts:
-        required_problems = request.form.getList("selected_problems[]")
+        required_problems = request.form.getlist("selected_problems[]")
+        write_file("test.txt", str(required_problems))
         for requirement in required_problems:
-            db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) ",
-                    " VALUES(:cid, :pid, :rid)"),
-                    cid=contest_id, pid=problem_id, rid=requirement)
+            db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) "
+                        "VALUES(:cid, :pid, :rid)"),
+                        cid=contest_id, pid=problem_id, rid=requirement)
 
     # Check if file exists & upload if it does
     file = request.files["file"]
