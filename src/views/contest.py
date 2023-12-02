@@ -219,15 +219,14 @@ def contest_problem(contest_id, problem_id):
         requirements = set(db.execute(("SELECT DISTINCT required_id FROM contest_lock "
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
                                       pid=problem_id, cid=contest_id))
-        for requirement in requirements:
-            valid = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
-                                "AND contest_id=:cid_query AND problem_id IN "
-                                "(SELECT DISTINCT required_id FROM contest_lock WHERE "
-                                "contest_id=:cid_req AND problem_id=:pid)"),
-                                uid=uid, cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]+1
-            if len(valid) != len(requirements):
-                flash('You have not solved the required problems to view this question!', 'danger')
-                return redirect(f"/contest/{contest_id}")
+        valid = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
+                            "AND contest_id=:cid_query AND problem_id IN "
+                            "(SELECT DISTINCT required_id FROM contest_lock WHERE "
+                            "contest_id=:cid_req AND problem_id=:pid)"),
+                            uid=uid, cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]+1
+        if len(valid) != len(requirements):
+            flash('You have not solved the required problems to view this question!', 'danger')
+            return redirect(f"/contest/{contest_id}")
 
 
     # Ensure contest started or user is admin
@@ -239,7 +238,7 @@ def contest_problem(contest_id, problem_id):
 
     check = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
                         "problem_id=:pid"),
-                       cid=contest_id, pid=problem_id)
+                        cid=contest_id, pid=problem_id)
     if len(check) != 1 or (check[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN"])):
         return render_template("contest/contest_problem_noexist.html"), 404
 
@@ -296,25 +295,30 @@ def contest_problem(contest_id, problem_id):
         return render_template("contest/contest_problem.html", data=check[0]), 400
 
     sub_cnt = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
-                      "AND contest_id=:cid AND problem_id=:pid"),
-                     uid=uid, cid=contest_id, pid=problem_id)[0]["cnt"]+1
-    limit = 1 if guts else 15
+                          "AND contest_id=:cid AND problem_id=:pid"),
+                          uid=uid, cid=contest_id, pid=problem_id)[0]["cnt"]+1
+    limit = db.execute(("SELECT submission_limit AS sub_lim FROM contest_problems "
+                        "WHERE contest_id=:cid AND user_id=:uid AND problem_id=:pid"),
+                        cid=contest_id, uid=uid, pid=problem_id)[0]["sub_lim"]
+    if limit == 0:
+        limit = 1
+        #limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests WHERE contest_id=:cid", cid=contest_id)[0]["sub_lim"]
 
-    if sub_cnt > limit and not check_perm(["ADMIN", "SUPERADMIN"]):
+    # if user is not admin or limit is infinite
+    if sub_cnt > limit and (not check_perm(["ADMIN", "SUPERADMIN"]) or limit != -1):
         flash(f'You have reached your submission limit of {limit} for this question.', 'warning')
         return render_template("contest/contest_problem.html", data=check[0])
 
-    db.execute(
-        ("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
+    db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
          "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
         uid=uid, pid=problem_id, cid=contest_id,
         correct=(ans == check[0]["flag"]), flag=ans)
 
-    # Check if flag is correct
+    # Check if answer is correct
     if ans != check[0]["flag"]:
         left = str(limit-sub_cnt)
-        if check_perm(["ADMIN", "SUPERADMIN"]):
-            left = '\u221e'
+        if check_perm(["ADMIN", "SUPERADMIN"]) or limit == -1:
+            left = '\u221e' # infinity symbol
         flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
         return render_template("contest/contest_problem.html", data=check[0])
 
@@ -603,6 +607,7 @@ def contest_add_problem(contest_id):
     answer = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
+    submission_limit = request.form.get("submission_limit")
 
     if not flag_hint:
         flag_hint = ""
@@ -619,7 +624,15 @@ def contest_add_problem(contest_id):
 
     # Check if flag is valid
     if not verify_flag(answer):
-        flash('Invalid flag', 'danger')
+        flash('Invalid answer', 'danger')
+        return render_template("contest/create_problem.html"), 400
+
+    if submission_limit < -1:
+        flash('Submission limit must be -1, 0, or a positive integer', 'danger')
+        return render_template("contest/create_problem.html"), 400
+
+    if guts and (submission_limit != 0 or submission_limit != 1):
+        flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
         return render_template("contest/create_problem.html"), 400
 
     # Ensure problem does not already exist
@@ -645,10 +658,10 @@ def contest_add_problem(contest_id):
 
         # Modify problems table
         db.execute(("INSERT INTO contest_problems VALUES(:cid, :pid, :name, :pv, "
-                    ":category, :flag, :draft, :min, :max, :users, :fhint, :inst)"),
+                    ":category, :flag, :draft, :min, :max, :users, :fhint, :inst, :sub_lim)"),
                    cid=contest_id, pid=problem_id, name=name, pv=max_points,
                    category=category, flag=answer, draft=draft, min=min_points,
-                   max=max_points, users=users_decay, fhint=flag_hint, inst=instanced)
+                   max=max_points, users=users_decay, fhint=flag_hint, inst=instanced, sub_lim=submission_limit)
     else:  # assume static
         point_value = request.form.get("point_value")
         if not point_value:
@@ -657,12 +670,12 @@ def contest_add_problem(contest_id):
 
         # Modify problems table
         db.execute(("INSERT INTO contest_problems(contest_id, problem_id, name, "
-                    "point_value, category, flag, draft, flag_hint, instanced) "
+                    "point_value, category, flag, draft, flag_hint, instanced, submission_limit) "
                     "VALUES(:cid, :pid, :name, :pv, :category, :flag, :draft, "
-                    ":fhint, :inst)"),
+                    ":fhint, :inst, :sub_lim)"),
                    cid=contest_id, pid=problem_id, name=name, pv=point_value,
                    category=category, flag=answer, draft=draft, fhint=flag_hint,
-                   inst=instanced)
+                   inst=instanced, sub_lim=submission_limit)
     
     # if this problem is in a guts contest, add the requirements to contest_lock
     if guts:

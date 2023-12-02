@@ -22,8 +22,8 @@ db = cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
 # Create new columns
-db.execute("ALTER TABLE contests ADD COLUMN default_submission_limit integer NOT NULL;")
-db.execute("ALTER TABLE contest_problems ADD COLUMN submission_limit integer NOT NULL;")
+db.execute("ALTER TABLE contests ADD COLUMN default_submission_limit integer NOT NULL DEFAULT(-1);")
+db.execute("ALTER TABLE contest_problems ADD COLUMN submission_limit integer NOT NULL DEFAULT(-1);")
 
 db.execute("COMMIT")
 

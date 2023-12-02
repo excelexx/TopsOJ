@@ -105,6 +105,15 @@
         <label for="answer">Answer</label>
     </div>
 
+    <div class="form-floating">
+        <input class="form-control mb-3"
+               type="number"
+               id="submission_limit"
+               name="submission_limit"
+               placeholder="Submission Limit">
+        <label for="users_point_value">Submission Limit (enter -1 for no limit, enter 0 for the default contest submission limit, THIS VALUE CANNOT BE CHANGED)</label>
+    </div>
+
     {% if guts %}
         This problem is part of a contest that is marked as a guts type. Please select the problem id's that should be solved before viewing this problem. If no id's are selected, this problem is viewable by default.
         <div class="form-floating">
