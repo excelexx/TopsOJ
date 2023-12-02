@@ -59,28 +59,41 @@
                required>
     </div>
 
+    <div style="margin-bottom: 7px; margin-top: 15px;">
+        <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible">
+        <label for="scoreboard_visible">Scoreboard Visible?</label>
+    </div> <hr>
+
+    <h4 style="margin-bottom: 15px;">The Below Values <b style="color: #741F22;">CANNOT BE CHANGED</b></h4>
+
     <div class="form-floating">
         <input class="form-control mb-3"
                type="number"
                id="submission_limit"
                name="submission_limit"
                placeholder="Submission Limit">
-        <label for="users_point_value">Submission Limit (enter -1 for no limit, THIS VALUE CANNOT BE CHANGED)</label>
-    </div>
-
-    <div style="margin-bottom: 7px; margin-top: 15px;">
-        <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible">
-        <label for="scoreboard_visible">Scoreboard Visible?</label>
+        <label for="users_point_value">Submission Limit (-1 for none)</label>
     </div>
 
     <div style="margin-bottom: 7px; margin-top: 15px;">
         <input type="checkbox" id="use_window_timer" name="use_window_timer">
-        <label for="scoreboard_visible">Use Timed Window? THIS VALUE CANNOT BE CHANGED</label>
+        <label for="scoreboard_visible">Use Timed Window?</label>
+    </div>
+
+    <div id="window_time" style="display: none">
+        <div class="form-floating">
+            <input class="form-control mb-3"
+                   type="number"
+                   id="window_time"
+                   name="window_time"
+                   placeholder="Window Time">
+            <label for="users_point_value">Window Time (Seconds)</label>
+        </div>
     </div>
 
     <div style="margin-bottom: 7px; margin-top: 15px;">
         <input type="checkbox" id="standard" name="standard">
-        <label for="scoreboard_visible">Standard Contest? (Leave blank for Guts contest, THIS VALUE CANNOT BE CHANGED)</label>
+        <label for="scoreboard_visible">Standard Contest? (Blank for Guts)</label>
     </div> <hr>
 
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create Contest">
@@ -118,6 +131,10 @@
         var end = new Date(formEnd.value).toISOString();
         formEnd.setAttribute("type", "text");
         formEnd.value = end;
+    });
+
+    document.querySelector('#use_window_timer').addEventListener('change', function () {
+        document.getElementById('window_time').style.display = this.checked ? 'block' : 'none';
     });
 </script>
 {% endblock %}

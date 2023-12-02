@@ -630,7 +630,11 @@ def create_contest():
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     standard = bool(request.form.get("standard"))
     use_window_timer = bool(request.form.get("use_window_timer"))
+    window_time = -1
     submission_limit = request.form.get("submission_limit")
+    
+    if use_window_timer:
+        window_time = request.form.get("window_time")
 
     if submission_limit == 0 or submission_limit < -1:
         flash('Submission limit must be -1 or a positive integer', 'danger')
@@ -645,9 +649,9 @@ def create_contest():
         return render_template("contest/create.html"), 400
 
     db.execute(
-        ("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, use_window_timer, standard, default_submission_limit)"
-         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?)"),
-        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, use_window_timer, standard, submission_limit)
+        ("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, standard, default_submission_limit, use_window_timer, window_time)"
+         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?)"),
+        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, standard, submission_limit, use_window_timer, window_time)
 
     os.makedirs('metadata/contests/' + contest_id)
     write_file('metadata/contests/' + contest_id + '/description.md', description_md)
