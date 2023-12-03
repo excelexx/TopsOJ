@@ -3879,3 +3879,31 @@ FileNotFoundError: [Errno 2] No such file or directory: 'metadata/contests/gutst
 2023-12-03 13:02:19,178 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-12-03 13:02:19,452 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-12-03 13:02:19,454 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [contest] [INFO] [2023-12-03 13:32:10,787] User #1 (admin) added problem test to contest gutstest
+[TOPSOJ] [auth] [INFO] [2023-12-03 13:32:19,169] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-03 13:32:35,056] User #1 (admin) logged in on IP 99.228.220.108
+[2023-12-03 13:33:56 +0000] [120122] [INFO] Worker exiting (pid: 120122)
+[2023-12-03 13:33:56 +0000] [120123] [INFO] Worker exiting (pid: 120123)
+[2023-12-03 13:33:57 +0000] [120121] [INFO] Worker exiting (pid: 120121)
+[2023-12-03 13:33:57 +0000] [120119] [INFO] Handling signal: term
+[2023-12-03 13:33:57 +0000] [120119] [ERROR] Worker (pid:120122) was sent SIGTERM!
+[2023-12-03 13:33:57 +0000] [120119] [ERROR] Worker (pid:120121) was sent SIGTERM!
+[2023-12-03 13:33:57 +0000] [120119] [ERROR] Worker (pid:120123) was sent SIGTERM!
+[2023-12-03 13:33:57 +0000] [120119] [INFO] Shutting down: Master
+[2023-12-03 13:33:57 +0000] [121418] [INFO] Starting gunicorn 21.2.0
+[2023-12-03 13:33:57 +0000] [121418] [INFO] Listening at: unix:/topsoj.sock (121418)
+[2023-12-03 13:33:57 +0000] [121418] [INFO] Using worker: sync
+[2023-12-03 13:33:57 +0000] [121423] [INFO] Booting worker with pid: 121423
+[2023-12-03 13:33:57 +0000] [121426] [INFO] Booting worker with pid: 121426
+[2023-12-03 13:33:58 +0000] [121430] [INFO] Booting worker with pid: 121430
+2023-12-03 13:34:02,752 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-03 13:34:02,756 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-03 13:34:02,907 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-03 13:34:02,909 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-03 13:34:03,137 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-03 13:34:03,139 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [contest] [INFO] [2023-12-03 13:34:39,992] User #1 (admin) added problem unrestrict to contest gutstest
+[TOPSOJ] [auth] [INFO] [2023-12-03 13:34:49,630] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-03 13:35:00,881] User #1 (admin) logged in on IP 99.228.220.108
+2023-12-03 14:03:32,349 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.247.151.142
+[TOPSOJ] [auth] [INFO] [2023-12-03 14:03:40,564] User #35 (strisbetter) logged in on IP 99.247.151.142

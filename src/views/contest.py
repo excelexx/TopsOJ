@@ -695,9 +695,10 @@ def contest_add_problem(contest_id):
         required_problems = request.form.getlist("selected_problems[]")
         write_file("test.txt", str(required_problems))
         for requirement in required_problems:
-            db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) "
-                        "VALUES(:cid, :pid, :rid)"),
-                        cid=contest_id, pid=problem_id, rid=requirement)
+            if requirement:
+                db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) "
+                            "VALUES(:cid, :pid, :rid)"),
+                            cid=contest_id, pid=problem_id, rid=requirement)
 
     # Check if file exists & upload if it does
     file = request.files["file"]

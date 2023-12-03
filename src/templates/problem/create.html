@@ -62,8 +62,17 @@
         <input class="form-control mb-3" type="text" name="answer" id="answer" placeholder="Answer" required>
         <label for="category">Answer</label>
     </div>
-
     <input class="form-control mb-3" type="file" name="file" accept=".zip">
+
+    <h3>Problem Tags</h3>
+    <div class="input-group mb-3">
+        <input id="userinput" type="text" class="form-control" placeholder="Add a tag..." aria-label="Add a tag" aria-describedby="basic-addon2">
+        <div class="input-group-append">
+            <button class="btn btn-outline-info" id="enter" type="button">Add</button>
+        </div>
+    </div>
+    <ul id="taglist" class="list-group"></ul> <br>
+
     <div class="form-control mb-3" style="border: 0;">
         <input type="checkbox" id="draft" name="draft">
         <label for="draft">Draft?</label>
@@ -109,5 +118,45 @@
             if (!hint_opened) hint_opened = true;
         }).catch((e) => { console.error(e); });            
     });
+
+    var button = document.querySelector("#enter");
+    var input = document.querySelector("#userinput");
+    var tags = document.querySelector("#taglist");
+    
+    button.addEventListener("click", function() {
+        var userInput = input.value.trim().toLowerCase();
+
+        userInput = userInput.charAt(0).toUpperCase() + userInput.slice(1);
+        var tagExists = Array.from(tags.children).some(function(li) { return li.textContent.trim() === userInput; });
+
+        if (!tagExists && userInput !== "") {
+            var li = document.createElement("li");
+            li.className = 'list-group-item d-flex justify-content-between align-items-center';
+            li.textContent = userInput;
+    
+            // Add a close button with an image (trash.svg)
+            var del_btn = document.createElement("img");
+            del_btn.src = "../../assets/images/trash.svg";
+            del_btn.style.height = "16px";
+            del_btn.style.width = "16px";
+            del_btn.style.cursor = "pointer";
+            del_btn.alt = "Remove";
+            del_btn.className = "svg-brand-color";
+    
+            // Append the new item and close button to the list
+            li.appendChild(del_btn);
+            tags.appendChild(li);
+    
+            // Clear the input field
+            input.value = "";
+    
+            // Add click event listener to the close button
+            del_btn.addEventListener("click", function() {
+                tags.removeChild(li);
+            });
+        } else {
+            alert("Tag already added or cannot be empty!");
+        }
+    })
 </script>
 {% endblock %}

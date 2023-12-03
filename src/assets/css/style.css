@@ -250,7 +250,6 @@ td {
 a {
     text-decoration: none;
     color: #B82E45;
-    target = _blank!important;
 }
 
 body {
@@ -498,6 +497,10 @@ input:-webkit-autofill:active{
 
 .svg-red {
     filter: invert(16%) sepia(100%) saturate(6752%) hue-rotate(1deg) brightness(99%) contrast(117%);
+}
+
+.svg-brand {
+    filter: invert(12%) sepia(45%) saturate(3727%) hue-rotate(338deg) brightness(105%) contrast(92%);
 }
 
 .svg-green {
