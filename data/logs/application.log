@@ -3829,3 +3829,35 @@ Traceback (most recent call last):
 FileNotFoundError: [Errno 2] No such file or directory: 'metadata/contests/gutstest/r2p1/description.md'
 [TOPSOJ] [auth] [INFO] [2023-12-02 22:41:57,007] User #190 (jerrily) logged in on IP 99.228.220.108
 [TOPSOJ] [auth] [INFO] [2023-12-02 22:56:07,478] User #19 (Munch) logged in on IP 76.66.101.94
+[2023-12-02 22:58:02 +0000] [105097] [INFO] Worker exiting (pid: 105097)
+[2023-12-02 22:58:02 +0000] [105098] [INFO] Worker exiting (pid: 105098)
+[2023-12-02 22:58:02 +0000] [105099] [INFO] Worker exiting (pid: 105099)
+[2023-12-02 22:58:02 +0000] [105086] [INFO] Handling signal: term
+[2023-12-02 22:58:02 +0000] [105086] [ERROR] Worker (pid:105098) was sent SIGTERM!
+[2023-12-02 22:58:02 +0000] [105086] [ERROR] Worker (pid:105099) was sent SIGTERM!
+[2023-12-02 22:58:02 +0000] [105086] [ERROR] Worker (pid:105097) was sent SIGTERM!
+[2023-12-02 22:58:02 +0000] [105086] [INFO] Shutting down: Master
+[2023-12-02 22:58:03 +0000] [106188] [INFO] Starting gunicorn 21.2.0
+[2023-12-02 22:58:03 +0000] [106188] [INFO] Listening at: unix:/topsoj.sock (106188)
+[2023-12-02 22:58:03 +0000] [106188] [INFO] Using worker: sync
+[2023-12-02 22:58:03 +0000] [106200] [INFO] Booting worker with pid: 106200
+[2023-12-02 22:58:03 +0000] [106202] [INFO] Booting worker with pid: 106202
+[2023-12-02 22:58:03 +0000] [106203] [INFO] Booting worker with pid: 106203
+2023-12-02 22:58:13,196 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-02 22:58:13,199 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-02 22:58:13,402 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-02 22:58:13,404 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-02 22:58:13,617 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-02 22:58:13,619 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-02 23:25:26,000] User #40 (herosoulz) logged in on IP 70.52.171.227
+[TOPSOJ] [auth] [INFO] [2023-12-03 00:18:23,521] User #40 (herosoulz) logged in on IP 70.52.171.227
+[TOPSOJ] [auth] [INFO] [2023-12-03 00:55:46,845] User Snowfall (22snowfall22@gmail.com) has initiated a registration request on IP 99.228.153.243
+[TOPSOJ] [auth] [INFO] [2023-12-03 00:56:11,173] User #222 (Snowfall) has successfully registered on IP 99.228.153.243
+[TOPSOJ] [auth] [INFO] [2023-12-03 00:56:20,156] User #222 (Snowfall) logged in on IP 99.228.153.243
+[TOPSOJ] [auth] [INFO] [2023-12-03 00:56:24,911] User #222 (Snowfall) has successfully registered on IP 209.145.112.197
+[TOPSOJ] [auth] [INFO] [2023-12-03 00:56:44,823] User #222 (Snowfall) logged in on IP 99.228.153.243
+[TOPSOJ] [auth] [INFO] [2023-12-03 02:50:08,399] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-03 02:57:30,431] User #14 (Cheese_is_good) logged in on IP 70.52.220.212
+[TOPSOJ] [auth] [INFO] [2023-12-03 03:49:23,600] User #73 (bowloffruit) logged in on IP 108.168.46.207
+[TOPSOJ] [auth] [INFO] [2023-12-03 04:11:58,206] User #13 (Lamp) logged in on IP 142.188.138.197
+[TOPSOJ] [auth] [INFO] [2023-12-03 05:01:14,779] User #219 (AidanYe) logged in on IP 174.88.46.236
