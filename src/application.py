@@ -716,9 +716,8 @@ def problems():
 @app.route("/problems/create", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])
 def create_problem():
-    tags = db.execute("SELECT name FROM tags")
     if request.method == "GET":
-        return render_template("problem/create.html", tags=tags)
+        return render_template("problem/create.html")
 
     # Reached via POST
 
@@ -732,6 +731,7 @@ def create_problem():
     category = request.form.get("category")
     ans = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
+    taglist = request.form.getlist("taglist[]")[-1]
     flag_hint = request.form.get("flag_hint")
     if not flag_hint:
         flag_hint = ""
