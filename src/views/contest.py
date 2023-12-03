@@ -93,7 +93,11 @@ def contest(contest_id):
 
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN"])
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts)
+    limit = db.execute(("SELECT submission_limit AS sub_lim FROM contest_problems "
+                        "WHERE contest_id=:cid AND problem_id=:pid"),
+                        cid=contest_id, pid=problem_id)[0]["sub_lim"]
+
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @admin_required

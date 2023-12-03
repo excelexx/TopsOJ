@@ -3861,3 +3861,21 @@ FileNotFoundError: [Errno 2] No such file or directory: 'metadata/contests/gutst
 [TOPSOJ] [auth] [INFO] [2023-12-03 03:49:23,600] User #73 (bowloffruit) logged in on IP 108.168.46.207
 [TOPSOJ] [auth] [INFO] [2023-12-03 04:11:58,206] User #13 (Lamp) logged in on IP 142.188.138.197
 [TOPSOJ] [auth] [INFO] [2023-12-03 05:01:14,779] User #219 (AidanYe) logged in on IP 174.88.46.236
+[2023-12-03 13:02:06 +0000] [106203] [INFO] Worker exiting (pid: 106203)
+[2023-12-03 13:02:06 +0000] [106188] [INFO] Handling signal: term
+[2023-12-03 13:02:06 +0000] [106202] [INFO] Worker exiting (pid: 106202)
+[2023-12-03 13:02:06 +0000] [106200] [INFO] Worker exiting (pid: 106200)
+[2023-12-03 13:02:06 +0000] [106188] [ERROR] Worker (pid:106203) was sent SIGTERM!
+[2023-12-03 13:02:09 +0000] [106188] [INFO] Shutting down: Master
+[2023-12-03 13:02:10 +0000] [120119] [INFO] Starting gunicorn 21.2.0
+[2023-12-03 13:02:10 +0000] [120119] [INFO] Listening at: unix:/topsoj.sock (120119)
+[2023-12-03 13:02:10 +0000] [120119] [INFO] Using worker: sync
+[2023-12-03 13:02:10 +0000] [120121] [INFO] Booting worker with pid: 120121
+[2023-12-03 13:02:10 +0000] [120122] [INFO] Booting worker with pid: 120122
+[2023-12-03 13:02:10 +0000] [120123] [INFO] Booting worker with pid: 120123
+2023-12-03 13:02:19,007 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-03 13:02:19,009 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-03 13:02:19,176 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-03 13:02:19,178 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-03 13:02:19,452 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-03 13:02:19,454 DEBUG root MainThread : Settings validation: Homepage file exists.
