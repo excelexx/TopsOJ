@@ -16,9 +16,11 @@
 </div>
 {% else %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
-    The submission limit will vary with each problem, but the contest default is {{ default_limit }}
+    The submission limit will vary with each problem.
     {% if guts %}
-    Note that since this is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest, the submission limit for every problem is <b>1</b>.
+    <br>Note that since this is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest, the submission limit for every problem is <b>1</b>.
+    {% else %}
+    <br> The contest default limit is <b>{{ default_limit }}</b>.
     {% endif %}
     <button type="button"
             class="btn-close"
