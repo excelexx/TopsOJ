@@ -1,0 +1,1 @@
+The LHS is congruent to $\pm1 \text{ mod } 3$, and the RHS is either $0$ or $1$ mod 3. This means that both sides are $1$ mode 3.

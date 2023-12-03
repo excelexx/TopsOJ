@@ -1,0 +1,1 @@
+Use [Vieta's formulas](https://artofproblemsolving.com/wiki/index.php/Vieta%27s_formulas).
