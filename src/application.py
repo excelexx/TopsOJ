@@ -731,7 +731,7 @@ def create_problem():
     category = request.form.get("category")
     ans = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
-    taglist = request.form.getlist("taglist[]")[-1]
+    taglist = json.loads(request.form.getlist("taglist[]")[0])
     flag_hint = request.form.get("flag_hint")
     if not flag_hint:
         flag_hint = ""
@@ -776,6 +776,17 @@ def create_problem():
                 ":flag, :draft, :fhint, :inst)"),
                id=problem_id, name=name, point_value=point_value, category=category,
                flag=ans, draft=draft, fhint=flag_hint, inst=instanced)
+    
+    # Add to tags table
+    tags_raw = db.execute("SELECT name FROM tags")
+    curr_tags = [] if not tags_raw else set([val['name'] for val in tags_raw])
+    for tag in taglist:
+        if tag not in curr_tags:
+            db.execute("INSERT INTO tags (name) VALUES (:name)", name=tag)
+        tid = db.execute("SELECT id FROM tags WHERE name=:name", name=tag)[0]['id']
+        db.execute(("INSERT INTO problem_tags (tag_id, problem_id) "
+                    "VALUES (:tid, :pid)"), tid=tid, pid=problem_id)
+        
 
     os.makedirs('metadata/problems/' + problem_id)
     write_file('metadata/problems/' + problem_id + '/description.md', description_md)
