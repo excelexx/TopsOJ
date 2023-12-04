@@ -111,12 +111,19 @@ def editproblem(problem_id):
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
 
+    tags = db.execute(("SELECT t.name FROM tags t JOIN "
+                       "problem_tags pt ON t.id=pt.tag_id "
+                       "WHERE pt.problem_id=:pid"), pid=problem_id)
+
+    # Extract tag names from the result
+    tag_names = [[tag['name'], tag['id']] for tag in tags]
+
     # Ensure problem exists
     if len(data) == 0:
         return render_template("problem/problem_noexist.html"), 404
 
     if request.method == "GET":
-        return render_template('problem/edit_problem.html', data=data[0])
+        return render_template('problem/edit_problem.html', data=data[0], tags=tag_names)
 
     # Reached via POST
 
@@ -129,7 +136,8 @@ def editproblem(problem_id):
     new_points = int(request.form.get("point_value"))
     new_flag = request.form.get("answer")
     new_instanced = bool(request.form.get("instanced"))
-
+    new_taglist_raw = request.form.getlist("taglist[]")[0]
+    new_taglist = json.loads(new_taglist_raw[0]) if new_taglist_raw else []
     if not new_name or not new_description_md or not new_category or not new_points:
         flash('You have not entered all required fields. To submit the hints or the description, you must open the markdown editor at least once.', 'danger')
         return render_template('problem/edit_problem.html', data=data[0]), 400
