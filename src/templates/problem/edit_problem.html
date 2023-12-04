@@ -191,14 +191,40 @@
     var input = document.querySelector("#userinput");
     var tags = document.querySelector("#taglist");
 
-    original_tags = document.querySelector("#taglist").getElementsByTagName("li").length
+    var existingInput = document.querySelector('input[name="taglist[]"]');
+    if (existingInput) {
+        existingInput.remove();
+    }
+
+    var taglist = document.getElementById('taglist');
+    var tag_strings = Array.from(taglist.children).map(function(li) { return li.textContent.trim(); });
+    var serializedTags = JSON.stringify(tag_strings);
+    var tag_input = document.createElement('input');
+
+    tag_input.type = 'hidden';
+    tag_input.name = 'taglist[]';
+    tag_input.value = serializedTags;
+    document.querySelector("#tag-form").appendChild(tag_input);
+
+    original_tags = document.querySelector("#taglist").getElementsByTagName("li").length;
     for (let i = 1; i <= original_tags; i++) {
-        var li = document.querySelector("#tag-"+i);
-        var del_btn = document.querySelector("#tag-"+i+"-del");
-        del_btn.addEventListener("click", function() {
-            console.log(li);
-            console.log(tags);
+        document.querySelector("#tag-"+i+"-del").addEventListener("click", function() {
+            var li = document.querySelector("#tag-"+i);
             tags.removeChild(li);
+            var existingInput = document.querySelector('input[name="taglist[]"]');
+            if (existingInput) {
+                existingInput.remove();
+            }
+        
+            var taglist = document.getElementById('taglist');
+            var tag_strings = Array.from(taglist.children).map(function(li) { return li.textContent.trim(); });
+            var serializedTags = JSON.stringify(tag_strings);
+            var tag_input = document.createElement('input');
+        
+            tag_input.type = 'hidden';
+            tag_input.name = 'taglist[]';
+            tag_input.value = serializedTags;
+            document.querySelector("#tag-form").appendChild(tag_input);
         });
     }
 

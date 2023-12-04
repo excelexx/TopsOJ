@@ -136,8 +136,8 @@ def editproblem(problem_id):
     new_points = int(request.form.get("point_value"))
     new_flag = request.form.get("answer")
     new_instanced = bool(request.form.get("instanced"))
-    new_taglist_raw = request.form.getlist("taglist[]")[0]
-    new_taglist = set(json.loads(new_taglist_raw)) if new_taglist_raw else []
+    new_taglist_raw = request.form.getlist("taglist[]")
+    new_taglist = set(json.loads(new_taglist_raw[0])) if new_taglist_raw else []
 
     if not new_name or not new_description_md or not new_category or not new_points:
         flash('You have not entered all required fields. To submit the hints or the description, you must open the markdown editor at least once.', 'danger')
@@ -191,16 +191,20 @@ def editproblem(problem_id):
     tags_raw = db.execute("SELECT name FROM tags")
     old_tags = [val["tag_id"] for val in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)]
     available_tags = [] if not tags_raw else set([val['name'] for val in tags_raw])
+    write_file("test.txt", f"New: {str(new_taglist)}\nOld: {str(old_tags)}\nRaw: {str(new_taglist_raw)}")
     for tag in old_tags:
-        name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tag)
-        if tag not in new_taglist:
+        name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tag)[0]['name']
+        if name not in new_taglist:
             db.execute("DELETE FROM problem_tags WHERE tag_id=:tid and problem_id=:pid", tid=tag, pid=problem_id)
+    already_there_raw = db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)
+    already_there = set([val["tag_id"] for val in already_there_raw])
     for tag in new_taglist:
         if tag not in available_tags:
             db.execute("INSERT INTO tags (name) VALUES (:name)", name=tag)
         tid = db.execute("SELECT id FROM tags WHERE name=:name", name=tag)[0]['id']
-        db.execute(("INSERT INTO problem_tags (tag_id, problem_id) "
-                    "VALUES (:tid, :pid)"), tid=tid, pid=problem_id)
+        if tid not in already_there:
+            db.execute(("INSERT INTO problem_tags (tag_id, problem_id) "
+                        "VALUES (:tid, :pid)"), tid=tid, pid=problem_id)
 
     write_file('metadata/problems/' + problem_id + '/description.md', new_description_md)
     write_file('metadata/problems/' + problem_id + '/hints.md', new_hint_md)
