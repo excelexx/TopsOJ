@@ -700,6 +700,16 @@ def problems():
              "problems.id=problem_solved.problem_id WHERE draft=0 "
              "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"), page)
         length = db.execute("SELECT COUNT(*) AS cnt FROM problems WHERE draft=0")[0]["cnt"]
+    
+    for row in data:
+        tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]
+        row['tags'] = []
+        for tid in tag_ids:
+            tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
+            row['tags'].append(tag_name)
+        row['tags'].sort()
+
+    write_file("test.txt", str(data))
 
     categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0")
     categories.sort(key=lambda x: x['category'])

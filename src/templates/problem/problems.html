@@ -16,8 +16,8 @@
 </div>
 {% endif %}
 <div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div>
-<div id="category-selector-container">
-    <label for="category-selector">Category</label>
+<div id="category-selector-container" style="display: inline-block;">
+    <label for="category-selector">Filter by Category</label>
     <select class="form-control form-select"
             id="category-selector"
             onchange="selectCategory(this.value)">
@@ -32,15 +32,17 @@
         {% endfor %}
     </select>
 </div>
+<span style="margin-left: 30px"><b>Filter by tags coming soon!</b></span>
 <div style="overflow-x: auto;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark">
             <tr>
-                <th scope="col" style="width: 10%;">Status</th>
-                <th scope="col" style="width: 60%;">Name</th>
-                <th scope="col" style="width: 10%;">Category</th>
-                <th scope="col" style="width: 10%;">Value</th>
-                <th scope="col" style="width: 10%;">Users</th>
+                <th scope="col" style="width: 9%;">Status</th>
+                <th scope="col" style="width: 34%;">Name</th>
+                <th scope="col" style="width: 30%;">Tags</th>
+                <th scope="col" style="width: 9%;">Category</th>
+                <th scope="col" style="width: 9%;">Value</th>
+                <th scope="col" style="width: 9%;">Users</th>
             </tr>
         </thead>
         <tbody>
@@ -60,6 +62,16 @@
                     {% endif %}
                 </td>
                 <td><a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a></td>
+                <td>
+                    {% if row["tags"] %}
+                        {% for tag in row["tags"] %}
+                            <span class="badge bg-primary rounded-pill" style="padding: 6px; text-align: center;">{{ tag }}</span>
+                        {% endfor %}
+		    {% else %}
+                        <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
+                    {% endif %}
+
+		</td>
                 <td>{{ row["category"] }}</td>
                 <td>{{ row["point_value"] }}</td>
                 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}

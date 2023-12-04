@@ -8,6 +8,7 @@
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     This contest has ended, so solving a question will not contribute to your points or scoreboard.
     The submission limit has also been lifted.
+    <b>You can hover over a problem to see its ID</b>
     <button type="button"
             class="btn-close"
             data-bs-dismiss="alert"
@@ -21,6 +22,8 @@
     <br>Note that since this is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest, the submission limit for every problem is <b>1</b>.
     {% else %}
     <br> The contest default limit is <b>{{ default_limit }}</b>.
+    You must have one submission in each required problem to view the next problem.
+    <b>You can hover over a problem to see its ID</b>
     {% endif %}
     <button type="button"
             class="btn-close"
@@ -75,41 +78,70 @@
         </thead>
         <tbody>
             {% for row in data %}
-                {% if check_perm(["ADMIN", "SUPERADMIN"]) or row["viewable"] %}
-                    <tr>
-                        <td>
-                            {% if row["solved"] %}
-                                <img class="svg-green icon"
-                                    src="/assets/images/check.svg"
-                                    alt="Solved"
-                                    onerror="this.src='/assets/images/check.png'">
-                            {% else %}
-                                <img class="svg-red icon"
-                                    src="/assets/images/times.svg"
-                                    alt="Unsolved"
-                                    onerror="this.src='/assets/images/times.png'">
-                            {% endif %}
-                        </td>
-                        <td><a href="{{ request.path }}/problem/{{ row['problem_id'] }}">
-                            {{ row["name"] }}
+                <tr>
+                    <td>
+                        {% if row["solved"] %}
+                            <img class="svg-green icon"
+                                src="/assets/images/check.svg"
+                                alt="Solved"
+                                onerror="this.src='/assets/images/check.png'">
+                        {% else %}
+                            <img class="svg-red icon"
+                                src="/assets/images/times.svg"
+                                alt="Unsolved"
+                                onerror="this.src='/assets/images/times.png'">
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row['viewable'] or check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"]) %}
+                            <a title="You have made the required submissions, so you can view this problem." href="{{ request.path }}/problem/{{ row['problem_id'] }}">
+                                {{ row["name"] }}
+                            </a>
+                        {% else %}
+                            <span title="You have not made all the required submissions to view this problem.">{{ row["name"] }}</span>
+                            <span class="badge bg-primary rounded-pill growable" style="padding: 7px; margin-left: 10px; cursor: pointer" id="req-view-{{ loop.index }}">Show/hide requirements</span> <br>
+                            <div style="display: none;" id="req-{{ loop.index }}">
+                                <span style="margin-top: 10px; margin-right: 10px; color: #741F22; font-size: 20px;"><b>Requirements:</b></span>
+                                {% for req in row["required"] %}
+                                    <span title="{% if submitted[req] %}Nice! {% endif %}You{% if submitted[req] %} have made a submission to {% else %} must submit to{% endif %} '{{ id_to_names[req] }}'{% if not submitted[req] %} to view this problem{% endif %}." class="badge {% if submitted[req] %}bg-success{% else %}bg-danger{% endif %} rounded-pill growable" style="padding: 7px; margin-right: 10px; margin-top: 10px; cursor: pointer;">{{ id_to_names[req] }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </td>
+                    <td>{{ row["category"] }}</td>
+                    {% if row["dynamic"] %}
+                        <td title="This problem is dynamically scored">{{ row["point_value"] }}D</td>
+                    {% else %}
+                        <td>{{ row["point_value"] }}</td>
+                    {% endif %}
+                    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                        <td><a href="/admin/submissions?problem_id={{ row['problem_id'] }}&contest_id={{ request.path[9:] }}&correct=AC">
+                            {{ row["sols"] }}
                         </a></td>
-                        <td>{{ row["category"] }}</td>
-                        {% if row["dynamic"] %}
-                            <td title="This problem is dynamically scored">{{ row["point_value"] }}D</td>
-                        {% else %}
-                            <td>{{ row["point_value"] }}</td>
-                        {% endif %}
-                        {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                            <td><a href="/admin/submissions?problem_id={{ row['problem_id'] }}&contest_id={{ request.path[9:] }}&correct=AC">
-                                {{ row["sols"] }}
-                            </a></td>
-                        {% else %}
-                            <td>{{ row["sols"] }}</td>
-                        {% endif %}
-                    </tr>
-                {% endif %}
+                    {% else %}
+                        <td>{{ row["sols"] }}</td>
+                    {% endif %}
+                </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
+{% endblock %}
+{% block script %}
+<script>
+    for (let i = 1; i <= {{ data|length }}; i++) {
+        requirement_btn = document.querySelector("#req-view-"+i);
+        if (requirement_btn) {
+            requirement_btn.addEventListener("click", function() {
+                var element = document.querySelector("#req-" + i);
+    
+                if (element.style.display === "none") {
+                    element.style.display = "block"; // or any other display value you want
+                } else {
+                    element.style.display = "none";
+                }
+            });
+        }
+    }
+</script>
 {% endblock %}

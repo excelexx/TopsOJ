@@ -79,12 +79,17 @@ def contest(contest_id):
                             "(SELECT DISTINCT required_id FROM contest_lock WHERE "
                             "contest_id=:cid_req AND problem_id=:pid)"),
                             uid=session["user_id"], cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]
+        subs = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid "
+                           "AND problem_id=:pid AND contest_id=:cid"), uid=session["user_id"],
+                           pid=problem_id, cid=contest_id)[0]["cnt"]
         keys = {
             "name": row["name"],
             "category": row["category"],
             "problem_id": problem_id,
             "solved": 1 if problem_id in solved_data else 0,
-            "viewable": 1 if valid == len(requirements) else 0,
+            "submitted": 1 if subs >= 1 else 0,
+            "viewable": 1 if valid == len(requirements) or not guts else 0,
+            "required": sorted(requirements),
             "point_value": row["point_value"],
             "sols": solve_count[problem_id] if problem_id in solve_count else 0,
             "dynamic": 0 if row["score_users"] == -1 else 1,
@@ -96,8 +101,10 @@ def contest(contest_id):
     limit = db.execute(("SELECT submission_limit AS sub_lim FROM contest_problems "
                         "WHERE contest_id=:cid AND problem_id=:pid"),
                         cid=contest_id, pid=problem_id)[0]["sub_lim"]
-
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit)
+    
+    id_to_names = {row['problem_id']: row['name'] for row in data}
+    submitted = {row['problem_id']: row['submitted'] for row in data}
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @admin_required
@@ -402,7 +409,6 @@ def edit_contest_problem(contest_id, problem_id):
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
     req_raw = db.execute("SELECT DISTINCT required_id FROM contest_lock WHERE problem_id=:pid", pid=problem_id)
     requirements = [req['required_id'] for req in req_raw]
-    write_file("test.txt", f"{str(prob_list)}\n{str(requirements)}")
 
     if request.method == "GET":
         return render_template('contest/edit_problem.html', data=data[0], guts=guts, prob_list=prob_list, requirements=requirements)
@@ -458,17 +464,21 @@ def edit_contest_problem(contest_id, problem_id):
 
     if guts:
         required_problems = set(request.form.getlist("selected_problems[]"))
-        existing_problems = set(db.execute("SELECT DISTINCT problem_id FROM contest_lock WHERE contest_id=:cid", cid=contest_id))
+        existing_problems_raw = db.execute("SELECT DISTINCT problem_id FROM contest_lock WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
+        existing_problems = set([prob['problem_id'] for prob in existing_problems_raw])
         for existing_problem in existing_problems:
             if existing_problem not in required_problems:
                 db.execute("DELETE FROM contest_lock WHERE contest_id=:cid AND problem_id=:pid",
                         cid=contest_id, pid=existing_problem)
+        vals = ""
         for requirement in required_problems:
             if requirement in existing_problems:
                 continue
-            db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) ",
+            vals += requirement+"\n"
+            db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) "
                     " VALUES(:cid, :pid, :rid)"),
                     cid=contest_id, pid=problem_id, rid=requirement)
+            write_file("test.txt", f"Existing: {str(existing_problems)}\nNew: {str(required_problems)}\nVals:{vals}")
 
     write_file(f'metadata/contests/{contest_id}/{problem_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.md', new_hint_md)

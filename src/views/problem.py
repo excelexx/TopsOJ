@@ -30,8 +30,14 @@ def problem(problem_id):
         db.execute("SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?",
                    session["user_id"], problem_id)) == 1
 
+    tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)]
+    tags = []
+    for tid in tag_ids:
+       tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
+       tags.append(tag_name)
+
     if request.method == "GET":
-        return render_template('problem/problem.html', data=data[0], username=session['username'])
+        return render_template('problem/problem.html', data=data[0], username=session['username'], tags=tags)
 
     # Reached via POST
     ans = request.form.get("answer")
@@ -191,7 +197,6 @@ def editproblem(problem_id):
     tags_raw = db.execute("SELECT name FROM tags")
     old_tags = [val["tag_id"] for val in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)]
     available_tags = [] if not tags_raw else set([val['name'] for val in tags_raw])
-    write_file("test.txt", f"New: {str(new_taglist)}\nOld: {str(old_tags)}\nRaw: {str(new_taglist_raw)}")
     for tag in old_tags:
         name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tag)[0]['name']
         if name not in new_taglist:

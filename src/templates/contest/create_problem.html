@@ -115,22 +115,69 @@
                placeholder="Submission Limit">
         <label for="submission_limit">Submission Limit (-1: no limit, 0: default contest limit, THIS VALUE CANNOT BE CHANGED)</label>
     </div>
-    {{ guts }}
-    {% if guts %}
-        <div id="guts_restrictions" style="padding: 10px; border: 1px solid #DEE2E6; border-radius: 5px;">
-            <p>This problem is part of a contest that is marked as a guts type. Please select the problem id's that should be solved before viewing this problem.</p>
-            <p>You can CTRL + click to multi-select.</p>
-            <div class="form-floating" style="margin-top: 15px;">
-                <select class="form-select" name="selected_problems[]" id="selected_problems" style="height: 150px; overflow-y: scroll;" multiple>
-                    <option value="">None</option>
-                    {% for problem in prob_list %}
-                        <option value="{{ problem.split('(')[1].split(')')[0] }}">{{ problem }}</option>
-                    {% endfor %}
-                </select>
-                <label for="selected_problems">Select Required Problems</label>
+
+{% if guts %}
+    <div class="form-floating">
+        <div id="guts_restrictions">
+            <p>This problem is part of a contest that is marked as a guts type. Please select the problem id's that should be solved before viewing this problem. Multiple can be selected.</p>
+            <div style="padding: 10px; border: 1px solid #DEE2E6; border-radius: 5px; height: 300px; overflow-y: scroll;">
+                {% for problem in prob_list %}
+                    <label class="check-container">
+                        <input type="checkbox" name="selected_problems[]" value="{{ problem.split('(')[1].split(')')[0] }}" {{ 'checked' if selected_items and problem.split('(')[1].split(')')[0] in selected_items }}>
+                        <span class="checkmark"></span>
+                        {{ problem }}
+                    </label><br>
+                {% endfor %}
             </div>
         </div> <br>
-    {% endif %}
+    </div>
+    <style>
+        .check-container {
+            display: block;
+            position: relative;
+            padding-left: 33px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 25px;
+            width: 25px;
+            background-color: #eee;
+            border: 1px solid #ccc;
+        }
+
+        .check-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .check-container input:checked + .checkmark:after {
+            display: block;
+        }
+
+        .check-container .checkmark:after {
+            left: 10px;
+            top: 5px;
+            width: 5px;
+            height: 10px;
+            border: solid #000;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg);
+        }
+    </style>
+{% endif %}
+
 
     <input class="form-control mb-3" type="file" id="file" name="file" accept=".zip">
     <div class="form-control mb-3" style="border: 0;">
