@@ -1928,3 +1928,236 @@ IndexError: list index out of range
 2023-12-04 03:27:17,336 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-12-04 03:27:17,532 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-12-04 03:27:17,535 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-04 03:34:26 +0000] [1796] [INFO] Handling signal: term
+[2023-12-04 03:34:26 +0000] [1799] [INFO] Worker exiting (pid: 1799)
+[2023-12-04 03:34:26 +0000] [1800] [INFO] Worker exiting (pid: 1800)
+[2023-12-04 03:34:26 +0000] [1798] [INFO] Worker exiting (pid: 1798)
+[2023-12-04 03:34:30 +0000] [1796] [INFO] Shutting down: Master
+[2023-12-04 03:34:31 +0000] [2179] [INFO] Starting gunicorn 21.2.0
+[2023-12-04 03:34:31 +0000] [2179] [INFO] Listening at: unix:/topsoj.sock (2179)
+[2023-12-04 03:34:31 +0000] [2179] [INFO] Using worker: sync
+[2023-12-04 03:34:31 +0000] [2182] [INFO] Booting worker with pid: 2182
+[2023-12-04 03:34:31 +0000] [2183] [INFO] Booting worker with pid: 2183
+[2023-12-04 03:34:31 +0000] [2184] [INFO] Booting worker with pid: 2184
+2023-12-04 03:34:39,074 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:34:39,078 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-04 03:34:39,329 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:34:39,332 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-04 03:34:39,589 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:34:39,590 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-04 03:34:53,873 ERROR application MainThread : Exception on /problem/potd_0015/edit [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 163, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/problem.py", line 119, in editproblem
+    tag_names = [[tag['name'], tag['id']] for tag in tags]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/problem.py", line 119, in <listcomp>
+    tag_names = [[tag['name'], tag['id']] for tag in tags]
+                               ~~~^^^^^^
+KeyError: 'id'
+[2023-12-04 03:35:15 +0000] [2184] [INFO] Worker exiting (pid: 2184)
+[2023-12-04 03:35:15 +0000] [2182] [INFO] Worker exiting (pid: 2182)
+[2023-12-04 03:35:15 +0000] [2183] [INFO] Worker exiting (pid: 2183)
+[2023-12-04 03:35:15 +0000] [2179] [INFO] Handling signal: term
+[2023-12-04 03:35:15 +0000] [2179] [ERROR] Worker (pid:2182) was sent SIGTERM!
+[2023-12-04 03:35:15 +0000] [2179] [ERROR] Worker (pid:2183) was sent SIGTERM!
+[2023-12-04 03:35:15 +0000] [2179] [ERROR] Worker (pid:2184) was sent SIGTERM!
+[2023-12-04 03:35:15 +0000] [2179] [INFO] Shutting down: Master
+[2023-12-04 03:35:16 +0000] [2226] [INFO] Starting gunicorn 21.2.0
+[2023-12-04 03:35:16 +0000] [2226] [INFO] Listening at: unix:/topsoj.sock (2226)
+[2023-12-04 03:35:16 +0000] [2226] [INFO] Using worker: sync
+[2023-12-04 03:35:16 +0000] [2234] [INFO] Booting worker with pid: 2234
+[2023-12-04 03:35:17 +0000] [2235] [INFO] Booting worker with pid: 2235
+[2023-12-04 03:35:17 +0000] [2236] [INFO] Booting worker with pid: 2236
+2023-12-04 03:35:24,148 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:35:24,150 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-04 03:35:24,360 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:35:24,361 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-04 03:35:24,573 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:35:24,573 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-04 03:35:55,016 ERROR application MainThread : Exception on /problem/potd_0015/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 163, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/problem.py", line 140, in editproblem
+    new_taglist = set(json.loads(new_taglist_raw[0])) if new_taglist_raw else []
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 2 (char 1)
+2023-12-04 03:36:40,626 ERROR application MainThread : Exception on /problem/potd_0015/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 163, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/problem.py", line 140, in editproblem
+    write_file("test.txt", new_taglist_raw)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 2 (char 1)
+[2023-12-04 03:36:46 +0000] [2234] [INFO] Worker exiting (pid: 2234)
+[2023-12-04 03:36:46 +0000] [2235] [INFO] Worker exiting (pid: 2235)
+[2023-12-04 03:36:46 +0000] [2236] [INFO] Worker exiting (pid: 2236)
+[2023-12-04 03:36:46 +0000] [2226] [INFO] Handling signal: term
+[2023-12-04 03:36:46 +0000] [2226] [ERROR] Worker (pid:2234) was sent SIGTERM!
+[2023-12-04 03:36:46 +0000] [2226] [ERROR] Worker (pid:2236) was sent SIGTERM!
+[2023-12-04 03:36:46 +0000] [2226] [ERROR] Worker (pid:2235) was sent SIGTERM!
+[2023-12-04 03:36:46 +0000] [2226] [INFO] Shutting down: Master
+[2023-12-04 03:36:47 +0000] [2355] [INFO] Starting gunicorn 21.2.0
+[2023-12-04 03:36:47 +0000] [2355] [INFO] Listening at: unix:/topsoj.sock (2355)
+[2023-12-04 03:36:47 +0000] [2355] [INFO] Using worker: sync
+[2023-12-04 03:36:47 +0000] [2362] [INFO] Booting worker with pid: 2362
+[2023-12-04 03:36:47 +0000] [2365] [INFO] Booting worker with pid: 2365
+[2023-12-04 03:36:47 +0000] [2369] [INFO] Booting worker with pid: 2369
+2023-12-04 03:36:55,275 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:36:55,279 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-04 03:36:55,443 ERROR application MainThread : Exception on /problem/potd_0015/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 163, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/problem.py", line 141, in editproblem
+    new_taglist = set(json.loads(new_taglist_raw[0])) if new_taglist_raw else []
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 2 (char 1)
+2023-12-04 03:36:55,493 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:36:55,494 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-04 03:36:55,659 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:36:55,664 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-04 03:37:12 +0000] [2365] [INFO] Worker exiting (pid: 2365)
+[2023-12-04 03:37:12 +0000] [2362] [INFO] Worker exiting (pid: 2362)
+[2023-12-04 03:37:12 +0000] [2369] [INFO] Worker exiting (pid: 2369)
+[2023-12-04 03:37:12 +0000] [2355] [INFO] Handling signal: term
+[2023-12-04 03:37:13 +0000] [2355] [ERROR] Worker (pid:2362) was sent SIGTERM!
+[2023-12-04 03:37:13 +0000] [2355] [ERROR] Worker (pid:2365) was sent SIGTERM!
+[2023-12-04 03:37:13 +0000] [2355] [ERROR] Worker (pid:2369) was sent SIGTERM!
+[2023-12-04 03:37:13 +0000] [2355] [INFO] Shutting down: Master
+[2023-12-04 03:37:14 +0000] [2421] [INFO] Starting gunicorn 21.2.0
+[2023-12-04 03:37:14 +0000] [2421] [INFO] Listening at: unix:/topsoj.sock (2421)
+[2023-12-04 03:37:14 +0000] [2421] [INFO] Using worker: sync
+[2023-12-04 03:37:14 +0000] [2431] [INFO] Booting worker with pid: 2431
+[2023-12-04 03:37:14 +0000] [2432] [INFO] Booting worker with pid: 2432
+[2023-12-04 03:37:14 +0000] [2433] [INFO] Booting worker with pid: 2433
+2023-12-04 03:37:21,572 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:37:21,573 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-04 03:37:21,789 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:37:21,790 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2023-12-04 03:37:21,889] User #1 (admin) updated problem potd_0015
+2023-12-04 03:37:21,961 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-04 03:37:21,962 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2023-12-04 03:38:09,810] User #1 (admin) updated problem potd_0015
+2023-12-04 03:42:36,435 ERROR application MainThread : Exception on /problem/potd_0015/edit [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 163, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/problem.py", line 126, in editproblem
+    return render_template('problem/edit_problem.html', data=data[0], tags=tag_names)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/problem/edit_problem.html", line 194, in template
+    {% comment %} original_tags = document.querySelector("#taglist").getElementsByTagName("li").length
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: Encountered unknown tag 'comment'. Jinja was looking for the following tags: 'endblock'. The innermost block that needs to be closed is 'block'.

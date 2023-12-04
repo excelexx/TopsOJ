@@ -116,7 +116,7 @@ def editproblem(problem_id):
                        "WHERE pt.problem_id=:pid"), pid=problem_id)
 
     # Extract tag names from the result
-    tag_names = [[tag['name'], tag['id']] for tag in tags]
+    tag_names = [tag['name'] for tag in tags]
 
     # Ensure problem exists
     if len(data) == 0:
@@ -137,7 +137,8 @@ def editproblem(problem_id):
     new_flag = request.form.get("answer")
     new_instanced = bool(request.form.get("instanced"))
     new_taglist_raw = request.form.getlist("taglist[]")[0]
-    new_taglist = json.loads(new_taglist_raw[0]) if new_taglist_raw else []
+    new_taglist = set(json.loads(new_taglist_raw)) if new_taglist_raw else []
+
     if not new_name or not new_description_md or not new_category or not new_points:
         flash('You have not entered all required fields. To submit the hints or the description, you must open the markdown editor at least once.', 'danger')
         return render_template('problem/edit_problem.html', data=data[0]), 400
@@ -186,6 +187,21 @@ def editproblem(problem_id):
          "(SELECT user_id FROM problem_solved WHERE problem_id=:pid)"),
         dpv=new_points - data[0]["point_value"], pid=problem_id
     )
+
+    tags_raw = db.execute("SELECT name FROM tags")
+    old_tags = [val["tag_id"] for val in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)]
+    available_tags = [] if not tags_raw else set([val['name'] for val in tags_raw])
+    for tag in old_tags:
+        name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tag)
+        if tag not in new_taglist:
+            db.execute("DELETE FROM problem_tags WHERE tag_id=:tid and problem_id=:pid", tid=tag, pid=problem_id)
+    for tag in new_taglist:
+        if tag not in available_tags:
+            db.execute("INSERT INTO tags (name) VALUES (:name)", name=tag)
+        tid = db.execute("SELECT id FROM tags WHERE name=:name", name=tag)[0]['id']
+        db.execute(("INSERT INTO problem_tags (tag_id, problem_id) "
+                    "VALUES (:tid, :pid)"), tid=tid, pid=problem_id)
+
     write_file('metadata/problems/' + problem_id + '/description.md', new_description_md)
     write_file('metadata/problems/' + problem_id + '/hints.md', new_hint_md)
     write_file('metadata/problems/' + problem_id + '/description.html', new_description_html)
