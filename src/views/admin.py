@@ -16,7 +16,7 @@ logger = logging.getLogger("TOPSOJ")
 @api.route("/console")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])
 def admin_console():
-    return render_template("admin/console.html", ver="v4.0.0",
+    return render_template("admin/console.html", ver="v23.11.4",
                            maintenance_mode=os.path.exists('maintenance_mode'))
 
 

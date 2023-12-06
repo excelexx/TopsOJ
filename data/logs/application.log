@@ -4481,3 +4481,322 @@ TypeError: write() argument must be str, not set
 [TOPSOJ] [auth] [INFO] [2023-12-04 22:54:27,359] User #2 (fireheartjerry) logged in on IP 99.228.220.108
 [TOPSOJ] [auth] [INFO] [2023-12-04 22:59:04,923] User #1 (admin) logged in on IP 99.228.220.108
 [TOPSOJ] [auth] [INFO] [2023-12-04 23:02:04,261] User #1 (admin) logged in on IP 99.228.220.108
+2023-12-04 23:26:21,110 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.114.32.227
+[TOPSOJ] [auth] [INFO] [2023-12-04 23:26:29,272] User #37 (lptoggled) logged in on IP 142.114.32.227
+2023-12-05 01:13:35,928 INFO CTFOJ MainThread : Incorrect login attempt from IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-05 01:13:48,996] User vsarca (vsarca@outlook.com) has initiated a registration request on IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-05 01:14:32,296] User #231 (vsarca) has successfully registered on IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-05 01:16:12,510] User thegroundhogman (victor.sarca@student.tdsb.on.ca) has initiated a registration request on IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-05 01:18:30,017] User #232 (thegroundhogman) has successfully registered on IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-05 01:18:39,780] User #232 (thegroundhogman) logged in on IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-05 01:18:57,939] User #231 (vsarca) logged in on IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-05 01:21:05,176] User #231 (vsarca) logged in on IP 66.23.6.239
+2023-12-05 02:02:00,294 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2023-12-05 02:14:07,956] User #71 (theCityCR) logged in on IP 99.229.39.22
+[TOPSOJ] [auth] [INFO] [2023-12-05 02:14:52,493] User Raymond (raymond.ouyang@student.tdsb.on.ca) has initiated a registration request on IP 99.229.39.22
+[TOPSOJ] [auth] [INFO] [2023-12-05 02:15:05,506] User #233 (Raymond) has successfully registered on IP 99.229.39.22
+[TOPSOJ] [auth] [INFO] [2023-12-05 02:15:16,732] User #233 (Raymond) logged in on IP 99.229.39.22
+[TOPSOJ] [auth] [INFO] [2023-12-05 03:02:23,822] User 0x6D776B (mwasifk@outlook.com) has initiated a registration request on IP 76.64.181.245
+[TOPSOJ] [auth] [INFO] [2023-12-05 03:02:40,221] User #234 (0x6D776B) has successfully registered on IP 76.64.181.245
+[TOPSOJ] [auth] [INFO] [2023-12-05 03:12:47,014] User Co-efficient (topsojteam@gmail.com) has initiated a registration request on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-05 03:12:57,969] User #235 (Co-efficient) has successfully registered on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-05 03:13:12,937] User #235 (Co-efficient) logged in on IP 99.211.199.37
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:07:32,684] User #1 (admin) updated problem potd_0003
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:07:50,834] User #1 (admin) updated problem potd_0004
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:07:50,905] User #1 (admin) updated problem potd_0004
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:08:07,098] User #1 (admin) updated problem potd_0004
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:08:57,694] User #1 (admin) updated problem potd_0005
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:11:11,012] User #1 (admin) updated problem potd_0006
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:12:50,093] User #1 (admin) updated problem potd_0007
+[2023-12-05 14:13:35 +0000] [21769] [INFO] Worker exiting (pid: 21769)
+[2023-12-05 14:13:35 +0000] [21770] [INFO] Worker exiting (pid: 21770)
+[2023-12-05 14:13:35 +0000] [21771] [INFO] Worker exiting (pid: 21771)
+[2023-12-05 14:13:35 +0000] [21767] [INFO] Handling signal: term
+[2023-12-05 14:13:35 +0000] [21767] [ERROR] Worker (pid:21769) was sent SIGTERM!
+[2023-12-05 14:13:35 +0000] [21767] [ERROR] Worker (pid:21771) was sent SIGTERM!
+[2023-12-05 14:13:35 +0000] [21767] [ERROR] Worker (pid:21770) was sent SIGTERM!
+[2023-12-05 14:13:35 +0000] [21767] [INFO] Shutting down: Master
+[2023-12-05 14:13:35 +0000] [32899] [INFO] Starting gunicorn 21.2.0
+[2023-12-05 14:13:35 +0000] [32899] [INFO] Listening at: unix:/topsoj.sock (32899)
+[2023-12-05 14:13:35 +0000] [32899] [INFO] Using worker: sync
+[2023-12-05 14:13:35 +0000] [32900] [INFO] Booting worker with pid: 32900
+[2023-12-05 14:13:36 +0000] [32901] [INFO] Booting worker with pid: 32901
+[2023-12-05 14:13:36 +0000] [32902] [INFO] Booting worker with pid: 32902
+2023-12-05 14:13:40,066 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 14:13:40,068 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 14:13:40,275 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 14:13:40,277 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 14:13:42,123 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 14:13:42,125 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:14:13,641] User #1 (admin) updated problem potd_0008
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:14:20,349] User #1 (admin) updated problem potd_0008
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:14:39,619] User #1 (admin) updated problem potd_0009
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:15:00,008] User #1 (admin) updated problem potd_0010
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:15:57,207] User #1 (admin) updated problem potd_0011
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:16:12,054] User #1 (admin) updated problem potd_0012
+[TOPSOJ] [problem] [INFO] [2023-12-05 14:16:29,730] User #1 (admin) updated problem potd_0013
+2023-12-05 14:49:46,978 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.209.41.22
+2023-12-05 14:50:11,456 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.209.41.22
+[TOPSOJ] [auth] [INFO] [2023-12-05 14:50:29,053] User #230 (SamuelLan) logged in on IP 99.209.41.22
+[TOPSOJ] [problem] [INFO] [2023-12-05 15:14:05,995] User #1 (admin) updated problem 23_aime_I_p13
+[TOPSOJ] [problem] [INFO] [2023-12-05 15:14:22,505] User #1 (admin) updated problem geo1
+[TOPSOJ] [problem] [INFO] [2023-12-05 15:14:36,446] User #1 (admin) updated problem potd_0005
+[TOPSOJ] [problem] [INFO] [2023-12-05 15:14:51,194] User #1 (admin) updated problem potd_0011
+[TOPSOJ] [auth] [INFO] [2023-12-05 18:17:09,083] User #112 (Buddhathe18th) logged in on IP 199.243.248.202
+[2023-12-05 19:12:03 +0000] [32899] [INFO] Handling signal: term
+[2023-12-05 19:12:03 +0000] [32900] [INFO] Worker exiting (pid: 32900)
+[2023-12-05 19:12:03 +0000] [32901] [INFO] Worker exiting (pid: 32901)
+[2023-12-05 19:12:03 +0000] [32902] [INFO] Worker exiting (pid: 32902)
+[2023-12-05 19:12:03 +0000] [32899] [ERROR] Worker (pid:32902) was sent SIGTERM!
+[2023-12-05 19:12:03 +0000] [32899] [ERROR] Worker (pid:32900) was sent SIGTERM!
+[2023-12-05 19:12:03 +0000] [32899] [ERROR] Worker (pid:32901) was sent SIGTERM!
+[2023-12-05 19:12:03 +0000] [32899] [INFO] Shutting down: Master
+[2023-12-05 19:12:04 +0000] [37375] [INFO] Starting gunicorn 21.2.0
+[2023-12-05 19:12:04 +0000] [37375] [INFO] Listening at: unix:/topsoj.sock (37375)
+[2023-12-05 19:12:04 +0000] [37375] [INFO] Using worker: sync
+[2023-12-05 19:12:04 +0000] [37378] [INFO] Booting worker with pid: 37378
+[2023-12-05 19:12:04 +0000] [37379] [INFO] Booting worker with pid: 37379
+[2023-12-05 19:12:04 +0000] [37380] [INFO] Booting worker with pid: 37380
+2023-12-05 19:12:07,718 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:12:07,721 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:12:07,841 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:12:07,842 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:12:08,051 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:12:08,053 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-05 19:14:03 +0000] [37375] [INFO] Handling signal: term
+[2023-12-05 19:14:03 +0000] [37378] [INFO] Worker exiting (pid: 37378)
+[2023-12-05 19:14:03 +0000] [37379] [INFO] Worker exiting (pid: 37379)
+[2023-12-05 19:14:03 +0000] [37380] [INFO] Worker exiting (pid: 37380)
+[2023-12-05 19:14:03 +0000] [37375] [ERROR] Worker (pid:37380) was sent SIGTERM!
+[2023-12-05 19:14:03 +0000] [37375] [ERROR] Worker (pid:37379) was sent SIGTERM!
+[2023-12-05 19:14:03 +0000] [37375] [ERROR] Worker (pid:37378) was sent SIGTERM!
+[2023-12-05 19:14:03 +0000] [37375] [INFO] Shutting down: Master
+[2023-12-05 19:14:03 +0000] [37385] [INFO] Starting gunicorn 21.2.0
+[2023-12-05 19:14:03 +0000] [37385] [INFO] Listening at: unix:/topsoj.sock (37385)
+[2023-12-05 19:14:03 +0000] [37385] [INFO] Using worker: sync
+[2023-12-05 19:14:03 +0000] [37386] [INFO] Booting worker with pid: 37386
+[2023-12-05 19:14:03 +0000] [37387] [INFO] Booting worker with pid: 37387
+[2023-12-05 19:14:04 +0000] [37388] [INFO] Booting worker with pid: 37388
+2023-12-05 19:14:07,678 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:14:07,680 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:14:07,855 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:14:07,856 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:14:08,252 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:14:08,253 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-05 19:15:39 +0000] [37385] [INFO] Handling signal: term
+[2023-12-05 19:15:39 +0000] [37386] [INFO] Worker exiting (pid: 37386)
+[2023-12-05 19:15:39 +0000] [37387] [INFO] Worker exiting (pid: 37387)
+[2023-12-05 19:15:39 +0000] [37388] [INFO] Worker exiting (pid: 37388)
+[2023-12-05 19:15:39 +0000] [37385] [ERROR] Worker (pid:37387) was sent SIGTERM!
+[2023-12-05 19:15:39 +0000] [37385] [ERROR] Worker (pid:37386) was sent SIGTERM!
+[2023-12-05 19:15:39 +0000] [37385] [ERROR] Worker (pid:37388) was sent SIGTERM!
+[2023-12-05 19:15:39 +0000] [37385] [INFO] Shutting down: Master
+[2023-12-05 19:15:39 +0000] [37394] [INFO] Starting gunicorn 21.2.0
+[2023-12-05 19:15:39 +0000] [37394] [INFO] Listening at: unix:/topsoj.sock (37394)
+[2023-12-05 19:15:39 +0000] [37394] [INFO] Using worker: sync
+[2023-12-05 19:15:39 +0000] [37395] [INFO] Booting worker with pid: 37395
+[2023-12-05 19:15:39 +0000] [37396] [INFO] Booting worker with pid: 37396
+[2023-12-05 19:15:39 +0000] [37397] [INFO] Booting worker with pid: 37397
+2023-12-05 19:15:43,439 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:15:43,443 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:15:43,618 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:15:43,620 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:15:43,798 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:15:43,799 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-05 19:16:18 +0000] [37394] [INFO] Handling signal: term
+[2023-12-05 19:16:18 +0000] [37395] [INFO] Worker exiting (pid: 37395)
+[2023-12-05 19:16:18 +0000] [37396] [INFO] Worker exiting (pid: 37396)
+[2023-12-05 19:16:18 +0000] [37397] [INFO] Worker exiting (pid: 37397)
+[2023-12-05 19:16:19 +0000] [37394] [ERROR] Worker (pid:37395) was sent SIGTERM!
+[2023-12-05 19:16:19 +0000] [37394] [INFO] Shutting down: Master
+[2023-12-05 19:16:19 +0000] [37400] [INFO] Starting gunicorn 21.2.0
+[2023-12-05 19:16:19 +0000] [37400] [INFO] Listening at: unix:/topsoj.sock (37400)
+[2023-12-05 19:16:19 +0000] [37400] [INFO] Using worker: sync
+[2023-12-05 19:16:19 +0000] [37401] [INFO] Booting worker with pid: 37401
+[2023-12-05 19:16:19 +0000] [37402] [INFO] Booting worker with pid: 37402
+[2023-12-05 19:16:19 +0000] [37403] [INFO] Booting worker with pid: 37403
+2023-12-05 19:16:22,728 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:16:22,729 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:16:22,906 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:16:22,906 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:16:23,048 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:16:23,049 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-05 19:16:53 +0000] [37400] [INFO] Handling signal: term
+[2023-12-05 19:16:53 +0000] [37401] [INFO] Worker exiting (pid: 37401)
+[2023-12-05 19:16:53 +0000] [37403] [INFO] Worker exiting (pid: 37403)
+[2023-12-05 19:16:53 +0000] [37402] [INFO] Worker exiting (pid: 37402)
+[2023-12-05 19:16:53 +0000] [37400] [ERROR] Worker (pid:37402) was sent SIGTERM!
+[2023-12-05 19:16:53 +0000] [37400] [ERROR] Worker (pid:37401) was sent SIGTERM!
+[2023-12-05 19:16:53 +0000] [37400] [ERROR] Worker (pid:37403) was sent SIGTERM!
+[2023-12-05 19:16:53 +0000] [37400] [INFO] Shutting down: Master
+[2023-12-05 19:16:53 +0000] [37407] [INFO] Starting gunicorn 21.2.0
+[2023-12-05 19:16:53 +0000] [37407] [INFO] Listening at: unix:/topsoj.sock (37407)
+[2023-12-05 19:16:53 +0000] [37407] [INFO] Using worker: sync
+[2023-12-05 19:16:53 +0000] [37408] [INFO] Booting worker with pid: 37408
+[2023-12-05 19:16:53 +0000] [37409] [INFO] Booting worker with pid: 37409
+[2023-12-05 19:16:53 +0000] [37410] [INFO] Booting worker with pid: 37410
+2023-12-05 19:16:57,259 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:16:57,261 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:16:57,419 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:16:57,419 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:16:57,598 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:16:57,598 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-05 19:18:33 +0000] [37407] [INFO] Handling signal: term
+[2023-12-05 19:18:33 +0000] [37408] [INFO] Worker exiting (pid: 37408)
+[2023-12-05 19:18:33 +0000] [37409] [INFO] Worker exiting (pid: 37409)
+[2023-12-05 19:18:33 +0000] [37410] [INFO] Worker exiting (pid: 37410)
+[2023-12-05 19:18:33 +0000] [37407] [ERROR] Worker (pid:37410) was sent SIGTERM!
+[2023-12-05 19:18:33 +0000] [37407] [ERROR] Worker (pid:37409) was sent SIGTERM!
+[2023-12-05 19:18:33 +0000] [37407] [ERROR] Worker (pid:37408) was sent SIGTERM!
+[2023-12-05 19:18:33 +0000] [37407] [INFO] Shutting down: Master
+[2023-12-05 19:18:33 +0000] [37420] [INFO] Starting gunicorn 21.2.0
+[2023-12-05 19:18:33 +0000] [37420] [INFO] Listening at: unix:/topsoj.sock (37420)
+[2023-12-05 19:18:33 +0000] [37420] [INFO] Using worker: sync
+[2023-12-05 19:18:33 +0000] [37422] [INFO] Booting worker with pid: 37422
+[2023-12-05 19:18:33 +0000] [37424] [INFO] Booting worker with pid: 37424
+[2023-12-05 19:18:33 +0000] [37423] [INFO] Booting worker with pid: 37423
+2023-12-05 19:18:37,470 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:18:37,472 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:18:37,615 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:18:37,617 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-05 19:18:37,748 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-05 19:18:37,750 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-05 19:39:17,849] User #230 (SamuelLan) logged in on IP 99.209.41.22
+2023-12-05 21:44:10,564 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-05 21:44:20,061] User #230 (SamuelLan) logged in on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-05 22:37:49,076] User #229 (Issac) logged in on IP 99.229.67.222
+[TOPSOJ] [auth] [INFO] [2023-12-06 00:16:13,715] User #235 (Co-efficient) logged in on IP 99.211.199.37
+[2023-12-06 00:23:11 +0000] [37423] [INFO] Worker exiting (pid: 37423)
+[2023-12-06 00:23:11 +0000] [37420] [INFO] Handling signal: term
+[2023-12-06 00:23:11 +0000] [37422] [INFO] Worker exiting (pid: 37422)
+[2023-12-06 00:23:11 +0000] [37424] [INFO] Worker exiting (pid: 37424)
+[2023-12-06 00:23:16 +0000] [37420] [INFO] Shutting down: Master
+[2023-12-06 00:23:16 +0000] [40287] [INFO] Starting gunicorn 21.2.0
+[2023-12-06 00:23:16 +0000] [40287] [INFO] Listening at: unix:/topsoj.sock (40287)
+[2023-12-06 00:23:16 +0000] [40287] [INFO] Using worker: sync
+[2023-12-06 00:23:16 +0000] [40293] [INFO] Booting worker with pid: 40293
+[2023-12-06 00:23:16 +0000] [40299] [INFO] Booting worker with pid: 40299
+[2023-12-06 00:23:16 +0000] [40300] [INFO] Booting worker with pid: 40300
+2023-12-06 00:23:22,904 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 00:23:22,905 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 00:23:23,138 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 00:23:23,138 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 00:23:23,352 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 00:23:23,353 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-06 00:37:07,536] User TEAM-Coefficient (teamcoefficient.1@gmail.com) has initiated a registration request on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-06 00:37:16,288] User #236 (TEAM-Coefficient) has successfully registered on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-06 00:37:26,474] User #236 (TEAM-Coefficient) has successfully registered on IP 198.235.201.69
+[TOPSOJ] [auth] [INFO] [2023-12-06 00:37:32,246] User #236 (TEAM-Coefficient) logged in on IP 99.211.199.37
+[2023-12-06 00:45:44 +0000] [40293] [INFO] Worker exiting (pid: 40293)
+[2023-12-06 00:45:44 +0000] [40299] [INFO] Worker exiting (pid: 40299)
+[2023-12-06 00:45:44 +0000] [40300] [INFO] Worker exiting (pid: 40300)
+[2023-12-06 00:45:44 +0000] [40287] [INFO] Handling signal: term
+[2023-12-06 00:45:44 +0000] [40287] [ERROR] Worker (pid:40293) was sent SIGTERM!
+[2023-12-06 00:45:44 +0000] [40287] [ERROR] Worker (pid:40300) was sent SIGTERM!
+[2023-12-06 00:45:44 +0000] [40287] [ERROR] Worker (pid:40299) was sent SIGTERM!
+[2023-12-06 00:45:44 +0000] [40287] [INFO] Shutting down: Master
+[2023-12-06 00:45:45 +0000] [41057] [INFO] Starting gunicorn 21.2.0
+[2023-12-06 00:45:45 +0000] [41057] [INFO] Listening at: unix:/topsoj.sock (41057)
+[2023-12-06 00:45:45 +0000] [41057] [INFO] Using worker: sync
+[2023-12-06 00:45:45 +0000] [41066] [INFO] Booting worker with pid: 41066
+[2023-12-06 00:45:45 +0000] [41070] [INFO] Booting worker with pid: 41070
+[2023-12-06 00:45:45 +0000] [41069] [INFO] Booting worker with pid: 41069
+2023-12-06 00:45:52,835 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 00:45:52,837 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 00:45:53,087 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 00:45:53,093 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 00:45:53,298 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 00:45:53,301 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-06 00:47:51 +0000] [41070] [INFO] Worker exiting (pid: 41070)
+[2023-12-06 00:47:51 +0000] [41069] [INFO] Worker exiting (pid: 41069)
+[2023-12-06 00:47:51 +0000] [41066] [INFO] Worker exiting (pid: 41066)
+[2023-12-06 00:47:51 +0000] [41057] [INFO] Handling signal: term
+[2023-12-06 00:47:52 +0000] [41057] [ERROR] Worker (pid:41066) was sent SIGTERM!
+[2023-12-06 00:47:52 +0000] [41057] [ERROR] Worker (pid:41070) was sent SIGTERM!
+[2023-12-06 00:47:52 +0000] [41057] [ERROR] Worker (pid:41069) was sent SIGTERM!
+[2023-12-06 00:47:52 +0000] [41057] [INFO] Shutting down: Master
+[2023-12-06 00:47:52 +0000] [41112] [INFO] Starting gunicorn 21.2.0
+[2023-12-06 00:47:52 +0000] [41112] [INFO] Listening at: unix:/topsoj.sock (41112)
+[2023-12-06 00:47:52 +0000] [41112] [INFO] Using worker: sync
+[2023-12-06 00:47:53 +0000] [41118] [INFO] Booting worker with pid: 41118
+[2023-12-06 00:47:53 +0000] [41121] [INFO] Booting worker with pid: 41121
+[2023-12-06 00:47:53 +0000] [41125] [INFO] Booting worker with pid: 41125
+2023-12-06 00:48:00,374 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 00:48:00,379 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 00:48:00,596 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 00:48:00,597 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 00:48:00,841 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 00:48:00,848 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [misc] [INFO] [2023-12-06 00:49:27,238] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2023-12-06 02:33:25,813] Disabled maintenance mode by user #1 (admin)
+2023-12-06 02:33:26,875 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 699, in problems
+    data = db.execute(
+           ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 401, in execute
+    raise e
+ValueError: datatype mismatch
+2023-12-06 02:33:28,581 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 699, in problems
+    data = db.execute(
+           ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 401, in execute
+    raise e
+ValueError: datatype mismatch
+[TOPSOJ] [misc] [INFO] [2023-12-06 02:33:38,936] Enabled maintenance mode by user #1 (admin)
+[2023-12-06 02:34:34 +0000] [41125] [INFO] Worker exiting (pid: 41125)
+[2023-12-06 02:34:34 +0000] [41118] [INFO] Worker exiting (pid: 41118)
+[2023-12-06 02:34:34 +0000] [41121] [INFO] Worker exiting (pid: 41121)
+[2023-12-06 02:34:34 +0000] [41112] [INFO] Handling signal: term
+[2023-12-06 02:34:34 +0000] [41112] [ERROR] Worker (pid:41125) was sent SIGTERM!
+[2023-12-06 02:34:37 +0000] [41112] [INFO] Shutting down: Master
+[2023-12-06 02:34:38 +0000] [42915] [INFO] Starting gunicorn 21.2.0
+[2023-12-06 02:34:38 +0000] [42915] [INFO] Listening at: unix:/topsoj.sock (42915)
+[2023-12-06 02:34:38 +0000] [42915] [INFO] Using worker: sync
+[2023-12-06 02:34:38 +0000] [42921] [INFO] Booting worker with pid: 42921
+[2023-12-06 02:34:38 +0000] [42922] [INFO] Booting worker with pid: 42922
+[2023-12-06 02:34:38 +0000] [42923] [INFO] Booting worker with pid: 42923
+2023-12-06 02:34:46,401 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 02:34:46,403 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 02:34:46,561 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 02:34:46,565 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 02:34:46,792 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 02:34:46,796 DEBUG root MainThread : Settings validation: Homepage file exists.

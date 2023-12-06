@@ -37,7 +37,7 @@ def problem(problem_id):
        tags.append(tag_name)
 
     if request.method == "GET":
-        return render_template('problem/problem.html', data=data[0], username=session['username'], tags=tags)
+        return render_template('problem/problem.html', data=data[0], username=session['username'], tags=sorted(tags))
 
     # Reached via POST
     ans = request.form.get("answer")

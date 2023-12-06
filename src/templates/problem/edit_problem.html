@@ -90,7 +90,9 @@
         </div>
         <ul id="taglist" class="list-group">
             {% for tag in tags %}
-                <li class="list-group-item d-flex justify-content-between align-items-center" id="tag-{{ loop.index }}">
+                <li class="list-group-item d-flex justify-content-between align-items-center" id="tag-{{ loop.index }}"
+                    onmouseover="this.style.backgroundColor='#f8f9fa'"
+      	            onmouseout="this.style.backgroundColor='transparent'">
                     {{ tag }}
                     <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand" id="tag-{{ loop.index }}-del">
                 </li>
@@ -227,6 +229,13 @@
             document.querySelector("#tag-form").appendChild(tag_input);
         });
     }
+
+    input.addEventListener("keydown", function (event) {
+        if (event.keyCode === 13) {
+            event.preventDefault();
+            button.click();
+        }
+    });
 
     button.addEventListener("click", function() {
         var userInput = input.value.trim().toLowerCase();

@@ -15,9 +15,24 @@
                 aria-label="Close"></button>
 </div>
 {% endif %}
-<div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div>
-<div id="category-selector-container" style="display: inline-block;">
-    <label for="category-selector">Filter by Category</label>
+<div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div> <br>
+<div class="dropdown" id="category-selector">
+    <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown" style="background-color: #741F22;"><b>Filter by Category</b><span class="caret"></span></button>
+    <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu" style="max-height: 250px; overflow-y: scroll; position: absolute; margin-left: 20px;">
+        <a class="dropdown-item" id="filter-none"><option>All</option></a>
+        <li><div class="dropdown-divider" style="margin-bottom: 8px; margin-left: 2px;"><div></li>
+        {% for category in categories %}
+            {% if selected == category['category'] %}
+                <a title="You are currently filtering this category." class="dropdown-item"><option disabled style="background-color: lightgray; cursor: not-allowed;">{{ category['category'] }}</option></a>
+            {% else %}
+                <a class="dropdown-item category-select"><option>{{ category['category'] }}</option></a>
+            {% endif %}
+        {% endfor %}
+
+    </ul>
+</div>
+<div id="category-selector" style="position: absolute;">
+    <label for="category-selector"><b>Filter by Category:</b></label>
     <select class="form-control form-select"
             id="category-selector"
             onchange="selectCategory(this.value)">
@@ -31,11 +46,10 @@
             {% endif %}
         {% endfor %}
     </select>
-</div>
-<span style="margin-left: 30px"><b>Filter by tags coming soon!</b></span>
-<div style="overflow-x: auto;">
+</div> <br><br>
+<div style="overflow-x: auto; display: inline-block; margin-top: 30px;">
     <table class="table table-hover table-full-width">
-        <thead class="table-dark">
+        <thead class="table-dark" style="position: sticky; top: 0;">
             <tr>
                 <th scope="col" style="width: 9%;">Status</th>
                 <th scope="col" style="width: 34%;">Name</th>
@@ -65,7 +79,7 @@
                 <td>
                     {% if row["tags"] %}
                         {% for tag in row["tags"] %}
-                            <span class="badge bg-primary rounded-pill" style="padding: 6px; text-align: center;">{{ tag }}</span>
+                            <span class="badge bg-primary rounded-pill" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</span>
                         {% endfor %}
 		    {% else %}
                         <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
@@ -89,6 +103,7 @@
     </table>
 </div>
 <script>
+    
     document.getElementById("category-selector").addEventListener("change", function() {
         let value = this.value;
         let kvp = document.location.search.substr(1).split('&');
@@ -115,5 +130,30 @@
         }
         document.location.search = kvp.join('&');
     });
+
+    document.querySelectorAll('.category-select').forEach(function(item) {
+        const categoryValue = encodeURIComponent(item.textContent.trim());
+        const url = new URL(document.location.href);
+    
+        if (url.searchParams.has('category')) {
+            url.searchParams.set('category', categoryValue);
+        } else {
+            if (url.search) {
+                url.search += '&category=' + categoryValue;
+            } else {
+                url.search = '?category=' + categoryValue;
+            }
+        }
+        item.href = decodeURIComponent(url.toString());
+    });
+
+    const url = new URL(document.location.href);
+
+    // Remove the 'category' parameter
+    url.searchParams.delete('category');
+    
+    // Set the href attribute of the element with id "filter-none" to the updated URL
+    document.querySelector("#filter-none").href = url.toString();
+
 </script>
 {% endblock %}

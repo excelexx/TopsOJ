@@ -192,6 +192,52 @@
   z-index: 1;
 }
 
+        .check-container {
+            display: block;
+            position: relative;
+            padding-left: 33px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 25px;
+            width: 25px;
+            background-color: #eee;
+            border: 1px solid #ccc;
+        }
+
+        .check-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .check-container input:checked + .checkmark:after {
+            display: block;
+        }
+
+        .check-container .checkmark:after {
+            left: 10px;
+            top: 5px;
+            width: 5px;
+            height: 10px;
+            border: solid #000;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg);
+        }
+
+
+
 /****************** MISC DISPLAY FIXES ***********************/
 .font-mono {
     font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", "Ubuntu Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace;

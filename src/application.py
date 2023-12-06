@@ -677,6 +677,8 @@ def problems():
     category = request.args.get("category")
     if not category:
         category = None
+    
+    write_file("test.txt", f"Page: {str(page)}\nCategory: {str(category)}")
 
     solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
                              uid=session["user_id"])
@@ -708,8 +710,6 @@ def problems():
             tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
             row['tags'].append(tag_name)
         row['tags'].sort()
-
-    write_file("test.txt", str(data))
 
     categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0")
     categories.sort(key=lambda x: x['category'])
