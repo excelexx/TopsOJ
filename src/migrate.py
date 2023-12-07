@@ -171,7 +171,7 @@ db.execute("ALTER TABLE problem_tags_tmp RENAME to problem_tags")
 db.execute(
     ("CREATE TABLE 'submissions_tmp' ("
      "    'id' integer PRIMARY KEY NOT NULL,"
-     "    'date' datetime NOT NULL,"
+     "    'date' datetime NOT NULL DEFAULT(datetime('now')),"
      "    'user_id' integer NOT NULL,"
      "    'problem_id' varchar(32) NOT NULL,"
      "    'contest_id' varchar(32),"
