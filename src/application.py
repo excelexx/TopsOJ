@@ -677,8 +677,6 @@ def problems():
     category = request.args.get("category")
     if not category:
         category = None
-    
-    write_file("test.txt", f"Page: {str(page)}\nCategory: {str(category)}")
 
     solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
                              uid=session["user_id"])

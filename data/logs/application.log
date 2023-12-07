@@ -4800,3 +4800,302 @@ ValueError: datatype mismatch
 2023-12-06 02:34:46,565 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-12-06 02:34:46,792 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-12-06 02:34:46,796 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-06 02:45:16 +0000] [42922] [INFO] Worker exiting (pid: 42922)
+[2023-12-06 02:45:16 +0000] [42923] [INFO] Worker exiting (pid: 42923)
+[2023-12-06 02:45:16 +0000] [42921] [INFO] Worker exiting (pid: 42921)
+[2023-12-06 02:45:16 +0000] [42915] [INFO] Handling signal: term
+[2023-12-06 02:45:17 +0000] [42915] [ERROR] Worker (pid:42923) was sent SIGTERM!
+[2023-12-06 02:45:17 +0000] [42915] [ERROR] Worker (pid:42922) was sent SIGTERM!
+[2023-12-06 02:45:17 +0000] [42915] [ERROR] Worker (pid:42921) was sent SIGTERM!
+[2023-12-06 02:45:17 +0000] [42915] [INFO] Shutting down: Master
+[2023-12-06 02:45:17 +0000] [43486] [INFO] Starting gunicorn 21.2.0
+[2023-12-06 02:45:17 +0000] [43486] [INFO] Listening at: unix:/topsoj.sock (43486)
+[2023-12-06 02:45:17 +0000] [43486] [INFO] Using worker: sync
+[2023-12-06 02:45:17 +0000] [43491] [INFO] Booting worker with pid: 43491
+[2023-12-06 02:45:17 +0000] [43492] [INFO] Booting worker with pid: 43492
+[2023-12-06 02:45:18 +0000] [43493] [INFO] Booting worker with pid: 43493
+[2023-12-06 02:45:20 +0000] [43486] [INFO] Handling signal: term
+[2023-12-06 02:45:52 +0000] [43486] [ERROR] Worker (pid:43492) was sent SIGKILL! Perhaps out of memory?
+[2023-12-06 02:45:52 +0000] [43486] [ERROR] Worker (pid:43493) was sent SIGKILL! Perhaps out of memory?
+[2023-12-06 02:45:52 +0000] [43486] [ERROR] Worker (pid:43491) was sent SIGKILL! Perhaps out of memory?
+[2023-12-06 02:45:51 +0000] [43486] [INFO] Shutting down: Master
+[2023-12-06 02:45:53 +0000] [43610] [INFO] Starting gunicorn 21.2.0
+[2023-12-06 02:45:53 +0000] [43610] [INFO] Listening at: unix:/topsoj.sock (43610)
+[2023-12-06 02:45:53 +0000] [43610] [INFO] Using worker: sync
+[2023-12-06 02:45:53 +0000] [43612] [INFO] Booting worker with pid: 43612
+[2023-12-06 02:45:53 +0000] [43614] [INFO] Booting worker with pid: 43614
+[2023-12-06 02:45:53 +0000] [43629] [INFO] Booting worker with pid: 43629
+[2023-12-06 02:46:23 +0000] [43610] [CRITICAL] WORKER TIMEOUT (pid:43614)
+[2023-12-06 02:49:57 +0000] [497] [INFO] Starting gunicorn 21.2.0
+[2023-12-06 02:49:57 +0000] [497] [INFO] Listening at: unix:/topsoj.sock (497)
+[2023-12-06 02:49:57 +0000] [497] [INFO] Using worker: sync
+[2023-12-06 02:49:57 +0000] [625] [INFO] Booting worker with pid: 625
+[2023-12-06 02:49:57 +0000] [629] [INFO] Booting worker with pid: 629
+[2023-12-06 02:49:57 +0000] [630] [INFO] Booting worker with pid: 630
+2023-12-06 02:50:04,929 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 02:50:04,931 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 02:50:05,196 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 02:50:05,198 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-06 02:50:05,337 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-06 02:50:05,338 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [misc] [INFO] [2023-12-06 03:15:22,882] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2023-12-06 03:39:17,045] User #76 (lw202277) logged in on IP 149.57.28.79
+[TOPSOJ] [auth] [INFO] [2023-12-06 03:43:46,227] User #94 (james) logged in on IP 198.91.163.213
+[TOPSOJ] [auth] [INFO] [2023-12-06 03:47:16,062] User lucas (lucas2020ca@gmail.com) has initiated a registration request on IP 198.91.163.213
+[TOPSOJ] [auth] [INFO] [2023-12-06 03:47:53,768] User #237 (lucas) has successfully registered on IP 198.91.163.213
+[TOPSOJ] [auth] [INFO] [2023-12-06 03:48:10,187] User #237 (lucas) logged in on IP 198.91.163.213
+[TOPSOJ] [auth] [INFO] [2023-12-06 04:11:07,426] User #231 (vsarca) logged in on IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-06 06:40:50,872] User #3 (jdabtieu) logged in on IP 65.112.8.18
+[TOPSOJ] [contest] [INFO] [2023-12-06 06:41:17,360] User #3 hidden from contest gutstest by user #3 (jdabtieu)
+[TOPSOJ] [auth] [INFO] [2023-12-06 11:01:00,589] User mhrisham (mhrisham@gmail.com) has initiated a registration request on IP 104.28.240.86
+[TOPSOJ] [auth] [INFO] [2023-12-06 11:01:37,519] User #238 (mhrisham) has successfully registered on IP 104.28.240.86
+[TOPSOJ] [auth] [INFO] [2023-12-06 11:01:43,767] User #238 (mhrisham) logged in on IP 104.28.240.86
+[TOPSOJ] [problem] [INFO] [2023-12-06 14:11:55,668] User #1 (admin) published potd_0015
+[TOPSOJ] [problem] [INFO] [2023-12-06 14:13:32,410] User #1 (admin) updated problem potd_0015
+[TOPSOJ] [problem] [INFO] [2023-12-06 14:14:13,827] User #1 (admin) created problem potd_0016
+[TOPSOJ] [auth] [INFO] [2023-12-06 14:14:30,795] User #204 (BBBBBBBBBB) logged in on IP 104.28.133.19
+[TOPSOJ] [auth] [INFO] [2023-12-06 14:14:55,286] User #21 (excelex) logged in on IP 104.28.133.19
+2023-12-06 14:15:04,995 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 675, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Last'
+[TOPSOJ] [problem] [INFO] [2023-12-06 14:16:52,581] User #1 (admin) created problem potd_0017
+[TOPSOJ] [problem] [INFO] [2023-12-06 14:26:22,564] User #1 (admin) updated problem 23_aime_I_p12
+[TOPSOJ] [auth] [INFO] [2023-12-06 14:30:55,663] User #2 (fireheartjerry) logged in on IP 102.129.255.75
+[TOPSOJ] [auth] [INFO] [2023-12-06 14:36:34,505] User #159 (jdabtieu-test) logged in on IP 65.112.8.31
+[TOPSOJ] [auth] [INFO] [2023-12-06 14:42:59,130] User #230 (SamuelLan) logged in on IP 99.209.41.22
+[TOPSOJ] [auth] [INFO] [2023-12-06 15:23:36,445] User #149 (lolxdlmao) logged in on IP 205.167.54.235
+[TOPSOJ] [auth] [INFO] [2023-12-06 15:26:28,563] User #123 (sko) logged in on IP 205.167.54.235
+[TOPSOJ] [auth] [INFO] [2023-12-06 15:27:22,629] User #3 (jdabtieu) logged in on IP 65.112.8.18
+[TOPSOJ] [api] [INFO] [2023-12-06 15:30:34,448] User #3 (jdabtieu) generated a new API key
+[TOPSOJ] [auth] [INFO] [2023-12-06 15:32:19,222] User ListOfLosers (dylan.x4.com@gmail.com) has initiated a registration request on IP 205.167.54.235
+[TOPSOJ] [auth] [INFO] [2023-12-06 15:33:01,880] User #239 (ListOfLosers) has successfully registered on IP 205.167.54.235
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:07:30,434] User #124 (hxian) logged in on IP 142.150.32.34
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:16:56,417] User #161 (IsaacLuo) logged in on IP 142.150.32.21
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:33:19,186] User #10 (Greb) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:35:30,392] User goofygoober (benjaminhrw@gmail.com) has initiated a registration request on IP 142.150.32.34
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:36:21,461] User #240 (goofygoober) initiated a password reset from IP 142.150.32.34
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:36:38,988] User #240 (goofygoober) has successfully registered on IP 142.150.32.34
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:36:46,358] User #240 (goofygoober) has successfully registered on IP 96.63.131.5
+2023-12-06 16:36:50,478 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:36:57,351] User #240 (goofygoober) logged in on IP 142.150.32.34
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:38:08,948] User #21 (excelex) logged in on IP 184.151.190.141
+[TOPSOJ] [auth] [INFO] [2023-12-06 16:53:03,990] User #161 (IsaacLuo) logged in on IP 142.150.32.21
+[TOPSOJ] [auth] [INFO] [2023-12-06 17:22:37,814] User #141 (andyloo666) logged in on IP 142.150.32.34
+[TOPSOJ] [auth] [INFO] [2023-12-06 20:00:23,317] User swastikthegrootIII (swastiksharma8514@gmail.com) has initiated a registration request on IP 106.196.22.247
+[TOPSOJ] [auth] [INFO] [2023-12-06 20:06:18,992] User #241 (swastikthegrootIII) has successfully registered on IP 106.196.22.247
+[TOPSOJ] [auth] [INFO] [2023-12-06 20:06:33,051] User #241 (swastikthegrootIII) logged in on IP 106.196.22.247
+[TOPSOJ] [auth] [INFO] [2023-12-06 20:23:14,472] User #184 (vt) logged in on IP 72.138.172.118
+[TOPSOJ] [auth] [INFO] [2023-12-06 21:35:45,491] User #231 (vsarca) logged in on IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-06 22:10:52,254] User #132 (maximnogyatt) logged in on IP 99.227.211.105
+[TOPSOJ] [auth] [INFO] [2023-12-06 23:07:56,366] User #163 (dnialh) logged in on IP 24.23.248.163
+[TOPSOJ] [auth] [INFO] [2023-12-06 23:54:02,485] User #85 (Daniel) logged in on IP 64.114.34.58
+[TOPSOJ] [auth] [INFO] [2023-12-07 00:03:43,256] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-07 00:06:07,561] User Lilypad (andrew10securities@gmail.com) has initiated a registration request on IP 104.162.175.3
+[TOPSOJ] [auth] [INFO] [2023-12-07 00:06:35,311] User #242 (Lilypad) has successfully registered on IP 104.162.175.3
+[TOPSOJ] [auth] [INFO] [2023-12-07 00:06:57,614] User #242 (Lilypad) logged in on IP 104.162.175.3
+[TOPSOJ] [contest] [INFO] [2023-12-07 00:12:17,906] User #1 (admin) created contest christmas1_team
+2023-12-07 00:12:18,005 ERROR application MainThread : Exception on /contest/christmas1_team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 103, in contest
+    cid=contest_id, pid=problem_id)[0]["sub_lim"]
+                        ^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'problem_id' where it is not associated with a value
+[TOPSOJ] [contest] [INFO] [2023-12-07 00:13:44,197] User #1 (admin) updated contest christmas1_team
+2023-12-07 00:14:41,089 ERROR application MainThread : Exception on /contest/christmas1_team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 103, in contest
+    cid=contest_id, pid=problem_id)[0]["sub_lim"]
+                        ^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'problem_id' where it is not associated with a value
+[2023-12-07 00:16:28 +0000] [497] [INFO] Handling signal: term
+[2023-12-07 00:16:28 +0000] [625] [INFO] Worker exiting (pid: 625)
+[2023-12-07 00:16:28 +0000] [630] [INFO] Worker exiting (pid: 630)
+[2023-12-07 00:16:28 +0000] [629] [INFO] Worker exiting (pid: 629)
+[2023-12-07 00:16:28 +0000] [497] [ERROR] Worker (pid:630) was sent SIGTERM!
+[2023-12-07 00:16:28 +0000] [497] [ERROR] Worker (pid:625) was sent SIGTERM!
+[2023-12-07 00:16:28 +0000] [497] [ERROR] Worker (pid:629) was sent SIGTERM!
+[2023-12-07 00:16:28 +0000] [497] [INFO] Shutting down: Master
+[2023-12-07 00:16:29 +0000] [14354] [INFO] Starting gunicorn 21.2.0
+[2023-12-07 00:16:29 +0000] [14354] [INFO] Listening at: unix:/topsoj.sock (14354)
+[2023-12-07 00:16:29 +0000] [14354] [INFO] Using worker: sync
+[2023-12-07 00:16:29 +0000] [14356] [INFO] Booting worker with pid: 14356
+[2023-12-07 00:16:29 +0000] [14357] [INFO] Booting worker with pid: 14357
+[2023-12-07 00:16:29 +0000] [14358] [INFO] Booting worker with pid: 14358
+2023-12-07 00:16:32,213 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-07 00:16:32,215 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-07 00:16:32,291 ERROR application MainThread : Exception on /contest/christmas1_team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 101, in contest
+    limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such column: contest_id
+2023-12-07 00:16:32,457 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-07 00:16:32,458 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-07 00:16:32,755 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-07 00:16:32,756 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-07 00:16:36,252 ERROR application MainThread : Exception on /contest/gutstest [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 101, in contest
+    limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such column: contest_id
+[2023-12-07 00:17:27 +0000] [14354] [INFO] Handling signal: term
+[2023-12-07 00:17:27 +0000] [14356] [INFO] Worker exiting (pid: 14356)
+[2023-12-07 00:17:27 +0000] [14357] [INFO] Worker exiting (pid: 14357)
+[2023-12-07 00:17:27 +0000] [14358] [INFO] Worker exiting (pid: 14358)
+[2023-12-07 00:17:27 +0000] [14354] [ERROR] Worker (pid:14357) was sent SIGTERM!
+[2023-12-07 00:17:27 +0000] [14354] [ERROR] Worker (pid:14358) was sent SIGTERM!
+[2023-12-07 00:17:27 +0000] [14354] [ERROR] Worker (pid:14356) was sent SIGTERM!
+[2023-12-07 00:17:27 +0000] [14354] [INFO] Shutting down: Master
+[2023-12-07 00:17:27 +0000] [14372] [INFO] Starting gunicorn 21.2.0
+[2023-12-07 00:17:27 +0000] [14372] [INFO] Listening at: unix:/topsoj.sock (14372)
+[2023-12-07 00:17:27 +0000] [14372] [INFO] Using worker: sync
+[2023-12-07 00:17:27 +0000] [14373] [INFO] Booting worker with pid: 14373
+[2023-12-07 00:17:27 +0000] [14374] [INFO] Booting worker with pid: 14374
+[2023-12-07 00:17:27 +0000] [14375] [INFO] Booting worker with pid: 14375
+2023-12-07 00:17:30,577 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-07 00:17:30,580 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-07 00:17:31,051 ERROR application MainThread : Exception on /contest/christmas1_team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 101, in contest
+    limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such column: contest_id
+2023-12-07 00:17:31,062 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-07 00:17:31,062 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-07 00:17:31,405 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-07 00:17:31,406 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-07 00:17:32,933 ERROR application MainThread : Exception on /contest/christmas1_team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 101, in contest
+    limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such column: contest_id

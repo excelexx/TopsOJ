@@ -98,9 +98,9 @@ def contest(contest_id):
 
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN"])
-    limit = db.execute(("SELECT submission_limit AS sub_lim FROM contest_problems "
-                        "WHERE contest_id=:cid AND problem_id=:pid"),
-                        cid=contest_id, pid=problem_id)[0]["sub_lim"]
+    limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
+                        "WHERE contest_id=:cid"),
+                        cid=contest_id)[0]["sub_lim"]
     
     id_to_names = {row['problem_id']: row['name'] for row in data}
     submitted = {row['problem_id']: row['submitted'] for row in data}
@@ -470,15 +470,12 @@ def edit_contest_problem(contest_id, problem_id):
             if existing_problem not in required_problems:
                 db.execute("DELETE FROM contest_lock WHERE contest_id=:cid AND problem_id=:pid",
                         cid=contest_id, pid=existing_problem)
-        vals = ""
         for requirement in required_problems:
             if requirement in existing_problems:
                 continue
-            vals += requirement+"\n"
             db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) "
                     " VALUES(:cid, :pid, :rid)"),
                     cid=contest_id, pid=problem_id, rid=requirement)
-            write_file("test.txt", f"Existing: {str(existing_problems)}\nNew: {str(required_problems)}\nVals:{vals}")
 
     write_file(f'metadata/contests/{contest_id}/{problem_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.md', new_hint_md)

@@ -31,13 +31,13 @@
 
     </ul>
 </div>
-<div id="category-selector" style="position: absolute;">
+<!--<div id="category-selector" style="position: absolute;">
     <label for="category-selector"><b>Filter by Category:</b></label>
     <select class="form-control form-select"
             id="category-selector"
             onchange="selectCategory(this.value)">
         <option value="">All</option>
-        <option disabled>----------</option>
+        <option disabled>disabledoption>
         {% for category in categories %}
             {% if selected == category['category'] %}
                 <option selected>{{ category['category'] }}</option>
@@ -46,8 +46,8 @@
             {% endif %}
         {% endfor %}
     </select>
-</div> <br><br>
-<div style="overflow-x: auto; display: inline-block; margin-top: 30px;">
+</div> <br><br>-->
+<div style="overflow-x: auto; display: inline-block; margin-top: 15px;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark" style="position: sticky; top: 0;">
             <tr>
@@ -143,6 +143,8 @@
             } else {
                 url.search = '?category=' + categoryValue;
             }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.set('page', 1);
         }
         item.href = decodeURIComponent(url.toString());
     });
