@@ -124,6 +124,14 @@
     var button = document.querySelector("#enter");
     var input = document.querySelector("#userinput");
     var tags = document.querySelector("#taglist");
+
+    input.addEventListener("keydown", function (event) {
+        if (event.keyCode === 13) {
+            event.preventDefault();
+            button.click();
+        }
+    });
+
     
     button.addEventListener("click", function() {
         var userInput = input.value.trim().toLowerCase();

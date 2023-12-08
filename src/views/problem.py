@@ -129,7 +129,7 @@ def editproblem(problem_id):
         return render_template("problem/problem_noexist.html"), 404
 
     if request.method == "GET":
-        return render_template('problem/edit_problem.html', data=data[0], tags=tag_names)
+        return render_template('problem/edit_problem.html', data=data[0], tags=sorted(tag_names))
 
     # Reached via POST
 

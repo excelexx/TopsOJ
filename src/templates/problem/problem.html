@@ -26,13 +26,12 @@
 <div class="flex">
     <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
         <div id="problem-description"></div>
-        <hr> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f" style="color: green;">Discord server</a></b>
         <div id="hint-container">
             <btn class="btn btn-secondary fw-bold" id="togglehint">
                 Show/Hide Hints
             </btn>
             <div id="hint" class="card hidden"></div>
-        </div> <br><br>
+        </div> <br>
         <span><b>Problem Tags:</b></span>
         {% if tags %}
             {% for tag in tags %}
@@ -41,6 +40,10 @@
 	{% else %}
             <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center; margin-left: 3px; margin-bottom: 5px;">No tags</span>
         {% endif %}
+        <hr>
+        Want to contribute problems and receive full credit? Click <a href="https://forms.gle/c1BXUn197i4wtrCy9"><b>here</b></a> to add your problem!
+        <br> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f">Discord server</a></b>
+
 
     </div>
     <div style="flex: 1; padding: 4px;">

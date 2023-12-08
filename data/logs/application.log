@@ -5099,3 +5099,186 @@ Traceback (most recent call last):
   File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
     raise e
 RuntimeError: no such column: contest_id
+[2023-12-07 00:20:16 +0000] [14372] [INFO] Handling signal: term
+[2023-12-07 00:20:16 +0000] [14374] [INFO] Worker exiting (pid: 14374)
+[2023-12-07 00:20:16 +0000] [14375] [INFO] Worker exiting (pid: 14375)
+[2023-12-07 00:20:16 +0000] [14373] [INFO] Worker exiting (pid: 14373)
+[2023-12-07 00:20:18 +0000] [14372] [INFO] Shutting down: Master
+[2023-12-07 00:20:19 +0000] [15054] [INFO] Starting gunicorn 21.2.0
+[2023-12-07 00:20:19 +0000] [15054] [INFO] Listening at: unix:/topsoj.sock (15054)
+[2023-12-07 00:20:19 +0000] [15054] [INFO] Using worker: sync
+[2023-12-07 00:20:19 +0000] [15062] [INFO] Booting worker with pid: 15062
+[2023-12-07 00:20:19 +0000] [15063] [INFO] Booting worker with pid: 15063
+[2023-12-07 00:20:19 +0000] [15064] [INFO] Booting worker with pid: 15064
+2023-12-07 00:20:25,961 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-07 00:20:25,962 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-07 00:20:26,078 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-07 00:20:26,079 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-07 00:20:26,282 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-07 00:20:26,282 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2023-12-07 00:22:35,605] User #1 (admin) published potd_0017
+[TOPSOJ] [contest] [INFO] [2023-12-07 00:25:03,970] User #1 (admin) created contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:02:56,627] User #1 (admin) created contest christmas1_guts
+[TOPSOJ] [auth] [INFO] [2023-12-07 01:03:37,009] User Goodwater (seonho.choi08@gmail.com) has initiated a registration request on IP 70.226.102.0
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:03:49,770] User #1 (admin) updated contest christmas1_team
+[TOPSOJ] [auth] [INFO] [2023-12-07 01:03:53,902] User #243 (Goodwater) has successfully registered on IP 70.226.102.0
+[TOPSOJ] [auth] [INFO] [2023-12-07 01:03:55,933] User #243 (Goodwater) logged in on IP 70.226.102.0
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:03:59,110] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:04:08,212] User #1 (admin) updated contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:07:14,424] User #1 (admin) updated contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:07:26,526] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:07:44,664] User #1 (admin) updated contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:08:12,571] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:08:27,390] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2023-12-07 01:08:36,293] User #1 (admin) updated contest christmas1_team
+2023-12-07 01:27:24,498 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2023-12-07 02:22:48,243] User #161 (IsaacLuo) logged in on IP 74.12.1.129
+[TOPSOJ] [auth] [INFO] [2023-12-07 03:18:38,315] User #141 (andyloo666) logged in on IP 99.228.66.116
+[TOPSOJ] [problem] [INFO] [2023-12-07 03:56:23,110] User #1 (admin) updated problem alg1
+[TOPSOJ] [problem] [INFO] [2023-12-07 03:56:40,187] User #1 (admin) updated problem potd_0009
+[TOPSOJ] [problem] [INFO] [2023-12-07 03:57:56,243] User #1 (admin) updated problem potd_0013
+[TOPSOJ] [problem] [INFO] [2023-12-07 03:58:08,946] User #1 (admin) updated problem geo1
+[TOPSOJ] [problem] [INFO] [2023-12-07 03:58:20,013] User #1 (admin) updated problem nt1
+[TOPSOJ] [problem] [INFO] [2023-12-07 04:01:19,846] User #1 (admin) updated problem potd_0003
+[TOPSOJ] [problem] [INFO] [2023-12-07 04:01:49,068] User #1 (admin) updated problem potd_0007
+[TOPSOJ] [problem] [INFO] [2023-12-07 04:02:43,718] User #1 (admin) updated problem munch1
+[TOPSOJ] [problem] [INFO] [2023-12-07 04:02:59,358] User #1 (admin) updated problem munch3
+[TOPSOJ] [problem] [INFO] [2023-12-07 04:03:06,090] User #1 (admin) updated problem munch4
+[TOPSOJ] [problem] [INFO] [2023-12-07 04:03:55,825] User #1 (admin) updated problem potd_0005
+[TOPSOJ] [problem] [INFO] [2023-12-07 04:04:01,224] User #1 (admin) updated problem potd_0004
+[TOPSOJ] [auth] [INFO] [2023-12-07 05:07:03,647] User andrewl746 (andrewli746@gmail.com) has initiated a registration request on IP 204.197.183.184
+[TOPSOJ] [auth] [INFO] [2023-12-07 05:07:36,769] User #244 (andrewl746) has successfully registered on IP 204.197.183.184
+[TOPSOJ] [auth] [INFO] [2023-12-07 05:07:38,284] User #244 (andrewl746) has successfully registered on IP 209.226.57.199
+[TOPSOJ] [auth] [INFO] [2023-12-07 05:07:40,647] User #244 (andrewl746) logged in on IP 204.197.183.184
+[TOPSOJ] [auth] [INFO] [2023-12-07 05:07:51,798] User #244 (andrewl746) logged in on IP 204.197.183.184
+[TOPSOJ] [auth] [INFO] [2023-12-07 13:56:23,897] User #230 (SamuelLan) logged in on IP 99.209.41.22
+[TOPSOJ] [auth] [INFO] [2023-12-07 14:32:11,228] User #82 (Spike) logged in on IP 216.13.80.3
+2023-12-07 14:32:11,325 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2023-12-07 15:34:42,636 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-12-07 15:34:46,993 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2023-12-07 15:59:04,229] User #151 (ahmeskeyoo) logged in on IP 142.150.32.34
+[TOPSOJ] [auth] [INFO] [2023-12-07 19:08:00,626] User #57 (alanwang981) logged in on IP 38.15.85.164
+[TOPSOJ] [auth] [INFO] [2023-12-07 19:54:26,953] User #19 (Munch) logged in on IP 76.9.209.70
+[TOPSOJ] [problem] [INFO] [2023-12-07 19:55:48,649] User #19 (Munch) updated problem munch4
+[TOPSOJ] [auth] [INFO] [2023-12-07 23:17:41,302] User #231 (vsarca) logged in on IP 66.23.6.239
+[TOPSOJ] [problem] [INFO] [2023-12-07 23:51:38,221] User #19 (Munch) updated problem munch4
+[TOPSOJ] [auth] [INFO] [2023-12-08 00:02:07,749] User #45 (XTL) logged in on IP 99.225.156.157
+2023-12-08 00:19:15,793 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.195.82.87
+[TOPSOJ] [auth] [INFO] [2023-12-08 00:19:24,887] User #163 (dnialh) logged in on IP 174.195.82.87
+2023-12-08 01:29:52,576 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.228.18.254
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:30:01,487] User #228 (Salamander) logged in on IP 99.228.18.254
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:31:25,897] User #229 (Issac) logged in on IP 99.229.67.222
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:35:06,359] User emilyychn_ (emilychen9168@gmail.com) has initiated a registration request on IP 70.50.213.237
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:35:17,537] User #245 (emilyychn_) has successfully registered on IP 70.50.213.237
+2023-12-08 01:41:17,484 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.228.18.254
+2023-12-08 01:41:26,047 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.228.18.254
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:41:30,225] User #228 (Salamander) logged in on IP 99.228.18.254
+2023-12-08 01:55:11,038 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:55:23,546] User #228 (Salamander) logged in on IP 99.228.18.254
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:56:22,313] User #228 (Salamander) logged in on IP 99.228.18.254
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:59:07,420] User #228 (Salamander) logged in on IP 99.228.18.254
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:59:09,411] User #230 (SamuelLan) logged in on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-08 01:59:57,424] User #228 (Salamander) logged in on IP 99.228.18.254
+2023-12-08 02:03:11,078 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2023-12-08 02:03:14,936 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:03:31,572] User #230 (SamuelLan) logged in on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:06:19,670] User #228 (Salamander) logged in on IP 99.228.18.254
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:06:22,136] User #230 (SamuelLan) logged in on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:07:38,051] User #228 (Salamander) logged in on IP 99.228.18.254
+2023-12-08 02:07:59,719 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2023-12-08 02:08:02,107 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:08:20,866] User #230 (SamuelLan) logged in on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:09:31,603] User #230 (SamuelLan) logged in on IP 99.211.199.37
+2023-12-08 02:11:46,489 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:12:26,054] User #116 (JacobLu) logged in on IP 142.114.90.160
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:13:55,012] User #230 (SamuelLan) logged in on IP 99.211.199.37
+2023-12-08 02:14:07,870 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:14:12,730] User #228 (Salamander) logged in on IP 99.228.18.254
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:14:15,331] User #230 (SamuelLan) logged in on IP 99.211.199.37
+[TOPSOJ] [auth] [INFO] [2023-12-08 02:14:52,615] User #228 (Salamander) logged in on IP 99.228.18.254
+2023-12-08 02:24:28,051 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2023-12-08 04:36:08,340] User #225 (_blobheart_) logged in on IP 73.229.69.106
+2023-12-08 04:36:08,399 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2023-12-08 04:51:42,742] User NotPoggo (ericcomputers2021@gmail.com) has initiated a registration request on IP 184.147.75.57
+[TOPSOJ] [auth] [INFO] [2023-12-08 04:51:52,188] User #246 (NotPoggo) has successfully registered on IP 184.147.75.57
+[TOPSOJ] [auth] [INFO] [2023-12-08 04:51:59,043] User #246 (NotPoggo) has successfully registered on IP 216.46.132.38
+[TOPSOJ] [auth] [INFO] [2023-12-08 04:52:06,199] User #246 (NotPoggo) logged in on IP 184.147.75.57
+2023-12-08 14:59:19,950 ERROR application MainThread : Exception on /problems/create [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 163, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 742, in create_problem
+    taglist = json.loads(request.form.getlist("taglist[]")[0])
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+[TOPSOJ] [problem] [INFO] [2023-12-08 15:00:03,489] User #1 (admin) created problem potd_0018
+[TOPSOJ] [problem] [INFO] [2023-12-08 15:19:45,529] User #1 (admin) updated problem potd_0018
+[TOPSOJ] [problem] [INFO] [2023-12-08 15:21:02,849] User #1 (admin) created problem potd_0019
+[TOPSOJ] [problem] [INFO] [2023-12-08 15:21:18,398] User #1 (admin) published potd_0018
+[2023-12-08 15:25:50 +0000] [15063] [INFO] Worker exiting (pid: 15063)
+[2023-12-08 15:25:50 +0000] [15064] [INFO] Worker exiting (pid: 15064)
+[2023-12-08 15:25:50 +0000] [15062] [INFO] Worker exiting (pid: 15062)
+[2023-12-08 15:25:50 +0000] [15054] [INFO] Handling signal: term
+[2023-12-08 15:25:50 +0000] [15054] [ERROR] Worker (pid:15063) was sent SIGTERM!
+[2023-12-08 15:25:50 +0000] [15054] [ERROR] Worker (pid:15064) was sent SIGTERM!
+[2023-12-08 15:25:50 +0000] [15054] [ERROR] Worker (pid:15062) was sent SIGTERM!
+[2023-12-08 15:25:50 +0000] [15054] [INFO] Shutting down: Master
+[2023-12-08 15:25:51 +0000] [40464] [INFO] Starting gunicorn 21.2.0
+[2023-12-08 15:25:51 +0000] [40464] [INFO] Listening at: unix:/topsoj.sock (40464)
+[2023-12-08 15:25:51 +0000] [40464] [INFO] Using worker: sync
+[2023-12-08 15:25:51 +0000] [40467] [INFO] Booting worker with pid: 40467
+[2023-12-08 15:25:51 +0000] [40468] [INFO] Booting worker with pid: 40468
+[2023-12-08 15:25:51 +0000] [40469] [INFO] Booting worker with pid: 40469
+2023-12-08 15:25:55,671 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-08 15:25:55,672 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-08 15:25:55,878 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-08 15:25:55,878 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-08 15:25:57,640 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-08 15:25:57,643 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-08 17:21:56,417] User #57 (alanwang981) logged in on IP 149.57.28.218
+[TOPSOJ] [problem] [INFO] [2023-12-08 17:45:37,827] User #1 (admin) updated problem potd_0019
+[TOPSOJ] [contest] [INFO] [2023-12-08 17:50:01,225] User #1 (admin) added problem basic to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-08 17:50:54,223] User #1 (admin) edited problem basic in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-08 17:52:20,714] User #1 (admin) added problem s1p1 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-08 18:00:24,739] User #1 (admin) edited problem basic in contest christmas1_guts
+[2023-12-08 18:03:46 +0000] [40464] [INFO] Handling signal: term
+[2023-12-08 18:03:46 +0000] [40467] [INFO] Worker exiting (pid: 40467)
+[2023-12-08 18:03:46 +0000] [40468] [INFO] Worker exiting (pid: 40468)
+[2023-12-08 18:03:46 +0000] [40469] [INFO] Worker exiting (pid: 40469)
+[2023-12-08 18:03:46 +0000] [40464] [ERROR] Worker (pid:40467) was sent SIGTERM!
+[2023-12-08 18:03:46 +0000] [40464] [ERROR] Worker (pid:40469) was sent SIGTERM!
+[2023-12-08 18:03:46 +0000] [40464] [ERROR] Worker (pid:40468) was sent SIGTERM!
+[2023-12-08 18:03:46 +0000] [40464] [INFO] Shutting down: Master
+[2023-12-08 18:04:19 +0000] [507] [INFO] Starting gunicorn 21.2.0
+[2023-12-08 18:04:19 +0000] [507] [INFO] Listening at: unix:/topsoj.sock (507)
+[2023-12-08 18:04:19 +0000] [507] [INFO] Using worker: sync
+[2023-12-08 18:04:19 +0000] [612] [INFO] Booting worker with pid: 612
+[2023-12-08 18:04:19 +0000] [620] [INFO] Booting worker with pid: 620
+[2023-12-08 18:04:19 +0000] [623] [INFO] Booting worker with pid: 623
+2023-12-08 18:04:23,550 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-08 18:04:23,552 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-08 18:04:23,823 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-08 18:04:23,824 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-08 18:04:26,834 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-08 18:04:26,834 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-08 19:37:02,872] User Blam (brandon.lam10000@gmail.com) has initiated a registration request on IP 38.15.85.164
+[TOPSOJ] [auth] [INFO] [2023-12-08 19:37:04,465] User JacksonYi (yiguanyu0320@gmail.com) has initiated a registration request on IP 149.57.28.80
+[TOPSOJ] [auth] [INFO] [2023-12-08 19:37:18,741] User #247 (Blam) has successfully registered on IP 38.15.85.164
+[TOPSOJ] [auth] [INFO] [2023-12-08 19:37:21,624] User #247 (Blam) logged in on IP 38.15.85.164
+[TOPSOJ] [auth] [INFO] [2023-12-08 19:38:42,530] User GrantLiang (grant.liang25@ycdsbk12.ca) has initiated a registration request on IP 38.15.85.164
+[TOPSOJ] [auth] [INFO] [2023-12-08 19:38:51,803] User #249 (GrantLiang) has successfully registered on IP 38.15.85.164
+[TOPSOJ] [auth] [INFO] [2023-12-08 19:38:57,360] User #249 (GrantLiang) logged in on IP 38.15.85.164
+[TOPSOJ] [auth] [INFO] [2023-12-08 19:58:15,510] User #231 (vsarca) logged in on IP 199.243.248.202

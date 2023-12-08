@@ -99,7 +99,7 @@ def contest(contest_id):
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN"])
     limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
-                        "WHERE contest_id=:cid"),
+                        "WHERE id=:cid"),
                         cid=contest_id)[0]["sub_lim"]
     
     id_to_names = {row['problem_id']: row['name'] for row in data}
