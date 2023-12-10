@@ -569,6 +569,18 @@ input:-webkit-autofill:active{
     background-color: #ddeeff!important;
 }
 
+.bg-ld-yellow {
+    background-color: #ffffd5!important;
+}
+
+.bg-ld-orange {
+    background-color: #ffe9be!important;
+}
+
+.bg-ld-cyan {
+    background-color: #aaffff!important;
+}
+
 .dark .bg-ld-green {
     background-color: #2f3f2f!important;
 }
