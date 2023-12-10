@@ -26,7 +26,7 @@
     {% endif %}
     {{ data["name"] }}
 </h1>
-{% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+{% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
     <div id="confirm" class="hidden">
         <form method="post" style="margin-bottom: 1rem;" action="{{ request.path }}/publish">
             <input class="btn btn-danger"
@@ -67,14 +67,14 @@
             {% if not ended %}
                 <br> <span style="color: red;"><b>Submission Limit:</b> {{ sub_lim }} </span>
             {% endif %}
-            {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+            {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                 <br> <a href="/admin/submissions?contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">All Submissions</a>
                 <br> <a href="/admin/submissions?username={{ username }}&contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">My Submissions</a>
             {% else %}
                 <br> <a href="/submissions?contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">All Submissions</a>
                 <br> <a href="/submissions?username={{ username }}&contest_id={{ request.path.split('/')[2] }}&problem_id={{ request.path.split('/')[4] }}">My Submissions</a>
             {% endif %}
-            {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+            {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", ]) %}
                 <br><a href="{{ request.path }}/edit">Edit problem</a>
                 <br><a href="{{ request.path }}/download">Download problem</a>
                 {% if data["draft"] %}

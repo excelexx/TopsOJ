@@ -31,22 +31,6 @@
 
     </ul>
 </div>
-<!--<div id="category-selector" style="position: absolute;">
-    <label for="category-selector"><b>Filter by Category:</b></label>
-    <select class="form-control form-select"
-            id="category-selector"
-            onchange="selectCategory(this.value)">
-        <option value="">All</option>
-        <option disabled>disabledoption>
-        {% for category in categories %}
-            {% if selected == category['category'] %}
-                <option selected>{{ category['category'] }}</option>
-            {% else %}
-                <option>{{ category['category'] }}</option>
-            {% endif %}
-        {% endfor %}
-    </select>
-</div> <br><br>-->
 <div style="overflow-x: auto; display: inline-block; margin-top: 15px;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark" style="position: sticky; top: 0;">
@@ -88,7 +72,7 @@
 		</td>
                 <td>{{ row["category"] }}</td>
                 <td>{{ row["point_value"] }}</td>
-                {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                     <td><a href="/admin/submissions?problem_id={{ row["id"] }}&correct=AC">
                         {{ row["sols"] }}
                     </a></td>

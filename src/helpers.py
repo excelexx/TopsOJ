@@ -19,6 +19,7 @@ USER_PERM = {
     "SUPERADMIN": 0,
     "ADMIN": 1,
     "PROBLEM_MANAGER": 2,
+    "CONTENT_MANAGER": 3
 }
 
 
@@ -76,6 +77,11 @@ def api_logged_in() -> bool:
     user = db.execute("SELECT * FROM users WHERE api=?", request.args["key"])
     return len(user) == 1
 
+def api_perm(perms) -> bool:
+    """
+    Check whether the API user matches any given permission, using API key or session
+    """
+    return check_perm(perms, api_get_perms())
 
 def api_login_required(f):
     """

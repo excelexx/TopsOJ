@@ -5282,3 +5282,462 @@ IndexError: list index out of range
 [TOPSOJ] [auth] [INFO] [2023-12-08 19:38:51,803] User #249 (GrantLiang) has successfully registered on IP 38.15.85.164
 [TOPSOJ] [auth] [INFO] [2023-12-08 19:38:57,360] User #249 (GrantLiang) logged in on IP 38.15.85.164
 [TOPSOJ] [auth] [INFO] [2023-12-08 19:58:15,510] User #231 (vsarca) logged in on IP 199.243.248.202
+[TOPSOJ] [auth] [INFO] [2023-12-08 21:10:30,000] User eric4334 (ericguo01@gmail.com) has initiated a registration request on IP 24.0.240.83
+[TOPSOJ] [auth] [INFO] [2023-12-08 21:10:40,441] User #250 (eric4334) has successfully registered on IP 24.0.240.83
+[TOPSOJ] [auth] [INFO] [2023-12-08 21:10:47,343] User #250 (eric4334) logged in on IP 24.0.240.83
+[TOPSOJ] [auth] [INFO] [2023-12-08 21:25:27,499] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+2023-12-08 21:25:31,333 ERROR application MainThread : Exception on /contest/gutstest [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    http://flask.pocoo.org/docs/1.0/patterns/viewdecorators/
+               ~~~~~~~~~~~~~~~~^~
+  File "/root/TopsOJ/src/views/contest.py", line 107, in contest
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contest.html", line 1, in top-level template code
+    {% extends "contest/layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/layout.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 85, in top-level template code
+    {% block main %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/contest.html", line 46, in block 'main'
+    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 30, in check_perm
+    """
+        
+  File "/root/TopsOJ/src/helpers.py", line 30, in <listcomp>
+    """
+        
+KeyError: 'CONTENT_MANAGER'
+2023-12-08 21:26:12,569 ERROR application MainThread : Exception on /contest/amc1 [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    http://flask.pocoo.org/docs/1.0/patterns/viewdecorators/
+               ~~~~~~~~~~~~~~~~^~
+  File "/root/TopsOJ/src/views/contest.py", line 107, in contest
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contest.html", line 1, in top-level template code
+    {% extends "contest/layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/layout.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 85, in top-level template code
+    {% block main %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/contest.html", line 46, in block 'main'
+    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 30, in check_perm
+    """
+        
+  File "/root/TopsOJ/src/helpers.py", line 30, in <listcomp>
+    """
+        
+KeyError: 'CONTENT_MANAGER'
+[TOPSOJ] [auth] [INFO] [2023-12-08 21:48:31,818] User #45 (XTL) logged in on IP 99.225.156.157
+2023-12-08 22:24:23,670 INFO CTFOJ MainThread : Incorrect login attempt from IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-08 22:24:32,697] User #231 (vsarca) logged in on IP 66.23.6.239
+[TOPSOJ] [auth] [INFO] [2023-12-08 22:41:46,901] User #45 (XTL) logged in on IP 99.225.156.157
+[TOPSOJ] [auth] [INFO] [2023-12-08 22:47:34,045] User #21 (excelex) logged in on IP 70.55.40.128
+2023-12-08 23:24:39,240 INFO CTFOJ MainThread : Incorrect login attempt from IP 167.94.196.202
+2023-12-08 23:24:52,507 INFO CTFOJ MainThread : Incorrect login attempt from IP 167.94.196.202
+[TOPSOJ] [auth] [INFO] [2023-12-08 23:26:23,083] User #28 (Andyzhou019) logged in on IP 167.94.196.202
+[TOPSOJ] [auth] [INFO] [2023-12-09 04:25:57,142] User #124 (hxian) logged in on IP 99.229.64.51
+2023-12-09 04:27:23,599 ERROR application MainThread : Exception on /contest/gutstest [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    http://flask.pocoo.org/docs/1.0/patterns/viewdecorators/
+               ~~~~~~~~~~~~~~~~^~
+  File "/root/TopsOJ/src/views/contest.py", line 107, in contest
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contest.html", line 1, in top-level template code
+    {% extends "contest/layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/layout.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 85, in top-level template code
+    {% block main %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/contest.html", line 46, in block 'main'
+    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 30, in check_perm
+    """
+        
+  File "/root/TopsOJ/src/helpers.py", line 30, in <listcomp>
+    """
+        
+KeyError: 'CONTENT_MANAGER'
+2023-12-09 04:27:28,242 ERROR application MainThread : Exception on /contest/test2 [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 134, in decorated_function
+    http://flask.pocoo.org/docs/1.0/patterns/viewdecorators/
+               ~~~~~~~~~~~~~~~~^~
+  File "/root/TopsOJ/src/views/contest.py", line 107, in contest
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contest.html", line 1, in top-level template code
+    {% extends "contest/layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/layout.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 85, in top-level template code
+    {% block main %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/contest.html", line 46, in block 'main'
+    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 30, in check_perm
+    """
+        
+  File "/root/TopsOJ/src/helpers.py", line 30, in <listcomp>
+    """
+        
+KeyError: 'CONTENT_MANAGER'
+[TOPSOJ] [auth] [INFO] [2023-12-09 12:49:48,943] User #1 (admin) logged in on IP 99.228.220.108
+2023-12-09 12:49:49,847 ERROR application MainThread : Exception on /admin/console [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 163, in decorated_function
+    @wraps(f)
+              
+  File "/root/TopsOJ/src/views/admin.py", line 19, in admin_console
+    return render_template("admin/console.html", ver="v23.11.4",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/admin/console.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 85, in top-level template code
+    {% block main %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/admin/console.html", line 9, in block 'main'
+    {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 30, in check_perm
+    """
+        
+  File "/root/TopsOJ/src/helpers.py", line 30, in <listcomp>
+    """
+        
+KeyError: 'CONTENT_MANAGER'
+2023-12-09 12:49:51,183 ERROR application MainThread : Exception on /admin/console [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 163, in decorated_function
+    @wraps(f)
+              
+  File "/root/TopsOJ/src/views/admin.py", line 19, in admin_console
+    return render_template("admin/console.html", ver="v23.11.4",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/admin/console.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 85, in top-level template code
+    {% block main %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/admin/console.html", line 9, in block 'main'
+    {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 30, in check_perm
+    """
+        
+  File "/root/TopsOJ/src/helpers.py", line 30, in <listcomp>
+    """
+        
+KeyError: 'CONTENT_MANAGER'
+[2023-12-09 12:50:20 +0000] [620] [INFO] Worker exiting (pid: 620)
+[2023-12-09 12:50:20 +0000] [623] [INFO] Worker exiting (pid: 623)
+[2023-12-09 12:50:20 +0000] [612] [INFO] Worker exiting (pid: 612)
+[2023-12-09 12:50:20 +0000] [507] [INFO] Handling signal: term
+[2023-12-09 12:50:20 +0000] [507] [ERROR] Worker (pid:623) was sent SIGTERM!
+[2023-12-09 12:50:20 +0000] [507] [ERROR] Worker (pid:620) was sent SIGTERM!
+[2023-12-09 12:50:20 +0000] [507] [ERROR] Worker (pid:612) was sent SIGTERM!
+[2023-12-09 12:50:20 +0000] [507] [INFO] Shutting down: Master
+[2023-12-09 12:50:21 +0000] [14083] [INFO] Starting gunicorn 21.2.0
+[2023-12-09 12:50:21 +0000] [14083] [INFO] Listening at: unix:/topsoj.sock (14083)
+[2023-12-09 12:50:21 +0000] [14083] [INFO] Using worker: sync
+[2023-12-09 12:50:21 +0000] [14085] [INFO] Booting worker with pid: 14085
+[2023-12-09 12:50:21 +0000] [14086] [INFO] Booting worker with pid: 14086
+[2023-12-09 12:50:21 +0000] [14087] [INFO] Booting worker with pid: 14087
+2023-12-09 12:50:24,595 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 12:50:24,597 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-09 12:50:24,798 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 12:50:24,798 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-09 12:50:25,296 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 12:50:25,297 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-09 12:50:35,769] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-09 13:23:33,385] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [problem] [INFO] [2023-12-09 13:23:40,631] User #1 (admin) published potd_0019
+[2023-12-09 15:35:48 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:14086)
+[2023-12-09 15:35:50 +0000] [14086] [INFO] Worker exiting (pid: 14086)
+[2023-12-09 15:35:51 +0000] [14083] [ERROR] Worker (pid:14086) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 15:35:51 +0000] [15670] [INFO] Booting worker with pid: 15670
+2023-12-09 15:36:07,539 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 15:36:07,589 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-09 15:43:11 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:15670)
+[2023-12-09 15:43:11 +0000] [15670] [INFO] Worker exiting (pid: 15670)
+[2023-12-09 15:43:12 +0000] [14083] [ERROR] Worker (pid:15670) exited with code 1
+[2023-12-09 15:43:12 +0000] [14083] [ERROR] Worker (pid:15670) exited with code 1.
+[2023-12-09 15:43:12 +0000] [15781] [INFO] Booting worker with pid: 15781
+2023-12-09 15:43:14,876 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 15:43:14,877 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-09 16:19:30,203] User #16 (qgek) logged in on IP 99.241.203.216
+[2023-12-09 18:26:56 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:15781)
+[2023-12-09 18:28:03 +0000] [14083] [ERROR] Worker (pid:15781) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:28:05 +0000] [17702] [INFO] Booting worker with pid: 17702
+2023-12-09 18:28:12,392 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 18:28:12,416 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-09 18:29:12,856] User #107 (yujhtheyujh) logged in on IP 45.74.67.3
+[2023-12-09 18:39:15 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:17702)
+[2023-12-09 18:42:00 +0000] [14083] [ERROR] Worker (pid:17702) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:42:01 +0000] [17759] [INFO] Booting worker with pid: 17759
+[2023-12-09 18:42:31 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:17759)
+[2023-12-09 18:42:34 +0000] [14083] [ERROR] Worker (pid:17759) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:42:34 +0000] [17879] [INFO] Booting worker with pid: 17879
+[2023-12-09 18:43:05 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:17879)
+[2023-12-09 18:43:06 +0000] [17879] [INFO] Worker exiting (pid: 17879)
+[2023-12-09 18:43:07 +0000] [14083] [ERROR] Worker (pid:17879) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:43:07 +0000] [17883] [INFO] Booting worker with pid: 17883
+[2023-12-09 18:43:39 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:17883)
+[2023-12-09 18:43:54 +0000] [14083] [ERROR] Worker (pid:17883) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:43:54 +0000] [17887] [INFO] Booting worker with pid: 17887
+[2023-12-09 18:44:25 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:17887)
+[2023-12-09 18:44:26 +0000] [17887] [INFO] Worker exiting (pid: 17887)
+[2023-12-09 18:44:27 +0000] [14083] [ERROR] Worker (pid:17887) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:44:27 +0000] [17901] [INFO] Booting worker with pid: 17901
+2023-12-09 18:44:55,739 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 18:44:55,894 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-09 18:44:58 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:17901)
+[2023-12-09 18:44:59 +0000] [17901] [INFO] Worker exiting (pid: 17901)
+[2023-12-09 18:45:00 +0000] [14083] [ERROR] Worker (pid:17901) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:45:00 +0000] [17909] [INFO] Booting worker with pid: 17909
+[2023-12-09 18:45:31 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:17909)
+[2023-12-09 18:45:35 +0000] [14083] [ERROR] Worker (pid:17909) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:45:35 +0000] [17914] [INFO] Booting worker with pid: 17914
+[2023-12-09 18:46:06 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:17914)
+[2023-12-09 18:46:10 +0000] [14083] [ERROR] Worker (pid:17914) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:46:10 +0000] [17918] [INFO] Booting worker with pid: 17918
+2023-12-09 18:46:19,859 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 18:46:19,948 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-09 18:52:41 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:14087)
+[2023-12-09 18:55:18 +0000] [14083] [ERROR] Worker (pid:14087) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:55:19 +0000] [17947] [INFO] Booting worker with pid: 17947
+[2023-12-09 18:55:49 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:17947)
+[2023-12-09 18:55:52 +0000] [14083] [ERROR] Worker (pid:17947) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:55:52 +0000] [18004] [INFO] Booting worker with pid: 18004
+[2023-12-09 18:56:23 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18004)
+[2023-12-09 18:56:27 +0000] [14083] [ERROR] Worker (pid:18004) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:56:27 +0000] [18008] [INFO] Booting worker with pid: 18008
+[2023-12-09 18:56:58 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18008)
+[2023-12-09 18:56:59 +0000] [18008] [INFO] Worker exiting (pid: 18008)
+[2023-12-09 18:57:01 +0000] [14083] [ERROR] Worker (pid:18008) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:57:02 +0000] [18011] [INFO] Booting worker with pid: 18011
+[2023-12-09 18:57:32 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18011)
+[2023-12-09 18:57:35 +0000] [14083] [ERROR] Worker (pid:18011) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:57:36 +0000] [18013] [INFO] Booting worker with pid: 18013
+[2023-12-09 18:58:07 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18013)
+[2023-12-09 18:58:09 +0000] [14083] [ERROR] Worker (pid:18013) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:58:10 +0000] [18015] [INFO] Booting worker with pid: 18015
+[2023-12-09 18:58:40 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18015)
+[2023-12-09 18:58:42 +0000] [14083] [ERROR] Worker (pid:18015) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:58:43 +0000] [18019] [INFO] Booting worker with pid: 18019
+[2023-12-09 18:59:14 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18019)
+[2023-12-09 18:59:16 +0000] [14083] [ERROR] Worker (pid:18019) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:59:16 +0000] [18020] [INFO] Booting worker with pid: 18020
+[2023-12-09 18:59:47 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18020)
+[2023-12-09 18:59:52 +0000] [14083] [ERROR] Worker (pid:18020) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 18:59:54 +0000] [18023] [INFO] Booting worker with pid: 18023
+[2023-12-09 19:00:24 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18023)
+[2023-12-09 19:00:32 +0000] [14083] [ERROR] Worker (pid:18023) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:00:34 +0000] [18028] [INFO] Booting worker with pid: 18028
+[2023-12-09 19:01:04 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18028)
+[2023-12-09 19:01:06 +0000] [14083] [ERROR] Worker (pid:18028) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:01:07 +0000] [18031] [INFO] Booting worker with pid: 18031
+[2023-12-09 19:01:37 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18031)
+[2023-12-09 19:01:40 +0000] [14083] [ERROR] Worker (pid:18031) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:01:40 +0000] [18035] [INFO] Booting worker with pid: 18035
+[2023-12-09 19:02:10 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18035)
+[2023-12-09 19:02:15 +0000] [14083] [ERROR] Worker (pid:18035) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:02:16 +0000] [18038] [INFO] Booting worker with pid: 18038
+[2023-12-09 19:02:48 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18038)
+[2023-12-09 19:02:54 +0000] [14083] [ERROR] Worker (pid:18038) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:02:55 +0000] [18041] [INFO] Booting worker with pid: 18041
+[2023-12-09 19:03:25 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18041)
+[2023-12-09 19:03:27 +0000] [14083] [ERROR] Worker (pid:18041) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:03:28 +0000] [18042] [INFO] Booting worker with pid: 18042
+[2023-12-09 19:04:00 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18042)
+[2023-12-09 19:04:03 +0000] [14083] [ERROR] Worker (pid:18042) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:04:04 +0000] [18044] [INFO] Booting worker with pid: 18044
+[2023-12-09 19:04:34 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18044)
+[2023-12-09 19:04:38 +0000] [14083] [ERROR] Worker (pid:18044) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:04:39 +0000] [18045] [INFO] Booting worker with pid: 18045
+[2023-12-09 19:05:11 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18045)
+[2023-12-09 19:05:21 +0000] [14083] [ERROR] Worker (pid:18045) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:05:24 +0000] [18048] [INFO] Booting worker with pid: 18048
+[2023-12-09 19:05:57 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18048)
+[2023-12-09 19:06:10 +0000] [14083] [ERROR] Worker (pid:18048) was sent SIGKILL! Perhaps out of memory?
+[2023-12-09 19:06:20 +0000] [18051] [INFO] Booting worker with pid: 18051
+[2023-12-09 19:06:52 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18051)
+[2023-12-09 19:06:56 +0000] [14083] [ERROR] Worker (pid:18051) was sent SIGABRT!
+[2023-12-09 19:07:01 +0000] [18053] [INFO] Booting worker with pid: 18053
+[2023-12-09 19:07:34 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18053)
+[2023-12-09 19:07:47 +0000] [14083] [ERROR] Worker (pid:18053) was sent SIGABRT!
+[2023-12-09 19:08:09 +0000] [18058] [INFO] Booting worker with pid: 18058
+[2023-12-09 19:08:39 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18058)
+[2023-12-09 19:09:25 +0000] [14083] [ERROR] Worker (pid:18058) was sent SIGABRT!
+[2023-12-09 19:11:45 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18062)
+[2023-12-09 19:12:16 +0000] [14083] [ERROR] Worker (pid:18062) was sent SIGABRT!
+[2023-12-09 19:16:20 +0000] [18069] [INFO] Booting worker with pid: 18069
+[2023-12-09 19:16:21 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:14085)
+[2023-12-09 19:16:21 +0000] [14083] [CRITICAL] WORKER TIMEOUT (pid:18069)
+[2023-12-09 19:16:21 +0000] [14083] [ERROR] Worker (pid:18069) was sent SIGABRT!
+[2023-12-09 19:16:21 +0000] [18088] [INFO] Booting worker with pid: 18088
+[2023-12-09 19:16:21 +0000] [14085] [INFO] Worker exiting (pid: 14085)
+[2023-12-09 19:16:24 +0000] [14083] [ERROR] Worker (pid:14085) exited with code 1
+[2023-12-09 19:16:24 +0000] [14083] [ERROR] Worker (pid:14085) exited with code 1.
+[2023-12-09 19:16:24 +0000] [18214] [INFO] Booting worker with pid: 18214
+2023-12-09 19:16:26,760 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 19:16:26,763 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-09 19:16:27,208 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-09 19:16:27,209 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-09 19:39:07,184] User #226 (nicholasrweng) logged in on IP 24.6.136.30
+[TOPSOJ] [auth] [INFO] [2023-12-09 19:42:51,220] User #242 (Lilypad) logged in on IP 72.69.54.197

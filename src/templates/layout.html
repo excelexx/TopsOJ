@@ -33,7 +33,7 @@
                             <li><a class="nav-link" href="/rankings" title="Go to regular rankings (unrelated to contests).">Regular Rankings</a></li>
                             <li><a class="nav-link" href="/submissions" title="Go to global submissions.">Submissions</a></li>
                             {% block contest_leaderboard %}{% endblock %}
-                            {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"]) %}
+                            {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
                                 <li><a class="nav-link" href="/team" title="View the TopsOJ Team">Our Team</a></li>
                                 <li class="spacer-link"><a class="nav-link" href="/admin/console">Admin Console</a></li>
                             {% endif %}
