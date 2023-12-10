@@ -67,7 +67,7 @@ def api_logged_in() -> bool:
     key = None
     if request.method == "GET" and "key" in request.args:
         key = request.args["key"]
-    if request.method == "POST" and "key" in request.form:
+    elif request.method == "POST" and "key" in request.form:
         key = request.form["key"]
     if key is None:
         return False
@@ -244,7 +244,6 @@ def update_dyn_score(contest_id, problem_id, update_curr_user=True):
     Updates the dynamic scoring of contest_id/problem_id, using the db object
     For details see: https://www.desmos.com/calculator/eifeir81wk
                      https://github.com/jdabtieu/CTFOJ/issues/2
-    Prereqs for using this function: user solve entry must already be in contest_solved
     """
     db.execute("BEGIN")
     if update_curr_user:

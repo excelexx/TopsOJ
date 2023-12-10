@@ -26,7 +26,7 @@ def contest(contest_id):
 
     # Ensure contest started or user is admin
     start = datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S")
-    if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
 
@@ -97,7 +97,7 @@ def contest(contest_id):
         data.append(keys)
 
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
-    scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN"])
+    scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
                         "WHERE id=:cid"),
                         cid=contest_id)[0]["sub_lim"]
@@ -246,21 +246,21 @@ def contest_problem(contest_id, problem_id):
                             "(SELECT DISTINCT required_id FROM contest_lock WHERE "
                             "contest_id=:cid_req AND problem_id=:pid)"),
                             uid=session["user_id"], cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]
-        if valid != len(requirements) and not check_perm(["ADMIN", "SUPERADMIN"]):
+        if valid != len(requirements) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
             flash('You have not solved the required problems to view this question!', 'danger')
             return redirect(f"/contest/{contest_id}")
 
     # Ensure contest started or user is admin
     check = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
     start = datetime.strptime(check[0]["start"], "%Y-%m-%d %H:%M:%S")
-    if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
 
     check = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
                         "problem_id=:pid"),
                         cid=contest_id, pid=problem_id)
-    if len(check) != 1 or (check[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN"])):
+    if len(check) != 1 or (check[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
         return render_template("contest/contest_problem_noexist.html"), 404
 
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
@@ -324,7 +324,7 @@ def contest_problem(contest_id, problem_id):
                           uid=uid, cid=contest_id, pid=problem_id)[0]["cnt"]+1
 
     # if user is not admin or limit is infinite
-    if sub_cnt > limit and (not check_perm(["ADMIN", "SUPERADMIN"]) or limit != -1):
+    if sub_cnt > limit and (not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit != -1):
         flash(f'You have reached your submission limit of {limit} for this question.', 'warning')
         return render_template("contest/contest_problem.html", data=check[0])
 
@@ -336,7 +336,7 @@ def contest_problem(contest_id, problem_id):
     # Check if answer is correct
     if ans != check[0]["flag"]:
         left = str(limit-sub_cnt)
-        if check_perm(["ADMIN", "SUPERADMIN"]) or limit == -1:
+        if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit == -1:
             left = '\u221e' # infinity symbol
         flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
         return render_template("contest/contest_problem.html", data=check[0])
@@ -359,7 +359,7 @@ def contest_problem(contest_id, problem_id):
 
     check[0]["solved"] = True
     left = str(limit-sub_cnt)
-    if check_perm(["ADMIN", "SUPERADMIN"]):
+    if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         left = '\u221e'
     flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
     return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'])
@@ -498,7 +498,7 @@ def contest_scoreboard(contest_id):
         return render_template("contest/contest_noexist.html"), 404
 
     # Ensure proper permissions
-    if not (contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN"])):
+    if not (contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
         flash('You are not allowed to view the scoreboard!', 'danger')
         return redirect(request.referrer)
 
@@ -508,7 +508,7 @@ def contest_scoreboard(contest_id):
          "hidden=0 ORDER BY points DESC, lastAC ASC"),
         cid=contest_id)
 
-    if check_perm(["ADMIN", "SUPERADMIN"]):
+    if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         hidden = db.execute(
             ("SELECT user_id, points, lastAC, username FROM contest_users "
              "JOIN users on user_id=users.id WHERE contest_users.contest_id=:cid AND "
