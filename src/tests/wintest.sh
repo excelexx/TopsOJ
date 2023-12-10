@@ -26,11 +26,11 @@ echo 'Checking out working directory into /tmp/CTFOJ...Done!'
 # Generate secret key (otherwise application.py will throw an error)
 cd /tmp/CTFOJ
 rm -rf logs dl metadata backups secret_key.txt database.db settings.py database.db.bak
-python daily_tasks.py
+python3 daily_tasks.py
 
 # Run tests
 echo 'Running tests...'
-python -m pytest -v
+python3 -m pytest -v
 echo 'Running tests...Done!'
 
 # Cleanup

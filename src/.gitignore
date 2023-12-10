@@ -31,7 +31,7 @@
 # Coverage reports
 .coverage
 coverage.xml
-w
+database_test.db
 # Testing artifacts
 #/database_test.db
 #/database_test.db-journal
