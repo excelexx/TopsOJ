@@ -47,7 +47,7 @@ if [[ $(which nano | wc -c) -eq 0 ]]; then
 fi
 
 # Create virtualenv to isolate dependencies
-"$PYTH" -m venv .
+python -m venv .
 if [[ $? != 0 ]]; then
     echo "venv creation failed. Make sure you have Python 3 and the virtualenv package installed."
     echo "**STOPPING**"
@@ -67,21 +67,116 @@ touch "$DATA_DIR/database.db"
 ln -s "$DATA_DIR/database.db" database.db
 echo "Creating database..."
 sqlite3 database.db << EOF
-CREATE TABLE 'users' ('id' integer PRIMARY KEY NOT NULL, 'username' varchar(20) NOT NULL, 'password' varchar(64) NOT NULL, 'email' varchar(128), 'join_date' datetime NOT NULL DEFAULT (0), 'banned' boolean NOT NULL DEFAULT (0), 'verified' boolean NOT NULL DEFAULT (0), 'twofa' boolean NOT NULL DEFAULT (0), 'api' varchar(36), 'total_points' integer NOT NULL DEFAULT(0), 'contests_completed' integer NOT NULL DEFAULT(0), 'problems_solved' integer NOT NULL DEFAULT(0));
-CREATE TABLE 'submissions' ('sub_id' integer PRIMARY KEY NOT NULL, 'date' datetime NOT NULL,'user_id' integer NOT NULL,'problem_id' varchar(32) NOT NULL,'contest_id' varchar(32), 'correct' boolean NOT NULL, 'submitted' text NOT NULL DEFAULT(''));
-CREATE TABLE 'problems' ('id' varchar(64) NOT NULL, 'name' varchar(256) NOT NULL, 'point_value' integer NOT NULL DEFAULT (0), 'category' varchar(64), 'flag' varchar(256) NOT NULL, 'draft' boolean NOT NULL DEFAULT(0), 'flag_hint' varchar(256) NOT NULL DEFAULT(''), 'instanced' boolean NOT NULL DEFAULT(0));
-CREATE TABLE 'contests' ('id' varchar(32) NOT NULL, 'name' varchar(256) NOT NULL, 'start' datetime NOT NULL, 'end' datetime NOT NULL, 'scoreboard_visible' boolean NOT NULL DEFAULT (1), 'scoreboard_key' varchar(36), 'standard' boolean NOT NULL DEFAULT (1), 'window_time' integer NOT NULL DEFAULT(-1), 'use_window_timer' boolean NOT NULL DEFAULT (0), 'default_submission_limit' integer NOT NULL DEFAULT(-1));
-CREATE TABLE 'announcements' ('id' integer PRIMARY KEY NOT NULL, 'name' varchar(256) NOT NULL, 'date' datetime NOT NULL);
-CREATE TABLE 'contest_users' ('contest_id' varchar(32) NOT NULL, 'user_id' integer NOT NULL, 'points' integer NOT NULL DEFAULT (0) , 'lastAC' datetime, 'hidden' integer NOT NULL DEFAULT(0), 'start_time' datetime, 'duration_seconds' integer);
-CREATE TABLE 'contest_solved' ('contest_id' varchar(32) NOT NULL, 'user_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL);
-CREATE TABLE 'contest_problems' ('contest_id' varchar(32) NOT NULL, 'problem_id' varchar(64) NOT NULL, 'name' varchar(256) NOT NULL, 'point_value' integer NOT NULL DEFAULT(0), 'category' varchar(64), 'flag' varchar(256) NOT NULL, 'draft' boolean NOT NULL DEFAULT(0), 'score_min' integer NOT NULL DEFAULT(0), 'score_max' integer NOT NULL DEFAULT(0), 'score_users' integer NOT NULL DEFAULT(-1), 'flag_hint' varchar(256) NOT NULL DEFAULT(''), 'instanced' boolean NOT NULL DEFAULT(0), 'submission_limit' integer NOT NULL DEFAULT(-1));
-CREATE TABLE 'problem_solved' ('user_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL);
+CREATE TABLE 'users' (
+    'id' integer PRIMARY KEY NOT NULL,
+    'username' varchar(20) NOT NULL UNIQUE,
+    'password' varchar(64) NOT NULL,
+    'email' varchar(128) UNIQUE,
+    'join_date' datetime NOT NULL DEFAULT(0),
+    'banned' boolean NOT NULL DEFAULT(0),
+    'verified' boolean NOT NULL DEFAULT(0),
+    'twofa' boolean NOT NULL DEFAULT(0),
+    'api' varchar(36) UNIQUE,
+    'total_points' integer NOT NULL DEFAULT(0),
+    'contests_completed' integer NOT NULL DEFAULT(0),
+    'problems_solved' integer NOT NULL DEFAULT(0)
+);
+CREATE TABLE 'user_perms' (
+    'user_id' integer NOT NULL,
+    'perm_id' integer NOT NULL,
+    UNIQUE(perm_id, user_id) ON CONFLICT IGNORE
+);
+CREATE TABLE 'tags' (
+    'id' integer PRIMARY KEY NOT NULL,
+    'name' varchar(256) NOT NULL UNIQUE
+);
+CREATE TABLE 'problem_tags' (
+    'id' integer PRIMARY KEY NOT NULL,
+    'tag_id' integer KEY NOT NULL,
+    'problem_id' varchar(64) NOT NULL,
+    UNIQUE(tag_id, problem_id) ON CONFLICT IGNORE
+);
+CREATE TABLE 'submissions' (
+    'id' integer PRIMARY KEY NOT NULL,
+    'date' datetime NOT NULL,
+    'user_id' integer NOT NULL,
+    'problem_id' varchar(32) NOT NULL,
+    'contest_id' varchar(32),
+    'correct' boolean NOT NULL,
+    'submitted' text NOT NULL DEFAULT('')
+);
+CREATE TABLE 'problems' (
+    'id' varchar(64) NOT NULL UNIQUE,
+    'name' varchar(256) NOT NULL,
+    'point_value' integer NOT NULL DEFAULT(0),
+    'category' varchar(64),
+    'flag' varchar(256) NOT NULL,
+    'draft' boolean NOT NULL DEFAULT(0),
+    'flag_hint' varchar(256) NOT NULL DEFAULT(''),
+    'instanced' boolean NOT NULL DEFAULT(0)
+);
+CREATE TABLE 'problem_solved' (
+    'user_id' integer NOT NULL,
+    'problem_id' varchar(64) NOT NULL,
+    UNIQUE(problem_id, user_id) ON CONFLICT ABORT
+);
+CREATE TABLE 'contests' 
+    'id' varchar(32) NOT NULL UNIQUE,
+    'name' varchar(256) NOT NULL,
+    'start' datetime NOT NULL,
+    'end' datetime NOT NULL,
+    'scoreboard_visible' boolean NOT NULL DEFAULT (1),
+    'scoreboard_key' varchar(36),
+    'duration_seconds' integer,
+    'standard' boolean NOT NULL DEFAULT (1),
+    'window_time_seconds' integer NOT NULL DEFAULT(-1),
+    'use_window_timer' boolean NOT NULL DEFAULT(0),
+    'default_submission_limit' integer NOT NULL DEFAULT(-1)
+);
+CREATE TABLE 'announcements' (
+    'id' integer PRIMARY KEY NOT NULL,
+    'name' varchar(256) NOT NULL,
+    'date' datetime NOT NULL
+);
+CREATE TABLE 'contest_users' (
+    'contest_id' varchar(32) NOT NULL,
+    'user_id' integer NOT NULL,
+    'points' integer NOT NULL DEFAULT (0),
+    'lastAC' datetime,
+    'hidden' integer NOT NULL DEFAULT(0),
+    'start_time' datetime,
+    UNIQUE(contest_id, user_id) ON CONFLICT ABORT
+);
+CREATE TABLE 'contest_solved' (
+    'contest_id' varchar(32) NOT NULL,
+    'user_id' integer NOT NULL,
+    'problem_id' varchar(64) NOT NULL,
+    UNIQUE(contest_id, user_id, problem_id) ON CONFLICT ABORT
+);
+CREATE TABLE 'contest_problems' (
+    'contest_id' varchar(32) NOT NULL,
+    'problem_id' varchar(64) NOT NULL,
+    'name' varchar(256) NOT NULL,
+    'point_value' integer NOT NULL DEFAULT(0),
+    'category' varchar(64),
+    'flag' varchar(256) NOT NULL,
+    'draft' boolean NOT NULL DEFAULT(0),
+    'score_min' integer NOT NULL DEFAULT(0),
+    'score_max' integer NOT NULL DEFAULT(0),
+    'score_users' integer NOT NULL DEFAULT(-1),
+    'flag_hint' varchar(256) NOT NULL DEFAULT(''),
+    'instanced' boolean NOT NULL DEFAULT(0),
+    'submission_limit' integer NOT NULL DEFAULT(-1),
+    UNIQUE(contest_id, problem_id) ON CONFLICT ABORT
+);
+CREATE TABLE 'contest_lock' (
+    'contest_id' varchar(32) NOT NULL,
+    'problem_id' varchar(64) NOT NULL,
+    'required_id' varchar(64) NOT NULL,
+    UNIQUE(contest_id, required_id, problem_id) ON CONFLICT IGNORE
+);
 INSERT INTO 'users' VALUES(1, 'admin', 'pbkdf2:sha256:150000\$XoLKRd3I\$2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', datetime('now'), 0, 1, 0, NULL, 0, 0, 0);
-CREATE TABLE 'user_perms' ('id' integer PRIMARY KEY NOT NULL, 'user_id' integer NOT NULL, 'perm_id' integer NOT NULL);
-INSERT INTO 'user_perms' VALUES(1, 1, 0); -- helpers.py: SUPERADMIN
-CREATE TABLE 'tags' ('id' integer PRIMARY KEY NOT NULL, 'name' varchar(256) NOT NULL);
-CREATE TABLE 'problem_tags' ('id' integer PRIMARY KEY NOT NULL, 'tag_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL);
-CREATE TABLE 'contest_lock' ('id' integer PRIMARY KEY NOT NULL, 'contest_id' varchar(32) NOT NULL, 'problem_id' varchar(64) NOT NULL, 'required_id' varchar(64) NOT NULL);
+INSERT INTO 'user_perms' VALUES(1, 0); -- helpers.py: SUPERADMIN
 EOF
 mkdir -p "$DATA_DIR/logs" "$DATA_DIR/dl" "$DATA_DIR/backups" "$DATA_DIR/metadata/contests"
 mkdir -p "$DATA_DIR/metadata/problems" "$DATA_DIR/metadata/announcements"
