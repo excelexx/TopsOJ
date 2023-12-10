@@ -665,7 +665,16 @@ def create_contest():
 @app.route("/mathgym")
 @login_required
 def math_gym():
-    return render_template("gym/gym.html")
+    mcp_raw = db.execute("SELECT id FROM problems WHERE id LIKE 'potd%' ORDER BY id;")
+    all_potds = [val['id'] for val in mcp_raw]
+    return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1])
+
+@app.route("/mathgym/potdrankings")
+@login_required
+def potd_rankings():
+    user_info = db.execute("SELECT user_id FROM problem_solved WHERE problem_id LIKE 'potd%' GROUP BY user_id ORDER BY COUNT(*) DESC")
+    write_file("test.txt", str(user_info))
+    return render_template("gym/potd_rankings.html")
 
 @app.route('/problems')
 @login_required

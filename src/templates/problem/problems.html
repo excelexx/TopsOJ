@@ -4,7 +4,7 @@
 {% block active %}Practice{% endblock %}
 
 {% block main %}
-<h1>Problems</h1>
+<h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.

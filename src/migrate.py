@@ -17,7 +17,7 @@ if confirm != 'y':
     print('Aborting...')
     sys.exit()
 
-db = cs50.SQL("sqlite:///database_test.db")
+db = cs50.SQL("sqlite:///database.db")
 
 db.execute("BEGIN")
 

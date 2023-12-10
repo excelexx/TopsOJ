@@ -19,24 +19,34 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-green">
             <div class="card-body">
-                <h5 class="card-title"><b>Practice Problems</b></h5>
+                <h4 class="card-title"><b>Practice Problems</b></h5>
                 <p class="card-text">Explore thousands of practice problems in all the big contests.</p>
-                <a class="badge bg-info rounded-pill growable" href="/problems" role="button" style="margin-bottom: 10px; padding: 8px;"><b>All Problems</b></a>
+                <a class="badge bg-info rounded-pill growable" href="/problems" role="button" style="margin-bottom: 15px; padding: 8px; font-size: 15px;"><b>All Problems</b></a>
+                <details style="margin-bottom: 5px;">
+                    <summary style="margin-bottom: 5px; color: #741F22;"><b>MAA Categories</b></summary>
+                    <div id="amc-8-grouping" style="margin-bottom: 5px;">
+                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 8: </span>
+                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="problems?category=AMC%208" role="button">AMC 8</a>
+                    </div>
+                    <div id="amc-10-grouping" style="margin-bottom: 5px;">
+                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 10: </span>
+                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/problems?category=AMC%2010A" role="button" style="margin-right: 10px;">AMC 10A</a>
+                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px" href="/problems?category=AMC%2010B" role="button">AMC 10B</a>
+                    </div>
+                    <div id="amc-12-grouping" style="margin-bottom: 5px;">
+                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 12: </span>
+                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/problems?category=AMC%2012A" role="button" style="margin-right: 10px;">AMC 12A</a>
+                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/problems?category=AMC%2012B" role="button">AMC 12B</a>
+                    </div>
+                    <div id="aime-grouping">
+                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AIME: </span>
+                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/problems?category=AIME%20I" role="button" style="margin-right: 10px;">AIME I</a>
+                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/problems?category=AIME%20II" role="button">AIME II</a>
+                    </div>
+                </details>
                 <details>
-                    <summary><b>Specific Problems</b></summary><br>
-                    <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 8: </span>
-                    <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="problems?category=AMC%208" role="button">AMC 8</a> <br><br>
-                    <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 10: </span>
-                    <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/admin/users" role="button" style="margin-right: 10px;">AMC 10A</a>
-                    <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/admin/users" role="button">AMC 10B</a>
-                    <br><br>
-                    <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 12: </span>
-                    <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/admin/users" role="button" style="margin-right: 10px;">AMC 12A</a>
-                    <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/admin/users" role="button">AMC 12B</a>
-                    <br><br>
-                    <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AIME: </span>
-                    <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/admin/users" role="button" style="margin-right: 10px;">AIME I</a>
-                    <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/admin/users" role="button">AIME II</a>
+                    <summary style="margin-bottom: 5px; color: #741F22;"><b>CEMC Categories</b></summary>
+                    Coming Soon!
                 </details>
             </div>
         </div>
@@ -44,21 +54,27 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-red">
             <div class="card-body">
-                <h5 class="card-title"><b>Problem of the Day</b></h5>
+                <h4 class="card-title"><b>Problem of the Day</b></h5>
+                <p class="card-text">Solve daily problems and build up your streak!</p>
+                <a class="badge bg-info rounded-pill growable" href="/problems?category=Problem%20of%20the%20Day" role="button" style="margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>All POTD's</b></a>
+                <a class="badge bg-info rounded-pill growable" href="/problem/{{ most_recent_potd }}" role="button" style="margin-bottom: 10px; padding: 8px;"><b>Most Recent POTD</b></a> <br>
+                <a class="badge bg-primary rounded-pill growable" href="/mathgym/potdrankings" role="button" style="margin-bottom: 10px; padding: 8px; font-size: 15px;"><b>POTD Rankings</b></a>
+                <p class="card-text">The POTD's (Problem of the Day) are not meant to be extremely challenging, they will range from AMC 10 to AIME P15 level. Join our <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a> for early access to POTD's!</p>
+                <p class="card-text">There are currently <b style="color: #741F22">{{ potd_count }}</b> POTD's on TopsOJ.</p>
             </div>
         </div>
     </div>
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-purple">
             <div class="card-body">
-                <h5 class="card-title"><b>Mental Math Practice</b></h5>
+                <h4 class="card-title"><b>Mental Math Practice</b></h5>
             </div>
         </div>
     </div>
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-blue">
             <div class="card-body">
-                <h5 class="card-title"><b>Blitz</b></h5>
+                <h4 class="card-title"><b>Blitz</b></h5>
                 <p class="card-text">Coming Soon!</p>
             </div>
         </div>
@@ -66,7 +82,7 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-yellow">
             <div class="card-body">
-                <h5 class="card-title"><b>Sprint</b></h5>
+                <h4 class="card-title"><b>Sprint</b></h5>
                 <p class="card-text">Coming Soon!</p>
             </div>
         </div>
@@ -74,7 +90,7 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-orange">
             <div class="card-body">
-                <h5 class="card-title"><b>Zen</b></h5>
+                <h4 class="card-title"><b>Zen</b></h5>
                 <p class="card-text">Coming Soon!</p>
             </div>
         </div>
@@ -82,7 +98,7 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-blue">
             <div class="card-body">
-                <h5 class="card-title"><b>Mock Generator</b></h5>
+                <h4 class="card-title"><b>Mock Generator</b></h5>
                 <p class="card-text">Coming Soon!</p>
             </div>
         </div>
@@ -90,7 +106,7 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-red">
             <div class="card-body">
-                <h5 class="card-title"><b>Resources</b></h5>
+                <h4 class="card-title"><b>Resources</b></h5>
                 <p class="card-text">Coming Soon!</p>
             </div>
         </div>

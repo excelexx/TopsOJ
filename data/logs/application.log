@@ -5844,3 +5844,79 @@ KeyError: 'CONTENT_MANAGER'
 2023-12-10 14:04:56,189 DEBUG root MainThread : Settings validation: Homepage file exists.
 [TOPSOJ] [auth] [INFO] [2023-12-10 14:08:56,296] User #45 (XTL) logged in on IP 99.225.156.157
 [TOPSOJ] [misc] [INFO] [2023-12-10 14:18:59,510] Disabled maintenance mode by user #1 (admin)
+[2023-12-10 14:42:44 +0000] [643] [INFO] Worker exiting (pid: 643)
+[2023-12-10 14:42:44 +0000] [642] [INFO] Worker exiting (pid: 642)
+[2023-12-10 14:42:44 +0000] [645] [INFO] Worker exiting (pid: 645)
+[2023-12-10 14:42:44 +0000] [506] [INFO] Handling signal: term
+[2023-12-10 14:42:44 +0000] [506] [ERROR] Worker (pid:643) was sent SIGTERM!
+[2023-12-10 14:42:44 +0000] [506] [ERROR] Worker (pid:645) was sent SIGTERM!
+[2023-12-10 14:42:44 +0000] [506] [ERROR] Worker (pid:642) was sent SIGTERM!
+[2023-12-10 14:42:44 +0000] [506] [INFO] Shutting down: Master
+[2023-12-10 14:42:44 +0000] [2388] [INFO] Starting gunicorn 21.2.0
+[2023-12-10 14:42:44 +0000] [2388] [INFO] Listening at: unix:/topsoj.sock (2388)
+[2023-12-10 14:42:44 +0000] [2388] [INFO] Using worker: sync
+[2023-12-10 14:42:44 +0000] [2390] [INFO] Booting worker with pid: 2390
+[2023-12-10 14:42:44 +0000] [2391] [INFO] Booting worker with pid: 2391
+[2023-12-10 14:42:44 +0000] [2392] [INFO] Booting worker with pid: 2392
+2023-12-10 14:42:48,757 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 14:42:48,759 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-10 14:42:49,015 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 14:42:49,017 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-10 14:42:49,139 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 14:42:49,140 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-10 14:45:21 +0000] [2388] [INFO] Handling signal: term
+[2023-12-10 14:45:21 +0000] [2390] [INFO] Worker exiting (pid: 2390)
+[2023-12-10 14:45:21 +0000] [2391] [INFO] Worker exiting (pid: 2391)
+[2023-12-10 14:45:21 +0000] [2392] [INFO] Worker exiting (pid: 2392)
+[2023-12-10 14:45:21 +0000] [2388] [ERROR] Worker (pid:2391) was sent SIGTERM!
+[2023-12-10 14:45:21 +0000] [2388] [ERROR] Worker (pid:2390) was sent SIGTERM!
+[2023-12-10 14:45:21 +0000] [2388] [ERROR] Worker (pid:2392) was sent SIGTERM!
+[2023-12-10 14:45:21 +0000] [2388] [INFO] Shutting down: Master
+[2023-12-10 14:45:22 +0000] [2489] [INFO] Starting gunicorn 21.2.0
+[2023-12-10 14:45:22 +0000] [2489] [INFO] Listening at: unix:/topsoj.sock (2489)
+[2023-12-10 14:45:22 +0000] [2489] [INFO] Using worker: sync
+[2023-12-10 14:45:22 +0000] [2493] [INFO] Booting worker with pid: 2493
+[2023-12-10 14:45:22 +0000] [2494] [INFO] Booting worker with pid: 2494
+[2023-12-10 14:45:22 +0000] [2495] [INFO] Booting worker with pid: 2495
+2023-12-10 14:45:25,496 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 14:45:25,498 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-10 14:45:25,662 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 14:45:25,662 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-10 14:45:25,847 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 14:45:25,848 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-10 14:46:46,427] User #16 (qgek) logged in on IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2023-12-10 14:47:34,420] Permissions changed for user #16 (qgek). Granted ['ADMIN'].  Performed by user #1 (admin)
+[2023-12-10 15:25:43 +0000] [2493] [INFO] Worker exiting (pid: 2493)
+[2023-12-10 15:25:43 +0000] [2494] [INFO] Worker exiting (pid: 2494)
+[2023-12-10 15:25:43 +0000] [2495] [INFO] Worker exiting (pid: 2495)
+[2023-12-10 15:25:43 +0000] [2489] [INFO] Handling signal: term
+[2023-12-10 15:25:45 +0000] [2489] [INFO] Shutting down: Master
+[2023-12-10 15:25:45 +0000] [3545] [INFO] Starting gunicorn 21.2.0
+[2023-12-10 15:25:45 +0000] [3545] [INFO] Listening at: unix:/topsoj.sock (3545)
+[2023-12-10 15:25:45 +0000] [3545] [INFO] Using worker: sync
+[2023-12-10 15:25:45 +0000] [3548] [INFO] Booting worker with pid: 3548
+[2023-12-10 15:25:45 +0000] [3549] [INFO] Booting worker with pid: 3549
+[2023-12-10 15:25:45 +0000] [3550] [INFO] Booting worker with pid: 3550
+2023-12-10 15:25:48,871 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 15:25:48,873 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-10 15:25:49,066 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 15:25:49,069 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-10 15:25:49,303 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 15:25:49,305 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-10 15:28:49 +0000] [3550] [INFO] Worker exiting (pid: 3550)
+[2023-12-10 15:28:49 +0000] [3549] [INFO] Worker exiting (pid: 3549)
+[2023-12-10 15:28:49 +0000] [3548] [INFO] Worker exiting (pid: 3548)
+[2023-12-10 15:28:49 +0000] [3545] [INFO] Handling signal: term
+[2023-12-10 15:28:50 +0000] [3545] [INFO] Shutting down: Master
+[2023-12-10 15:30:08 +0000] [3955] [INFO] Starting gunicorn 21.2.0
+[2023-12-10 15:30:08 +0000] [3955] [INFO] Listening at: unix:/topsoj.sock (3955)
+[2023-12-10 15:30:08 +0000] [3955] [INFO] Using worker: sync
+[2023-12-10 15:30:08 +0000] [3957] [INFO] Booting worker with pid: 3957
+[2023-12-10 15:30:08 +0000] [3958] [INFO] Booting worker with pid: 3958
+[2023-12-10 15:30:08 +0000] [3959] [INFO] Booting worker with pid: 3959
+2023-12-10 15:30:12,553 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 15:30:12,555 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-10 15:30:12,745 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 15:30:12,746 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-10 15:30:12,932 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-10 15:30:12,932 DEBUG root MainThread : Settings validation: Homepage file exists.
