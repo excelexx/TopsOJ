@@ -56,10 +56,11 @@
             <div class="card-body">
                 <h4 class="card-title"><b>Problem of the Day</b></h5>
                 <p class="card-text">Solve daily problems and build up your streak!</p>
-                <a class="badge bg-info rounded-pill growable" href="/problems?category=Problem%20of%20the%20Day" role="button" style="margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>All POTD's</b></a>
+                <a class="badge bg-info rounded-pill growable" href="/mathgym/potds" role="button" style="margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>All POTD's</b></a>
                 <a class="badge bg-info rounded-pill growable" href="/problem/{{ most_recent_potd }}" role="button" style="margin-bottom: 10px; padding: 8px;"><b>Most Recent POTD</b></a> <br>
                 <a class="badge bg-primary rounded-pill growable" href="/mathgym/potdrankings" role="button" style="margin-bottom: 10px; padding: 8px; font-size: 15px;"><b>POTD Rankings</b></a>
                 <p class="card-text">The POTD's (Problem of the Day) are not meant to be extremely challenging, they will range from AMC 10 to AIME P15 level. Join our <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a> for early access to POTD's!</p>
+                <p class="card-text">After POTD #21, we started having a normal POTD and a challenge POTD. Normal POTD's are worth 1 point and challenge POTD's are worth 2 in the POTD leaderboard. Any POTD's before POTD #21 are worth 1 point.</p>
                 <p class="card-text">There are currently <b style="color: #741F22">{{ potd_count }}</b> POTD's on TopsOJ.</p>
             </div>
         </div>
@@ -68,6 +69,10 @@
         <div class="card bg-ld-purple">
             <div class="card-body">
                 <h4 class="card-title"><b>Mental Math Practice</b></h5>
+                <p class="card-text">Mental math is very important in math contests! Practice your speed and stamina in our mental math generator.</p>
+                <a class="badge bg-primary rounded-pill growable" href="/mathgym/mentalmath" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px; margin-bottom: 10px;"><b>Practice Mental Math</b></a><br>
+                <a class="badge bg-primary rounded-pill growable" href="/mathgym/mentalmath" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>View Mental Math Leaderboard</b></a>
+
             </div>
         </div>
     </div>

@@ -1,0 +1,372 @@
+{% extends "layout.html" %}
+
+{% block title %}Math Gym{% endblock %}
+{% block active %}Math Gym{% endblock %}
+
+{% block main %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mental Math Practice</title>
+        <style>
+            body {
+                background-color: #D8D1BE;
+                color: #741F22;
+                padding: 20px;
+            }
+
+            h1 {
+                color: #741F22;
+            }
+
+            table {
+                margin-top: 20px;
+            }
+
+            button {
+                background-color: #741F22;
+                color: #D8D1BE;
+                border: none;
+                padding: 10px;
+                margin-top: 10px;
+            }
+
+            label {
+                margin-top: 10px;
+            }
+
+            input {
+                margin-bottom: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="mt-5"><b style="font-size: 75px; display: block;">Mental Math Practice</b></h1>
+
+            <div id="score" style="display: none;"></div>
+            <div id="elapsed-time" style="display: none;"></div>
+            <div id="mentalmath">
+                <table id="drills" class="table table-bordered table-hover mt-4"></table>
+            </div>
+            <button onclick="clearDrills();" class="btn btn-dark mt-3" id="clear-drills" style="display: none;">Clear Drills</button>
+
+            <br>
+            Train your mental math skills! The objective of the drill is to answer questions you generate as fast and accurately as you can, without using any paper. Being able to quickly and correctly calculate mathematical expressions is very helpful in math contests. The drills are generated randomly, so the chance of identical drills is very slim. Drills will contain brackets so use order of operations properly.
+            <br> <br>
+            <b>Number of drills -</b> how many questions/drills to generate.<br>
+            <b>Minimum number -</b> the minimum number to be used in each drill.<br>
+            <b>Maximum number -</b> the maximum number to be used in each drill.<br>
+            <b>Number of operations -</b> how many operations to use, for example if this was <span class="katex--inline">4</span>, a possible drill would be <span class="katex--inline">3 - 6 \times (5 + 2)</span>.
+            <br> <br>
+
+            <div class="form-floating">
+                <input class="form-control mb-3" id="numDrills" placeholder="Number of Drills" required>
+                <label for="numDrills">Number of Drills</label>
+            </div>
+
+            <div class="form-floating">
+                <input class="form-control mb-3" id="minNum" placeholder="Minimum Number" required>
+                <label for="numDrills">Minimum Number</label>
+            </div>
+            <div class="form-floating">
+                <input class="form-control mb-3" id="maxNum" placeholder="Maximum Number" required>
+                <label for="numDrills">Maximum Number</label>
+            </div>
+            <div class="form-floating" style="margin-bottom: -10px;">
+                <input class="form-control mb-3" id="numOps" placeholder="Number of Operations" required>
+                <label for="numDrills">Number of Operations</label>
+            </div>
+
+            <button onclick="generateDrills();" class="btn btn-dark" style="margin-bottom: 10px;">Generate Expressions</button>
+        </div>
+
+        <!-- Your custom scripts -->
+        <script>
+            var maxNum = 100, minNum = 0, numOps, num;
+            var answers = [], num;
+            var generated = false;
+
+            var startTime, endTime;
+        
+            function updateElapsedTime() {
+                var currentTime = new Date();
+                var elapsedTimeInSeconds = Math.floor((currentTime - startTime) / 1000);
+
+                var hours = Math.floor(elapsedTimeInSeconds / 3600);
+                var minutes = Math.floor((elapsedTimeInSeconds % 3600) / 60);
+                var seconds = elapsedTimeInSeconds % 60;
+
+                // Format the time components to always have two digits
+                var formattedHours = padZero(hours);
+                var formattedMinutes = padZero(minutes);
+                var formattedSeconds = padZero(seconds);
+
+                time_div = document.querySelector("#elapsed-time");
+                time_div.innerText = "Time: " + formattedHours + ":" + formattedMinutes + ":" + formattedSeconds;
+                time_div.style.display = "block";
+                time_div.style.color = "#741F22";
+            }
+
+            function startTimer() {
+                startTime = new Date();
+                updateElapsedTime(); // Initial update
+                intervalId = setInterval(updateElapsedTime, 1000); // Update every second
+            }
+
+
+            function stopTimer() {
+                endTime = new Date();
+                clearInterval(intervalId);
+                updateElapsedTime(); // Update one last time to ensure accuracy
+            }
+
+
+            function calculateTimeTaken() {
+                var timeDiff = endTime - startTime;
+                var seconds = Math.floor(timeDiff / 1000);
+                return seconds;
+            }
+
+            function random() {
+                return (Math.floor(Math.random() * (maxNum - minNum + 1) + minNum)).toString();
+            }
+
+            function isDigit(s) {
+                return s >= "0" && s <= "9";
+            }
+
+            function evaluateExpression(st) {
+                if (window.math !== undefined) {
+                    return math.evaluate(st[0]);
+                } else {
+                    return (new Function("return " + st[2] + ";"))();
+                }
+            }
+
+            function padZero(num) {
+                return num < 10 ? "0" + num : num;
+            }
+
+            // Driver function
+            function generateDrills() {
+                var confirmGenerate = window.confirm("This will also start your timer. Proceed when you are ready.");
+                
+                // Check if the user confirmed
+                if (!confirmGenerate) {
+                    return;
+                }
+
+                num = parseInt(document.querySelector("#numDrills").value);
+                numOps = parseInt(document.querySelector("#numOps").value);
+                maxNum = parseInt(document.querySelector("#maxNum").value);
+                minNum = parseInt(document.querySelector("#minNum").value);
+                if (isNaN(num) || isNaN(numOps) || isNaN(maxNum) || isNaN(minNum)) {
+                    alert("You must enter values for all fields.");
+                    return;
+                }
+
+                var final = "<tr><th>EXPRESSION</th> <th>YOUR ANSWER</th></tr>";
+
+                for (var i = 0; i < num; i++) {
+                    var res, ans;
+                    while (1) {
+                        raw = generateDrillsUtil();
+                        res = raw[0];
+                        latex = raw[1];
+                        ans = evaluateExpression(res);
+                        if (!(ans == ans + 1) && !isNaN(ans)) {
+                            break;
+                        }
+                    }
+
+                    final += "<tr><td>";
+                    final += `<span class="katex--inline">${latex}</span>`;
+                    final += "</td><td>";
+                    answers.push(ans);
+                    final += `<input type="text" id="ans_${i}">`;
+                    final += "</td></tr>";
+                }
+
+                document.querySelectorAll('#submit-answers-btn').forEach(e => e.remove());
+                var submit_btn = document.createElement("button");
+                submit_btn.id = "submit-answers-btn";
+                submit_btn.textContent = "Submit Answers";
+                submit_btn.className = "btn btn-dark mt-3";
+
+                submit_btn.onclick = function () {
+                    submitAnswers();
+                };
+
+                var drillDiv = document.querySelector("#mentalmath");
+                drillDiv.appendChild(submit_btn);
+                document.querySelector("#drills").innerHTML = final;
+                document.querySelector("#clear-drills").style.display = "block";
+                document.querySelector("#score").innerHTML = "";
+
+                renderLatex();
+                generated = true;
+                startTimer();
+            }
+
+            // Generation
+            function generateDrillsUtil() {
+                var st = random();
+                var raw = (" " + st).slice(1);
+                var tokens = [(" " + st).slice(1)];
+                var numOpenBrackets = 0;
+
+                for (var i = 0; i < numOps; i++) {
+                    var adjust = -5 / 6 * 1 / (2 ** numOpenBrackets) + 5 / 6;
+
+                    if (Math.random() < adjust) {
+                        st += ")";
+                        tokens.push(")");
+                        raw += ")";
+                        var op = ["+", "-", "*"][Math.floor(Math.random() * 3)];
+                        st += op;
+                        raw += op;
+                        tokens.push(st[st.length - 1]);
+                        numOpenBrackets--;
+                    } else {
+                        var op = ["(", "+", "-", "*"][Math.floor(Math.random() * 4)];
+                        st += op;
+                        tokens.push(op);
+                        if (op == "(") {
+                            numOpenBrackets++;
+                            raw += "*";
+                        }
+                        raw += op;
+                    }
+
+                    var rnd = random();
+                    raw += rnd;
+                    st += rnd;
+                    tokens.push(rnd);
+                }
+
+                for (var i = 0; i < numOpenBrackets; i++) {
+                    st += ")";
+                    raw += ")";
+                    tokens.push(")");
+                }
+
+                raw = raw.replaceAll("--", "+");
+                raw = raw.replace(/\(\d+\)/g, match => match.slice(1, -1));
+                raw = raw.replace(/\(\d+\*\d+\)/g, match => match.slice(1, -1));
+                latex = raw.replace(/\*/g, " \\times ");
+
+                return [
+                    [st, tokens, raw],
+                    [latex]
+                ];
+            }
+
+            function submitAnswers() {
+                if (!generated) {
+                    alert("Must generate drills first!");
+                    return;
+                }
+
+                stopTimer();
+                var timeTaken = calculateTimeTaken();
+                alert("Time taken: " + timeTaken + " seconds.");
+
+                time_div = document.getElementById("elapsed-time");
+                time_div.style.fontWeight = "bold";
+                time_div.style.fontSize = "50px";
+
+                var userAnswers = [];
+                for (var i = 0; i < num; i++) {
+                    userAnswers.push(parseInt(document.querySelector("#ans_" + i).value))
+                }
+
+                var score = 0, wrong = 0, blank = 0;
+
+                for (var i = 0; i < num; i++) {
+                    var userAnswer = userAnswers[i];
+                    var correctAnswer = answers[i];
+                    var answerLabel = document.querySelector("#ans_" + i);
+                    var questionRow = answerLabel.parentElement.parentElement;
+
+                    // Clear existing symbols
+                    clearSymbols(questionRow);
+
+                    if (isNaN(userAnswer)) {
+                        // User did not answer or invalid input
+                        answerLabel.style.backgroundColor = "#FF9248";
+                        addSymbol(questionRow, "blank");
+                        blank++;
+                    } else {
+                        if (userAnswer === correctAnswer) {
+                            // Correct answer
+                            answerLabel.style.backgroundColor = "#50C878";
+                            addSymbol(questionRow, "checkmark");
+                            score++;
+                        } else {
+                            // Wrong answer
+                            answerLabel.style.backgroundColor = "#B83D54";
+                            addSymbol(questionRow, "wrong");
+                            wrong++;
+                        }
+                    }
+                }
+
+                // Display the score
+                document.querySelector("#score").style.display = "block";
+                document.querySelector("#score").innerHTML = `<p style="position: relative; z-index: 1; font-size: 30px;" class="mt-4">Your Score: <b>${score} out of ${num}</b>.<br><b style="color: #32BA7C;">${score}</b> correct answers.<br><b style="color: #F15249;">${wrong}</b> wrong answers.<br><b style="color: #D1681F;">${blank}</b> blank answers.</p>`;
+                generated = false;
+            }
+
+            function clearSymbols(questionRow) {
+                // Remove existing symbols
+                var symbols = questionRow.querySelectorAll(".symbol");
+                symbols.forEach(symbol => symbol.remove());
+            }
+
+            function addSymbol(questionRow, symbolType) {
+                var symbolContainer = document.createElement("div");
+                symbolContainer.className = "symbol-container";
+                
+                var symbol = document.createElement("img");
+                symbol.className = "symbol";
+                
+                // Result images
+                switch (symbolType) {
+                    case "checkmark":
+                        symbol.src = "images/checkmark.png";
+                        break;
+                    case "wrong":
+                        symbol.src = "images/wrong.png";
+                        break;
+                    case "blank":
+                        symbol.src = "images/blank.png";
+                        break;
+                    default:
+                        break;
+                }
+
+                symbol.style.width = "48px";
+                symbol.style.height = "48px";
+            
+                // Set CSS styles for symbol container
+                symbolContainer.style.display = "flex";
+                symbolContainer.style.alignItems = "center";
+                symbolContainer.style.justifyContent = "center";
+                symbolContainer.style.padding = "15px";
+                symbolContainer.appendChild(symbol);
+                questionRow.appendChild(symbolContainer);
+            }
+
+            function clearDrills() {
+                document.querySelector("#drills").innerHTML = "";
+                document.querySelectorAll('#submit-answers-btn').forEach(e => e.remove());
+                document.querySelector("#clear-drills").style.display = "none";
+                document.querySelector("#score").innerHTML = "";
+            }
+        </script>
+    </body>
+</html>
+{% endblock %}

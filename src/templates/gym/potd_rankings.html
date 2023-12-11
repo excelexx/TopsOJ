@@ -4,7 +4,7 @@
 {% block active %}Math Gym{% endblock %}
 
 {% block main %}
-<h1>POTD Rankings</h1>
+<h1>POTD Rankings</h1> <br>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.
@@ -20,19 +20,18 @@
         <thead class="table-dark">
             <tr>
                 <th scope="col" style="width: 10%;">Rank</th>
-                <th scope="col" style="width: 40%;">Username</th>
-                <th scope="col" style="width: 25%;">POTD's Solved</th>
-                <th scope="col" style="width: 25%;">Most Recent POTD</th>
+                <th scope="col" style="width: 35%;">Username</th>
+                <th title="Normal problems give 1 point, hard problems give 2" scope="col" style="width: 25%;">POTD Points</th>
+                <th scope="col" style="width: 30%;">Most Recent POTD Submission</th>
             </tr>
         </thead>
         <tbody>
-            {% for i in range(user_data | length) %}
+            {% for i in range(rank_data | length) %}
             <tr>
                 <td>{{ i + 1 }}</td>
-                <td class="username"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
-                <td>{{ user_data[i]["total_points"] }}</td>
-                <td>{{ user_data[i]["contests_completed"] }}</td>
-                <td>{{ user_data[i]["problems_solved"] }}</td>
+                <td class="username"><a href="/users/{{ rank_data[i]["username"] }}/profile">{{ rank_data[i]["username"] }}</a></td>
+                <td>{{ rank_data[i]["potd_points"] }}</td>
+                <td>{{ rank_data[i]["most_recent_sub"] }}</td>
             </tr>
             {% endfor %}
         </tbody>

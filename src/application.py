@@ -665,7 +665,7 @@ def create_contest():
 @app.route("/mathgym")
 @login_required
 def math_gym():
-    mcp_raw = db.execute("SELECT id FROM problems WHERE id LIKE 'potd%' ORDER BY id;")
+    mcp_raw = db.execute("SELECT id FROM problems WHERE id LIKE 'potd%' AND draft=0 ORDER BY id;")
     all_potds = [val['id'] for val in mcp_raw]
     return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1])
 
@@ -673,8 +673,67 @@ def math_gym():
 @login_required
 def potd_rankings():
     user_info = db.execute("SELECT user_id FROM problem_solved WHERE problem_id LIKE 'potd%' GROUP BY user_id ORDER BY COUNT(*) DESC")
-    write_file("test.txt", str(user_info))
-    return render_template("gym/potd_rankings.html")
+    result_list = []
+    for user_dict in user_info:
+        user_id = user_dict['user_id']
+        one_pointers = db.execute(("SELECT COUNT(problem_id) AS cnt FROM problem_solved WHERE "
+                                   "user_id=:uid AND problem_id LIKE 'potd%' AND "
+                                   "(problem_id LIKE '%normal' OR problem_id GLOB '*[0-9]')"), uid=user_id)[0]['cnt']
+        two_pointers = db.execute(("SELECT COUNT(problem_id) AS cnt FROM problem_solved WHERE "
+                                   "user_id=:uid AND problem_id LIKE 'potd%' AND "
+                                   "problem_id LIKE '%challenge'"), uid=user_id)[0]['cnt']
+        result_dict = {
+            'username': db.execute("SELECT username FROM users where id=:uid", uid=user_id)[0]['username'],
+            'rank': 0,
+            'potd_points': one_pointers+2*two_pointers,
+            'most_recent_sub': db.execute("SELECT MAX(date) as closest FROM submissions WHERE user_id=:uid AND problem_id LIKE 'potd%'", uid=user_id)[0]['closest']
+        }
+        result_list.append(result_dict)
+    result_list.sort(key=lambda x: x['most_recent_sub'])
+    result_list.sort(key=lambda x: x['potd_points'], reverse=True)
+    return render_template("gym/potd_rankings.html", rank_data=result_list)
+
+@app.route("/mathgym/potds")
+@login_required
+def potds():
+    page = request.args.get("page")
+    if not page:
+        page = "1"
+    page = (int(page) - 1) * 50
+
+    solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
+                             uid=session["user_id"])
+    solved = set()
+    for row in solved_data:
+        solved.add(row["problem_id"])
+
+    data = db.execute(
+        ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
+         "FROM problems LEFT JOIN problem_solved ON "
+         "problems.id=problem_solved.problem_id WHERE draft=0 AND problems.id LIKE 'potd%' "
+         "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"), page)
+    length = len(data)
+
+    
+    for row in data:
+        tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]
+        row['tags'] = []
+        for tid in tag_ids:
+            tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
+            row['tags'].append(tag_name)
+        row['tags'].sort()
+
+    is_ongoing_contest = len(db.execute(
+        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+         "start <= datetime('now') ORDER BY end DESC")))
+    
+    attempted = db.execute("SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
+                           "AND user_id=:uid", uid=session["user_id"])
+    incorrect = set([val['problem_id'] for val in attempted if val['problem_id'] not in solved])
+    return render_template('gym/potds.html',
+                           data=data, solved=solved, length=-(-length // 50), is_ongoing_contest=is_ongoing_contest, incorrect=incorrect)
+
+
 
 @app.route('/problems')
 @login_required
@@ -725,10 +784,14 @@ def problems():
     is_ongoing_contest = len(db.execute(
         ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
          "start <= datetime('now') ORDER BY end DESC")))
+    
+    attempted = db.execute("SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
+                           "AND user_id=:uid", uid=session["user_id"])
+    incorrect = set([val['problem_id'] for val in attempted if val['problem_id'] not in solved])
 
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
-                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest)
+                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])

@@ -28,13 +28,13 @@
                     {% if session.user_id %}
                         <ul class="navbar-nav me-auto">
                             <li><a class="nav-link" href="/" title="Go to the homepage of TopsOJ.">Home</a></li>
+                            <li><a class="nav-link" href="/mathgym" title="Work out your math muscles!">Math Gym</a></li>
                             <li><a class="nav-link" href="/problems" title="Go to practice problems.">Practice</a></li>
                             <li><a class="nav-link" href="/contests" title="Go to contests.">Contests</a></li>
                             <li><a class="nav-link" href="/rankings" title="Go to regular rankings (unrelated to contests).">Rankings</a></li>
                             <li><a class="nav-link" href="/submissions" title="Go to global submissions.">Submissions</a></li>
                             {% block contest_leaderboard %}{% endblock %}
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
-                                <li><a class="nav-link" href="/mathgym" title="Work out your math muscles!">Math Gym</a></li>
                                 <li><a class="nav-link" href="/team" title="View the TopsOJ Team">Our Team</a></li>
                                 <li class="spacer-link"><a class="nav-link" href="/admin/console">Admin Console</a></li>
                             {% endif %}
