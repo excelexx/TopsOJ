@@ -676,17 +676,31 @@ def potd_rankings():
     result_list = []
     for user_dict in user_info:
         user_id = user_dict['user_id']
-        one_pointers = db.execute(("SELECT COUNT(problem_id) AS cnt FROM problem_solved WHERE "
-                                   "user_id=:uid AND problem_id LIKE 'potd%' AND "
-                                   "(problem_id LIKE '%normal' OR problem_id GLOB '*[0-9]')"), uid=user_id)[0]['cnt']
-        two_pointers = db.execute(("SELECT COUNT(problem_id) AS cnt FROM problem_solved WHERE "
-                                   "user_id=:uid AND problem_id LIKE 'potd%' AND "
-                                   "problem_id LIKE '%challenge'"), uid=user_id)[0]['cnt']
+        points = db.execute(("SELECT SUM(CASE WHEN problem_id LIKE 'potd%' AND "
+                             "(problem_id LIKE '%normal' OR problem_id GLOB '*[0-9]') "
+                             "THEN 1 ELSE 0 END) AS one_pointers, SUM(CASE WHEN "
+                             "problem_id LIKE 'potd%' AND problem_id LIKE '%challenge' "
+                             "THEN 1 ELSE 0 END) AS two_pointers FROM problem_solved "
+                             "WHERE user_id=:uid"), uid=user_id)[0]
+        one_pointers = points['one_pointers']
+        two_pointers = points['two_pointers']
+        query = ("SELECT u.username, COALESCE(MAX(s.date), '') AS closest "
+                "FROM users u "
+                "LEFT JOIN submissions s ON u.id = s.user_id AND s.problem_id LIKE 'potd%' "
+                "WHERE u.id = :uid")
+
+        result = db.execute(query, uid=user_id)[0]
+
         result_dict = {
-            'username': db.execute("SELECT username FROM users where id=:uid", uid=user_id)[0]['username'],
-            'rank': 0,
-            'potd_points': one_pointers+2*two_pointers,
-            'most_recent_sub': db.execute("SELECT MAX(date) as closest FROM submissions WHERE user_id=:uid AND problem_id LIKE 'potd%'", uid=user_id)[0]['closest']
+            'username': result['username'],
+            'rank': 0,  # You might want to calculate the rank based on your logic
+            'potd_points': one_pointers + 2 * two_pointers,
+            'most_recent_sub': result['closest']
+        }
+        result_dict = {
+            'username': result['username'],
+            'potd_points': one_pointers + 2*two_pointers,
+            'most_recent_sub': result['closest']
         }
         result_list.append(result_dict)
     result_list.sort(key=lambda x: x['most_recent_sub'])
@@ -733,7 +747,10 @@ def potds():
     return render_template('gym/potds.html',
                            data=data, solved=solved, length=-(-length // 50), is_ongoing_contest=is_ongoing_contest, incorrect=incorrect)
 
-
+@app.route("/mathgym/mentalmath")
+@login_required
+def mental_math():
+    return render_template("gym/mentalmath.html")
 
 @app.route('/problems')
 @login_required

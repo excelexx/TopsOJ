@@ -69,10 +69,13 @@
         <div class="card bg-ld-purple">
             <div class="card-body">
                 <h4 class="card-title"><b>Mental Math Practice</b></h5>
-                <p class="card-text">Mental math is very important in math contests! Practice your speed and stamina in our mental math generator.</p>
-                <a class="badge bg-primary rounded-pill growable" href="/mathgym/mentalmath" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px; margin-bottom: 10px;"><b>Practice Mental Math</b></a><br>
-                <a class="badge bg-primary rounded-pill growable" href="/mathgym/mentalmath" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>View Mental Math Leaderboard</b></a>
-
+                {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
+                    <p class="card-text">Mental math is very important in math contests! Practice your speed and stamina in our mental math generator.</p>
+                    <a class="badge bg-primary rounded-pill growable" href="/mathgym/mentalmath" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px; margin-bottom: 10px;"><b>Practice Mental Math</b></a><br>
+                    <a class="badge bg-primary rounded-pill growable" href="/mathgym/mentalmath" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>View Mental Math Leaderboard</b></a>
+                {% else %}
+                Coming Soon!
+                {% endif %}
             </div>
         </div>
     </div>

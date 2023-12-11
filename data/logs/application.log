@@ -8118,3 +8118,427 @@ NameError: name 'category' is not defined
 [TOPSOJ] [auth] [INFO] [2023-12-11 20:08:50,569] User #19 (Munch) logged in on IP 76.9.209.70
 [TOPSOJ] [problem] [INFO] [2023-12-11 20:10:58,380] User #19 (Munch) updated problem potd_0022_challenge
 [TOPSOJ] [auth] [INFO] [2023-12-11 21:03:20,566] User #43 (pro37_497) logged in on IP 173.32.253.223
+[TOPSOJ] [auth] [INFO] [2023-12-11 21:32:55,815] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-11 21:33:05,746] User #1 (admin) logged in on IP 99.228.220.108
+[2023-12-11 21:37:22 +0000] [30134] [INFO] Worker exiting (pid: 30134)
+[2023-12-11 21:37:22 +0000] [30135] [INFO] Worker exiting (pid: 30135)
+[2023-12-11 21:37:22 +0000] [30133] [INFO] Worker exiting (pid: 30133)
+[2023-12-11 21:37:22 +0000] [30131] [INFO] Handling signal: term
+[2023-12-11 21:37:22 +0000] [30131] [ERROR] Worker (pid:30134) was sent SIGTERM!
+[2023-12-11 21:37:22 +0000] [30131] [ERROR] Worker (pid:30135) was sent SIGTERM!
+[2023-12-11 21:37:24 +0000] [30131] [INFO] Shutting down: Master
+[2023-12-11 21:37:25 +0000] [31689] [INFO] Starting gunicorn 21.2.0
+[2023-12-11 21:37:25 +0000] [31689] [INFO] Listening at: unix:/topsoj.sock (31689)
+[2023-12-11 21:37:25 +0000] [31689] [INFO] Using worker: sync
+[2023-12-11 21:37:25 +0000] [31699] [INFO] Booting worker with pid: 31699
+[2023-12-11 21:37:25 +0000] [31700] [INFO] Booting worker with pid: 31700
+[2023-12-11 21:37:25 +0000] [31701] [INFO] Booting worker with pid: 31701
+2023-12-11 21:37:32,264 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:37:32,268 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-11 21:37:32,461 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:37:32,462 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-11 21:37:32,656 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:37:32,657 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-11 21:37:33,983 ERROR application MainThread : Exception on /mathgym/potdrankings [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 685, in potd_rankings
+    one_pointers = points['one_pointers']
+                   ~~~~~~^^^^^^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+[2023-12-11 21:37:50 +0000] [31701] [INFO] Worker exiting (pid: 31701)
+[2023-12-11 21:37:50 +0000] [31700] [INFO] Worker exiting (pid: 31700)
+[2023-12-11 21:37:50 +0000] [31699] [INFO] Worker exiting (pid: 31699)
+[2023-12-11 21:37:50 +0000] [31689] [INFO] Handling signal: term
+[2023-12-11 21:37:50 +0000] [31689] [ERROR] Worker (pid:31699) was sent SIGTERM!
+[2023-12-11 21:37:50 +0000] [31689] [ERROR] Worker (pid:31700) was sent SIGTERM!
+[2023-12-11 21:37:50 +0000] [31689] [ERROR] Worker (pid:31701) was sent SIGTERM!
+[2023-12-11 21:37:50 +0000] [31689] [INFO] Shutting down: Master
+[2023-12-11 21:37:51 +0000] [31734] [INFO] Starting gunicorn 21.2.0
+[2023-12-11 21:37:51 +0000] [31734] [INFO] Listening at: unix:/topsoj.sock (31734)
+[2023-12-11 21:37:51 +0000] [31734] [INFO] Using worker: sync
+[2023-12-11 21:37:51 +0000] [31737] [INFO] Booting worker with pid: 31737
+[2023-12-11 21:37:51 +0000] [31739] [INFO] Booting worker with pid: 31739
+[2023-12-11 21:37:51 +0000] [31743] [INFO] Booting worker with pid: 31743
+2023-12-11 21:37:57,210 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:37:57,211 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-11 21:37:57,334 ERROR application MainThread : Exception on /mathgym/potdrankings [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 686, in potd_rankings
+    one_pointers = points['one_pointers']
+                   ~~~~~~^^^^^^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+2023-12-11 21:37:57,411 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:37:57,412 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-11 21:37:57,649 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:37:57,650 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-11 21:38:07 +0000] [31737] [INFO] Worker exiting (pid: 31737)
+[2023-12-11 21:38:07 +0000] [31739] [INFO] Worker exiting (pid: 31739)
+[2023-12-11 21:38:07 +0000] [31743] [INFO] Worker exiting (pid: 31743)
+[2023-12-11 21:38:07 +0000] [31734] [INFO] Handling signal: term
+[2023-12-11 21:38:07 +0000] [31734] [ERROR] Worker (pid:31743) was sent SIGTERM!
+[2023-12-11 21:38:07 +0000] [31734] [ERROR] Worker (pid:31739) was sent SIGTERM!
+[2023-12-11 21:38:07 +0000] [31734] [ERROR] Worker (pid:31737) was sent SIGTERM!
+[2023-12-11 21:38:07 +0000] [31734] [INFO] Shutting down: Master
+[2023-12-11 21:38:08 +0000] [31780] [INFO] Starting gunicorn 21.2.0
+[2023-12-11 21:38:08 +0000] [31780] [INFO] Listening at: unix:/topsoj.sock (31780)
+[2023-12-11 21:38:08 +0000] [31780] [INFO] Using worker: sync
+[2023-12-11 21:38:08 +0000] [31786] [INFO] Booting worker with pid: 31786
+[2023-12-11 21:38:08 +0000] [31787] [INFO] Booting worker with pid: 31787
+[2023-12-11 21:38:08 +0000] [31789] [INFO] Booting worker with pid: 31789
+[2023-12-11 21:38:10 +0000] [31780] [INFO] Handling signal: term
+2023-12-11 21:38:15,409 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:38:15,412 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-11 21:38:15 +0000] [31789] [INFO] Worker exiting (pid: 31789)
+2023-12-11 21:38:15,650 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:38:15,650 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-11 21:38:15 +0000] [31786] [INFO] Worker exiting (pid: 31786)
+2023-12-11 21:38:15,970 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:38:15,970 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-11 21:38:16 +0000] [31787] [INFO] Worker exiting (pid: 31787)
+[2023-12-11 21:38:16 +0000] [31780] [INFO] Shutting down: Master
+[2023-12-11 21:38:17 +0000] [31853] [INFO] Starting gunicorn 21.2.0
+[2023-12-11 21:38:17 +0000] [31853] [INFO] Listening at: unix:/topsoj.sock (31853)
+[2023-12-11 21:38:17 +0000] [31853] [INFO] Using worker: sync
+[2023-12-11 21:38:17 +0000] [31855] [INFO] Booting worker with pid: 31855
+[2023-12-11 21:38:17 +0000] [31856] [INFO] Booting worker with pid: 31856
+[2023-12-11 21:38:17 +0000] [31857] [INFO] Booting worker with pid: 31857
+2023-12-11 21:38:22,708 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:38:22,709 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-11 21:38:22,973 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:38:22,974 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-11 21:38:23,165 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:38:23,166 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-11 21:40:27 +0000] [31856] [INFO] Worker exiting (pid: 31856)
+[2023-12-11 21:40:27 +0000] [31855] [INFO] Worker exiting (pid: 31855)
+[2023-12-11 21:40:27 +0000] [31857] [INFO] Worker exiting (pid: 31857)
+[2023-12-11 21:40:27 +0000] [31853] [INFO] Handling signal: term
+[2023-12-11 21:40:28 +0000] [31853] [ERROR] Worker (pid:31856) was sent SIGTERM!
+[2023-12-11 21:40:28 +0000] [31853] [ERROR] Worker (pid:31855) was sent SIGTERM!
+[2023-12-11 21:40:28 +0000] [31853] [ERROR] Worker (pid:31857) was sent SIGTERM!
+[2023-12-11 21:40:28 +0000] [31853] [INFO] Shutting down: Master
+[2023-12-11 21:40:29 +0000] [32011] [INFO] Starting gunicorn 21.2.0
+[2023-12-11 21:40:29 +0000] [32011] [INFO] Listening at: unix:/topsoj.sock (32011)
+[2023-12-11 21:40:29 +0000] [32011] [INFO] Using worker: sync
+[2023-12-11 21:40:29 +0000] [32013] [INFO] Booting worker with pid: 32013
+[2023-12-11 21:40:29 +0000] [32013] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 687
+    result = db.execute(("SELECT u.username, COALESCE(MAX(s.date), '') AS "
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+[2023-12-11 21:40:29 +0000] [32013] [INFO] Worker exiting (pid: 32013)
+[2023-12-11 21:40:29 +0000] [32015] [INFO] Booting worker with pid: 32015
+[2023-12-11 21:40:29 +0000] [32014] [INFO] Booting worker with pid: 32014
+[2023-12-11 21:40:29 +0000] [32014] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 687
+    result = db.execute(("SELECT u.username, COALESCE(MAX(s.date), '') AS "
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+[2023-12-11 21:40:29 +0000] [32014] [INFO] Worker exiting (pid: 32014)
+[2023-12-11 21:40:29 +0000] [32015] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 687
+    result = db.execute(("SELECT u.username, COALESCE(MAX(s.date), '') AS "
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+[2023-12-11 21:40:29 +0000] [32015] [INFO] Worker exiting (pid: 32015)
+[2023-12-11 21:40:29 +0000] [32011] [ERROR] Worker (pid:32013) exited with code 3
+[2023-12-11 21:40:29 +0000] [32011] [ERROR] Worker (pid:32015) was sent SIGTERM!
+[2023-12-11 21:40:29 +0000] [32011] [ERROR] Worker (pid:32014) was sent SIGTERM!
+[2023-12-11 21:40:29 +0000] [32011] [ERROR] Shutting down: Master
+[2023-12-11 21:40:29 +0000] [32011] [ERROR] Reason: Worker failed to boot.
+[2023-12-11 21:41:53 +0000] [32060] [INFO] Starting gunicorn 21.2.0
+[2023-12-11 21:41:53 +0000] [32060] [INFO] Listening at: unix:/topsoj.sock (32060)
+[2023-12-11 21:41:53 +0000] [32060] [INFO] Using worker: sync
+[2023-12-11 21:41:53 +0000] [32062] [INFO] Booting worker with pid: 32062
+[2023-12-11 21:41:54 +0000] [32062] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 687
+    result = db.execute(("SELECT u.username, COALESCE(MAX(s.date), '') AS "
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+[2023-12-11 21:41:54 +0000] [32062] [INFO] Worker exiting (pid: 32062)
+[2023-12-11 21:41:54 +0000] [32063] [INFO] Booting worker with pid: 32063
+[2023-12-11 21:41:54 +0000] [32064] [INFO] Booting worker with pid: 32064
+[2023-12-11 21:41:54 +0000] [32063] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 687
+    result = db.execute(("SELECT u.username, COALESCE(MAX(s.date), '') AS "
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+[2023-12-11 21:41:54 +0000] [32063] [INFO] Worker exiting (pid: 32063)
+[2023-12-11 21:41:54 +0000] [32064] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 687
+    result = db.execute(("SELECT u.username, COALESCE(MAX(s.date), '') AS "
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+[2023-12-11 21:41:54 +0000] [32064] [INFO] Worker exiting (pid: 32064)
+[2023-12-11 21:41:54 +0000] [32060] [ERROR] Worker (pid:32062) exited with code 3
+[2023-12-11 21:41:54 +0000] [32060] [ERROR] Worker (pid:32064) was sent SIGTERM!
+[2023-12-11 21:41:54 +0000] [32060] [ERROR] Worker (pid:32063) was sent SIGTERM!
+[2023-12-11 21:41:54 +0000] [32060] [ERROR] Shutting down: Master
+[2023-12-11 21:41:54 +0000] [32060] [ERROR] Reason: Worker failed to boot.
+[2023-12-11 21:42:27 +0000] [32106] [INFO] Starting gunicorn 21.2.0
+[2023-12-11 21:42:27 +0000] [32106] [INFO] Listening at: unix:/topsoj.sock (32106)
+[2023-12-11 21:42:27 +0000] [32106] [INFO] Using worker: sync
+[2023-12-11 21:42:27 +0000] [32108] [INFO] Booting worker with pid: 32108
+[2023-12-11 21:42:27 +0000] [32109] [INFO] Booting worker with pid: 32109
+[2023-12-11 21:42:27 +0000] [32110] [INFO] Booting worker with pid: 32110
+[2023-12-11 21:42:58 +0000] [32106] [CRITICAL] WORKER TIMEOUT (pid:32108)
+[2023-12-11 21:42:58 +0000] [32106] [CRITICAL] WORKER TIMEOUT (pid:32109)
+[2023-12-11 21:42:58 +0000] [32108] [INFO] Worker exiting (pid: 32108)
+[2023-12-11 21:42:58 +0000] [32106] [CRITICAL] WORKER TIMEOUT (pid:32110)
+[2023-12-11 21:42:58 +0000] [32109] [INFO] Worker exiting (pid: 32109)
+[2023-12-11 21:42:59 +0000] [32110] [INFO] Worker exiting (pid: 32110)
+[2023-12-11 21:43:00 +0000] [32106] [ERROR] Worker (pid:32108) was sent SIGKILL! Perhaps out of memory?
+[2023-12-11 21:43:00 +0000] [32106] [ERROR] Worker (pid:32110) was sent SIGKILL! Perhaps out of memory?
+[2023-12-11 21:43:00 +0000] [32106] [ERROR] Worker (pid:32109) was sent SIGKILL! Perhaps out of memory?
+[2023-12-11 21:43:00 +0000] [32128] [INFO] Booting worker with pid: 32128
+[2023-12-11 21:43:00 +0000] [32129] [INFO] Booting worker with pid: 32129
+[2023-12-11 21:43:00 +0000] [32131] [INFO] Booting worker with pid: 32131
+[2023-12-11 21:43:31 +0000] [32106] [CRITICAL] WORKER TIMEOUT (pid:32128)
+[2023-12-11 21:43:33 +0000] [32106] [CRITICAL] WORKER TIMEOUT (pid:32129)
+[2023-12-11 21:43:34 +0000] [32106] [CRITICAL] WORKER TIMEOUT (pid:32131)
+[2023-12-11 21:43:35 +0000] [32128] [INFO] Worker exiting (pid: 32128)
+[2023-12-11 21:43:36 +0000] [32106] [ERROR] Worker (pid:32128) was sent SIGKILL! Perhaps out of memory?
+[2023-12-11 21:43:36 +0000] [32131] [INFO] Worker exiting (pid: 32131)
+[2023-12-11 21:43:36 +0000] [32106] [ERROR] Worker (pid:32129) was sent SIGKILL! Perhaps out of memory?
+[2023-12-11 21:43:36 +0000] [32106] [ERROR] Worker (pid:32131) was sent SIGKILL! Perhaps out of memory?
+[2023-12-11 21:43:36 +0000] [32142] [INFO] Booting worker with pid: 32142
+[2023-12-11 21:43:36 +0000] [32143] [INFO] Booting worker with pid: 32143
+[2023-12-11 21:43:37 +0000] [32144] [INFO] Booting worker with pid: 32144
+[2023-12-11 21:43:43 +0000] [32106] [INFO] Handling signal: term
+2023-12-11 21:43:46,568 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:43:46,570 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-11 21:43:46 +0000] [32144] [INFO] Worker exiting (pid: 32144)
+2023-12-11 21:43:46,801 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:43:46,803 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-11 21:43:46 +0000] [32143] [INFO] Worker exiting (pid: 32143)
+2023-12-11 21:43:47,012 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:43:47,013 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-11 21:43:47 +0000] [32142] [INFO] Worker exiting (pid: 32142)
+[2023-12-11 21:43:47 +0000] [32106] [INFO] Shutting down: Master
+[2023-12-11 21:44:17 +0000] [518] [INFO] Starting gunicorn 21.2.0
+[2023-12-11 21:44:17 +0000] [518] [INFO] Listening at: unix:/topsoj.sock (518)
+[2023-12-11 21:44:17 +0000] [518] [INFO] Using worker: sync
+[2023-12-11 21:44:17 +0000] [616] [INFO] Booting worker with pid: 616
+[2023-12-11 21:44:17 +0000] [617] [INFO] Booting worker with pid: 617
+[2023-12-11 21:44:17 +0000] [619] [INFO] Booting worker with pid: 619
+2023-12-11 21:44:24,060 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:44:24,062 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-11 21:44:24,293 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:44:24,294 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-11 21:44:24,556 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-11 21:44:24,557 DEBUG root MainThread : Settings validation: Homepage file exists.
