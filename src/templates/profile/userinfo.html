@@ -32,5 +32,7 @@
     <br><br>
     ✨ <span title="The efficiency of {{ user_data["username"] }} is an advanced weighted statistic that depends on points, problems solved, and submissions."> Efficiency of <b>{{ "%.3f"|format((3*user_data["total_points"] + 2*user_data["problems_solved"]) / (3*(submissions / user_data["problems_solved"]) + 1)) if user_data["problems_solved"] != 0 else "0.000" }}</b></span>
     <br>
+
+    <span style="font-weight: bold; font-size: 20px;">Rank by Points: <span style="color: #741F22;">{{ rank_by_points }}</span></span>
 </div>
 {% endblock %}

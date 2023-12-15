@@ -764,6 +764,10 @@ def problems():
     if not category:
         category = None
 
+    title = request.args.get("title")
+    if not title:
+        title = None
+
     solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
                              uid=session["user_id"])
     solved = set()
@@ -779,6 +783,15 @@ def problems():
             category, page)
         length = db.execute(("SELECT COUNT(*) AS cnt FROM problems WHERE "
                              "draft=0 AND category=?"), category)[0]["cnt"]
+    elif title is not None:
+        data = db.execute(
+            ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
+             "FROM problems LEFT JOIN problem_solved ON "
+             "problems.id=problem_solved.problem_id WHERE (draft=0 AND LOWER(name) LIKE ?)"
+             "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"),
+             ('%' + title.lower() + '%'), page)
+        length = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0 AND LOWER(name) LIKE ?", (('%' + title.lower() + '%')))[0]['cnt']
+        write_file("test.txt", str(data))
     else:
         data = db.execute(
             ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
@@ -808,7 +821,7 @@ def problems():
 
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
-                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect)
+                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
@@ -928,8 +941,25 @@ def profile(username):
                                 FROM users AS u1
                                 WHERE username=:username
                                 """, username=username)[0]["rank_by_points"]
-    write_file("test.txt", str(rank_by_points))
     return render_template("profile/profile.html", user_data=user_info[0], submissions=int(submissions))
+
+@app.route("/users/<username>/userinfo")
+@login_required
+def userinfo():
+    user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
+    if len(user_info) == 0:
+        return render_template("error/404.html"), 404
+    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]["id"]
+    submissions = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid"), uid=uid)[0]["cnt"]
+    rank_by_points = db.execute("""
+                                SELECT total_points,
+                                (SELECT COUNT(DISTINCT total_points) + 1
+                                FROM users AS u2
+                                WHERE u2.total_points > u1.total_points) AS rank_by_points
+                                FROM users AS u1
+                                WHERE username=:username
+                                """, username=username)[0]["rank_by_points"]
+    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points)
 
 
 @app.route("/rankings")

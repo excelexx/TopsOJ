@@ -28,10 +28,19 @@
                 <a class="dropdown-item category-select"><option>{{ category['category'] }}</option></a>
             {% endif %}
         {% endfor %}
-
     </ul>
+</div> <br>
+<div id="title-search">
+    <div class="form-floating" style="margin-top: 15px; display: flex;">
+        <input class="form-control mb-3" type="text" id="search-by-title" placeholder="Filter By Problem Name"{% if title %} value="{{ title }}"{% endif %}>
+        <label for="search-by-title">Filter By Problem Name</label>
+        <div class="input-group-append">
+            <button class="btn btn-outline-info" id="filter-problem-name" type="button" style="padding: 10px; font-size: 25px; margin-bottom: 15px; cursor: pointer; margin-left: 15px; width: 75px;">Filter</button>
+        </div>
+    </div>
+
 </div>
-<div style="overflow-x: auto; display: inline-block; margin-top: 15px;">
+<div style="overflow-x: auto; display: inline-block;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark" style="position: sticky; top: 0;">
             <tr>
@@ -98,34 +107,6 @@
     </table>
 </div>
 <script>
-    
-    document.getElementById("category-selector").addEventListener("change", function() {
-        let value = this.value;
-        let kvp = document.location.search.substr(1).split('&');
-        let i = 0;
-        for (; i < kvp.length; i++) {
-            if (kvp[i].startsWith('category=')) {
-                let pair = kvp[i].split('=');
-                pair[1] = value;
-                kvp[i] = pair.join('=');
-                break;
-            }
-        }
-
-        if (i >= kvp.length) {
-            kvp[kvp.length] = ["category", value].join('=');
-        }
-        for (let i = 0; i < kvp.length; i++) {
-            if (kvp[i].startsWith('page')) {
-                let pair = kvp[i].split('=');
-                pair[1] = "1";
-                kvp[i] = pair.join('=');
-                break;
-            }
-        }
-        document.location.search = kvp.join('&');
-    });
-
     document.querySelectorAll('.category-select').forEach(function(item) {
         const categoryValue = encodeURIComponent(item.textContent.trim());
         const url = new URL(document.location.href);
@@ -144,12 +125,43 @@
         item.href = decodeURIComponent(url.toString());
     });
 
-    const url = new URL(document.location.href);
+    filter_btn = document.querySelector("#filter-problem-name");
+    title_search = document.querySelector("#search-by-title");
 
-    // Remove the 'category' parameter
-    url.searchParams.delete('category');
+    filter_btn.addEventListener("click", handleFilter);
+    title_search.addEventListener("keypress", function (event) {
+        if (event.key === 'Enter') {
+            handleFilter();
+        }
+    });
     
-    // Set the href attribute of the element with id "filter-none" to the updated URL
+    function handleFilter() {
+        const search = encodeURIComponent(title_search.value.trim());
+        const url = new URL(document.location.href);
+    
+        if (url.searchParams.has('title')) {
+            url.searchParams.set('title', search);
+        } else {
+            if (url.search) {
+                url.search += '&title=' + search;
+            } else {
+                url.search = '?title=' + search;
+            }
+        }
+    
+        if (url.searchParams.has('page')) {
+            url.searchParams.set('page', 1);
+        }
+    
+        if (url.searchParams.has('category')) {
+            url.searchParams.delete('category');
+        }
+    
+        window.location.href = decodeURIComponent(url.toString());
+    }
+
+    const url = new URL(document.location.href);
+    url.searchParams.delete('category');
     document.querySelector("#filter-none").href = url.toString();
 
 </script>
