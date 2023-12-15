@@ -912,7 +912,6 @@ def draft_problems():
     return render_template('problem/draft_problems.html',
                            data=data, length=-(-length // 50))
 
-
 @app.route("/users/<username>/profile")
 @login_required
 def profile(username):
