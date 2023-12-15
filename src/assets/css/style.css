@@ -319,6 +319,13 @@ body {
     padding-right: 8px;
 }
 
+.gradient-border {
+    border: double 20px solid;
+    padding: 10px;
+    border-image-slice: 1;
+    border-radius: 50px;
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover, 
 input:-webkit-autofill:focus, 

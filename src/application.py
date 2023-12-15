@@ -919,19 +919,39 @@ def profile(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
-    uid = session["user_id"]
-    submissions = db.execute(("SELECT COUNT(*) FROM submissions WHERE user_id=:uid"), uid=uid)[0]["COUNT(*)"]+1
+    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]["id"]
+    submissions = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid"), uid=uid)[0]["cnt"]
+    rank_by_points = db.execute("""
+                                SELECT total_points,
+                                (SELECT COUNT(DISTINCT total_points) + 1
+                                FROM users AS u2
+                                WHERE u2.total_points > u1.total_points) AS rank_by_points
+                                FROM users AS u1
+                                WHERE username=:username
+                                """, username=username)[0]["rank_by_points"]
+    write_file("test.txt", str(rank_by_points))
     return render_template("profile/profile.html", user_data=user_info[0], submissions=int(submissions))
 
 
 @app.route("/rankings")
 @login_required
 def rankings():
-    user_info = db.execute("SELECT * FROM users WHERE verified=1 ORDER BY total_points DESC")
+    user_info = db.execute("SELECT * FROM users WHERE verified=1 AND banned=0 ORDER BY total_points DESC")
+    banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
     is_ongoing_contest = len(db.execute(
         ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
          "start <= datetime('now') ORDER BY end DESC")))
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest)
+    user_info[0]["image"] = "../assets/images/diamond.png"
+    user_info[1]["image"] = "../assets/images/emerald.png"
+    user_info[2]["image"] = "../assets/images/gold.png"
+    user_info[3]["image"] = "../assets/images/silver.png"
+    user_info[4]["image"] = "../assets/images/bronze.png"
+    user_info[0]["title"] = "This user is first place."
+    user_info[1]["title"] = "This user is second place."
+    user_info[2]["title"] = "This user is third place."
+    user_info[3]["title"] = "This user is fourth place."
+    user_info[4]["title"] = "This user is fifth place."
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users)
 
 @app.route("/team")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])

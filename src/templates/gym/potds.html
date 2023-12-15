@@ -4,7 +4,7 @@
 {% block active %}Practice{% endblock %}
 
 {% block main %}
-<h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
+<h1 style="margin-bottom: 10px;">{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.
@@ -15,17 +15,18 @@
                 aria-label="Close"></button>
 </div>
 {% endif %}
+<a href="/mathgym" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px;">Back to Math Gym</a><br>
 <div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div> <br>
 <div style="overflow-x: auto; display: inline-block; margin-top: 15px;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark" style="position: sticky; top: 0;">
             <tr>
-                <th scope="col" style="width: 9%;">Status</th>
-                <th scope="col" style="width: 34%;">Name</th>
+                <th scope="col" style="width: 8%;">Status</th>
+                <th scope="col" style="width: 28%;">Name</th>
                 <th scope="col" style="width: 30%;">Tags</th>
-                <th scope="col" style="width: 9%;">Category</th>
-                <th scope="col" style="width: 9%;">Value</th>
-                <th scope="col" style="width: 9%;">Users</th>
+                <th scope="col" style="width: 18%;">Category</th>
+                <th scope="col" style="width: 8%;">Value</th>
+                <th scope="col" style="width: 8%;">Users</th>
             </tr>
         </thead>
         <tbody>

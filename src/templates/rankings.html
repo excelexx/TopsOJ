@@ -28,16 +28,49 @@
         </thead>
         <tbody>
             {% for i in range(user_data | length) %}
-            <tr>
-                <td>{{ i + 1 }}</td>
-                <td class="username"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
-                <td>{{ user_data[i]["total_points"] }}</td>
-                <td>{{ user_data[i]["contests_completed"] }}</td>
-                <td>{{ user_data[i]["problems_solved"] }}</td>
-            </tr>
+                {% if not user_data[i]["banned"] %}
+                    <tr>
+                        <td>
+                            {{ i + 1 }}
+                            {% if user_data[i]["image"] %}
+                                <img src="{{ user_data[i]["image"] }}"
+                                class="icon growable"
+                                style="width: 24px; height: 24px; margin-left: 10px;"
+                                title="{{ user_data[i]["title"] }}">
+                            {% endif %}
+                        </td>
+                        <td class="username"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
+                        <td>{{ user_data[i]["total_points"] }}</td>
+                        <td>{{ user_data[i]["contests_completed"] }}</td>
+                        <td>{{ user_data[i]["problems_solved"] }}</td>
+                    </tr>
+                {% endif %}
             {% endfor %}
         </tbody>
     </table>
+    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+        <br> <h2>Banned Users</h2>
+        <table class="table table-hover table-full-width">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col" style="width: 40%;">Username</th>
+                    <th scope="col" style="width: 23%;">Points</th>
+                    <th scope="col" style="width: 23%;">Contests Participated</th>
+                    <th scope="col" style="width: 24%">Problems Solved</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(banned_users | length) %}
+                    <tr>
+                        <td class="username" style="background-color: #f0b4b4;"><a href="/users/{{ banned_users[i]["username"] }}/profile" style="font-weight: bold; color: red;">{{ banned_users[i]["username"] }}</a></td>
+                        <td style="background-color: red;">{{ banned_users[i]["total_points"] }}</td>
+                        <td style="background-color: red;">{{ banned_users[i]["contests_completed"] }}</td>
+                        <td style="background-color: red;">{{ banned_users[i]["problems_solved"] }}</td>
+                    </tr>
+                {% endfor %}
+           </tbody>
+        </table>
+    {% endif %}
 </div>
 
 

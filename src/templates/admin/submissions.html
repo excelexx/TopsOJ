@@ -24,8 +24,8 @@
                 <tr>
                     <td>{{ row["id"] }}</td>
                     <td class="dt">{{ row["date"] }}</td>
-                    <td>{{ row["username"] }}</td>
-                    <td>{{ row["problem_id"] }}</td>
+                    <td><a href="/users/{{ row["username"] }}/profile">{{ row["username"] }}</a></td>
+                    <td><a href="/problem/{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
                     <td>{{ row["contest_id"] }}</td>
                     <td onclick="alert('{{ row["submitted"] }}')"><a href="#" onclick="return false;">
                         {{ 'AC' if row["correct"] else 'WA' }}

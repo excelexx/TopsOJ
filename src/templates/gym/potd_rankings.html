@@ -4,7 +4,7 @@
 {% block active %}Math Gym{% endblock %}
 
 {% block main %}
-<h1>POTD Rankings</h1> <br>
+<h1>POTD Rankings</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.
@@ -15,7 +15,14 @@
                 aria-label="Close"></button>
 </div>
 {% endif %}
-<div style="overflow-x: auto;">
+<a href="/mathgym/potds" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Go to POTDS</a>
+<a href="/mathgym" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Back to Math Gym</a><br>
+<div id="point-info" style="border: 2px transparent; border-radius: 10px; display: block; padding: 10px; max-width: 350px; background: linear-gradient(135deg, #a7e9ff, #91a9fa);">
+    Normal and old POTD's are worth <b>1 point.</b>
+    <br>
+    Challenge POTD's are worth <b>2 points.</b>
+</div>
+<div style="overflow-x: auto; margin-top: 15px;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark">
             <tr>

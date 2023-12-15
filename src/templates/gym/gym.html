@@ -4,6 +4,17 @@
 {% block active %}Math Gym{% endblock %}
 
 {% block main %}
+<style>
+    .card {
+        background-color: white!important;
+    }
+
+    .card:hover {
+        background: linear-gradient(to right, white, lightyellow, white);!important;
+        transform: scale(1.03);
+    }
+</style>
+
 <h1>Math Gym</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
@@ -16,12 +27,13 @@
 </div>
 {% endif %}
 <div class="row">
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-green">
+    <div class="col-sm-6" style="margin-bottom: 30px; margin-top: 20px;">
+        <div class="card" style="background-color: white; border: 20px solid transparent; border-image: linear-gradient(to right, white, lightblue, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
             <div class="card-body">
                 <h4 class="card-title"><b>Practice Problems</b></h5>
                 <p class="card-text">Explore thousands of practice problems in all the big contests.</p>
                 <a class="badge bg-info rounded-pill growable" href="/problems" role="button" style="margin-bottom: 15px; padding: 8px; font-size: 15px;"><b>All Problems</b></a>
+                <a class="badge bg-primary rounded-pill growable" href="/rankings" role="button" style="margin-bottom: 15px; padding: 8px; font-size: 15px; margin-left: 10px;"><b>Global Rankings</b></a>
                 <details style="margin-bottom: 5px;">
                     <summary style="margin-bottom: 5px; color: #741F22;"><b>MAA Categories</b></summary>
                     <div id="amc-8-grouping" style="margin-bottom: 5px;">
@@ -51,68 +63,67 @@
             </div>
         </div>
     </div>
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-red">
+    <div class="col-sm-6" style="margin-bottom: 30px; margin-top: 20px;">
+        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, pink, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
             <div class="card-body">
                 <h4 class="card-title"><b>Problem of the Day</b></h5>
                 <p class="card-text">Solve daily problems and build up your streak!</p>
                 <a class="badge bg-info rounded-pill growable" href="/mathgym/potds" role="button" style="margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>All POTD's</b></a>
                 <a class="badge bg-info rounded-pill growable" href="/problem/{{ most_recent_potd }}" role="button" style="margin-bottom: 10px; padding: 8px;"><b>Most Recent POTD</b></a> <br>
                 <a class="badge bg-primary rounded-pill growable" href="/mathgym/potdrankings" role="button" style="margin-bottom: 10px; padding: 8px; font-size: 15px;"><b>POTD Rankings</b></a>
-                <p class="card-text">The POTD's (Problem of the Day) are not meant to be extremely challenging, they will range from AMC 10 to AIME P15 level. Join our <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a> for early access to POTD's!</p>
-                <p class="card-text">After POTD #21, we started having a normal POTD and a challenge POTD. Normal POTD's are worth 1 point and challenge POTD's are worth 2 in the POTD leaderboard. Any POTD's before POTD #21 are worth 1 point.</p>
+                <p class="card-text">Join our <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a> for early access to POTD's! POTD's were split into normal and challenge mode after POTD #21.</p>
                 <p class="card-text">There are currently <b style="color: #741F22">{{ potd_count }}</b> POTD's on TopsOJ.</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-purple">
+    <div class="col-sm-6" style="margin-bottom: 30px;">
+        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, red, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
             <div class="card-body">
                 <h4 class="card-title"><b>Mental Math Practice</b></h5>
+                <p class="card-text">Mental math is very important in math contests! Practice your speed and consistency in our randomized mental math drill generator.</p>
+                <a class="badge bg-info rounded-pill growable" href="/mathgym/mentalmath" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px; margin-bottom: 10px;"><b>Practice Mental Math</b></a><br>
                 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
-                    <p class="card-text">Mental math is very important in math contests! Practice your speed and stamina in our mental math generator.</p>
-                    <a class="badge bg-primary rounded-pill growable" href="/mathgym/mentalmath" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px; margin-bottom: 10px;"><b>Practice Mental Math</b></a><br>
                     <a class="badge bg-primary rounded-pill growable" href="/mathgym/mentalmath" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>View Mental Math Leaderboard</b></a>
                 {% else %}
-                Coming Soon!
+                Leaderboards Coming Soon!
                 {% endif %}
             </div>
         </div>
     </div>
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-blue">
+    <div class="col-sm-6" style="margin-bottom: 30px;">
+        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, yellow, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
             <div class="card-body">
                 <h4 class="card-title"><b>Blitz</b></h5>
                 <p class="card-text">Coming Soon!</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-yellow">
+    <div class="col-sm-6" style="margin-bottom: 30px;">
+        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, cyan, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
             <div class="card-body">
                 <h4 class="card-title"><b>Sprint</b></h5>
                 <p class="card-text">Coming Soon!</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-orange">
+    <div class="col-sm-6" style="margin-bottom: 30px;">
+        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, blue, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
             <div class="card-body">
                 <h4 class="card-title"><b>Zen</b></h5>
                 <p class="card-text">Coming Soon!</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-blue">
+    <div class="col-sm-6" style="margin-bottom: 30px;">
+        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, green, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
             <div class="card-body">
                 <h4 class="card-title"><b>Mock Generator</b></h5>
                 <p class="card-text">Coming Soon!</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-red">
+    <div class="col-sm-6" style="margin-bottom: 30px;">
+        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, orange, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
             <div class="card-body">
                 <h4 class="card-title"><b>Resources</b></h5>
                 <p class="card-text">Coming Soon!</p>
