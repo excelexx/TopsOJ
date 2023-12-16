@@ -40,51 +40,55 @@
     <br>
     <hr>
 
-    <span title="The rank of the user by their points. Lower is better." style="font-weight: bold; font-size: 20px;">Rank by Points: <span style="color: #741F22;">{{ rank_by_points }}</span></span>
-    {% if rank_by_points == 1 %}
-        <img src="../../../assets/images/diamond.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% elif rank_by_points == 2 %}
-        <img src="../../../assets/images/emerald.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% elif rank_by_points == 3 %}
-        <img src="../../../assets/images/gold.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% elif rank_by_points == 4 %}
-        <img src="../../../assets/images/silver.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% elif rank_by_points == 5 %}
-        <img src="../../../assets/images/bronze.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% endif %}
+    <div id="rank-by-points">
+        <span title="The rank of the user by their points. Lower is better." style="font-weight: bold; font-size: 20px;{% if points_gradient %} background: {{ points_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Points: <span style="color: #741F22;">{{ rank_by_points }}</span></span>
+        {% if rank_by_points == 1 %}
+            <img src="../../../assets/images/diamond.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% elif rank_by_points == 2 %}
+            <img src="../../../assets/images/emerald.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% elif rank_by_points == 3 %}
+            <img src="../../../assets/images/gold.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% elif rank_by_points == 4 %}
+            <img src="../../../assets/images/silver.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% elif rank_by_points == 5 %}
+            <img src="../../../assets/images/bronze.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% endif %}
+    </div>
     <br>
-    <span title="The rank of the user by their problems solved. Lower is better." style="font-weight: bold; font-size: 20px;">Rank by Problems Solved: <span style="color: #741F22;">{{ rank_by_solved }}</span>
-    {% if rank_by_solved == 1 %}
-        <img src="../../../assets/images/diamond.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% elif rank_by_solved == 2 %}
-        <img src="../../../assets/images/emerald.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% elif rank_by_solved == 3 %}
-        <img src="../../../assets/images/gold.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% elif rank_by_solved == 4 %}
-        <img src="../../../assets/images/silver.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% elif rank_by_solved == 5 %}
-        <img src="../../../assets/images/bronze.png"
-        class="icon growable"
-        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
-    {% endif %}
+    <div id="rank-by-solved">
+        <span title="The rank of the user by their problems solved. Lower is better." style="font-weight: bold; font-size: 20px; {% if solved_gradient %} background: {{ solved_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Problems Solved: <span style="color: #741F22;">{{ rank_by_solved }}</span>
+        {% if rank_by_solved == 1 %}
+            <img src="../../../assets/images/diamond.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% elif rank_by_solved == 2 %}
+            <img src="../../../assets/images/emerald.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% elif rank_by_solved == 3 %}
+            <img src="../../../assets/images/gold.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% elif rank_by_solved == 4 %}
+            <img src="../../../assets/images/silver.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% elif rank_by_solved == 5 %}
+            <img src="../../../assets/images/bronze.png"
+            class="icon growable"
+            style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+        {% endif %}
+    </div>
     <br>
 </div>
 {% endblock %}

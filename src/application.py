@@ -967,8 +967,30 @@ def userinfo(username):
     rank_by_solved = db.execute(("SELECT problems_solved, (SELECT COUNT(DISTINCT problems_solved) + 1 "
                                 "FROM users AS u2 WHERE u2.problems_solved > u1.problems_solved) AS " "rank_by_solved FROM users AS u1 WHERE username=:username AND banned=0 "),
                                 username=username)[0]["rank_by_solved"]
+    points_gradient, solved_gradient = "", ""
+    if rank_by_points == 1:
+        points_gradient = "linear-gradient(90deg, rgba(0,176,255,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_points == 2:
+        points_gradient = "linear-gradient(90deg, rgba(80,200,120,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_points == 3:
+        points_gradient = "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_points == 4:
+        points_gradient = "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_points == 5:
+        points_gradient = "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
+
+    if rank_by_solved == 1:
+        solved_gradient = "linear-gradient(90deg, rgba(0,176,255,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_solved == 2:
+        solved_gradient = "linear-gradient(90deg, rgba(80,200,120,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_solved == 3:
+        solved_gradient = "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_solved == 4:
+        solved_gradient = "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_solved == 5:
+        solved_gradient = "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
     
-    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points, rank_by_solved=rank_by_solved)
+    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points, rank_by_solved=rank_by_solved, points_gradient=points_gradient, solved_gradient=solved_gradient)
 
 @app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
 @login_required
