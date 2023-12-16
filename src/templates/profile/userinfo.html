@@ -6,8 +6,13 @@
 
 {% block main %}
 <div class="profileDiv">
-    <h1><b>User Info - {{ user_data["username"] }}</b></h1>
+    <h1>User Info - <b>{{ user_data["username"] }}</b></h1>
     <hr>
+    <a class="badge bg-info rounded-pill growable"
+       style="padding: 10px; font-size: 15px;"
+       href="../profile">
+       Back to profile
+    </a> <br><br>
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
         <b>[ADMIN AND USER ONLY]</b>
         <div><b>Email:</b> {{ user_data["email"] }}</div>

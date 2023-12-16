@@ -55,6 +55,22 @@ def problem():
     }
     return json_success(returns)
 
+@api.route("/profile")
+def profiledata(user_id):
+    if "id" not in request.args:
+        return json_fail("Must provide user ID", 400)
+    uid = request.args["id"]
+    data = db.execute("SELECT * FROM users WHERE id=:uid", pid=uid)
+    if len(data) == 0:
+        return json_fail("User not found", 404)
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+    profile_html = read_file(f"metadata/users/{uid}/profile.html")
+
+    returns = {
+        "profile_md": profile_md,
+        "profile_html": profile_html,
+    }
+    return json_success(returns)
 
 @api.route("/instancer/query")
 @api_login_required
@@ -268,7 +284,6 @@ def contest_scoreboard(contest_id):
 @api.route("/contests")
 @api_login_required
 def contests():
-    
     if "id" not in request.args:
         return json_fail("Must specify ids", 400)
     ids = request.args["id"].split(",")
