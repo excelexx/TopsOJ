@@ -378,6 +378,8 @@ def confirm_register(token):
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    open('metadata/users/' + session["user_id"] + '/description.md', 'w').close()
+    open('metadata/users/' + session["user_id"] + '/description.html', 'w').close()
 
     logger.info((f"User #{session['user_id']} ({session['username']}) has successfully "
                  f"registered on IP {request.remote_addr}"), extra={"section": "auth"})

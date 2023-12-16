@@ -56,11 +56,11 @@ def problem():
     return json_success(returns)
 
 @api.route("/profile")
-def profiledata(user_id):
+def profiledata():
     if "id" not in request.args:
         return json_fail("Must provide user ID", 400)
     uid = request.args["id"]
-    data = db.execute("SELECT * FROM users WHERE id=:uid", pid=uid)
+    data = db.execute("SELECT * FROM users WHERE id=:uid", uid=uid)
     if len(data) == 0:
         return json_fail("User not found", 404)
     profile_md = read_file(f"metadata/users/{uid}/profile.md")

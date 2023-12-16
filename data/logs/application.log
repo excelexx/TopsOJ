@@ -9798,3 +9798,164 @@ Traceback (most recent call last):
 jinja2.exceptions.UndefinedError: 'contest' is undefined
 [TOPSOJ] [problem] [INFO] [2023-12-16 13:20:45,137] User #1 (admin) published potd_0026_challenge
 [TOPSOJ] [problem] [INFO] [2023-12-16 13:20:50,508] User #1 (admin) published potd_0026_normal
+[2023-12-16 13:26:12 +0000] [19227] [INFO] Worker exiting (pid: 19227)
+[2023-12-16 13:26:12 +0000] [19226] [INFO] Worker exiting (pid: 19226)
+[2023-12-16 13:26:12 +0000] [19228] [INFO] Worker exiting (pid: 19228)
+[2023-12-16 13:26:12 +0000] [19220] [INFO] Handling signal: term
+[2023-12-16 13:26:12 +0000] [19220] [ERROR] Worker (pid:19226) was sent SIGTERM!
+[2023-12-16 13:26:12 +0000] [19220] [ERROR] Worker (pid:19227) was sent SIGTERM!
+[2023-12-16 13:26:12 +0000] [19220] [ERROR] Worker (pid:19228) was sent SIGTERM!
+[2023-12-16 13:26:12 +0000] [19220] [INFO] Shutting down: Master
+[2023-12-16 13:26:13 +0000] [32743] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 13:26:13 +0000] [32743] [INFO] Listening at: unix:/topsoj.sock (32743)
+[2023-12-16 13:26:13 +0000] [32743] [INFO] Using worker: sync
+[2023-12-16 13:26:13 +0000] [32749] [INFO] Booting worker with pid: 32749
+[2023-12-16 13:26:13 +0000] [32752] [INFO] Booting worker with pid: 32752
+[2023-12-16 13:26:13 +0000] [32753] [INFO] Booting worker with pid: 32753
+2023-12-16 13:26:20,200 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:26:20,202 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:26:20,406 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:26:20,407 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:26:22,189 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:26:22,191 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:26:35,403 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: profiledata() missing 1 required positional argument: 'user_id'
+2023-12-16 13:26:46,830 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: profiledata() missing 1 required positional argument: 'user_id'
+2023-12-16 13:26:48,390 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: profiledata() missing 1 required positional argument: 'user_id'
+2023-12-16 13:27:00,881 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: profiledata() missing 1 required positional argument: 'user_id'
+[2023-12-16 13:27:53 +0000] [32749] [INFO] Worker exiting (pid: 32749)
+[2023-12-16 13:27:53 +0000] [32752] [INFO] Worker exiting (pid: 32752)
+[2023-12-16 13:27:53 +0000] [32753] [INFO] Worker exiting (pid: 32753)
+[2023-12-16 13:27:53 +0000] [32743] [INFO] Handling signal: term
+[2023-12-16 13:27:53 +0000] [32743] [ERROR] Worker (pid:32749) was sent SIGTERM!
+[2023-12-16 13:27:53 +0000] [32743] [ERROR] Worker (pid:32752) was sent SIGTERM!
+[2023-12-16 13:27:53 +0000] [32743] [ERROR] Worker (pid:32753) was sent SIGTERM!
+[2023-12-16 13:27:53 +0000] [32743] [INFO] Shutting down: Master
+[2023-12-16 13:27:54 +0000] [32826] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 13:27:54 +0000] [32826] [INFO] Listening at: unix:/topsoj.sock (32826)
+[2023-12-16 13:27:54 +0000] [32826] [INFO] Using worker: sync
+[2023-12-16 13:27:54 +0000] [32829] [INFO] Booting worker with pid: 32829
+[2023-12-16 13:27:54 +0000] [32831] [INFO] Booting worker with pid: 32831
+[2023-12-16 13:27:54 +0000] [32835] [INFO] Booting worker with pid: 32835
+2023-12-16 13:27:59,874 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:27:59,875 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:28:00,140 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:28:00,140 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:28:00,238 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 63, in profiledata
+    data = db.execute("SELECT * FROM users WHERE id=:uid", pid=uid)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 238, in execute
+    raise RuntimeError("missing value for placeholder (:{})".format(name))
+RuntimeError: missing value for placeholder (:uid)
+2023-12-16 13:28:00,303 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:28:00,303 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-16 13:28:33 +0000] [32835] [INFO] Worker exiting (pid: 32835)
+[2023-12-16 13:28:33 +0000] [32831] [INFO] Worker exiting (pid: 32831)
+[2023-12-16 13:28:33 +0000] [32826] [INFO] Handling signal: term
+[2023-12-16 13:28:33 +0000] [32829] [INFO] Worker exiting (pid: 32829)
+[2023-12-16 13:28:35 +0000] [32826] [INFO] Shutting down: Master
+[2023-12-16 13:28:36 +0000] [32891] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 13:28:36 +0000] [32891] [INFO] Listening at: unix:/topsoj.sock (32891)
+[2023-12-16 13:28:36 +0000] [32891] [INFO] Using worker: sync
+[2023-12-16 13:28:36 +0000] [32899] [INFO] Booting worker with pid: 32899
+[2023-12-16 13:28:36 +0000] [32902] [INFO] Booting worker with pid: 32902
+[2023-12-16 13:28:36 +0000] [32903] [INFO] Booting worker with pid: 32903
+2023-12-16 13:28:41,399 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:28:41,400 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:28:41,590 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:28:41,590 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:28:41,719 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/1/profile.md'
+2023-12-16 13:28:41,882 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:28:41,883 DEBUG root MainThread : Settings validation: Homepage file exists.
