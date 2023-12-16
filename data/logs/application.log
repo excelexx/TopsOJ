@@ -304,3 +304,133 @@ ValueError: not enough values to unpack (expected 2, got 0)
 2023-12-16 14:13:47,949 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-12-16 14:13:48,160 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-12-16 14:13:48,167 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-16 14:26:27 +0000] [35517] [INFO] Worker exiting (pid: 35517)
+[2023-12-16 14:26:27 +0000] [35516] [INFO] Worker exiting (pid: 35516)
+[2023-12-16 14:26:27 +0000] [35512] [INFO] Handling signal: term
+[2023-12-16 14:26:27 +0000] [35519] [INFO] Worker exiting (pid: 35519)
+[2023-12-16 14:26:28 +0000] [35512] [ERROR] Worker (pid:35517) was sent SIGTERM!
+[2023-12-16 14:26:28 +0000] [35512] [ERROR] Worker (pid:35516) was sent SIGTERM!
+[2023-12-16 14:26:29 +0000] [35512] [INFO] Shutting down: Master
+[2023-12-16 14:26:30 +0000] [36151] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 14:26:30 +0000] [36151] [INFO] Listening at: unix:/topsoj.sock (36151)
+[2023-12-16 14:26:30 +0000] [36151] [INFO] Using worker: sync
+[2023-12-16 14:26:30 +0000] [36159] [INFO] Booting worker with pid: 36159
+[2023-12-16 14:26:30 +0000] [36160] [INFO] Booting worker with pid: 36160
+[2023-12-16 14:26:30 +0000] [36161] [INFO] Booting worker with pid: 36161
+2023-12-16 14:26:36,758 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:26:36,760 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:26:36,947 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:26:36,947 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:26:37,151 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:26:37,151 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-16 14:27:24 +0000] [36151] [INFO] Handling signal: term
+[2023-12-16 14:27:24 +0000] [36160] [INFO] Worker exiting (pid: 36160)
+[2023-12-16 14:27:24 +0000] [36161] [INFO] Worker exiting (pid: 36161)
+[2023-12-16 14:27:24 +0000] [36159] [INFO] Worker exiting (pid: 36159)
+[2023-12-16 14:27:26 +0000] [36151] [INFO] Shutting down: Master
+[2023-12-16 14:27:27 +0000] [36222] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 14:27:27 +0000] [36222] [INFO] Listening at: unix:/topsoj.sock (36222)
+[2023-12-16 14:27:27 +0000] [36222] [INFO] Using worker: sync
+[2023-12-16 14:27:27 +0000] [36224] [INFO] Booting worker with pid: 36224
+[2023-12-16 14:27:27 +0000] [36230] [INFO] Booting worker with pid: 36230
+[2023-12-16 14:27:27 +0000] [36233] [INFO] Booting worker with pid: 36233
+2023-12-16 14:27:32,920 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:27:32,922 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:27:33,159 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:27:33,160 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:27:33,391 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:27:33,394 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-16 14:27:56 +0000] [36224] [INFO] Worker exiting (pid: 36224)
+[2023-12-16 14:27:56 +0000] [36230] [INFO] Worker exiting (pid: 36230)
+[2023-12-16 14:27:56 +0000] [36233] [INFO] Worker exiting (pid: 36233)
+[2023-12-16 14:27:56 +0000] [36222] [INFO] Handling signal: term
+[2023-12-16 14:27:56 +0000] [36222] [ERROR] Worker (pid:36224) was sent SIGTERM!
+[2023-12-16 14:27:56 +0000] [36222] [ERROR] Worker (pid:36233) was sent SIGTERM!
+[2023-12-16 14:27:56 +0000] [36222] [ERROR] Worker (pid:36230) was sent SIGTERM!
+[2023-12-16 14:27:56 +0000] [36222] [INFO] Shutting down: Master
+[2023-12-16 14:27:57 +0000] [36262] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 14:27:57 +0000] [36262] [INFO] Listening at: unix:/topsoj.sock (36262)
+[2023-12-16 14:27:57 +0000] [36262] [INFO] Using worker: sync
+[2023-12-16 14:27:57 +0000] [36264] [INFO] Booting worker with pid: 36264
+[2023-12-16 14:27:57 +0000] [36265] [INFO] Booting worker with pid: 36265
+[2023-12-16 14:27:57 +0000] [36266] [INFO] Booting worker with pid: 36266
+2023-12-16 14:28:02,888 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:28:02,889 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:28:03,076 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:28:03,079 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:28:03,263 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:28:03,264 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-16 14:29:16 +0000] [36264] [INFO] Worker exiting (pid: 36264)
+[2023-12-16 14:29:16 +0000] [36265] [INFO] Worker exiting (pid: 36265)
+[2023-12-16 14:29:16 +0000] [36266] [INFO] Worker exiting (pid: 36266)
+[2023-12-16 14:29:16 +0000] [36262] [INFO] Handling signal: term
+[2023-12-16 14:29:17 +0000] [36262] [INFO] Shutting down: Master
+[2023-12-16 14:29:18 +0000] [36324] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 14:29:18 +0000] [36324] [INFO] Listening at: unix:/topsoj.sock (36324)
+[2023-12-16 14:29:18 +0000] [36324] [INFO] Using worker: sync
+[2023-12-16 14:29:18 +0000] [36326] [INFO] Booting worker with pid: 36326
+[2023-12-16 14:29:18 +0000] [36327] [INFO] Booting worker with pid: 36327
+[2023-12-16 14:29:18 +0000] [36328] [INFO] Booting worker with pid: 36328
+2023-12-16 14:29:24,349 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:29:24,350 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:29:24,527 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:29:24,528 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:29:24,727 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:29:24,727 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:29:24,992 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 827, in problems
+    write_file("test.txt", all_tags)
+  File "/root/TopsOJ/src/helpers.py", line 202, in write_file
+    file.write(text)
+TypeError: write() argument must be str, not list
+[2023-12-16 14:29:43 +0000] [36327] [INFO] Worker exiting (pid: 36327)
+[2023-12-16 14:29:43 +0000] [36326] [INFO] Worker exiting (pid: 36326)
+[2023-12-16 14:29:43 +0000] [36328] [INFO] Worker exiting (pid: 36328)
+[2023-12-16 14:29:43 +0000] [36324] [INFO] Handling signal: term
+[2023-12-16 14:29:46 +0000] [36324] [INFO] Shutting down: Master
+[2023-12-16 14:29:47 +0000] [36393] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 14:29:47 +0000] [36393] [INFO] Listening at: unix:/topsoj.sock (36393)
+[2023-12-16 14:29:47 +0000] [36393] [INFO] Using worker: sync
+[2023-12-16 14:29:47 +0000] [36398] [INFO] Booting worker with pid: 36398
+[2023-12-16 14:29:47 +0000] [36399] [INFO] Booting worker with pid: 36399
+[2023-12-16 14:29:47 +0000] [36400] [INFO] Booting worker with pid: 36400
+2023-12-16 14:29:53,459 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:29:53,461 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:29:53,586 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:29:53,586 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:29:53,867 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:29:53,867 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-16 14:30:07 +0000] [36393] [INFO] Handling signal: term
+[2023-12-16 14:30:07 +0000] [36398] [INFO] Worker exiting (pid: 36398)
+[2023-12-16 14:30:07 +0000] [36400] [INFO] Worker exiting (pid: 36400)
+[2023-12-16 14:30:07 +0000] [36399] [INFO] Worker exiting (pid: 36399)
+[2023-12-16 14:30:09 +0000] [36393] [INFO] Shutting down: Master
+[2023-12-16 14:30:09 +0000] [36447] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 14:30:09 +0000] [36447] [INFO] Listening at: unix:/topsoj.sock (36447)
+[2023-12-16 14:30:09 +0000] [36447] [INFO] Using worker: sync
+[2023-12-16 14:30:09 +0000] [36455] [INFO] Booting worker with pid: 36455
+[2023-12-16 14:30:09 +0000] [36456] [INFO] Booting worker with pid: 36456
+[2023-12-16 14:30:09 +0000] [36457] [INFO] Booting worker with pid: 36457
+2023-12-16 14:30:15,612 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:30:15,612 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:30:15,826 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:30:15,827 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 14:30:16,061 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 14:30:16,061 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2023-12-16 14:56:37,739] User #1 (admin) created problem potd_0027_normal

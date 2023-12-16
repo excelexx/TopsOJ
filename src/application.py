@@ -788,23 +788,6 @@ def problems():
         length = db.execute(("SELECT COUNT(*) AS cnt FROM problems WHERE "
                              "draft=0 AND category=?"), category)[0]["cnt"]
     elif title is not None:
-        # calculate_combined_score = lambda input_str, target_str: (
-        #     0.2 * fuzz.ratio(input_str.replace(" ", ""), target_str.replace(" ", "")) +
-        #     0.4 * fuzz.partial_ratio(input_str.replace(" ", ""), target_str.replace(" ", "")) +
-        #     0.4 * fuzz.token_sort_ratio(input_str.replace(" ", ""), target_str.replace(" ", "")) +
-        #     0.1 * fuzz.token_set_ratio(input_str.replace(" ", ""), target_str.replace(" ", ""))
-        # )
-
-        # query = (
-        #     "SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
-        #     "FROM problems LEFT JOIN problem_solved ON "
-        #     "problems.id=problem_solved.problem_id "
-        #     "WHERE (draft=0 AND " + " AND ".join(["calculate_combined_score(?, LOWER(REPLACE(name, ' ', ''))) >= 80"] * len(search_term.split())) +
-        #     ") GROUP BY problems.id HAVING COUNT(*) = ? ORDER BY id ASC LIMIT 50 OFFSET ?"
-        # )
-
-        # params = tuple([search_term, page])
-        # data_test = db.execute(qeury, params)
         data = db.execute(
             ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
              "FROM problems LEFT JOIN problem_solved ON "
@@ -838,10 +821,13 @@ def problems():
     attempted = db.execute("SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
                            "AND user_id=:uid", uid=session["user_id"])
     incorrect = set([val['problem_id'] for val in attempted if val['problem_id'] not in solved])
+    tags_raw = db.execute(("SELECT DISTINCT tags.name FROM tags "
+                           "JOIN problem_tags ON tags.id = problem_tags.tag_id;"))
+    all_tags = ["None"]+sorted([val['name'] for val in tags_raw])
 
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
-                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title)
+                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
