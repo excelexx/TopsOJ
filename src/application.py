@@ -949,17 +949,7 @@ def profile(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
-    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]["id"]
-    submissions = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid"), uid=uid)[0]["cnt"]
-    rank_by_points = db.execute("""
-                                SELECT total_points,
-                                (SELECT COUNT(DISTINCT total_points) + 1
-                                FROM users AS u2
-                                WHERE u2.total_points > u1.total_points) AS rank_by_points
-                                FROM users AS u1
-                                WHERE username=:username AND banned=0
-                                """, username=username)[0]["rank_by_points"]
-    return render_template("profile/profile.html", user_data=user_info[0], submissions=int(submissions))
+    return render_template("profile/profile.html", user_data=user_info[0])
 
 @app.route("/users/<username>/profile/userinfo")
 @login_required
@@ -978,6 +968,28 @@ def userinfo(username):
     
     return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points, rank_by_solved=rank_by_solved)
 
+@app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
+@login_required
+def editprofile(username):
+    data = db.execute("SELECT * FROM users WHERE username=:username", username=username)
+    if len(data) == 0:
+        return render_template("error/404.html"), 404
+    uid = data[0]["id"]
+    if session["username"] != username or session["user_id"] != uid:
+        return render_template("error/404.html"), 404
+    if request.method == "GET":
+        return render_template('profile/edit_profile.html', data=data[0])
+    new_profile_md = request.form.get("profile_md")
+    new_profile_html = request.form.get("profile_html")
+    if not new_profile_md:
+        flash('You have not entered a description.', 'danger')
+        return render_template('problem/edit_problem.html', data=data[0]), 400
+    write_file('metadata/users/' + uid + '/description.md', new_profile_md)
+    write_file('metadata/users/' + uid + '/description.html', new_profile_html)
+    logger.info((f"User #{session['user_id']} ({session['username']}) updated their profile"),
+                extra={"section": "profile"})
+    flash('Problem successfully edited', 'success')
+    return redirect(f"/users/{username}/profile")
 
 @app.route("/rankings")
 @login_required
