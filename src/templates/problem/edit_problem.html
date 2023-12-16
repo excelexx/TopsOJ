@@ -111,21 +111,17 @@
     const html_description = document.querySelector("#description_html");
     var desc_opened = false;
     !async function() {
-        const md_desc_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
-        .then(b => JSON.parse(b)).then(b => {
-            if (b['status'] !== "success") {
-                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-                return;
-            } return b["data"]["description_md"];
-        }).catch(e => { console.error(e); });
-        const html_desc_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
-        .then(b => JSON.parse(b)).then(b => {
-            if (b['status'] !== "success") {
-                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-                return;
-            } return b["data"]["description_html"];
-        }).catch(e => { console.error(e); });
-        if (md_desc_data === "") {
+        var md_desc_data, html_desc_data;
+        const apiResponse = await fetch("/api/problem?id=" + problemId)
+        .then((response) => response.json()).catch((error) => {
+            console.error(error);
+            throw error;
+        }); if (apiResponse['status'] !== "success") {
+            console.log(`API fail: status: ${apiResponse["status"]}, message: ${apiResponse["message"]}`);
+        } else {
+            md_desc_data = apiResponse["data"]["description_md"];
+            html_desc_data = apiResponse["data"]["description_html"];
+        } if (md_desc_data === "") {
             md_raw_description.innerText = "The markdown for the description goes here...";
             html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
         } else {

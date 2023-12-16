@@ -6,7 +6,7 @@
 
 {% block main %}
 <h1>Edit Profile</h1> <br>
-<button title="Standard markdown and latex is supported."class="btn btn-secondary fw-bold" id="open_hint" type="button">Open Markdown Editor</button>
+<button title="Standard markdown and latex is supported." class="btn btn-secondary fw-bold" id="open_prof" type="button">Open Markdown Editor</button>
 <div class="row" id="profile">
     <div class="col-sm">
         <h4><u>Raw Markdown - Profile</u></h4>
@@ -16,49 +16,47 @@
         <div id="profile_html"></div>
     </div>
 </div> <hr>
-<input type="hidden" id="md_inp_hint" name="profile_md">
-<input type="hidden" id="html_inp_hint" name="profile_html">
+<input type="hidden" id="md_inp_prof" name="profile_md">
+<input type="hidden" id="html_inp_prof" name="profile_html">
 {% endblock %}
 {% block script %}
-const uid = "{{ data["id"] }}";
-const md_raw_description = document.querySelector("#description_md_raw");
-const html_description = document.querySelector("#description_html");
-var desc_opened = false;
-!async function() {
-    const md_desc_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
-    .then(b => JSON.parse(b)).then(b => {
-        if (b['status'] !== "success") {
-            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-            return;
-        } return b["data"]["description_md"];
-    }).catch(e => { console.error(e); });
-    const html_desc_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
-    .then(b => JSON.parse(b)).then(b => {
-        if (b['status'] !== "success") {
-            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-            return;
-        } return b["data"]["description_html"];
-    }).catch(e => { console.error(e); });
-    if (md_desc_data === "") {
-        md_raw_description.innerText = "The markdown for the description goes here...";
-        html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
-    } else {
-        md_raw_description.innerText = md_desc_data;
-        html_description.innerHTML = html_desc_data;
-        document.querySelector("#md_inp_desc").value = md_desc_data;
-        document.querySelector("#html_inp_desc").value = html_desc_data;
-        renderLatex();
-    } document.querySelector("#open_description").addEventListener("click", function() {
-        let inp_desc_data = md_desc_data;
-        if (desc_opened) inp_desc_data = md_raw_description.innerText;
-        md2html_interactive(inp_desc_data).then((result) => {
-            md_raw_description.innerText = result.md;
-            html_description.innerHTML = result.html;
+<script>
+    const uid = "{{ data["id"] }}";
+    const md_raw_profile = document.querySelector("#profile_md_raw");
+    const html_profile = document.querySelector("#profile_html");
+    var profile_opened = false;
+    !async function() {
+        var md_prof_data, html_prof_data;
+        const apiResponse = await fetch("/api/profile?id=" + uid)
+        .then((response) => response.json()).catch((error) => {
+            console.error(error);
+            throw error;
+        }); if (apiResponse['status'] !== "success") {
+            console.log(`API fail: status: ${apiResponse["status"]}, message: ${apiResponse["message"]}`);
+        } else {
+            md_prof_data = apiResponse["data"]["profile_md"];
+            html_prof_data = apiResponse["data"]["profile_html"];
+        } if (md_prof_data === "") {
+            md_raw_profile.innerText = "The markdown for the description goes here...";
+            html_profile.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+        } else {
+            md_raw_profile.innerText = md_prof_data;
+            html_profile.innerHTML = html_prof_data;
+            document.querySelector("#md_inp_prof").value = md_prof_data;
+            document.querySelector("#html_inp_prof").value = html_prof_data;
             renderLatex();
-            document.querySelector("#md_inp_desc").value = result.md;
-            document.querySelector("#html_inp_desc").value = result.html;
-            if (!desc_opened) desc_opened = true;
-        }).catch((e) => { console.error(e); });
-    });
-} ();
+        } document.querySelector("#open_prof").addEventListener("click", function() {
+            let inp_desc_data = md_prof_data;
+            if (profile_opened) inp_desc_data = md_raw_profile.innerText;
+            md2html_interactive(inp_desc_data).then((result) => {
+                md_raw_profile.innerText = result.md;
+                html_profile.innerHTML = result.html;
+                renderLatex();
+                document.querySelector("#md_inp_prof").value = result.md;
+                document.querySelector("#html_inp_prof").value = result.html;
+                if (!profile_opened) profile_opened = true;
+            }).catch((e) => { console.error(e); });
+        });
+    } ();
+</script>
 {% endblock %}
