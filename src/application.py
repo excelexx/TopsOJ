@@ -20,6 +20,8 @@ from helpers import *  # noqa
 from db import db
 from middlewares import ProxyFix
 
+#from fuzzywuzzy import fuzz
+
 app = Flask(__name__)
 
 try:
@@ -784,6 +786,23 @@ def problems():
         length = db.execute(("SELECT COUNT(*) AS cnt FROM problems WHERE "
                              "draft=0 AND category=?"), category)[0]["cnt"]
     elif title is not None:
+        # calculate_combined_score = lambda input_str, target_str: (
+        #     0.2 * fuzz.ratio(input_str.replace(" ", ""), target_str.replace(" ", "")) +
+        #     0.4 * fuzz.partial_ratio(input_str.replace(" ", ""), target_str.replace(" ", "")) +
+        #     0.4 * fuzz.token_sort_ratio(input_str.replace(" ", ""), target_str.replace(" ", "")) +
+        #     0.1 * fuzz.token_set_ratio(input_str.replace(" ", ""), target_str.replace(" ", ""))
+        # )
+
+        # query = (
+        #     "SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
+        #     "FROM problems LEFT JOIN problem_solved ON "
+        #     "problems.id=problem_solved.problem_id "
+        #     "WHERE (draft=0 AND " + " AND ".join(["calculate_combined_score(?, LOWER(REPLACE(name, ' ', ''))) >= 80"] * len(search_term.split())) +
+        #     ") GROUP BY problems.id HAVING COUNT(*) = ? ORDER BY id ASC LIMIT 50 OFFSET ?"
+        # )
+
+        # params = tuple([search_term, page])
+        # data_test = db.execute(qeury, params)
         data = db.execute(
             ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
              "FROM problems LEFT JOIN problem_solved ON "
@@ -791,7 +810,6 @@ def problems():
              "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"),
              ('%' + title.lower() + '%'), page)
         length = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0 AND LOWER(name) LIKE ?", (('%' + title.lower() + '%')))[0]['cnt']
-        write_file("test.txt", str(data))
     else:
         data = db.execute(
             ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
@@ -939,27 +957,26 @@ def profile(username):
                                 FROM users AS u2
                                 WHERE u2.total_points > u1.total_points) AS rank_by_points
                                 FROM users AS u1
-                                WHERE username=:username
+                                WHERE username=:username AND banned=0
                                 """, username=username)[0]["rank_by_points"]
     return render_template("profile/profile.html", user_data=user_info[0], submissions=int(submissions))
 
-@app.route("/users/<username>/userinfo")
+@app.route("/users/<username>/profile/userinfo")
 @login_required
-def userinfo():
+def userinfo(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
     uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]["id"]
     submissions = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid"), uid=uid)[0]["cnt"]
-    rank_by_points = db.execute("""
-                                SELECT total_points,
-                                (SELECT COUNT(DISTINCT total_points) + 1
-                                FROM users AS u2
-                                WHERE u2.total_points > u1.total_points) AS rank_by_points
-                                FROM users AS u1
-                                WHERE username=:username
-                                """, username=username)[0]["rank_by_points"]
-    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points)
+    rank_by_points = db.execute(("SELECT total_points, (SELECT COUNT(DISTINCT total_points) + 1 "
+                                "FROM users AS u2 WHERE u2.total_points > u1.total_points) AS " "rank_by_points FROM users AS u1 WHERE username=:username AND banned=0 "),
+                                username=username)[0]["rank_by_points"]
+    rank_by_solved = db.execute(("SELECT problems_solved, (SELECT COUNT(DISTINCT problems_solved) + 1 "
+                                "FROM users AS u2 WHERE u2.problems_solved > u1.problems_solved) AS " "rank_by_solved FROM users AS u1 WHERE username=:username AND banned=0 "),
+                                username=username)[0]["rank_by_solved"]
+    
+    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points, rank_by_solved=rank_by_solved)
 
 
 @app.route("/rankings")

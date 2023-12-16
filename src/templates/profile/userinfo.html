@@ -6,33 +6,80 @@
 
 {% block main %}
 <div class="profileDiv">
-    <h1><a style="color: #741F22" href="#"><b>User Info - {{ user_data["username"] }}</b></a></h1>
+    <h1><b>User Info - {{ user_data["username"] }}</b></h1>
     <hr>
-    <br><br>
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
         <b>[ADMIN AND USER ONLY]</b>
         <div><b>Email:</b> {{ user_data["email"] }}</div>
         <div><b>Banned:</b> {{ user_data["banned"] == 1 }}</div>
         <div><b>Verified:</b> {{ user_data["verified"] == 1 }}</div>
+        <hr>
     {% endif %}
 
-    <summary><b>Basic Statistics</b><br>
+    <b>Basic Statistics</b><br><br>
     📅 <span title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
-    <br><br>
+    <br>
     🎯 <span title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
-    <br><br>
+    <br>
     💯 <span title="The amount of problems {{ user_data["username"] }} has solved.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
+    <hr>
 
-    <b>Advanced Statistics</b><br>
+    <b>Advanced Statistics</b><br><br>
     📜 <span title="How many submissions {{ user_data["username"] }} has.">Has <b>{{ submissions }}</b> submissions</span>
-    <br><br>
+    <br>
     💎 <span title="How many submissions {{ user_data["username"] }} has per problem">Has <b>{{ "%.2f"|format(submissions/user_data["problems_solved"]) if user_data["problems_solved"] != 0 else "0.00" }}</b> submissions per problem</span>
-    <br><br>
+    <br>
     🏆 <span title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'contest' if user_data["contests_completed"] == 1 else 'contests' }}</span>
-    <br><br>
+    <br>
     ✨ <span title="The efficiency of {{ user_data["username"] }} is an advanced weighted statistic that depends on points, problems solved, and submissions."> Efficiency of <b>{{ "%.3f"|format((3*user_data["total_points"] + 2*user_data["problems_solved"]) / (3*(submissions / user_data["problems_solved"]) + 1)) if user_data["problems_solved"] != 0 else "0.000" }}</b></span>
     <br>
+    <hr>
 
-    <span style="font-weight: bold; font-size: 20px;">Rank by Points: <span style="color: #741F22;">{{ rank_by_points }}</span></span>
+    <span title="The rank of the user by their points. Lower is better." style="font-weight: bold; font-size: 20px;">Rank by Points: <span style="color: #741F22;">{{ rank_by_points }}</span></span>
+    {% if rank_by_points == 1 %}
+        <img src="../../../assets/images/diamond.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% elif rank_by_points == 2 %}
+        <img src="../../../assets/images/emerald.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% elif rank_by_points == 3 %}
+        <img src="../../../assets/images/gold.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% elif rank_by_points == 4 %}
+        <img src="../../../assets/images/silver.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% elif rank_by_points == 5 %}
+        <img src="../../../assets/images/bronze.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% endif %}
+    <br>
+    <span title="The rank of the user by their problems solved. Lower is better." style="font-weight: bold; font-size: 20px;">Rank by Problems Solved: <span style="color: #741F22;">{{ rank_by_solved }}</span>
+    {% if rank_by_solved == 1 %}
+        <img src="../../../assets/images/diamond.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% elif rank_by_solved == 2 %}
+        <img src="../../../assets/images/emerald.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% elif rank_by_solved == 3 %}
+        <img src="../../../assets/images/gold.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% elif rank_by_solved == 4 %}
+        <img src="../../../assets/images/silver.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% elif rank_by_solved == 5 %}
+        <img src="../../../assets/images/bronze.png"
+        class="icon growable"
+        style="width: 24px; height: 24px; display: inline; margin-bottom: 5px;">
+    {% endif %}
+    <br>
 </div>
 {% endblock %}
