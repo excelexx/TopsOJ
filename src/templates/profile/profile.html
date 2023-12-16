@@ -8,6 +8,7 @@
 <div class="profileDiv">
     <div id="start" style="display: flex;">
         <h1><b>{{ user_data["username"] }}</b>'s Profile</h1>
+        {% if session.username == user_data["username"] or check_perm(["SUPERADMIN"]) %}
         <span><a href="./profile/edit" >
             <img src="/assets/images/pencil.svg"
                 onerror="this.src='/assets/images/pencil.png'"
@@ -15,6 +16,7 @@
                 class="icon svg-brand growable"
                 style="width: 32px; height: 32px; margin-left: 20px; margin-top: 10px;">
         </a></span>
+        {% endif %}
     </div>
     <hr>
     <a class="badge bg-primary rounded-pill growable"
@@ -54,4 +56,16 @@
     <hr>
     <div id="user-written"></div>
 </div>
+{% endblock %}
+{% block script %}
+<script>
+    fetch("/api/profile?id={{ user_data['id'] }}").then(b => b.text())
+            .then(b => JSON.parse(b)).then(b => {
+        if (b["status"] !== "success") {
+            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            return;
+        } document.querySelector("#user-written").innerHTML = b["data"]["profile_html"];
+        renderLatex();
+    });
+</script>
 {% endblock %}

@@ -19,3 +19,168 @@ Traceback (most recent call last):
     with open(filename, 'r') as file:
          ^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/1/profile.md'
+[2023-12-16 13:44:04 +0000] [32902] [INFO] Worker exiting (pid: 32902)
+[2023-12-16 13:44:05 +0000] [32903] [INFO] Worker exiting (pid: 32903)
+[2023-12-16 13:44:05 +0000] [32899] [INFO] Worker exiting (pid: 32899)
+[2023-12-16 13:44:05 +0000] [32891] [INFO] Handling signal: term
+[2023-12-16 13:44:05 +0000] [32891] [ERROR] Worker (pid:32902) was sent SIGTERM!
+[2023-12-16 13:44:05 +0000] [32891] [ERROR] Worker (pid:32903) was sent SIGTERM!
+[2023-12-16 13:44:05 +0000] [32891] [ERROR] Worker (pid:32899) was sent SIGTERM!
+[2023-12-16 13:44:05 +0000] [32891] [INFO] Shutting down: Master
+[2023-12-16 13:44:06 +0000] [34214] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 13:44:06 +0000] [34214] [INFO] Listening at: unix:/topsoj.sock (34214)
+[2023-12-16 13:44:06 +0000] [34214] [INFO] Using worker: sync
+[2023-12-16 13:44:06 +0000] [34226] [INFO] Booting worker with pid: 34226
+[2023-12-16 13:44:06 +0000] [34227] [INFO] Booting worker with pid: 34227
+[2023-12-16 13:44:06 +0000] [34228] [INFO] Booting worker with pid: 34228
+2023-12-16 13:44:10,007 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:44:10,008 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:44:10,161 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:44:10,162 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:44:10,349 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:44:10,350 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:47:24,241 ERROR application MainThread : Exception on /users/admin/profile/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 989, in editprofile
+    write_file('metadata/users/' + uid + '/description.md', new_profile_md)
+               ~~~~~~~~~~~~~~~~~~^~~~~
+TypeError: can only concatenate str (not "int") to str
+[2023-12-16 13:47:50 +0000] [34226] [INFO] Worker exiting (pid: 34226)
+[2023-12-16 13:47:50 +0000] [34228] [INFO] Worker exiting (pid: 34228)
+[2023-12-16 13:47:50 +0000] [34227] [INFO] Worker exiting (pid: 34227)
+[2023-12-16 13:47:50 +0000] [34214] [INFO] Handling signal: term
+[2023-12-16 13:47:50 +0000] [34214] [ERROR] Worker (pid:34227) was sent SIGTERM!
+[2023-12-16 13:47:50 +0000] [34214] [ERROR] Worker (pid:34226) was sent SIGTERM!
+[2023-12-16 13:47:50 +0000] [34214] [ERROR] Worker (pid:34228) was sent SIGTERM!
+[2023-12-16 13:47:50 +0000] [34214] [INFO] Shutting down: Master
+[2023-12-16 13:47:50 +0000] [34328] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 13:47:50 +0000] [34328] [INFO] Listening at: unix:/topsoj.sock (34328)
+[2023-12-16 13:47:50 +0000] [34328] [INFO] Using worker: sync
+[2023-12-16 13:47:50 +0000] [34330] [INFO] Booting worker with pid: 34330
+[2023-12-16 13:47:50 +0000] [34331] [INFO] Booting worker with pid: 34331
+[2023-12-16 13:47:50 +0000] [34332] [INFO] Booting worker with pid: 34332
+2023-12-16 13:47:56,989 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:47:56,990 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [profile] [INFO] [2023-12-16 13:47:57,097] User #1 (admin) updated their profile
+2023-12-16 13:47:57,267 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:47:57,269 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:47:57,377 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:47:57,379 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-16 13:48:36 +0000] [34328] [INFO] Handling signal: term
+[2023-12-16 13:48:36 +0000] [34332] [INFO] Worker exiting (pid: 34332)
+[2023-12-16 13:48:36 +0000] [34330] [INFO] Worker exiting (pid: 34330)
+[2023-12-16 13:48:36 +0000] [34331] [INFO] Worker exiting (pid: 34331)
+[2023-12-16 13:48:37 +0000] [34328] [INFO] Shutting down: Master
+[2023-12-16 13:48:38 +0000] [34405] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 13:48:38 +0000] [34405] [INFO] Listening at: unix:/topsoj.sock (34405)
+[2023-12-16 13:48:38 +0000] [34405] [INFO] Using worker: sync
+[2023-12-16 13:48:38 +0000] [34408] [INFO] Booting worker with pid: 34408
+[2023-12-16 13:48:38 +0000] [34409] [INFO] Booting worker with pid: 34409
+[2023-12-16 13:48:38 +0000] [34417] [INFO] Booting worker with pid: 34417
+2023-12-16 13:48:44,307 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:48:44,309 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:48:44,504 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:48:44,505 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:48:44,674 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:48:44,678 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-16 13:48:50 +0000] [34405] [INFO] Handling signal: term
+[2023-12-16 13:48:50 +0000] [34409] [INFO] Worker exiting (pid: 34409)
+[2023-12-16 13:48:50 +0000] [34417] [INFO] Worker exiting (pid: 34417)
+[2023-12-16 13:48:50 +0000] [34408] [INFO] Worker exiting (pid: 34408)
+[2023-12-16 13:48:51 +0000] [34405] [ERROR] Worker (pid:34409) was sent SIGTERM!
+[2023-12-16 13:48:51 +0000] [34405] [ERROR] Worker (pid:34417) was sent SIGTERM!
+[2023-12-16 13:48:51 +0000] [34405] [INFO] Shutting down: Master
+[2023-12-16 13:48:52 +0000] [34438] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 13:48:52 +0000] [34438] [INFO] Listening at: unix:/topsoj.sock (34438)
+[2023-12-16 13:48:52 +0000] [34438] [INFO] Using worker: sync
+[2023-12-16 13:48:52 +0000] [34449] [INFO] Booting worker with pid: 34449
+[2023-12-16 13:48:52 +0000] [34450] [INFO] Booting worker with pid: 34450
+[2023-12-16 13:48:52 +0000] [34451] [INFO] Booting worker with pid: 34451
+2023-12-16 13:48:57,824 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:48:57,826 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:48:57,934 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:48:57,935 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:48:58,151 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:48:58,152 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [profile] [INFO] [2023-12-16 13:49:18,687] User #1 (admin) updated their profile
+[TOPSOJ] [auth] [INFO] [2023-12-16 13:49:35,687] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[2023-12-16 13:51:17 +0000] [34451] [INFO] Worker exiting (pid: 34451)
+[2023-12-16 13:51:17 +0000] [34450] [INFO] Worker exiting (pid: 34450)
+[2023-12-16 13:51:17 +0000] [34438] [INFO] Handling signal: term
+[2023-12-16 13:51:17 +0000] [34449] [INFO] Worker exiting (pid: 34449)
+[2023-12-16 13:51:18 +0000] [34438] [INFO] Shutting down: Master
+[2023-12-16 13:51:19 +0000] [34526] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 13:51:19 +0000] [34526] [INFO] Listening at: unix:/topsoj.sock (34526)
+[2023-12-16 13:51:19 +0000] [34526] [INFO] Using worker: sync
+[2023-12-16 13:51:19 +0000] [34529] [INFO] Booting worker with pid: 34529
+[2023-12-16 13:51:19 +0000] [34530] [INFO] Booting worker with pid: 34530
+[2023-12-16 13:51:19 +0000] [34531] [INFO] Booting worker with pid: 34531
+2023-12-16 13:51:24,796 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:51:24,798 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:51:24,904 ERROR application MainThread : Exception on /users/admin/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 954, in profile
+    return render_template("profile/profile.html", user_data=user_info[0])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/profile/profile.html", line 11, in template
+    {% session.username == user_data["username"] or check_perm(["SUPERADMIN"]) %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: Encountered unknown tag 'session'. Jinja was looking for the following tags: 'endblock'. The innermost block that needs to be closed is 'block'.
+2023-12-16 13:51:24,982 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:51:24,982 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 13:51:25,215 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 13:51:25,216 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-16 13:51:56,424] User #212 (topsoj) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-16 13:52:05,266] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-16 13:52:16,389] Permissions changed for user #190 (jerrily). Granted ['ADMIN'].  Performed by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2023-12-16 13:52:22,680] User #190 (jerrily) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-16 13:52:36,644] User #1 (admin) logged in on IP 99.228.220.108
