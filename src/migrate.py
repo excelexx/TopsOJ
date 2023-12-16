@@ -21,9 +21,19 @@ if confirm != 'y':
 db = cs50.SQL("sqlite:///database.db")
 user_data = db.execute("SELECT * FROM users")
 for user in user_data:
-    os.mkdir('metadata/users/' + str(user["id"]))
-    open('metadata/users/' + str(user["id"]) + '/description.md', 'w').close()
-    open('metadata/users/' + str(user["id"]) + '/description.html', 'w').close()
+    user_id = str(user["id"])
+    user_folder = 'metadata/users/' + user_id
+
+
+    # Rename existing description.md to profile.md
+    md_old_path = os.path.join(user_folder, 'description.md')
+    md_new_path = os.path.join(user_folder, 'profile.md')
+    os.rename(md_old_path, md_new_path)
+
+    # Rename existing description.html to profile.html
+    html_old_path = os.path.join(user_folder, 'description.html')
+    html_new_path = os.path.join(user_folder, 'profile.html')
+    os.rename(html_old_path, html_new_path)
 
 db.execute("BEGIN")
 db.execute("COMMIT")
