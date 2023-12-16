@@ -45,13 +45,13 @@
     {% endif %}
 
     <details>
-        <summary><b>Quick Stats</b></summary><br>
+        <summary><b>Basic Stats</b></summary><br>
         📅 <span title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
-        <br><br>
+        <br>
         🎯 <span title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
-        <br><br>
+        <br>
         💯 <span title="The amount of problems {{ user_data["username"] }} has solved.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
-        <br><br>
+        <br>
     </details>
     <hr>
     <div id="user-written"></div>

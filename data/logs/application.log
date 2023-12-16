@@ -434,3 +434,17 @@ TypeError: write() argument must be str, not list
 2023-12-16 14:30:16,061 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-12-16 14:30:16,061 DEBUG root MainThread : Settings validation: Homepage file exists.
 [TOPSOJ] [problem] [INFO] [2023-12-16 14:56:37,739] User #1 (admin) created problem potd_0027_normal
+[2023-12-16 15:20:12 +0000] [506] [INFO] Starting gunicorn 21.2.0
+[2023-12-16 15:20:12 +0000] [506] [INFO] Listening at: unix:/topsoj.sock (506)
+[2023-12-16 15:20:12 +0000] [506] [INFO] Using worker: sync
+[2023-12-16 15:20:12 +0000] [578] [INFO] Booting worker with pid: 578
+[2023-12-16 15:20:12 +0000] [580] [INFO] Booting worker with pid: 580
+[2023-12-16 15:20:12 +0000] [582] [INFO] Booting worker with pid: 582
+2023-12-16 15:20:16,943 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 15:20:16,945 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 15:20:17,138 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 15:20:17,140 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-16 15:20:17,606 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-16 15:20:17,608 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2023-12-16 15:22:15,318] User #1 (admin) created problem potd_0027_challenge
+[TOPSOJ] [auth] [INFO] [2023-12-16 17:19:56,964] User ishanb10 (ishanbijukuchhay@gmail.com) has initiated a registration request on IP 99.250.200.4

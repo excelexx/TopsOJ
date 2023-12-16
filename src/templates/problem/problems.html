@@ -39,17 +39,27 @@
         </div>
     </div>
 </div> <br>
-<div id="tag-search">
-    <div id="tags" style="height: 200px; overflow-y: scroll; border: 2px solid #741F22; padding: 3px;">
+
+<div id="tag-search" style="border: 2px solid #741F22; padding: 3px;">
+    <div style="display: flex">
+        <span style="font-weight: bold; font-size: 20px; margin-top: 15px; margin-left: 5px;">Filter by Tags</span>
+        <button class="btn btn-outline-info" id="filter-tags" type="button" style="margin: 10px; font-size: 20px; cursor: pointer;">Filter</button>
+    </div>    
+    <div id="tags" style="height: 200px; overflow-y: scroll;">
         <ul id="taglist" class="list-group">
             {% for tag in tags %}
-                <li class="list-group-item d-flex justify-content-between align-items-center" id="tag-{{ loop.index }}"
+                <li class="list-group-item d-flex justify-content-between align-items-center"
                     onmouseover="this.style.backgroundColor='#f8f9fa'"
-      	            onmouseout="this.style.backgroundColor='transparent'">
-                    {{ tag }}
+                    onmouseout="this.style.backgroundColor='transparent'">
+                    <label class="check-container">
+                        <input type="checkbox" {{ 'checked' if selected_tags and tag in selected_tags }} id="{{ tag }}">
+                        <span class="checkmark"></span>
+                        {{ tag }}
+                    </label><br>
                 </li>
             {% endfor %}
-        </ul> <br>
+        </ul>
+        <br>
     </div>
 </div> <br>
 <div style="overflow-x: auto; display: inline-block;">
@@ -176,5 +186,24 @@
     url.searchParams.delete('category');
     document.querySelector("#filter-none").href = url.toString();
 
+    var no_tag = document.querySelector('#None');
+    var other_tags = document.querySelectorAll('input[type="checkbox"]:not(#None)');
+    no_tag.addEventListener('change', function () {
+        other_tags.forEach(function (checkbox) {
+            checkbox.disabled = no_tag.checked;
+            if (checkbox.disabled) {
+                checkbox.parentNode.style.color = '#808080';
+                checkbox.parentNode.style.textDecoration = 'line-through';
+                checkbox.parentNode.style.cursor = 'not-allowed'
+                checkboc.parentNode.style.cursor = 'not-allowed'
+            } else {
+                checkbox.parentNode.style.color = '';
+                checkbox.parentNode.style.textDecoration = '';
+                checkboc.parentNode.style.cursor = ''
+            }
+        });
+    });
+
+    document.querySelector("#filter-tags").addEventListener("click")
 </script>
 {% endblock %}
