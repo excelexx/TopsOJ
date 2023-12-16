@@ -378,8 +378,8 @@ def confirm_register(token):
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
-    open('metadata/users/' + session["user_id"] + '/description.md', 'w').close()
-    open('metadata/users/' + session["user_id"] + '/description.html', 'w').close()
+    open('metadata/users/' + str(session["user_id"]) + '/description.md', 'w').close()
+    open('metadata/users/' + str(session["user_id"]) + '/description.html', 'w').close()
 
     logger.info((f"User #{session['user_id']} ({session['username']}) has successfully "
                  f"registered on IP {request.remote_addr}"), extra={"section": "auth"})
@@ -772,9 +772,16 @@ def problems():
     if not title:
         title = None
 
+    tags = request.args.get("tags")
+    if not tags:
+        tags = None
+    else:
+        tags = json.loads(tags)
+    
     solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
                              uid=session["user_id"])
     solved = set()
+    selected_tags = set()
     for row in solved_data:
         solved.add(row["problem_id"])
 
@@ -795,6 +802,17 @@ def problems():
              "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"),
              ('%' + title.lower() + '%'), page)
         length = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0 AND LOWER(name) LIKE ?", (('%' + title.lower() + '%')))[0]['cnt']
+    elif tags is not None and tags != ["None"]:
+        query = """
+            SELECT DISTINCT p.*
+            FROM problems p
+            JOIN problem_tags pt ON p.id = pt.problem_id
+            JOIN tags t ON pt.tag_id = t.id
+            WHERE t.name IN (?)
+        """
+        data = db.execute(query, tags)
+        selected_tags = set(tags)
+        length = len(data)
     else:
         data = db.execute(
             ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
@@ -827,7 +845,7 @@ def problems():
 
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
-                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags)
+                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
@@ -985,7 +1003,8 @@ def editprofile(username):
     if len(data) == 0:
         return render_template("error/404.html"), 404
     uid = data[0]["id"]
-    if session["username"] != username or session["user_id"] != uid or not check_perm(["SUPERADMIN"]):
+    if (session["username"] != username or session["user_id"] != uid) and not check_perm(["SUPERADMIN"]):
+        write_file("test.txt", "very bad")
         return render_template("error/404.html"), 404
     if request.method == "GET":
         return render_template('profile/edit_profile.html', data=data[0])

@@ -38,8 +38,7 @@
             <button class="btn btn-outline-info" id="filter-problem-name" type="button" style="padding: 10px; font-size: 25px; margin-bottom: 15px; cursor: pointer; margin-left: 15px; width: 75px;">Filter</button>
         </div>
     </div>
-</div> <br>
-
+</div>
 <div id="tag-search" style="border: 2px solid #741F22; padding: 3px;">
     <div style="display: flex">
         <span style="font-weight: bold; font-size: 20px; margin-top: 15px; margin-left: 5px;">Filter by Tags</span>
@@ -141,8 +140,14 @@
             } else {
                 url.search = '?category=' + categoryValue;
             }
-        } if (url.searchParams.has('page')) {
+        }
+
+        if (url.searchParams.has('page')) {
             url.searchParams.set('page', 1);
+        } if (url.searchParams.has('title')) {
+            url.searchParams.delete('title');
+        } if (url.searchParams.has('tags')) {
+            url.searchParams.delete('tags');
         }
         item.href = decodeURIComponent(url.toString());
     });
@@ -150,14 +155,14 @@
     filter_btn = document.querySelector("#filter-problem-name");
     title_search = document.querySelector("#search-by-title");
 
-    filter_btn.addEventListener("click", handleFilter);
+    filter_btn.addEventListener("click", handleTitleFilter);
     title_search.addEventListener("keypress", function (event) {
         if (event.key === 'Enter') {
-            handleFilter();
+            handleTitleFilter();
         }
     });
     
-    function handleFilter() {
+    function handleTitleFilter() {
         const search = encodeURIComponent(title_search.value.trim());
         const url = new URL(document.location.href);
     
@@ -173,10 +178,10 @@
     
         if (url.searchParams.has('page')) {
             url.searchParams.set('page', 1);
-        }
-    
-        if (url.searchParams.has('category')) {
+        } if (url.searchParams.has('category')) {
             url.searchParams.delete('category');
+        } if (url.searchParams.has('tags')) {
+            url.searchParams.delete('tags');
         }
     
         window.location.href = decodeURIComponent(url.toString());
@@ -204,6 +209,30 @@
         });
     });
 
-    document.querySelector("#filter-tags").addEventListener("click")
+    document.querySelector("#filter-tags").addEventListener("click", function () {
+        let checked_values = JSON.stringify([...document.querySelectorAll('#taglist input:checked')].map(checkbox => checkbox.id)).trim();
+        const tagsearch = encodeURIComponent(checked_values);
+        const url = new URL(document.location.href);
+    
+        if (url.searchParams.has('tags')) {
+            url.searchParams.set('tags', tagsearch);
+        } else {
+            if (url.search) {
+                url.search += '&tags=' + tagsearch;
+            } else {
+                url.search = '?tags=' + tagsearch;
+            }
+        }
+
+        if (url.searchParams.has('page')) {
+            url.searchParams.set('page', 1);
+        } if (url.searchParams.has('category')) {
+            url.searchParams.delete('category');
+        } if (url.searchParams.has('title')) {
+            url.searchParams.delete('title');
+        }
+
+        window.location.href = decodeURIComponent(url.toString());
+    });
 </script>
 {% endblock %}
