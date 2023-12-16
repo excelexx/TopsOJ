@@ -1,0 +1,1 @@
+Find the value of $(1 + 2)\cdot(2 + 3)\cdot(3 + 4)\cdot(4 + 5)$

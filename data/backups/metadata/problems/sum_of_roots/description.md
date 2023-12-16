@@ -1,0 +1,1 @@
+Let the roots of polynomial $P(x) = x^{3}+2x^{2}+3x+ 101$ be $r_1, r_2$ and $r_3$, find the value of $r_1^2+r_2^2+r_3^2$.
