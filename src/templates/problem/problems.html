@@ -19,7 +19,7 @@
 <div class="dropdown" id="category-selector">
     <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown" style="background-color: #741F22;"><b>Filter by Category</b><span class="caret"></span></button>
     <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu" style="max-height: 250px; overflow-y: scroll; position: absolute; margin-left: 20px;">
-        <a class="dropdown-item" id="filter-none"><option>All</option></a>
+        <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
         <li><div class="dropdown-divider" style="margin-bottom: 8px; margin-left: 2px;"><div></li>
         {% for category in categories %}
             {% if selected == category['category'] %}
@@ -29,7 +29,8 @@
             {% endif %}
         {% endfor %}
     </ul>
-</div> <br>
+</div>
+<button class="btn btn-primary" style="margin-left: 5px;" id="zero-solves">Problems with Zero Solves</button> <br>
 <div id="title-search">
     <div class="form-floating" style="margin-top: 15px; display: flex;">
         <input class="form-control mb-3" type="text" id="search-by-title" placeholder="Filter By Problem Name"{% if title %} value="{{ title }}"{% endif %}>
@@ -140,16 +141,26 @@
             } else {
                 url.search = '?category=' + categoryValue;
             }
+        } if (item.textContent == "All") {
+            url.searchParams.delete('category')
         }
-
-        if (url.searchParams.has('page')) {
-            url.searchParams.set('page', 1);
-        } if (url.searchParams.has('title')) {
-            url.searchParams.delete('title');
-        } if (url.searchParams.has('tags')) {
-            url.searchParams.delete('tags');
-        }
+        
         item.href = decodeURIComponent(url.toString());
+    });
+
+    document.querySelector("#zero-solves").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('nosolves')) {
+            url.searchParams.set('nosolves', 'true');
+        } else {
+            if (url.search) {
+                url.search += '&nosolves=true';
+            } else {
+                url.search = '?nosolves=true';
+            }
+        }
+    
+        window.location.href = decodeURIComponent(url.toString());
     });
 
     filter_btn = document.querySelector("#filter-problem-name");
@@ -174,14 +185,8 @@
             } else {
                 url.search = '?title=' + search;
             }
-        }
-    
-        if (url.searchParams.has('page')) {
-            url.searchParams.set('page', 1);
-        } if (url.searchParams.has('category')) {
-            url.searchParams.delete('category');
-        } if (url.searchParams.has('tags')) {
-            url.searchParams.delete('tags');
+        } if (search == "") {
+            url.searchParams.delete('title');
         }
     
         window.location.href = decodeURIComponent(url.toString());
@@ -189,23 +194,25 @@
 
     const url = new URL(document.location.href);
     url.searchParams.delete('category');
-    document.querySelector("#filter-none").href = url.toString();
+    document.querySelector("#filter-no-categories").href = url.toString();
 
     var no_tag = document.querySelector('#None');
     var other_tags = document.querySelectorAll('input[type="checkbox"]:not(#None)');
     no_tag.addEventListener('change', function () {
         other_tags.forEach(function (checkbox) {
             checkbox.disabled = no_tag.checked;
-            if (checkbox.disabled) {
+            if (no_tag.checked) {
+                checkbox.checked = false;
+            } if (checkbox.disabled) {
                 checkbox.parentNode.style.color = '#808080';
                 checkbox.parentNode.style.textDecoration = 'line-through';
                 checkbox.parentNode.style.cursor = 'not-allowed';
-                checkbox.parentNode.title = 'You cannot select this because you have selected the "None" values.'
+                checkbox.parentNode.title = 'You cannot select this because you have selected the "None" values.';
             } else {
                 checkbox.parentNode.style.color = '';
                 checkbox.parentNode.style.textDecoration = '';
                 checkbox.parentNode.style.cursor = '';
-                checkbox.parentNode.title = ''
+                checkbox.parentNode.title = '';
             }
         });
     });
@@ -225,14 +232,8 @@
             } else {
                 url.search = '?tags=' + tagsearch;
             }
-        }
-
-        if (url.searchParams.has('page')) {
-            url.searchParams.set('page', 1);
-        } if (url.searchParams.has('category')) {
-            url.searchParams.delete('category');
-        } if (url.searchParams.has('title')) {
-            url.searchParams.delete('title');
+        } if (checked_values == "[]") {
+            url.searchParams.delete('tags');
         }
 
         window.location.href = decodeURIComponent(url.toString());

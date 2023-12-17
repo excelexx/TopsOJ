@@ -780,6 +780,12 @@ def problems():
         tags = json.loads(tags)
         if not tags or tags == ["None"]:
             tags = None
+    
+    nosolve = request.args.get("nosolves")
+    if not nosolve:
+        nosolve = None
+    else:
+        nosolve = bool(nosolve)
 
     solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
                              uid=session["user_id"])
@@ -788,42 +794,31 @@ def problems():
     for row in solved_data:
         solved.add(row["problem_id"])
 
+    # create query
+    query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+    modifier = " WHERE (draft=0"
+    args = []
+
     if category is not None:
-        data = db.execute(
-            ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
-             "FROM problems LEFT JOIN problem_solved ON "
-             "problems.id=problem_solved.problem_id WHERE (draft=0 AND category=?)"
-             "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"),
-            category, page)
-        length = db.execute(("SELECT COUNT(*) AS cnt FROM problems WHERE "
-                             "draft=0 AND category=?"), category)[0]["cnt"]
-    elif title is not None:
-        data = db.execute(
-            ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
-             "FROM problems LEFT JOIN problem_solved ON "
-             "problems.id=problem_solved.problem_id WHERE (draft=0 AND LOWER(name) LIKE ?)"
-             "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"),
-             ('%' + title.lower() + '%'), page)
-        length = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0 AND LOWER(name) LIKE ?", (('%' + title.lower() + '%')))[0]['cnt']
-    elif tags is not None:
-        query = """
-            SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p
-            LEFT JOIN problem_tags pt ON p.id = pt.problem_id
-            LEFT JOIN tags t ON pt.tag_id = t.id
-            LEFT JOIN problem_solved ON p.id = problem_solved.problem_id
-            WHERE (t.name IN (?) AND draft=0)
-            GROUP BY p.id ORDER BY p.id ASC LIMIT 50 OFFSET ?
-        """
-        data = db.execute(query, tags, page)
+        modifier += " AND category=?"
+        args.append(category)
+    if title is not None:
+        modifier += " AND LOWER(p.name) LIKE ?"
+        args.append(('%' + title.lower() + '%'))
+    if tags is not None:
+        query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
+        query += " LEFT JOIN tags t ON pt.tag_id = t.id"
+        modifier += " AND t.name IN (?)"
+        args.append(tags)
         selected_tags = set(tags)
-        length = len(data)
-    else:
-        data = db.execute(
-            ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
-             "FROM problems LEFT JOIN problem_solved ON "
-             "problems.id=problem_solved.problem_id WHERE draft=0 "
-             "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"), page)
-        length = db.execute("SELECT COUNT(*) AS cnt FROM problems WHERE draft=0")[0]["cnt"]
+    if nosolve is not None and nosolve:
+        modifier += " AND problem_solved.problem_id IS NULL"
+
+    query += modifier+')'
+    query += " GROUP BY p.id ORDER BY id ASC LIMIT 50 OFFSET ?"
+    args.append(page)
+    data = db.execute(query, *args)
+    length = len(data)
     
     for row in data:
         tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]
