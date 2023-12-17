@@ -199,19 +199,22 @@
             if (checkbox.disabled) {
                 checkbox.parentNode.style.color = '#808080';
                 checkbox.parentNode.style.textDecoration = 'line-through';
-                checkbox.parentNode.style.cursor = 'not-allowed'
-                checkboc.parentNode.style.cursor = 'not-allowed'
+                checkbox.parentNode.style.cursor = 'not-allowed';
+                checkbox.parentNode.title = 'You cannot select this because you have selected the "None" values.'
             } else {
                 checkbox.parentNode.style.color = '';
                 checkbox.parentNode.style.textDecoration = '';
-                checkboc.parentNode.style.cursor = ''
+                checkbox.parentNode.style.cursor = '';
+                checkbox.parentNode.title = ''
             }
         });
     });
 
     document.querySelector("#filter-tags").addEventListener("click", function () {
         let checked_values = JSON.stringify([...document.querySelectorAll('#taglist input:checked')].map(checkbox => checkbox.id)).trim();
-        const tagsearch = encodeURIComponent(checked_values);
+        if (checked_values == "[\"None\"]") {
+            checked_values = "[]";
+        } const tagsearch = encodeURIComponent(checked_values);
         const url = new URL(document.location.href);
     
         if (url.searchParams.has('tags')) {

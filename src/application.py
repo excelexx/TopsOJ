@@ -378,8 +378,9 @@ def confirm_register(token):
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
-    open('metadata/users/' + str(session["user_id"]) + '/description.md', 'w').close()
-    open('metadata/users/' + str(session["user_id"]) + '/description.html', 'w').close()
+    os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok = True)
+    open('metadata/users/' + str(session["user_id"]) + '/profile.md', 'w').close()
+    open('metadata/users/' + str(session["user_id"]) + '/profile.html', 'w').close()
 
     logger.info((f"User #{session['user_id']} ({session['username']}) has successfully "
                  f"registered on IP {request.remote_addr}"), extra={"section": "auth"})
@@ -777,7 +778,9 @@ def problems():
         tags = None
     else:
         tags = json.loads(tags)
-    
+        if not tags or tags == ["None"]:
+            tags = None
+
     solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
                              uid=session["user_id"])
     solved = set()
@@ -802,15 +805,16 @@ def problems():
              "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"),
              ('%' + title.lower() + '%'), page)
         length = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0 AND LOWER(name) LIKE ?", (('%' + title.lower() + '%')))[0]['cnt']
-    elif tags is not None and tags != ["None"]:
+    elif tags is not None:
         query = """
-            SELECT DISTINCT p.*
-            FROM problems p
-            JOIN problem_tags pt ON p.id = pt.problem_id
-            JOIN tags t ON pt.tag_id = t.id
-            WHERE t.name IN (?)
+            SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p
+            LEFT JOIN problem_tags pt ON p.id = pt.problem_id
+            LEFT JOIN tags t ON pt.tag_id = t.id
+            LEFT JOIN problem_solved ON p.id = problem_solved.problem_id
+            WHERE (t.name IN (?) AND draft=0)
+            GROUP BY p.id ORDER BY p.id ASC LIMIT 50 OFFSET ?
         """
-        data = db.execute(query, tags)
+        data = db.execute(query, tags, page)
         selected_tags = set(tags)
         length = len(data)
     else:
@@ -921,7 +925,6 @@ def create_problem():
         tid = db.execute("SELECT id FROM tags WHERE name=:name", name=tag)[0]['id']
         db.execute(("INSERT INTO problem_tags (tag_id, problem_id) "
                     "VALUES (:tid, :pid)"), tid=tid, pid=problem_id)
-        
 
     os.makedirs('metadata/problems/' + problem_id)
     write_file('metadata/problems/' + problem_id + '/description.md', description_md)
