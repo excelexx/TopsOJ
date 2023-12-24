@@ -757,6 +757,11 @@ def potds():
 def mental_math():
     return render_template("gym/mentalmath.html")
 
+@app.route("/mathgym/resources")
+@login_required
+def resources():
+    return render_template("gym/resources.html")
+
 @app.route('/problems')
 @login_required
 def problems():
@@ -796,6 +801,7 @@ def problems():
 
     # create query
     query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+    count_query = "SELECT COUNT(*) AS cnt FROM problems p"
     modifier = " WHERE (draft=0"
     args = []
 
@@ -808,17 +814,22 @@ def problems():
     if tags is not None:
         query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
         query += " LEFT JOIN tags t ON pt.tag_id = t.id"
+        count_query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
+        count_query += " LEFT JOIN tags t ON pt.tag_id = t.id"
         modifier += " AND t.name IN (?)"
         args.append(tags)
         selected_tags = set(tags)
     if nosolve is not None and nosolve:
+        count_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
         modifier += " AND problem_solved.problem_id IS NULL"
 
     query += modifier+')'
+    count_query += modifier+')'
     query += " GROUP BY p.id ORDER BY id ASC LIMIT 50 OFFSET ?"
     args.append(page)
     data = db.execute(query, *args)
-    length = len(data)
+    length = db.execute(count_query, *(args[:-1]))
+    write_file("test.txt", count_query+"\n\n"+str(length))
     
     for row in data:
         tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]
@@ -841,7 +852,7 @@ def problems():
     tags_raw = db.execute(("SELECT DISTINCT tags.name FROM tags "
                            "JOIN problem_tags ON tags.id = problem_tags.tag_id;"))
     all_tags = ["None"]+sorted([val['name'] for val in tags_raw])
-
+    length = length[0]['cnt']
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags)

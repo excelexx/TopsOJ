@@ -51,14 +51,19 @@
     <button onclick="clearDrills();" class="badge bg-primary rounded-pill growable" id="clear-drills" style="display: none; padding: 10px; font-size: 20px;">Clear Drills</button>
     <br>
     <div id="info" style="padding: 15px; border: 1px solid #DEE2E6; border-radius: 5px">
+        <h3 style="font-weight: bold; color: #741F22">What is this Drill?</h3>
         Train your mental math skills! The objective of the drill is to answer questions you generate as fast and accurately as you can, without using any paper. Being able to quickly and correctly calculate mathematical expressions is very helpful in math contests.
-        <br><br>
+        <br>
         The drills are generated randomly, so the chance of identical drills is very slim. Drills will contain brackets so use order of operations properly.
-        <br> <br>
+        <br>
         <b>Number of drills -</b> how many questions/drills to generate.<br>
         <b>Minimum number -</b> the minimum number to be used in each drill.<br>
         <b>Maximum number -</b> the maximum number to be used in each drill.<br>
         <b>Number of operations -</b> how many operations to use, for example if this was <span class="katex--inline">4</span>, a possible drill would be <span class="katex--inline">3 - 6 \times (5 + 2)</span>.
+        <h3 style="font-weight: bold; color: #741F22; margin-top: 10px;">How do Rankings Work?</h3>
+        Each drill will be scored out of 30, the maximum score possible is 30. Scores depend on the number range, the number of operations, and the time taken (with respect to the number of drills).
+        <br>
+        To take a ranked drill, the range must be <span class="katex--inline">\geq 10</span>, there must be at least 5 drills, and there must be 2 more more operations.
     </div>
     <br> <br>
     <div class="form-floating">

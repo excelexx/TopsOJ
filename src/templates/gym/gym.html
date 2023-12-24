@@ -126,7 +126,12 @@
         <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, orange, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
             <div class="card-body">
                 <h4 class="card-title"><b>Resources</b></h5>
-                <p class="card-text">Coming Soon!</p>
+                {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
+                    <p class="card-text">Detailed resources for all aspects of math!</p>
+                    <a class="badge bg-primary rounded-pill growable" href="/mathgym/resources" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>Go to Resources</b></a>
+                {% else %}
+                    <p class="card-text">Coming Soon!</p>
+                {% endif %}
             </div>
         </div>
     </div>

@@ -30,7 +30,8 @@
         {% endfor %}
     </ul>
 </div>
-<button class="btn btn-primary" style="margin-left: 5px;" id="zero-solves">Problems with Zero Solves</button> <br>
+<button class="btn btn-primary" id="zero-solves">Zero Solves</button>
+<a href="/problems" class="btn btn-primary" id="reset-filters">Reset Filters</a> <br>
 <div id="title-search">
     <div class="form-floating" style="margin-top: 15px; display: flex;">
         <input class="form-control mb-3" type="text" id="search-by-title" placeholder="Filter By Problem Name"{% if title %} value="{{ title }}"{% endif %}>

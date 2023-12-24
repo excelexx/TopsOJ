@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}Math Gym{% endblock %}
+{% block active %}Math Gym{% endblock %}
+
+{% block main %}
+<h1>Resources</h1>
+<div class="row">
+    <div class="col-sm-6 admin-card">
+        <div class="card bg-ld-green">
+            <div class="card-body">
+                <h5 class="card-title"><b>Quick Links</b></h5>
+                <p class="card-text">Quick and general resources in case you need to quickly find articles.</p>
+                <a title="TopsOJ - solve thousands of problems" class="badge bg-primary rounded-pill growable" href="/problems" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;">TopsOJ Problems</a>
+                <a title="Art of Problem Solving - general contest math" class="badge bg-primary rounded-pill growable" href="https://artofproblemsolving.com/wiki/index.php/Main_Page" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;">AOPS Wiki</a>
+                <a title="Khan Academy - general curriculum math" class="badge bg-primary rounded-pill growable" href="https://www.khanacademy.org/math" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;">Khan Academy</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 admin-card">
+        <div class="card bg-ld-red">
+            <div class="card-body">
+                <h5 class="card-title"><b>Specific Resources</b></h5>
+                <p class="card-text">Resources for different types of math problems.</p>
+                <details>
+                    <summary>View the Problem Types</summary> <br>
+                    <a title="View AOPS Algebra Problems" href="https://artofproblemsolving.com/wiki/index.php/Category:Algebra_Problems" class="badge bg-info rounded-pill growable" style="font-size: 15px; padding: 8px; margin-left: 10px;">AOPS Algebra Problems</a>
+                    <hr>
+                    <a title="View AOPS Counting Problems" href="https://artofproblemsolving.com/wiki/index.php/Category:Combinatorics_Problems" class="badge bg-info rounded-pill growable" style="font-size: 15px; padding: 8px; margin-left: 10px;">AOPS Counting Problems</a><br>
+                    <a title="View AOPS Probability Problems" href="https://artofproblemsolving.com/wiki/index.php/Category:Probability_Problems" class="badge bg-info rounded-pill growable" style="font-size: 15px; padding: 8px; margin-top: 10px;">AOPS Probability Problems</a>
+                    <hr>
+                    <a title="View AOPS Algebra Problems" href="https://artofproblemsolving.com/wiki/index.php/Category:Algebra_Problems" class="badge bg-primary rounded-pill growable" style="font-size: 15px; padding: 8px; margin-left: 10px;">AOPS Algebra Problems</a>
+                    <br>
+
+                </details>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
