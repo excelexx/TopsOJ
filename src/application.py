@@ -809,8 +809,9 @@ def problems():
         modifier += " AND category=?"
         args.append(category)
     if title is not None:
-        modifier += " AND LOWER(p.name) LIKE ?"
-        args.append(('%' + title.lower() + '%'))
+        modifier += " AND (LOWER(p.name) LIKE ? OR LOWER(p.id) LIKE ?)"
+        processed = '%' + title.lower() + '%'
+        args += [processed, processed]
     if tags is not None:
         query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
         query += " LEFT JOIN tags t ON pt.tag_id = t.id"
@@ -829,7 +830,7 @@ def problems():
     args.append(page)
     data = db.execute(query, *args)
     length = db.execute(count_query, *(args[:-1]))
-    write_file("test.txt", count_query+"\n\n"+str(length))
+    #write_file("test.txt", query+"\n\n"+str(args)+"\n\n"+str(data))
     
     for row in data:
         tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]
