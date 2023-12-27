@@ -854,6 +854,9 @@ def problems():
                            "JOIN problem_tags ON tags.id = problem_tags.tag_id;"))
     all_tags = ["None"]+sorted([val['name'] for val in tags_raw])
     length = length[0]['cnt']
+    if (length == 0):
+        flash('No such problems exist.', 'warning')
+        return render_template("problem/problems.html")
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags)
