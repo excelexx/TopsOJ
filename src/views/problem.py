@@ -36,8 +36,24 @@ def problem(problem_id):
        tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
        tags.append(tag_name)
 
+    can_next, can_prev = False, False
+    nxt, prev = "", ""
+    valid_contests = ["AMC", "AIME", "Pascal", "Cayley", "Fermat"]
+    if (any(contest.lower() in data[0]['name'] or contest.lower() in data[0]['id'] for contest in valid_contests)):
+        p_number = int(data[0]['name'].split()[-1])
+        increment = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) + 1).zfill(2), s)
+        decrement = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) - 1).zfill(2), s)
+        if p_number > 1:
+            can_prev = True
+            prev = "/problem/"+decrement(data[0]['id'])
+        if p_number < 25:
+            can_next = True
+            nxt = "/problem/"+increment(data[0]['id'])
+    write_file("test.txt", f"{can_next}\n{nxt}\n{can_prev}\n{prev}")
+
+
     if request.method == "GET":
-        return render_template('problem/problem.html', data=data[0], username=session['username'], tags=sorted(tags))
+        return render_template('problem/problem.html', data=data[0], username=session['username'], tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
 
     # Reached via POST
     ans = request.form.get("answer")

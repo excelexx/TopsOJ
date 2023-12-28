@@ -43,7 +43,16 @@
         <hr>
         Want to contribute problems and receive full credit? Click <a href="https://forms.gle/c1BXUn197i4wtrCy9"><b>here</b></a> to add your problem!
         <br> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f">Discord server</a></b>
-
+        {% if can_prev %}
+            <br>
+            <a class="btn btn-outline-primary" title="This problem is part of a contest, click this button to go to the previous corresponding problem" style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem</a>
+        {% endif %}
+        {% if can_next %}
+            {% if not can_prev %}
+                <br>
+            {% endif %}
+            <a class="btn btn-outline-primary" title="This problem is part of a contest, click this button to go to the next corresponding problem" style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem</a>
+        {% endif %}
 
     </div>
     <div style="flex: 1; padding: 4px;">
