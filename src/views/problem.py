@@ -49,8 +49,6 @@ def problem(problem_id):
         if p_number < 25:
             can_next = True
             nxt = "/problem/"+increment(data[0]['id'])
-    write_file("test.txt", f"{can_next}\n{nxt}\n{can_prev}\n{prev}")
-
 
     if request.method == "GET":
         return render_template('problem/problem.html', data=data[0], username=session['username'], tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
@@ -90,7 +88,7 @@ def problem(problem_id):
 
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
-    return render_template('problem/problem.html', data=data[0], username=session['username'])
+    return render_template('problem/problem.html', data=data[0], username=session['username'], can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
 
 
 @api.route('<problem_id>/publish', methods=["POST"])
