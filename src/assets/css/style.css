@@ -215,72 +215,55 @@
     overflow-wrap: break-word;
 }
 
-.tooltip {
-  position: relative;
-  display: inline-block;
-  color: #90EE90; /* If you want dots under the hoverable text */
+.check-container {
+    display: block;
+    position: relative;
+    padding-left: 33px;
+    cursor: pointer;
+    font-size: 16px;
 }
 
-/* Tooltip text */
-.tooltip .tooltiptext {
-  visibility: hidden;
-  width: 120px;
-  background-color: black;
-  color: #fff;
-  text-align: center;
-  padding: 5px 0;
-  border-radius: 6px;
- 
-  /* Position the tooltip text - see examples below! */
-  position: absolute;
-  z-index: 1;
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: #eee;
+    border: 1px solid #ccc;
 }
 
-        .check-container {
-            display: block;
-            position: relative;
-            padding-left: 33px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+.check-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
 
-        .checkmark {
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 25px;
-            width: 25px;
-            background-color: #eee;
-            border: 1px solid #ccc;
-        }
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
 
-        .check-container input {
-            position: absolute;
-            opacity: 0;
-            cursor: pointer;
-        }
+.check-container input:checked + .checkmark:after {
+    display: block;
+}
 
-        .checkmark:after {
-            content: "";
-            position: absolute;
-            display: none;
-        }
+.check-container .checkmark:after {
+    left: 10px;
+    top: 5px;
+    width: 5px;
+    height: 10px;
+    border: solid #000;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
 
-        .check-container input:checked + .checkmark:after {
-            display: block;
-        }
-
-        .check-container .checkmark:after {
-            left: 10px;
-            top: 5px;
-            width: 5px;
-            height: 10px;
-            border: solid #000;
-            border-width: 0 3px 3px 0;
-            transform: rotate(45deg);
-        }
-
-
+.sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 1.5%;
+}
 
 /****************** MISC DISPLAY FIXES ***********************/
 .font-mono {

@@ -1,0 +1,47 @@
+[TOPSOJ] [auth] [INFO] [2023-12-28 16:55:33,615] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [problem] [INFO] [2023-12-28 16:56:58,560] User #1 (admin) updated problem helloworld
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:09:00,525] User #219 (AidanYe) logged in on IP 76.71.121.135
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:11:59,768] User braybot (braydenchoifl@gmail.com) has initiated a registration request on IP 74.105.142.124
+2023-12-28 17:17:06,337 INFO CTFOJ MainThread : User #293 (braybot) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:19:02,389] User #293 (braybot) initiated a password reset from IP 74.105.142.124
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:21:57,582] User brayb0t (braydenchoi09@icloud.com) has initiated a registration request on IP 74.105.142.124
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:22:14,300] User #294 (brayb0t) has successfully registered on IP 174.244.147.146
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:22:36,702] User #49 (El20082) logged in on IP 142.189.117.231
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:23:10,170] User #294 (brayb0t) logged in on IP 74.105.142.124
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:48:51,951] User DogeGamer (dogemonkegamer@gmail.com) has initiated a registration request on IP 50.89.98.164
+2023-12-28 17:49:44,333 INFO CTFOJ MainThread : User #295 (DogeGamer) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:50:53,447] User #295 (DogeGamer) has successfully registered on IP 50.89.98.164
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:51:10,026] User #295 (DogeGamer) has successfully registered on IP 64.246.133.5
+2023-12-28 17:51:13,277 INFO CTFOJ MainThread : Incorrect login attempt from IP 50.89.98.164
+[TOPSOJ] [auth] [INFO] [2023-12-28 17:51:26,891] User #295 (DogeGamer) logged in on IP 50.89.98.164
+2023-12-28 18:14:31,251 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-12-28 18:30:05,254 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-12-28 18:36:14,626 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 771, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Last'
+[TOPSOJ] [auth] [INFO] [2023-12-28 18:38:41,749] User #71 (theCityCR) logged in on IP 99.229.39.22
+2023-12-28 19:12:45,142 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2023-12-28 19:37:46,079] User #89 (Pear222) logged in on IP 209.141.167.143
+2023-12-28 19:59:27,431 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.198.248.229
+[TOPSOJ] [auth] [INFO] [2023-12-28 19:59:39,952] User #246 (NotPoggo) logged in on IP 142.198.248.229
+2023-12-28 20:05:43,661 INFO CTFOJ MainThread : Incorrect login attempt from IP 209.52.88.142
+2023-12-28 22:21:00,326 INFO CTFOJ MainThread : Incorrect login attempt from IP 209.141.153.196
+[TOPSOJ] [auth] [INFO] [2023-12-28 22:21:07,316] User #176 (Willow) logged in on IP 209.141.153.196
