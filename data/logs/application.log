@@ -4172,3 +4172,189 @@ SyntaxError: invalid syntax
 2023-12-27 02:11:41,618 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-12-27 02:11:41,847 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-12-27 02:11:41,848 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-27 02:15:30,391 ERROR application MainThread : Exception on /users/ListOfLosers/profile/userinfo [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 981, in userinfo
+    rank_by_points = db.execute(("SELECT total_points, (SELECT COUNT(DISTINCT total_points) + 1 "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range
+2023-12-27 02:15:36,025 ERROR application MainThread : Exception on /users/ListOfLosers/profile/userinfo [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 981, in userinfo
+    rank_by_points = db.execute(("SELECT total_points, (SELECT COUNT(DISTINCT total_points) + 1 "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range
+2023-12-27 02:15:39,068 ERROR application MainThread : Exception on /users/ListOfLosers/profile/userinfo [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 981, in userinfo
+    rank_by_points = db.execute(("SELECT total_points, (SELECT COUNT(DISTINCT total_points) + 1 "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range
+[2023-12-27 02:18:20 +0000] [168293] [CRITICAL] WORKER TIMEOUT (pid:168296)
+[2023-12-27 02:18:43 +0000] [168296] [INFO] Worker exiting (pid: 168296)
+[2023-12-27 02:18:44 +0000] [168293] [ERROR] Worker (pid:168296) was sent SIGKILL! Perhaps out of memory?
+[2023-12-27 02:18:44 +0000] [169326] [INFO] Booting worker with pid: 169326
+2023-12-27 02:18:47,058 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-27 02:18:47,061 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-27 02:19:00 +0000] [168293] [INFO] Handling signal: term
+[2023-12-27 02:19:00 +0000] [169326] [INFO] Worker exiting (pid: 169326)
+[2023-12-27 02:19:00 +0000] [168298] [INFO] Worker exiting (pid: 168298)
+[2023-12-27 02:19:00 +0000] [168297] [INFO] Worker exiting (pid: 168297)
+[2023-12-27 02:19:03 +0000] [168293] [INFO] Shutting down: Master
+[2023-12-27 02:19:31 +0000] [500] [INFO] Starting gunicorn 21.2.0
+[2023-12-27 02:19:31 +0000] [500] [INFO] Listening at: unix:/topsoj.sock (500)
+[2023-12-27 02:19:31 +0000] [500] [INFO] Using worker: sync
+[2023-12-27 02:19:31 +0000] [571] [INFO] Booting worker with pid: 571
+[2023-12-27 02:19:31 +0000] [573] [INFO] Booting worker with pid: 573
+[2023-12-27 02:19:32 +0000] [577] [INFO] Booting worker with pid: 577
+2023-12-27 02:19:37,084 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-27 02:19:37,085 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-27 02:19:37,277 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-27 02:19:37,278 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-27 02:19:37,497 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-27 02:19:37,498 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-27 04:25:59,334 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2023-12-27 12:35:22,738] User RyanStaal (rtstaal@gmail.com) has initiated a registration request on IP 80.60.187.132
+[TOPSOJ] [auth] [INFO] [2023-12-27 12:35:38,874] User #285 (RyanStaal) has successfully registered on IP 80.60.187.132
+[TOPSOJ] [auth] [INFO] [2023-12-27 12:35:52,233] User #285 (RyanStaal) logged in on IP 80.60.187.132
+2023-12-27 14:06:58,486 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2023-12-27 14:13:34,404] User #285 (RyanStaal) logged in on IP 80.60.187.132
+2023-12-27 15:37:11,000 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 771, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Last'
+2023-12-27 16:26:38,796 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+2023-12-27 16:27:16,580 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+2023-12-27 16:27:23,695 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+2023-12-27 16:27:30,524 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+[TOPSOJ] [auth] [INFO] [2023-12-27 16:51:05,754] User #116 (JacobLu) logged in on IP 174.89.168.92
+2023-12-27 18:11:54,457 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2023-12-27 18:19:34,610] User #275 (hotgoddess69) logged in on IP 99.240.189.164
+[TOPSOJ] [auth] [INFO] [2023-12-27 18:45:09,408] User lilyy (lilyhua0064@gmail.com) has initiated a registration request on IP 209.141.155.5
+[TOPSOJ] [auth] [INFO] [2023-12-27 18:47:34,713] User Lily_LH (lilylh0064@gmail.com) has initiated a registration request on IP 209.141.155.5
+[TOPSOJ] [auth] [INFO] [2023-12-27 18:47:40,488] User #287 (Lily_LH) has successfully registered on IP 209.141.155.5
+[TOPSOJ] [auth] [INFO] [2023-12-27 18:47:47,953] User #287 (Lily_LH) has successfully registered on IP 209.91.176.69
+[TOPSOJ] [auth] [INFO] [2023-12-27 18:47:51,682] User #287 (Lily_LH) logged in on IP 209.141.155.5
+2023-12-27 20:28:28,648 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2023-12-27 20:48:07,537] User Ka4230370 (emilyguo403@gmail.com) has initiated a registration request on IP 99.240.208.101
+[TOPSOJ] [auth] [INFO] [2023-12-27 20:48:34,253] User #288 (Ka4230370) has successfully registered on IP 99.240.208.101
+[TOPSOJ] [auth] [INFO] [2023-12-27 20:48:38,627] User #288 (Ka4230370) logged in on IP 99.240.208.101
+[TOPSOJ] [auth] [INFO] [2023-12-27 20:48:43,723] User #288 (Ka4230370) has successfully registered on IP 216.239.90.69
+[TOPSOJ] [auth] [INFO] [2023-12-27 21:24:48,936] User #39 (Duckduckgoose) logged in on IP 76.71.113.199
+[TOPSOJ] [auth] [INFO] [2023-12-27 21:35:28,217] User DesiSpy (dixitaarit@gmail.com) has initiated a registration request on IP 96.245.18.253
+[TOPSOJ] [auth] [INFO] [2023-12-27 21:35:38,132] User #289 (DesiSpy) has successfully registered on IP 96.245.18.253
+[TOPSOJ] [auth] [INFO] [2023-12-27 21:35:51,758] User #289 (DesiSpy) logged in on IP 96.245.18.253
+[TOPSOJ] [auth] [INFO] [2023-12-27 21:38:10,391] User #289 (DesiSpy) has successfully registered on IP 96.245.18.253
+[TOPSOJ] [auth] [INFO] [2023-12-27 21:38:32,221] User #289 (DesiSpy) logged in on IP 96.245.18.253
+[TOPSOJ] [auth] [INFO] [2023-12-27 21:41:56,137] User #289 (DesiSpy) logged in on IP 96.245.18.253
+2023-12-27 22:36:39,624 ERROR application MainThread : Exception on /submissions [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1093, in user_submissions
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Last'
+2023-12-28 00:06:25,562 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-12-28 00:06:28,429 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-12-28 01:24:02,455 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+2023-12-28 01:24:09,499 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+[TOPSOJ] [auth] [INFO] [2023-12-28 01:24:15,713] User #17 (0FFBELLS) logged in on IP 174.89.115.109
+[TOPSOJ] [auth] [INFO] [2023-12-28 01:26:12,246] User #17 (0FFBELLS) enabled 2FA
+[TOPSOJ] [api] [INFO] [2023-12-28 01:26:15,037] User #17 (0FFBELLS) generated a new API key
+[TOPSOJ] [auth] [INFO] [2023-12-28 01:28:01,899] User zhongli_my_pookie_wookie_ily (bells.is.a.rat@gmail.com) has initiated a registration request on IP 174.89.115.109
+[TOPSOJ] [auth] [INFO] [2023-12-28 01:28:23,245] User #290 (zhongli_my_pookie_wookie_ily) has successfully registered on IP 174.89.115.109
+[TOPSOJ] [auth] [INFO] [2023-12-28 01:28:26,740] User #290 (zhongli_my_pookie_wookie_ily) logged in on IP 174.89.115.109
+[TOPSOJ] [auth] [INFO] [2023-12-28 01:28:33,533] User #290 (zhongli_my_pookie_wookie_ily) has successfully registered on IP 66.187.114.69
+[TOPSOJ] [contest] [INFO] [2023-12-28 01:49:50,692] User #16 hidden from contest christmas1_guts by user #16 (qgek)
+[TOPSOJ] [contest] [INFO] [2023-12-28 01:49:55,916] User #1 hidden from contest christmas1_guts by user #16 (qgek)
+2023-12-28 01:51:49,654 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2023-12-28 02:34:14,786] User #45 (XTL) logged in on IP 99.225.156.157
+2023-12-28 02:44:48,138 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.241.203.216
+2023-12-28 02:44:58,565 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2023-12-28 02:45:21,434] User #192 (Gimmy) initiated a password reset from IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2023-12-28 02:46:09,575] User KDplayerx1 (kevin.dai2@student.tdsb.on.ca) has initiated a registration request on IP 74.15.43.179
+2023-12-28 02:47:08,003 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2023-12-28 02:47:15,254] User #291 (KDplayerx1) has successfully registered on IP 74.15.43.179
+2023-12-28 02:47:16,596 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.241.203.216
+2023-12-28 02:47:27,032 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.241.203.216
+2023-12-28 02:47:34,685 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2023-12-28 02:47:39,172] User #291 (KDplayerx1) has successfully registered on IP 66.187.114.68
+[TOPSOJ] [auth] [INFO] [2023-12-28 02:47:42,865] User #192 (Gimmy) logged in on IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2023-12-28 02:49:22,650] User #291 (KDplayerx1) has successfully registered on IP 74.15.43.179
+[TOPSOJ] [auth] [INFO] [2023-12-28 02:50:02,186] User #291 (KDplayerx1) logged in on IP 74.15.43.179
