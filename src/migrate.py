@@ -39,8 +39,11 @@ def write_file(filename, text):
         file.write(text)
     return
 
+p_data = db.execute("SELECT * FROM problems WHERE id LIKE '%fermat%'")
+
 db.execute("BEGIN")
 
+"""
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
     for file in os.listdir(f"static/fermat/{year}"):
         pid = file[:-4]
@@ -57,13 +60,6 @@ for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
             points = 2
         else:
             points = 3
-        # print(f"""
-        #       Inserting problem: {title}, with id {pid}
-        #       Description (MD): {description_md}\n
-        #       Description (HTML): {description_html}
-        #       Point Value: {points}
-        #       Answer {answer}
-        #       """)
         os.makedirs('metadata/problems/' + pid, exist_ok=True)
         write_file('metadata/problems/' + pid + '/description.md', description_md)
         write_file('metadata/problems/' + pid + '/description.html', description_html)
@@ -75,6 +71,7 @@ for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
                     ":flag, :draft, :fhint, :inst)"),
                 id=pid, name=title, point_value=points, category="Fermat",
                 flag=answer, draft=0, fhint="", inst=False)
+"""
 
 db.execute("COMMIT")
 
