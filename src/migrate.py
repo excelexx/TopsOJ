@@ -44,6 +44,7 @@ db.execute("BEGIN")
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
     for file in os.listdir(f"static/fermat/{year}"):
         pid = file[:-4]
+        print(pid, year)
         problem_number = int(pid.split('_')[-1][1:])
         points = 0
         title = convert(pid)
