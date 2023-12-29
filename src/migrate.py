@@ -39,7 +39,13 @@ def write_file(filename, text):
         file.write(text)
     return
 
-p_data = db.execute("SELECT * FROM problems WHERE id LIKE '%fermat%'")
+for d in os.listdir("../data/metadata/problems"):
+    if "amc" in d.lower() or "aime" in d.lower():
+        path = os.path.join("../data/metadata/problems/", str(d))
+        with open(path+"/description.md", "a") as f:
+            f.write("\n\n___\n\nFull credit goes to [MAA](https://maa.org/) for authoring these problems. These screenshots were taken on the [AOPS](https://artofproblemsolving.com/) website.")
+        with open(path+"/description.html", "a") as f:
+            f.write('\n<hr>\n<p>Full credit goes to <a href="https://maa.org/">MAA</a> for authoring these problems. These screenshots were taken on the <a href="https://artofproblemsolving.com/">AOPS</a> website.</p>')
 
 db.execute("BEGIN")
 

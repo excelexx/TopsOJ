@@ -1,1 +1,5 @@
 <img src="/static/AMC/12/2007/B/07_amc12B_p11.png" width="800px">
+
+___
+
+Full credit goes to [MAA](https://maa.org/) for authoring these problems. These screenshots were taken on the [AOPS](https://artofproblemsolving.com/) website.
