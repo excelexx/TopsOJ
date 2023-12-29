@@ -1036,22 +1036,39 @@ def editprofile(username):
 @app.route("/rankings")
 @login_required
 def rankings():
-    user_info = db.execute("SELECT * FROM users WHERE verified=1 AND banned=0 ORDER BY total_points DESC")
+    query = request.args.get("q")
+    modifier = ""
+    args = []
+    if query:
+        modifier = "WHERE verified=1 AND banned=0 AND username LIKE ?"
+        args = ['%' + query + '%']
+    page = request.args.get("page")
+    if not page:
+        page = "1"
+    page = (int(page) - 1) * 50
+
+    user_info = db.execute((f"SELECT * FROM users {modifier} ORDER BY total_points DESC "
+                       "LIMIT 50 OFFSET ?"), *args, page)
+    length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
     is_ongoing_contest = len(db.execute(
         ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
          "start <= datetime('now') ORDER BY end DESC")))
-    user_info[0]["image"] = "../assets/images/diamond.png"
-    user_info[1]["image"] = "../assets/images/emerald.png"
-    user_info[2]["image"] = "../assets/images/gold.png"
-    user_info[3]["image"] = "../assets/images/silver.png"
-    user_info[4]["image"] = "../assets/images/bronze.png"
-    user_info[0]["title"] = "This user is first place."
-    user_info[1]["title"] = "This user is second place."
-    user_info[2]["title"] = "This user is third place."
-    user_info[3]["title"] = "This user is fourth place."
-    user_info[4]["title"] = "This user is fifth place."
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users)
+    if int(page) <= 1 and not query:
+        user_info[0]["image"] = "../assets/images/diamond.png"
+        user_info[1]["image"] = "../assets/images/emerald.png"
+        user_info[2]["image"] = "../assets/images/gold.png"
+        user_info[3]["image"] = "../assets/images/silver.png"
+        user_info[4]["image"] = "../assets/images/bronze.png"
+        user_info[0]["title"] = "This user is first place."
+        user_info[1]["title"] = "This user is second place."
+        user_info[2]["title"] = "This user is third place."
+        user_info[3]["title"] = "This user is fourth place."
+        user_info[4]["title"] = "This user is fifth place."
+    if length == 0:
+        flash('No such users exist.', 'warning')
+        return redirect(url_for("rankings"))
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page)
 
 @app.route("/team")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])

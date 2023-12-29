@@ -97,7 +97,7 @@ def admin_users():
         flash('No such users exist.', 'warning')
         return redirect(url_for("admin.admin_users"))
 
-    return render_template("admin/users.html", data=data, length=-(-length // 50), perm_list=USER_PERM, disp_perms=disp_perms)
+    return render_template("admin/users.html", data=data, length=-(-length // 50), perm_list=USER_PERM, disp_perms=disp_perms, page=page)
 
 
 @api.route("/ban", methods=["POST"])
