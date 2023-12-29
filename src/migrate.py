@@ -22,13 +22,13 @@ if confirm != 'y':
 
 db = cs50.SQL("sqlite:///database.db")
 
-answers = json.load(open("/root/TopsOJ/src/static/cayley_answers.json"))
+answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))
 def convert(pid):
-    # 98 cayley p05
+    # 98 fermat p05
     year, _, problem = pid.split("_")
     year = "19"+year if year[0] == '9' else "20"+year
     problem = int(problem[1:])
-    return f"{year} Cayley Problem {problem}"
+    return f"{year} Fermat Problem {problem}"
 
 def get_answer(pid):
     year, _, problem = pid.split("_")
@@ -41,15 +41,15 @@ def write_file(filename, text):
 
 db.execute("BEGIN")
 
-for year in tqdm(range(1997, 2024), desc="Adding Cayley Problems"):
-    for file in os.listdir(f"static/cayley/{year}"):
+for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
+    for file in os.listdir(f"static/fermat/{year}"):
         pid = file[:-4]
         problem_number = int(pid.split('_')[-1][1:])
         points = 0
         title = convert(pid)
         answer = get_answer(pid)
-        description_md = f'<img src="/static/cayley/{year}/{file}" width="800px">\n\nIf there are no answer choices shown, enter a numerical answer.\n\n___\n\n**Full credit to this problem is given to the [CEMC](https://cemc.uwaterloo.ca/), you may view all cayley contests [here](https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf).**'
-        description_html = f'<img src="/static/cayley/{year}/{file}" width="800px"><p>If there are no answer choices shown, enter a numerical answer.</p><hr><p><b>Full credit to this problem is given to the <a href="https://cemc.uwaterloo.ca/">CEMC</a>, you may view all cayley contests <a href="https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf">here</a>.</b></p>'
+        description_md = f'<img src="/static/fermat/{year}/{file}" width="800px">\n\nIf there are no answer choices shown, enter a numerical answer.\n\n___\n\n**Full credit to this problem is given to the [CEMC](https://cemc.uwaterloo.ca/), you may view all fermat contests [here](https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf).**'
+        description_html = f'<img src="/static/fermat/{year}/{file}" width="800px"><p>If there are no answer choices shown, enter a numerical answer.</p><hr><p><b>Full credit to this problem is given to the <a href="https://cemc.uwaterloo.ca/">CEMC</a>, you may view all fermat contests <a href="https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf">here</a>.</b></p>'
         if (problem_number <= 15):
             points = 1
         elif (problem_number <= 20):
@@ -63,17 +63,17 @@ for year in tqdm(range(1997, 2024), desc="Adding Cayley Problems"):
         #       Point Value: {points}
         #       Answer {answer}
         #       """)
-        os.makedirs('metadata/problems/' + pid, exist_ok=True)
-        write_file('metadata/problems/' + pid + '/description.md', description_md)
-        write_file('metadata/problems/' + pid + '/description.html', description_html)
-        write_file('metadata/problems/' + pid + '/hints.md', "")
-        write_file('metadata/problems/' + pid + '/hints.html', "")
-        open('metadata/problems/' + pid + '/editorial.md', 'w').close()
-        db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
-                    "flag_hint, instanced) VALUES (:id, :name, :point_value, :category, "
-                    ":flag, :draft, :fhint, :inst)"),
-                id=pid, name=title, point_value=points, category="Cayley",
-                flag=answer, draft=0, fhint="", inst=False)
+        #os.makedirs('metadata/problems/' + pid, exist_ok=True)
+        #write_file('metadata/problems/' + pid + '/description.md', description_md)
+        #write_file('metadata/problems/' + pid + '/description.html', description_html)
+        #write_file('metadata/problems/' + pid + '/hints.md', "")
+        #write_file('metadata/problems/' + pid + '/hints.html', "")
+        #open('metadata/problems/' + pid + '/editorial.md', 'w').close()
+        #db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
+        #            "flag_hint, instanced) VALUES (:id, :name, :point_value, :category, "
+        #            ":flag, :draft, :fhint, :inst)"),
+        #        id=pid, name=title, point_value=points, category="Fermat",
+        #        flag=answer, draft=0, fhint="", inst=False)
 
 db.execute("COMMIT")
 
