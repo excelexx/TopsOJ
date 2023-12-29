@@ -401,3 +401,24 @@ IndexError: list index out of range
 2023-12-29 14:31:47,105 DEBUG root MainThread : Settings validation: Homepage file exists.
 [TOPSOJ] [problem] [INFO] [2023-12-29 14:37:22,996] User #1 (admin) deleted problem 97_cayley_p01
 [TOPSOJ] [auth] [INFO] [2023-12-29 15:26:25,380] User #230 (SamuelLan) logged in on IP 142.189.115.70
+[2023-12-29 15:35:26 +0000] [23250] [INFO] Worker exiting (pid: 23250)
+[2023-12-29 15:35:26 +0000] [23248] [INFO] Worker exiting (pid: 23248)
+[2023-12-29 15:35:26 +0000] [23249] [INFO] Worker exiting (pid: 23249)
+[2023-12-29 15:35:26 +0000] [23246] [INFO] Handling signal: term
+[2023-12-29 15:35:26 +0000] [23246] [ERROR] Worker (pid:23249) was sent SIGTERM!
+[2023-12-29 15:35:26 +0000] [23246] [ERROR] Worker (pid:23250) was sent SIGTERM!
+[2023-12-29 15:35:26 +0000] [23246] [ERROR] Worker (pid:23248) was sent SIGTERM!
+[2023-12-29 15:35:26 +0000] [23246] [INFO] Shutting down: Master
+[2023-12-29 15:35:26 +0000] [29441] [INFO] Starting gunicorn 21.2.0
+[2023-12-29 15:35:26 +0000] [29441] [INFO] Listening at: unix:/topsoj.sock (29441)
+[2023-12-29 15:35:26 +0000] [29441] [INFO] Using worker: sync
+[2023-12-29 15:35:26 +0000] [29444] [INFO] Booting worker with pid: 29444
+[2023-12-29 15:35:26 +0000] [29445] [INFO] Booting worker with pid: 29445
+[2023-12-29 15:35:26 +0000] [29446] [INFO] Booting worker with pid: 29446
+2023-12-29 15:35:30,472 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 15:35:30,473 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-29 15:35:30,702 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 15:35:30,702 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-29 15:35:32,404 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 15:35:32,406 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [announcement] [INFO] [2023-12-29 15:37:52,590] User #1 (admin) created announcement 4

@@ -830,7 +830,6 @@ def problems():
     args.append(page)
     data = db.execute(query, *args)
     length = db.execute(count_query, *(args[:-1]))
-    #write_file("test.txt", query+"\n\n"+str(args)+"\n\n"+str(data))
     
     for row in data:
         tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]
@@ -854,12 +853,19 @@ def problems():
                            "JOIN problem_tags ON tags.id = problem_tags.tag_id;"))
     all_tags = ["None"]+sorted([val['name'] for val in tags_raw])
     length = length[0]['cnt']
+    total_problems = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0")[0]['cnt']
+    submitted_problems = db.execute("SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions")[0]['cnt']
+    submitted_users = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM submissions")[0]['cnt']
+    subs = db.execute("SELECT COUNT(*) as cnt FROM submissions")[0]['cnt']
+    empty_problems = total_problems-submitted_problems
     if (length == 0):
         flash('No such problems exist.', 'warning')
         return redirect(url_for("problems"))
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
-                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags)
+                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
+                           total_problems=total_problems, submitted_problems=submitted_problems,
+                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
