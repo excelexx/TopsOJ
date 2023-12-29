@@ -64,17 +64,17 @@ for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
         #       Point Value: {points}
         #       Answer {answer}
         #       """)
-        #os.makedirs('metadata/problems/' + pid, exist_ok=True)
-        #write_file('metadata/problems/' + pid + '/description.md', description_md)
-        #write_file('metadata/problems/' + pid + '/description.html', description_html)
-        #write_file('metadata/problems/' + pid + '/hints.md', "")
-        #write_file('metadata/problems/' + pid + '/hints.html', "")
-        #open('metadata/problems/' + pid + '/editorial.md', 'w').close()
-        #db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
-        #            "flag_hint, instanced) VALUES (:id, :name, :point_value, :category, "
-        #            ":flag, :draft, :fhint, :inst)"),
-        #        id=pid, name=title, point_value=points, category="Fermat",
-        #        flag=answer, draft=0, fhint="", inst=False)
+        os.makedirs('metadata/problems/' + pid, exist_ok=True)
+        write_file('metadata/problems/' + pid + '/description.md', description_md)
+        write_file('metadata/problems/' + pid + '/description.html', description_html)
+        write_file('metadata/problems/' + pid + '/hints.md', "")
+        write_file('metadata/problems/' + pid + '/hints.html', "")
+        open('metadata/problems/' + pid + '/editorial.md', 'w').close()
+        db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
+                    "flag_hint, instanced) VALUES (:id, :name, :point_value, :category, "
+                    ":flag, :draft, :fhint, :inst)"),
+                id=pid, name=title, point_value=points, category="Fermat",
+                flag=answer, draft=0, fhint="", inst=False)
 
 db.execute("COMMIT")
 
