@@ -45,3 +45,100 @@ ValueError: invalid literal for int() with base 10: 'Last'
 2023-12-28 20:05:43,661 INFO CTFOJ MainThread : Incorrect login attempt from IP 209.52.88.142
 2023-12-28 22:21:00,326 INFO CTFOJ MainThread : Incorrect login attempt from IP 209.141.153.196
 [TOPSOJ] [auth] [INFO] [2023-12-28 22:21:07,316] User #176 (Willow) logged in on IP 209.141.153.196
+2023-12-29 00:29:06,946 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-12-29 00:29:33,077 INFO CTFOJ MainThread : Incorrect login attempt from IP 45.74.78.60
+[TOPSOJ] [auth] [INFO] [2023-12-29 00:29:53,614] User liella (ella.li4@student.tdsb.on.ca) has initiated a registration request on IP 45.74.78.60
+[TOPSOJ] [auth] [INFO] [2023-12-29 00:30:24,623] User #296 (liella) has successfully registered on IP 45.74.78.60
+[TOPSOJ] [auth] [INFO] [2023-12-29 00:30:50,656] User #296 (liella) logged in on IP 45.74.78.60
+2023-12-29 02:26:09,053 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-12-29 02:58:14,980 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.237.58.148
+[TOPSOJ] [auth] [INFO] [2023-12-29 02:58:21,036] User #20 (Fuzzy) logged in on IP 99.237.58.148
+[TOPSOJ] [auth] [INFO] [2023-12-29 03:41:26,214] User #296 (liella) logged in on IP 45.74.78.60
+[TOPSOJ] [auth] [INFO] [2023-12-29 03:52:37,141] User ppeter (petershipace@gmail.com) has initiated a registration request on IP 99.229.123.7
+[TOPSOJ] [auth] [INFO] [2023-12-29 03:52:50,626] User #297 (ppeter) has successfully registered on IP 99.229.123.7
+[TOPSOJ] [auth] [INFO] [2023-12-29 03:52:54,132] User #297 (ppeter) logged in on IP 99.229.123.7
+[TOPSOJ] [auth] [INFO] [2023-12-29 03:53:02,236] User #297 (ppeter) has successfully registered on IP 98.124.44.197
+[TOPSOJ] [auth] [INFO] [2023-12-29 04:09:45,279] User #297 (ppeter) logged in on IP 99.229.123.7
+[2023-12-29 14:12:27 +0000] [1698] [INFO] Worker exiting (pid: 1698)
+[2023-12-29 14:12:27 +0000] [1696] [INFO] Worker exiting (pid: 1696)
+[2023-12-29 14:12:27 +0000] [1690] [INFO] Handling signal: term
+[2023-12-29 14:12:27 +0000] [1700] [INFO] Worker exiting (pid: 1700)
+[2023-12-29 14:12:29 +0000] [1690] [INFO] Shutting down: Master
+[2023-12-29 14:12:30 +0000] [21969] [INFO] Starting gunicorn 21.2.0
+[2023-12-29 14:12:30 +0000] [21969] [INFO] Listening at: unix:/topsoj.sock (21969)
+[2023-12-29 14:12:30 +0000] [21969] [INFO] Using worker: sync
+[2023-12-29 14:12:30 +0000] [21971] [INFO] Booting worker with pid: 21971
+[2023-12-29 14:12:30 +0000] [21972] [INFO] Booting worker with pid: 21972
+[2023-12-29 14:12:30 +0000] [21973] [INFO] Booting worker with pid: 21973
+2023-12-29 14:12:35,948 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 14:12:35,949 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-29 14:12:36,150 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 14:12:36,151 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-29 14:12:37,947 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 14:12:37,948 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-29 14:13:36 +0000] [21969] [INFO] Handling signal: term
+[2023-12-29 14:13:36 +0000] [21971] [INFO] Worker exiting (pid: 21971)
+[2023-12-29 14:13:36 +0000] [21972] [INFO] Worker exiting (pid: 21972)
+[2023-12-29 14:13:36 +0000] [21973] [INFO] Worker exiting (pid: 21973)
+[2023-12-29 14:13:37 +0000] [21969] [INFO] Shutting down: Master
+[2023-12-29 14:13:37 +0000] [22087] [INFO] Starting gunicorn 21.2.0
+[2023-12-29 14:13:37 +0000] [22087] [INFO] Listening at: unix:/topsoj.sock (22087)
+[2023-12-29 14:13:37 +0000] [22087] [INFO] Using worker: sync
+[2023-12-29 14:13:37 +0000] [22089] [INFO] Booting worker with pid: 22089
+[2023-12-29 14:13:37 +0000] [22090] [INFO] Booting worker with pid: 22090
+[2023-12-29 14:13:37 +0000] [22091] [INFO] Booting worker with pid: 22091
+2023-12-29 14:13:42,997 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 14:13:42,997 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-29 14:13:43,187 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 14:13:43,187 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-29 14:13:43,382 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 14:13:43,382 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-29 14:13:47,428 ERROR application MainThread : Exception on /admin/users [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 159, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/admin.py", line 98, in admin_users
+    return redirect(url_for("admin_users"))
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/helpers.py", line 225, in url_for
+    return current_app.url_for(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/werkzeug/routing/map.py", line 950, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'admin_users'. Did you mean 'admin.admin_users' instead?
+[2023-12-29 14:14:22 +0000] [22091] [INFO] Worker exiting (pid: 22091)
+[2023-12-29 14:14:22 +0000] [22089] [INFO] Worker exiting (pid: 22089)
+[2023-12-29 14:14:22 +0000] [22087] [INFO] Handling signal: term
+[2023-12-29 14:14:22 +0000] [22090] [INFO] Worker exiting (pid: 22090)
+[2023-12-29 14:14:24 +0000] [22087] [INFO] Shutting down: Master
+[2023-12-29 14:14:25 +0000] [22143] [INFO] Starting gunicorn 21.2.0
+[2023-12-29 14:14:25 +0000] [22143] [INFO] Listening at: unix:/topsoj.sock (22143)
+[2023-12-29 14:14:25 +0000] [22143] [INFO] Using worker: sync
+[2023-12-29 14:14:25 +0000] [22146] [INFO] Booting worker with pid: 22146
+[2023-12-29 14:14:25 +0000] [22147] [INFO] Booting worker with pid: 22147
+[2023-12-29 14:14:25 +0000] [22148] [INFO] Booting worker with pid: 22148
+2023-12-29 14:14:30,215 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 14:14:30,217 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-29 14:14:30,446 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 14:14:30,447 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-29 14:14:30,641 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-29 14:14:30,641 DEBUG root MainThread : Settings validation: Homepage file exists.

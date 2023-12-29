@@ -9,7 +9,7 @@ from io import BytesIO
 
 import jwt
 from flask import (abort, Flask, flash, redirect, render_template, request,
-                   send_from_directory, send_file, session)
+                   send_from_directory, send_file, session, url_for)
 from flask_mail import Mail
 from flask_session import Session
 from flask_wtf.csrf import CSRFProtect
@@ -856,7 +856,7 @@ def problems():
     length = length[0]['cnt']
     if (length == 0):
         flash('No such problems exist.', 'warning')
-        return render_template("problem/problems.html")
+        return redirect(url_for("problems"))
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags)

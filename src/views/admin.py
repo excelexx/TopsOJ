@@ -1,5 +1,5 @@
 from flask import (Blueprint, flash, redirect, render_template, request, session,
-                   current_app as app)
+                   current_app as app, url_for)
 import logging
 import os
 import re
@@ -92,6 +92,10 @@ def admin_users():
         if perm["user_id"] not in disp_perms:
             disp_perms[perm["user_id"]] = {}
         disp_perms[perm["user_id"]][perm["perm_id"]] = True
+    
+    if length == 0:
+        flash('No such users exist.', 'warning')
+        return redirect(url_for("admin.admin_users"))
 
     return render_template("admin/users.html", data=data, length=-(-length // 50), perm_list=USER_PERM, disp_perms=disp_perms)
 
