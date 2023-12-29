@@ -56,13 +56,13 @@ for year in tqdm(range(1997, 2024), desc="Adding Cayley Problems"):
             points = 2
         else:
             points = 3
-        print(f"""
-              Inserting problem: {title}, with id {pid}
-              Description (MD): {description_md}\n
-              Description (HTML): {description_html}
-              Point Value: {points}
-              Answer {answer}
-              """)
+        # print(f"""
+        #       Inserting problem: {title}, with id {pid}
+        #       Description (MD): {description_md}\n
+        #       Description (HTML): {description_html}
+        #       Point Value: {points}
+        #       Answer {answer}
+        #       """)
         os.makedirs('metadata/problems/' + pid, exist_ok=True)
         write_file('metadata/problems/' + pid + '/description.md', description_md)
         write_file('metadata/problems/' + pid + '/description.html', description_html)
