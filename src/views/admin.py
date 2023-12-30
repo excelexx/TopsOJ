@@ -99,10 +99,57 @@ def admin_users():
 
     return render_template("admin/users.html", data=data, length=-(-length // 50), perm_list=USER_PERM, disp_perms=disp_perms, page=page)
 
-"""@app.route("/createteamaccount")
+@api.route("/createteamaccount", methods=["GET", "POST"])
 @admin_required
 def create_team_account():
-    return render_template("admin/createteamaccount.html")"""
+    if request.method == "GET":
+        return render_template("admin/createteamaccount.html")
+
+    username = request.form.get("username")
+    password = request.form.get("password")
+    confirmation = request.form.get("confirmation")
+    email = request.form.get("email")
+
+    # Ensure username is valid
+    if not username or (not verify_text(username) and '[' not in username and ']' not in username):
+        flash('Invalid username', 'danger')
+        return render_template("admin/createteamaccount.html",
+                               site_key=app.config['HCAPTCHA_SITE']), 400
+
+    # Ensure password is not blank
+    if not password or len(password) < 8:
+        flash('Password must be at least 8 characters', 'danger')
+        return render_template("admin/createteamaccount.html",
+                               site_key=app.config['HCAPTCHA_SITE']), 400
+    if not confirmation or password != confirmation:
+        flash('Passwords do not match', 'danger')
+        return render_template("admin/createteamaccount.html",
+                               site_key=app.config['HCAPTCHA_SITE']), 400
+
+    # Ensure email is valid
+    if "+" in email:
+        flash('Plus character not allowed in email', 'danger')
+        return render_template("admin/createteamaccount.html",
+                               site_key=app.config['HCAPTCHA_SITE']), 400
+    email = email.lower()
+
+    rows = db.execute("SELECT * FROM users WHERE username = :username", username=username)
+    if len(rows) > 0:
+        flash('Username already exists', 'danger')
+        return render_template("admin/createteamaccount.html",
+                               site_key=app.config['HCAPTCHA_SITE']), 409
+
+    rows = db.execute("SELECT * FROM users WHERE email = :email", email=email)
+    if len(rows) > 0:
+        flash('Email already exists', 'danger')
+        return render_template("admin/createteamaccount.html",
+                               site_key=app.config['HCAPTCHA_SITE']), 409
+
+    db.execute(("INSERT INTO users(username, password, email, join_date, verified, team_account) "
+                "VALUES(:username, :password, :email, datetime('now'), True, True)"),
+               username=username, password=generate_password_hash(password), email=email)
+
+    return render_template("admin/createteamaccount.html")
 
 
 @api.route("/ban", methods=["POST"])

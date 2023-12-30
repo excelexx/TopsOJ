@@ -355,3 +355,103 @@ with app.app_context(). See the documentation for more information.
 2023-12-30 01:56:00,353 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-12-30 01:56:00,610 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-12-30 01:56:00,612 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-30 02:00:13 +0000] [811] [INFO] Handling signal: term
+[2023-12-30 02:00:13 +0000] [813] [INFO] Worker exiting (pid: 813)
+[2023-12-30 02:00:13 +0000] [814] [INFO] Worker exiting (pid: 814)
+[2023-12-30 02:00:13 +0000] [812] [INFO] Worker exiting (pid: 812)
+[2023-12-30 02:00:16 +0000] [811] [INFO] Shutting down: Master
+[2023-12-30 02:00:17 +0000] [1510] [INFO] Starting gunicorn 21.2.0
+[2023-12-30 02:00:17 +0000] [1510] [INFO] Listening at: unix:/topsoj.sock (1510)
+[2023-12-30 02:00:17 +0000] [1510] [INFO] Using worker: sync
+[2023-12-30 02:00:17 +0000] [1513] [INFO] Booting worker with pid: 1513
+[2023-12-30 02:00:17 +0000] [1515] [INFO] Booting worker with pid: 1515
+[2023-12-30 02:00:17 +0000] [1516] [INFO] Booting worker with pid: 1516
+2023-12-30 02:00:23,612 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:00:23,613 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-30 02:00:23,768 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:00:23,768 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-30 02:00:24,052 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:00:24,053 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-30 02:04:08 +0000] [1515] [INFO] Worker exiting (pid: 1515)
+[2023-12-30 02:04:08 +0000] [1513] [INFO] Worker exiting (pid: 1513)
+[2023-12-30 02:04:08 +0000] [1516] [INFO] Worker exiting (pid: 1516)
+[2023-12-30 02:04:08 +0000] [1510] [INFO] Handling signal: term
+[2023-12-30 02:04:08 +0000] [1510] [ERROR] Worker (pid:1513) was sent SIGTERM!
+[2023-12-30 02:04:08 +0000] [1510] [ERROR] Worker (pid:1515) was sent SIGTERM!
+[2023-12-30 02:04:08 +0000] [1510] [ERROR] Worker (pid:1516) was sent SIGTERM!
+[2023-12-30 02:04:08 +0000] [1510] [INFO] Shutting down: Master
+[2023-12-30 02:04:09 +0000] [1683] [INFO] Starting gunicorn 21.2.0
+[2023-12-30 02:04:09 +0000] [1683] [INFO] Listening at: unix:/topsoj.sock (1683)
+[2023-12-30 02:04:09 +0000] [1683] [INFO] Using worker: sync
+[2023-12-30 02:04:09 +0000] [1686] [INFO] Booting worker with pid: 1686
+[2023-12-30 02:04:09 +0000] [1689] [INFO] Booting worker with pid: 1689
+[2023-12-30 02:04:09 +0000] [1691] [INFO] Booting worker with pid: 1691
+2023-12-30 02:04:15,256 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:04:15,257 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-30 02:04:15,469 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:04:15,469 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-30 02:04:15,710 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:04:15,710 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-30 02:04:19,448] User #1 (admin) logged in on IP 99.228.220.108
+[2023-12-30 02:05:49 +0000] [1686] [INFO] Worker exiting (pid: 1686)
+[2023-12-30 02:05:49 +0000] [1689] [INFO] Worker exiting (pid: 1689)
+[2023-12-30 02:05:49 +0000] [1691] [INFO] Worker exiting (pid: 1691)
+[2023-12-30 02:05:49 +0000] [1683] [INFO] Handling signal: term
+[2023-12-30 02:05:49 +0000] [1683] [ERROR] Worker (pid:1689) was sent SIGTERM!
+[2023-12-30 02:05:49 +0000] [1683] [ERROR] Worker (pid:1691) was sent SIGTERM!
+[2023-12-30 02:05:49 +0000] [1683] [ERROR] Worker (pid:1686) was sent SIGTERM!
+[2023-12-30 02:05:49 +0000] [1683] [INFO] Shutting down: Master
+[2023-12-30 02:05:50 +0000] [1764] [INFO] Starting gunicorn 21.2.0
+[2023-12-30 02:05:50 +0000] [1764] [INFO] Listening at: unix:/topsoj.sock (1764)
+[2023-12-30 02:05:50 +0000] [1764] [INFO] Using worker: sync
+[2023-12-30 02:05:50 +0000] [1767] [INFO] Booting worker with pid: 1767
+[2023-12-30 02:05:50 +0000] [1768] [INFO] Booting worker with pid: 1768
+[2023-12-30 02:05:50 +0000] [1772] [INFO] Booting worker with pid: 1772
+2023-12-30 02:05:56,092 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:05:56,094 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-30 02:05:56,303 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:05:56,303 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-30 02:05:56,498 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:05:56,498 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-30 02:15:25 +0000] [1768] [INFO] Worker exiting (pid: 1768)
+[2023-12-30 02:15:25 +0000] [1767] [INFO] Worker exiting (pid: 1767)
+[2023-12-30 02:15:25 +0000] [1764] [INFO] Handling signal: term
+[2023-12-30 02:15:25 +0000] [1772] [INFO] Worker exiting (pid: 1772)
+[2023-12-30 02:15:26 +0000] [1764] [INFO] Shutting down: Master
+[2023-12-30 02:15:55 +0000] [505] [INFO] Starting gunicorn 21.2.0
+[2023-12-30 02:15:55 +0000] [505] [INFO] Listening at: unix:/topsoj.sock (505)
+[2023-12-30 02:15:55 +0000] [505] [INFO] Using worker: sync
+[2023-12-30 02:15:55 +0000] [617] [INFO] Booting worker with pid: 617
+[2023-12-30 02:15:55 +0000] [620] [INFO] Booting worker with pid: 620
+[2023-12-30 02:15:55 +0000] [630] [INFO] Booting worker with pid: 630
+2023-12-30 02:15:58,924 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:15:58,926 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-30 02:15:59,133 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:15:59,135 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-30 02:15:59,350 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-30 02:15:59,352 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-30 02:41:32,032 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/301/profile.md'
+[TOPSOJ] [auth] [INFO] [2023-12-30 02:59:17,441] User #1 (admin) logged in on IP 99.228.220.108
+2023-12-30 05:39:55,343 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2023-12-30 08:39:41,209] User #4 (Retix) logged in on IP 142.198.250.103
+[TOPSOJ] [auth] [INFO] [2023-12-30 14:42:00,480] User #298 (LawrenceTheGoat) logged in on IP 74.12.123.227

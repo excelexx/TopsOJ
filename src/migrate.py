@@ -39,15 +39,9 @@ def write_file(filename, text):
         file.write(text)
     return
 
-for d in os.listdir("../data/metadata/problems"):
-    if "amc" in d.lower() or "aime" in d.lower():
-        path = os.path.join("../data/metadata/problems/", str(d))
-        with open(path+"/description.md", "a") as f:
-            f.write("\n\n___\n\nFull credit goes to [MAA](https://maa.org/) for authoring these problems. These screenshots were taken on the [AOPS](https://artofproblemsolving.com/) website.")
-        with open(path+"/description.html", "a") as f:
-            f.write('\n<hr>\n<p>Full credit goes to <a href="https://maa.org/">MAA</a> for authoring these problems. These screenshots were taken on the <a href="https://artofproblemsolving.com/">AOPS</a> website.</p>')
-
 db.execute("BEGIN")
+
+db.execute("ALTER TABLE contests ADD COLUMN 'team_contest' boolean NOT NULL DEFAULT(0)")
 
 """
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):

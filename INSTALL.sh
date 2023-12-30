@@ -79,7 +79,8 @@ CREATE TABLE 'users' (
     'api' varchar(36) UNIQUE,
     'total_points' integer NOT NULL DEFAULT(0),
     'contests_completed' integer NOT NULL DEFAULT(0),
-    'problems_solved' integer NOT NULL DEFAULT(0)
+    'problems_solved' integer NOT NULL DEFAULT(0),
+    'team_account' boolean NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'user_perms' (
     'user_id' integer NOT NULL,
@@ -131,7 +132,8 @@ CREATE TABLE 'contests'
     'standard' boolean NOT NULL DEFAULT (1),
     'window_time_seconds' integer NOT NULL DEFAULT(-1),
     'use_window_timer' boolean NOT NULL DEFAULT(0),
-    'default_submission_limit' integer NOT NULL DEFAULT(-1)
+    'default_submission_limit' integer NOT NULL DEFAULT(-1),
+    'team_contest' boolean NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'announcements' (
     'id' integer PRIMARY KEY NOT NULL,
