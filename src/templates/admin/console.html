@@ -14,6 +14,7 @@
                 <p class="card-text">Manage users and their submissions.</p>
                 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                 <a class="btn btn-primary" href="/admin/users" role="button">Users</a>
+                <a class="btn btn-primary" href="/admin/createteamaccount" role="button" style="margin-left: 8px;">Create Team Account</a>
                 <br>
                 <br>
                 {% endif %}

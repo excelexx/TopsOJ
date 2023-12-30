@@ -99,6 +99,11 @@ def admin_users():
 
     return render_template("admin/users.html", data=data, length=-(-length // 50), perm_list=USER_PERM, disp_perms=disp_perms, page=page)
 
+"""@app.route("/createteamaccount")
+@admin_required
+def create_team_account():
+    return render_template("admin/createteamaccount.html")"""
+
 
 @api.route("/ban", methods=["POST"])
 @admin_required
