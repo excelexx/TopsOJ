@@ -990,6 +990,13 @@ def userinfo(username):
     rank_by_solved = db.execute(("SELECT problems_solved, (SELECT COUNT(DISTINCT problems_solved) + 1 "
                                 "FROM users AS u2 WHERE u2.problems_solved > u1.problems_solved) AS " "rank_by_solved FROM users AS u1 WHERE username=:username AND banned=0 "),
                                 username=username)[0]["rank_by_solved"]
+    total_problems = db.execute("SELECT COUNT(*) AS cnt FROM problems")[0]["cnt"]
+    percentage_solved = round(user_info[0]['problems_solved'] / total_problems * 100, 2)
+
+    total_users = db.execute("SELECT COUNT(*) AS cnt FROM users WHERE banned=0")[0]["cnt"]
+    percentage_by_points = round((total_users - rank_by_points + 1) / total_users * 100, 2)
+    percentage_by_solved = round((total_users - rank_by_solved + 1) / total_users * 100, 2)
+
     points_gradient, solved_gradient = "", ""
     if rank_by_points == 1:
         points_gradient = "linear-gradient(90deg, rgba(0,176,255,1) 0%, rgba(255,255,255,1) 100%);"
@@ -1013,7 +1020,7 @@ def userinfo(username):
     elif rank_by_solved == 5:
         solved_gradient = "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
     
-    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points, rank_by_solved=rank_by_solved, points_gradient=points_gradient, solved_gradient=solved_gradient)
+    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points, rank_by_solved=rank_by_solved, points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved, percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved)
 
 @app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
 @login_required
