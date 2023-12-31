@@ -94,7 +94,12 @@
     <div style="margin-bottom: 7px; margin-top: 15px;">
         <input type="checkbox" id="standard" name="standard">
         <label for="scoreboard_visible">Standard Contest? (Blank for Guts)</label>
-    </div> <hr>
+    </div>
+
+    <div style="margin-bottom: 7px; margin-top: 15px;">
+        <input type="checkbox" id="show_verdicts" name="show_verdicts">
+        <label for="show_verdicts">Show Problem Verdicts?</label>
+    </div><hr>
 
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create Contest">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>

@@ -1331,3 +1331,43 @@ FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/302/prof
 2023-12-31 22:07:21,294 DEBUG root MainThread : Settings validation: Homepage file exists.
 2023-12-31 22:07:28,334 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
 2023-12-31 22:08:13,705 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+2023-12-31 22:08:40,301 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+[2023-12-31 22:11:08 +0000] [41847] [INFO] Worker exiting (pid: 41847)
+[2023-12-31 22:11:08 +0000] [41845] [INFO] Worker exiting (pid: 41845)
+[2023-12-31 22:11:08 +0000] [41846] [INFO] Worker exiting (pid: 41846)
+[2023-12-31 22:11:08 +0000] [41843] [INFO] Handling signal: term
+[2023-12-31 22:11:09 +0000] [41843] [ERROR] Worker (pid:41847) was sent SIGTERM!
+[2023-12-31 22:11:09 +0000] [41843] [ERROR] Worker (pid:41845) was sent SIGTERM!
+[2023-12-31 22:11:09 +0000] [41843] [ERROR] Worker (pid:41846) was sent SIGTERM!
+[2023-12-31 22:11:09 +0000] [41843] [INFO] Shutting down: Master
+[2023-12-31 22:11:09 +0000] [42369] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 22:11:09 +0000] [42369] [INFO] Listening at: unix:/topsoj.sock (42369)
+[2023-12-31 22:11:09 +0000] [42369] [INFO] Using worker: sync
+[2023-12-31 22:11:09 +0000] [42372] [INFO] Booting worker with pid: 42372
+[2023-12-31 22:11:09 +0000] [42373] [INFO] Booting worker with pid: 42373
+[2023-12-31 22:11:09 +0000] [42374] [INFO] Booting worker with pid: 42374
+2023-12-31 22:11:13,605 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:11:13,606 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:11:13,786 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:11:13,786 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:11:15,086 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:11:15,087 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:11:30 +0000] [42373] [INFO] Worker exiting (pid: 42373)
+[2023-12-31 22:11:30 +0000] [42374] [INFO] Worker exiting (pid: 42374)
+[2023-12-31 22:11:30 +0000] [42372] [INFO] Worker exiting (pid: 42372)
+[2023-12-31 22:11:30 +0000] [42369] [INFO] Handling signal: term
+[2023-12-31 22:11:30 +0000] [42369] [ERROR] Worker (pid:42373) was sent SIGTERM!
+[2023-12-31 22:11:30 +0000] [42369] [ERROR] Worker (pid:42374) was sent SIGTERM!
+[2023-12-31 22:11:31 +0000] [42369] [INFO] Shutting down: Master
+[2023-12-31 22:11:31 +0000] [42422] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 22:11:31 +0000] [42422] [INFO] Listening at: unix:/topsoj.sock (42422)
+[2023-12-31 22:11:31 +0000] [42422] [INFO] Using worker: sync
+[2023-12-31 22:11:31 +0000] [42430] [INFO] Booting worker with pid: 42430
+[2023-12-31 22:11:31 +0000] [42431] [INFO] Booting worker with pid: 42431
+[2023-12-31 22:11:31 +0000] [42435] [INFO] Booting worker with pid: 42435
+2023-12-31 22:11:37,253 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:11:37,255 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:11:37,432 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:11:37,432 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:11:37,656 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:11:37,657 DEBUG root MainThread : Settings validation: Homepage file exists.

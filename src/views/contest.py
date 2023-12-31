@@ -126,6 +126,7 @@ def editcontest(contest_id):
     start = request.form.get("start")
     end = request.form.get("end")
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
+    show_verdict = bool(request.form.get("show_verdict"))
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -142,8 +143,8 @@ def editcontest(contest_id):
         return render_template("contest/edit.html"), 400
 
     db.execute(("UPDATE contests SET name=?, start=datetime(?), end=datetime(?), "
-                "scoreboard_visible=? WHERE id=?"),
-               new_name, start, end, scoreboard_visible, contest_id)
+                "scoreboard_visible=?, show_verdict=? WHERE id=?"),
+               new_name, start, end, scoreboard_visible, contest_id, show_verdict)
 
     write_file(f'metadata/contests/{contest_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/description.html', new_description_html)
