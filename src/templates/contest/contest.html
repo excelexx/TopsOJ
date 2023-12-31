@@ -98,7 +98,7 @@
                                 {{ row["name"] }}
                             </a>
                         {% else %}
-                            <span data-toggle="tooltip" title="You have not made all the required submissions to view this problem.">{{ row["name"] }}</span>
+                            <span data-toggle="tooltip" title="You have not made all the required submissions to view this problem." style="cursor: not-allowed;">{{ row["name"] }}</span>
                             <span class="badge bg-primary rounded-pill growable" style="padding: 7px; margin-left: 10px; cursor: pointer" id="req-view-{{ loop.index }}">Show/hide requirements</span> <br>
                             <div style="display: none;" id="req-{{ loop.index }}">
                                 <span style="margin-top: 10px; margin-right: 10px; color: #741F22; font-size: 20px;"><b>Requirements:</b></span>

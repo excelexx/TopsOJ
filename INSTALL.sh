@@ -133,7 +133,8 @@ CREATE TABLE 'contests'
     'window_time_seconds' integer NOT NULL DEFAULT(-1),
     'use_window_timer' boolean NOT NULL DEFAULT(0),
     'default_submission_limit' integer NOT NULL DEFAULT(-1),
-    'team_contest' boolean NOT NULL DEFAULT(0)
+    'team_contest' boolean NOT NULL DEFAULT(0),
+    'show_verdict' boolean NOT NULL DEFAULT(1)
 );
 CREATE TABLE 'announcements' (
     'id' integer PRIMARY KEY NOT NULL,

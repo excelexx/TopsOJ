@@ -41,7 +41,7 @@ def write_file(filename, text):
 
 db.execute("BEGIN")
 
-db.execute("ALTER TABLE contests ADD COLUMN 'team_contest' boolean NOT NULL DEFAULT(0)")
+db.execute("ALTER TABLE contests ADD COLUMN 'show_verdict' boolean NOT NULL DEFAULT(1)")
 
 """
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):

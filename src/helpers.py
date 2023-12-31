@@ -20,7 +20,8 @@ USER_PERM = {
     "SUPERADMIN": 0,
     "ADMIN": 1,
     "PROBLEM_MANAGER": 2,
-    "CONTENT_MANAGER": 3
+    "CONTENT_MANAGER": 3,
+    "CONTEST_TESTER": 4
 }
 
 

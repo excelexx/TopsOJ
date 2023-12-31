@@ -19,6 +19,16 @@
     </button>
 </div>
 {% endif %}
+{% if verdict_alert %}
+<div class="alert alert-info alert-dismissible fade show" role="alert">
+    Note that users who are not admins or content managers will not see the verdict. You are seeing this message because you are an admin or content manager.
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+    </button>
+</div>
+{% endif %}
 <h1>
     {% if data["solved"] %}
         <img class="svg-green icon" src="/assets/images/check.svg"

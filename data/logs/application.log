@@ -855,3 +855,479 @@ FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/316/prof
 2023-12-31 21:20:13,197 DEBUG root MainThread : Settings validation: Email credentials valid.
 2023-12-31 21:20:13,198 DEBUG root MainThread : Settings validation: Homepage file exists.
 [TOPSOJ] [auth] [INFO] [2023-12-31 21:20:18,456] User #212 (topsoj) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:21:03,157] User #190 (jerrily) logged in on IP 99.228.220.108
+[TOPSOJ] [api] [INFO] [2023-12-31 21:21:07,457] User #202 (diamondzpy) generated a new API key
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:21:13,589] User #1 (admin) logged in on IP 99.228.220.108
+2023-12-31 21:21:21,871 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/314/profile.md'
+2023-12-31 21:21:23,958 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/314/profile.md'
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:21:25,888] Permissions changed for user #190 (jerrily). Granted ['CONTENT_MANAGER']. Revoked ['ADMIN'].  Performed by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:21:31,250] User #190 (jerrily) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:23:47,302] User #19 (Munch) logged in on IP 142.126.198.190
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:24:07,694] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:24:15,236] User #190 hidden from contest christmas1_guts by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:24:18,801] User #4 hidden from contest christmas1_guts by user #1 (admin)
+2023-12-31 21:24:20,302 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/306/profile.md'
+2023-12-31 21:24:22,405 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/306/profile.md'
+2023-12-31 21:28:21,641 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.227.88.181
+2023-12-31 21:28:31,346 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.227.88.181
+2023-12-31 21:28:40,543 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.227.88.181
+2023-12-31 21:28:47,832 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/305/profile.md'
+2023-12-31 21:28:52,241 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.227.88.181
+2023-12-31 21:28:55,096 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/306/profile.md'
+2023-12-31 21:29:02,650 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/306/profile.md'
+2023-12-31 21:29:05,348 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/306/profile.md'
+2023-12-31 21:29:34,113 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/305/profile.md'
+2023-12-31 21:29:44,481 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.227.88.181
+2023-12-31 21:30:15,485 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.228.18.254
+2023-12-31 21:31:19,198 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/305/profile.md'
+2023-12-31 21:31:25,838 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/302/profile.md'
+2023-12-31 21:42:42,868 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.227.88.181
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:43:24,947] User andyzhou019 (andy.zhou@student.tdsb.on.ca) has initiated a registration request on IP 99.227.88.181
+2023-12-31 21:43:42,698 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.189.115.70
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:43:50,055] User #230 (SamuelLan) logged in on IP 142.189.115.70
+2023-12-31 21:43:52,452 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/302/profile.md'
+2023-12-31 21:43:53,570 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/302/profile.md'
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:44:03,665] User anzh019 (andy.zhou0001@gmail.com) has initiated a registration request on IP 99.227.88.181
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:44:16,874] User #322 (anzh019) has successfully registered on IP 99.227.88.181
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:44:20,316] User #322 (anzh019) logged in on IP 99.227.88.181
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:44:22,076] User #322 (anzh019) has successfully registered on IP 206.80.249.103
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:45:22,700] User #221 (1jiangand2) logged in on IP 184.151.190.37
+[2023-12-31 21:57:06 +0000] [39362] [INFO] Worker exiting (pid: 39362)
+[2023-12-31 21:57:06 +0000] [39366] [INFO] Worker exiting (pid: 39366)
+[2023-12-31 21:57:06 +0000] [39361] [INFO] Worker exiting (pid: 39361)
+[2023-12-31 21:57:06 +0000] [39354] [INFO] Handling signal: term
+[2023-12-31 21:57:06 +0000] [39354] [ERROR] Worker (pid:39362) was sent SIGTERM!
+[2023-12-31 21:57:06 +0000] [39354] [ERROR] Worker (pid:39366) was sent SIGTERM!
+[2023-12-31 21:57:06 +0000] [39354] [ERROR] Worker (pid:39361) was sent SIGTERM!
+[2023-12-31 21:57:06 +0000] [39354] [INFO] Shutting down: Master
+[2023-12-31 21:57:06 +0000] [41215] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 21:57:06 +0000] [41215] [INFO] Listening at: unix:/topsoj.sock (41215)
+[2023-12-31 21:57:06 +0000] [41215] [INFO] Using worker: sync
+[2023-12-31 21:57:06 +0000] [41219] [INFO] Booting worker with pid: 41219
+[2023-12-31 21:57:06 +0000] [41220] [INFO] Booting worker with pid: 41220
+[2023-12-31 21:57:07 +0000] [41226] [INFO] Booting worker with pid: 41226
+2023-12-31 21:57:11,046 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 21:57:11,049 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 21:57:11,208 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 21:57:11,208 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 21:57:11,418 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 21:57:11,420 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 21:58:06,681 INFO CTFOJ MainThread : Incorrect login attempt from IP 24.23.248.163
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:58:14,529] User #163 (dnialh) logged in on IP 24.23.248.163
+[2023-12-31 21:59:11 +0000] [41220] [INFO] Worker exiting (pid: 41220)
+[2023-12-31 21:59:11 +0000] [41226] [INFO] Worker exiting (pid: 41226)
+[2023-12-31 21:59:11 +0000] [41219] [INFO] Worker exiting (pid: 41219)
+[2023-12-31 21:59:11 +0000] [41215] [INFO] Handling signal: term
+[2023-12-31 21:59:11 +0000] [41215] [ERROR] Worker (pid:41219) was sent SIGTERM!
+[2023-12-31 21:59:11 +0000] [41215] [ERROR] Worker (pid:41220) was sent SIGTERM!
+[2023-12-31 21:59:11 +0000] [41215] [ERROR] Worker (pid:41226) was sent SIGTERM!
+[2023-12-31 21:59:11 +0000] [41215] [INFO] Shutting down: Master
+[2023-12-31 21:59:12 +0000] [41311] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 21:59:12 +0000] [41311] [INFO] Listening at: unix:/topsoj.sock (41311)
+[2023-12-31 21:59:12 +0000] [41311] [INFO] Using worker: sync
+[2023-12-31 21:59:12 +0000] [41314] [INFO] Booting worker with pid: 41314
+[2023-12-31 21:59:12 +0000] [41315] [INFO] Booting worker with pid: 41315
+[2023-12-31 21:59:12 +0000] [41316] [INFO] Booting worker with pid: 41316
+2023-12-31 21:59:15,735 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 21:59:15,736 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 21:59:15,904 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 21:59:15,906 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 21:59:16,116 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 21:59:16,118 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:01:51 +0000] [41314] [INFO] Worker exiting (pid: 41314)
+[2023-12-31 22:01:51 +0000] [41311] [INFO] Handling signal: term
+[2023-12-31 22:01:51 +0000] [41315] [INFO] Worker exiting (pid: 41315)
+[2023-12-31 22:01:51 +0000] [41316] [INFO] Worker exiting (pid: 41316)
+[2023-12-31 22:01:51 +0000] [41311] [ERROR] Worker (pid:41314) was sent SIGTERM!
+[2023-12-31 22:01:52 +0000] [41311] [INFO] Shutting down: Master
+[2023-12-31 22:01:52 +0000] [41436] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 22:01:52 +0000] [41436] [INFO] Listening at: unix:/topsoj.sock (41436)
+[2023-12-31 22:01:52 +0000] [41436] [INFO] Using worker: sync
+[2023-12-31 22:01:52 +0000] [41443] [INFO] Booting worker with pid: 41443
+[2023-12-31 22:01:53 +0000] [41446] [INFO] Booting worker with pid: 41446
+[2023-12-31 22:01:53 +0000] [41450] [INFO] Booting worker with pid: 41450
+2023-12-31 22:01:56,285 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:01:56,286 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:01:56,482 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:01:56,483 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:01:56,695 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:01:56,696 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:02:44 +0000] [41436] [INFO] Handling signal: term
+[2023-12-31 22:02:44 +0000] [41443] [INFO] Worker exiting (pid: 41443)
+[2023-12-31 22:02:44 +0000] [41446] [INFO] Worker exiting (pid: 41446)
+[2023-12-31 22:02:44 +0000] [41450] [INFO] Worker exiting (pid: 41450)
+[2023-12-31 22:02:44 +0000] [41436] [ERROR] Worker (pid:41446) was sent SIGTERM!
+[2023-12-31 22:02:44 +0000] [41436] [ERROR] Worker (pid:41450) was sent SIGTERM!
+[2023-12-31 22:02:44 +0000] [41436] [ERROR] Worker (pid:41443) was sent SIGTERM!
+[2023-12-31 22:02:44 +0000] [41436] [INFO] Shutting down: Master
+[2023-12-31 22:02:45 +0000] [41502] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 22:02:45 +0000] [41502] [INFO] Listening at: unix:/topsoj.sock (41502)
+[2023-12-31 22:02:45 +0000] [41502] [INFO] Using worker: sync
+[2023-12-31 22:02:45 +0000] [41504] [INFO] Booting worker with pid: 41504
+[2023-12-31 22:02:45 +0000] [41505] [INFO] Booting worker with pid: 41505
+[2023-12-31 22:02:45 +0000] [41506] [INFO] Booting worker with pid: 41506
+[2023-12-31 22:02:46 +0000] [41502] [INFO] Handling signal: term
+2023-12-31 22:02:48,478 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:02:48,484 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:02:48 +0000] [41505] [INFO] Worker exiting (pid: 41505)
+2023-12-31 22:02:48,636 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:02:48,636 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:02:48 +0000] [41504] [INFO] Worker exiting (pid: 41504)
+2023-12-31 22:02:48,843 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:02:48,843 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:02:48 +0000] [41506] [INFO] Worker exiting (pid: 41506)
+[2023-12-31 22:02:49 +0000] [41502] [INFO] Shutting down: Master
+[2023-12-31 22:02:49 +0000] [41559] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 22:02:49 +0000] [41559] [INFO] Listening at: unix:/topsoj.sock (41559)
+[2023-12-31 22:02:49 +0000] [41559] [INFO] Using worker: sync
+[2023-12-31 22:02:49 +0000] [41561] [INFO] Booting worker with pid: 41561
+[2023-12-31 22:02:49 +0000] [41562] [INFO] Booting worker with pid: 41562
+[2023-12-31 22:02:49 +0000] [41563] [INFO] Booting worker with pid: 41563
+2023-12-31 22:02:52,972 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:02:52,974 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:02:53,294 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:02:53,296 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:02:53,714 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:02:53,715 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:03:12 +0000] [41559] [INFO] Handling signal: term
+[2023-12-31 22:03:12 +0000] [41561] [INFO] Worker exiting (pid: 41561)
+[2023-12-31 22:03:12 +0000] [41562] [INFO] Worker exiting (pid: 41562)
+[2023-12-31 22:03:12 +0000] [41563] [INFO] Worker exiting (pid: 41563)
+[2023-12-31 22:03:12 +0000] [41559] [ERROR] Worker (pid:41562) was sent SIGTERM!
+[2023-12-31 22:03:12 +0000] [41559] [ERROR] Worker (pid:41561) was sent SIGTERM!
+[2023-12-31 22:03:12 +0000] [41559] [ERROR] Worker (pid:41563) was sent SIGTERM!
+[2023-12-31 22:03:12 +0000] [41559] [INFO] Shutting down: Master
+[2023-12-31 22:03:12 +0000] [41613] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 22:03:12 +0000] [41613] [INFO] Listening at: unix:/topsoj.sock (41613)
+[2023-12-31 22:03:12 +0000] [41613] [INFO] Using worker: sync
+[2023-12-31 22:03:12 +0000] [41615] [INFO] Booting worker with pid: 41615
+[2023-12-31 22:03:12 +0000] [41616] [INFO] Booting worker with pid: 41616
+[2023-12-31 22:03:12 +0000] [41617] [INFO] Booting worker with pid: 41617
+2023-12-31 22:03:16,162 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:03:16,164 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:03:16,346 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:03:16,349 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:03:17,564 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:03:17,564 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:04:02 +0000] [41613] [INFO] Handling signal: term
+[2023-12-31 22:04:02 +0000] [41615] [INFO] Worker exiting (pid: 41615)
+[2023-12-31 22:04:02 +0000] [41616] [INFO] Worker exiting (pid: 41616)
+[2023-12-31 22:04:02 +0000] [41617] [INFO] Worker exiting (pid: 41617)
+[2023-12-31 22:04:02 +0000] [41613] [ERROR] Worker (pid:41616) was sent SIGTERM!
+[2023-12-31 22:04:02 +0000] [41613] [ERROR] Worker (pid:41617) was sent SIGTERM!
+[2023-12-31 22:04:02 +0000] [41613] [ERROR] Worker (pid:41615) was sent SIGTERM!
+[2023-12-31 22:04:02 +0000] [41613] [INFO] Shutting down: Master
+[2023-12-31 22:04:03 +0000] [41675] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 22:04:03 +0000] [41675] [INFO] Listening at: unix:/topsoj.sock (41675)
+[2023-12-31 22:04:03 +0000] [41675] [INFO] Using worker: sync
+[2023-12-31 22:04:03 +0000] [41677] [INFO] Booting worker with pid: 41677
+[2023-12-31 22:04:03 +0000] [41678] [INFO] Booting worker with pid: 41678
+[2023-12-31 22:04:03 +0000] [41679] [INFO] Booting worker with pid: 41679
+2023-12-31 22:04:06,623 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:04:06,626 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:04:06,895 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:04:06,895 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:04:07,007 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:04:07,008 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:05:07 +0000] [41677] [INFO] Worker exiting (pid: 41677)
+[2023-12-31 22:05:07 +0000] [41678] [INFO] Worker exiting (pid: 41678)
+[2023-12-31 22:05:07 +0000] [41679] [INFO] Worker exiting (pid: 41679)
+[2023-12-31 22:05:07 +0000] [41675] [INFO] Handling signal: term
+[2023-12-31 22:05:07 +0000] [41675] [ERROR] Worker (pid:41677) was sent SIGTERM!
+[2023-12-31 22:05:07 +0000] [41675] [ERROR] Worker (pid:41679) was sent SIGTERM!
+[2023-12-31 22:05:07 +0000] [41675] [ERROR] Worker (pid:41678) was sent SIGTERM!
+[2023-12-31 22:05:07 +0000] [41675] [INFO] Shutting down: Master
+[2023-12-31 22:05:07 +0000] [41764] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 22:05:07 +0000] [41764] [INFO] Listening at: unix:/topsoj.sock (41764)
+[2023-12-31 22:05:07 +0000] [41764] [INFO] Using worker: sync
+[2023-12-31 22:05:07 +0000] [41766] [INFO] Booting worker with pid: 41766
+[2023-12-31 22:05:07 +0000] [41767] [INFO] Booting worker with pid: 41767
+[2023-12-31 22:05:07 +0000] [41768] [INFO] Booting worker with pid: 41768
+2023-12-31 22:05:11,264 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:05:11,266 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:05:11,459 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:05:11,460 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:05:11,680 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:05:11,682 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2023-12-31 22:07:11 +0000] [41768] [INFO] Worker exiting (pid: 41768)
+[2023-12-31 22:07:11 +0000] [41767] [INFO] Worker exiting (pid: 41767)
+[2023-12-31 22:07:11 +0000] [41764] [INFO] Handling signal: term
+[2023-12-31 22:07:11 +0000] [41766] [INFO] Worker exiting (pid: 41766)
+[2023-12-31 22:07:11 +0000] [41764] [ERROR] Worker (pid:41767) was sent SIGTERM!
+[2023-12-31 22:07:11 +0000] [41764] [ERROR] Worker (pid:41768) was sent SIGTERM!
+[2023-12-31 22:07:12 +0000] [41764] [INFO] Shutting down: Master
+[2023-12-31 22:07:13 +0000] [41843] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 22:07:13 +0000] [41843] [INFO] Listening at: unix:/topsoj.sock (41843)
+[2023-12-31 22:07:13 +0000] [41843] [INFO] Using worker: sync
+[2023-12-31 22:07:13 +0000] [41845] [INFO] Booting worker with pid: 41845
+[2023-12-31 22:07:13 +0000] [41846] [INFO] Booting worker with pid: 41846
+[2023-12-31 22:07:13 +0000] [41847] [INFO] Booting worker with pid: 41847
+2023-12-31 22:07:20,920 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:07:20,928 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:07:21,137 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+2023-12-31 22:07:21,192 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:07:21,201 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:07:21,291 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 22:07:21,294 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 22:07:28,334 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109
+2023-12-31 22:08:13,705 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.115.109

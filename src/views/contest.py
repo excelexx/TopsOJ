@@ -264,6 +264,7 @@ def contest_problem(contest_id, problem_id):
         return render_template("contest/contest_problem_noexist.html"), 404
 
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+    show_verdict = bool(db.execute("SELECT show_verdict FROM contests WHERE id=:id", id=contest_id)[0]['show_verdict'])
 
     # Check if problem is solved
     check[0]["solved"] = len(db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid AND "
@@ -324,8 +325,8 @@ def contest_problem(contest_id, problem_id):
                           uid=uid, cid=contest_id, pid=problem_id)[0]["cnt"]+1
 
     # if user is not admin or limit is infinite
-    if sub_cnt > limit and (not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit != -1):
-        flash(f'You have reached your submission limit of {limit} for this question.', 'warning')
+    if (sub_cnt > limit or limit != -1) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+        flash(f'You have reached your submission limit of {limit} for this question. You may longer longer submit.', 'warning')
         return render_template("contest/contest_problem.html", data=check[0])
 
     db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
@@ -338,7 +339,10 @@ def contest_problem(contest_id, problem_id):
         left = str(limit-sub_cnt)
         if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit == -1:
             left = '\u221e' # infinity symbol
-        flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
+        if show_verdict or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+            flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
+        else:
+            flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
         return render_template("contest/contest_problem.html", data=check[0])
 
     # Check if user has already found this flag
@@ -361,8 +365,11 @@ def contest_problem(contest_id, problem_id):
     left = str(limit-sub_cnt)
     if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         left = '\u221e'
-    flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
-    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'])
+    if show_verdict or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+        flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
+    else:
+        flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
+    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict)
 
 
 @api.route("/<contest_id>/problem/<problem_id>/publish", methods=["POST"])
