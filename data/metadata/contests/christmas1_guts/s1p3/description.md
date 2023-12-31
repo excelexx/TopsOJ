@@ -1,0 +1,1 @@
+Compute the smallest value of $n$, such that $n^2 + n + 11$ is composite, where $\{ n \mid n \in \mathbb{Z}, n \ge 0 \}$.

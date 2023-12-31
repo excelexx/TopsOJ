@@ -1,0 +1,1 @@
+Let $ABCD$ be a unit square, let $E$ be a point in $ABCD$ such that $\triangle ABE$ is an equilateral triangle. If $\frac{\sqrt m}{n}$ is the ratio of the areas of $\triangle ABE$ and $\square ABCD$, and $m$ is not divisible by square of a prime number, and $m, n \in \mathbb{Z}$. Compute $m + n$.

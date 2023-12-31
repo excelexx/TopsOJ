@@ -1,0 +1,1 @@
+Alvin, Alex, and Ansh went to the movie theatre and choose $3$ seats out of a row of $10$ seats, but none of them want to sit adjacent to each other, how many ways are there to pick seats for Alvin, Alex, and Ansh?

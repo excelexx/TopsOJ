@@ -1,4 +1,9 @@
 This is the individual round for the TopsOJ Christmas Contest.
+
+__**REGISTRATION FOR THIS CONTEST IS OFFICIALLY CLOSED**__
+
+*Images not drawn to scale.*
+
 **Info:**
 - Submission limit: 1
 - Questions: 20

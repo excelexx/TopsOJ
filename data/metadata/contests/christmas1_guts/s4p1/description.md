@@ -1,0 +1,1 @@
+Given that $ab, ac, ad, bc, bd$ are equal to $1, 3, 7, 9, 21$ respectively, find the value of $cd$.

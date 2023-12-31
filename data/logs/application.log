@@ -455,3 +455,403 @@ FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/301/prof
 2023-12-30 05:39:55,343 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
 [TOPSOJ] [auth] [INFO] [2023-12-30 08:39:41,209] User #4 (Retix) logged in on IP 142.198.250.103
 [TOPSOJ] [auth] [INFO] [2023-12-30 14:42:00,480] User #298 (LawrenceTheGoat) logged in on IP 74.12.123.227
+[TOPSOJ] [contest] [INFO] [2023-12-30 15:21:08,999] User #1 (admin) edited problem basic in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-30 15:21:15,543] User #1 (admin) edited problem s1p1 in contest christmas1_guts
+2023-12-30 15:22:01,439 ERROR application MainThread : Exception on /contest/christmas1_guts/addproblem [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 174, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 630, in contest_add_problem
+    submission_limit = int(request.form.get("submission_limit"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: ''
+[TOPSOJ] [profile] [INFO] [2023-12-30 17:18:40,540] User #76 (lw202277) updated their profile.
+[TOPSOJ] [api] [INFO] [2023-12-30 17:49:19,369] User #76 (lw202277) generated a new API key
+2023-12-30 19:15:53,518 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [contest] [INFO] [2023-12-30 19:59:00,052] User #1 (admin) updated contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-30 19:59:10,857] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2023-12-30 19:59:20,917] User #1 (admin) updated contest christmas1_team
+[TOPSOJ] [auth] [INFO] [2023-12-30 20:02:39,887] User zaydamather (zayaan.aftab@outlook.com) has initiated a registration request on IP 173.35.105.63
+[TOPSOJ] [auth] [INFO] [2023-12-30 20:02:59,538] User #317 (zaydamather) has successfully registered on IP 104.47.57.126
+[TOPSOJ] [auth] [INFO] [2023-12-30 20:02:59,549] User #317 (zaydamather) has successfully registered on IP 104.47.57.126
+[TOPSOJ] [auth] [INFO] [2023-12-30 20:03:00,028] User #317 (zaydamather) has successfully registered on IP 173.35.105.63
+[TOPSOJ] [auth] [INFO] [2023-12-30 20:03:14,164] User #317 (zaydamather) has successfully registered on IP 40.94.227.23
+2023-12-30 20:03:27,679 ERROR application MainThread : Exception on /problem/helloworld [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 145, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/problem.py", line 81, in problem
+    db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 401, in execute
+    raise e
+ValueError: UNIQUE constraint failed: problem_solved.problem_id, problem_solved.user_id
+[TOPSOJ] [auth] [INFO] [2023-12-30 20:03:37,251] User #317 (zaydamather) has successfully registered on IP 40.94.87.65
+[TOPSOJ] [auth] [INFO] [2023-12-30 20:36:40,190] User #251 (get-isekaid-by-truck-kun) logged in on IP 45.74.71.112
+[TOPSOJ] [auth] [INFO] [2023-12-30 20:38:02,146] User #270 (BigMing) logged in on IP 45.74.71.112
+[TOPSOJ] [profile] [INFO] [2023-12-30 20:38:16,198] User #270 (BigMing) updated their profile.
+[TOPSOJ] [profile] [INFO] [2023-12-30 20:58:35,942] User #76 (lw202277) updated their profile.
+[TOPSOJ] [profile] [INFO] [2023-12-30 21:11:01,993] User #76 (lw202277) updated their profile.
+[TOPSOJ] [profile] [INFO] [2023-12-30 21:19:13,935] User #76 (lw202277) updated their profile.
+[TOPSOJ] [auth] [INFO] [2023-12-30 21:51:55,653] User #116 (JacobLu) logged in on IP 174.89.168.92
+2023-12-31 02:21:28,370 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.89.168.92
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:21:48,268] User #116 (JacobLu) logged in on IP 174.89.168.92
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:45:50,071] User wuyiming1263 (wuyiming.1263@outlook.com) has initiated a registration request on IP 36.159.246.156
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:47:27,154] User #318 (wuyiming1263) has successfully registered on IP 36.159.246.156
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:47:49,435] User #318 (wuyiming1263) has successfully registered on IP 36.159.246.156
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:47:57,008] User #318 (wuyiming1263) has successfully registered on IP 36.159.246.156
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:47:58,116] User #318 (wuyiming1263) has successfully registered on IP 36.159.246.156
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:48:09,626] User #318 (wuyiming1263) has successfully registered on IP 36.159.246.156
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:48:17,707] User #318 (wuyiming1263) has successfully registered on IP 36.159.246.156
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:48:54,267] User #318 (wuyiming1263) logged in on IP 36.159.246.156
+[TOPSOJ] [auth] [INFO] [2023-12-31 02:48:55,467] User #318 (wuyiming1263) has successfully registered on IP 27.115.124.118
+[TOPSOJ] [auth] [INFO] [2023-12-31 04:27:35,667] User #163 (dnialh) logged in on IP 24.23.248.163
+[TOPSOJ] [problem] [INFO] [2023-12-31 13:56:59,299] User #1 (admin) updated problem potd_0032_challenge
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:16:01,503] User #1 (admin) updated contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:16:10,116] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:17:24,274] User #1 (admin) updated contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:24:09,012] User #1 (admin) added problem s1p2 to contest christmas1_guts
+2023-12-31 20:24:34,692 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2023-12-31 20:24:37,405 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:27:54,782] User #1 (admin) added problem s1p3 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:29:11,307] User #1 (admin) added problem s2p1 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:31:44,012] User #1 (admin) added problem s2p2 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:33:26,371] User #1 (admin) added problem s2p3 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:33:55,543] User #1 (admin) edited problem s2p3 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:35:42,967] User #1 (admin) added problem s3p1 to contest christmas1_guts
+2023-12-31 20:36:59,504 ERROR application MainThread : Exception on /contest/christmas1_guts/addproblem [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 174, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 630, in contest_add_problem
+    submission_limit = int(request.form.get("submission_limit"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: ''
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:37:44,099] User #1 (admin) added problem s3p2 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:39:10,107] User #1 (admin) added problem s3p3 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:39:19,188] User #1 (admin) edited problem s2p1 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:39:27,585] User #1 (admin) edited problem s3p1 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:39:36,028] User #1 (admin) edited problem s3p2 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:40:24,140] User #1 (admin) added problem s4p1 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:41:25,174] User #1 (admin) added problem s4p2 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:42:49,303] User #1 (admin) added problem s4p3 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:44:46,023] User #1 (admin) added problem s5p1 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:44:51,021] User #1 (admin) edited problem s5p1 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:44:58,117] User #1 (admin) edited problem s4p1 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:45:04,594] User #1 (admin) edited problem s4p2 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:45:11,584] User #1 (admin) edited problem s4p3 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:45:45,351] User #1 (admin) edited problem s3p1 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:46:02,791] User #1 (admin) edited problem s2p2 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:46:13,936] User #1 (admin) edited problem s1p2 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:47:52,791] User #1 (admin) added problem s5p2 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:49:19,069] User #1 (admin) added problem s5p3 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:50:31,706] User #1 (admin) edited problem s5p3 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:51:46,510] User #1 (admin) added problem s6p1 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:52:25,980] User #1 (admin) updated contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:52:57,211] User #1 (admin) edited problem s5p3 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:54:28,149] User #1 (admin) added problem s6p2 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:55:01,621] User #1 (admin) edited problem s6p2 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:57:26,514] User #1 (admin) edited problem s6p2 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:57:31,288] User #1 (admin) published s6p2 from contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:57:59,249] User #1 (admin) added problem s6p3 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 20:59:11,194] User #1 (admin) added problem s7p1 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:01:15,513] User #1 (admin) added problem s7p2 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:02:21,957] User #1 (admin) added problem s7p3 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:03:18,283] User #1 (admin) added problem s8p1 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:06:08,334] User #1 (admin) added problem s8p2 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:06:16,467] User #1 (admin) edited problem s8p2 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:06:32,638] User #1 (admin) updated contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:06:39,762] User #1 (admin) updated contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:06:46,480] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:06:54,248] User #1 (admin) updated contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:08:09,392] User #1 (admin) added problem s8p3 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:08:46,565] User #1 (admin) edited problem s8p3 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:09:58,192] User #1 (admin) added problem s9p1 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:11:21,239] User #1 (admin) added problem s9p2 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:12:25,221] User #1 (admin) added problem s9p3 to contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:12:44,717] User #1 (admin) edited problem s9p3 in contest christmas1_guts
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:14:35,831] User #73 (bowloffruit) logged in on IP 108.168.46.207
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:15:07,853] User #116 (JacobLu) logged in on IP 174.89.168.92
+2023-12-31 21:15:28,494 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/306/profile.md'
+2023-12-31 21:15:33,942 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/306/profile.md'
+[TOPSOJ] [contest] [INFO] [2023-12-31 21:15:47,080] User #1 (admin) edited problem s9p3 in contest christmas1_guts
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:16:07,212] User #269 (little_ming) logged in on IP 76.67.126.182
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:16:15,840] User #50 (chocoglaze) logged in on IP 64.229.80.85
+2023-12-31 21:16:23,908 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/310/profile.md'
+2023-12-31 21:16:49,352 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.189.115.70
+2023-12-31 21:16:49,747 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/310/profile.md'
+2023-12-31 21:16:52,170 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/301/profile.md'
+2023-12-31 21:16:59,184 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.189.115.70
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:17:11,411] User #230 (SamuelLan) logged in on IP 142.189.115.70
+2023-12-31 21:17:17,505 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/319/profile.md'
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:17:23,108] User #190 (jerrily) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:17:32,285] User #212 (topsoj) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:17:45,667] User #1 (admin) logged in on IP 99.228.220.108
+2023-12-31 21:17:48,608 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/307/profile.md'
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:18:38,171] User #202 (diamondzpy) logged in on IP 135.0.110.200
+2023-12-31 21:18:59,733 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/316/profile.md'
+2023-12-31 21:19:24,042 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/316/profile.md'
+2023-12-31 21:19:28,132 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 196, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/316/profile.md'
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:19:34,792] User #296 (liella) logged in on IP 142.189.114.200
+[2023-12-31 21:20:04 +0000] [617] [INFO] Worker exiting (pid: 617)
+[2023-12-31 21:20:04 +0000] [620] [INFO] Worker exiting (pid: 620)
+[2023-12-31 21:20:04 +0000] [630] [INFO] Worker exiting (pid: 630)
+[2023-12-31 21:20:04 +0000] [505] [INFO] Handling signal: term
+[2023-12-31 21:20:05 +0000] [505] [ERROR] Worker (pid:617) was sent SIGTERM!
+[2023-12-31 21:20:05 +0000] [505] [ERROR] Worker (pid:620) was sent SIGTERM!
+[2023-12-31 21:20:05 +0000] [505] [ERROR] Worker (pid:630) was sent SIGTERM!
+[2023-12-31 21:20:05 +0000] [505] [INFO] Shutting down: Master
+[2023-12-31 21:20:05 +0000] [39354] [INFO] Starting gunicorn 21.2.0
+[2023-12-31 21:20:05 +0000] [39354] [INFO] Listening at: unix:/topsoj.sock (39354)
+[2023-12-31 21:20:05 +0000] [39354] [INFO] Using worker: sync
+[2023-12-31 21:20:05 +0000] [39361] [INFO] Booting worker with pid: 39361
+[2023-12-31 21:20:05 +0000] [39362] [INFO] Booting worker with pid: 39362
+[2023-12-31 21:20:05 +0000] [39366] [INFO] Booting worker with pid: 39366
+2023-12-31 21:20:12,705 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 21:20:12,706 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 21:20:12,856 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 21:20:12,856 DEBUG root MainThread : Settings validation: Homepage file exists.
+2023-12-31 21:20:13,197 DEBUG root MainThread : Settings validation: Email credentials valid.
+2023-12-31 21:20:13,198 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2023-12-31 21:20:18,456] User #212 (topsoj) logged in on IP 99.228.220.108

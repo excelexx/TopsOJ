@@ -1,0 +1,1 @@
+If $x^2 - 2x - 1 = 0$, compute the sum of digits of $x^8 + \frac{1}{x^8}$.

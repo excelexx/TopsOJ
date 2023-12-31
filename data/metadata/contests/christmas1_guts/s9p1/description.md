@@ -1,0 +1,1 @@
+Let $ABCD$ be a cyclic quadrilateral, such that $AB = AD$ and $\angle BAD = 144^{\circ}$ and the area of $\triangle ABD$ is the same as the area of $\triangle CBD.$ Compute $\dfrac{AC^2}{AB^2}$.

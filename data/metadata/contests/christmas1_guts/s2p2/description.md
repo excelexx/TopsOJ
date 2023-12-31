@@ -1,0 +1,1 @@
+In $\triangle ABC$, $\angle C = 90^{\circ}, AC = 40, BC = 30$. Compute the length of the altitude from point $C$ to $AB$.

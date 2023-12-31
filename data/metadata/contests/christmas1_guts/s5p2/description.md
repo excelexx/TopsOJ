@@ -1,0 +1,1 @@
+Let $\triangle ABC$ be a triangle with $AB = 5, AC = 4, BC = 3.$ Let points $D, E$ be outside of $\triangle ABC$ such that $\triangle ABD$ and $\triangle ACE,$ are equilateral.  The square of the length of $DE$ can be expressed as $p + q\sqrt r,$ where $p, q, r \in \mathbb{N}$, and $r$ is not divisible by the square of any prime. Compute the value of $p + q + r$.

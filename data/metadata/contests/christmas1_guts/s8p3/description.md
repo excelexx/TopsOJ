@@ -1,0 +1,1 @@
+If $\alpha, \beta, \gamma,$ are the $3$ angles of a triangle. $\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 1$. If $\cos\alpha \cdot \cos\beta \cdot \cos\gamma$ can be represented as $-\dfrac{m}{n}.$ Compute $m + n.$

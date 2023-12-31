@@ -1,0 +1,1 @@
+Let there be a triangle $ABC$ where $\angle C = 54^{\circ}, \angle B = 70^{\circ}.$ Let $D$ be a point on $BC$ such that $AD \perp BC$. Draw the circumcircle of $\triangle ABC$, and let $AE$ be the diameter of such circle. Determine the angle measure of $\angle DAE$ in terms of degrees.

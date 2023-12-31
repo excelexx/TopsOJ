@@ -36,9 +36,9 @@
 <div style="position: relative; margin-bottom: 0.5rem;">
     <h1 style="display: inline;">{{ title }}</h1>
         {% if not guts %}
-        <span title="This is a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
+            <span data-toggle="tooltip" title="This is a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
         {% else %}
-            <span title="This is a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
+            <span data-toggle="tooltip" title="This is a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
         {% endif %}
         <span class="dropdown" id="contest-dropdown" style="display: inline-flex; margin-left: 15px;">
        	    <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
@@ -93,18 +93,18 @@
                         {% endif %}
                     </td>
                     <td>
-                        {% if row['viewable'] or check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
-                            <a title="You have made the required submissions, so you can view this problem." href="{{ request.path }}/problem/{{ row['problem_id'] }}">
+                        {% if row['viewable'] or check_perm(["ADMIN", "SUPERADMIN"]) %}
+                            <a data-toggle="tooltip" title="{{ row['problem_id'] }}" href="{{ request.path }}/problem/{{ row['problem_id'] }}">
                                 {{ row["name"] }}
                             </a>
                         {% else %}
-                            <span title="You have not made all the required submissions to view this problem.">{{ row["name"] }}</span>
+                            <span data-toggle="tooltip" title="You have not made all the required submissions to view this problem.">{{ row["name"] }}</span>
                             <span class="badge bg-primary rounded-pill growable" style="padding: 7px; margin-left: 10px; cursor: pointer" id="req-view-{{ loop.index }}">Show/hide requirements</span> <br>
                             <div style="display: none;" id="req-{{ loop.index }}">
                                 <span style="margin-top: 10px; margin-right: 10px; color: #741F22; font-size: 20px;"><b>Requirements:</b></span>
                                 {% for req in row["required"] %}
 
-                                    <span title="{% if submitted[req] %}Nice! {% endif %}You{% if submitted[req] %} have made a submission to {% else %} must submit to{% endif %} '{{ id_to_names[req] }}'{% if not submitted[req] %} to view this problem{% endif %}" class="badge {% if submitted[req] %}bg-secondary text-decoration-line-through{% else %}bg-info{% endif %} rounded-pill growable" style="padding: 7px; margin-right: 10px; margin-top: 10px; cursor: pointer;">{{ id_to_names[req] }}</span>
+                                    <span data-toggle="tooltip" title="{% if submitted[req] %}Nice! {% endif %}You{% if submitted[req] %} have made a submission to {% else %} must submit to{% endif %} '{{ id_to_names[req] }}'{% if not submitted[req] %} to view this problem{% endif %}" class="badge {% if submitted[req] %}bg-secondary text-decoration-line-through{% else %}bg-info{% endif %} rounded-pill growable" style="padding: 7px; margin-right: 10px; margin-top: 10px; cursor: pointer;">{{ id_to_names[req] }}</span>
 
                                 {% endfor %}
                             </div>

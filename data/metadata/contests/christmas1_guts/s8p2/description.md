@@ -1,0 +1,1 @@
+Let $x$ be a real number, such that $49^x + 4^x + 81^x = 63^x + 18^x + 14^x.$ Find the sum of all possible values of $x$.

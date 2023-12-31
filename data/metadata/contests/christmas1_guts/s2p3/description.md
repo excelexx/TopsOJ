@@ -1,0 +1,1 @@
+If Munch has a fair die with numbers $1, 2, 3, 5, 8, 13$, and Alex has a fair die with numbers $1, 3, 4, 7, 11, 18$. The probability that, if Munch and Alex both roll their die, the product is even is $\frac{m}{n}$, where $m$ and $n$ are positive co-prime integers. Compute $m + n$.

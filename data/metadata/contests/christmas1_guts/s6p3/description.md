@@ -1,0 +1,1 @@
+$8$ girls are picking seats in a row of $20$ seats, they don't want to sit adjacent to each other, how many ways are there for the $8$ girls to sit.

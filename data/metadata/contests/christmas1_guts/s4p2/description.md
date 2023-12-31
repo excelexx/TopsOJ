@@ -1,0 +1,1 @@
+In $\triangle ABC$, $AB = 2AC$. Let there be a point $O$ inside $\triangle ABC$ such that $\angle OBC = 2\angle OBA,$ and $\angle OCA = 2\angle OCB$. If $\angle BOC = 130^{\circ},$ compute the value of $\angle A$ in degrees.

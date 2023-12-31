@@ -1,4 +1,9 @@
-This is the guts round for the TopsOJ Christmas Contest.  
+This is the guts round for the TopsOJ Christmas Contest. Credit goes to **qgek** for authoring all guts problems.
+
+__**REGISTRATION FOR THIS CONTEST IS OFFICIALLY CLOSED**__
+
+*Images not drawn to scale.*
+
 **Info:**  
 - Submission limit: 1  
 - Questions: 27
