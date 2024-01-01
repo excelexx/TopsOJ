@@ -21,7 +21,7 @@ USER_PERM = {
     "ADMIN": 1,
     "PROBLEM_MANAGER": 2,
     "CONTENT_MANAGER": 3,
-    "CONTEST_TESTER": 4
+    "SITE_TESTER": 4
 }
 
 

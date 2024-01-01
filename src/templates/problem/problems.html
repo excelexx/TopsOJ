@@ -38,6 +38,7 @@
                         {% if row["id"] in solved %}
                             <img class="icon growable"
                                 src="/assets/images/checkmark.png"
+                                data-toggle="tooltip"
                                 alt="Solved"
                                 title="You have solved this problem."
                                 style="width: 24px; height: 24px;"
@@ -45,6 +46,7 @@
                         {% elif row["id"] in incorrect %}
                             <img class="icon growable"
                                 src="/assets/images/blank.png"
+                                data-toggle="tooltip"
                                 alt="Attempted"
                                 title="You have attempted this problem."
                                 style="width: 24px; height: 24px;"
@@ -52,6 +54,7 @@
                         {% else %}
                             <img class="icon growable"
                                 src="/assets/images/wrong.png"
+                                data-toggle="tooltip"
                                 alt="Did not attempt"
                                 title="You have not attempted this problem."
                                 style="width: 24px; height: 24px;"

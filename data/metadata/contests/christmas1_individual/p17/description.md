@@ -1,0 +1,2 @@
+Find the sum of all primes $p$ such that there exists a positive integer $a$ such that
+$$\left \lfloor \dfrac{a}{p} \right \rfloor+\left \lfloor \dfrac{2a}{p} \right \rfloor+\cdots+\left \lfloor \dfrac{pa}{p} \right \rfloor = 100.$$

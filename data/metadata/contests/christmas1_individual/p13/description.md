@@ -1,0 +1,1 @@
+Two different positive integers $a,b$ satisfy $a^2-b^2 = 302 - 2a$. Find $a+b$.

@@ -16,9 +16,9 @@
         <h3>
             <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
             {% if contest['standard'] %}
-                <span title="This will be a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
+                <span data-toggle="tooltip" title="This will be a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
             {% else %}
-                <span title="This will be a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
+                <span data-toggle="tooltip" title="This will be a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
             {% endif %}
         </h3>
         <p style="margin-bottom: 0;">Start: <span class="dt">{{ contest["start"] }}</span></p>
@@ -63,9 +63,9 @@
         <h3>
             <a href="/contest/{{ contest['id'] }}" id="contest-{{ contest['id'] }}-link">{{ contest["name"] }}</a>
             {% if contest['standard'] %}
-                <span title="This is a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
+                <span data-toggle="tooltip" title="This is a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
             {% else %}
-                <span title="This is a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
+                <span data-toggle="tooltip" title="This is a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
             {% endif %}
         </h3>
         <p style="margin-bottom: 0;">Start: <span class="dt">{{ contest["start"] }}</span></p>
@@ -102,9 +102,9 @@
         <h3>
             <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
             {% if contest['standard'] %}
-                <span title="This was a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
+                <span data-toggle="tooltip" title="This was a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
             {% else %}
-                <span title="This was a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
+                <span data-toggle="tooltip" title="This was a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
             {% endif %}
         </h3>
         <p style="margin-bottom: 0;">Start: <span class="dt">{{ contest["start"] }}</span></p>

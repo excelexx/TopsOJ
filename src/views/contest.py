@@ -26,7 +26,7 @@ def contest(contest_id):
 
     # Ensure contest started or user is admin
     start = datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S")
-    if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+    if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
 
@@ -101,10 +101,10 @@ def contest(contest_id):
     limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
                         "WHERE id=:cid"),
                         cid=contest_id)[0]["sub_lim"]
-    
+    show_verdict = bool(db.execute("SELECT show_verdict FROM contests WHERE id=:id", id=contest_id)[0]['show_verdict'])
     id_to_names = {row['problem_id']: row['name'] for row in data}
     submitted = {row['problem_id']: row['submitted'] for row in data}
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted)
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
@@ -127,13 +127,14 @@ def editcontest(contest_id):
     end = request.form.get("end")
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     show_verdict = bool(request.form.get("show_verdict"))
+    team = bool(request.form.get("team"))
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
         return render_template('contest/edit.html', data=data[0]), 400
     if not new_description_md or not new_description_html:
         flash('Description cannot be empty', 'danger')
-        return render_template('../templates/contest/edit.html', data=data[0]), 400
+        return render_template('contest/edit.html', data=data[0]), 400
 
     # Ensure start and end dates are valid
     check_start = datetime.strptime(start, "%Y-%m-%dT%H:%M:%S.%fZ")
@@ -143,8 +144,8 @@ def editcontest(contest_id):
         return render_template("contest/edit.html"), 400
 
     db.execute(("UPDATE contests SET name=?, start=datetime(?), end=datetime(?), "
-                "scoreboard_visible=?, show_verdict=? WHERE id=?"),
-               new_name, start, end, scoreboard_visible, contest_id, show_verdict)
+                "scoreboard_visible=?, team_contest=?, show_verdict=? WHERE id=?"),
+               new_name, start, end, scoreboard_visible, team, show_verdict, contest_id)
 
     write_file(f'metadata/contests/{contest_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/description.html', new_description_html)
@@ -254,7 +255,7 @@ def contest_problem(contest_id, problem_id):
     # Ensure contest started or user is admin
     check = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
     start = datetime.strptime(check[0]["start"], "%Y-%m-%d %H:%M:%S")
-    if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+    if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
 
@@ -288,7 +289,7 @@ def contest_problem(contest_id, problem_id):
         uid=uid, cid=contest_id)
     if len(user) > 0 and user[0]["points"] == -999999:
         flash('You are disqualified from this contest', 'danger')
-        return render_template("contest/contest_problem.html", data=check[0])
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit)
     if len(user) == 0:
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=uid)
@@ -296,13 +297,13 @@ def contest_problem(contest_id, problem_id):
     ans = request.form.get("answer")
     if not ans or not verify_flag(ans):
         flash('Invalid answer', 'danger')
-        return render_template("contest/contest_problem.html", data=check[0]), 400
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit), 400
 
     # Ensure contest hasn't ended
     if ended:
         if ans != check[0]["flag"]:
             flash('Your answer is incorrect', 'danger')
-            return render_template("contest/contest_problem.html", data=check[0])
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit)
         flash('Congratulations! You have solved this problem!', 'success')
 
         check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
@@ -319,7 +320,7 @@ def contest_problem(contest_id, problem_id):
 
 
         check[0]["solved"] = True
-        return render_template("contest/contest_problem.html", data=check[0]), 400
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit), 400
 
     sub_cnt = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
                           "AND contest_id=:cid AND problem_id=:pid"),
@@ -327,8 +328,8 @@ def contest_problem(contest_id, problem_id):
 
     # if user is not admin or limit is infinite
     if (sub_cnt > limit or limit != -1) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
-        flash(f'You have reached your submission limit of {limit} for this question. You may longer longer submit.', 'warning')
-        return render_template("contest/contest_problem.html", data=check[0])
+        flash(f'You have reached your submission limit of {limit} for this question. You may no longer submit.', 'warning')
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit)
 
     db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
          "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
@@ -344,7 +345,7 @@ def contest_problem(contest_id, problem_id):
             flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
         else:
             flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-        return render_template("contest/contest_problem.html", data=check[0])
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit)
 
     # Check if user has already found this flag
     check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
@@ -370,7 +371,7 @@ def contest_problem(contest_id, problem_id):
         flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
     else:
         flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict)
+    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict, sub_lim=limit)
 
 
 @api.route("/<contest_id>/problem/<problem_id>/publish", methods=["POST"])

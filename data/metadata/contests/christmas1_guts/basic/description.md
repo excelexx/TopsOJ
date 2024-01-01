@@ -1,1 +1,1 @@
-What is the value of $1+1$? Solve this problem to gain access to the rest of the problems.
+What is the value of $1+1$? Submit to this problem to gain access to the rest of the problems.

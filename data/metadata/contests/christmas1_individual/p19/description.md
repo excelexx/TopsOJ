@@ -1,0 +1,1 @@
+Find the sum of the 6 smallest positive integers $n > 1$ such that $n^{2020} \equiv 1 \pmod{2024}$.

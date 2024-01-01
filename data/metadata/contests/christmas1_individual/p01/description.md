@@ -1,0 +1,1 @@
+Compute the units digit of $2^{20}$.

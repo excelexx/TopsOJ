@@ -46,7 +46,7 @@
                 {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                     <a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:] }}">All Submissions</a>
                     <a class="dropdown-item" href="/admin/submissions?username={{ username }}&contest_id={{ request.path[9:] }}">My Submissions</a>
-                {% else %}
+                {% elif ended %}
                     <a class="dropdown-item" href="/submissions?contest_id={{ request.path[9:] }}">All Submissions</a>
                     <a class="dropdown-item" href="/submissions?username={{ username }}&contest_id={{ request.path[9:] }}">My Submissions</a>
                 {% endif %}
@@ -80,15 +80,29 @@
             {% for row in data %}
                 <tr>
                     <td>
-                        {% if row["solved"] %}
-                            <img class="svg-green icon"
-                                src="/assets/images/check.svg"
+                        {% if not show_verdict and submitted[row['problem_id']] %}
+                            <img class="icon growable"
+                                src="/assets/images/blank.png"
+                                data-toggle="tooltip"
+                                alt="Attempted"
+                                title="You have submitted to this problem."
+                                style="width: 24px; height: 24px;"
+                                onerror="this.src='/assets/images/blank.png'">
+                        {% elif row["solved"] %}
+                            <img class="icon growable"
+                                src="/assets/images/checkmark.png"
+                                data-toggle="tooltip"
                                 alt="Solved"
+                                title="You have solved this problem."
+                                style="width: 24px; height: 24px;"
                                 onerror="this.src='/assets/images/check.png'">
                         {% else %}
-                            <img class="svg-red icon"
-                                src="/assets/images/times.svg"
-                                alt="Unsolved"
+                            <img class="icon growable"
+                                src="/assets/images/wrong.png"
+                                data-toggle="tooltip"
+                                alt="Did not attempt"
+                                title="You have not attempted this problem."
+                                style="width: 24px; height: 24px;"
                                 onerror="this.src='/assets/images/times.png'">
                         {% endif %}
                     </td>

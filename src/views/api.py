@@ -223,7 +223,7 @@ def contest_problem():
     if len(contest) != 1:
         return json_fail("Contest not found", 404)
     start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S")
-    has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"])
     if datetime.utcnow() < start and not has_perm:
         return json_fail("The contest has not started", 403)
     data = db.execute(("SELECT * FROM contest_problems WHERE "

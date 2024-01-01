@@ -115,16 +115,21 @@ def check_for_maintenance():
     maintenance_mode = bool(os.path.exists('maintenance_mode'))
     if maintenance_mode:
         if request.path.startswith('/api/'):
-            if not check_perm(["ADMIN", "SUPERADMIN"], api_get_perms()):
+            if not check_perm(["ADMIN", "SUPERADMIN", "SITE_TESTER"], api_get_perms()):
                 return json_fail("The site is currently undergoing maintenance", 503)
             else:
                 return
 
         # Prevent Internal Server error if session only contains CSRF token
-        if not check_perm(["ADMIN", "SUPERADMIN"]):
+        if not check_perm(["ADMIN", "SUPERADMIN", "SITE_TESTER"]):
             return render_template("error/maintenance.html"), 503
         else:
             flash("Maintenance mode is enabled", "warning")
+
+@app.before_request
+def check_for_testing():
+    if check_perm(["SITE_TESTER"]):
+        flash("You are in site testing mode, some features may be broken.", "warning")
 
 
 @app.route("/")
@@ -639,6 +644,7 @@ def create_contest():
     window_time = -1
     submission_limit = int(request.form.get("submission_limit"))
     show_verdict = bool(request.form.get("show_verdicts"))
+    team = bool(request.form.get("team"))
     
     if use_window_timer:
         window_time = request.form.get("window_time")
@@ -655,9 +661,9 @@ def create_contest():
         flash('Description cannot be empty', 'danger')
         return render_template("contest/create.html"), 400
 
-    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, standard, default_submission_limit, use_window_timer, window_time_seconds, show_verdict)"
-         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?)"),
-        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, standard, submission_limit, use_window_timer, window_time, show_verdict)
+    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, standard, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict)"
+         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?)"),
+        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, standard, submission_limit, use_window_timer, window_time, show_verdict, team)
 
     os.makedirs('metadata/contests/' + contest_id)
     write_file('metadata/contests/' + contest_id + '/description.md', description_md)

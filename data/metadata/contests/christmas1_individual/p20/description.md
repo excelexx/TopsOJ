@@ -1,0 +1,3 @@
+Let $ABC$ be a triangle such that $\angle ACB = 90^\circ$. The point $D$ lies inside triangle $ABC$ and on the circle with centre $B$ that passes through $C$. The point $E$ lies on the side $AB$ such that $\angle DAE = \angle BDE$. The circle with centre $A$ that passes through $C$ meets the line through $D$ and $E$ at the point $F$, where $E$ lies between $D$ and $F$. If $\angle ABF = 20^\circ$, find $\angle AFE$.
+
+<img src="https://cdn.discordapp.com/attachments/1191085670656114759/1191112000764395540/image.png?ex=65a4407e&is=6591cb7e&hm=d9109be7b1408ace81572cb62fcdc18bd74fd8d87ded0fba254f73631c297cc0&" width="500px">

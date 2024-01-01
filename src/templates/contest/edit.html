@@ -63,8 +63,13 @@
     </div>
 
     <div style="margin-bottom: 7px; margin-top: 15px;">
-        <input type="checkbox" id="show_verdicts" name="show_verdicts" {% if data['show_verdicts'] %}checked{% endif %}>
-        <label for="show_verdicts">Show Problem Verdicts?</label>
+        <input type="checkbox" id="team" name="team" {% if data['team_contest'] %}checked{% endif %}>
+        <label for="team">Is this contest for a team?</label>
+    </div>
+
+    <div style="margin-bottom: 7px; margin-top: 15px;">
+        <input type="checkbox" id="show_verdict" name="show_verdict" {% if data['show_verdict'] %}checked{% endif %}>
+        <label for="show_verdict">Show Problem Verdicts?</label>
     </div><hr>
 
     <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Edit">
