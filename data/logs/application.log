@@ -2904,3 +2904,47 @@ KeyError: 'username'
 2024-01-01 18:18:20,478 DEBUG root MainThread : Settings validation: Homepage file exists.
 2024-01-01 18:18:20,633 DEBUG root MainThread : Settings validation: Email credentials valid.
 2024-01-01 18:18:20,633 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:20:01,911] User #301 ([TEAM]-a) logged in on IP 99.228.220.108
+[2024-01-01 18:20:45 +0000] [23778] [INFO] Handling signal: term
+[2024-01-01 18:20:45 +0000] [23780] [INFO] Worker exiting (pid: 23780)
+[2024-01-01 18:20:45 +0000] [23782] [INFO] Worker exiting (pid: 23782)
+[2024-01-01 18:20:45 +0000] [23781] [INFO] Worker exiting (pid: 23781)
+[2024-01-01 18:20:45 +0000] [23778] [ERROR] Worker (pid:23780) was sent SIGTERM!
+[2024-01-01 18:20:45 +0000] [23778] [ERROR] Worker (pid:23781) was sent SIGTERM!
+[2024-01-01 18:20:45 +0000] [23778] [ERROR] Worker (pid:23782) was sent SIGTERM!
+[2024-01-01 18:20:45 +0000] [23778] [INFO] Shutting down: Master
+[2024-01-01 18:20:46 +0000] [24106] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:20:46 +0000] [24106] [INFO] Listening at: unix:/topsoj.sock (24106)
+[2024-01-01 18:20:46 +0000] [24106] [INFO] Using worker: sync
+[2024-01-01 18:20:46 +0000] [24109] [INFO] Booting worker with pid: 24109
+[2024-01-01 18:20:46 +0000] [24110] [INFO] Booting worker with pid: 24110
+[2024-01-01 18:20:46 +0000] [24111] [INFO] Booting worker with pid: 24111
+2024-01-01 18:20:48,962 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:20:48,963 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:20:49,209 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:20:49,211 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:20:49,401 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:20:49,402 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:21:14,249] User #1 (admin) logged in on IP 99.228.220.108
+[2024-01-01 18:25:54 +0000] [24106] [INFO] Handling signal: term
+[2024-01-01 18:25:54 +0000] [24109] [INFO] Worker exiting (pid: 24109)
+[2024-01-01 18:25:54 +0000] [24110] [INFO] Worker exiting (pid: 24110)
+[2024-01-01 18:25:54 +0000] [24111] [INFO] Worker exiting (pid: 24111)
+[2024-01-01 18:25:54 +0000] [24106] [ERROR] Worker (pid:24110) was sent SIGTERM!
+[2024-01-01 18:25:54 +0000] [24106] [ERROR] Worker (pid:24109) was sent SIGTERM!
+[2024-01-01 18:25:54 +0000] [24106] [ERROR] Worker (pid:24111) was sent SIGTERM!
+[2024-01-01 18:25:54 +0000] [24106] [INFO] Shutting down: Master
+[2024-01-01 18:25:54 +0000] [24334] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:25:54 +0000] [24334] [INFO] Listening at: unix:/topsoj.sock (24334)
+[2024-01-01 18:25:54 +0000] [24334] [INFO] Using worker: sync
+[2024-01-01 18:25:54 +0000] [24336] [INFO] Booting worker with pid: 24336
+[2024-01-01 18:25:54 +0000] [24337] [INFO] Booting worker with pid: 24337
+[2024-01-01 18:25:54 +0000] [24338] [INFO] Booting worker with pid: 24338
+2024-01-01 18:25:58,315 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:25:58,317 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:25:58,593 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:25:58,595 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:25:58,725 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:25:58,726 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:26:13,349 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:26:17,436] User #301 ([TEAM]-a) logged in on IP 99.228.220.108

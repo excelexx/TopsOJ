@@ -28,7 +28,7 @@ def contest(contest_id):
     team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team']
     if team_account and not team_contest:
         flash("You are using a team account, so you aren't allowed to access non-team contests!", "danger")
-        return redirect("/problems")
+        return redirect("/contests")
 
     # Ensure contest started or user is admin
     start = datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S")
