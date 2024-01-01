@@ -2327,3 +2327,24 @@ ValueError: invalid literal for int() with base 10: ''
 2024-01-01 16:38:52,391 DEBUG root MainThread : Settings validation: Homepage file exists.
 [TOPSOJ] [contest] [INFO] [2024-01-01 16:38:54,378] User #1 (admin) updated contest christmas1_guts
 [TOPSOJ] [contest] [INFO] [2024-01-01 16:39:04,794] User #1 (admin) updated contest christmas1_team
+[TOPSOJ] [auth] [INFO] [2024-01-01 16:44:27,287] User #3 (jdabtieu) logged in on IP 72.53.247.147
+[2024-01-01 16:58:51 +0000] [19435] [INFO] Handling signal: term
+[2024-01-01 16:58:51 +0000] [19438] [INFO] Worker exiting (pid: 19438)
+[2024-01-01 16:58:51 +0000] [19440] [INFO] Worker exiting (pid: 19440)
+[2024-01-01 16:58:51 +0000] [19439] [INFO] Worker exiting (pid: 19439)
+[2024-01-01 16:58:51 +0000] [19435] [ERROR] Worker (pid:19439) was sent SIGTERM!
+[2024-01-01 16:58:51 +0000] [19435] [ERROR] Worker (pid:19440) was sent SIGTERM!
+[2024-01-01 16:58:51 +0000] [19435] [ERROR] Worker (pid:19438) was sent SIGTERM!
+[2024-01-01 16:58:51 +0000] [19435] [INFO] Shutting down: Master
+[2024-01-01 16:58:51 +0000] [20528] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 16:58:51 +0000] [20528] [INFO] Listening at: unix:/topsoj.sock (20528)
+[2024-01-01 16:58:51 +0000] [20528] [INFO] Using worker: sync
+[2024-01-01 16:58:51 +0000] [20531] [INFO] Booting worker with pid: 20531
+[2024-01-01 16:58:51 +0000] [20532] [INFO] Booting worker with pid: 20532
+[2024-01-01 16:58:51 +0000] [20533] [INFO] Booting worker with pid: 20533
+2024-01-01 16:58:54,799 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 16:58:54,800 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 16:58:55,007 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 16:58:55,008 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 16:58:55,216 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 16:58:55,217 DEBUG root MainThread : Settings validation: Homepage file exists.

@@ -52,6 +52,11 @@ def problem(problem_id):
 
     if request.method == "GET":
         return render_template('problem/problem.html', data=data[0], username=session['username'], tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
+    
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+    if team_account:
+        flash("You are using a team account, so you aren't allowed to submit to problems!", "danger")
+        return redirect("/problems")
 
     # Reached via POST
     ans = request.form.get("answer")

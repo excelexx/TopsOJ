@@ -24,6 +24,12 @@ def contest(contest_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
+    team_contest = contest_info[0]["team_contest"]
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+    if team_account and not team_contest:
+        flash("You are using a team account, so you aren't allowed to access non-team contests!", "danger")
+        return redirect("/problems")
+
     # Ensure contest started or user is admin
     start = datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S")
     if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):

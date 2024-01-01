@@ -89,9 +89,8 @@
         </main>
         <footer>
             <hr>
-            <p class="text-center">
-                &copy; 2023, {{ CLUB_NAME }} v23.12.2
-                <!--<a href="https://github.com/fireheartjerry/TopsOJ">Source Code</a> - -->
+            <p class="text-center" id="footer-text">
+                &copy; <span id="copyright-year"></span>, {{ CLUB_NAME }} v24.1.1
                 <a href="/terms">Terms of Service</a> -
                 <a href="/privacy">Privacy Policy</a> -
                 <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a>
@@ -117,6 +116,10 @@
     <script>
         $(function () {
             $('[data-toggle="tooltip"]').tooltip()
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            var currentYear = new Date().getFullYear();
+            document.getElementById('copyright-year').textContent = "2023 - "+currentYear;
         });
     </script>
 </html>

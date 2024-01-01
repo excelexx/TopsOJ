@@ -131,6 +131,11 @@ def check_for_testing():
     if check_perm(["SITE_TESTER"]):
         flash("You are in site testing mode, some features may be broken.", "warning")
 
+@app.before_request
+def check_for_team():
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+    if team_account:
+        flash("You are using a shared team account, features such as the math gym, practice problems, or non-team contests will not be available", "warning")
 
 @app.route("/")
 def index():
@@ -677,6 +682,10 @@ def create_contest():
 @app.route("/mathgym")
 @login_required
 def math_gym():
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+    if team_account:
+        flash("You are using a team account, so you aren't allowed to access the math gym!", "danger")
+        return redirect("/")
     mcp_raw = db.execute("SELECT id FROM problems WHERE id LIKE 'potd%' AND draft=0 ORDER BY id;")
     all_potds = [val['id'] for val in mcp_raw]
     return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1])
