@@ -71,17 +71,57 @@
         </nav>
 
         <main class="container">
+            {% set maintenance = namespace(flag=false) %}
+            {% set testing = namespace(flag=false) %}
             {% with msg = get_flashed_messages(with_categories=True) %}
                 {% if msg %}
                     {% for category, message in msg %}
-                        <div class="alert alert-{{ category }} alert-dismissible fade show"
-                             role="alert">
-                            {{ message }}
-                            <button type="button"
-                                    class="btn-close"
-                                    data-bs-dismiss="alert"
-                                    aria-label="Close"></button>
-                        </div>
+                        {% if category != "maintenance" and category != "testing" and category != "team" %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show"
+                                role="alert">
+                                {{ message }}
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="alert"
+                                        aria-label="Close"></button>
+                            </div>
+                        {% elif category == "maintenance" %}
+                            {% if not maintenance.flag %}
+                                {% set maintenance.flag = true %}
+                                <div class="alert alert-warning alert-dismissible fade show"
+                                    role="alert">
+                                    {{ message }}
+                                    <button type="button"
+                                            class="btn-close"
+                                            data-bs-dismiss="alert"
+                                            aria-label="Close"></button>
+                                </div>
+                            {% endif %}
+                        {% elif category == "testing" %}
+                            {% if not testing.flag %}
+                                {% set testing.flag = true %}
+                                <div class="alert alert-info alert-dismissible fade show"
+                                    role="alert">
+                                    {{ message }}
+                                    <button type="button"
+                                            class="btn-close"
+                                            data-bs-dismiss="alert"
+                                            aria-label="Close"></button>
+                                </div>
+                            {% endif %}
+                        {% elif category == "team" %}
+                            {% if not testing.flag %}
+                                {% set testing.flag = true %}
+                                <div class="alert alert-info alert-dismissible fade show"
+                                    role="alert">
+                                    {{ message }}
+                                    <button type="button"
+                                            class="btn-close"
+                                            data-bs-dismiss="alert"
+                                            aria-label="Close"></button>
+                                </div>
+                            {% endif %}
+                        {% endif %}
                     {% endfor %}
                 {% endif %}
             {% endwith %}

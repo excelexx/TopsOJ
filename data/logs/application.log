@@ -2611,3 +2611,296 @@ KeyError: 'user_id'
 [TOPSOJ] [auth] [INFO] [2024-01-01 17:19:53,546] User #324 (ofvalley) logged in on IP 70.49.110.12
 [TOPSOJ] [auth] [INFO] [2024-01-01 17:20:00,532] User #324 (ofvalley) has successfully registered on IP 66.112.178.69
 [TOPSOJ] [auth] [INFO] [2024-01-01 17:28:42,368] User #191 (altgek) logged in on IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2024-01-01 17:59:36,264] User #1 (admin) logged in on IP 99.228.220.108
+[2024-01-01 18:03:39 +0000] [21155] [INFO] Handling signal: term
+[2024-01-01 18:03:39 +0000] [21157] [INFO] Worker exiting (pid: 21157)
+[2024-01-01 18:03:39 +0000] [21158] [INFO] Worker exiting (pid: 21158)
+[2024-01-01 18:03:39 +0000] [21159] [INFO] Worker exiting (pid: 21159)
+[2024-01-01 18:03:39 +0000] [21155] [ERROR] Worker (pid:21158) was sent SIGTERM!
+[2024-01-01 18:03:39 +0000] [21155] [ERROR] Worker (pid:21157) was sent SIGTERM!
+[2024-01-01 18:03:39 +0000] [21155] [ERROR] Worker (pid:21159) was sent SIGTERM!
+[2024-01-01 18:03:39 +0000] [21155] [INFO] Shutting down: Master
+[2024-01-01 18:03:39 +0000] [22571] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:03:39 +0000] [22571] [INFO] Listening at: unix:/topsoj.sock (22571)
+[2024-01-01 18:03:39 +0000] [22571] [INFO] Using worker: sync
+[2024-01-01 18:03:39 +0000] [22574] [INFO] Booting worker with pid: 22574
+[2024-01-01 18:03:39 +0000] [22575] [INFO] Booting worker with pid: 22575
+[2024-01-01 18:03:39 +0000] [22576] [INFO] Booting worker with pid: 22576
+2024-01-01 18:03:42,764 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:03:42,765 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:03:42,930 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:03:42,932 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:03:43,073 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:03:43,074 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [misc] [INFO] [2024-01-01 18:04:06,100] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:07:41,457] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:07:58,359] User #1 (admin) logged in on IP 99.228.220.108
+[2024-01-01 18:09:17 +0000] [22575] [INFO] Worker exiting (pid: 22575)
+[2024-01-01 18:09:17 +0000] [22576] [INFO] Worker exiting (pid: 22576)
+[2024-01-01 18:09:17 +0000] [22574] [INFO] Worker exiting (pid: 22574)
+[2024-01-01 18:09:17 +0000] [22571] [INFO] Handling signal: term
+[2024-01-01 18:09:17 +0000] [22571] [ERROR] Worker (pid:22574) was sent SIGTERM!
+[2024-01-01 18:09:17 +0000] [22571] [ERROR] Worker (pid:22576) was sent SIGTERM!
+[2024-01-01 18:09:17 +0000] [22571] [ERROR] Worker (pid:22575) was sent SIGTERM!
+[2024-01-01 18:09:17 +0000] [22571] [INFO] Shutting down: Master
+[2024-01-01 18:09:17 +0000] [22944] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:09:17 +0000] [22944] [INFO] Listening at: unix:/topsoj.sock (22944)
+[2024-01-01 18:09:17 +0000] [22944] [INFO] Using worker: sync
+[2024-01-01 18:09:17 +0000] [22947] [INFO] Booting worker with pid: 22947
+[2024-01-01 18:09:17 +0000] [22948] [INFO] Booting worker with pid: 22948
+[2024-01-01 18:09:17 +0000] [22949] [INFO] Booting worker with pid: 22949
+2024-01-01 18:09:20,702 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:09:20,704 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:09:21,016 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:09:21,017 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:09:21,222 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:09:21,222 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:10:25,841] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[2024-01-01 18:11:14 +0000] [22944] [INFO] Handling signal: term
+[2024-01-01 18:11:14 +0000] [22947] [INFO] Worker exiting (pid: 22947)
+[2024-01-01 18:11:14 +0000] [22948] [INFO] Worker exiting (pid: 22948)
+[2024-01-01 18:11:14 +0000] [22949] [INFO] Worker exiting (pid: 22949)
+[2024-01-01 18:11:14 +0000] [22944] [ERROR] Worker (pid:22947) was sent SIGTERM!
+[2024-01-01 18:11:14 +0000] [22944] [INFO] Shutting down: Master
+[2024-01-01 18:11:14 +0000] [23077] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:11:14 +0000] [23077] [INFO] Listening at: unix:/topsoj.sock (23077)
+[2024-01-01 18:11:14 +0000] [23077] [INFO] Using worker: sync
+[2024-01-01 18:11:14 +0000] [23080] [INFO] Booting worker with pid: 23080
+[2024-01-01 18:11:14 +0000] [23081] [INFO] Booting worker with pid: 23081
+[2024-01-01 18:11:14 +0000] [23082] [INFO] Booting worker with pid: 23082
+2024-01-01 18:11:17,666 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:11:17,667 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:11:18,083 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:11:18,083 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:11:19,589 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:11:19,590 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-01 18:12:08 +0000] [23077] [INFO] Handling signal: term
+[2024-01-01 18:12:08 +0000] [23081] [INFO] Worker exiting (pid: 23081)
+[2024-01-01 18:12:08 +0000] [23082] [INFO] Worker exiting (pid: 23082)
+[2024-01-01 18:12:08 +0000] [23080] [INFO] Worker exiting (pid: 23080)
+[2024-01-01 18:12:08 +0000] [23077] [ERROR] Worker (pid:23081) was sent SIGTERM!
+[2024-01-01 18:12:08 +0000] [23077] [ERROR] Worker (pid:23082) was sent SIGTERM!
+[2024-01-01 18:12:08 +0000] [23077] [INFO] Shutting down: Master
+[2024-01-01 18:12:09 +0000] [23204] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:12:09 +0000] [23204] [INFO] Listening at: unix:/topsoj.sock (23204)
+[2024-01-01 18:12:09 +0000] [23204] [INFO] Using worker: sync
+[2024-01-01 18:12:09 +0000] [23206] [INFO] Booting worker with pid: 23206
+[2024-01-01 18:12:09 +0000] [23207] [INFO] Booting worker with pid: 23207
+[2024-01-01 18:12:09 +0000] [23208] [INFO] Booting worker with pid: 23208
+2024-01-01 18:12:11,725 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:12:11,726 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:12:11,950 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:12:11,950 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:12:13,585 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:12:13,586 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:13:00,871] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [misc] [INFO] [2024-01-01 18:13:34,235] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:13:46,682] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:14:10,992] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [misc] [INFO] [2024-01-01 18:14:12,610] Disabled maintenance mode by user #1 (admin)
+[2024-01-01 18:14:46 +0000] [23204] [INFO] Handling signal: term
+[2024-01-01 18:14:46 +0000] [23206] [INFO] Worker exiting (pid: 23206)
+[2024-01-01 18:14:46 +0000] [23208] [INFO] Worker exiting (pid: 23208)
+[2024-01-01 18:14:46 +0000] [23207] [INFO] Worker exiting (pid: 23207)
+[2024-01-01 18:14:46 +0000] [23204] [ERROR] Worker (pid:23206) was sent SIGTERM!
+[2024-01-01 18:14:47 +0000] [23204] [INFO] Shutting down: Master
+[2024-01-01 18:14:47 +0000] [23380] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:14:47 +0000] [23380] [INFO] Listening at: unix:/topsoj.sock (23380)
+[2024-01-01 18:14:47 +0000] [23380] [INFO] Using worker: sync
+[2024-01-01 18:14:47 +0000] [23382] [INFO] Booting worker with pid: 23382
+[2024-01-01 18:14:47 +0000] [23383] [INFO] Booting worker with pid: 23383
+[2024-01-01 18:14:47 +0000] [23384] [INFO] Booting worker with pid: 23384
+2024-01-01 18:14:50,524 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:14:50,525 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:14:50,726 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:14:50,727 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:14:50,957 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:14:50,958 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [misc] [INFO] [2024-01-01 18:14:51,456] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:14:56,278] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:15:38,543] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [misc] [INFO] [2024-01-01 18:15:41,765] Disabled maintenance mode by user #1 (admin)
+[2024-01-01 18:16:19 +0000] [23380] [INFO] Handling signal: term
+[2024-01-01 18:16:19 +0000] [23382] [INFO] Worker exiting (pid: 23382)
+[2024-01-01 18:16:19 +0000] [23383] [INFO] Worker exiting (pid: 23383)
+[2024-01-01 18:16:19 +0000] [23384] [INFO] Worker exiting (pid: 23384)
+[2024-01-01 18:16:19 +0000] [23380] [ERROR] Worker (pid:23382) was sent SIGTERM!
+[2024-01-01 18:16:19 +0000] [23380] [ERROR] Worker (pid:23383) was sent SIGTERM!
+[2024-01-01 18:16:20 +0000] [23380] [INFO] Shutting down: Master
+[2024-01-01 18:16:20 +0000] [23495] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:16:20 +0000] [23495] [INFO] Listening at: unix:/topsoj.sock (23495)
+[2024-01-01 18:16:20 +0000] [23495] [INFO] Using worker: sync
+[2024-01-01 18:16:20 +0000] [23498] [INFO] Booting worker with pid: 23498
+[2024-01-01 18:16:20 +0000] [23499] [INFO] Booting worker with pid: 23499
+[2024-01-01 18:16:20 +0000] [23500] [INFO] Booting worker with pid: 23500
+2024-01-01 18:16:23,636 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:16:23,638 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:16:23,888 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:16:23,889 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:16:24,072 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:16:24,074 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:16:31,682 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=:username", username=session["username"])
+                                                                                                          ~~~~~~~^^^^^^^^^^^^
+KeyError: 'username'
+2024-01-01 18:16:31,766 ERROR application MainThread : Exception on /static/christmas_circle.png [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=:username", username=session["username"])
+                                                                                                          ~~~~~~~^^^^^^^^^^^^
+KeyError: 'username'
+[2024-01-01 18:16:56 +0000] [23495] [INFO] Handling signal: term
+[2024-01-01 18:16:56 +0000] [23498] [INFO] Worker exiting (pid: 23498)
+[2024-01-01 18:16:56 +0000] [23499] [INFO] Worker exiting (pid: 23499)
+[2024-01-01 18:16:56 +0000] [23500] [INFO] Worker exiting (pid: 23500)
+[2024-01-01 18:16:56 +0000] [23495] [ERROR] Worker (pid:23498) was sent SIGTERM!
+[2024-01-01 18:16:56 +0000] [23495] [ERROR] Worker (pid:23500) was sent SIGTERM!
+[2024-01-01 18:16:56 +0000] [23495] [ERROR] Worker (pid:23499) was sent SIGTERM!
+[2024-01-01 18:16:56 +0000] [23495] [INFO] Shutting down: Master
+[2024-01-01 18:16:56 +0000] [23582] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:16:56 +0000] [23582] [INFO] Listening at: unix:/topsoj.sock (23582)
+[2024-01-01 18:16:56 +0000] [23582] [INFO] Using worker: sync
+[2024-01-01 18:16:56 +0000] [23584] [INFO] Booting worker with pid: 23584
+[2024-01-01 18:16:56 +0000] [23585] [INFO] Booting worker with pid: 23585
+[2024-01-01 18:16:56 +0000] [23586] [INFO] Booting worker with pid: 23586
+2024-01-01 18:16:59,766 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:16:59,767 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:16:59,810 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 137, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=:username", username=session["username"])[0]['team']
+                                                                                                          ~~~~~~~^^^^^^^^^^^^
+KeyError: 'username'
+2024-01-01 18:16:59,898 ERROR application MainThread : Exception on /static/christmas_circle.png [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 137, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=:username", username=session["username"])[0]['team']
+                                                                                                          ~~~~~~~^^^^^^^^^^^^
+KeyError: 'username'
+2024-01-01 18:16:59,967 ERROR application MainThread : Exception on /static/favicon.png [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 137, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=:username", username=session["username"])[0]['team']
+                                                                                                          ~~~~~~~^^^^^^^^^^^^
+KeyError: 'username'
+2024-01-01 18:16:59,982 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:16:59,984 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:17:00,234 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:17:00,235 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:17:05,603 ERROR application MainThread : Exception on /register [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 137, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=:username", username=session["username"])[0]['team']
+                                                                                                          ~~~~~~~^^^^^^^^^^^^
+KeyError: 'username'
+[2024-01-01 18:17:27 +0000] [23582] [INFO] Handling signal: term
+[2024-01-01 18:17:27 +0000] [23584] [INFO] Worker exiting (pid: 23584)
+[2024-01-01 18:17:27 +0000] [23585] [INFO] Worker exiting (pid: 23585)
+[2024-01-01 18:17:27 +0000] [23586] [INFO] Worker exiting (pid: 23586)
+[2024-01-01 18:17:27 +0000] [23582] [ERROR] Worker (pid:23584) was sent SIGTERM!
+[2024-01-01 18:17:27 +0000] [23582] [ERROR] Worker (pid:23585) was sent SIGTERM!
+[2024-01-01 18:17:27 +0000] [23582] [INFO] Shutting down: Master
+[2024-01-01 18:17:27 +0000] [23669] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:17:27 +0000] [23669] [INFO] Listening at: unix:/topsoj.sock (23669)
+[2024-01-01 18:17:27 +0000] [23669] [INFO] Using worker: sync
+[2024-01-01 18:17:27 +0000] [23671] [INFO] Booting worker with pid: 23671
+[2024-01-01 18:17:27 +0000] [23672] [INFO] Booting worker with pid: 23672
+[2024-01-01 18:17:27 +0000] [23673] [INFO] Booting worker with pid: 23673
+2024-01-01 18:17:30,327 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:17:30,328 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:17:30,619 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:17:30,621 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:17:31,083 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:17:31,084 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-01 18:18:16 +0000] [23669] [INFO] Handling signal: term
+[2024-01-01 18:18:16 +0000] [23672] [INFO] Worker exiting (pid: 23672)
+[2024-01-01 18:18:16 +0000] [23673] [INFO] Worker exiting (pid: 23673)
+[2024-01-01 18:18:16 +0000] [23671] [INFO] Worker exiting (pid: 23671)
+[2024-01-01 18:18:16 +0000] [23669] [ERROR] Worker (pid:23672) was sent SIGTERM!
+[2024-01-01 18:18:17 +0000] [23669] [INFO] Shutting down: Master
+[2024-01-01 18:18:17 +0000] [23778] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:18:17 +0000] [23778] [INFO] Listening at: unix:/topsoj.sock (23778)
+[2024-01-01 18:18:17 +0000] [23778] [INFO] Using worker: sync
+[2024-01-01 18:18:17 +0000] [23780] [INFO] Booting worker with pid: 23780
+[2024-01-01 18:18:17 +0000] [23781] [INFO] Booting worker with pid: 23781
+[2024-01-01 18:18:17 +0000] [23782] [INFO] Booting worker with pid: 23782
+2024-01-01 18:18:20,203 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:18:20,204 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:18:20,477 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:18:20,478 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:18:20,633 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:18:20,633 DEBUG root MainThread : Settings validation: Homepage file exists.

@@ -124,12 +124,22 @@ def check_for_maintenance():
         if not check_perm(["ADMIN", "SUPERADMIN", "SITE_TESTER"]):
             return render_template("error/maintenance.html"), 503
         else:
-            flash("Maintenance mode is enabled", "warning")
+            flash("Maintenance mode is enabled", "maintenance")
 
 @app.before_request
 def check_for_testing():
     if check_perm(["SITE_TESTER"]):
-        flash("You are in site testing mode, some features may be broken.", "warning")
+        flash("You are in site testing mode, some features may be broken.", "testing")
+
+"""
+@app.before_request
+def check_for_team():
+    if not session or 'username' not in session:
+        return redirect("/login")
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=:username", username=session["username"])[0]['team']
+    if team_account:
+        flash("You are using a team account, most features are disabled.", "team")
+"""
 
 @app.route("/")
 def index():
