@@ -63,7 +63,7 @@
                    placeholder="Answer"
                    style="margin-bottom: 0.5rem;"
                    required>
-            <input class="btn btn-primary problem-submit-button growable" type="submit" id="submit" value="Submit">
+            <input {% if not team_account %}class="btn btn-primary problem-submit-button growable" type="submit" id="submit" value="Submit"{% endif %} {% if team_account %}class="btn btn-primary" style="cursor: not-allowed;" title="You cannot submit as you are using a team account" data-toggle="tooltip" value="Cannot Submit"{% endif %}>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
 
@@ -118,15 +118,17 @@
     const answerInput = document.getElementById("answer");
     const submitButton = document.getElementById("submit");
 
-    answerInput.addEventListener("input", function() {
-        if (answerInput.value.trim() === "") {
-            submitButton.style.transition = "background-color 0.5s";
-            submitButton.style.backgroundColor = "";
-        } else {
-            submitButton.style.transition = "background-color 0.5s";
-            submitButton.style.backgroundColor = "#741F22";
-        }
-    });
+    {% if not team_account %}
+        answerInput.addEventListener("input", function() {
+            if (answerInput.value.trim() === "") {
+                submitButton.style.transition = "background-color 0.5s";
+                submitButton.style.backgroundColor = "";
+            } else {
+                submitButton.style.transition = "background-color 0.5s";
+                submitButton.style.backgroundColor = "#741F22";
+            }
+        });
+    {% endif %}
 
 </script>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}

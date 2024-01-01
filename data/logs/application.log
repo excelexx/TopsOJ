@@ -2348,3 +2348,266 @@ ValueError: invalid literal for int() with base 10: ''
 2024-01-01 16:58:55,008 DEBUG root MainThread : Settings validation: Homepage file exists.
 2024-01-01 16:58:55,216 DEBUG root MainThread : Settings validation: Email credentials valid.
 2024-01-01 16:58:55,217 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 16:59:13,764 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+2024-01-01 16:59:14,075 ERROR application MainThread : Exception on /static/christmas_circle.png [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+2024-01-01 16:59:14,679 ERROR application MainThread : Exception on /login [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+2024-01-01 16:59:14,765 ERROR application MainThread : Exception on /static/christmas_circle.png [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+2024-01-01 16:59:19,198 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+2024-01-01 16:59:19,277 ERROR application MainThread : Exception on /static/christmas_circle.png [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+2024-01-01 16:59:19,342 ERROR application MainThread : Exception on /static/favicon.png [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+[2024-01-01 17:00:41 +0000] [20531] [INFO] Worker exiting (pid: 20531)
+[2024-01-01 17:00:41 +0000] [20528] [INFO] Handling signal: term
+[2024-01-01 17:00:41 +0000] [20532] [INFO] Worker exiting (pid: 20532)
+[2024-01-01 17:00:41 +0000] [20533] [INFO] Worker exiting (pid: 20533)
+[2024-01-01 17:00:41 +0000] [20528] [ERROR] Worker (pid:20531) was sent SIGTERM!
+[2024-01-01 17:00:41 +0000] [20528] [ERROR] Worker (pid:20533) was sent SIGTERM!
+[2024-01-01 17:00:41 +0000] [20528] [ERROR] Worker (pid:20532) was sent SIGTERM!
+[2024-01-01 17:00:41 +0000] [20528] [INFO] Shutting down: Master
+[2024-01-01 17:00:41 +0000] [20817] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 17:00:41 +0000] [20817] [INFO] Listening at: unix:/topsoj.sock (20817)
+[2024-01-01 17:00:41 +0000] [20817] [INFO] Using worker: sync
+[2024-01-01 17:00:41 +0000] [20819] [INFO] Booting worker with pid: 20819
+[2024-01-01 17:00:41 +0000] [20820] [INFO] Booting worker with pid: 20820
+[2024-01-01 17:00:41 +0000] [20821] [INFO] Booting worker with pid: 20821
+2024-01-01 17:00:44,882 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:00:44,884 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 17:00:44,905 ERROR application MainThread : Exception on / [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team']
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+2024-01-01 17:00:44,981 ERROR application MainThread : Exception on /static/christmas_circle.png [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team']
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+2024-01-01 17:00:45,046 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:00:45,047 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 17:00:45,052 ERROR application MainThread : Exception on /static/favicon.png [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1482, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1974, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 136, in check_for_team
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team']
+                                                                                        ~~~~~~~^^^^^^^^^^^
+KeyError: 'user_id'
+2024-01-01 17:00:45,227 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:00:45,228 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-01 17:02:00 +0000] [20817] [INFO] Handling signal: term
+[2024-01-01 17:02:00 +0000] [20819] [INFO] Worker exiting (pid: 20819)
+[2024-01-01 17:02:00 +0000] [20820] [INFO] Worker exiting (pid: 20820)
+[2024-01-01 17:02:00 +0000] [20821] [INFO] Worker exiting (pid: 20821)
+[2024-01-01 17:02:00 +0000] [20817] [ERROR] Worker (pid:20820) was sent SIGTERM!
+[2024-01-01 17:02:00 +0000] [20817] [ERROR] Worker (pid:20821) was sent SIGTERM!
+[2024-01-01 17:02:00 +0000] [20817] [ERROR] Worker (pid:20819) was sent SIGTERM!
+[2024-01-01 17:02:00 +0000] [20817] [INFO] Shutting down: Master
+[2024-01-01 17:02:01 +0000] [20903] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 17:02:01 +0000] [20903] [INFO] Listening at: unix:/topsoj.sock (20903)
+[2024-01-01 17:02:01 +0000] [20903] [INFO] Using worker: sync
+[2024-01-01 17:02:01 +0000] [20906] [INFO] Booting worker with pid: 20906
+[2024-01-01 17:02:01 +0000] [20907] [INFO] Booting worker with pid: 20907
+[2024-01-01 17:02:01 +0000] [20908] [INFO] Booting worker with pid: 20908
+2024-01-01 17:02:04,194 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:02:04,195 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 17:02:04,390 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:02:04,390 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 17:02:04,598 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:02:04,598 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-01 17:02:46 +0000] [20903] [INFO] Handling signal: term
+[2024-01-01 17:02:46 +0000] [20907] [INFO] Worker exiting (pid: 20907)
+[2024-01-01 17:02:46 +0000] [20908] [INFO] Worker exiting (pid: 20908)
+[2024-01-01 17:02:46 +0000] [20906] [INFO] Worker exiting (pid: 20906)
+[2024-01-01 17:02:46 +0000] [20903] [ERROR] Worker (pid:20907) was sent SIGTERM!
+[2024-01-01 17:02:46 +0000] [20903] [ERROR] Worker (pid:20908) was sent SIGTERM!
+[2024-01-01 17:02:46 +0000] [20903] [INFO] Shutting down: Master
+[2024-01-01 17:02:46 +0000] [20969] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 17:02:46 +0000] [20969] [INFO] Listening at: unix:/topsoj.sock (20969)
+[2024-01-01 17:02:46 +0000] [20969] [INFO] Using worker: sync
+[2024-01-01 17:02:46 +0000] [20971] [INFO] Booting worker with pid: 20971
+[2024-01-01 17:02:46 +0000] [20972] [INFO] Booting worker with pid: 20972
+[2024-01-01 17:02:46 +0000] [20973] [INFO] Booting worker with pid: 20973
+2024-01-01 17:02:49,926 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:02:49,927 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 17:02:50,077 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:02:50,077 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 17:02:50,291 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:02:50,292 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-01 17:02:59,360] User #301 ([TEAM]-a) logged in on IP 99.228.220.108
+[2024-01-01 17:06:56 +0000] [20969] [INFO] Handling signal: term
+[2024-01-01 17:06:56 +0000] [20973] [INFO] Worker exiting (pid: 20973)
+[2024-01-01 17:06:56 +0000] [20971] [INFO] Worker exiting (pid: 20971)
+[2024-01-01 17:06:56 +0000] [20972] [INFO] Worker exiting (pid: 20972)
+[2024-01-01 17:06:56 +0000] [20969] [ERROR] Worker (pid:20973) was sent SIGTERM!
+[2024-01-01 17:06:56 +0000] [20969] [INFO] Shutting down: Master
+[2024-01-01 17:06:56 +0000] [21155] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 17:06:56 +0000] [21155] [INFO] Listening at: unix:/topsoj.sock (21155)
+[2024-01-01 17:06:56 +0000] [21155] [INFO] Using worker: sync
+[2024-01-01 17:06:56 +0000] [21157] [INFO] Booting worker with pid: 21157
+[2024-01-01 17:06:57 +0000] [21158] [INFO] Booting worker with pid: 21158
+[2024-01-01 17:06:57 +0000] [21159] [INFO] Booting worker with pid: 21159
+2024-01-01 17:07:00,116 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:07:00,117 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 17:07:00,415 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:07:00,417 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 17:07:00,587 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 17:07:00,588 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-01 17:19:28,906] User ofvalley (lilyjge@gmail.com) has initiated a registration request on IP 70.49.110.12
+[TOPSOJ] [auth] [INFO] [2024-01-01 17:19:47,145] User #324 (ofvalley) has successfully registered on IP 70.49.110.12
+[TOPSOJ] [auth] [INFO] [2024-01-01 17:19:53,546] User #324 (ofvalley) logged in on IP 70.49.110.12
+[TOPSOJ] [auth] [INFO] [2024-01-01 17:20:00,532] User #324 (ofvalley) has successfully registered on IP 66.112.178.69
+[TOPSOJ] [auth] [INFO] [2024-01-01 17:28:42,368] User #191 (altgek) logged in on IP 99.241.203.216

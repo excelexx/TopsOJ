@@ -20,6 +20,7 @@ logger = logging.getLogger("TOPSOJ")
 def problem(problem_id):
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team']
 
     # Ensure problem exists
     if len(data) != 1 or (data[0]["draft"] == 1 and not check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])):
@@ -51,12 +52,11 @@ def problem(problem_id):
             nxt = "/problem/"+increment(data[0]['id'])
 
     if request.method == "GET":
-        return render_template('problem/problem.html', data=data[0], username=session['username'], tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
+        return render_template('problem/problem.html', data=data[0], username=session['username'], tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account)
     
-    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])
     if team_account:
         flash("You are using a team account, so you aren't allowed to submit to problems!", "danger")
-        return redirect("/problems")
+        return render_template('problem/problem.html', data=data[0]), 400
 
     # Reached via POST
     ans = request.form.get("answer")
