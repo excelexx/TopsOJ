@@ -148,6 +148,10 @@ def create_team_account():
     db.execute(("INSERT INTO users(username, password, email, join_date, verified, team_account) "
                 "VALUES(:username, :password, :email, datetime('now'), True, True)"),
                username=username, password=generate_password_hash(password), email=email)
+    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)
+    os.makedirs("metadata/users/" + str(uid), exist_ok = True)
+    open('metadata/users/' + str(uid) + '/profile.md', 'w').close()
+    open('metadata/users/' + str(uid) + '/profile.html', 'w').close()
 
     return render_template("admin/createteamaccount.html")
 

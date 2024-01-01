@@ -2948,3 +2948,117 @@ KeyError: 'username'
 2024-01-01 18:25:58,726 DEBUG root MainThread : Settings validation: Homepage file exists.
 2024-01-01 18:26:13,349 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
 [TOPSOJ] [auth] [INFO] [2024-01-01 18:26:17,436] User #301 ([TEAM]-a) logged in on IP 99.228.220.108
+2024-01-01 18:27:44,121 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 197, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/301/profile.md'
+2024-01-01 18:27:55,079 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 197, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/301/profile.md'
+2024-01-01 18:27:56,740 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 197, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/301/profile.md'
+2024-01-01 18:27:57,455 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 197, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/301/profile.md'
+2024-01-01 18:28:05,013 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-01 18:28:07,233 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-01 18:28:10,424 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-01 18:28:15,373 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-01 18:28:21,996 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-01 18:28:38,329 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-01 18:28:44,272 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-01 18:29:55,749 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[2024-01-01 18:30:08 +0000] [24338] [INFO] Worker exiting (pid: 24338)
+[2024-01-01 18:30:08 +0000] [24336] [INFO] Worker exiting (pid: 24336)
+[2024-01-01 18:30:08 +0000] [24337] [INFO] Worker exiting (pid: 24337)
+[2024-01-01 18:30:08 +0000] [24334] [INFO] Handling signal: term
+[2024-01-01 18:30:08 +0000] [24334] [ERROR] Worker (pid:24336) was sent SIGTERM!
+[2024-01-01 18:30:08 +0000] [24334] [ERROR] Worker (pid:24337) was sent SIGTERM!
+[2024-01-01 18:30:08 +0000] [24334] [ERROR] Worker (pid:24338) was sent SIGTERM!
+[2024-01-01 18:30:08 +0000] [24334] [INFO] Shutting down: Master
+[2024-01-01 18:30:08 +0000] [24733] [INFO] Starting gunicorn 21.2.0
+[2024-01-01 18:30:08 +0000] [24733] [INFO] Listening at: unix:/topsoj.sock (24733)
+[2024-01-01 18:30:08 +0000] [24733] [INFO] Using worker: sync
+[2024-01-01 18:30:08 +0000] [24735] [INFO] Booting worker with pid: 24735
+[2024-01-01 18:30:08 +0000] [24736] [INFO] Booting worker with pid: 24736
+[2024-01-01 18:30:08 +0000] [24737] [INFO] Booting worker with pid: 24737
+2024-01-01 18:30:12,270 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:30:12,272 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:30:12,293 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-01 18:30:12,454 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:30:12,455 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-01 18:30:12,647 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-01 18:30:12,648 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-01 18:30:15,623] User #1 (admin) logged in on IP 99.228.220.108
