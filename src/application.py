@@ -131,15 +131,11 @@ def check_for_testing():
     if check_perm(["SITE_TESTER"]):
         flash("You are in site testing mode, some features may be broken.", "testing")
 
-"""@app.before_request
+@app.before_request
 def check_for_team():
-    if request.path == "/login":
-        return
-    if not session.get("username"):
-        return redirect("/login")
-    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=:username", username=session["username"])[0]['team']
-    if team_account:
-        flash("You are using a team account, most features are disabled.", "team")"""
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=?", session.get("username"))
+    if team_account and team_account[0]['team']:
+        flash("You are using a team account, most features are disabled.", "team")
 
 @app.route("/")
 def index():
