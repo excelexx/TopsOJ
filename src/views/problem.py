@@ -294,6 +294,7 @@ def delete_problem(problem_id):
     )
     db.execute("DELETE FROM problem_solved WHERE problem_id=:pid", pid=problem_id)
     db.execute("DELETE FROM problem_tags WHERE problem_id=:pid", pid=problem_id)
+    db.execute("DELETE FROM submissions WHERE problem_id=:pid", pid=problem_id)
     db.execute("COMMIT")
     shutil.rmtree(f"metadata/problems/{problem_id}")
 

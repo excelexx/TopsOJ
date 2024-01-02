@@ -398,6 +398,7 @@ def delete_contest_problem(contest_id, problem_id):
         pv=data[0]["point_value"], cid=contest_id, pid=problem_id
     )
     db.execute("DELETE FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
+    db.execute("DELETE FROM submissions WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
     db.execute("COMMIT")
     shutil.rmtree(f"metadata/contests/{contest_id}/{problem_id}")
 
