@@ -1,0 +1,1 @@
+The sum of all integer values of $a$ for which $\dfrac{2a^2+30a+114}{a^2+15a+56}$ is an integer can be written as $N$, where $N$ is an  integer. Find $|N|$.

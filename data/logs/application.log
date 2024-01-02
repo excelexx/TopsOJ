@@ -3339,3 +3339,73 @@ RuntimeError: no such column: id
 [TOPSOJ] [contest] [INFO] [2024-01-02 16:27:51,272] User #1 (admin) deleted problem p03 from contest christmas1_team
 [TOPSOJ] [auth] [INFO] [2024-01-02 16:33:10,459] User #71 (theCityCR) logged in on IP 99.229.39.22
 [TOPSOJ] [contest] [INFO] [2024-01-02 16:37:09,823] User #1 (admin) added problem p01 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 16:44:19,859] User #1 (admin) added problem p02 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 16:45:40,036] User #1 (admin) added problem p03 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 16:45:49,637] User #1 (admin) edited problem p03 in contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:06:06,963] User #1 (admin) added problem p04 to contest christmas1_team
+[TOPSOJ] [auth] [INFO] [2024-01-02 17:25:03,791] User #163 (dnialh) logged in on IP 163.114.132.134
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:39:28,453] User #1 (admin) added problem p05 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:42:17,067] User #1 (admin) added problem p06 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:43:32,018] User #1 (admin) added problem p07 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:44:39,717] User #1 (admin) added problem p08 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:45:53,094] User #1 (admin) added problem p09 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:46:02,952] User #1 (admin) edited problem p09 in contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:46:42,992] User #1 (admin) added problem p10 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:46:58,589] User #1 (admin) edited problem p10 in contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:47:08,022] User #1 (admin) edited problem p10 in contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:48:44,145] User #1 (admin) added problem p11 to contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-02 17:53:43,151] User #1 (admin) added problem p12 to contest christmas1_team
+[TOPSOJ] [auth] [INFO] [2024-01-02 19:02:33,064] User #285 (RyanStaal) logged in on IP 80.60.187.132
+2024-01-02 19:11:13,880 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 791, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Next'
+2024-01-02 19:11:16,403 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 791, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Next'
+[TOPSOJ] [auth] [INFO] [2024-01-02 19:35:39,254] User #131 (n6than) logged in on IP 99.229.133.181
+[TOPSOJ] [auth] [INFO] [2024-01-02 20:37:58,076] User #291 (KDplayerx1) logged in on IP 74.15.43.179
+[TOPSOJ] [auth] [INFO] [2024-01-02 21:45:22,837] User #195 (festyve) logged in on IP 209.202.192.20
+2024-01-02 21:51:13,474 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-02 21:51:19,940 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-02 22:17:30,950 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-02 22:17:39,094] User #285 (RyanStaal) logged in on IP 80.60.187.132
+2024-01-02 22:39:21,763 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-02 23:19:11,889] User #301 ([TEAM]-a) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-02 23:20:33,219] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-02 23:41:06,098] User #3 (jdabtieu) logged in on IP 72.53.247.147

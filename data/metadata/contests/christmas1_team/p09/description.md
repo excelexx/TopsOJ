@@ -1,0 +1,1 @@
+A positive divisor of $15!$ is chosen. If the probability that this factor is a multiple of $6$ is $\dfrac{m}{n}$, where $m,n$ are relatively prime positive integers, find the value of $m+n$.
