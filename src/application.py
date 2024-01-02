@@ -135,7 +135,7 @@ def check_for_testing():
 def check_for_team():
     if request.path == "/login":
         return
-    if not session or 'username' not in session:
+    if not session.get("username"):
         return redirect("/login")
     team_account = db.execute("SELECT team_account AS team FROM users WHERE username=:username", username=session["username"])[0]['team']
     if team_account:
@@ -144,7 +144,7 @@ def check_for_team():
 @app.route("/")
 def index():
     # Redirect to login page if homepage setting disabled
-    if not app.config["USE_HOMEPAGE"] and (not session or 'username' not in session):
+    if not app.config["USE_HOMEPAGE"] and not session.get("username"):
         return redirect("/login")
 
     page = request.args.get("page")
@@ -156,7 +156,7 @@ def index():
         "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page)
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
 
-    if not session or 'username' not in session:
+    if not session.get("username"):
         template = read_file(app.config['HOMEPAGE_FILE'])
         template_type = int(template[20])
         return render_template(f"home_fragment/home{template_type}.html",

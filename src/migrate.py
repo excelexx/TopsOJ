@@ -41,20 +41,6 @@ def write_file(filename, text):
 
 db.execute("BEGIN")
 
-for uid in range(301, 317):
-    os.makedirs("metadata/users/" + str(uid), exist_ok = True)
-    open('metadata/users/' + str(uid) + '/profile.md', 'w').close()
-    open('metadata/users/' + str(uid) + '/profile.html', 'w').close()
-os.makedirs("metadata/users/319", exist_ok = True)
-open('metadata/users/319/profile.md', 'w').close()
-open('metadata/users/319/profile.html', 'w').close()
-os.makedirs("metadata/users/320", exist_ok = True)
-open('metadata/users/320/profile.md', 'w').close()
-open('metadata/users/320/profile.html', 'w').close()
-os.makedirs("metadata/users/321", exist_ok = True)
-open('metadata/users/321/profile.md', 'w').close()
-open('metadata/users/321/profile.html', 'w').close()
-
 """
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
     for file in os.listdir(f"static/fermat/{year}"):

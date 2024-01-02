@@ -379,6 +379,32 @@ def contest_problem(contest_id, problem_id):
         flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
     return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict, sub_lim=limit)
 
+@api.route('/<contest_id>/problem/<problem_id>/delete', methods=["POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+def delete_contest_problem(contest_id, problem_id):
+    data = db.execute(("SELECT * FROM contest_problems WHERE "
+                      "problem_id=:pid AND contest_id=:cid"), pid=problem_id, cid=contest_id)
+
+    # Ensure problem exists
+    if not data:
+        return render_template("contest/contest_problem_noexist.html"), 404
+
+    db.execute("BEGIN")
+    db.execute(("DELETE FROM contest_problems WHERE "
+                "problem_id=:pid AND contest_id=:cid"), pid=problem_id, cid=contest_id)
+    db.execute(
+        ("UPDATE contest_users SET points=points-:pv WHERE user_id IN "
+         "(SELECT user_id FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid)"),
+        pv=data[0]["point_value"], cid=contest_id, pid=problem_id
+    )
+    db.execute("DELETE FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
+    db.execute("COMMIT")
+    shutil.rmtree(f"metadata/contests/{contest_id}/{problem_id}")
+
+    logger.info((f"User #{session['user_id']} ({session['username']}) deleted "
+                 f"problem {problem_id} from contest {contest_id}"), extra={"section": "contest"})
+    flash('Problem successfully deleted', 'success')
+    return redirect("/contest/" + contest_id)
 
 @api.route("/<contest_id>/problem/<problem_id>/publish", methods=["POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
