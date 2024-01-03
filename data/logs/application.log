@@ -6892,3 +6892,1115 @@ TypeError: unhashable type: 'list'
 2024-01-03 16:32:58,959 DEBUG root MainThread : Settings validation: Homepage file exists.
 2024-01-03 16:32:59,137 DEBUG root MainThread : Settings validation: Email credentials valid.
 2024-01-03 16:32:59,137 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-03 16:41:44,061] User #14 (Cheese_is_good) logged in on IP 70.52.220.212
+[TOPSOJ] [auth] [INFO] [2024-01-03 16:51:59,691] User #21 (excelex) logged in on IP 70.55.40.128
+2024-01-03 17:09:46,371 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-03 17:16:09,535] User #272 (little_hua) logged in on IP 69.157.84.195
+[TOPSOJ] [auth] [INFO] [2024-01-03 19:01:48,407] User #245 (emilyychn_) logged in on IP 70.50.213.237
+2024-01-03 19:37:20,216 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 197, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/326/profile.md'
+[TOPSOJ] [auth] [INFO] [2024-01-03 20:23:30,701] User #112 (Buddhathe18th) logged in on IP 97.108.114.123
+[TOPSOJ] [contest] [INFO] [2024-01-03 20:53:18,615] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2024-01-03 20:55:38,583] User #1 (admin) updated contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-03 20:55:44,585] User #1 (admin) updated contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2024-01-03 20:55:50,646] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2024-01-03 20:57:45,102] User #1 (admin) updated contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2024-01-03 20:58:24,951] User #1 (admin) updated contest christmas1_individual
+[TOPSOJ] [contest] [INFO] [2024-01-03 20:58:39,204] User #1 (admin) updated contest christmas1_team
+[TOPSOJ] [auth] [INFO] [2024-01-03 20:59:21,044] User #43 (pro37_497) logged in on IP 142.113.110.45
+[TOPSOJ] [contest] [INFO] [2024-01-03 21:00:01,588] User #1 (admin) edited problem p02 in contest christmas1_team
+[TOPSOJ] [contest] [INFO] [2024-01-03 21:00:44,115] User #1 (admin) edited problem p02 in contest christmas1_team
+2024-01-03 21:01:34,986 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 328, in contest_problem
+    set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+2024-01-03 21:03:58,220 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 328, in contest_problem
+    set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+2024-01-03 21:04:18,465 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 328, in contest_problem
+    set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+[2024-01-03 21:17:20 +0000] [1332] [INFO] Worker exiting (pid: 1332)
+[2024-01-03 21:17:20 +0000] [1327] [INFO] Worker exiting (pid: 1327)
+[2024-01-03 21:17:20 +0000] [1330] [INFO] Worker exiting (pid: 1330)
+[2024-01-03 21:17:20 +0000] [1325] [INFO] Handling signal: term
+[2024-01-03 21:17:21 +0000] [1325] [ERROR] Worker (pid:1327) was sent SIGTERM!
+[2024-01-03 21:17:21 +0000] [1325] [ERROR] Worker (pid:1332) was sent SIGTERM!
+[2024-01-03 21:17:21 +0000] [1325] [ERROR] Worker (pid:1330) was sent SIGTERM!
+[2024-01-03 21:17:21 +0000] [1325] [INFO] Shutting down: Master
+[2024-01-03 21:17:21 +0000] [4578] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:17:21 +0000] [4578] [INFO] Listening at: unix:/topsoj.sock (4578)
+[2024-01-03 21:17:21 +0000] [4578] [INFO] Using worker: sync
+[2024-01-03 21:17:21 +0000] [4581] [INFO] Booting worker with pid: 4581
+[2024-01-03 21:17:21 +0000] [4582] [INFO] Booting worker with pid: 4582
+[2024-01-03 21:17:21 +0000] [4583] [INFO] Booting worker with pid: 4583
+2024-01-03 21:17:26,749 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:17:26,752 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:17:27,071 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:17:27,072 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:17:28,316 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:17:28,316 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:19:55,673 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 334, in contest_problem
+    set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+2024-01-03 21:20:07,317 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 334, in contest_problem
+    set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+[2024-01-03 21:20:21 +0000] [4581] [INFO] Worker exiting (pid: 4581)
+[2024-01-03 21:20:21 +0000] [4582] [INFO] Worker exiting (pid: 4582)
+[2024-01-03 21:20:21 +0000] [4583] [INFO] Worker exiting (pid: 4583)
+[2024-01-03 21:20:21 +0000] [4578] [INFO] Handling signal: term
+[2024-01-03 21:20:21 +0000] [4578] [ERROR] Worker (pid:4581) was sent SIGTERM!
+[2024-01-03 21:20:21 +0000] [4578] [ERROR] Worker (pid:4582) was sent SIGTERM!
+[2024-01-03 21:20:21 +0000] [4578] [ERROR] Worker (pid:4583) was sent SIGTERM!
+[2024-01-03 21:20:21 +0000] [4578] [INFO] Shutting down: Master
+[2024-01-03 21:20:22 +0000] [4698] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:20:22 +0000] [4698] [INFO] Listening at: unix:/topsoj.sock (4698)
+[2024-01-03 21:20:22 +0000] [4698] [INFO] Using worker: sync
+[2024-01-03 21:20:22 +0000] [4701] [INFO] Booting worker with pid: 4701
+[2024-01-03 21:20:22 +0000] [4702] [INFO] Booting worker with pid: 4702
+[2024-01-03 21:20:22 +0000] [4703] [INFO] Booting worker with pid: 4703
+2024-01-03 21:20:27,277 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:20:27,278 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:20:27,633 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:20:27,634 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:20:29,187 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:20:29,188 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:34:35 +0000] [4703] [INFO] Worker exiting (pid: 4703)
+[2024-01-03 21:34:35 +0000] [4702] [INFO] Worker exiting (pid: 4702)
+[2024-01-03 21:34:35 +0000] [4701] [INFO] Worker exiting (pid: 4701)
+[2024-01-03 21:34:35 +0000] [4698] [INFO] Handling signal: term
+[2024-01-03 21:34:36 +0000] [4698] [ERROR] Worker (pid:4701) was sent SIGTERM!
+[2024-01-03 21:34:36 +0000] [4698] [ERROR] Worker (pid:4702) was sent SIGTERM!
+[2024-01-03 21:34:36 +0000] [4698] [ERROR] Worker (pid:4703) was sent SIGTERM!
+[2024-01-03 21:34:36 +0000] [4698] [INFO] Shutting down: Master
+[2024-01-03 21:34:36 +0000] [5162] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:34:36 +0000] [5162] [INFO] Listening at: unix:/topsoj.sock (5162)
+[2024-01-03 21:34:36 +0000] [5162] [INFO] Using worker: sync
+[2024-01-03 21:34:36 +0000] [5164] [INFO] Booting worker with pid: 5164
+[2024-01-03 21:34:36 +0000] [5165] [INFO] Booting worker with pid: 5165
+[2024-01-03 21:34:36 +0000] [5166] [INFO] Booting worker with pid: 5166
+[2024-01-03 21:34:40 +0000] [5165] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 70, in <module>
+    from views.contest import api as view_contest  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 142
+    if guts:
+IndentationError: unexpected indent
+[2024-01-03 21:34:40 +0000] [5165] [INFO] Worker exiting (pid: 5165)
+[2024-01-03 21:34:40 +0000] [5164] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 70, in <module>
+    from views.contest import api as view_contest  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 142
+    if guts:
+IndentationError: unexpected indent
+[2024-01-03 21:34:40 +0000] [5164] [INFO] Worker exiting (pid: 5164)
+[2024-01-03 21:34:40 +0000] [5166] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 70, in <module>
+    from views.contest import api as view_contest  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 142
+    if guts:
+IndentationError: unexpected indent
+[2024-01-03 21:34:40 +0000] [5166] [INFO] Worker exiting (pid: 5166)
+[2024-01-03 21:34:41 +0000] [5162] [ERROR] Worker (pid:5165) exited with code 3
+[2024-01-03 21:34:41 +0000] [5162] [ERROR] Worker (pid:5164) exited with code 3
+[2024-01-03 21:35:35 +0000] [5217] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:35:35 +0000] [5217] [INFO] Listening at: unix:/topsoj.sock (5217)
+[2024-01-03 21:35:35 +0000] [5217] [INFO] Using worker: sync
+[2024-01-03 21:35:35 +0000] [5219] [INFO] Booting worker with pid: 5219
+[2024-01-03 21:35:35 +0000] [5220] [INFO] Booting worker with pid: 5220
+[2024-01-03 21:35:35 +0000] [5221] [INFO] Booting worker with pid: 5221
+2024-01-03 21:35:39,953 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:35:39,954 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:35:40,188 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:35:40,189 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:35:40,341 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:35:40,342 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:35:50,259 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 84, in contest
+    submission_count_data = db.execute("SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions "
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 238, in execute
+    raise RuntimeError("missing value for placeholder (:{})".format(name))
+RuntimeError: missing value for placeholder (:pid)
+[2024-01-03 21:36:40 +0000] [5219] [INFO] Worker exiting (pid: 5219)
+[2024-01-03 21:36:40 +0000] [5220] [INFO] Worker exiting (pid: 5220)
+[2024-01-03 21:36:40 +0000] [5221] [INFO] Worker exiting (pid: 5221)
+[2024-01-03 21:36:40 +0000] [5217] [INFO] Handling signal: term
+[2024-01-03 21:36:40 +0000] [5217] [ERROR] Worker (pid:5219) was sent SIGTERM!
+[2024-01-03 21:36:40 +0000] [5217] [ERROR] Worker (pid:5221) was sent SIGTERM!
+[2024-01-03 21:36:40 +0000] [5217] [ERROR] Worker (pid:5220) was sent SIGTERM!
+[2024-01-03 21:36:40 +0000] [5217] [INFO] Shutting down: Master
+[2024-01-03 21:36:40 +0000] [5352] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:36:40 +0000] [5352] [INFO] Listening at: unix:/topsoj.sock (5352)
+[2024-01-03 21:36:40 +0000] [5352] [INFO] Using worker: sync
+[2024-01-03 21:36:40 +0000] [5355] [INFO] Booting worker with pid: 5355
+[2024-01-03 21:36:40 +0000] [5356] [INFO] Booting worker with pid: 5356
+[2024-01-03 21:36:40 +0000] [5357] [INFO] Booting worker with pid: 5357
+2024-01-03 21:36:44,912 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:36:44,912 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:36:45,072 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 93, in contest
+    valid = next((item["cnt"] for item in submission_count_data if item["problem_id"] == problem_id), 0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 93, in <genexpr>
+    valid = next((item["cnt"] for item in submission_count_data if item["problem_id"] == problem_id), 0)
+                                                                   ~~~~^^^^^^^^^^^^^^
+KeyError: 'problem_id'
+2024-01-03 21:36:45,117 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:36:45,118 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:36:45,355 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:36:45,355 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:37:05 +0000] [5352] [INFO] Handling signal: term
+[2024-01-03 21:37:05 +0000] [5356] [INFO] Worker exiting (pid: 5356)
+[2024-01-03 21:37:05 +0000] [5357] [INFO] Worker exiting (pid: 5357)
+[2024-01-03 21:37:05 +0000] [5355] [INFO] Worker exiting (pid: 5355)
+[2024-01-03 21:37:05 +0000] [5352] [ERROR] Worker (pid:5356) was sent SIGTERM!
+[2024-01-03 21:37:06 +0000] [5352] [INFO] Shutting down: Master
+[2024-01-03 21:37:06 +0000] [5403] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:37:06 +0000] [5403] [INFO] Listening at: unix:/topsoj.sock (5403)
+[2024-01-03 21:37:06 +0000] [5403] [INFO] Using worker: sync
+[2024-01-03 21:37:06 +0000] [5406] [INFO] Booting worker with pid: 5406
+[2024-01-03 21:37:06 +0000] [5410] [INFO] Booting worker with pid: 5410
+[2024-01-03 21:37:06 +0000] [5412] [INFO] Booting worker with pid: 5412
+2024-01-03 21:37:11,112 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:37:11,113 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:37:11,268 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 95, in contest
+    valid = next((item["cnt"] for item in submission_count_data if item["problem_id"] == problem_id), 0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 95, in <genexpr>
+    valid = next((item["cnt"] for item in submission_count_data if item["problem_id"] == problem_id), 0)
+                                                                   ~~~~^^^^^^^^^^^^^^
+KeyError: 'problem_id'
+2024-01-03 21:37:11,337 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:37:11,337 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:37:11,552 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:37:11,552 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:37:50 +0000] [5410] [INFO] Worker exiting (pid: 5410)
+[2024-01-03 21:37:50 +0000] [5412] [INFO] Worker exiting (pid: 5412)
+[2024-01-03 21:37:50 +0000] [5403] [INFO] Handling signal: term
+[2024-01-03 21:37:50 +0000] [5406] [INFO] Worker exiting (pid: 5406)
+[2024-01-03 21:37:50 +0000] [5403] [ERROR] Worker (pid:5406) was sent SIGTERM!
+[2024-01-03 21:37:50 +0000] [5403] [INFO] Shutting down: Master
+[2024-01-03 21:37:50 +0000] [5451] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:37:50 +0000] [5451] [INFO] Listening at: unix:/topsoj.sock (5451)
+[2024-01-03 21:37:50 +0000] [5451] [INFO] Using worker: sync
+[2024-01-03 21:37:50 +0000] [5453] [INFO] Booting worker with pid: 5453
+[2024-01-03 21:37:51 +0000] [5456] [INFO] Booting worker with pid: 5456
+[2024-01-03 21:37:51 +0000] [5459] [INFO] Booting worker with pid: 5459
+2024-01-03 21:37:55,383 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:37:55,384 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:37:55,563 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 95, in contest
+    valid = next((item["cnt"] for item in submission_count_data if item["problem_id"] == problem_id), 0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 95, in <genexpr>
+    valid = next((item["cnt"] for item in submission_count_data if item["problem_id"] == problem_id), 0)
+                                                                   ~~~~^^^^^^^^^^^^^^
+KeyError: 'problem_id'
+2024-01-03 21:37:55,704 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:37:55,704 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:37:55,861 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:37:55,861 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:39:24 +0000] [5459] [INFO] Worker exiting (pid: 5459)
+[2024-01-03 21:39:24 +0000] [5456] [INFO] Worker exiting (pid: 5456)
+[2024-01-03 21:39:24 +0000] [5451] [INFO] Handling signal: term
+[2024-01-03 21:39:24 +0000] [5453] [INFO] Worker exiting (pid: 5453)
+[2024-01-03 21:39:24 +0000] [5451] [ERROR] Worker (pid:5456) was sent SIGTERM!
+[2024-01-03 21:39:24 +0000] [5451] [ERROR] Worker (pid:5459) was sent SIGTERM!
+[2024-01-03 21:39:24 +0000] [5451] [INFO] Shutting down: Master
+[2024-01-03 21:39:25 +0000] [5669] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:39:25 +0000] [5669] [INFO] Listening at: unix:/topsoj.sock (5669)
+[2024-01-03 21:39:25 +0000] [5669] [INFO] Using worker: sync
+[2024-01-03 21:39:25 +0000] [5673] [INFO] Booting worker with pid: 5673
+[2024-01-03 21:39:25 +0000] [5674] [INFO] Booting worker with pid: 5674
+[2024-01-03 21:39:25 +0000] [5675] [INFO] Booting worker with pid: 5675
+2024-01-03 21:39:30,078 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:39:30,079 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:39:30,423 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:39:30,423 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:39:30,446 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 95, in contest
+    valid = next((item["cnt"] for item in submission_count_data if item["problem_id"] == problem_id), 0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 95, in <genexpr>
+    valid = next((item["cnt"] for item in submission_count_data if item["problem_id"] == problem_id), 0)
+                                                                   ~~~~^^^^^^^^^^^^^^
+KeyError: 'problem_id'
+2024-01-03 21:39:31,994 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:39:31,994 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:44:41 +0000] [5674] [INFO] Worker exiting (pid: 5674)
+[2024-01-03 21:44:41 +0000] [5673] [INFO] Worker exiting (pid: 5673)
+[2024-01-03 21:44:41 +0000] [5675] [INFO] Worker exiting (pid: 5675)
+[2024-01-03 21:44:41 +0000] [5669] [INFO] Handling signal: term
+[2024-01-03 21:44:41 +0000] [5669] [ERROR] Worker (pid:5674) was sent SIGTERM!
+[2024-01-03 21:44:41 +0000] [5669] [ERROR] Worker (pid:5675) was sent SIGTERM!
+[2024-01-03 21:44:41 +0000] [5669] [ERROR] Worker (pid:5673) was sent SIGTERM!
+[2024-01-03 21:44:41 +0000] [5669] [INFO] Shutting down: Master
+[2024-01-03 21:44:42 +0000] [5821] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:44:42 +0000] [5821] [INFO] Listening at: unix:/topsoj.sock (5821)
+[2024-01-03 21:44:42 +0000] [5821] [INFO] Using worker: sync
+[2024-01-03 21:44:42 +0000] [5823] [INFO] Booting worker with pid: 5823
+[2024-01-03 21:44:42 +0000] [5824] [INFO] Booting worker with pid: 5824
+[2024-01-03 21:44:42 +0000] [5826] [INFO] Booting worker with pid: 5826
+2024-01-03 21:44:47,251 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:44:47,254 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:44:47,433 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 105, in contest
+    "viewable": 1 if valid == len(requirements) or not guts else 0,
+                     ^^^^^
+NameError: name 'valid' is not defined
+2024-01-03 21:44:47,479 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:44:47,479 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:44:47,656 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:44:47,656 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:44:58 +0000] [5824] [INFO] Worker exiting (pid: 5824)
+[2024-01-03 21:44:58 +0000] [5826] [INFO] Worker exiting (pid: 5826)
+[2024-01-03 21:44:58 +0000] [5823] [INFO] Worker exiting (pid: 5823)
+[2024-01-03 21:44:58 +0000] [5821] [INFO] Handling signal: term
+[2024-01-03 21:44:58 +0000] [5821] [ERROR] Worker (pid:5824) was sent SIGTERM!
+[2024-01-03 21:44:58 +0000] [5821] [ERROR] Worker (pid:5826) was sent SIGTERM!
+[2024-01-03 21:44:58 +0000] [5821] [ERROR] Worker (pid:5823) was sent SIGTERM!
+[2024-01-03 21:44:58 +0000] [5821] [INFO] Shutting down: Master
+[2024-01-03 21:44:58 +0000] [5864] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:44:58 +0000] [5864] [INFO] Listening at: unix:/topsoj.sock (5864)
+[2024-01-03 21:44:58 +0000] [5864] [INFO] Using worker: sync
+[2024-01-03 21:44:58 +0000] [5867] [INFO] Booting worker with pid: 5867
+[2024-01-03 21:44:58 +0000] [5868] [INFO] Booting worker with pid: 5868
+[2024-01-03 21:44:58 +0000] [5869] [INFO] Booting worker with pid: 5869
+2024-01-03 21:45:03,742 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:45:03,743 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:45:04,048 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:45:04,048 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:45:04,241 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:45:04,241 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:45:49 +0000] [5869] [INFO] Worker exiting (pid: 5869)
+[2024-01-03 21:45:49 +0000] [5867] [INFO] Worker exiting (pid: 5867)
+[2024-01-03 21:45:49 +0000] [5868] [INFO] Worker exiting (pid: 5868)
+[2024-01-03 21:45:49 +0000] [5864] [INFO] Handling signal: term
+[2024-01-03 21:45:49 +0000] [5864] [ERROR] Worker (pid:5868) was sent SIGTERM!
+[2024-01-03 21:45:49 +0000] [5864] [ERROR] Worker (pid:5867) was sent SIGTERM!
+[2024-01-03 21:45:49 +0000] [5864] [ERROR] Worker (pid:5869) was sent SIGTERM!
+[2024-01-03 21:45:49 +0000] [5864] [INFO] Shutting down: Master
+[2024-01-03 21:45:50 +0000] [5948] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:45:50 +0000] [5948] [INFO] Listening at: unix:/topsoj.sock (5948)
+[2024-01-03 21:45:50 +0000] [5948] [INFO] Using worker: sync
+[2024-01-03 21:45:50 +0000] [5950] [INFO] Booting worker with pid: 5950
+[2024-01-03 21:45:50 +0000] [5951] [INFO] Booting worker with pid: 5951
+[2024-01-03 21:45:50 +0000] [5952] [INFO] Booting worker with pid: 5952
+2024-01-03 21:45:55,172 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:45:55,173 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:45:55,369 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:45:55,370 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:45:55,661 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:45:55,661 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:47:41,829 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2024-01-03 21:47:48,129] User #51 (ninja888) logged in on IP 72.140.1.223
+[TOPSOJ] [auth] [INFO] [2024-01-03 21:47:51,245] User #51 (ninja888) logged in on IP 72.140.1.223
+[TOPSOJ] [auth] [INFO] [2024-01-03 21:47:51,245] User #51 (ninja888) logged in on IP 72.140.1.223
+[2024-01-03 21:49:29 +0000] [5948] [CRITICAL] WORKER TIMEOUT (pid:5950)
+[2024-01-03 21:49:29 +0000] [5950] [INFO] Worker exiting (pid: 5950)
+[2024-01-03 21:49:30 +0000] [5948] [ERROR] Worker (pid:5950) was sent SIGKILL! Perhaps out of memory?
+[2024-01-03 21:49:30 +0000] [6035] [INFO] Booting worker with pid: 6035
+2024-01-03 21:49:34,161 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:49:34,162 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:49:52 +0000] [6035] [INFO] Worker exiting (pid: 6035)
+[2024-01-03 21:49:52 +0000] [5948] [INFO] Handling signal: term
+[2024-01-03 21:49:52 +0000] [5951] [INFO] Worker exiting (pid: 5951)
+[2024-01-03 21:49:52 +0000] [5952] [INFO] Worker exiting (pid: 5952)
+[2024-01-03 21:49:52 +0000] [5948] [ERROR] Worker (pid:6035) was sent SIGTERM!
+[2024-01-03 21:49:53 +0000] [5948] [INFO] Shutting down: Master
+[2024-01-03 21:50:25 +0000] [489] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:50:25 +0000] [489] [INFO] Listening at: unix:/topsoj.sock (489)
+[2024-01-03 21:50:25 +0000] [489] [INFO] Using worker: sync
+[2024-01-03 21:50:25 +0000] [598] [INFO] Booting worker with pid: 598
+[2024-01-03 21:50:25 +0000] [606] [INFO] Booting worker with pid: 606
+[2024-01-03 21:50:26 +0000] [618] [INFO] Booting worker with pid: 618
+2024-01-03 21:50:29,163 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:50:29,165 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:50:29,445 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:50:29,445 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:50:30,747 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:50:30,747 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:54:27 +0000] [606] [INFO] Worker exiting (pid: 606)
+[2024-01-03 21:54:27 +0000] [598] [INFO] Worker exiting (pid: 598)
+[2024-01-03 21:54:27 +0000] [618] [INFO] Worker exiting (pid: 618)
+[2024-01-03 21:54:27 +0000] [489] [INFO] Handling signal: term
+[2024-01-03 21:54:27 +0000] [489] [ERROR] Worker (pid:606) was sent SIGTERM!
+[2024-01-03 21:54:27 +0000] [489] [ERROR] Worker (pid:598) was sent SIGTERM!
+[2024-01-03 21:54:28 +0000] [489] [INFO] Shutting down: Master
+[2024-01-03 21:54:28 +0000] [1216] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:54:28 +0000] [1216] [INFO] Listening at: unix:/topsoj.sock (1216)
+[2024-01-03 21:54:28 +0000] [1216] [INFO] Using worker: sync
+[2024-01-03 21:54:28 +0000] [1218] [INFO] Booting worker with pid: 1218
+[2024-01-03 21:54:28 +0000] [1219] [INFO] Booting worker with pid: 1219
+[2024-01-03 21:54:29 +0000] [1220] [INFO] Booting worker with pid: 1220
+2024-01-03 21:54:33,719 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:54:33,720 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:54:34,039 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:54:34,040 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:54:34,153 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:54:34,153 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:54:38,988 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 96, in contest
+    Requirements: {requirements}
+                   ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'requirements' where it is not associated with a value
+[2024-01-03 21:55:04 +0000] [1216] [INFO] Handling signal: term
+[2024-01-03 21:55:04 +0000] [1218] [INFO] Worker exiting (pid: 1218)
+[2024-01-03 21:55:04 +0000] [1219] [INFO] Worker exiting (pid: 1219)
+[2024-01-03 21:55:04 +0000] [1220] [INFO] Worker exiting (pid: 1220)
+[2024-01-03 21:55:04 +0000] [1216] [ERROR] Worker (pid:1219) was sent SIGTERM!
+[2024-01-03 21:55:04 +0000] [1216] [ERROR] Worker (pid:1218) was sent SIGTERM!
+[2024-01-03 21:55:04 +0000] [1216] [ERROR] Worker (pid:1220) was sent SIGTERM!
+[2024-01-03 21:55:04 +0000] [1216] [INFO] Shutting down: Master
+[2024-01-03 21:55:04 +0000] [1273] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:55:04 +0000] [1273] [INFO] Listening at: unix:/topsoj.sock (1273)
+[2024-01-03 21:55:04 +0000] [1273] [INFO] Using worker: sync
+[2024-01-03 21:55:04 +0000] [1275] [INFO] Booting worker with pid: 1275
+[2024-01-03 21:55:05 +0000] [1276] [INFO] Booting worker with pid: 1276
+[2024-01-03 21:55:05 +0000] [1277] [INFO] Booting worker with pid: 1277
+2024-01-03 21:55:09,992 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:55:09,993 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:55:10,091 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:55:10,091 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:55:10,227 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:55:10,227 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:55:10,239 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 107, in contest
+    "submitted": 1 if subs >= 1 else 0,
+                      ^^^^
+NameError: name 'subs' is not defined
+2024-01-03 21:55:14,275 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 107, in contest
+    "submitted": 1 if subs >= 1 else 0,
+                      ^^^^
+NameError: name 'subs' is not defined
+[2024-01-03 21:55:48 +0000] [1275] [INFO] Worker exiting (pid: 1275)
+[2024-01-03 21:55:48 +0000] [1277] [INFO] Worker exiting (pid: 1277)
+[2024-01-03 21:55:48 +0000] [1276] [INFO] Worker exiting (pid: 1276)
+[2024-01-03 21:55:48 +0000] [1273] [INFO] Handling signal: term
+[2024-01-03 21:55:48 +0000] [1273] [ERROR] Worker (pid:1276) was sent SIGTERM!
+[2024-01-03 21:55:48 +0000] [1273] [ERROR] Worker (pid:1275) was sent SIGTERM!
+[2024-01-03 21:55:48 +0000] [1273] [ERROR] Worker (pid:1277) was sent SIGTERM!
+[2024-01-03 21:55:48 +0000] [1273] [INFO] Shutting down: Master
+[2024-01-03 21:55:48 +0000] [1322] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:55:48 +0000] [1322] [INFO] Listening at: unix:/topsoj.sock (1322)
+[2024-01-03 21:55:48 +0000] [1322] [INFO] Using worker: sync
+[2024-01-03 21:55:48 +0000] [1324] [INFO] Booting worker with pid: 1324
+[2024-01-03 21:55:48 +0000] [1325] [INFO] Booting worker with pid: 1325
+[2024-01-03 21:55:48 +0000] [1326] [INFO] Booting worker with pid: 1326
+2024-01-03 21:55:53,420 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:55:53,421 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:55:53,613 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 109, in contest
+    "required": sorted(requirements),
+                       ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'requirements' where it is not associated with a value
+2024-01-03 21:55:53,726 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:55:53,726 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:55:53,840 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:55:53,840 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:56:27 +0000] [1322] [INFO] Handling signal: term
+[2024-01-03 21:56:27 +0000] [1325] [INFO] Worker exiting (pid: 1325)
+[2024-01-03 21:56:27 +0000] [1326] [INFO] Worker exiting (pid: 1326)
+[2024-01-03 21:56:27 +0000] [1324] [INFO] Worker exiting (pid: 1324)
+[2024-01-03 21:56:27 +0000] [1322] [INFO] Shutting down: Master
+[2024-01-03 21:56:28 +0000] [1379] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:56:28 +0000] [1379] [INFO] Listening at: unix:/topsoj.sock (1379)
+[2024-01-03 21:56:28 +0000] [1379] [INFO] Using worker: sync
+[2024-01-03 21:56:28 +0000] [1388] [INFO] Booting worker with pid: 1388
+[2024-01-03 21:56:28 +0000] [1391] [INFO] Booting worker with pid: 1391
+[2024-01-03 21:56:28 +0000] [1392] [INFO] Booting worker with pid: 1392
+2024-01-03 21:56:32,820 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:56:32,821 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:56:33,043 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:56:33,043 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:56:33,295 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:56:33,295 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 21:58:30 +0000] [1388] [INFO] Worker exiting (pid: 1388)
+[2024-01-03 21:58:30 +0000] [1391] [INFO] Worker exiting (pid: 1391)
+[2024-01-03 21:58:30 +0000] [1392] [INFO] Worker exiting (pid: 1392)
+[2024-01-03 21:58:30 +0000] [1379] [INFO] Handling signal: term
+[2024-01-03 21:58:30 +0000] [1379] [ERROR] Worker (pid:1391) was sent SIGTERM!
+[2024-01-03 21:58:30 +0000] [1379] [ERROR] Worker (pid:1392) was sent SIGTERM!
+[2024-01-03 21:58:30 +0000] [1379] [ERROR] Worker (pid:1388) was sent SIGTERM!
+[2024-01-03 21:58:30 +0000] [1379] [INFO] Shutting down: Master
+[2024-01-03 21:58:30 +0000] [1471] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 21:58:30 +0000] [1471] [INFO] Listening at: unix:/topsoj.sock (1471)
+[2024-01-03 21:58:30 +0000] [1471] [INFO] Using worker: sync
+[2024-01-03 21:58:30 +0000] [1473] [INFO] Booting worker with pid: 1473
+[2024-01-03 21:58:30 +0000] [1474] [INFO] Booting worker with pid: 1474
+[2024-01-03 21:58:30 +0000] [1475] [INFO] Booting worker with pid: 1475
+2024-01-03 21:58:35,442 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:58:35,443 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:58:35,786 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:58:35,786 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 21:58:36,208 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 21:58:36,208 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 22:01:49 +0000] [1471] [INFO] Handling signal: term
+[2024-01-03 22:01:49 +0000] [1475] [INFO] Worker exiting (pid: 1475)
+[2024-01-03 22:01:49 +0000] [1473] [INFO] Worker exiting (pid: 1473)
+[2024-01-03 22:01:49 +0000] [1474] [INFO] Worker exiting (pid: 1474)
+[2024-01-03 22:01:50 +0000] [1471] [INFO] Shutting down: Master
+[2024-01-03 22:01:51 +0000] [1595] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:01:51 +0000] [1595] [INFO] Listening at: unix:/topsoj.sock (1595)
+[2024-01-03 22:01:51 +0000] [1595] [INFO] Using worker: sync
+[2024-01-03 22:01:51 +0000] [1604] [INFO] Booting worker with pid: 1604
+[2024-01-03 22:01:51 +0000] [1605] [INFO] Booting worker with pid: 1605
+[2024-01-03 22:01:51 +0000] [1606] [INFO] Booting worker with pid: 1606
+2024-01-03 22:01:56,360 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:01:56,362 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:01:56,450 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:01:56,450 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:01:56,582 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 95, in contest
+    required_subs = db.execute("SELECT SUM(sub_count) AS total_subs FROM "
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 239, in execute
+    tokens[index] = self._escape(kwargs[name])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 499, in _escape
+    return __escape(value)
+           ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 493, in __escape
+    raise RuntimeError("unsupported value: {}".format(value))
+RuntimeError: unsupported value: {'basic'}
+2024-01-03 22:01:56,659 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:01:56,659 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 22:03:07 +0000] [1605] [INFO] Worker exiting (pid: 1605)
+[2024-01-03 22:03:07 +0000] [1606] [INFO] Worker exiting (pid: 1606)
+[2024-01-03 22:03:07 +0000] [1604] [INFO] Worker exiting (pid: 1604)
+[2024-01-03 22:03:07 +0000] [1595] [INFO] Handling signal: term
+[2024-01-03 22:03:07 +0000] [1595] [ERROR] Worker (pid:1604) was sent SIGTERM!
+[2024-01-03 22:03:07 +0000] [1595] [ERROR] Worker (pid:1606) was sent SIGTERM!
+[2024-01-03 22:03:07 +0000] [1595] [ERROR] Worker (pid:1605) was sent SIGTERM!
+[2024-01-03 22:03:07 +0000] [1595] [INFO] Shutting down: Master
+[2024-01-03 22:03:07 +0000] [1654] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:03:07 +0000] [1654] [INFO] Listening at: unix:/topsoj.sock (1654)
+[2024-01-03 22:03:07 +0000] [1654] [INFO] Using worker: sync
+[2024-01-03 22:03:07 +0000] [1656] [INFO] Booting worker with pid: 1656
+[2024-01-03 22:03:08 +0000] [1657] [INFO] Booting worker with pid: 1657
+[2024-01-03 22:03:08 +0000] [1658] [INFO] Booting worker with pid: 1658
+2024-01-03 22:03:12,806 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:03:12,808 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:03:12,881 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:03:12,881 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:03:13,059 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 95, in contest
+    required_subs = db.execute("SELECT SUM(sub_count) AS total_subs FROM "
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such table: basic
+2024-01-03 22:03:13,071 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:03:13,071 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 22:05:49 +0000] [1656] [INFO] Worker exiting (pid: 1656)
+[2024-01-03 22:05:49 +0000] [1657] [INFO] Worker exiting (pid: 1657)
+[2024-01-03 22:05:49 +0000] [1658] [INFO] Worker exiting (pid: 1658)
+[2024-01-03 22:05:49 +0000] [1654] [INFO] Handling signal: term
+[2024-01-03 22:05:49 +0000] [1654] [ERROR] Worker (pid:1656) was sent SIGTERM!
+[2024-01-03 22:05:49 +0000] [1654] [ERROR] Worker (pid:1657) was sent SIGTERM!
+[2024-01-03 22:05:49 +0000] [1654] [ERROR] Worker (pid:1658) was sent SIGTERM!
+[2024-01-03 22:05:49 +0000] [1654] [INFO] Shutting down: Master
+[2024-01-03 22:05:49 +0000] [1787] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:05:49 +0000] [1787] [INFO] Listening at: unix:/topsoj.sock (1787)
+[2024-01-03 22:05:49 +0000] [1787] [INFO] Using worker: sync
+[2024-01-03 22:05:49 +0000] [1790] [INFO] Booting worker with pid: 1790
+[2024-01-03 22:05:49 +0000] [1791] [INFO] Booting worker with pid: 1791
+[2024-01-03 22:05:49 +0000] [1793] [INFO] Booting worker with pid: 1793
+2024-01-03 22:05:54,744 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:05:54,746 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:05:54,812 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:05:54,812 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:05:55,191 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:05:55,192 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:06:00,774 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 97, in contest
+    f"WHERE user_id=? AND problem_id IN ({'?, '*len(requirements-1)+'?'}) AND contest_id=? GROUP BY required_id)",
+                                                    ~~~~~~~~~~~~^~
+TypeError: unsupported operand type(s) for -: 'list' and 'int'
+[2024-01-03 22:06:37 +0000] [1791] [INFO] Worker exiting (pid: 1791)
+[2024-01-03 22:06:37 +0000] [1790] [INFO] Worker exiting (pid: 1790)
+[2024-01-03 22:06:37 +0000] [1793] [INFO] Worker exiting (pid: 1793)
+[2024-01-03 22:06:37 +0000] [1787] [INFO] Handling signal: term
+[2024-01-03 22:06:37 +0000] [1787] [ERROR] Worker (pid:1790) was sent SIGTERM!
+[2024-01-03 22:06:37 +0000] [1787] [ERROR] Worker (pid:1793) was sent SIGTERM!
+[2024-01-03 22:06:37 +0000] [1787] [ERROR] Worker (pid:1791) was sent SIGTERM!
+[2024-01-03 22:06:37 +0000] [1787] [INFO] Shutting down: Master
+[2024-01-03 22:06:38 +0000] [1850] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:06:38 +0000] [1850] [INFO] Listening at: unix:/topsoj.sock (1850)
+[2024-01-03 22:06:38 +0000] [1850] [INFO] Using worker: sync
+[2024-01-03 22:06:38 +0000] [1856] [INFO] Booting worker with pid: 1856
+[2024-01-03 22:06:38 +0000] [1857] [INFO] Booting worker with pid: 1857
+[2024-01-03 22:06:38 +0000] [1858] [INFO] Booting worker with pid: 1858
+2024-01-03 22:06:43,161 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:06:43,163 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:06:43,394 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 95, in contest
+    required_subs = db.execute("SELECT SUM(sub_count) AS total_subs FROM "
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 29, in decorator
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/cs50/sql.py", line 409, in execute
+    raise e
+RuntimeError: no such column: required_id
+2024-01-03 22:06:43,449 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:06:43,450 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:06:43,905 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:06:43,906 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 22:08:31 +0000] [1856] [INFO] Worker exiting (pid: 1856)
+[2024-01-03 22:08:31 +0000] [1857] [INFO] Worker exiting (pid: 1857)
+[2024-01-03 22:08:31 +0000] [1850] [INFO] Handling signal: term
+[2024-01-03 22:08:31 +0000] [1858] [INFO] Worker exiting (pid: 1858)
+[2024-01-03 22:08:31 +0000] [1850] [ERROR] Worker (pid:1857) was sent SIGTERM!
+[2024-01-03 22:08:31 +0000] [1850] [ERROR] Worker (pid:1856) was sent SIGTERM!
+[2024-01-03 22:08:32 +0000] [1850] [INFO] Shutting down: Master
+[2024-01-03 22:09:05 +0000] [521] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:09:05 +0000] [521] [INFO] Listening at: unix:/topsoj.sock (521)
+[2024-01-03 22:09:05 +0000] [521] [INFO] Using worker: sync
+[2024-01-03 22:09:05 +0000] [619] [INFO] Booting worker with pid: 619
+[2024-01-03 22:09:05 +0000] [624] [INFO] Booting worker with pid: 624
+[2024-01-03 22:09:05 +0000] [631] [INFO] Booting worker with pid: 631
+2024-01-03 22:09:09,337 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:09:09,338 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:09:09,548 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:09:09,549 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:09:09,711 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:09:09,712 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:13:13,798 ERROR application MainThread : Exception on /contest/christmas1_guts [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 100, in contest
+    """, uid=session["user_id"], pid=problem_id, cid=contest_id)[0]["required_subs"]
+                                                                 ^^^^^^^^
+AttributeError: 'list' object has no attribute 'fetchone'
+[2024-01-03 22:13:29 +0000] [619] [INFO] Worker exiting (pid: 619)
+[2024-01-03 22:13:29 +0000] [624] [INFO] Worker exiting (pid: 624)
+[2024-01-03 22:13:29 +0000] [521] [INFO] Handling signal: term
+[2024-01-03 22:13:29 +0000] [631] [INFO] Worker exiting (pid: 631)
+[2024-01-03 22:13:29 +0000] [521] [ERROR] Worker (pid:624) was sent SIGTERM!
+[2024-01-03 22:13:29 +0000] [521] [ERROR] Worker (pid:619) was sent SIGTERM!
+[2024-01-03 22:13:30 +0000] [521] [INFO] Shutting down: Master
+[2024-01-03 22:13:31 +0000] [1310] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:13:31 +0000] [1310] [INFO] Listening at: unix:/topsoj.sock (1310)
+[2024-01-03 22:13:31 +0000] [1310] [INFO] Using worker: sync
+[2024-01-03 22:13:31 +0000] [1316] [INFO] Booting worker with pid: 1316
+[2024-01-03 22:13:31 +0000] [1317] [INFO] Booting worker with pid: 1317
+[2024-01-03 22:13:31 +0000] [1318] [INFO] Booting worker with pid: 1318
+2024-01-03 22:13:36,162 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:13:36,164 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:13:36,352 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:13:36,352 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:13:36,548 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:13:36,548 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 22:19:22 +0000] [1316] [INFO] Worker exiting (pid: 1316)
+[2024-01-03 22:19:22 +0000] [1310] [INFO] Handling signal: term
+[2024-01-03 22:19:22 +0000] [1317] [INFO] Worker exiting (pid: 1317)
+[2024-01-03 22:19:22 +0000] [1318] [INFO] Worker exiting (pid: 1318)
+[2024-01-03 22:19:25 +0000] [1310] [INFO] Shutting down: Master
+[2024-01-03 22:19:25 +0000] [1613] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:19:25 +0000] [1613] [INFO] Listening at: unix:/topsoj.sock (1613)
+[2024-01-03 22:19:25 +0000] [1613] [INFO] Using worker: sync
+[2024-01-03 22:19:25 +0000] [1616] [INFO] Booting worker with pid: 1616
+[2024-01-03 22:19:26 +0000] [1617] [INFO] Booting worker with pid: 1617
+[2024-01-03 22:19:26 +0000] [1618] [INFO] Booting worker with pid: 1618
+2024-01-03 22:19:30,886 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:19:30,887 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:19:31,081 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:19:31,082 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:19:31,300 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:19:31,301 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 22:21:00 +0000] [1618] [INFO] Worker exiting (pid: 1618)
+[2024-01-03 22:21:00 +0000] [1616] [INFO] Worker exiting (pid: 1616)
+[2024-01-03 22:21:00 +0000] [1617] [INFO] Worker exiting (pid: 1617)
+[2024-01-03 22:21:00 +0000] [1613] [INFO] Handling signal: term
+[2024-01-03 22:21:00 +0000] [1613] [ERROR] Worker (pid:1618) was sent SIGTERM!
+[2024-01-03 22:21:00 +0000] [1613] [ERROR] Worker (pid:1617) was sent SIGTERM!
+[2024-01-03 22:21:00 +0000] [1613] [ERROR] Worker (pid:1616) was sent SIGTERM!
+[2024-01-03 22:21:00 +0000] [1613] [INFO] Shutting down: Master
+[2024-01-03 22:21:00 +0000] [1675] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:21:00 +0000] [1675] [INFO] Listening at: unix:/topsoj.sock (1675)
+[2024-01-03 22:21:00 +0000] [1675] [INFO] Using worker: sync
+[2024-01-03 22:21:00 +0000] [1678] [INFO] Booting worker with pid: 1678
+[2024-01-03 22:21:00 +0000] [1679] [INFO] Booting worker with pid: 1679
+[2024-01-03 22:21:01 +0000] [1680] [INFO] Booting worker with pid: 1680
+2024-01-03 22:21:06,832 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:21:06,835 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:21:07,176 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:21:07,177 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:21:07,277 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:21:07,278 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-03 22:21:10,989] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[2024-01-03 22:22:08 +0000] [1678] [INFO] Worker exiting (pid: 1678)
+[2024-01-03 22:22:08 +0000] [1680] [INFO] Worker exiting (pid: 1680)
+[2024-01-03 22:22:08 +0000] [1679] [INFO] Worker exiting (pid: 1679)
+[2024-01-03 22:22:08 +0000] [1675] [INFO] Handling signal: term
+[2024-01-03 22:22:08 +0000] [1675] [ERROR] Worker (pid:1678) was sent SIGTERM!
+[2024-01-03 22:22:08 +0000] [1675] [ERROR] Worker (pid:1679) was sent SIGTERM!
+[2024-01-03 22:22:08 +0000] [1675] [ERROR] Worker (pid:1680) was sent SIGTERM!
+[2024-01-03 22:22:08 +0000] [1675] [INFO] Shutting down: Master
+[2024-01-03 22:22:09 +0000] [1791] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:22:09 +0000] [1791] [INFO] Listening at: unix:/topsoj.sock (1791)
+[2024-01-03 22:22:09 +0000] [1791] [INFO] Using worker: sync
+[2024-01-03 22:22:09 +0000] [1796] [INFO] Booting worker with pid: 1796
+[2024-01-03 22:22:09 +0000] [1798] [INFO] Booting worker with pid: 1798
+[2024-01-03 22:22:09 +0000] [1799] [INFO] Booting worker with pid: 1799
+2024-01-03 22:22:14,831 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:22:14,833 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:22:15,076 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:22:15,077 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:22:15,211 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:22:15,211 DEBUG root MainThread : Settings validation: Homepage file exists.

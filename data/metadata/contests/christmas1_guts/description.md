@@ -1,5 +1,7 @@
 This is the guts round for the TopsOJ Christmas Contest. Credit goes to **qgek** for authoring all guts problems.
 
+Credit goes to **Cheese_is_good**, **ninja888**, **yunz_qiao**, **excelex**, and **pro37_497** for testing problems and providing feedback.
+
 __**REGISTRATION FOR THIS CONTEST IS OFFICIALLY CLOSED**__
 
 *Images not drawn to scale.*

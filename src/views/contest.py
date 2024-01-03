@@ -78,38 +78,35 @@ def contest(contest_id):
             continue
         solve_count[row["problem_id"]] = row["solves"]
     
-    requirements = [[req["required_id"], req["problem_id"]] for req in db.execute("SELECT DISTINCT required_id, problem_id FROM contest_lock WHERE contest_id=:cid", cid=contest_id)]
-    write_file("test.txt", str(requirements))
+    # Fetch required data outside the loop
+    contest_lock_data = db.execute("SELECT DISTINCT problem_id, required_id FROM contest_lock WHERE contest_id=:cid",
+                                cid=contest_id)
+    contest_user_submissions = set(val["problem_id"] for val in db.execute("SELECT DISTINCT problem_id FROM submissions WHERE user_id=:uid AND contest_id=:cid", uid=session["user_id"], cid=contest_id))
+    problems_with_reqs = set(row['problem_id'] for row in contest_lock_data)
+    msg=""
 
     for row in info:
         problem_id = row["problem_id"]
-        raw = db.execute(("SELECT DISTINCT required_id FROM contest_lock "
-                                      "WHERE problem_id=:pid AND contest_id=:cid"),
-                                      pid=problem_id, cid=contest_id)
-        requirements = set(req["required_id"] for req in raw)
-        valid = db.execute(("SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions WHERE user_id=:uid "
-                            "AND contest_id=:cid_query AND problem_id IN "
-                            "(SELECT DISTINCT required_id FROM contest_lock WHERE "
-                            "contest_id=:cid_req AND problem_id=:pid)"),
-                            uid=session["user_id"], cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]
-        subs = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid "
-                           "AND problem_id=:pid AND contest_id=:cid"), uid=session["user_id"],
-                           pid=problem_id, cid=contest_id)[0]["cnt"]
+        requirements, required_subs = [], 0
+        if problem_id in problems_with_reqs:
+            requirements = [req["required_id"] for req in contest_lock_data if req["problem_id"] == problem_id]
+            required_subs = sum(1 for req in requirements if req in contest_user_submissions)
         keys = {
             "name": row["name"],
             "category": row["category"],
             "problem_id": problem_id,
             "solved": 1 if problem_id in solved_data else 0,
-            "submitted": 1 if subs >= 1 else 0,
-            "viewable": 1 if valid == len(requirements) or not guts else 0,
+            "submitted": 1 if problem_id in contest_user_submissions else 0,
+            "viewable": 1 if required_subs >= len(requirements) or not guts else 0,
             "required": sorted(requirements),
             "point_value": row["point_value"],
             "sols": solve_count[problem_id] if problem_id in solve_count else 0,
             "dynamic": 0 if row["score_users"] == -1 else 1,
         }
         data.append(keys)
+    write_file("test.txt", str(msg))
     if guts:
-        problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
+        problems_per_set = db.execute("SELECT COUNT(category) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
         viewable_categories = sorted([val['category'] for val in data if val['submitted'] and val['viewable']])
         set_numbers = [int(search(r"^Set (\d+)$", val).group(1)) for val in viewable_categories if 'Set' in val]
         highest_set = max((num for num in set_numbers if set_numbers.count(num) >= problems_per_set), default=None)
@@ -322,22 +319,28 @@ def contest_problem(contest_id, problem_id):
             if can_prev:
                 prev = "p"+str(problem_number-1).zfill(2)
     else:
-        problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
-        categories = db.execute("SELECT category FROM contest_problems WHERE category LIKE 'Set%'")
-        total_sets = max(int(val['category'].split(' ')[-1]) for val in categories)
-        set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
-        if set_number < total_sets:
+        if problem_id == "basic":
             can_next_set = True
-            nxt_set = f"Set {set_number + 1}"
-        if set_number > 1:
-            can_prev_set = True
-            prev_set = f"Set {set_number - 1}"
-        if problem_number < problems_per_set:
-            can_next = True
-            nxt = f"s{set_number}p{problem_number + 1}"
-        if problem_number > 1:
-            can_prev = True
-            prev = f"s{set_number}p{problem_number - 1}"
+            can_next = False
+            can_prev = False
+            nxt_set = "s1p1"
+        else:
+            problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
+            categories = db.execute("SELECT category FROM contest_problems WHERE category LIKE 'Set%'")
+            total_sets = max(int(val['category'].split(' ')[-1]) for val in categories)
+            set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+            if set_number < total_sets:
+                can_next_set = True
+                nxt_set = f"s{set_number + 1}p1"
+            if set_number > 1:
+                can_prev_set = True
+                prev_set = f"s{set_number - 1}p3"
+            if problem_number < problems_per_set:
+                can_next = True
+                nxt = f"s{set_number}p{problem_number + 1}"
+            if problem_number > 1:
+                can_prev = True
+                prev = f"s{set_number}p{problem_number - 1}"
 
     if request.method == "GET":
         return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set)
