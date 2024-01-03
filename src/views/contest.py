@@ -77,6 +77,9 @@ def contest(contest_id):
         if row["problem_id"] is None:
             continue
         solve_count[row["problem_id"]] = row["solves"]
+    
+    requirements = [[req["required_id"], req["problem_id"]] for req in db.execute("SELECT DISTINCT required_id, problem_id FROM contest_lock WHERE contest_id=:cid", cid=contest_id)]
+    write_file("test.txt", str(requirements))
 
     for row in info:
         problem_id = row["problem_id"]
@@ -303,22 +306,41 @@ def contest_problem(contest_id, problem_id):
 
     total_problems = db.execute("SELECT COUNT(problem_id) AS cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]["cnt"]
     nxt, prev = "", ""
+    nxt_set, prev_set = "", ""
     can_next, can_prev = False, False
-    if problem_id == "basic":
-        can_next = True
-        nxt = "s1p1"
+    can_next_set, can_prev_set = False, False
+    if not guts:
+        if problem_id == "basic":
+            can_next = True
+            nxt = "s1p1"
+        else:
+            problem_number = int(problem_id[1:])
+            can_next = problem_number < total_problems
+            can_prev = problem_number > 1
+            if can_next:
+                nxt = "p"+str(problem_number+1).zfill(2)
+            if can_prev:
+                prev = "p"+str(problem_number-1).zfill(2)
     else:
-        problem_number = int(problem_id[1:])
-        can_next = not guts and problem_number < total_problems
-        can_prev = not guts and problem_number > 1
-        if can_next:
-            nxt = "p"+str(problem_number+1).zfill(2)
-        if can_prev:
-            prev = "p"+str(problem_number-1).zfill(2)
+        problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
+        categories = db.execute("SELECT category FROM contest_problems WHERE category LIKE 'Set%'")
+        total_sets = max(int(val['category'].split(' ')[-1]) for val in categories)
+        set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+        if set_number < total_sets:
+            can_next_set = True
+            nxt_set = f"Set {set_number + 1}"
+        if set_number > 1:
+            can_prev_set = True
+            prev_set = f"Set {set_number - 1}"
+        if problem_number < problems_per_set:
+            can_next = True
+            nxt = f"s{set_number}p{problem_number + 1}"
+        if problem_number > 1:
+            can_prev = True
+            prev = f"s{set_number}p{problem_number - 1}"
 
     if request.method == "GET":
-        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], sub_lim=limit,
-                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
+        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set)
 
     # Reached via POST
     # Check if user is disqualified and in the contest
@@ -327,7 +349,7 @@ def contest_problem(contest_id, problem_id):
         uid=uid, cid=contest_id)
     if len(user) > 0 and user[0]["points"] == -999999:
         flash('You are disqualified from this contest', 'danger')
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit)
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set)
     if len(user) == 0:
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=uid)
@@ -335,13 +357,13 @@ def contest_problem(contest_id, problem_id):
     ans = request.form.get("answer")
     if not ans or not verify_flag(ans):
         flash('Invalid answer', 'danger')
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit), 400
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set), 400
 
     # Ensure contest hasn't ended
     if ended:
         if ans != check[0]["flag"]:
             flash('Your answer is incorrect', 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit)
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set)
         flash('Congratulations! You have solved this problem!', 'success')
 
         check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
@@ -358,7 +380,7 @@ def contest_problem(contest_id, problem_id):
 
 
         check[0]["solved"] = True
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit), 400
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set), 400
 
     sub_cnt = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
                           "AND contest_id=:cid AND problem_id=:pid"),
@@ -368,7 +390,7 @@ def contest_problem(contest_id, problem_id):
     write_file("test.txt", str((sub_cnt > limit or limit != -1)))
     if (sub_cnt > limit and limit != -1) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         flash(f'You have reached your submission limit of {limit} for this question. You may no longer submit.', 'warning')
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit)
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set)
 
     db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
          "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
@@ -384,7 +406,7 @@ def contest_problem(contest_id, problem_id):
             flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
         else:
             flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit)
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set)
 
     # Check if user has already found this flag
     check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
@@ -411,9 +433,7 @@ def contest_problem(contest_id, problem_id):
     else:
         flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
     return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'],
-                           verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict, sub_lim=limit,
-                           can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
-
+                           verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict, sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, show_verdict=show_verdict)
 @api.route('/<contest_id>/problem/<problem_id>/delete', methods=["POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def delete_contest_problem(contest_id, problem_id):

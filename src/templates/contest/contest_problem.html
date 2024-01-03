@@ -29,13 +29,15 @@
     </button>
 </div>
 {% endif %}
-<h1>
-    {% if data["solved"] %}
-        <img class="svg-green icon" src="/assets/images/check.svg"
-             alt="Solved" onerror="this.src='/assets/images/check.png'">
-    {% endif %}
-    {{ data["name"] }}
-</h1>
+    <h1>
+        {% if show_verdict or ended %}
+            {% if data["solved"] %}
+                <img class="svg-green icon" src="/assets/images/check.svg"
+                    alt="Solved" onerror="this.src='/assets/images/check.png'">
+            {% endif %}
+        {% endif %}
+        {{ data["name"] }}
+    </h1>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
     <div id="confirm" style="display: none;">
         <form method="post" style="margin-bottom: 1rem;" action="">
