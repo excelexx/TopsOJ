@@ -80,37 +80,59 @@
             {% for row in data %}
                 <tr>
                     <td>
-                        {% if not show_verdict and submitted[row['problem_id']] %}
-                            <img class="icon growable"
-                                src="/assets/images/blank.png"
-                                data-toggle="tooltip"
-                                alt="Attempted"
-                                title="You have submitted to this problem."
-                                style="width: 24px; height: 24px;"
-                                onerror="this.src='/assets/images/blank.png'">
-                        {% elif row["solved"] %}
-                            <img class="icon growable"
-                                src="/assets/images/checkmark.png"
-                                data-toggle="tooltip"
-                                alt="Solved"
-                                title="You have solved this problem."
-                                style="width: 24px; height: 24px;"
-                                onerror="this.src='/assets/images/check.png'">
+                        {% if show_verdict %}
+                            {% if row['solved'] %}
+                                <img class="icon growable"
+                                    src="/assets/images/checkmark.png"
+                                    data-toggle="tooltip"
+                                    alt="Solved"
+                                    title="You have correctly answered this problem.{% if row['viewable'] == 2 %} Furthermore, you can no longer view this problem.{% endif %}"
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/check.png'">
+                            {% elif submitted[row['problem_id']] %}
+                                <img class="icon growable"
+                                    src="/assets/images/blank.png"
+                                    data-toggle="tooltip"
+                                    alt="Attempted"
+                                    title="You have submitted an incorrect answer to this problem.{% if row['viewable'] == 2 %} Furthermore, you can no longer view this problem.{% endif %}"
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/blank.png'">
+                            {% else %}
+                                <img class="icon growable"
+                                    src="/assets/images/wrong.png"
+                                    data-toggle="tooltip"
+                                    alt="Did not attempt"
+                                    title="You have not attempted this problem." 
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/times.png'">
+                            {% endif %}
                         {% else %}
-                            <img class="icon growable"
-                                src="/assets/images/wrong.png"
-                                data-toggle="tooltip"
-                                alt="Did not attempt"
-                                title="You have not attempted this problem."
-                                style="width: 24px; height: 24px;"
-                                onerror="this.src='/assets/images/times.png'">
+                            {% if submitted[row['problem_id']] %}
+                                <img class="icon growable"
+                                    src="/assets/images/blank.png"
+                                    data-toggle="tooltip"
+                                    alt="Attempted"
+                                    title="You have submitted to this problem.{% if row['viewable'] == 2 %} Furthermore, you can no longer view this problem.{% endif %}"
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/blank.png'">
+                            {% else %}
+                                <img class="icon growable"
+                                    src="/assets/images/wrong.png"
+                                    data-toggle="tooltip"
+                                    alt="Did not attempt"
+                                    title="You have not attempted this problem." 
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/times.png'">
+                            {% endif %}
                         {% endif %}
                     </td>
                     <td>
-                        {% if row['viewable'] or check_perm(["ADMIN", "SUPERADMIN"]) %}
+                        {% if (row['viewable'] == 1 and not ended) or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                             <a data-toggle="tooltip" title="{{ row['problem_id'] }}" href="{{ request.path }}/problem/{{ row['problem_id'] }}">
                                 {{ row["name"] }}
                             </a>
+                        {% elif row['viewable'] == 2 %}
+                            <span data-toggle="tooltip" title="You have completed this set, you may no longer view it." style="cursor: not-allowed;">{{ row["name"] }}</span>
                         {% else %}
                             <span data-toggle="tooltip" title="You have not made all the required submissions to view this problem." style="cursor: not-allowed;">{{ row["name"] }}</span>
                             <span class="badge bg-primary rounded-pill growable" style="padding: 7px; margin-left: 10px; cursor: pointer" id="req-view-{{ loop.index }}">Show/hide requirements</span> <br>

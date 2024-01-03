@@ -1,0 +1,1 @@
+Let $S$ be the set of all positive integers $n$ such that there exists a nonnegative integer $k<n-1$ such that the numbers $\binom{n}{k}$, $\binom{n}{k+1}$, and $\binom{n}{k+2}$ form an arithmetic sequence. Find the sum of the $10$ smallest elements in $S$.

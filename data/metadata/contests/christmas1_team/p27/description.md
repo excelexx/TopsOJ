@@ -1,0 +1,1 @@
+If $N=\tan 1^{\circ} \tan 3 ^{\circ} + \tan 3 ^{\circ} \tan 5^{\circ} + \cdots + \tan 177 ^{\circ} \tan 179 ^{\circ} + \tan 179 ^{\circ} \tan 181 ^{\circ}$, compute $|N|$.

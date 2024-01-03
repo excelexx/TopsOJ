@@ -4,6 +4,7 @@ import logging
 import os
 import shutil
 import zipfile
+from re import match, search
 from datetime import datetime
 from io import BytesIO
 
@@ -29,6 +30,9 @@ def contest(contest_id):
     if team_account and not team_contest:
         flash("You are using a team account, so you aren't allowed to access non-team contests!", "danger")
         return redirect("/contests")
+    if not team_account and team_contest and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
+        flash("You are using a non-team account, so you aren't allowed to access team contests!", "danger")
+        return redirect("/contests")   
 
     # Ensure contest started or user is admin
     start = datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S")
@@ -80,7 +84,7 @@ def contest(contest_id):
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
                                       pid=problem_id, cid=contest_id)
         requirements = set(req["required_id"] for req in raw)
-        valid = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
+        valid = db.execute(("SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions WHERE user_id=:uid "
                             "AND contest_id=:cid_query AND problem_id IN "
                             "(SELECT DISTINCT required_id FROM contest_lock WHERE "
                             "contest_id=:cid_req AND problem_id=:pid)"),
@@ -101,7 +105,19 @@ def contest(contest_id):
             "dynamic": 0 if row["score_users"] == -1 else 1,
         }
         data.append(keys)
-
+    if guts:
+        problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
+        viewable_categories = sorted([val['category'] for val in data if val['submitted'] and val['viewable']])
+        set_numbers = [int(search(r"^Set (\d+)$", val).group(1)) for val in viewable_categories if 'Set' in val]
+        highest_set = max((num for num in set_numbers if set_numbers.count(num) >= problems_per_set), default=None)
+        if highest_set:
+            highest_set += 1
+            for row in data:
+                if row['category'] == "Basic":
+                    continue
+                if int(row['category'].split(' ')[-1]) == highest_set:
+                    break
+                row['viewable'] = 2
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
@@ -249,7 +265,7 @@ def contest_problem(contest_id, problem_id):
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
                                       pid=problem_id, cid=contest_id)
         requirements = set(req["required_id"] for req in raw)
-        valid = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
+        valid = db.execute(("SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions WHERE user_id=:uid "
                             "AND contest_id=:cid_query AND problem_id IN "
                             "(SELECT DISTINCT required_id FROM contest_lock WHERE "
                             "contest_id=:cid_req AND problem_id=:pid)"),
@@ -285,8 +301,19 @@ def contest_problem(contest_id, problem_id):
     if limit == 0:
         limit = db.execute("SELECT default_submission_limit AS sub_lim FROM contests WHERE id=:cid", cid=contest_id)[0]["sub_lim"]
 
+    total_problems = db.execute("SELECT COUNT(problem_id) AS cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]["cnt"]
+    problem_number = int(problem_id[1:])
+    can_next = not guts and problem_number < total_problems
+    can_prev = not guts and problem_number > 1
+    nxt, prev = "", ""
+    if can_next:
+        nxt = "p"+str(problem_number+1).zfill(2)
+    if can_prev:
+        prev = "p"+str(problem_number-1).zfill(2)
+
     if request.method == "GET":
-        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], sub_lim=limit)
+        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], sub_lim=limit,
+                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
 
     # Reached via POST
     # Check if user is disqualified and in the contest
@@ -333,7 +360,8 @@ def contest_problem(contest_id, problem_id):
                           uid=uid, cid=contest_id, pid=problem_id)[0]["cnt"]+1
 
     # if user is not admin or limit is infinite
-    if (sub_cnt > limit or limit != -1) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+    write_file("test.txt", str((sub_cnt > limit or limit != -1)))
+    if (sub_cnt > limit and limit != -1) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         flash(f'You have reached your submission limit of {limit} for this question. You may no longer submit.', 'warning')
         return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit)
 
@@ -377,7 +405,9 @@ def contest_problem(contest_id, problem_id):
         flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
     else:
         flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict, sub_lim=limit)
+    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'],
+                           verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict, sub_lim=limit,
+                           can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
 
 @api.route('/<contest_id>/problem/<problem_id>/delete', methods=["POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
@@ -693,9 +723,13 @@ def contest_add_problem(contest_id):
         flash('Submission limit must be -1, 0, or a positive integer', 'danger')
         return render_template("contest/create_problem.html"), 400
 
-    if guts and submission_limit not in [0, 1]:
-        flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
-        return render_template("contest/create_problem.html"), 400
+    if guts:
+        if submission_limit not in [0, 1]:
+            flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
+            return render_template("contest/create_problem.html"), 400
+        if category != "Basic" and not match(r"^Set (\d+)$", category):
+            flash("Since this is a guts contest, the category must either be 'Basic' or match the following regex: \"^Set \d+$\" (Set followed by a number).", 'danger')
+            return render_template("contest/create_problem.html"), 400
 
     # Ensure problem does not already exist
     problem_info = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "

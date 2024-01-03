@@ -239,6 +239,9 @@ def update_perms():
     if len(user) == 0:
         flash("That user doesn't exist", "danger")
         return redirect("/admin/users")
+    if user[0]['team_account']:
+        flash("Cannot give perms to a team account!")
+        return redirect("/admin/users")
     user_id = int(user_id)
 
     cur_perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user_id)

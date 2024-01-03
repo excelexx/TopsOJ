@@ -65,6 +65,17 @@
             </btn>
             <div id="hint" class="card hidden"></div>
         </div>
+        {% if can_prev %}
+            <br>
+            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem</a>
+        {% endif %}
+        {% if can_next %}
+            {% if not can_prev %}
+                <br>
+            {% endif %}
+            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem</a>
+        {% endif %}
+
     </div>
     <div style="flex: 1; padding: 4px;">
         <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">

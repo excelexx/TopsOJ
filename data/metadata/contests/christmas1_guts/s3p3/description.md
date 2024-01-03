@@ -1,1 +1,1 @@
-Alvin, Alex, and Ansh went to the movie theatre and choose $3$ seats out of a row of $10$ seats, but none of them want to sit adjacent to each other, how many ways are there to pick seats for Alvin, Alex, and Ansh?
+Munch is picking from a row of $20$ indistinguishable baskets to place $8$ indistinguishable apples into. Each basket can hold at most $1$ apple. If no adjacent baskets can both hold apples, how many ways are there for Munch to place the apples.

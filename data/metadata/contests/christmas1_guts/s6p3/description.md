@@ -1,1 +1,1 @@
-$8$ girls are picking seats in a row of $20$ seats, they don't want to sit adjacent to each other, how many ways are there for the $8$ girls to sit.
+The solution to the functional equation $21f(x)-7f(\frac{1}{x})=12x$ can be represented as $f(x) = \frac{mx}{n} + \frac{p}{qx}$. Determine $m + n + p + q$.

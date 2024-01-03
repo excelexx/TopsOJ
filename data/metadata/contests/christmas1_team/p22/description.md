@@ -1,0 +1,1 @@
+For how many non-negative integers $n$, such that $n \leq 2023$, is $\dfrac{n+\lfloor \frac{n}{7} \rfloor + \lfloor \frac{n}{49} \rfloor}{7}$ an integer?
