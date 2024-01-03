@@ -302,14 +302,19 @@ def contest_problem(contest_id, problem_id):
         limit = db.execute("SELECT default_submission_limit AS sub_lim FROM contests WHERE id=:cid", cid=contest_id)[0]["sub_lim"]
 
     total_problems = db.execute("SELECT COUNT(problem_id) AS cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]["cnt"]
-    problem_number = int(problem_id[1:])
-    can_next = not guts and problem_number < total_problems
-    can_prev = not guts and problem_number > 1
     nxt, prev = "", ""
-    if can_next:
-        nxt = "p"+str(problem_number+1).zfill(2)
-    if can_prev:
-        prev = "p"+str(problem_number-1).zfill(2)
+    can_next, can_prev = False, False
+    if problem_id == "basic":
+        can_next = True
+        nxt = "s1p1"
+    else:
+        problem_number = int(problem_id[1:])
+        can_next = not guts and problem_number < total_problems
+        can_prev = not guts and problem_number > 1
+        if can_next:
+            nxt = "p"+str(problem_number+1).zfill(2)
+        if can_prev:
+            prev = "p"+str(problem_number-1).zfill(2)
 
     if request.method == "GET":
         return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], sub_lim=limit,

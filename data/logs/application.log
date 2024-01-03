@@ -5542,3 +5542,280 @@ jinja2.exceptions.TemplateSyntaxError: Encountered unknown tag 'row'. Jinja was 
 [TOPSOJ] [contest] [INFO] [2024-01-03 05:45:43,592] User #1 (admin) edited problem p19 in contest christmas1_individual
 [TOPSOJ] [auth] [INFO] [2024-01-03 14:50:37,298] User #320 ([TEAM]-Ryanstaal) logged in on IP 80.60.187.132
 2024-01-03 15:00:49,463 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-03 15:27:15,165] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-03 15:27:25,040] User #105 (Ivan_Li) logged in on IP 24.57.42.120
+[TOPSOJ] [auth] [INFO] [2024-01-03 15:27:29,983] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-03 15:28:04,014] User #21 (excelex)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-03 15:28:31,258] User #21 (excelex) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-03 15:28:34,969] User #21 (excelex) logged in on IP 70.55.40.128
+[TOPSOJ] [auth] [INFO] [2024-01-03 15:29:06,599] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-03 15:29:10,160] User #21 (excelex) has changed their password
+2024-01-03 15:31:08,799 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 305, in contest_problem
+    problem_number = int(problem_id[1:])
+                     ^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'asic'
+2024-01-03 15:31:10,580 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 305, in contest_problem
+    problem_number = int(problem_id[1:])
+                     ^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'asic'
+2024-01-03 15:31:11,180 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 305, in contest_problem
+    problem_number = int(problem_id[1:])
+                     ^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'asic'
+2024-01-03 15:31:12,038 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 305, in contest_problem
+    problem_number = int(problem_id[1:])
+                     ^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'asic'
+2024-01-03 15:31:14,940 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 305, in contest_problem
+    problem_number = int(problem_id[1:])
+                     ^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'asic'
+[TOPSOJ] [contest] [INFO] [2024-01-03 15:31:21,094] User #1 (admin) added problem p30 to contest christmas1_team
+2024-01-03 15:31:24,304 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 305, in contest_problem
+    problem_number = int(problem_id[1:])
+                     ^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'asic'
+[TOPSOJ] [contest] [INFO] [2024-01-03 15:31:37,795] User #1 (admin) edited problem p30 in contest christmas1_team
+2024-01-03 15:32:27,650 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 305, in contest_problem
+    if problem_id == ""
+                     ^^^
+ValueError: invalid literal for int() with base 10: 'asic'
+[2024-01-03 15:32:58 +0000] [5298] [INFO] Worker exiting (pid: 5298)
+[2024-01-03 15:32:58 +0000] [5299] [INFO] Worker exiting (pid: 5299)
+[2024-01-03 15:32:58 +0000] [5295] [INFO] Handling signal: term
+[2024-01-03 15:32:58 +0000] [5297] [INFO] Worker exiting (pid: 5297)
+[2024-01-03 15:33:00 +0000] [5295] [INFO] Shutting down: Master
+[2024-01-03 15:33:01 +0000] [15594] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 15:33:01 +0000] [15594] [INFO] Listening at: unix:/topsoj.sock (15594)
+[2024-01-03 15:33:01 +0000] [15594] [INFO] Using worker: sync
+[2024-01-03 15:33:01 +0000] [15604] [INFO] Booting worker with pid: 15604
+[2024-01-03 15:33:01 +0000] [15605] [INFO] Booting worker with pid: 15605
+[2024-01-03 15:33:01 +0000] [15606] [INFO] Booting worker with pid: 15606
+2024-01-03 15:33:07,810 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 15:33:07,812 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 15:33:08,424 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 15:33:08,424 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 15:33:10,571 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 15:33:10,572 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 15:33:11,230 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 315, in contest_problem
+    nxt = "p"+str(problem_number+1).zfill(2)
+                  ^^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'problem_number' where it is not associated with a value
+[2024-01-03 15:33:30 +0000] [15605] [INFO] Worker exiting (pid: 15605)
+[2024-01-03 15:33:30 +0000] [15604] [INFO] Worker exiting (pid: 15604)
+[2024-01-03 15:33:30 +0000] [15606] [INFO] Worker exiting (pid: 15606)
+[2024-01-03 15:33:30 +0000] [15594] [INFO] Handling signal: term
+[2024-01-03 15:33:30 +0000] [15594] [ERROR] Worker (pid:15606) was sent SIGTERM!
+[2024-01-03 15:33:30 +0000] [15594] [ERROR] Worker (pid:15604) was sent SIGTERM!
+[2024-01-03 15:33:30 +0000] [15594] [ERROR] Worker (pid:15605) was sent SIGTERM!
+[2024-01-03 15:33:30 +0000] [15594] [INFO] Shutting down: Master
+[2024-01-03 15:33:30 +0000] [15637] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 15:33:30 +0000] [15637] [INFO] Listening at: unix:/topsoj.sock (15637)
+[2024-01-03 15:33:30 +0000] [15637] [INFO] Using worker: sync
+[2024-01-03 15:33:30 +0000] [15639] [INFO] Booting worker with pid: 15639
+[2024-01-03 15:33:31 +0000] [15640] [INFO] Booting worker with pid: 15640
+[2024-01-03 15:33:31 +0000] [15641] [INFO] Booting worker with pid: 15641
+2024-01-03 15:33:36,952 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 15:33:36,957 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 15:33:37,154 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/basic [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 320, in contest_problem
+    can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev)
+                                ^^^^^^^^
+UnboundLocalError: cannot access local variable 'can_prev' where it is not associated with a value
+2024-01-03 15:33:37,178 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 15:33:37,178 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 15:33:37,465 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 15:33:37,465 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 15:33:51 +0000] [15639] [INFO] Worker exiting (pid: 15639)
+[2024-01-03 15:33:51 +0000] [15640] [INFO] Worker exiting (pid: 15640)
+[2024-01-03 15:33:51 +0000] [15641] [INFO] Worker exiting (pid: 15641)
+[2024-01-03 15:33:51 +0000] [15637] [INFO] Handling signal: term
+[2024-01-03 15:33:51 +0000] [15637] [ERROR] Worker (pid:15640) was sent SIGTERM!
+[2024-01-03 15:33:51 +0000] [15637] [ERROR] Worker (pid:15641) was sent SIGTERM!
+[2024-01-03 15:33:51 +0000] [15637] [ERROR] Worker (pid:15639) was sent SIGTERM!
+[2024-01-03 15:33:51 +0000] [15637] [INFO] Shutting down: Master
+[2024-01-03 15:33:51 +0000] [15681] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 15:33:51 +0000] [15681] [INFO] Listening at: unix:/topsoj.sock (15681)
+[2024-01-03 15:33:51 +0000] [15681] [INFO] Using worker: sync
+[2024-01-03 15:33:51 +0000] [15683] [INFO] Booting worker with pid: 15683
+[2024-01-03 15:33:52 +0000] [15684] [INFO] Booting worker with pid: 15684
+[2024-01-03 15:33:52 +0000] [15685] [INFO] Booting worker with pid: 15685
+2024-01-03 15:33:57,029 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 15:33:57,030 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 15:33:57,332 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 15:33:57,333 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 15:33:58,988 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 15:33:58,992 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 15:34:15,097 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/s1p1 [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 311, in contest_problem
+    problem_number = int(problem_id[1:])
+                     ^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '1p1'
