@@ -266,7 +266,7 @@ def login():
                      f"on IP {request.remote_addr}"), extra={"section": "auth"})
         return render_template("auth/login.html", site_key=app.config['HCAPTCHA_SITE'])
 
-    perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", rows[0]["id"])
+    perms = db.execute("SELECT perm_id FROM user_perms WHERE user_id=?", rows[0]["id"])
 
     # Remember which user has logged in
     session["user_id"] = rows[0]["id"]
@@ -928,7 +928,7 @@ def create_problem():
         hints_md = ""
 
     # Ensure problem does not already exist
-    problem_info = db.execute("SELECT * FROM problems WHERE id=:problem_id OR name=:name",
+    problem_info = db.execute("SELECT id FROM problems WHERE id=:problem_id OR name=:name",
                               problem_id=problem_id, name=name)
     if len(problem_info) != 0:
         flash('A problem with this name or ID already exists', 'danger')
@@ -1041,20 +1041,20 @@ def userinfo(username):
 @app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
 @login_required
 def editprofile(username):
-    data = db.execute("SELECT * FROM users WHERE username=:username", username=username)
-    if len(data) == 0:
+    user_data = db.execute("SELECT id FROM users WHERE username=:username", username=username)
+    if len(user_data) == 0:
         return render_template("error/404.html"), 404
-    uid = data[0]["id"]
+    uid = user_data[0]["id"]
     if (session["username"] != username or session["user_id"] != uid) and not check_perm(["SUPERADMIN"]):
         write_file("test.txt", "very bad")
         return render_template("error/404.html"), 404
     if request.method == "GET":
-        return render_template('profile/edit_profile.html', data=data[0])
+        return render_template('profile/edit_profile.html', user_data=user_data[0])
     new_profile_md = request.form.get("profile_md")
     new_profile_html = request.form.get("profile_html")
     if not new_profile_md:
         flash('You have not entered a description.', 'danger')
-        return render_template('problem/edit_problem.html', data=data[0]), 400
+        return render_template('problem/edit_problem.html', user_data=user_data[0]), 400
     write_file('metadata/users/' + str(uid) + '/profile.md', new_profile_md)
     write_file('metadata/users/' + str(uid) + '/profile.html', new_profile_html)
     logger.info((f"User #{session['user_id']} ({session['username']}) updated their profile."),

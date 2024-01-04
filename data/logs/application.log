@@ -8004,3 +8004,507 @@ AttributeError: 'list' object has no attribute 'fetchone'
 2024-01-03 22:22:15,077 DEBUG root MainThread : Settings validation: Homepage file exists.
 2024-01-03 22:22:15,211 DEBUG root MainThread : Settings validation: Email credentials valid.
 2024-01-03 22:22:15,211 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 22:37:11 +0000] [1791] [CRITICAL] WORKER TIMEOUT (pid:1798)
+[2024-01-03 22:37:13 +0000] [1791] [CRITICAL] WORKER TIMEOUT (pid:1796)
+[2024-01-03 22:37:15 +0000] [1791] [ERROR] Worker (pid:1798) was sent SIGKILL! Perhaps out of memory?
+[2024-01-03 22:37:15 +0000] [1796] [INFO] Worker exiting (pid: 1796)
+[2024-01-03 22:37:15 +0000] [2197] [INFO] Booting worker with pid: 2197
+[2024-01-03 22:37:15 +0000] [1791] [ERROR] Worker (pid:1796) was sent SIGKILL! Perhaps out of memory?
+[2024-01-03 22:37:15 +0000] [2201] [INFO] Booting worker with pid: 2201
+2024-01-03 22:37:39,952 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:37:39,986 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:37:40,365 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-03 22:37:40,383 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 22:38:27 +0000] [1791] [CRITICAL] WORKER TIMEOUT (pid:2197)
+[2024-01-03 22:38:29 +0000] [1791] [ERROR] Worker (pid:2197) was sent SIGKILL! Perhaps out of memory?
+[2024-01-03 22:38:29 +0000] [2208] [INFO] Booting worker with pid: 2208
+[2024-01-03 22:39:01 +0000] [1791] [CRITICAL] WORKER TIMEOUT (pid:2208)
+[2024-01-03 22:39:01 +0000] [2208] [INFO] Worker exiting (pid: 2208)
+[2024-01-03 22:39:02 +0000] [1791] [ERROR] Worker (pid:2208) was sent SIGKILL! Perhaps out of memory?
+[2024-01-03 22:39:02 +0000] [2216] [INFO] Booting worker with pid: 2216
+[2024-01-03 22:39:37 +0000] [1791] [CRITICAL] WORKER TIMEOUT (pid:2216)
+[2024-01-03 22:39:44 +0000] [1791] [ERROR] Worker (pid:2216) was sent SIGKILL! Perhaps out of memory?
+[2024-01-03 22:39:44 +0000] [2316] [INFO] Booting worker with pid: 2316
+[2024-01-03 22:40:15 +0000] [1791] [CRITICAL] WORKER TIMEOUT (pid:2316)
+[2024-01-03 22:40:16 +0000] [2316] [INFO] Worker exiting (pid: 2316)
+[2024-01-03 22:40:17 +0000] [1791] [ERROR] Worker (pid:2316) was sent SIGKILL! Perhaps out of memory?
+[2024-01-03 22:40:17 +0000] [2324] [INFO] Booting worker with pid: 2324
+[2024-01-03 22:40:54 +0000] [1791] [CRITICAL] WORKER TIMEOUT (pid:2324)
+[2024-01-03 22:41:15 +0000] [1791] [CRITICAL] WORKER TIMEOUT (pid:1799)
+[2024-01-03 22:41:44 +0000] [1791] [CRITICAL] WORKER TIMEOUT (pid:2201)
+[2024-01-03 22:42:17 +0000] [1791] [ERROR] Worker (pid:2324) was sent SIGKILL! Perhaps out of memory?
+[2024-01-03 22:42:17 +0000] [2201] [INFO] Worker exiting (pid: 2201)
+[2024-01-03 22:42:17 +0000] [1791] [INFO] Handling signal: term
+[2024-01-03 22:42:17 +0000] [2349] [INFO] Booting worker with pid: 2349
+[2024-01-03 22:42:17 +0000] [1791] [ERROR] Worker (pid:1799) was sent SIGKILL! Perhaps out of memory?
+[2024-01-03 22:42:17 +0000] [1791] [ERROR] Worker (pid:2201) was sent SIGKILL! Perhaps out of memory?
+2024-01-03 22:42:39,538 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 22:42:39,539 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 22:42:39,540 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-03 22:42:47 +0000] [1791] [INFO] Shutting down: Master
+[2024-01-03 22:43:17 +0000] [513] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 22:43:17 +0000] [513] [INFO] Listening at: unix:/topsoj.sock (513)
+[2024-01-03 22:43:17 +0000] [513] [INFO] Using worker: sync
+[2024-01-03 22:43:17 +0000] [599] [INFO] Booting worker with pid: 599
+[2024-01-03 22:43:17 +0000] [605] [INFO] Booting worker with pid: 605
+[2024-01-03 22:43:17 +0000] [604] [INFO] Booting worker with pid: 604
+2024-01-03 22:43:31,087 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 22:43:31,087 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 22:43:31,088 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:43:31,093 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 22:43:31,093 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 22:43:31,093 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 22:43:31,097 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 22:43:31,097 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 22:43:31,097 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-03 22:58:34,154] User #105 (Ivan_Li) logged in on IP 24.57.42.120
+[TOPSOJ] [auth] [INFO] [2024-01-03 23:00:21,079] User #288 (Ka4230370) logged in on IP 142.127.6.231
+[2024-01-03 23:11:02 +0000] [513] [CRITICAL] WORKER TIMEOUT (pid:605)
+[2024-01-03 23:13:28 +0000] [507] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 23:13:28 +0000] [507] [INFO] Listening at: unix:/topsoj.sock (507)
+[2024-01-03 23:13:28 +0000] [507] [INFO] Using worker: sync
+[2024-01-03 23:13:28 +0000] [597] [INFO] Booting worker with pid: 597
+[2024-01-03 23:13:28 +0000] [599] [INFO] Booting worker with pid: 599
+[2024-01-03 23:13:28 +0000] [600] [INFO] Booting worker with pid: 600
+2024-01-03 23:13:42,308 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 23:13:42,308 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 23:13:42,309 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 23:13:42,313 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 23:13:42,314 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 23:13:42,314 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 23:13:42,318 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 23:13:42,318 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 23:13:42,318 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-03 23:26:26,839] User #221 (1jiangand2) logged in on IP 135.0.110.90
+[TOPSOJ] [auth] [INFO] [2024-01-03 23:36:37,574] User #21 (excelex) logged in on IP 104.28.133.19
+[2024-01-03 23:46:23 +0000] [600] [INFO] Worker exiting (pid: 600)
+[2024-01-03 23:46:23 +0000] [507] [INFO] Handling signal: term
+[2024-01-03 23:46:23 +0000] [599] [INFO] Worker exiting (pid: 599)
+[2024-01-03 23:46:23 +0000] [597] [INFO] Worker exiting (pid: 597)
+[2024-01-03 23:46:27 +0000] [507] [INFO] Shutting down: Master
+[2024-01-03 23:46:27 +0000] [1775] [INFO] Starting gunicorn 21.2.0
+[2024-01-03 23:46:27 +0000] [1775] [INFO] Listening at: unix:/topsoj.sock (1775)
+[2024-01-03 23:46:27 +0000] [1775] [INFO] Using worker: sync
+[2024-01-03 23:46:27 +0000] [1778] [INFO] Booting worker with pid: 1778
+[2024-01-03 23:46:27 +0000] [1779] [INFO] Booting worker with pid: 1779
+[2024-01-03 23:46:27 +0000] [1780] [INFO] Booting worker with pid: 1780
+2024-01-03 23:46:31,874 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 23:46:31,874 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 23:46:31,875 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-03 23:46:31,875 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 23:46:31,876 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 23:46:31,876 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-03 23:46:31,878 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 23:46:31,883 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-03 23:46:31,885 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 00:46:39,762 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.228.71.43
+2024-01-04 00:47:09,624 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 00:48:15,594 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 00:48:49,765 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-04 00:49:06,729 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 00:49:14,959 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-04 00:51:21,604 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 00:51:49,080 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 00:51:55,442 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 00:52:43,007 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 00:53:03,510 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 00:54:07,610 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 00:54:31,389 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 01:01:54,962 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+[TOPSOJ] [auth] [INFO] [2024-01-04 01:02:19,367] User #284 (C_Wang) initiated a password reset from IP 99.228.71.43
+2024-01-04 01:02:19,376 ERROR application MainThread : Exception on /forgotpassword [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 552, in forgotpassword
+    send_email('TopsOJ Password Reset',
+  File "/root/TopsOJ/src/helpers.py", line 193, in send_email
+    mail.send(message)
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 491, in send
+    with self.connect() as connection:
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 144, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 158, in configure_host
+    host = smtplib.SMTP(self.mail.server, self.mail.port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 827, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2024-01-04 01:06:29,362 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 01:07:45,694 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+2024-01-04 01:08:44,697 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-04 01:09:58,567 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 307, in login_chk
+    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
+                                                 ~~~~~~~^^^^^^^^^^^^
+KeyError: 'password'
+[2024-01-04 01:10:41 +0000] [1779] [INFO] Worker exiting (pid: 1779)
+[2024-01-04 01:10:41 +0000] [1778] [INFO] Worker exiting (pid: 1778)
+[2024-01-04 01:10:41 +0000] [1780] [INFO] Worker exiting (pid: 1780)
+[2024-01-04 01:10:41 +0000] [1775] [INFO] Handling signal: term
+[2024-01-04 01:10:41 +0000] [1775] [ERROR] Worker (pid:1779) was sent SIGTERM!
+[2024-01-04 01:10:41 +0000] [1775] [ERROR] Worker (pid:1778) was sent SIGTERM!
+[2024-01-04 01:10:41 +0000] [1775] [ERROR] Worker (pid:1780) was sent SIGTERM!
+[2024-01-04 01:10:41 +0000] [1775] [INFO] Shutting down: Master
+[2024-01-04 01:10:42 +0000] [3068] [INFO] Starting gunicorn 21.2.0
+[2024-01-04 01:10:42 +0000] [3068] [INFO] Listening at: unix:/topsoj.sock (3068)
+[2024-01-04 01:10:42 +0000] [3068] [INFO] Using worker: sync
+[2024-01-04 01:10:42 +0000] [3074] [INFO] Booting worker with pid: 3074
+[2024-01-04 01:10:42 +0000] [3076] [INFO] Booting worker with pid: 3076
+[2024-01-04 01:10:42 +0000] [3081] [INFO] Booting worker with pid: 3081
+2024-01-04 01:10:47,129 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 01:10:47,130 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 01:10:47,130 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 01:10:47,138 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 01:10:47,139 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 01:10:47,139 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 01:10:47,142 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 01:10:47,149 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 01:10:47,149 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 01:10:49,272 ERROR application MainThread : Exception on /login [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 247, in login
+    code = login_chk(rows)
+           ^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 315, in login_chk
+    if rows[0]["banned"]:
+       ~~~~~~~^^^^^^^^^^
+KeyError: 'banned'
+[2024-01-04 01:11:01 +0000] [3068] [INFO] Handling signal: term
+[2024-01-04 01:11:01 +0000] [3074] [INFO] Worker exiting (pid: 3074)
+[2024-01-04 01:11:01 +0000] [3081] [INFO] Worker exiting (pid: 3081)
+[2024-01-04 01:11:01 +0000] [3076] [INFO] Worker exiting (pid: 3076)
+[2024-01-04 01:11:01 +0000] [3068] [ERROR] Worker (pid:3074) was sent SIGTERM!
+[2024-01-04 01:11:01 +0000] [3068] [ERROR] Worker (pid:3081) was sent SIGTERM!
+[2024-01-04 01:11:02 +0000] [3068] [INFO] Shutting down: Master
+[2024-01-04 01:11:02 +0000] [3117] [INFO] Starting gunicorn 21.2.0
+[2024-01-04 01:11:02 +0000] [3117] [INFO] Listening at: unix:/topsoj.sock (3117)
+[2024-01-04 01:11:02 +0000] [3117] [INFO] Using worker: sync
+[2024-01-04 01:11:02 +0000] [3124] [INFO] Booting worker with pid: 3124
+[2024-01-04 01:11:03 +0000] [3126] [INFO] Booting worker with pid: 3126
+[2024-01-04 01:11:03 +0000] [3130] [INFO] Booting worker with pid: 3130
+2024-01-04 01:11:07,190 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 01:11:07,195 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 01:11:07,195 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 01:11:07,218 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 01:11:07,218 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 01:11:07,218 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 01:11:07,261 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 01:11:07,261 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 01:11:07,261 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 01:11:07,322 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-04 01:11:13,705] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-04 01:11:37,561] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-04 01:12:05,393] User #284 (C_Wang) logged in on IP 99.228.71.43

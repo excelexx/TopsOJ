@@ -38,7 +38,8 @@
                                     <img src="{{ user_data[i]["image"] }}"
                                     class="icon growable"
                                     style="width: 24px; height: 24px; margin-left: 10px;"
-                                    title="{{ user_data[i]["title"] }}">
+                                    title="{{ user_data[i]["title"] }}"
+                                    data-toggle="tooltip">
                                 {% endif %}
                             </td>
                             <td class="username"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>

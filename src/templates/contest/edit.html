@@ -70,7 +70,8 @@
     <div style="margin-bottom: 7px; margin-top: 15px;">
         <input type="checkbox" id="show_verdict" name="show_verdict" {% if data['show_verdict'] %}checked{% endif %}>
         <label for="show_verdict">Show Problem Verdicts?</label>
-    </div><hr>
+    </div>
+    <hr>
 
     <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Edit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>

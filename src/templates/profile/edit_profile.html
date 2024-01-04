@@ -26,7 +26,7 @@
 {% endblock %}
 {% block script %}
 <script>
-    const uid = "{{ data["id"] }}";
+    const uid = "{{ user_data["id"] }}";
     const md_raw_profile = document.querySelector("#profile_md_raw");
     const html_profile = document.querySelector("#profile_html");
     var profile_opened = false;
