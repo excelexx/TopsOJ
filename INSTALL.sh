@@ -180,6 +180,7 @@ CREATE TABLE 'contest_lock' (
 );
 CREATE TABLE 'rate_limit' (
     'id' integer PRIMARY KEY NOT NULL,
+    'limit_id' string NOT NULL DEFAULT('psubmit')
     'user_id' integer NOT NULL,
     'date' datetime default(datetime('now'))
 );
