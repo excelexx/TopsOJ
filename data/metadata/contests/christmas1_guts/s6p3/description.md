@@ -1,1 +1,1 @@
-The solution to the functional equation $21f(x)-7f(\frac{1}{x})=12x$ can be represented as $f(x) = \frac{mx}{n} + \frac{p}{qx}$. Determine $m + n + p + q$.
+The solution to the functional equation $21f(x)-7f(\frac{1}{x})=12x$ can be represented as $f(x) = \frac{mx}{n} + \frac{p}{qx}$, where $\gcd(m, n) = 1$ and $\gcd(p, q) = 1$. Determine $m + n + p + q$.

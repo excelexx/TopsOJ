@@ -156,6 +156,8 @@
             url.searchParams.delete('category')
         } if (url.searchParams.has('page')) {
             url.searchParams.delete('page')
+        } if (url.searchParams.has('title')) {
+            url.searchParams.delete('title')
         }
         
         item.href = url.toString();
@@ -175,7 +177,7 @@
             url.searchParams.delete('page')
         }
     
-        window.location.href = decodeURIComponent(url.toString());
+        window.location.href = url.toString();
     });
 
     filter_btn = document.querySelector("#filter-problem-name");
@@ -189,7 +191,7 @@
     });
     
     function handleTitleFilter() {
-        const search = encodeURIComponent(title_search.value.trim());
+        const search = title_search.value.trim();
         const url = new URL(document.location.href);
     
         if (url.searchParams.has('title')) {
@@ -206,7 +208,7 @@
             url.searchParams.delete('page')
         }
     
-        window.location.href = decodeURIComponent(url.toString());
+        window.location.href = url.toString();
     }
 
     const url = new URL(document.location.href);

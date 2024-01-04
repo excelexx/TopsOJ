@@ -380,14 +380,16 @@ def confirm_register(token):
         return redirect("/register")
 
     db.execute("UPDATE users SET verified=1 WHERE email=:email", email=token['email'])
+    flash("You have been successfully verified.")
 
     # Log user in
     user = db.execute(
         "SELECT * FROM users WHERE email = :email", email=token['email'])[0]
-    perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
+    perms = db.execute("SELECT perm_id FROM user_perms WHERE user_id=?", user["id"])
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    write_file("test.txt", str(session)+'\n'+str(user))
     os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok = True)
     open('metadata/users/' + str(session["user_id"]) + '/profile.md', 'w').close()
     open('metadata/users/' + str(session["user_id"]) + '/profile.html', 'w').close()

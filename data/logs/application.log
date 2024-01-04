@@ -8781,3 +8781,303 @@ FileNotFoundError: [Errno 2] No such file or directory: 'metadata/problems/amc1-
 2024-01-04 02:24:21,853 WARNING root MainThread : Settings validation: Email credentials invalid.
 2024-01-04 02:24:21,853 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
 2024-01-04 02:24:21,854 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:32:02,114] User #1 (admin) updated problem amc1-p02
+2024-01-04 02:35:03,632 INFO CTFOJ MainThread : Incorrect login attempt from IP 216.165.211.100
+2024-01-04 02:35:15,997 INFO CTFOJ MainThread : Incorrect login attempt from IP 216.165.211.100
+[TOPSOJ] [auth] [INFO] [2024-01-04 02:35:47,222] User #314 ([TEAM]-BCC) logged in on IP 216.165.211.100
+[TOPSOJ] [contest] [INFO] [2024-01-04 02:39:11,079] User #1 (admin) edited problem s6p3 in contest christmas1_guts
+[TOPSOJ] [contest] [INFO] [2024-01-04 02:39:45,544] User #1 (admin) edited problem s7p1 in contest christmas1_guts
+[TOPSOJ] [auth] [INFO] [2024-01-04 02:45:44,061] User #228 (Salamander) logged in on IP 99.228.18.254
+2024-01-04 02:45:45,719 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-04 02:49:51,087] User #230 (SamuelLan) logged in on IP 76.69.7.152
+[TOPSOJ] [auth] [INFO] [2024-01-04 02:56:52,704] User #228 (Salamander) logged in on IP 99.228.18.254
+[TOPSOJ] [auth] [INFO] [2024-01-04 03:02:39,388] User #230 (SamuelLan) logged in on IP 76.69.7.152
+2024-01-04 03:11:16,500 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.69.7.152
+[TOPSOJ] [auth] [INFO] [2024-01-04 03:11:24,998] User #230 (SamuelLan) logged in on IP 76.69.7.152
+[TOPSOJ] [auth] [INFO] [2024-01-04 03:22:18,349] User #230 (SamuelLan) logged in on IP 76.69.7.152
+[TOPSOJ] [auth] [INFO] [2024-01-04 03:22:33,110] User #230 (SamuelLan) logged in on IP 76.69.7.152
+[TOPSOJ] [auth] [INFO] [2024-01-04 03:24:04,149] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+2024-01-04 03:39:36,740 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/set_bonus [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 331, in contest_problem
+    set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+2024-01-04 03:39:38,844 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/set_bonus [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 331, in contest_problem
+    set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+2024-01-04 03:39:40,239 ERROR application MainThread : Exception on /contest/christmas1_guts/problem/set_bonus [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 331, in contest_problem
+    set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+2024-01-04 03:46:42,750 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.88.221.23
+2024-01-04 03:47:51,731 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.88.221.23
+2024-01-04 03:48:00,174 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.88.221.23
+[TOPSOJ] [auth] [INFO] [2024-01-04 03:48:23,547] User #106 (yunz_qiao) initiated a password reset from IP 174.88.221.23
+2024-01-04 03:48:23,550 ERROR application MainThread : Exception on /forgotpassword [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 552, in forgotpassword
+    send_email('TopsOJ Password Reset',
+  File "/root/TopsOJ/src/helpers.py", line 193, in send_email
+    mail.send(message)
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 491, in send
+    with self.connect() as connection:
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 144, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 158, in configure_host
+    host = smtplib.SMTP(self.mail.server, self.mail.port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 827, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+[TOPSOJ] [auth] [INFO] [2024-01-04 04:06:18,238] User #1 (admin) logged in on IP 99.228.220.108
+2024-01-04 04:06:21,472 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2024-01-04 04:06:27,046] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:06:53,569] User #43 hidden from contest christmas1_team by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:06:55,125] User #14 hidden from contest christmas1_team by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:06:57,170] User #21 hidden from contest christmas1_team by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:07:14,998] User #51 hidden from contest christmas1_individual by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:07:17,475] User #1 hidden from contest christmas1_individual by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:07:19,343] User #2 hidden from contest christmas1_individual by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:07:20,821] User #4 hidden from contest christmas1_individual by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:07:22,442] User #14 hidden from contest christmas1_individual by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:07:24,102] User #21 hidden from contest christmas1_individual by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 04:07:27,335] User #43 hidden from contest christmas1_individual by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-04 04:11:10,098] User #26 (rod22) logged in on IP 142.113.138.71
+2024-01-04 05:14:18,508 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-04 05:14:27,175] User #284 (C_Wang) logged in on IP 99.228.71.43
+[TOPSOJ] [auth] [INFO] [2024-01-04 05:18:19,647] User #284 (C_Wang) logged in on IP 99.228.71.43
+[TOPSOJ] [auth] [INFO] [2024-01-04 05:40:20,626] User #251 (get-isekaid-by-truck-kun) logged in on IP 45.74.71.112
+2024-01-04 07:01:24,173 INFO CTFOJ MainThread : Incorrect login attempt from IP 47.151.249.249
+[TOPSOJ] [auth] [INFO] [2024-01-04 07:01:35,963] User #265 (sml1809) logged in on IP 47.151.249.249
+[TOPSOJ] [auth] [INFO] [2024-01-04 10:57:34,903] User #222 (Snowfall) logged in on IP 99.228.153.243
+[TOPSOJ] [profile] [INFO] [2024-01-04 11:16:18,851] User #222 (Snowfall) updated their profile.
+[TOPSOJ] [auth] [INFO] [2024-01-04 11:16:23,664] User #320 ([TEAM]-Ryanstaal) logged in on IP 80.60.187.132
+[TOPSOJ] [auth] [INFO] [2024-01-04 11:17:45,670] User #285 (RyanStaal) logged in on IP 80.60.187.132
+2024-01-04 11:19:18,835 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.228.153.243
+[TOPSOJ] [auth] [INFO] [2024-01-04 11:19:50,558] User #326 ([TEAM]-2_good) logged in on IP 99.228.153.243
+2024-01-04 11:19:57,663 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 197, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/326/profile.md'
+[TOPSOJ] [profile] [INFO] [2024-01-04 11:49:09,086] User #222 (Snowfall) updated their profile.
+2024-01-04 11:52:50,424 ERROR application MainThread : Exception on /api/profile [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 66, in profiledata
+    profile_md = read_file(f"metadata/users/{uid}/profile.md")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 197, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/users/326/profile.md'
+[TOPSOJ] [auth] [INFO] [2024-01-04 12:16:24,634] User #285 (RyanStaal) logged in on IP 80.60.187.132
+[TOPSOJ] [auth] [INFO] [2024-01-04 12:51:31,173] User #73 (bowloffruit) logged in on IP 108.168.46.207
+[2024-01-04 12:53:35 +0000] [9310] [INFO] Handling signal: term
+[2024-01-04 12:53:35 +0000] [9315] [INFO] Worker exiting (pid: 9315)
+[2024-01-04 12:53:35 +0000] [9314] [INFO] Worker exiting (pid: 9314)
+[2024-01-04 12:53:35 +0000] [9316] [INFO] Worker exiting (pid: 9316)
+[2024-01-04 12:53:38 +0000] [9310] [INFO] Shutting down: Master
+[2024-01-04 12:53:38 +0000] [17394] [INFO] Starting gunicorn 21.2.0
+[2024-01-04 12:53:38 +0000] [17394] [INFO] Listening at: unix:/topsoj.sock (17394)
+[2024-01-04 12:53:38 +0000] [17394] [INFO] Using worker: sync
+[2024-01-04 12:53:38 +0000] [17396] [INFO] Booting worker with pid: 17396
+[2024-01-04 12:53:38 +0000] [17397] [INFO] Booting worker with pid: 17397
+[2024-01-04 12:53:38 +0000] [17398] [INFO] Booting worker with pid: 17398
+2024-01-04 12:53:43,285 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 12:53:43,287 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 12:53:43,287 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 12:53:43,286 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 12:53:43,290 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 12:53:43,290 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 12:53:43,309 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 12:53:43,309 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 12:53:43,309 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 12:55:48,005 ERROR application MainThread : Exception on /register [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 355, in register
+    send_email('TopsOJ Account Confirmation',
+  File "/root/TopsOJ/src/helpers.py", line 193, in send_email
+    mail.send(message)
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 491, in send
+    with self.connect() as connection:
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 144, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 158, in configure_host
+    host = smtplib.SMTP(self.mail.server, self.mail.port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 827, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2024-01-04 13:05:10,800 ERROR application MainThread : Exception on /register [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 355, in register
+    send_email('TopsOJ Account Confirmation',
+  File "/root/TopsOJ/src/helpers.py", line 193, in send_email
+    mail.send(message)
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 491, in send
+    with self.connect() as connection:
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 144, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask_mail.py", line 158, in configure_host
+    host = smtplib.SMTP(self.mail.server, self.mail.port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 827, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
