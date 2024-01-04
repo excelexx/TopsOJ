@@ -53,13 +53,14 @@
                 {% if scoreboard %}
                     <a class="dropdown-item" href="{{ request.path }}/scoreboard">View Scoreboard</a>
                 {% endif %}
-                {% if check_perm(["PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
+                {% if check_perm(["CONTENT_MANAGER"]) %}
                     <div class="dropdown-divider" style="margin-bottom: 10px;"></div>
                     <a class="dropdown-item" href="{{ request.path }}/addproblem">Add Problem</a>
+                    <a class="dropdown-item" href="{{ request.path }}/exportall">Export All</a>
                     <a class="dropdown-item" href="{{ request.path }}/drafts">View Draft Problems</a>
-                {% endif %}
-                {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                    <a class="dropdown-item" href="{{ request.path }}/notify">Notify Participants</a>
+                    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                        <a class="dropdown-item" href="{{ request.path }}/notify">Notify Participants</a>
+                    {% endif %}
                 {% endif %}
 	    </ul>
         </div>

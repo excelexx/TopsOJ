@@ -1,0 +1,1 @@
+Points $A,B,C,D$ lie on a circle with $AB = 12$, $BC = 8$, $CD = 6$, and $AD = 16$. The area of $ABCD$ can be written as $m\sqrt{n}$, where $m$ and $n$ are positive integers, and $n$ is not divisible by the square of any prime number. Find $m+n$.

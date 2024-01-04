@@ -898,6 +898,10 @@ def export_contest_problem(contest_id, problem_id):
                 f'metadata/problems/{new_id}/description.md')
     shutil.copy(f'metadata/contests/{contest_id}/{problem_id}/hints.md',
                 f'metadata/problems/{new_id}/hints.md')
+    shutil.copy(f'metadata/contests/{contest_id}/{problem_id}/description.html',
+                f'metadata/problems/{new_id}/description.html')
+    shutil.copy(f'metadata/contests/{contest_id}/{problem_id}/hints.html',
+                f'metadata/problems/{new_id}/hints.html')
     open(f'metadata/problems/{new_id}/editorial.md', 'w').close()
 
     logger.info((f"User #{session['user_id']} ({session['username']}) exported problem "

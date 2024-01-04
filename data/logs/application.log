@@ -8690,3 +8690,94 @@ socket.gaierror: [Errno -3] Temporary failure in name resolution
 [TOPSOJ] [auth] [INFO] [2024-01-04 01:38:35,876] Permissions changed for user #16 (qgek). Granted ['ADMIN'].  Performed by user #1 (admin)
 [TOPSOJ] [misc] [INFO] [2024-01-04 01:53:52,156] Enabled maintenance mode by user #1 (admin)
 [TOPSOJ] [misc] [INFO] [2024-01-04 01:53:59,518] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-04 02:03:25,574] User #43 hidden from contest christmas1_guts by user #1 (admin)
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:06:00,076] User #1 (admin) exported problem p01 from contest amc1 to amc1-p01
+2024-01-04 02:06:00,325 ERROR application MainThread : Exception on /api/problem [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 99, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/api.py", line 41, in problem
+    hints_html = read_file(f"metadata/problems/{problem_id}/hints.html")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 197, in read_file
+    with open(filename, 'r') as file:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'metadata/problems/amc1-p01/hints.html'
+[2024-01-04 02:07:32 +0000] [3126] [INFO] Worker exiting (pid: 3126)
+[2024-01-04 02:07:32 +0000] [3124] [INFO] Worker exiting (pid: 3124)
+[2024-01-04 02:07:32 +0000] [3130] [INFO] Worker exiting (pid: 3130)
+[2024-01-04 02:07:32 +0000] [3117] [INFO] Handling signal: term
+[2024-01-04 02:07:32 +0000] [3117] [ERROR] Worker (pid:3126) was sent SIGTERM!
+[2024-01-04 02:07:32 +0000] [3117] [ERROR] Worker (pid:3130) was sent SIGTERM!
+[2024-01-04 02:07:32 +0000] [3117] [ERROR] Worker (pid:3124) was sent SIGTERM!
+[2024-01-04 02:07:32 +0000] [3117] [INFO] Shutting down: Master
+[2024-01-04 02:07:32 +0000] [7331] [INFO] Starting gunicorn 21.2.0
+[2024-01-04 02:07:32 +0000] [7331] [INFO] Listening at: unix:/topsoj.sock (7331)
+[2024-01-04 02:07:32 +0000] [7331] [INFO] Using worker: sync
+[2024-01-04 02:07:32 +0000] [7335] [INFO] Booting worker with pid: 7335
+[2024-01-04 02:07:32 +0000] [7336] [INFO] Booting worker with pid: 7336
+[2024-01-04 02:07:33 +0000] [7340] [INFO] Booting worker with pid: 7340
+2024-01-04 02:07:35,892 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 02:07:35,893 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 02:07:35,895 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 02:07:35,905 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 02:07:35,906 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 02:07:35,906 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 02:07:35,911 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 02:07:35,912 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 02:07:35,912 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:07:36,033] User #1 (admin) deleted problem amc1-p01
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:07:45,277] User #1 (admin) exported problem p01 from contest amc1 to amc1-p01
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:08:26,392] User #1 (admin) exported problem p02 from contest amc1 to amc1-p02
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:08:34,115] User #1 (admin) exported problem p03 from contest amc1 to amc1-p03
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:08:41,360] User #1 (admin) exported problem p04 from contest amc1 to amc1-p04
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:08:56,264] User #1 (admin) exported problem p05 from contest amc1 to amc1-p05
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:09:05,826] User #1 (admin) exported problem p06 from contest amc1 to amc1-p06
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:09:15,862] User #1 (admin) exported problem p07 from contest amc1 to amc1-p07
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:09:28,250] User #1 (admin) exported problem p08 from contest amc1 to amc1-p08
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:09:36,076] User #1 (admin) exported problem p09 from contest amc1 to amc1-p09
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:09:43,231] User #1 (admin) exported problem p10 from contest amc1 to amc1-p10
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:09:51,626] User #1 (admin) exported problem p11 from contest amc1 to amc1-p11
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:09:57,912] User #1 (admin) exported problem p12 from contest amc1 to amc1-p12
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:10:06,773] User #1 (admin) exported problem p13 from contest amc1 to amc1-p13
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:10:11,662] User #1 (admin) exported problem p14 from contest amc1 to amc1-p14
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:10:16,625] User #1 (admin) exported problem p15 from contest amc1 to amc1-p15
+[TOPSOJ] [problem] [INFO] [2024-01-04 02:11:40,454] User #1 (admin) updated problem amc1-p01
+[TOPSOJ] [misc] [INFO] [2024-01-04 02:13:49,158] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-04 02:14:04,085] Disabled maintenance mode by user #1 (admin)
+[2024-01-04 02:24:18 +0000] [7340] [INFO] Worker exiting (pid: 7340)
+[2024-01-04 02:24:18 +0000] [7335] [INFO] Worker exiting (pid: 7335)
+[2024-01-04 02:24:18 +0000] [7336] [INFO] Worker exiting (pid: 7336)
+[2024-01-04 02:24:18 +0000] [7331] [INFO] Handling signal: term
+[2024-01-04 02:24:19 +0000] [7331] [ERROR] Worker (pid:7336) was sent SIGTERM!
+[2024-01-04 02:24:19 +0000] [7331] [ERROR] Worker (pid:7335) was sent SIGTERM!
+[2024-01-04 02:24:19 +0000] [7331] [ERROR] Worker (pid:7340) was sent SIGTERM!
+[2024-01-04 02:24:19 +0000] [7331] [INFO] Shutting down: Master
+[2024-01-04 02:24:19 +0000] [9310] [INFO] Starting gunicorn 21.2.0
+[2024-01-04 02:24:19 +0000] [9310] [INFO] Listening at: unix:/topsoj.sock (9310)
+[2024-01-04 02:24:19 +0000] [9310] [INFO] Using worker: sync
+[2024-01-04 02:24:19 +0000] [9314] [INFO] Booting worker with pid: 9314
+[2024-01-04 02:24:19 +0000] [9315] [INFO] Booting worker with pid: 9315
+[2024-01-04 02:24:19 +0000] [9316] [INFO] Booting worker with pid: 9316
+2024-01-04 02:24:21,803 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 02:24:21,804 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 02:24:21,804 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 02:24:21,819 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 02:24:21,820 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 02:24:21,820 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-04 02:24:21,853 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-04 02:24:21,853 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-04 02:24:21,854 DEBUG root MainThread : Settings validation: Homepage file exists.

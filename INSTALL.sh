@@ -114,7 +114,9 @@ CREATE TABLE 'problems' (
     'flag' varchar(256) NOT NULL,
     'draft' boolean NOT NULL DEFAULT(0),
     'flag_hint' varchar(256) NOT NULL DEFAULT(''),
-    'instanced' boolean NOT NULL DEFAULT(0)
+    'instanced' boolean NOT NULL DEFAULT(0),
+    'contest_problem' boolean NOT NULL DEFAULT(0),
+    'contest_problem_num' integer NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'problem_solved' (
     'user_id' integer NOT NULL,

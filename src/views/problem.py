@@ -39,15 +39,15 @@ def problem(problem_id):
 
     can_next, can_prev = False, False
     nxt, prev = "", ""
-    valid_contests = ["AMC", "AIME", "Pascal", "Cayley", "Fermat"]
-    if (any(contest.lower() in data[0]['name'] or contest.lower() in data[0]['id'] for contest in valid_contests)):
+    contest_problem = bool(db.execute("SELECT contest_problem AS cp FROM problems WHERE id=:pid", pid=problem_id)[0]['cp'])
+    if (contest_problem):
         p_number = int(data[0]['name'].split()[-1])
         increment = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) + 1).zfill(2), s)
         decrement = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) - 1).zfill(2), s)
         if p_number > 1:
             can_prev = True
             prev = "/problem/"+decrement(data[0]['id'])
-        if p_number < 25:
+        if p_number < int(db.execute("SELECT contest_problem_num AS cpn FROM problems WHERE id=:pid", pid=problem_id)[0]['cpn']):
             can_next = True
             nxt = "/problem/"+increment(data[0]['id'])
 
