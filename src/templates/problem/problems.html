@@ -141,7 +141,7 @@
 </div>
 <script>
     document.querySelectorAll('.category-select').forEach(function(item) {
-        const categoryValue = encodeURIComponent(item.textContent.trim());
+        const categoryValue = item.textContent.trim();
         const url = new URL(document.location.href);
 
         if (url.searchParams.has('category')) {
@@ -158,7 +158,7 @@
             url.searchParams.delete('page')
         }
         
-        item.href = decodeURIComponent(url.toString());
+        item.href = url.toString();
     });
 
     document.querySelector("#zero-solves").addEventListener("click", function () {    
