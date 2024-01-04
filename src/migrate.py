@@ -40,6 +40,14 @@ def write_file(filename, text):
     return
 
 db.execute("BEGIN")
+db.execute("""
+CREATE TABLE IF NOT EXISTS "rate_limit" (
+    'id' integer PRIMARY KEY NOT NULL,
+    'limit_id' string NOT NULL DEFAULT('psubmit'),
+    'user_id' integer NOT NULL,
+    'date' datetime default(datetime('now'))
+);
+""")
 
 """
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):

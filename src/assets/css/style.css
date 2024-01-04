@@ -476,6 +476,38 @@ input:-webkit-autofill:active{
     border-radius: 15px;
 }
 
+table {
+    margin-top: 20px;
+}
+
+button {
+    background-color: #741F22;
+    color: #D8D1BE;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+input {
+    margin-bottom: 10px;
+}
+
+.drill-input {
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 6px;
+}
+
+.drill-input:focus {
+    border-width: 2px;
+    background-color: #fff9c4;
+}
+
+.drill-input:blur {
+    border: 1px solid black;
+    background-color: white;
+}
+
 /****************** ANIMATION **********************************/
 @keyframes gradient {
 	0% {

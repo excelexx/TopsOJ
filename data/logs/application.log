@@ -8688,3 +8688,5 @@ socket.gaierror: [Errno -3] Temporary failure in name resolution
 2024-01-04 01:35:18,652 INFO CTFOJ MainThread : Incorrect login attempt from IP 216.113.32.219
 [TOPSOJ] [auth] [INFO] [2024-01-04 01:35:47,078] User #307 ([TEAM]-mathater) logged in on IP 216.113.32.219
 [TOPSOJ] [auth] [INFO] [2024-01-04 01:38:35,876] Permissions changed for user #16 (qgek). Granted ['ADMIN'].  Performed by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-04 01:53:52,156] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-04 01:53:59,518] Disabled maintenance mode by user #1 (admin)
