@@ -1,1 +1,1 @@
-If $\dfrac{x}{\sqrt{y^2 + z^2}} + \dfrac{y}{\sqrt{x^2 + z^2}} + \dfrac{z}{\sqrt{x^2 + y^2}} > \alpha$ ($x, y, z \in \mathbb{R}$), determine $\alpha_{\max}$ (find the largest possible value of $\alpha$).
+If $\dfrac{x}{\sqrt{y^2 + z^2}} + \dfrac{y}{\sqrt{x^2 + z^2}} + \dfrac{z}{\sqrt{x^2 + y^2}} > \alpha$ ($x, y, z \in \mathbb{R^+}$), determine $\alpha_{\max}$ (find the largest possible value of $\alpha$).

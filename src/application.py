@@ -300,27 +300,10 @@ def register():
     confirmation = request.form.get("confirmation")
     email = request.form.get("email")
 
-    # Ensure username is valid
-    if not username or not verify_text(username):
-        flash('Invalid username', 'danger')
+    code = register_chk(username, password, confirmation, email)
+    if code:
         return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-
-    # Ensure password is not blank
-    if not password or len(password) < 8:
-        flash('Password must be at least 8 characters', 'danger')
-        return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-    if not confirmation or password != confirmation:
-        flash('Passwords do not match', 'danger')
-        return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-
-    # Ensure email is valid
-    if "+" in email:
-        flash('Plus character not allowed in email', 'danger')
-        return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
+                               site_key=app.config['HCAPTCHA_SITE']), code
     email = email.lower()
 
     # Ensure captcha is valid
@@ -331,32 +314,42 @@ def register():
             return render_template("auth/register.html",
                                    site_key=app.config['HCAPTCHA_SITE']), 400
 
-    # Ensure username and email do not already exist
-    rows = db.execute("SELECT * FROM users WHERE username = :username", username=username)
-    if len(rows) > 0:
-        flash('Username already exists', 'danger')
+    # Create entry & check for duplicate
+    try:
+        db.execute(("INSERT INTO users(username, password, email, join_date) "
+                    "VALUES(?, ?, ?, datetime('now'))"),
+                   username, generate_password_hash(password), email)
+    except ValueError:
+        if db.execute("SELECT COUNT(*) AS cnt FROM users WHERE username=?", username)[0]["cnt"] > 0:
+            flash('Username already exists', 'danger')
+        elif db.execute("SELECT COUNT(*) AS cnt FROM users WHERE email=?", email)[0]["cnt"] > 0:
+            flash('Email already exists', 'danger')
         return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 409
+                               site_key=app.config['HCAPTCHA_SITE']), 400
 
-    rows = db.execute("SELECT * FROM users WHERE email = :email", email=email)
-    if len(rows) > 0:
-        flash('Email already exists', 'danger')
-        return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 409
-
-    token = create_jwt({'email': email}, app.config['SECRET_KEY'])
-    text = render_template('email/confirm_account.html',
-                           username=username, token=token)
-
-    db.execute(("INSERT INTO users(username, password, email, join_date) "
-                "VALUES(:username, :password, :email, datetime('now'))"),
-               username=username, password=generate_password_hash(password), email=email)
     if not app.config['TESTING']:
-        send_email('TopsOJ Account Confirmation',
-                   app.config['MAIL_DEFAULT_SENDER'], [email], text)
+        token = create_jwt({'email': email}, app.config['SECRET_KEY'])
+        text = render_template('email/confirm_account.html',
+                               username=username, token=token)
+        # send_email('TopsOJ Account Confirmation',
+        #            app.config['MAIL_DEFAULT_SENDER'], [email], text)
 
-    flash(('An account creation confirmation email has been sent to the email address '
-           'you provided. Be sure to check your spam folder!'), 'success')
+    # flash(('An account creation confirmation email has been sent to the email address '
+    #        'you provided. Be sure to check your spam folder!'), 'success')
+    r = db.execute("UPDATE users SET verified=1 WHERE email=? AND verified=0", email)
+    flash("Thank you for registering! Your account has been successfully added to our database.", 'success')
+    user = db.execute(
+        "SELECT id, username FROM users WHERE email=?", email)[0]
+    perms = db.execute("SELECT perm_id FROM user_perms WHERE user_id=?", user["id"])
+    session["user_id"] = user["id"]
+    session["username"] = user["username"]
+    session["perms"] = set([x["perm_id"] for x in perms])
+    os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok = True)
+    open('metadata/users/' + str(session["user_id"]) + '/profile.md', 'w').close()
+    open('metadata/users/' + str(session["user_id"]) + '/profile.html', 'w').close()
+    write_file("test.txt", f"{session}\n{user}")
+    logger.info((f"User #{session['user_id']} ({session['username']}) has successfully "
+                 f"registered on IP {request.remote_addr}"), extra={"section": "auth"})
     logger.info((f"User {username} ({email}) has initiated a registration request "
                  f"on IP {request.remote_addr}"), extra={"section": "auth"})
     return render_template("auth/register.html", site_key=app.config['HCAPTCHA_SITE'])
@@ -379,20 +372,23 @@ def confirm_register(token):
               "danger")
         return redirect("/register")
 
-    db.execute("UPDATE users SET verified=1 WHERE email=:email", email=token['email'])
+    r = db.execute("UPDATE users SET verified=1 WHERE email=? AND verified=0", token['email'])
+    if r == 0:
+        flash("Email verification link invalid", "danger")
+        return redirect("/register")
     flash("You have been successfully verified.")
-
     # Log user in
     user = db.execute(
-        "SELECT * FROM users WHERE email = :email", email=token['email'])[0]
-    perms = db.execute("SELECT perm_id FROM user_perms WHERE user_id=?", user["id"])
+        "SELECT id, username FROM users WHERE email=?", token['email'])[0]
+    perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
-    write_file("test.txt", str(session)+'\n'+str(user))
+
     os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok = True)
     open('metadata/users/' + str(session["user_id"]) + '/profile.md', 'w').close()
     open('metadata/users/' + str(session["user_id"]) + '/profile.html', 'w').close()
+
 
     logger.info((f"User #{session['user_id']} ({session['username']}) has successfully "
                  f"registered on IP {request.remote_addr}"), extra={"section": "auth"})
@@ -406,7 +402,8 @@ def cancel_register(token):
     except Exception as e:
         sys.stderr.write(str(e))
         token = 0
-    if not token:
+    r = db.execute("DELETE FROM users WHERE verified=0 and email=?", token['email'])
+    if r == 0:
         flash("Email verification link invalid", "danger")
         return redirect("/register")
     db.execute(

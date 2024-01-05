@@ -34,7 +34,7 @@
         </table>
     </div>
     <div style="flex: 1; margin-left: 8px;">
-        <div class="card">
+        <div class="card sticky">
             <h3>Filter Submissions</h3>
             <form>
                 <div class="form-floating">
@@ -56,9 +56,9 @@
                            id="contest_id"
                            name="contest_id"
                            placeholder="Filter by contest ID"
-                           {% if not check_perm(["ADMIN", "SUPERADMIN"]) %} disabled {% endif %}>
+                           {% if not check_perm(["ADMIN", "SUPERADMIN"]) %} disabled style="cursor: not-allowed;" {% endif %}>
                     <label for="contest_id">Contest ID</label>
-                </div>                
+                </div>   
                 <div class="form-floating">
                     <select class="form-control form-select mb-3" id="correct" name="correct">
                         <option value="">All</option>

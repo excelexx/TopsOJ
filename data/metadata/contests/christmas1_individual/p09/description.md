@@ -1,1 +1,3 @@
 A $100\times 100\times 100$ cube $PQRSTUVW$ is made of $1\times1\times1$ non-overlapping cubes. $Z$ is a point on $PS$ such that $PZ = 33$. Through how many of these $1\times1\times1$ cubes does $VZ$ pass?
+
+<img src="https://cdn.discordapp.com/attachments/1189687058042736740/1192541014632714331/image.png?ex=65a9735e&is=6596fe5e&hm=5893d374babbf1583466dacb5ff1aac79c61daa0a013b4fb0d1c92fc328279f6&" width="500px">

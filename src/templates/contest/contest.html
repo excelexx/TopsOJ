@@ -128,11 +128,11 @@
                         {% endif %}
                     </td>
                     <td>
-                        {% if (row['viewable'] == 1 and not ended) or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+                        {% if (row['viewable'] == 1 or row['viewable'] == 2 and not ended) or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                             <a data-toggle="tooltip" title="{{ row['problem_id'] }}" href="{{ request.path }}/problem/{{ row['problem_id'] }}">
                                 {{ row["name"] }}
                             </a>
-                        {% elif row['viewable'] == 2 %}
+                        {% elif row['viewable'] == 4 %}
                             <span data-toggle="tooltip" title="You have completed this set, you may no longer view it." style="cursor: not-allowed;">{{ row["name"] }}</span>
                         {% else %}
                             <span data-toggle="tooltip" title="You have not made all the required submissions to view this problem." style="cursor: not-allowed;">{{ row["name"] }}</span>

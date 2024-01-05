@@ -4,4 +4,4 @@ This leads Geeks to have a $\dfrac{3}{4}$ chance of losing the game. If Geeks is
 
 In addition, Victor has a $\dfrac{1}{16}$ chance of losing the game. (Geeks and Victor are playing the same game, so if one of them lose, they both lose. In addition, the only 2 possible results of the game are either a win or a loss).
 
-Let $\dfrac{m}{n}$ denote the probability of Geeks and Victor winning the game where $m$ and $n$ are positive, co-prime, integers. Compute $m + n$.
+Let $\dfrac{m}{n}$ denote the probability of Geeks and Victor winning the game where $\gcd(m, n) = 1$ and $m, n \in \mathbb{Z}^+$. Compute $m + n$.

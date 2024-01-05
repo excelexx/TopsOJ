@@ -274,6 +274,7 @@ def contest_problem(contest_id, problem_id):
             flash('You have not solved the required problems to view this question!', 'danger')
             return redirect(f"/contest/{contest_id}")
 
+
     # Ensure contest started or user is admin
     check = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
     start = datetime.strptime(check[0]["start"], "%Y-%m-%d %H:%M:%S")
@@ -324,7 +325,7 @@ def contest_problem(contest_id, problem_id):
             can_next = False
             can_prev = False
             nxt_set = "s1p1"
-        else:
+        elif problem_id != "set_bonus":
             problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
             categories = db.execute("SELECT category FROM contest_problems WHERE category LIKE 'Set%'")
             total_sets = max(int(val['category'].split(' ')[-1]) for val in categories)
