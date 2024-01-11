@@ -901,7 +901,8 @@ def create_problem():
     category = request.form.get("category")
     ans = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
-    taglist = json.loads(request.form.getlist("taglist[]")[0])
+    taglist = request.form.getlist("taglist[]")
+    taglist = json.loads(taglist[0]) if taglist else []
     flag_hint = request.form.get("flag_hint")
     if not flag_hint:
         flag_hint = ""
@@ -1014,26 +1015,27 @@ def userinfo(username):
 
     points_gradient, solved_gradient = "", ""
     if rank_by_points == 1:
-        points_gradient = "linear-gradient(90deg, rgba(0,176,255,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_points == 2:
-        points_gradient = "linear-gradient(90deg, rgba(80,200,120,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_points == 3:
         points_gradient = "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_points == 4:
+    elif rank_by_points == 2:
         points_gradient = "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_points == 5:
+    elif rank_by_points == 3:
         points_gradient = "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_points == 4:
+        points_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_points == 5:
+        points_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+
 
     if rank_by_solved == 1:
-        solved_gradient = "linear-gradient(90deg, rgba(0,176,255,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_solved == 2:
-        solved_gradient = "linear-gradient(90deg, rgba(80,200,120,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_solved == 3:
         solved_gradient = "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_solved == 4:
+    elif rank_by_solved == 2:
         solved_gradient = "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_solved == 5:
+    elif rank_by_solved == 3:
         solved_gradient = "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_solved == 4:
+        solved_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+    elif rank_by_solved == 5:
+        solved_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
     
     return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points, rank_by_solved=rank_by_solved, points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved, percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved)
 
@@ -1083,11 +1085,11 @@ def rankings():
         ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
          "start <= datetime('now') ORDER BY end DESC")))
     if int(page) <= 1 and not query:
-        user_info[0]["image"] = "../assets/images/diamond.png"
-        user_info[1]["image"] = "../assets/images/emerald.png"
-        user_info[2]["image"] = "../assets/images/gold.png"
-        user_info[3]["image"] = "../assets/images/silver.png"
-        user_info[4]["image"] = "../assets/images/bronze.png"
+        user_info[0]["image"] = "../assets/images/gold.png"
+        user_info[1]["image"] = "../assets/images/silver.png"
+        user_info[2]["image"] = "../assets/images/bronze.png"
+        user_info[3]["image"] = "../assets/images/star.png"
+        user_info[4]["image"] = "../assets/images/star.png"
         user_info[0]["title"] = "This user is first place."
         user_info[1]["title"] = "This user is second place."
         user_info[2]["title"] = "This user is third place."

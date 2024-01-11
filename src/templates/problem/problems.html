@@ -90,7 +90,7 @@
     </div>
     <div style="flex: 1; margin-left: 1.5%; height: auto;">
         <div class="card sticky">
-            <h3 style="font-weight: bold; color: #741F22;">Search Problems</h3>
+            <p style="font-weight: bold; font-size: 30px;">Search Problems</h3>
             <div class="dropdown" id="category-selector" style="margin-bottom: 8px;">
                 <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown" style="width: 100%; border: 1px solid #741F22; color: #741F22; background-color: transparent; padding: 4px; position: relative;"><b>Category</b><span class="caret"></span></button>
                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu" style="max-height: 250px; overflow-y: scroll; position: absolute; margin-left: 20px;">
@@ -110,12 +110,12 @@
                     <input class="form-control mb-3" type="text" id="search-by-title" placeholder="Filter By Problem Name"{% if title %} value="{{ title }}"{% endif %}>
                     <label for="search-by-title">Title / ID</label>
                     <div class="input-group-append">
-                        <button class="btn btn-outline-success" id="filter-problem-name" type="button" style="padding: 10px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Filter</button>
+                        <button class="btn btn-outline-info" id="filter-problem-name" type="button" style="margin-top: 0px; padding: 10px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Filter</button>
                     </div>
                 </div>
             </div>
             <div id="tag-search" style="margin-bottom: 8px; margin-top: -15px;">
-                <button class="btn btn-outline-success" id="filter-tags" type="button" style="font-size: 20px; cursor: pointer; width: 100%; display: block; margin-bottom: 8px;">Filter by Tags</button>
+                <button class="btn btn-outline-info" id="filter-tags" type="button" style="font-size: 20px; cursor: pointer; width: 100%; display: block; margin-bottom: 8px;">Filter by Tags</button>
                 <div id="tags" style="height: 250px; overflow-y: scroll; border: 1px solid gray; border-radius: 5px; padding: 2px;">
                     <ul id="taglist" class="list-group">
                         {% for tag in tags %}

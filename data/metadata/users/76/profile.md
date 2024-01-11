@@ -2,7 +2,9 @@
 
   
 **Personal Bests:**  
-  
+
+OMC: 48
+OIME: 65
 Gauss: 150  
 Pascal: 144  
 CIMC: 55  

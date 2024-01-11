@@ -160,7 +160,81 @@
     filter: drop-shadow(6px 6px 4px #444444);
 }
 
+.gym-card-practice {
+    background-color: white;
+    border: 20px solid transparent;
+    border-image: linear-gradient(to right, white, lightblue, white);
+    padding: 10px;
+    border-image-slice: 1;
+    border-radius: 10px;
+}
+
+.gym-card-potd {
+    background-color: white;
+    border: 20px solid transparent;
+    border-image: linear-gradient(to right, white, pink, white);
+    padding: 10px;
+    border-image-slice: 1;
+    border-radius: 10px;
+}
+
+.gym-card-mentalmath {
+    background-color: white;
+    border: 20px solid transparent;
+    border-image: linear-gradient(to right, white, red, white);
+    padding: 10px;
+    border-image-slice: 1;
+    border-radius: 10px;
+}
+
+.gym-card-blitz {
+    background-color: white;
+    border: 20px solid transparent;
+    border-image: linear-gradient(to right, white, yellow, white);
+    padding: 10px;
+    border-image-slice: 1;
+    border-radius: 10px;
+}
+
+.gym-card-sprint {
+    background-color: white;
+    border: 20px solid transparent;
+    border-image: linear-gradient(to right, white, cyan, white);
+    padding: 10px;
+    border-image-slice: 1;
+    border-radius: 10px;
+}
+
+.gym-card-zen {
+    background-color: white;
+    border: 20px solid transparent;
+    border-image: linear-gradient(to right, white, blue, white);
+    padding: 10px;
+    border-image-slice: 1;
+    border-radius: 10px;
+}
+
+.gym-card-mock {
+    background-color: white;
+    border: 20px solid transparent;
+    border-image: linear-gradient(to right, white, green, white);
+    padding: 10px;
+    border-image-slice: 1;
+    border-radius: 10px;
+}
+
+.gym-card-resources {
+    background-color: white;
+    border: 20px solid transparent;
+    border-image: linear-gradient(to right, white, orange, white);
+    padding: 10px;
+    border-image-slice: 1;
+    border-radius: 10px;
+}
+
+
 .user-ban {
+    background-color: #dfa6a7;
     color: red;
 }
 
@@ -670,11 +744,6 @@ input {
     color: #fff;
 }
 
-.dark .card {
-    border: 1px solid rgba(255, 255, 255, .125);
-    background-color: #2f2f2f;
-}
-
 .dark .form-control, .dark .form-control:focus, .dark tr {
     background-color: #2f2f2f;
     color: #fff;
@@ -689,7 +758,8 @@ input {
 }
 
 .dark .page-item.active .page-link {
-    background-color: #0d6efd!important;
+    background-color: #741F22!important;
+    border: 1px solid white!important;
 }
 
 .dark-toggle:checked {
@@ -751,8 +821,29 @@ input {
     background-color: #0D6EFD;
 }
 
+.dark .nav-link {
+    color: rgba(255, 255, 255, 0.55)!important;
+}
+
+.dark a {
+    color: #9aedff!important;
+}
+
+.dark p {
+    color: white!important;
+}
+
+.dark h2 {
+    color: white!important;
+}
+
 .dark .dropdown-item {
-    color: #92BEFE!important;}
+    color: #92BEFE!important;
+}
+
+.dark .dropdown-menu {
+    background-color: #662625!important;
+}
 
 .dark .dropdown-item:hover {
     color: white!important;
@@ -774,6 +865,112 @@ input {
     color: white!important;
 }
 
+.dark input:focus + label {
+    color: black!important;
+}
+
+.dark b {
+    color: white!important;
+}
+
+.dark hr {
+    color: white!important;
+}
+
+.dark h2 {
+    color: white!important;
+}
+
+.dark .btn-primary {
+    background-color: #741F22!important;
+}
+
+.dark label {
+    color: white!important;
+}
+
+.dark .katex {
+    color: white!important;
+}
+
+.dark option {
+    color: rgba(255, 255, 255, 0.55)!important;
+}
+
+.dark li {
+    color: white!important;
+}
+
+.dark td {
+    background-color: #303030!important;
+    color: white!important;
+}
+
+.dark .card {
+    background-color: #2f2f2f!important;
+}
+
 .dark .container {
     background: rgb(65, 65, 65);
 }
+
+.dark h3 {
+    color: white!important;
+}
+
+.dark .svg-brand {
+    filter: invert(100%) sepia(0%) saturate(1%) hue-rotate(108deg) brightness(101%) contrast(104%);
+}
+
+.dark .gym-card-practice {
+    background-color: #414141!important;
+    border-image-slice: 1!important;
+    border-image: linear-gradient(to right, #414141, lightblue, #414141);
+}
+
+.dark .gym-card-potd {
+    background-color: #414141!important;
+    border-image-slice: 1!important;
+    border-image: linear-gradient(to right, #414141, pink, #414141);
+}
+
+.dark .gym-card-mentalmath {
+    background-color: #414141!important;
+    border-image-slice: 1!important;
+    border-image: linear-gradient(to right, #414141, red, #414141);
+}
+
+.dark .gym-card-blitz {
+    background-color: #414141!important;
+    border-image-slice: 1!important;
+    border-image: linear-gradient(to right, #414141, yellow, #414141);
+}
+
+.dark .gym-card-sprint {
+    background-color: #414141!important;
+    border-image-slice: 1!important;
+    border-image: linear-gradient(to right, #414141, cyan, #414141);
+}
+
+.dark .gym-card-zen {
+    background-color: #414141!important;
+    border-image-slice: 1!important;
+    border-image: linear-gradient(to right, #414141, blue, #414141);
+}
+
+.dark .gym-card-mock {
+    background-color: #414141!important;
+    border-image-slice: 1!important;
+    border-image: linear-gradient(to right, #414141, green, #414141);
+}
+
+.dark .gym-card-resources {
+    background-color: #414141!important;
+    border-image-slice: 1!important;
+    border-image: linear-gradient(to right, #414141, orange, #414141);
+}
+
+.dark .tag-list-item {
+    background-color: #676767;
+}
+

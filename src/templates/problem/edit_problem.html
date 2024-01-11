@@ -85,14 +85,12 @@
         <div class="input-group mb-3">
             <input id="userinput" type="text" class="form-control" placeholder="Add a tag..." aria-label="Add a tag" aria-describedby="basic-addon2">
             <div class="input-group-append">
-                <button class="btn btn-outline-info" id="enter" type="button">Add</button>
+                <button class="btn btn-outline-info" id="enter" type="button" style="margin-top: 0px;">Add</button>
             </div>
         </div>
         <ul id="taglist" class="list-group">
             {% for tag in tags %}
-                <li class="list-group-item d-flex justify-content-between align-items-center" id="tag-{{ loop.index }}"
-                    onmouseover="this.style.backgroundColor='#f8f9fa'"
-      	            onmouseout="this.style.backgroundColor='transparent'">
+                <li class="list-group-item d-flex justify-content-between align-items-center tag-list-item" id="tag-{{ loop.index }}">
                     {{ tag }}
                     <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand" id="tag-{{ loop.index }}-del">
                 </li>
@@ -241,7 +239,7 @@
 
         if (!tagExists && userInput !== "") {
             var li = document.createElement("li");
-            li.className = 'list-group-item d-flex justify-content-between align-items-center';
+            li.className = 'list-group-item d-flex justify-content-between align-items-center tag-list-item';
             li.textContent = userInput;
             var del_btn = document.createElement("img");
             del_btn.src = "../../assets/images/trash.svg";

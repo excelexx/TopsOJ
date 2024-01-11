@@ -1,3 +1,1 @@
-Munch is playing with an infinite amount of gold coins (he is very rich). He starts with $2$ gold coins on step $1$, in each following step, he adds some amount of coins to his pile, as shown in the diagram below. Find the number of coins Munch has on step $100$.
-
-<img src="https://cdn.discordapp.com/attachments/1190393955314045008/1190394125137231912/2.1.png?ex=65a1a3eb&is=658f2eeb&hm=77d9a5874039899dc56c4b3b082ce201dd5e7f17248bfd1f4c2eb77e5a71e21d&">
+Munch is playing with an infinite amount of gold coins (he is very rich). He starts with $2$ gold coins on step $1$, in each following step $n$, he adds $n+1$ coins to his pile. Find the number of coins Munch has on step $100$.

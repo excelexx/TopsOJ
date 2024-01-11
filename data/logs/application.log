@@ -21668,3 +21668,659 @@ socket.gaierror: [Errno -3] Temporary failure in name resolution
 [TOPSOJ] [contest] [INFO] [2024-01-05 00:33:49,967] User #1 (admin) updated contest christmas1_tiebreaker
 [TOPSOJ] [auth] [INFO] [2024-01-05 00:33:55,573] User #2 (fireheartjerry) logged in on IP 99.228.220.108
 [TOPSOJ] [auth] [INFO] [2024-01-05 00:38:13,849] User #45 (XTL) logged in on IP 99.225.156.157
+[2024-01-05 00:57:34 +0000] [8442] [CRITICAL] WORKER TIMEOUT (pid:8444)
+[2024-01-05 00:57:39 +0000] [8442] [ERROR] Worker (pid:8444) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 00:57:39 +0000] [13190] [INFO] Booting worker with pid: 13190
+2024-01-05 00:57:43,598 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 00:57:43,610 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 00:57:43,616 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 01:11:35 +0000] [485] [INFO] Starting gunicorn 21.2.0
+[2024-01-05 01:11:35 +0000] [485] [INFO] Listening at: unix:/topsoj.sock (485)
+[2024-01-05 01:11:35 +0000] [485] [INFO] Using worker: sync
+[2024-01-05 01:11:35 +0000] [636] [INFO] Booting worker with pid: 636
+[2024-01-05 01:11:35 +0000] [637] [INFO] Booting worker with pid: 637
+[2024-01-05 01:11:35 +0000] [639] [INFO] Booting worker with pid: 639
+2024-01-05 01:11:49,783 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 01:11:49,786 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 01:11:49,787 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 01:11:49,828 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 01:11:49,828 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 01:11:49,829 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 01:11:49,830 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 01:11:49,831 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 01:11:49,831 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-05 01:26:11,942] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-05 01:46:05,712] User #230 (SamuelLan) logged in on IP 76.69.7.152
+[TOPSOJ] [auth] [INFO] [2024-01-05 01:52:57,042] User #21 (excelex) logged in on IP 70.55.40.128
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:02:19,457] User #301 ([TEAM]-a)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:02:30,413] User #302 ([TEAM]-Coefficient)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:02:35,944] User #303 ([TEAM]-amongus)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:09,660] User #304 ([TEAM]-Bitmath)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:13,636] User #305 ([TEAM]-Bruce's_Failed_Experiments)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:17,763] User #306 ([TEAM]-Elementary_School_Affiliated_to_Renmin_University_of_China)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:21,868] User #307 ([TEAM]-mathater)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:27,252] User #308 ([TEAM]-AndySuberman)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:32,033] User #309 ([TEAM]-mathers)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:37,619] User #310 ([TEAM]-Fair_And^2)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:42,318] User #311 ([TEAM]-christmaskitty12345)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:48,856] User #312 ([TEAM]-SkibidiSquare)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:53,807] User #313 ([TEAM]-3HonorsAndIan)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:03:59,395] User #314 ([TEAM]-BCC)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:04:04,424] User #315 ([TEAM]-NoCounters)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:04:10,077] User #316 ([TEAM]-Eagles)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:04:15,287] User #319 ([TEAM]-BBC)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:04:20,466] User #320 ([TEAM]-Ryanstaal)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:04:26,385] User #326 ([TEAM]-2_good)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:06:16,159] User #289 (DesiSpy) logged in on IP 74.199.42.37
+[TOPSOJ] [profile] [INFO] [2024-01-05 02:06:39,340] User #326 ([TEAM]-2_good) updated their profile.
+2024-01-05 02:10:29,938 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:10:32,213] User #289 (DesiSpy) logged in on IP 74.199.42.37
+2024-01-05 02:10:39,944 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.199.42.37
+2024-01-05 02:10:43,324 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.199.42.37
+2024-01-05 02:10:43,644 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:10:47,392] User #289 (DesiSpy) logged in on IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-05 02:15:24,405] User #104 (pav) logged in on IP 142.181.137.20
+[2024-01-05 02:25:09 +0000] [485] [CRITICAL] WORKER TIMEOUT (pid:636)
+[2024-01-05 02:25:27 +0000] [485] [CRITICAL] WORKER TIMEOUT (pid:637)
+[2024-01-05 02:25:38 +0000] [485] [CRITICAL] WORKER TIMEOUT (pid:639)
+[2024-01-05 02:25:51 +0000] [485] [ERROR] Worker (pid:636) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 02:25:51 +0000] [485] [ERROR] Worker (pid:637) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 02:25:51 +0000] [485] [ERROR] Worker (pid:639) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 02:25:51 +0000] [2587] [INFO] Booting worker with pid: 2587
+[2024-01-05 02:25:51 +0000] [2590] [INFO] Booting worker with pid: 2590
+[2024-01-05 02:25:51 +0000] [2591] [INFO] Booting worker with pid: 2591
+2024-01-05 02:26:03,171 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 02:26:03,171 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 02:26:03,193 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 02:26:03,198 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 02:26:03,208 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 02:26:03,215 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 02:26:12 +0000] [485] [INFO] Handling signal: term
+[2024-01-05 02:26:13 +0000] [2591] [INFO] Worker exiting (pid: 2591)
+[2024-01-05 02:26:13 +0000] [2590] [INFO] Worker exiting (pid: 2590)
+2024-01-05 02:26:17,847 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 02:26:17,847 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 02:26:17,848 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 02:26:17 +0000] [2587] [INFO] Worker exiting (pid: 2587)
+[2024-01-05 02:26:18 +0000] [485] [INFO] Shutting down: Master
+[2024-01-05 02:26:52 +0000] [493] [INFO] Starting gunicorn 21.2.0
+[2024-01-05 02:26:52 +0000] [493] [INFO] Listening at: unix:/topsoj.sock (493)
+[2024-01-05 02:26:52 +0000] [493] [INFO] Using worker: sync
+[2024-01-05 02:26:52 +0000] [578] [INFO] Booting worker with pid: 578
+[2024-01-05 02:26:52 +0000] [579] [INFO] Booting worker with pid: 579
+[2024-01-05 02:26:52 +0000] [580] [INFO] Booting worker with pid: 580
+2024-01-05 02:27:05,775 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 02:27:05,775 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 02:27:05,777 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 02:27:05,779 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 02:27:05,779 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 02:27:05,779 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 02:27:05,784 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 02:27:05,784 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 02:27:05,784 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2024-01-05 02:27:51,962] User #1 (admin) exported problem p01 from contest christmas1_team to christmas1_team-p01
+[TOPSOJ] [problem] [INFO] [2024-01-05 02:28:05,092] User #1 (admin) deleted problem christmas1_team-p01
+[TOPSOJ] [auth] [INFO] [2024-01-05 03:29:14,518] User #20 (Fuzzy) logged in on IP 99.237.58.148
+2024-01-05 03:30:42,869 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-05 06:30:57,370] User #106 (yunz_qiao) logged in on IP 99.250.123.94
+[TOPSOJ] [auth] [INFO] [2024-01-05 06:40:21,832] User #125 (Imama4809) logged in on IP 99.250.249.46
+[TOPSOJ] [auth] [INFO] [2024-01-05 06:41:14,131] User #106 (yunz_qiao) logged in on IP 99.250.123.94
+[TOPSOJ] [auth] [INFO] [2024-01-05 06:41:39,075] User #106 (yunz_qiao) logged in on IP 99.250.123.94
+[TOPSOJ] [auth] [INFO] [2024-01-05 06:42:30,159] User #106 (yunz_qiao) logged in on IP 99.250.123.94
+2024-01-05 07:34:32,298 INFO CTFOJ MainThread : Incorrect login attempt from IP 24.150.42.50
+2024-01-05 07:35:26,869 INFO CTFOJ MainThread : Incorrect login attempt from IP 24.150.42.50
+[TOPSOJ] [auth] [INFO] [2024-01-05 07:36:56,381] User #279 (lhk) logged in on IP 24.150.42.50
+[TOPSOJ] [auth] [INFO] [2024-01-05 14:33:06,575] User #76 (lw202277) logged in on IP 99.228.250.246
+[TOPSOJ] [auth] [INFO] [2024-01-05 14:42:07,343] User #330 (jennygianna) has successfully registered on IP 74.12.28.69
+[TOPSOJ] [auth] [INFO] [2024-01-05 14:42:07,343] User jennygianna (jennygianna@gmail.com) has initiated a registration request on IP 74.12.28.69
+2024-01-05 15:02:56,000 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.199.42.37
+2024-01-05 15:02:58,190 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-05 16:02:37,349] User #40 (herosoulz) logged in on IP 74.15.5.63
+[2024-01-05 16:30:16 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:578)
+[2024-01-05 16:30:24 +0000] [493] [ERROR] Worker (pid:578) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:30:24 +0000] [22999] [INFO] Booting worker with pid: 22999
+2024-01-05 16:30:32,432 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:30:32,471 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:30:32,808 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 16:44:07 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:22999)
+[2024-01-05 16:45:12 +0000] [493] [ERROR] Worker (pid:22999) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:45:12 +0000] [23048] [INFO] Booting worker with pid: 23048
+2024-01-05 16:45:21,314 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:45:21,364 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:45:21,491 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-05 16:46:17,460] User #163 (dnialh) logged in on IP 163.114.132.134
+[2024-01-05 16:47:19 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23048)
+[2024-01-05 16:47:27 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:579)
+[2024-01-05 16:47:37 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:580)
+[2024-01-05 16:47:46 +0000] [493] [ERROR] Worker (pid:23048) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:47:46 +0000] [493] [ERROR] Worker (pid:579) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:47:46 +0000] [493] [ERROR] Worker (pid:580) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:47:46 +0000] [23154] [INFO] Booting worker with pid: 23154
+[2024-01-05 16:47:46 +0000] [23155] [INFO] Booting worker with pid: 23155
+[2024-01-05 16:47:46 +0000] [23156] [INFO] Booting worker with pid: 23156
+2024-01-05 16:47:52,355 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:47:52,355 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:47:52,355 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:47:52,363 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:47:52,364 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:47:52,369 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 16:47:52,369 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 16:47:52,375 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:47:52,443 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 16:49:28 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23154)
+[2024-01-05 16:49:30 +0000] [493] [ERROR] Worker (pid:23154) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:49:30 +0000] [23162] [INFO] Booting worker with pid: 23162
+2024-01-05 16:49:52,529 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:49:52,767 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:49:53,121 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 16:50:01 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23162)
+[2024-01-05 16:50:01 +0000] [23162] [INFO] Worker exiting (pid: 23162)
+[2024-01-05 16:50:02 +0000] [493] [ERROR] Worker (pid:23162) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:50:02 +0000] [23164] [INFO] Booting worker with pid: 23164
+[2024-01-05 16:50:33 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23164)
+[2024-01-05 16:50:33 +0000] [23164] [INFO] Worker exiting (pid: 23164)
+[2024-01-05 16:50:34 +0000] [493] [ERROR] Worker (pid:23164) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:50:34 +0000] [23168] [INFO] Booting worker with pid: 23168
+[2024-01-05 16:51:05 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23168)
+[2024-01-05 16:51:07 +0000] [493] [ERROR] Worker (pid:23168) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:51:07 +0000] [23170] [INFO] Booting worker with pid: 23170
+[2024-01-05 16:51:38 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23170)
+[2024-01-05 16:51:42 +0000] [493] [ERROR] Worker (pid:23170) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:51:42 +0000] [23172] [INFO] Booting worker with pid: 23172
+2024-01-05 16:52:05,001 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:52:05,008 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:52:05,014 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 16:53:46 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23155)
+[2024-01-05 16:53:53 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23156)
+[2024-01-05 16:54:02 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23172)
+[2024-01-05 16:54:14 +0000] [493] [ERROR] Worker (pid:23156) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:54:14 +0000] [493] [ERROR] Worker (pid:23172) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:54:14 +0000] [493] [ERROR] Worker (pid:23155) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 16:54:14 +0000] [23180] [INFO] Booting worker with pid: 23180
+[2024-01-05 16:54:14 +0000] [23181] [INFO] Booting worker with pid: 23181
+[2024-01-05 16:54:14 +0000] [23182] [INFO] Booting worker with pid: 23182
+2024-01-05 16:54:21,038 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:54:21,038 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:54:21,038 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 16:54:21,043 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:54:21,043 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:54:21,049 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 16:54:21,050 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 16:54:21,049 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 16:54:21,056 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 17:17:58 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23181)
+[2024-01-05 17:19:23 +0000] [493] [ERROR] Worker (pid:23181) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:19:24 +0000] [23260] [INFO] Booting worker with pid: 23260
+[2024-01-05 17:19:55 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23260)
+[2024-01-05 17:19:57 +0000] [493] [ERROR] Worker (pid:23260) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:19:57 +0000] [23346] [INFO] Booting worker with pid: 23346
+[2024-01-05 17:20:28 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23346)
+[2024-01-05 17:20:30 +0000] [493] [ERROR] Worker (pid:23346) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:20:30 +0000] [23349] [INFO] Booting worker with pid: 23349
+[2024-01-05 17:21:03 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23349)
+[2024-01-05 17:21:19 +0000] [493] [ERROR] Worker (pid:23349) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:21:19 +0000] [23353] [INFO] Booting worker with pid: 23353
+[2024-01-05 17:21:51 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23353)
+[2024-01-05 17:21:56 +0000] [493] [ERROR] Worker (pid:23353) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:21:56 +0000] [23356] [INFO] Booting worker with pid: 23356
+[2024-01-05 17:22:29 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23356)
+[2024-01-05 17:22:34 +0000] [493] [ERROR] Worker (pid:23356) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:22:35 +0000] [23358] [INFO] Booting worker with pid: 23358
+[2024-01-05 17:23:07 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23358)
+[2024-01-05 17:23:13 +0000] [493] [ERROR] Worker (pid:23358) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:23:13 +0000] [23363] [INFO] Booting worker with pid: 23363
+[2024-01-05 17:23:44 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23363)
+[2024-01-05 17:23:50 +0000] [493] [ERROR] Worker (pid:23363) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:23:50 +0000] [23366] [INFO] Booting worker with pid: 23366
+[2024-01-05 17:24:22 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23366)
+[2024-01-05 17:24:25 +0000] [493] [ERROR] Worker (pid:23366) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:24:25 +0000] [23368] [INFO] Booting worker with pid: 23368
+[2024-01-05 17:24:58 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23368)
+[2024-01-05 17:25:07 +0000] [493] [ERROR] Worker (pid:23368) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:25:07 +0000] [23376] [INFO] Booting worker with pid: 23376
+[2024-01-05 17:25:38 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23376)
+[2024-01-05 17:25:40 +0000] [493] [ERROR] Worker (pid:23376) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:25:40 +0000] [23377] [INFO] Booting worker with pid: 23377
+[2024-01-05 17:26:11 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23377)
+[2024-01-05 17:26:16 +0000] [493] [ERROR] Worker (pid:23377) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:26:16 +0000] [23379] [INFO] Booting worker with pid: 23379
+[2024-01-05 17:26:46 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23379)
+[2024-01-05 17:26:50 +0000] [493] [ERROR] Worker (pid:23379) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:26:50 +0000] [23381] [INFO] Booting worker with pid: 23381
+[2024-01-05 17:27:21 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23381)
+[2024-01-05 17:27:23 +0000] [493] [ERROR] Worker (pid:23381) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:27:23 +0000] [23383] [INFO] Booting worker with pid: 23383
+[2024-01-05 17:27:55 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23383)
+[2024-01-05 17:28:07 +0000] [493] [ERROR] Worker (pid:23383) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:28:07 +0000] [23385] [INFO] Booting worker with pid: 23385
+[2024-01-05 17:28:37 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23385)
+[2024-01-05 17:28:39 +0000] [493] [ERROR] Worker (pid:23385) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:28:39 +0000] [23387] [INFO] Booting worker with pid: 23387
+[2024-01-05 17:29:09 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23387)
+[2024-01-05 17:29:09 +0000] [23387] [INFO] Worker exiting (pid: 23387)
+[2024-01-05 17:29:11 +0000] [493] [ERROR] Worker (pid:23387) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:29:11 +0000] [23390] [INFO] Booting worker with pid: 23390
+[2024-01-05 17:29:42 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23390)
+[2024-01-05 17:29:44 +0000] [493] [ERROR] Worker (pid:23390) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:29:44 +0000] [23392] [INFO] Booting worker with pid: 23392
+[2024-01-05 17:30:46 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23392)
+[2024-01-05 17:32:19 +0000] [493] [ERROR] Worker (pid:23392) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:32:20 +0000] [23400] [INFO] Booting worker with pid: 23400
+[2024-01-05 17:32:50 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23182)
+[2024-01-05 17:32:51 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23400)
+[2024-01-05 17:32:51 +0000] [23182] [INFO] Worker exiting (pid: 23182)
+[2024-01-05 17:32:51 +0000] [23400] [INFO] Worker exiting (pid: 23400)
+[2024-01-05 17:32:52 +0000] [493] [ERROR] Worker (pid:23182) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:32:52 +0000] [493] [ERROR] Worker (pid:23400) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:32:52 +0000] [23404] [INFO] Booting worker with pid: 23404
+[2024-01-05 17:32:52 +0000] [23405] [INFO] Booting worker with pid: 23405
+[2024-01-05 17:33:23 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23404)
+[2024-01-05 17:33:24 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23405)
+[2024-01-05 17:33:26 +0000] [493] [ERROR] Worker (pid:23404) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:33:26 +0000] [493] [ERROR] Worker (pid:23405) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:33:26 +0000] [23408] [INFO] Booting worker with pid: 23408
+[2024-01-05 17:33:26 +0000] [23409] [INFO] Booting worker with pid: 23409
+[2024-01-05 17:33:57 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23409)
+[2024-01-05 17:34:07 +0000] [493] [CRITICAL] WORKER TIMEOUT (pid:23408)
+[2024-01-05 17:34:14 +0000] [493] [ERROR] Worker (pid:23409) was sent SIGKILL! Perhaps out of memory?
+[2024-01-05 17:34:15 +0000] [493] [INFO] Handling signal: term
+[2024-01-05 17:34:15 +0000] [23180] [INFO] Worker exiting (pid: 23180)
+[2024-01-05 17:34:15 +0000] [23413] [INFO] Booting worker with pid: 23413
+[2024-01-05 17:34:15 +0000] [493] [ERROR] Worker (pid:23408) was sent SIGKILL! Perhaps out of memory?
+2024-01-05 17:34:38,069 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 17:34:38,069 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 17:34:38,070 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 17:34:45 +0000] [493] [INFO] Shutting down: Master
+[2024-01-05 17:35:19 +0000] [505] [INFO] Starting gunicorn 21.2.0
+[2024-01-05 17:35:19 +0000] [505] [INFO] Listening at: unix:/topsoj.sock (505)
+[2024-01-05 17:35:19 +0000] [505] [INFO] Using worker: sync
+[2024-01-05 17:35:19 +0000] [596] [INFO] Booting worker with pid: 596
+[2024-01-05 17:35:19 +0000] [599] [INFO] Booting worker with pid: 599
+[2024-01-05 17:35:19 +0000] [603] [INFO] Booting worker with pid: 603
+2024-01-05 17:35:37,252 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 17:35:37,254 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 17:35:37,255 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 17:35:37,261 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 17:35:37,261 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 17:35:37,261 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 17:35:37,266 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 17:35:37,266 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 17:35:37,266 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-05 17:35:54 +0000] [505] [INFO] Handling signal: term
+[2024-01-05 17:35:54 +0000] [599] [INFO] Worker exiting (pid: 599)
+[2024-01-05 17:35:54 +0000] [603] [INFO] Worker exiting (pid: 603)
+[2024-01-05 17:35:54 +0000] [596] [INFO] Worker exiting (pid: 596)
+[2024-01-05 17:35:54 +0000] [505] [ERROR] Worker (pid:603) was sent SIGTERM!
+[2024-01-05 17:35:54 +0000] [505] [ERROR] Worker (pid:599) was sent SIGTERM!
+[2024-01-05 17:35:54 +0000] [505] [INFO] Shutting down: Master
+[2024-01-05 17:35:55 +0000] [773] [INFO] Starting gunicorn 21.2.0
+[2024-01-05 17:35:55 +0000] [773] [INFO] Listening at: unix:/topsoj.sock (773)
+[2024-01-05 17:35:55 +0000] [773] [INFO] Using worker: sync
+[2024-01-05 17:35:55 +0000] [774] [INFO] Booting worker with pid: 774
+[2024-01-05 17:35:55 +0000] [775] [INFO] Booting worker with pid: 775
+[2024-01-05 17:35:55 +0000] [776] [INFO] Booting worker with pid: 776
+2024-01-05 17:35:56,968 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 17:35:56,968 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 17:35:56,969 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 17:35:57,024 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 17:35:57,025 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 17:35:57,025 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 17:35:57,098 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 17:35:57,100 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 17:35:57,104 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 17:50:17,395 ERROR application MainThread : Exception on /problems/create [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 904, in create_problem
+    taglist = json.loads(request.form.getlist("taglist[]")[0])
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+2024-01-05 17:53:10,777 ERROR application MainThread : Exception on /problems/create [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 904, in create_problem
+    taglist = json.loads(request.form.getlist("taglist[]")[0])
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+2024-01-05 18:00:36,482 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-05 18:00:39,512 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-05 18:00:44,165 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-05 18:00:46,909] User #289 (DesiSpy) logged in on IP 74.199.42.37
+[2024-01-05 18:10:03 +0000] [773] [INFO] Handling signal: term
+[2024-01-05 18:10:03 +0000] [774] [INFO] Worker exiting (pid: 774)
+[2024-01-05 18:10:03 +0000] [775] [INFO] Worker exiting (pid: 775)
+[2024-01-05 18:10:03 +0000] [776] [INFO] Worker exiting (pid: 776)
+[2024-01-05 18:10:03 +0000] [773] [ERROR] Worker (pid:774) was sent SIGTERM!
+[2024-01-05 18:10:03 +0000] [773] [INFO] Shutting down: Master
+[2024-01-05 18:10:03 +0000] [1092] [INFO] Starting gunicorn 21.2.0
+[2024-01-05 18:10:03 +0000] [1092] [INFO] Listening at: unix:/topsoj.sock (1092)
+[2024-01-05 18:10:03 +0000] [1092] [INFO] Using worker: sync
+[2024-01-05 18:10:03 +0000] [1094] [INFO] Booting worker with pid: 1094
+[2024-01-05 18:10:03 +0000] [1095] [INFO] Booting worker with pid: 1095
+[2024-01-05 18:10:03 +0000] [1096] [INFO] Booting worker with pid: 1096
+2024-01-05 18:10:05,658 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 18:10:05,661 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 18:10:05,662 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 18:10:05,662 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 18:10:05,664 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 18:10:05,664 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-05 18:10:05,735 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-05 18:10:05,736 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-05 18:10:05,736 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2024-01-05 18:10:07,931] User #1 (admin) created problem test
+[TOPSOJ] [problem] [INFO] [2024-01-05 18:12:24,744] User #1 (admin) updated problem test
+[TOPSOJ] [problem] [INFO] [2024-01-05 18:12:51,834] User #1 (admin) updated problem test
+[TOPSOJ] [problem] [INFO] [2024-01-05 18:27:41,320] User #1 (admin) updated problem test
+2024-01-05 19:36:30,426 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-05 19:36:35,876] User #289 (DesiSpy) logged in on IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-05 19:42:18,548] User #300 (RoboNinja303) logged in on IP 74.12.28.69
+[TOPSOJ] [auth] [INFO] [2024-01-05 19:46:17,134] User #246 (NotPoggo) logged in on IP 142.198.248.229
+2024-01-05 19:47:31,954 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.198.248.229
+2024-01-05 19:48:00,866 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.198.248.229
+[TOPSOJ] [auth] [INFO] [2024-01-05 21:54:27,056] User #225 (_blobheart_) logged in on IP 73.229.69.106
+2024-01-05 21:54:27,293 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-05 23:47:18,107] User #246 (NotPoggo) logged in on IP 142.198.248.229
+[TOPSOJ] [auth] [INFO] [2024-01-05 23:49:47,477] User #246 (NotPoggo) logged in on IP 142.198.248.229
+[TOPSOJ] [auth] [INFO] [2024-01-06 02:54:24,052] User #125 (Imama4809) logged in on IP 99.250.249.46
+[TOPSOJ] [auth] [INFO] [2024-01-06 03:50:57,955] User #104 (pav) logged in on IP 142.181.137.20
+[TOPSOJ] [auth] [INFO] [2024-01-06 14:21:16,689] User #300 (RoboNinja303) logged in on IP 74.12.28.69
+2024-01-06 16:59:27,077 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-06 17:45:30,221 INFO CTFOJ MainThread : Incorrect login attempt from IP 69.17.128.166
+2024-01-06 17:45:35,118 INFO CTFOJ MainThread : Incorrect login attempt from IP 69.17.128.166
+2024-01-06 19:06:08,134 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-06 19:06:09,458 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-06 22:12:15,022] User #149 (lolxdlmao) logged in on IP 70.24.72.73
+[TOPSOJ] [auth] [INFO] [2024-01-06 22:58:05,918] User #55 (hedgehog10243) logged in on IP 162.156.31.139
+[TOPSOJ] [auth] [INFO] [2024-01-06 23:15:52,636] User #118 (Maximilian113) logged in on IP 72.137.159.38
+[TOPSOJ] [auth] [INFO] [2024-01-07 00:00:44,647] User #79 (awesomeming327) logged in on IP 72.222.157.50
+[TOPSOJ] [problem] [INFO] [2024-01-07 04:01:38,275] User #1 (admin) created problem userauthor4
+[TOPSOJ] [auth] [INFO] [2024-01-07 04:03:22,619] User #211 (polarity) logged in on IP 174.89.135.224
+[TOPSOJ] [auth] [INFO] [2024-01-07 04:04:10,186] User #251 (get-isekaid-by-truck-kun) logged in on IP 45.74.71.112
+[TOPSOJ] [auth] [INFO] [2024-01-07 04:07:33,908] User #19 (Munch) logged in on IP 142.126.198.190
+[TOPSOJ] [auth] [INFO] [2024-01-07 04:18:36,925] User #116 (JacobLu) logged in on IP 174.89.168.92
+[TOPSOJ] [auth] [INFO] [2024-01-07 04:41:11,821] User #16 (qgek) logged in on IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2024-01-07 06:18:15,393] User #294 (brayb0t) logged in on IP 67.235.204.91
+[TOPSOJ] [auth] [INFO] [2024-01-07 14:52:17,958] User #112 (Buddhathe18th) logged in on IP 97.108.114.123
+[TOPSOJ] [auth] [INFO] [2024-01-07 15:29:05,973] User #105 (Ivan_Li) logged in on IP 24.57.42.120
+2024-01-07 15:30:40,989 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.80.181.132
+2024-01-07 15:30:46,379 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.80.181.132
+2024-01-07 15:30:51,892 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.80.181.132
+2024-01-07 15:30:57,281 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.80.181.132
+2024-01-07 15:31:09,604 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.80.181.132
+[TOPSOJ] [problem] [INFO] [2024-01-07 16:15:51,779] User #1 (admin) updated problem userauthor4
+[TOPSOJ] [contest] [INFO] [2024-01-07 16:57:40,469] User #1 (admin) edited problem p03 in contest christmas1_team
+[TOPSOJ] [auth] [INFO] [2024-01-07 17:45:08,626] User #112 (Buddhathe18th) logged in on IP 97.108.114.123
+[TOPSOJ] [auth] [INFO] [2024-01-07 18:01:45,800] User #56 (ynot4321) logged in on IP 99.228.108.194
+2024-01-07 18:05:17,214 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-07 20:06:53,380] User #226 (nicholasrweng) logged in on IP 24.6.136.30
+[TOPSOJ] [auth] [INFO] [2024-01-07 20:18:44,508] User #7 (lizzybear) logged in on IP 142.114.218.18
+[TOPSOJ] [auth] [INFO] [2024-01-07 20:53:22,122] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-07 21:20:43,329] User #94 (james) logged in on IP 198.91.163.213
+[TOPSOJ] [auth] [INFO] [2024-01-07 21:26:54,509] User #105 (Ivan_Li) logged in on IP 24.57.42.120
+2024-01-07 21:54:04,682 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-07 21:58:45,917] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-07 23:36:13,535] User #94 (james) logged in on IP 198.91.163.213
+2024-01-08 02:48:07,028 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-08 12:59:10,049] User #43 (pro37_497) logged in on IP 72.143.195.112
+[TOPSOJ] [auth] [INFO] [2024-01-08 13:55:57,468] User #230 (SamuelLan) logged in on IP 99.209.41.22
+[TOPSOJ] [auth] [INFO] [2024-01-08 14:19:45,225] User #21 (excelex) logged in on IP 184.151.190.63
+2024-01-08 15:22:53,774 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.9.209.30
+[TOPSOJ] [auth] [INFO] [2024-01-08 15:23:02,651] User #40 (herosoulz) logged in on IP 76.9.209.30
+[2024-01-08 15:45:17 +0000] [1094] [INFO] Worker exiting (pid: 1094)
+[2024-01-08 15:45:17 +0000] [1095] [INFO] Worker exiting (pid: 1095)
+[2024-01-08 15:45:17 +0000] [1096] [INFO] Worker exiting (pid: 1096)
+[2024-01-08 15:45:18 +0000] [1092] [INFO] Handling signal: term
+[2024-01-08 15:45:18 +0000] [1092] [ERROR] Worker (pid:1094) was sent SIGTERM!
+[2024-01-08 15:45:18 +0000] [1092] [ERROR] Worker (pid:1095) was sent SIGTERM!
+[2024-01-08 15:45:18 +0000] [1092] [ERROR] Worker (pid:1096) was sent SIGTERM!
+[2024-01-08 15:45:18 +0000] [1092] [INFO] Shutting down: Master
+[2024-01-08 15:45:18 +0000] [110952] [INFO] Starting gunicorn 21.2.0
+[2024-01-08 15:45:18 +0000] [110952] [INFO] Listening at: unix:/topsoj.sock (110952)
+[2024-01-08 15:45:18 +0000] [110952] [INFO] Using worker: sync
+[2024-01-08 15:45:18 +0000] [110954] [INFO] Booting worker with pid: 110954
+[2024-01-08 15:45:18 +0000] [110955] [INFO] Booting worker with pid: 110955
+[2024-01-08 15:45:18 +0000] [110956] [INFO] Booting worker with pid: 110956
+2024-01-08 15:45:20,586 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-08 15:45:20,587 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-08 15:45:20,587 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-08 15:45:20,592 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-08 15:45:20,593 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-08 15:45:20,594 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-08 15:45:20,595 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-08 15:45:20,596 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-08 15:45:20,596 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-08 15:56:24 +0000] [110952] [INFO] Handling signal: term
+[2024-01-08 15:56:24 +0000] [110954] [INFO] Worker exiting (pid: 110954)
+[2024-01-08 15:56:24 +0000] [110955] [INFO] Worker exiting (pid: 110955)
+[2024-01-08 15:56:24 +0000] [110956] [INFO] Worker exiting (pid: 110956)
+[2024-01-08 15:56:24 +0000] [110952] [ERROR] Worker (pid:110954) was sent SIGTERM!
+[2024-01-08 15:56:24 +0000] [110952] [INFO] Shutting down: Master
+[2024-01-08 15:56:25 +0000] [111367] [INFO] Starting gunicorn 21.2.0
+[2024-01-08 15:56:25 +0000] [111367] [INFO] Listening at: unix:/topsoj.sock (111367)
+[2024-01-08 15:56:25 +0000] [111367] [INFO] Using worker: sync
+[2024-01-08 15:56:25 +0000] [111370] [INFO] Booting worker with pid: 111370
+[2024-01-08 15:56:25 +0000] [111371] [INFO] Booting worker with pid: 111371
+[2024-01-08 15:56:25 +0000] [111372] [INFO] Booting worker with pid: 111372
+2024-01-08 15:56:27,086 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-08 15:56:27,086 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-08 15:56:27,087 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-08 15:56:27,177 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-08 15:56:27,179 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-08 15:56:27,180 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-08 15:56:27,210 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-08 15:56:27,211 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-08 15:56:27,211 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-08 15:57:11 +0000] [111367] [INFO] Handling signal: term
+[2024-01-08 15:57:11 +0000] [111370] [INFO] Worker exiting (pid: 111370)
+[2024-01-08 15:57:11 +0000] [111371] [INFO] Worker exiting (pid: 111371)
+[2024-01-08 15:57:11 +0000] [111372] [INFO] Worker exiting (pid: 111372)
+[2024-01-08 15:57:11 +0000] [111367] [ERROR] Worker (pid:111370) was sent SIGTERM!
+[2024-01-08 15:57:12 +0000] [111367] [INFO] Shutting down: Master
+[2024-01-08 15:57:12 +0000] [111395] [INFO] Starting gunicorn 21.2.0
+[2024-01-08 15:57:12 +0000] [111395] [INFO] Listening at: unix:/topsoj.sock (111395)
+[2024-01-08 15:57:12 +0000] [111395] [INFO] Using worker: sync
+[2024-01-08 15:57:12 +0000] [111396] [INFO] Booting worker with pid: 111396
+[2024-01-08 15:57:12 +0000] [111397] [INFO] Booting worker with pid: 111397
+[2024-01-08 15:57:12 +0000] [111398] [INFO] Booting worker with pid: 111398
+2024-01-08 15:57:14,435 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-08 15:57:14,440 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-08 15:57:14,441 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-08 15:57:14,477 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-08 15:57:14,480 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-08 15:57:14,480 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-08 15:57:14,623 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-08 15:57:14,624 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-08 15:57:14,624 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-08 16:12:26,072 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.9.209.70
+2024-01-08 16:12:36,781 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.9.209.70
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:13:40,297] User #1 (admin) created contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:15:03,805] User #1 (admin) added problem p01 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:16:07,436] User #1 (admin) added problem p02 to contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-08 16:16:39,056] User #76 (lw202277) logged in on IP 149.57.28.70
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:16:49,676] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:22:46,467] User #1 (admin) added problem p03 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:22:54,974] User #1 (admin) edited problem p03 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:24:00,563] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:24:12,230] User #1 (admin) edited problem p02 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:24:21,057] User #1 (admin) edited problem p01 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:26:02,922] User #1 (admin) added problem p04 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:26:19,937] User #1 hidden from contest amc8mock1 by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:28:59,511] User #1 (admin) added problem p05 to contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-08 16:31:36,743] User #40 (herosoulz) logged in on IP 76.9.209.30
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:33:29,467] User #1 (admin) added problem p06 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:36:00,190] User #1 (admin) added problem p07 to contest amc8mock1
+2024-01-08 16:36:17,564 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-08 16:36:22,783 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-08 16:36:27,467 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2024-01-08 16:36:40,107] User #21 (excelex) logged in on IP 69.158.246.54
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:36:47,099] User #1 (admin) added problem p08 to contest amc8mock1
+2024-01-08 16:38:15,851 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:39:34,844] User #1 (admin) added problem p09 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 16:45:06,360] User #1 (admin) added problem p10 to contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-08 16:52:09,001] User #76 (lw202277) logged in on IP 99.209.28.242
+2024-01-08 16:52:15,873 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2024-01-08 16:59:38,569] User #19 (Munch) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-08 17:21:04,998] User #242 (Lilypad) logged in on IP 51.81.200.175
+2024-01-08 17:29:58,263 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-08 17:30:00,614 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-08 17:30:01,833 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:41:53,752] User #1 (admin) added problem p11 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:44:01,555] User #1 (admin) added problem p12 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:44:59,913] User #1 (admin) added problem p13 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:45:09,772] User #1 (admin) edited problem p06 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:45:21,173] User #19 hidden from contest amc8mock1 by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:48:02,764] User #1 (admin) added problem p14 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:49:47,233] User #1 (admin) added problem p15 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:52:15,801] User #1 (admin) added problem p16 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:54:31,180] User #1 (admin) added problem p17 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-08 17:56:45,298] User #1 (admin) added problem p18 to contest amc8mock1
+2024-01-08 18:52:39,090 INFO CTFOJ MainThread : Incorrect login attempt from IP 209.171.9.197
+[TOPSOJ] [auth] [INFO] [2024-01-08 18:52:59,009] User #37 (lptoggled) logged in on IP 209.171.9.197
+[TOPSOJ] [auth] [INFO] [2024-01-08 20:40:33,615] User #195 (festyve) logged in on IP 209.171.85.170
+[TOPSOJ] [auth] [INFO] [2024-01-08 20:47:40,610] User #192 (Gimmy) logged in on IP 99.241.203.216
+2024-01-08 20:55:51,153 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-08 20:56:05,755 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-08 22:37:56,170 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-08 22:38:11,694 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-08 22:50:49,582 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-08 23:15:16,875] User #76 (lw202277) logged in on IP 149.57.28.212
+[TOPSOJ] [auth] [INFO] [2024-01-09 00:03:08,491] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[2024-01-09 00:06:54 +0000] [111395] [INFO] Handling signal: term
+[2024-01-09 00:06:54 +0000] [111396] [INFO] Worker exiting (pid: 111396)
+[2024-01-09 00:06:54 +0000] [111397] [INFO] Worker exiting (pid: 111397)
+[2024-01-09 00:06:54 +0000] [111398] [INFO] Worker exiting (pid: 111398)
+[2024-01-09 00:06:54 +0000] [111395] [ERROR] Worker (pid:111398) was sent SIGTERM!
+[2024-01-09 00:06:54 +0000] [111395] [ERROR] Worker (pid:111396) was sent SIGTERM!
+[2024-01-09 00:06:54 +0000] [111395] [ERROR] Worker (pid:111397) was sent SIGTERM!
+[2024-01-09 00:06:55 +0000] [111395] [INFO] Shutting down: Master
+[2024-01-09 00:07:30 +0000] [488] [INFO] Starting gunicorn 21.2.0
+[2024-01-09 00:07:30 +0000] [488] [INFO] Listening at: unix:/topsoj.sock (488)
+[2024-01-09 00:07:30 +0000] [488] [INFO] Using worker: sync
+[2024-01-09 00:07:30 +0000] [579] [INFO] Booting worker with pid: 579
+[2024-01-09 00:07:30 +0000] [581] [INFO] Booting worker with pid: 581
+[2024-01-09 00:07:30 +0000] [582] [INFO] Booting worker with pid: 582
+2024-01-09 00:07:44,227 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-09 00:07:44,227 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-09 00:07:44,228 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-09 00:07:44,231 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-09 00:07:44,231 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-09 00:07:44,232 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-09 00:07:44,237 WARNING root MainThread : Settings validation: Email credentials invalid.
+2024-01-09 00:07:44,237 WARNING root MainThread : [Errno -3] Temporary failure in name resolution
+2024-01-09 00:07:44,237 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-09 00:19:48,867] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-09 00:35:37,380] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-09 00:43:18,497] User #71 (theCityCR) logged in on IP 99.229.39.22
+[TOPSOJ] [auth] [INFO] [2024-01-09 02:50:29,845] User #21 (excelex) logged in on IP 172.225.44.230
+2024-01-09 02:50:29,981 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-09 02:50:31,824 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+2024-01-09 02:50:34,329 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [problem] [INFO] [2024-01-09 03:39:19,272] User #21 (excelex) created problem potd_0034_normal
+[TOPSOJ] [problem] [INFO] [2024-01-09 03:39:53,773] User #21 (excelex) updated problem potd_0034_normal
+[TOPSOJ] [auth] [INFO] [2024-01-09 14:04:57,653] User #21 (excelex) logged in on IP 69.158.246.122
+[TOPSOJ] [auth] [INFO] [2024-01-09 14:16:01,633] User #16 (qgek) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-09 14:17:09,858] User #129 (htoshiro) logged in on IP 99.209.10.114
+2024-01-09 14:17:14,766 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-09 14:17:15,311 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-09 14:17:16,146 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [problem] [INFO] [2024-01-09 14:21:24,508] User #1 (admin) updated problem potd_0034_normal
+[TOPSOJ] [auth] [INFO] [2024-01-09 16:54:09,767] User #230 (SamuelLan) logged in on IP 99.209.41.22
+[TOPSOJ] [auth] [INFO] [2024-01-09 17:57:53,145] User #163 (dnialh) logged in on IP 163.114.132.134
+[TOPSOJ] [auth] [INFO] [2024-01-09 18:11:25,673] User #16 (qgek) logged in on IP 76.9.209.70
+2024-01-09 19:43:24,368 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.29.116.111
+[TOPSOJ] [auth] [INFO] [2024-01-09 19:43:32,534] User #206 (davis) logged in on IP 99.29.116.111
+2024-01-09 20:02:24,520 INFO CTFOJ MainThread : Incorrect login attempt from IP 199.243.248.194
+2024-01-09 20:02:57,735 INFO CTFOJ MainThread : Incorrect login attempt from IP 199.243.248.194
+[TOPSOJ] [auth] [INFO] [2024-01-09 21:01:42,359] User #289 (DesiSpy) logged in on IP 74.199.42.37
+2024-01-09 21:55:31,119 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-10 00:30:25,650 INFO CTFOJ MainThread : Incorrect login attempt from IP 73.229.69.106
+[TOPSOJ] [auth] [INFO] [2024-01-10 00:30:32,641] User #225 (_blobheart_) logged in on IP 73.229.69.106
+[TOPSOJ] [profile] [INFO] [2024-01-10 02:44:30,465] User #76 (lw202277) updated their profile.
+2024-01-10 03:26:15,608 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-10 03:28:44,789] User #43 (pro37_497) logged in on IP 142.113.110.45
+[TOPSOJ] [auth] [INFO] [2024-01-10 12:40:29,904] User #16 (qgek) logged in on IP 99.241.203.216
+[TOPSOJ] [problem] [INFO] [2024-01-10 12:46:43,165] User #16 (qgek) created problem potd_0035_normal
+[TOPSOJ] [problem] [INFO] [2024-01-10 12:47:04,108] User #16 (qgek) updated problem potd_0035_normal
+[TOPSOJ] [problem] [INFO] [2024-01-10 12:49:32,604] User #16 (qgek) created problem potd_0036_normal
+[TOPSOJ] [auth] [INFO] [2024-01-10 14:57:08,258] User #21 (excelex) logged in on IP 104.28.133.25
+[TOPSOJ] [auth] [INFO] [2024-01-10 15:28:47,717] User #246 (NotPoggo) logged in on IP 76.9.209.30
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:30:24,484] User #1 (admin) updated problem potd_0035_normal
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:31:07,187] User #1 (admin) deleted problem potd_0036_normal
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:31:55,812] User #1 (admin) created problem potd_0037
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:32:03,743] User #1 (admin) updated problem potd_0037
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:32:54,436] User #16 (qgek) updated problem potd_0037
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:33:17,525] User #1 (admin) created problem potd_0036
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:33:25,636] User #1 (admin) updated problem potd_0036
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:34:18,305] User #1 (admin) updated problem potd_0035_normal
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:34:30,739] User #1 (admin) updated problem potd_0035_normal
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:34:40,597] User #1 (admin) updated problem potd_0035_normal
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:35:41,619] User #1 (admin) updated problem potd_0036
+[TOPSOJ] [problem] [INFO] [2024-01-10 15:36:02,517] User #1 (admin) deleted problem potd_0037
+[TOPSOJ] [auth] [INFO] [2024-01-10 16:27:18,583] User #116 (JacobLu) logged in on IP 209.195.248.126
+[TOPSOJ] [auth] [INFO] [2024-01-10 17:51:34,878] User #331 (jelle_vd) has successfully registered on IP 86.88.132.94
+[TOPSOJ] [auth] [INFO] [2024-01-10 17:51:34,878] User jelle_vd (jelledrift4@gmail.com) has initiated a registration request on IP 86.88.132.94
+2024-01-10 18:20:05,755 INFO CTFOJ MainThread : Incorrect login attempt from IP 199.7.157.126
+2024-01-10 18:20:16,756 INFO CTFOJ MainThread : Incorrect login attempt from IP 199.7.157.126
+[TOPSOJ] [auth] [INFO] [2024-01-10 18:40:21,848] User #120 (lukas142434) logged in on IP 199.243.248.202
+[TOPSOJ] [auth] [INFO] [2024-01-10 18:41:50,749] User #120 (lukas142434) logged in on IP 199.243.248.202
+[TOPSOJ] [auth] [INFO] [2024-01-10 18:55:46,620] User #3 (jdabtieu) logged in on IP 72.53.247.147
+[TOPSOJ] [auth] [INFO] [2024-01-10 21:09:19,816] User #206 (davis) logged in on IP 99.29.116.111
+2024-01-10 21:10:27,904 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-10 22:34:56,035 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-10 22:34:57,746 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-10 23:33:59,611] User #4 (Retix) logged in on IP 142.198.250.103
+[TOPSOJ] [auth] [INFO] [2024-01-10 23:46:36,998] User #289 (DesiSpy) logged in on IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-11 00:30:14,795] User #76 (lw202277) logged in on IP 99.228.250.246
+[TOPSOJ] [auth] [INFO] [2024-01-11 01:02:23,173] User #106 (yunz_qiao) logged in on IP 99.250.123.94
+[TOPSOJ] [auth] [INFO] [2024-01-11 14:16:08,244] User #332 (Malanao) has successfully registered on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-11 14:16:08,245] User Malanao (babar.waheed@student.tdsb.on.ca) has initiated a registration request on IP 76.9.209.70
+[TOPSOJ] [problem] [INFO] [2024-01-11 15:06:52,796] User #1 (admin) created problem potd_0037
+[TOPSOJ] [contest] [INFO] [2024-01-11 17:05:19,517] User #1 (admin) edited problem p11 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-11 17:39:36,675] User #21 (excelex) logged in on IP 184.151.190.41
+2024-01-11 18:36:33,846 INFO CTFOJ MainThread : Incorrect login attempt from IP 163.114.132.134
+[TOPSOJ] [auth] [INFO] [2024-01-11 18:36:41,812] User #163 (dnialh) logged in on IP 163.114.132.134
+[TOPSOJ] [auth] [INFO] [2024-01-11 18:47:14,868] User #112 (Buddhathe18th) logged in on IP 199.243.248.202
+[TOPSOJ] [auth] [INFO] [2024-01-11 18:57:32,806] User #163 (dnialh) logged in on IP 163.114.132.134
+[TOPSOJ] [contest] [INFO] [2024-01-11 19:11:18,865] User #1 (admin) edited problem p13 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 19:12:38,210] User #1 (admin) edited problem p03 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 19:13:07,639] User #1 (admin) edited problem p09 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 19:13:20,641] User #1 (admin) edited problem p03 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 19:20:37,488] User #1 (admin) edited problem p16 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 19:21:58,385] User #1 (admin) edited problem p03 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 19:22:25,804] User #1 (admin) edited problem p05 in contest amc8mock1
+2024-01-11 21:46:18,447 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-11 21:46:22,208 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-11 22:16:01,041] User #21 (excelex) logged in on IP 104.28.133.24
+2024-01-11 22:16:01,126 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-11 22:16:03,321 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-11 22:16:05,068 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-11 22:31:05,410 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.247.151.142
+[TOPSOJ] [auth] [INFO] [2024-01-11 22:31:10,148] User #35 (strisbetter) logged in on IP 99.247.151.142

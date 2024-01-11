@@ -13,6 +13,10 @@
         background: linear-gradient(to right, white, lightyellow, white);!important;
         transform: scale(1.03);
     }
+
+    .dark .card:hover {
+        background: linear-gradient(to right, #414141, #5F5E37, #414141);!important;
+    }
 </style>
 
 <h1>Math Gym</h1>
@@ -28,7 +32,7 @@
 {% endif %}
 <div class="row">
     <div class="col-sm-6" style="margin-bottom: 30px; margin-top: 20px;">
-        <div class="card" style="background-color: white; border: 20px solid transparent; border-image: linear-gradient(to right, white, lightblue, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
+        <div class="card gym-card-practice">
             <div class="card-body">
                 <h4 class="card-title"><b>Practice Problems</b></h5>
                 <p class="card-text">Explore thousands of practice problems in all the big contests.</p>
@@ -75,7 +79,7 @@
         </div>
     </div>
     <div class="col-sm-6" style="margin-bottom: 30px; margin-top: 20px;">
-        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, pink, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
+        <div class="card gym-card-potd">
             <div class="card-body">
                 <h4 class="card-title"><b>Problem of the Day</b></h5>
                 <p class="card-text">Solve daily problems and build up your streak!</p>
@@ -88,7 +92,7 @@
         </div>
     </div>
     <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, red, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
+        <div class="card gym-card-mentalmath">
             <div class="card-body">
                 <h4 class="card-title"><b>Mental Math Practice</b></h5>
                 <p class="card-text">Mental math is very important in math contests! Practice your speed and consistency in our randomized mental math drill generator.</p>
@@ -97,7 +101,7 @@
         </div>
     </div>
     <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, yellow, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
+        <div class="card gym-card-blitz">
             <div class="card-body">
                 <h4 class="card-title"><b>Blitz</b></h5>
                 <p class="card-text">Coming Soon!</p>
@@ -105,7 +109,7 @@
         </div>
     </div>
     <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, cyan, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
+        <div class="card gym-card-sprint">
             <div class="card-body">
                 <h4 class="card-title"><b>Sprint</b></h5>
                 <p class="card-text">Coming Soon!</p>
@@ -113,7 +117,7 @@
         </div>
     </div>
     <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, blue, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
+        <div class="card gym-card-zen">
             <div class="card-body">
                 <h4 class="card-title"><b>Zen</b></h5>
                 <p class="card-text">Coming Soon!</p>
@@ -121,7 +125,7 @@
         </div>
     </div>
     <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, green, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
+        <div class="card gym-card-mock">
             <div class="card-body">
                 <h4 class="card-title"><b>Mock Generator</b></h5>
                 <p class="card-text">Coming Soon!</p>
@@ -129,7 +133,7 @@
         </div>
     </div>
     <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card" style="border: 20px solid transparent; border-image: linear-gradient(to right, white, orange, white); padding: 10px; border-image-slice: 1; border-radius: 10px;">
+        <div class="card gym-card-resources">
             <div class="card-body">
                 <h4 class="card-title"><b>Resources</b></h5>
                 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
