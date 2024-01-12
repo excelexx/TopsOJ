@@ -331,25 +331,11 @@ def register():
         token = create_jwt({'email': email}, app.config['SECRET_KEY'])
         text = render_template('email/confirm_account.html',
                                username=username, token=token)
-        # send_email('TopsOJ Account Confirmation',
-        #            app.config['MAIL_DEFAULT_SENDER'], [email], text)
+        send_email('TopsOJ Account Confirmation',
+                   app.config['MAIL_DEFAULT_SENDER'], [email], text)
 
-    # flash(('An account creation confirmation email has been sent to the email address '
-    #        'you provided. Be sure to check your spam folder!'), 'success')
-    r = db.execute("UPDATE users SET verified=1 WHERE email=? AND verified=0", email)
-    flash("Thank you for registering! Your account has been successfully added to our database.", 'success')
-    user = db.execute(
-        "SELECT id, username FROM users WHERE email=?", email)[0]
-    perms = db.execute("SELECT perm_id FROM user_perms WHERE user_id=?", user["id"])
-    session["user_id"] = user["id"]
-    session["username"] = user["username"]
-    session["perms"] = set([x["perm_id"] for x in perms])
-    os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok = True)
-    open('metadata/users/' + str(session["user_id"]) + '/profile.md', 'w').close()
-    open('metadata/users/' + str(session["user_id"]) + '/profile.html', 'w').close()
-    write_file("test.txt", f"{session}\n{user}")
-    logger.info((f"User #{session['user_id']} ({session['username']}) has successfully "
-                 f"registered on IP {request.remote_addr}"), extra={"section": "auth"})
+    flash(('An account creation confirmation email has been sent to the email address '
+           'you provided. Be sure to check your spam folder!'), 'success')
     logger.info((f"User {username} ({email}) has initiated a registration request "
                  f"on IP {request.remote_addr}"), extra={"section": "auth"})
     return render_template("auth/register.html", site_key=app.config['HCAPTCHA_SITE'])
@@ -376,10 +362,10 @@ def confirm_register(token):
     if r == 0:
         flash("Email verification link invalid", "danger")
         return redirect("/register")
-    flash("You have been successfully verified.")
+
     # Log user in
     user = db.execute(
-        "SELECT id, username FROM users WHERE email=?", token['email'])[0]
+        "SELECT * FROM users WHERE email=?", token['email'])[0]
     perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
     session["user_id"] = user["id"]
     session["username"] = user["username"]
@@ -388,7 +374,6 @@ def confirm_register(token):
     os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok = True)
     open('metadata/users/' + str(session["user_id"]) + '/profile.md', 'w').close()
     open('metadata/users/' + str(session["user_id"]) + '/profile.html', 'w').close()
-
 
     logger.info((f"User #{session['user_id']} ({session['username']}) has successfully "
                  f"registered on IP {request.remote_addr}"), extra={"section": "auth"})
