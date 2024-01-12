@@ -1,0 +1,1 @@
+We place $10$ points in a $30 \times 30$ square. If $k$ is the maximum of the minimum distance between $2$ points for all arrangements, find $k^2$.

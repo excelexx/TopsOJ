@@ -1,4 +1,11 @@
-This is the team round for the TopsOJ Christmas Contest.
+This is the team round for the TopsOJ Christmas Contest. Credit goes to **\_blobheart\_**, **awesomeming327**, **excelex**, **qgek**, and **fireheartjerry** for authoring problems.
+
+Credit goes to **Cheese_is_good**, **ninja888**, **yunz_qiao**, **excelex**, and **pro37_497** for testing problems and providing feedback.
+
+__**REGISTRATION FOR THIS CONTEST IS OFFICIALLY CLOSED**__
+
+*Images not drawn to scale.*
+
 **Info:**
 - Submission limit: 1
 - Questions: 30

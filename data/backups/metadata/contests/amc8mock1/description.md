@@ -1,0 +1,16 @@
+This contest was organized by **fireheartjerry** and **qgek**
+We give sincere thanks to **excelex**, **festyve**, **lifewath**, **XTL**, **chop**, and **retix** for their valuable problem setting and/or testing.
+
+Here's a mock AMC 8 we prepared! This contest will last three days from Saturday to Tuesday, and you can time yourself for $40$ mins to practice. You are allowed to go over this time limit to try any unsolved problems, but we recommend timing yourself first so you get an accurate indication of skill.
+
+Try AKing (get perfect) this contest if you want to perform decently well on the AMC 10. Tell all your younger friends to try this out! You get $1$ submission per problem.
+
+**Standard AMC 8 rules apply:**
+- $25$ problems
+- $1$ point per problem, $0$ points for incorrect or unanswered questions.
+- $40$ minute window (self-timed, you are allowed to go over this limit).
+- Calculators not permitted.
+
+Please view [MAA's site](https://maa.org/math-competitions/amc-8) on the AMC 8 for a full detailed explanation.
+
+You will get to see your verdict immediately after submitting.

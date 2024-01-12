@@ -1,0 +1,1 @@
+Find the last $3$ digits of $69^{69}$.

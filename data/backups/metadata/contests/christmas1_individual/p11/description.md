@@ -1,0 +1,1 @@
+Find the sum of all distinct values of $n+k$, where $n,k \in \mathbb{Z}^+$, such that $n! + 8 = 2^k$.

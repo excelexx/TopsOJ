@@ -1,0 +1,1 @@
+Find the number of three-digit positive integers $\overline{ABC}$ such that $\overline{AB}$, $\overline{BC}$, and $\overline{CA}$ are all prime numbers. Leading zeroes are allowed.

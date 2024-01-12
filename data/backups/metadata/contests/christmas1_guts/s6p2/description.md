@@ -1,0 +1,1 @@
+Find the number of ordered pairs of$(x, y)$, where $x, y, \in \mathbb{Z}^+$, such that $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{69}$.

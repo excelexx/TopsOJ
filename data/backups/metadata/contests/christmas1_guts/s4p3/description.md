@@ -1,0 +1,1 @@
+Compute $\sum\limits_{N = 1}^{1024} \lfloor \log_2N\rfloor$.

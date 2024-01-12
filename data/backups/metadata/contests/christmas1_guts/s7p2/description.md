@@ -1,0 +1,1 @@
+Let complex numbers be $v$ and $w$, (where $v \neq w$) be $2$ of the roots of $z^3 + 42z^2 + 69 = 0$. Find $(v + w)(v + w + 42)^2$.

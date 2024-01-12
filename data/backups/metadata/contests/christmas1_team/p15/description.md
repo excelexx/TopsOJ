@@ -1,0 +1,1 @@
+A sequence of real numbers, where the $n^{\text{th}}$ term is $a_n$, has first term $a_1=6$. For all $i>3$, $a_i$ is the arithmetic mean of all the previous terms in the sequence. if $a_{2023}=69$, find $a_2+a_3$.

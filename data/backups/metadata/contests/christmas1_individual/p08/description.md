@@ -1,0 +1,1 @@
+How many sequences of seven positive integers $a_1 < a_2 < a_3 < a_4 < a_5 < a_6 < a_7$ are there such that each is less than 100 and each number apart from the last is a factor of the next number in the sequence?

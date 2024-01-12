@@ -1,0 +1,1 @@
+Determine the largest integer $n$ such that $4^n +2^{2012} + 1$ is a perfect square.

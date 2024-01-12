@@ -1,0 +1,1 @@
+Let a regular hexagon $ABCDEF$ be inscribed in a unit circle. Let $\sqrt n$ denote the length of $AC$, where $n$ is not divisible by the square of any prime. Determine $n$.

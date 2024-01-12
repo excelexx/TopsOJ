@@ -1,0 +1,1 @@
+In triangle $ABC$, let $D$ be the midpoint of $AB$ and let $M$ be the midpoint of $CD$. Denote $X = \overline{AM} \cap \overline{BC}$ and $Y = \overline{BM} \cap \overline{AC}$. Given that $MA+MB = 2025$, compute $MX+MY$.

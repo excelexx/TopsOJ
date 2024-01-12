@@ -1,0 +1,1 @@
+Munch is picking from a row of $20$ indistinguishable baskets to place $8$ indistinguishable apples into. Each basket can hold at most $1$ apple. If no adjacent baskets can both hold apples, how many ways are there for Munch to place the apples.
