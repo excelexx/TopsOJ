@@ -6,9 +6,9 @@
 {% block main %}
 {% if ended %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
-    This contest has ended, so solving a question will not contribute to your points or scoreboard.
-    The submission limit has also been lifted.
-    You can hover over a problem to see its ID
+    <span>This contest has ended, so solving a question will not contribute to your points or scoreboard.</span>
+    <br><span>The submission limit has also been lifted.</span>
+    <br><span>You can hover over a problem to see its ID.</span>
     <button type="button"
             class="btn-close"
             data-bs-dismiss="alert"
@@ -17,13 +17,12 @@
 </div>
 {% else %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
-    The submission limit will vary with each problem.
     {% if guts %}
-    <br><b>HOWEVER</b>, since this is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest, the submission limit for every problem is <b>1</b>.
-    <br>You must have one submission in each required problem to view the next problem, you can view requirements in show/hide requirements.
+    <span><b>HOWEVER</b>, since this is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest, the submission limit for every problem is <b>1</b>.</span>
+    <br><span>You must have one submission in each required problem to view the next problem, you can view requirements in show/hide requirements.</span>
     {% else %}
-    <br> The contest default limit is {{ default_limit }}.
-    <br>You can hover over a problem to see its ID
+    <span>The contest default limit is {{ default_limit }}.</span>
+    <br><span>You can hover over a problem to see its ID.</span>
     {% endif %}
     <button type="button"
             class="btn-close"

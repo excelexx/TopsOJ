@@ -22324,3 +22324,310 @@ IndexError: list index out of range
 2024-01-11 22:16:05,068 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
 2024-01-11 22:31:05,410 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.247.151.142
 [TOPSOJ] [auth] [INFO] [2024-01-11 22:31:10,148] User #35 (strisbetter) logged in on IP 99.247.151.142
+2024-01-11 22:53:16,163 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-11 22:53:25,465] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [contest] [INFO] [2024-01-11 22:54:06,671] User #1 (admin) edited problem p06 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 22:55:21,878] User #1 (admin) edited problem p09 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 22:57:46,971] User #1 (admin) edited problem p17 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 22:59:31,203] User #1 (admin) edited problem p18 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:00:13,652] User #1 (admin) added problem p19 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:06:26,551] User #1 (admin) added problem p20 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:09:08,277] User #1 (admin) added problem p21 to contest amc8mock1
+2024-01-11 23:10:36,824 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.69.159.112
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:10:54,346] User #1 (admin) added problem p22 to contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-11 23:11:02,712] User #83 (kaibohuang) logged in on IP 76.69.159.112
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:12:21,687] User #1 (admin) added problem p23 to contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:13:24,575] User #1 (admin) added problem p24 to contest amc8mock1
+2024-01-11 23:13:53,489 ERROR application MainThread : Exception on /submissions [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1140, in user_submissions
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Prev'
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:14:25,044] User #1 (admin) added problem p25 to contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-11 23:15:30,038] Permissions changed for user #45 (XTL). Granted ['SITE_TESTER'].  Performed by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:17:54,316] User #1 (admin) edited problem p11 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-11 23:21:09,831] User #19 (Munch) logged in on IP 142.126.198.190
+[TOPSOJ] [auth] [INFO] [2024-01-11 23:21:18,857] User #45 (XTL) logged in on IP 99.225.156.157
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:22:23,914] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:22:43,956] User #1 (admin) edited problem p02 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-11 23:22:51,806] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-11 23:26:08,805] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:28:56,860] User #2 hidden from contest amc8mock1 by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:28:58,431] User #45 hidden from contest amc8mock1 by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:29:17,364] User #1 (admin) edited problem p24 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-11 23:30:48,444] Permissions changed for user #195 (festyve). Granted ['SITE_TESTER']. Revoked ['ADMIN'].  Performed by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-11 23:31:51,425] User #132 (maximnogyatt) logged in on IP 104.245.146.61
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:33:41,799] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:35:26,919] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:35:46,450] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:36:29,944] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:37:15,959] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-11 23:37:36,127] Permissions changed for user #8 (chop). Granted ['SITE_TESTER'].  Performed by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:38:20,729] User #1 (admin) updated contest amc8mock1
+[2024-01-11 23:43:02 +0000] [486] [INFO] Starting gunicorn 21.2.0
+[2024-01-11 23:43:02 +0000] [486] [INFO] Listening at: unix:/topsoj.sock (486)
+[2024-01-11 23:43:02 +0000] [486] [INFO] Using worker: sync
+[2024-01-11 23:43:02 +0000] [614] [INFO] Booting worker with pid: 614
+[2024-01-11 23:43:02 +0000] [619] [INFO] Booting worker with pid: 619
+[2024-01-11 23:43:02 +0000] [620] [INFO] Booting worker with pid: 620
+2024-01-11 23:43:08,593 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-11 23:43:08,594 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-11 23:43:08,818 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-11 23:43:08,818 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-11 23:43:10,269 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-11 23:43:10,270 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [contest] [INFO] [2024-01-11 23:45:11,628] User #1 (admin) edited problem p05 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 00:06:17,100] User #1 (admin) edited problem p09 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 00:33:16,453] User #1 (admin) edited problem p11 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 00:35:25,496] User #1 (admin) edited problem p21 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 00:44:38,111] User #1 (admin) edited problem p20 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-12 00:51:29,836] User #333 (ey9) has successfully registered on IP 174.95.147.199
+[TOPSOJ] [auth] [INFO] [2024-01-12 00:51:29,836] User ey9 (erikocy@gmail.com) has initiated a registration request on IP 174.95.147.199
+[TOPSOJ] [auth] [INFO] [2024-01-12 00:51:42,755] User #76 (lw202277) logged in on IP 99.228.250.246
+[TOPSOJ] [auth] [INFO] [2024-01-12 01:27:38,867] User #334 (ezhao13) has successfully registered on IP 142.112.214.163
+[TOPSOJ] [auth] [INFO] [2024-01-12 01:27:38,867] User ezhao13 (evan.zhaothebest@gmail.com) has initiated a registration request on IP 142.112.214.163
+[TOPSOJ] [contest] [INFO] [2024-01-12 01:29:10,522] User #1 (admin) edited problem p23 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 01:32:33,426] User #1 (admin) edited problem p12 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 01:37:10,954] User #1 (admin) edited problem p17 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 01:46:34,286] User #1 (admin) edited problem p23 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:10:24,018] User #1 (admin) edited problem p25 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:17:36,349] User #1 (admin) edited problem p06 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:17:45,016] User #1 (admin) edited problem p07 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:17:52,684] User #1 (admin) edited problem p08 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:18:01,585] User #1 (admin) edited problem p09 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:18:16,235] User #1 (admin) edited problem p10 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:18:24,256] User #1 (admin) edited problem p11 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:18:32,279] User #1 (admin) edited problem p12 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:18:40,047] User #1 (admin) edited problem p13 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:18:55,900] User #1 (admin) edited problem p14 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:19:04,934] User #1 (admin) edited problem p15 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:19:36,311] User #1 (admin) edited problem p16 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-12 02:22:08,343] User #195 (festyve) logged in on IP 209.202.192.20
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:55:04,338] User #4 hidden from contest amc8mock1 by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:55:06,278] User #43 hidden from contest amc8mock1 by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-12 02:55:08,408] User #195 hidden from contest amc8mock1 by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-12 02:57:52,845] User #59 (acise) logged in on IP 104.171.52.175
+[TOPSOJ] [contest] [INFO] [2024-01-12 03:04:12,992] User #1 (admin) edited problem p17 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-12 03:19:01,897] User #59 (acise) logged in on IP 104.171.52.175
+[TOPSOJ] [contest] [INFO] [2024-01-12 03:30:06,088] User #4 (Retix) edited problem p22 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-12 03:58:19,072] User #118 (Maximilian113) logged in on IP 142.198.62.212
+[TOPSOJ] [problem] [INFO] [2024-01-12 13:36:49,036] User #1 (admin) created problem potd_0038
+[TOPSOJ] [problem] [INFO] [2024-01-12 13:47:11,348] User #1 (admin) updated problem potd_0029_challenge
+[TOPSOJ] [problem] [INFO] [2024-01-12 13:47:19,652] User #1 (admin) updated problem potd_0029_challenge
+[TOPSOJ] [problem] [INFO] [2024-01-12 15:07:42,688] User #1 (admin) updated problem potd_0038
+[TOPSOJ] [auth] [INFO] [2024-01-12 15:10:40,046] User #8 (chop) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-12 15:12:03,416] User #16 (qgek) logged in on IP 76.9.209.70
+[TOPSOJ] [contest] [INFO] [2024-01-12 15:13:22,595] User #8 hidden from contest amc8mock1 by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:18:34,883] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:18:38,639] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:19:53,936] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:20:25,805] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:21:58,753] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:22:23,172] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:23:27,752] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:23:36,693] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [problem] [INFO] [2024-01-12 15:31:26,391] User #1 (admin) updated problem 00_aime_II_p01
+[TOPSOJ] [problem] [INFO] [2024-01-12 15:37:45,301] User #1 (admin) updated problem 00_aime_II_p01
+[TOPSOJ] [auth] [INFO] [2024-01-12 15:38:05,342] User #57 (alanwang981) logged in on IP 149.57.28.219
+[TOPSOJ] [problem] [INFO] [2024-01-12 15:38:23,577] User #1 (admin) updated problem 00_aime_II_p01
+[TOPSOJ] [problem] [INFO] [2024-01-12 15:38:41,185] User #1 (admin) updated problem 00_aime_II_p01
+2024-01-12 15:38:42,904 INFO CTFOJ MainThread : Incorrect login attempt from IP 149.57.28.219
+2024-01-12 15:38:46,974 INFO CTFOJ MainThread : Incorrect login attempt from IP 149.57.28.219
+[TOPSOJ] [auth] [INFO] [2024-01-12 15:38:50,391] User #57 (alanwang981) logged in on IP 149.57.28.219
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:38:54,216] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2024-01-12 15:39:45,794] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2024-01-12 15:40:23,510] User #1 (admin) created contest usa_tst
+2024-01-12 15:42:02,328 ERROR application MainThread : Exception on /contest/usa_tst/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 166, in editcontest
+    return render_template("contest/edit.html"), 400
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/edit.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 15, in top-level template code
+    {% block preload %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/contest/edit.html", line 7, in block 'preload'
+    <link rel="preload" href="/api/contests?id={{ data['id'] }}" as="fetch" crossorigin="anonymous">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 466, in getitem
+    return obj[argument]
+           ~~~^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'data' is undefined
+[TOPSOJ] [contest] [INFO] [2024-01-12 15:42:09,620] User #1 (admin) updated contest usa_tst
+[TOPSOJ] [contest] [INFO] [2024-01-12 15:42:55,210] User #1 (admin) deleted contest usa_tst
+2024-01-12 15:48:56,850 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 879, in problems
+    return render_template('problem/problems.html',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/problem/problems.html", line 132, in template
+    {% endfor %}
+jinja2.exceptions.TemplateSyntaxError: Encountered unknown tag 'endfor'. You probably made a nesting mistake. Jinja is expecting this tag, but currently looking for 'endif'. The innermost block that needs to be closed is 'if'.
+2024-01-12 15:49:00,193 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 879, in problems
+    return render_template('problem/problems.html',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/problem/problems.html", line 132, in template
+    {% endfor %}
+jinja2.exceptions.TemplateSyntaxError: Encountered unknown tag 'endfor'. You probably made a nesting mistake. Jinja is expecting this tag, but currently looking for 'endif'. The innermost block that needs to be closed is 'if'.
+2024-01-12 15:49:05,418 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 879, in problems
+    return render_template('problem/problems.html',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/problem/problems.html", line 132, in template
+    {% endfor %}
+jinja2.exceptions.TemplateSyntaxError: Encountered unknown tag 'endfor'. You probably made a nesting mistake. Jinja is expecting this tag, but currently looking for 'endif'. The innermost block that needs to be closed is 'if'.
+[TOPSOJ] [auth] [INFO] [2024-01-12 15:53:43,828] User #195 (festyve) logged in on IP 76.9.209.70
+[TOPSOJ] [contest] [INFO] [2024-01-12 16:01:12,879] User #1 (admin) edited problem p12 in contest amc8mock1
+2024-01-12 19:56:19,736 INFO CTFOJ MainThread : Incorrect login attempt from IP 184.151.190.220
+2024-01-12 19:57:01,578 INFO CTFOJ MainThread : Incorrect login attempt from IP 184.151.190.220
+2024-01-12 19:57:16,598 INFO CTFOJ MainThread : Incorrect login attempt from IP 184.151.190.220
+[TOPSOJ] [auth] [INFO] [2024-01-12 19:57:28,385] User #1 (admin) logged in on IP 184.151.190.220
+[TOPSOJ] [auth] [INFO] [2024-01-12 19:58:52,391] User #1 (admin) logged in on IP 184.151.190.220

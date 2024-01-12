@@ -105,7 +105,7 @@
         <div>
             <b>Category:</b> {{ data["category"] }}<br>
             <b>Points:</b> {{ data["point_value"] }}<br>
-            <a href="/contest/{{ request.path.split("/")[2] }}"><b>Back to contest</b></a>
+            <a href="/contest/{{ request.path.split("/")[2] }}"><b style="color: #50c879!important;">Back to contest</b></a>
             {% if not ended %}
                 <br> <span style="color: red;"><b>Submission Limit:</b> {{ sub_lim }} </span>
             {% endif %}

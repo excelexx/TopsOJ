@@ -1,3 +1,3 @@
-A palindrome is a number that reads the same forward and backward. For example, $1221$ is a palindrome because if you reverse the digits, you end up with the same number. How many integers between $1$ and $999$ inclusive are palindromes?
+An analog clock with standard hour, minute, and second hands currently reads $3:40:00$. What is the difference between the largest and smallest possible angles formed by any two hands?
 
-$(\textbf{A})\;96\quad(\textbf{B})\;100\quad(\textbf{C})\;108\quad(\textbf{D})\;120\quad(\textbf{E})\;144$
+$(\textbf{A})\;130\quad(\textbf{B})\;50\quad(\textbf{C})\;120\quad(\textbf{D})\;60\quad(\textbf{E})\;10$
