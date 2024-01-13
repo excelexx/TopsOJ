@@ -1,4 +1,8 @@
-Farmer John manages a farm with a total of $120$ chickens. He records data on egg production, presenting it in a graph shown below. The graph displays two columns: on the right (the blue columns) are the quantities of eggs laid, and on the left (the orange columns) are the corresponding number of chickens responsible for laying that specific quantity of eggs. Find the average number of eggs laid per chicken.
+Farmer John manages a farm with a total of $120$ chickens. He records data on egg production, presenting it in a graph shown below.
+
+The graph illustrates egg production data for four different chicken breeds. Each breed is represented by a pair of columns: a blue column where the height corresponds to the number of eggs laid by that breed, and an orange column where the height represents the total population of chickens belonging to that breed.
+
+Find the average number of eggs laid per chicken.
 
 <img src="/static/p1.5.png" width="600px"><br>
 

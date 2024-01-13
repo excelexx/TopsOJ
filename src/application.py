@@ -151,17 +151,22 @@ def index():
     data = db.execute(
         "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page)
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
-
+    future_recent = db.execute(
+        "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
+    current = db.execute(
+        ("SELECT * FROM contests WHERE end > datetime('now') AND "
+        "start <= datetime('now') ORDER BY end DESC"))
     if not session.get("username"):
+
         template = read_file(app.config['HOMEPAGE_FILE'])
         template_type = int(template[20])
         return render_template(f"home_fragment/home{template_type}.html",
                                data=data,
-                               length=-(-length // 10))
+                               length=-(-length // 10), current=current, future=future_recent)
     else:
         is_ongoing_contest = len(db.execute(
             ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-             "start <= datetime('now') ORDER BY end DESC")))
+            "start <= datetime('now') ORDER BY end DESC")))
         return render_template("index.html", data=data, length=-(-length // 10), is_ongoing_contest=is_ongoing_contest)
 
 
