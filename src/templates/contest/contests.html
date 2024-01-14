@@ -21,8 +21,8 @@
                 <span data-toggle="tooltip" title="This will be a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
             {% endif %}
         </h3>
-        <p style="margin-bottom: 0;">Start: <span class="dt">{{ contest["start"] }}</span></p>
-        <p style="margin-bottom: 0;">End: <span class="dt">{{ contest["end"] }}</span></p>
+        <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
+        <p style="margin-bottom: 0; font-size: 20px;"><b>End:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p><br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
             <a href="/contest/{{ contest['id'] }}/edit"
@@ -68,8 +68,8 @@
                 <span data-toggle="tooltip" title="This is a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
             {% endif %}
         </h3>
-        <p style="margin-bottom: 0;">Start: <span class="dt">{{ contest["start"] }}</span></p>
-        <p style="margin-bottom: 0;">End: <span class="dt">{{ contest["end"] }}</span></p>
+        <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
+        <p style="margin-bottom: 0; font-size: 20px;"><b>End:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p><br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
             <a href="/contest/{{ contest['id'] }}/edit"
@@ -107,8 +107,8 @@
                 <span data-toggle="tooltip" title="This was a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
             {% endif %}
         </h3>
-        <p style="margin-bottom: 0;">Start: <span class="dt">{{ contest["start"] }}</span></p>
-        <p style="margin-bottom: 0;">End: <span class="dt">{{ contest["end"] }}</span></p>
+        <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
+        <p style="margin-bottom: 0; font-size: 20px;"><b>End:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p><br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
             <a href="/contest/{{ contest['id'] }}/edit"

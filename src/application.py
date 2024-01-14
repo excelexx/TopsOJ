@@ -677,7 +677,10 @@ def math_gym():
         return redirect("/")
     mcp_raw = db.execute("SELECT id FROM problems WHERE id LIKE 'potd%' AND draft=0 ORDER BY id;")
     all_potds = [val['id'] for val in mcp_raw]
-    return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1])
+    is_ongoing_contest = len(db.execute(
+        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+         "start <= datetime('now') ORDER BY end DESC")))
+    return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1], is_ongoing_contest=is_ongoing_contest)
 
 @app.route("/mathgym/potdrankings")
 @login_required

@@ -1,4 +1,4 @@
-Let $ABCD$ be a square of side length $2$. Draw an equilateral triangle $ABE$, sharing side $AB$ with the square, and with point $E$ outside $ABCD$. Find the area of the circle with diameter $ED$.
+Let $ABCD$ be a square of side length $2$. Draw an equilateral triangle $ABE$, sharing side $AB$ with the $ABCD$, and with point $E$ outside $ABCD$. Find the area of the circle with diameter $ED$.
 
 <img src="/static/p1.20.png" width="300px"><br>
 

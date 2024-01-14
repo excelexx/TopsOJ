@@ -138,3 +138,1325 @@
 2024-01-13 13:33:15,477 DEBUG root MainThread : Settings validation: Homepage file exists.
 2024-01-13 13:33:15,740 DEBUG root MainThread : Settings validation: Email credentials valid.
 2024-01-13 13:33:15,741 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [announcement] [INFO] [2024-01-13 13:33:54,692] User #1 (admin) updated announcement 5
+[2024-01-13 13:43:05 +0000] [31989] [CRITICAL] WORKER TIMEOUT (pid:31992)
+[2024-01-13 13:43:24 +0000] [31989] [INFO] Handling signal: term
+[2024-01-13 13:43:24 +0000] [31994] [INFO] Worker exiting (pid: 31994)
+[2024-01-13 13:43:24 +0000] [31995] [INFO] Worker exiting (pid: 31995)
+[2024-01-13 13:43:25 +0000] [31989] [ERROR] Worker (pid:31992) was sent SIGTERM!
+[2024-01-13 13:43:26 +0000] [31989] [INFO] Shutting down: Master
+[2024-01-13 13:44:02 +0000] [492] [INFO] Starting gunicorn 21.2.0
+[2024-01-13 13:44:02 +0000] [492] [INFO] Listening at: unix:/topsoj.sock (492)
+[2024-01-13 13:44:02 +0000] [492] [INFO] Using worker: sync
+[2024-01-13 13:44:02 +0000] [600] [INFO] Booting worker with pid: 600
+[2024-01-13 13:44:02 +0000] [601] [INFO] Booting worker with pid: 601
+[2024-01-13 13:44:02 +0000] [602] [INFO] Booting worker with pid: 602
+2024-01-13 13:44:07,195 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 13:44:07,197 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 13:44:07,389 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 13:44:07,390 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 13:44:07,796 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 13:44:07,797 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-13 13:50:24,788] User #340 (CoolAndrew) logged in on IP 216.58.16.107
+2024-01-13 13:50:31,649 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+2024-01-13 13:50:46,654 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+2024-01-13 13:50:57,615 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+2024-01-13 14:17:01,749 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+2024-01-13 14:17:03,030 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+2024-01-13 14:17:11,518 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+[TOPSOJ] [auth] [INFO] [2024-01-13 14:18:50,708] User Jeremyw (ghxhongxia@gmail.com) has initiated a registration request on IP 198.52.190.227
+2024-01-13 14:20:45,542 INFO CTFOJ MainThread : User #347 (Jeremyw) tried to login but has not comfirmed their account
+2024-01-13 14:21:37,649 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+[TOPSOJ] [auth] [INFO] [2024-01-13 14:22:07,803] User #347 (Jeremyw) has successfully registered on IP 198.52.190.227
+2024-01-13 14:23:22,905 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+2024-01-13 14:23:24,280 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+[TOPSOJ] [auth] [INFO] [2024-01-13 14:23:26,658] User #347 (Jeremyw) logged in on IP 198.52.190.227
+2024-01-13 14:23:26,794 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"][0] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+[2024-01-13 14:24:11 +0000] [602] [INFO] Worker exiting (pid: 602)
+[2024-01-13 14:24:11 +0000] [600] [INFO] Worker exiting (pid: 600)
+[2024-01-13 14:24:11 +0000] [601] [INFO] Worker exiting (pid: 601)
+[2024-01-13 14:24:11 +0000] [492] [INFO] Handling signal: term
+[2024-01-13 14:24:13 +0000] [492] [INFO] Shutting down: Master
+[2024-01-13 14:24:14 +0000] [1806] [INFO] Starting gunicorn 21.2.0
+[2024-01-13 14:24:14 +0000] [1806] [INFO] Listening at: unix:/topsoj.sock (1806)
+[2024-01-13 14:24:14 +0000] [1806] [INFO] Using worker: sync
+[2024-01-13 14:24:14 +0000] [1808] [INFO] Booting worker with pid: 1808
+[2024-01-13 14:24:14 +0000] [1809] [INFO] Booting worker with pid: 1809
+[2024-01-13 14:24:14 +0000] [1810] [INFO] Booting worker with pid: 1810
+2024-01-13 14:24:20,108 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 14:24:20,110 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 14:24:20,332 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 14:24:20,333 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 14:24:20,582 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 14:24:20,582 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 14:24:23,649 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+2024-01-13 14:24:25,637 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+2024-01-13 14:24:45,730 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+2024-01-13 14:24:47,436 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 594, in contests
+    return render_template("contest/contests.html",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt">{{ contest["start"] Eastern }}</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'Eastern'
+[2024-01-13 14:27:06 +0000] [1809] [INFO] Worker exiting (pid: 1809)
+[2024-01-13 14:27:06 +0000] [1810] [INFO] Worker exiting (pid: 1810)
+[2024-01-13 14:27:06 +0000] [1808] [INFO] Worker exiting (pid: 1808)
+[2024-01-13 14:27:06 +0000] [1806] [INFO] Handling signal: term
+[2024-01-13 14:27:06 +0000] [1806] [ERROR] Worker (pid:1809) was sent SIGTERM!
+[2024-01-13 14:27:06 +0000] [1806] [ERROR] Worker (pid:1810) was sent SIGTERM!
+[2024-01-13 14:27:06 +0000] [1806] [ERROR] Worker (pid:1808) was sent SIGTERM!
+[2024-01-13 14:27:06 +0000] [1806] [INFO] Shutting down: Master
+[2024-01-13 14:27:07 +0000] [1936] [INFO] Starting gunicorn 21.2.0
+[2024-01-13 14:27:07 +0000] [1936] [INFO] Listening at: unix:/topsoj.sock (1936)
+[2024-01-13 14:27:07 +0000] [1936] [INFO] Using worker: sync
+[2024-01-13 14:27:07 +0000] [1939] [INFO] Booting worker with pid: 1939
+[2024-01-13 14:27:07 +0000] [1942] [INFO] Booting worker with pid: 1942
+[2024-01-13 14:27:07 +0000] [1941] [INFO] Booting worker with pid: 1941
+[2024-01-13 14:27:07 +0000] [1941] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 7, in <module>
+    from datetime import datetime, strptime, strftime
+ImportError: cannot import name 'strptime' from 'datetime' (/usr/lib/python3.11/datetime.py)
+[2024-01-13 14:27:07 +0000] [1941] [INFO] Worker exiting (pid: 1941)
+[2024-01-13 14:27:07 +0000] [1939] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 7, in <module>
+    from datetime import datetime, strptime, strftime
+ImportError: cannot import name 'strptime' from 'datetime' (/usr/lib/python3.11/datetime.py)
+[2024-01-13 14:27:07 +0000] [1939] [INFO] Worker exiting (pid: 1939)
+[2024-01-13 14:27:07 +0000] [1942] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 7, in <module>
+    from datetime import datetime, strptime, strftime
+ImportError: cannot import name 'strptime' from 'datetime' (/usr/lib/python3.11/datetime.py)
+[2024-01-13 14:27:07 +0000] [1942] [INFO] Worker exiting (pid: 1942)
+[2024-01-13 14:27:08 +0000] [1936] [ERROR] Worker (pid:1941) exited with code 3
+[2024-01-13 14:27:08 +0000] [1936] [ERROR] Worker (pid:1942) exited with code 3
+[2024-01-13 14:27:37 +0000] [1984] [INFO] Starting gunicorn 21.2.0
+[2024-01-13 14:27:37 +0000] [1984] [INFO] Listening at: unix:/topsoj.sock (1984)
+[2024-01-13 14:27:37 +0000] [1984] [INFO] Using worker: sync
+[2024-01-13 14:27:37 +0000] [1986] [INFO] Booting worker with pid: 1986
+[2024-01-13 14:27:37 +0000] [1986] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 7
+    from datetime import datetime, datetime.strptime, datetime.strftime
+                                           ^
+SyntaxError: invalid syntax
+[2024-01-13 14:27:37 +0000] [1986] [INFO] Worker exiting (pid: 1986)
+[2024-01-13 14:27:37 +0000] [1984] [ERROR] Worker (pid:1986) exited with code 3
+[2024-01-13 14:27:37 +0000] [1984] [ERROR] Shutting down: Master
+[2024-01-13 14:27:37 +0000] [1984] [ERROR] Reason: Worker failed to boot.
+[2024-01-13 14:27:56 +0000] [2045] [INFO] Starting gunicorn 21.2.0
+[2024-01-13 14:27:56 +0000] [2045] [INFO] Listening at: unix:/topsoj.sock (2045)
+[2024-01-13 14:27:56 +0000] [2045] [INFO] Using worker: sync
+[2024-01-13 14:27:56 +0000] [2047] [INFO] Booting worker with pid: 2047
+[2024-01-13 14:27:56 +0000] [2048] [INFO] Booting worker with pid: 2048
+[2024-01-13 14:27:56 +0000] [2049] [INFO] Booting worker with pid: 2049
+2024-01-13 14:28:02,719 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 14:28:02,721 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 14:28:02,863 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 595, in contests
+    row["start"] = [row["start"], datetime.strptime(row["start"], "%b %d, %Y %H:%M:%S").strftime("%Y-%m-%dT%H:%M:%S")]
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/_strptime.py", line 568, in _strptime_datetime
+    tt, fraction, gmtoff_fraction = _strptime(data_string, format)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/_strptime.py", line 349, in _strptime
+    raise ValueError("time data %r does not match format %r" %
+ValueError: time data '2024-01-04 22:45:00' does not match format '%b %d, %Y %H:%M:%S'
+2024-01-13 14:28:02,963 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 14:28:02,964 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 14:28:03,204 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 14:28:03,205 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-13 14:29:22 +0000] [2049] [INFO] Worker exiting (pid: 2049)
+[2024-01-13 14:29:22 +0000] [2048] [INFO] Worker exiting (pid: 2048)
+[2024-01-13 14:29:22 +0000] [2047] [INFO] Worker exiting (pid: 2047)
+[2024-01-13 14:29:22 +0000] [2045] [INFO] Handling signal: term
+[2024-01-13 14:29:23 +0000] [2045] [ERROR] Worker (pid:2048) was sent SIGTERM!
+[2024-01-13 14:29:23 +0000] [2045] [ERROR] Worker (pid:2049) was sent SIGTERM!
+[2024-01-13 14:29:23 +0000] [2045] [ERROR] Worker (pid:2047) was sent SIGTERM!
+[2024-01-13 14:29:23 +0000] [2045] [INFO] Shutting down: Master
+[2024-01-13 14:29:23 +0000] [2098] [INFO] Starting gunicorn 21.2.0
+[2024-01-13 14:29:23 +0000] [2098] [INFO] Listening at: unix:/topsoj.sock (2098)
+[2024-01-13 14:29:23 +0000] [2098] [INFO] Using worker: sync
+[2024-01-13 14:29:23 +0000] [2100] [INFO] Booting worker with pid: 2100
+[2024-01-13 14:29:23 +0000] [2103] [INFO] Booting worker with pid: 2103
+[2024-01-13 14:29:23 +0000] [2104] [INFO] Booting worker with pid: 2104
+2024-01-13 14:29:29,613 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 14:29:29,614 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 14:29:29,728 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 14:29:29,729 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 14:29:30,002 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-13 14:29:30,003 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-13 14:32:33,715 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 598, in contests
+    @app.route("/contests/create", methods=["GET", "POST"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 72, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>End:</b> <a class="dt">{{ contest["en }} Eastern</a></p><br>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token ',', got 'margin'
+2024-01-13 14:35:14,910 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 598, in contests
+    @app.route("/contests/create", methods=["GET", "POST"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ contest["name"] }}&iso={{ contest["start"]|replace' ':'T' }}">{{ contest["start"] }} Eastern</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'string'
+2024-01-13 14:37:08,924 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 598, in contests
+    @app.route("/contests/create", methods=["GET", "POST"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ contest["name"] }}&iso={{ contest["start"]|replace" |T" }}">{{ contest["start"] }} Eastern</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got 'string'
+2024-01-13 14:42:06,641 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 598, in contests
+    @app.route("/contests/create", methods=["GET", "POST"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ contest["name"]|urlencode }}&iso={{ contest.start|date:"Y-m-d\TH:i:s" }}">{{ contest["start"] }} Eastern</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got ':'
+2024-01-13 14:42:18,401 ERROR application MainThread : Exception on /contests [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 598, in contests
+    @app.route("/contests/create", methods=["GET", "POST"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 768, in compile
+    self.handle_exception(source=source_hint)
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/contest/contests.html", line 24, in template
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ contest["name"]|urlencode }}&iso={{ contest.start|date:"Y-m-d\TH:m:s" }}">{{ contest["start"] }} Eastern</a></p>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of print statement', got ':'
+[TOPSOJ] [contest] [INFO] [2024-01-13 14:47:09,519] User #16 hidden from contest amc8mock1 by user #1 (admin)
+[TOPSOJ] [problem] [INFO] [2024-01-13 14:48:55,544] User #1 (admin) exported problem p01 from contest christmas1_team to christmas1_team-p01
+[TOPSOJ] [problem] [INFO] [2024-01-13 14:49:08,423] User #1 (admin) deleted problem christmas1_team-p01
+[TOPSOJ] [auth] [INFO] [2024-01-13 14:50:53,529] User akirasong (akira.song@gmail.com) has initiated a registration request on IP 72.138.226.180
+[TOPSOJ] [auth] [INFO] [2024-01-13 14:51:37,656] User #348 (akirasong) has successfully registered on IP 72.138.226.180
+[TOPSOJ] [auth] [INFO] [2024-01-13 14:51:41,793] User #48 (PrinceZhang) logged in on IP 76.66.128.155
+[TOPSOJ] [auth] [INFO] [2024-01-13 14:51:53,619] User #348 (akirasong) logged in on IP 72.138.226.180
+[TOPSOJ] [problem] [INFO] [2024-01-13 14:53:22,042] User #1 (admin) exported problem p01 from contest christmas1_team to christmas1_team-p01
+[TOPSOJ] [problem] [INFO] [2024-01-13 14:53:59,042] User #1 (admin) exported problem p02 from contest christmas1_team to christmas1_team-p02
+[TOPSOJ] [auth] [INFO] [2024-01-13 14:55:35,816] User #347 (Jeremyw) logged in on IP 198.52.190.227
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:02:45,990] User #16 (qgek) updated contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:04:43,680] User #340 (CoolAndrew) logged in on IP 216.58.16.107
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:06:41,002] User Hongxia (ghxhongxia@yahoo.ca) has initiated a registration request on IP 198.52.190.227
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:07:18,078] User #16 (qgek) edited problem p05 in contest amc8mock1
+2024-01-13 15:08:23,496 INFO CTFOJ MainThread : User #349 (Hongxia) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:08:54,663] User #349 (Hongxia) has successfully registered on IP 198.52.190.227
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:09:07,276] User #340 (CoolAndrew) logged in on IP 216.58.16.107
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:09:21,614] User #349 (Hongxia) logged in on IP 198.52.190.227
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:15:45,357] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:16:16,011] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:16:36,152] User #1 (admin) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:19:03,969] User #16 (qgek) edited problem p11 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:19:41,048] User beef-cheese-burge (thelittlezongzi@gmail.com) has initiated a registration request on IP 174.95.130.209
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:19:54,121] User #350 (beef-cheese-burge) has successfully registered on IP 174.95.130.209
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:20:18,320] User #350 (beef-cheese-burge) logged in on IP 174.95.130.209
+2024-01-13 15:20:18,482 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:20:58,724] User #16 (qgek) edited problem p12 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:26:26,816] User snomuffinz (wang.robert.mail@gmail.com) has initiated a registration request on IP 99.228.225.71
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:27:49,515] User #351 (snomuffinz) has successfully registered on IP 99.228.225.71
+[TOPSOJ] [auth] [INFO] [2024-01-13 15:27:56,414] User #351 (snomuffinz) logged in on IP 99.228.225.71
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:44:13,080] User #16 (qgek) edited problem p18 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:47:52,760] User #1 (admin) edited problem p18 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:48:25,066] User #1 (admin) edited problem p18 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:57:22,896] User #1 (admin) edited problem p19 in contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-13 15:57:40,514] User #1 (admin) edited problem p20 in contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-13 16:01:13,366] User #347 (Jeremyw) logged in on IP 198.52.190.227
+[TOPSOJ] [contest] [INFO] [2024-01-13 16:01:28,831] User #1 (admin) updated contest amc8mock1
+2024-01-13 16:03:05,586 INFO CTFOJ MainThread : Incorrect login attempt from IP 198.52.190.227
+[TOPSOJ] [auth] [INFO] [2024-01-13 16:03:33,533] User #349 (Hongxia) logged in on IP 198.52.190.227
+[TOPSOJ] [auth] [INFO] [2024-01-13 16:10:39,747] User #192 (Gimmy) logged in on IP 99.241.203.216
+[TOPSOJ] [contest] [INFO] [2024-01-13 16:19:30,882] User #16 (qgek) updated contest amc8mock1
+[TOPSOJ] [contest] [INFO] [2024-01-13 16:19:43,453] User #16 (qgek) updated contest amc8mock1
+[TOPSOJ] [auth] [INFO] [2024-01-13 16:34:36,706] User Olivia (cuilisha@gmail.com) has initiated a registration request on IP 184.147.104.158
+[TOPSOJ] [auth] [INFO] [2024-01-13 16:34:50,523] User #352 (Olivia) has successfully registered on IP 184.147.104.158
+[TOPSOJ] [auth] [INFO] [2024-01-13 16:34:54,234] User #352 (Olivia) logged in on IP 184.147.104.158
+[TOPSOJ] [contest] [INFO] [2024-01-13 16:37:38,234] User #1 (admin) edited problem p18 in contest amc8mock1
+2024-01-13 16:40:30,064 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-13 16:41:59,660] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-13 16:43:06,628] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-13 16:51:54,451] User #168 (okk) logged in on IP 216.8.155.191
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:01:53,161] User BobBurpee (shary@utschools.ca) has initiated a registration request on IP 70.55.42.93
+2024-01-13 17:01:57,898 INFO CTFOJ MainThread : User #353 (BobBurpee) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:02:08,310] User #353 (BobBurpee) has successfully registered on IP 70.55.42.93
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:02:10,797] User #353 (BobBurpee) logged in on IP 70.55.42.93
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:02:13,962] User Shawn-Mao (zhengqw.ca@gmail.com) has initiated a registration request on IP 24.150.176.107
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:02:42,483] User #354 (Shawn-Mao) has successfully registered on IP 24.150.176.107
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:03:05,593] User #354 (Shawn-Mao) logged in on IP 24.150.176.107
+2024-01-13 17:05:27,468 INFO CTFOJ MainThread : Incorrect login attempt from IP 24.150.176.107
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:05:57,657] User #354 (Shawn-Mao) logged in on IP 24.150.176.107
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:10:24,224] User #129 (htoshiro) logged in on IP 99.255.243.118
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:21:01,063] User #106 (yunz_qiao) logged in on IP 99.250.123.94
+2024-01-13 17:29:49,249 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.247.151.142
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:29:54,301] User #35 (strisbetter) logged in on IP 99.247.151.142
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:30:08,607] User #35 (strisbetter) logged in on IP 99.247.151.142
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:37:01,169] User #335 (angus_z02) logged in on IP 99.211.158.175
+[TOPSOJ] [auth] [INFO] [2024-01-13 17:50:03,968] User #226 (nicholasrweng) logged in on IP 24.6.136.30
+[TOPSOJ] [auth] [INFO] [2024-01-13 18:03:50,733] User #349 (Hongxia) logged in on IP 198.52.190.227
+[TOPSOJ] [auth] [INFO] [2024-01-13 18:04:09,082] User #4 (Retix) logged in on IP 142.198.250.103
+2024-01-13 18:45:06,644 ERROR application MainThread : Exception on /contest/amc1/problem/donotsolve [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/views/contest.py", line 315, in contest_problem
+    problem_number = int(problem_id[1:])
+                     ^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'onotsolve'
+[TOPSOJ] [auth] [INFO] [2024-01-13 19:12:58,001] User #289 (DesiSpy) logged in on IP 97.68.129.202
+[TOPSOJ] [auth] [INFO] [2024-01-13 19:52:43,376] User #349 (Hongxia) logged in on IP 198.52.190.227
+[TOPSOJ] [auth] [INFO] [2024-01-13 20:12:41,276] User Carl (carl.heye.gao@gmail.com) has initiated a registration request on IP 99.254.36.118
+[TOPSOJ] [auth] [INFO] [2024-01-13 20:12:53,805] User #355 (Carl) has successfully registered on IP 99.254.36.118
+[TOPSOJ] [auth] [INFO] [2024-01-13 20:13:08,855] User #355 (Carl) logged in on IP 99.254.36.118
+[TOPSOJ] [auth] [INFO] [2024-01-13 20:17:02,408] User #129 (htoshiro) logged in on IP 67.70.121.55
+[TOPSOJ] [auth] [INFO] [2024-01-13 20:17:15,671] User #129 (htoshiro) logged in on IP 67.70.121.55
+[TOPSOJ] [auth] [INFO] [2024-01-13 20:23:59,385] User #10 (Greb) logged in on IP 166.48.52.35
+2024-01-13 21:04:22,306 INFO CTFOJ MainThread : Incorrect login attempt from IP 97.68.129.202
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:04:32,961] User #289 (DesiSpy) logged in on IP 97.68.129.202
+2024-01-13 21:06:55,544 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:40:35,639] User yuzhe (yuzhebai@outlook.com) has initiated a registration request on IP 135.0.82.236
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:41:23,359] User yuzhebai42323232 (yuxinbai365@gmail.com) has initiated a registration request on IP 135.0.82.236
+2024-01-13 21:44:00,481 INFO CTFOJ MainThread : User #357 (yuzhebai42323232) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:44:28,334] User #357 (yuzhebai42323232) has successfully registered on IP 135.0.82.236
+2024-01-13 21:45:06,556 INFO CTFOJ MainThread : Incorrect login attempt from IP 135.0.82.236
+2024-01-13 21:45:17,358 INFO CTFOJ MainThread : Incorrect login attempt from IP 135.0.82.236
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:45:25,078] User #357 (yuzhebai42323232) logged in on IP 135.0.82.236
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:46:15,502] User #357 (yuzhebai42323232) logged in on IP 135.0.82.236
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:50:32,878] User Carlgao (carlnosen.chess@gmail.com) has initiated a registration request on IP 99.254.36.118
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:50:50,849] User #358 (Carlgao) has successfully registered on IP 99.254.36.118
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:50:53,213] User #358 (Carlgao) logged in on IP 99.254.36.118
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:51:05,825] User #358 (Carlgao) logged in on IP 99.254.36.118
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:53:49,662] User Yuzhebai1039 (yuzhebai1039@gmail.com) has initiated a registration request on IP 135.0.82.236
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:54:17,199] User #359 (Yuzhebai1039) has successfully registered on IP 135.0.82.236
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:54:27,326] User #359 (Yuzhebai1039) logged in on IP 135.0.82.236
+[TOPSOJ] [auth] [INFO] [2024-01-13 21:54:48,720] User #359 (Yuzhebai1039) logged in on IP 135.0.82.236
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:03:46,527] User #3 (jdabtieu) logged in on IP 72.53.247.147
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:05:11,028] User SofinaZ (sofinazhu@outlook.com) has initiated a registration request on IP 99.229.129.64
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:06:14,408] User #360 (SofinaZ) has successfully registered on IP 99.229.129.64
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:07:01,401] User #225 (_blobheart_) logged in on IP 185.236.200.24
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:07:28,428] User SofinaZhu (sofinazhu2023@gmail.com) has initiated a registration request on IP 99.229.129.64
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:09:05,730] User #361 (SofinaZhu) has successfully registered on IP 99.229.129.64
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:09:09,061] User #361 (SofinaZhu) logged in on IP 99.229.129.64
+[TOPSOJ] [profile] [INFO] [2024-01-13 22:11:08,512] User #16 (qgek) updated their profile.
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:27:50,772] User #206 (davis) logged in on IP 99.29.116.111
+2024-01-13 22:39:37,721 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.181.48.43
+2024-01-13 22:39:51,001 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.181.48.43
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:41:11,904] User #338 (reesoryie) logged in on IP 142.181.48.43
+2024-01-13 22:41:52,372 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.181.48.43
+2024-01-13 22:42:23,075 INFO CTFOJ MainThread : Incorrect login attempt from IP 142.181.48.43
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:42:48,758] User #338 (reesoryie) logged in on IP 142.181.48.43
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:50:48,163] User #359 (Yuzhebai1039) logged in on IP 135.0.82.236
+[TOPSOJ] [auth] [INFO] [2024-01-13 22:56:37,018] User #300 (RoboNinja303) logged in on IP 74.12.28.69
+[TOPSOJ] [auth] [INFO] [2024-01-13 23:10:55,342] User #79 (awesomeming327) logged in on IP 72.222.157.50
+[TOPSOJ] [auth] [INFO] [2024-01-13 23:25:59,440] User #131 (n6than) logged in on IP 99.229.133.181
+2024-01-13 23:26:26,653 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-13 23:33:19,909] User #350 (beef-cheese-burge) logged in on IP 174.95.130.209
+[TOPSOJ] [auth] [INFO] [2024-01-13 23:48:22,270] User #289 (DesiSpy) logged in on IP 74.199.42.37
+2024-01-14 00:17:15,118 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:27:45,931] User #21 (excelex) logged in on IP 104.28.133.22
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:38:32,372] User #349 (Hongxia) logged in on IP 198.52.190.227
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:38:34,428] User #349 (Hongxia) logged in on IP 198.52.190.227
+[2024-01-14 00:39:23 +0000] [2098] [CRITICAL] WORKER TIMEOUT (pid:2104)
+[2024-01-14 00:39:28 +0000] [2098] [CRITICAL] WORKER TIMEOUT (pid:2100)
+[2024-01-14 00:39:28 +0000] [2098] [CRITICAL] WORKER TIMEOUT (pid:2103)
+[2024-01-14 00:39:28 +0000] [2104] [INFO] Worker exiting (pid: 2104)
+[2024-01-14 00:39:29 +0000] [2098] [ERROR] Worker (pid:2104) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 00:39:29 +0000] [2100] [INFO] Worker exiting (pid: 2100)
+[2024-01-14 00:39:29 +0000] [2103] [INFO] Worker exiting (pid: 2103)
+[2024-01-14 00:39:29 +0000] [2098] [ERROR] Worker (pid:2100) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 00:39:29 +0000] [10414] [INFO] Booting worker with pid: 10414
+[2024-01-14 00:39:29 +0000] [10416] [INFO] Booting worker with pid: 10416
+[2024-01-14 00:39:29 +0000] [2098] [ERROR] Worker (pid:2103) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 00:39:29 +0000] [10422] [INFO] Booting worker with pid: 10422
+2024-01-14 00:39:39,696 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 00:39:39,707 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 00:39:39,956 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 00:39:39,961 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 00:39:40,121 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 00:39:40,132 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-14 00:39:56 +0000] [10416] [INFO] Worker exiting (pid: 10416)
+[2024-01-14 00:39:56 +0000] [10422] [INFO] Worker exiting (pid: 10422)
+[2024-01-14 00:39:56 +0000] [10414] [INFO] Worker exiting (pid: 10414)
+[2024-01-14 00:39:56 +0000] [2098] [INFO] Handling signal: term
+[2024-01-14 00:39:56 +0000] [2098] [ERROR] Worker (pid:10416) was sent SIGTERM!
+[2024-01-14 00:39:57 +0000] [2098] [ERROR] Worker (pid:10422) was sent SIGTERM!
+[2024-01-14 00:39:57 +0000] [2098] [ERROR] Worker (pid:10414) was sent SIGTERM!
+[2024-01-14 00:39:57 +0000] [2098] [INFO] Shutting down: Master
+[2024-01-14 00:40:32 +0000] [510] [INFO] Starting gunicorn 21.2.0
+[2024-01-14 00:40:32 +0000] [510] [INFO] Listening at: unix:/topsoj.sock (510)
+[2024-01-14 00:40:32 +0000] [510] [INFO] Using worker: sync
+[2024-01-14 00:40:32 +0000] [615] [INFO] Booting worker with pid: 615
+[2024-01-14 00:40:32 +0000] [616] [INFO] Booting worker with pid: 616
+[2024-01-14 00:40:32 +0000] [617] [INFO] Booting worker with pid: 617
+2024-01-14 00:40:37,739 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 00:40:37,742 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 00:40:37,982 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 00:40:37,983 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 00:40:38,274 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 00:40:38,275 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 00:41:05,671 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.95.217.42
+2024-01-14 00:41:29,402 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.95.217.42
+2024-01-14 00:42:35,360 INFO CTFOJ MainThread : Incorrect login attempt from IP 174.95.217.42
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:43:00,439] User jacqueline008 (newsolutionw88@gmail.com) has initiated a registration request on IP 174.95.217.42
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:43:33,697] User #362 (jacqueline008) has successfully registered on IP 174.95.217.42
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:49:59,672] User #347 (Jeremyw) logged in on IP 198.52.190.227
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:50:19,359] User siobhan (siobhan.huang123@gmail.com) has initiated a registration request on IP 24.150.117.70
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:50:32,031] User #363 (siobhan) has successfully registered on IP 24.150.117.70
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:50:34,713] User #363 (siobhan) logged in on IP 24.150.117.70
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:52:34,084] User denis_da_duck (ryane.huang123@gmail.com) has initiated a registration request on IP 76.67.122.37
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:52:55,214] User #364 (denis_da_duck) has successfully registered on IP 76.67.122.37
+[TOPSOJ] [auth] [INFO] [2024-01-14 00:52:58,420] User #364 (denis_da_duck) logged in on IP 76.67.122.37
+[TOPSOJ] [auth] [INFO] [2024-01-14 01:12:46,487] User #349 (Hongxia) logged in on IP 198.52.190.227
+[TOPSOJ] [auth] [INFO] [2024-01-14 01:16:23,965] User Username123 (brianhongboli@gmail.com) has initiated a registration request on IP 72.137.93.193
+[TOPSOJ] [auth] [INFO] [2024-01-14 01:16:49,118] User #294 (brayb0t) logged in on IP 174.239.84.101
+[TOPSOJ] [auth] [INFO] [2024-01-14 01:17:31,752] User #365 (Username123) has successfully registered on IP 72.137.93.193
+[TOPSOJ] [auth] [INFO] [2024-01-14 01:18:08,933] User TheRoyalCookie (yan.wanglucy@gmail.com) has initiated a registration request on IP 72.137.93.193
+[TOPSOJ] [auth] [INFO] [2024-01-14 01:18:22,829] User #366 (TheRoyalCookie) has successfully registered on IP 72.137.93.193
+[TOPSOJ] [auth] [INFO] [2024-01-14 01:19:19,637] User #366 (TheRoyalCookie) logged in on IP 72.137.93.193
+[TOPSOJ] [auth] [INFO] [2024-01-14 01:53:20,131] User #9 (botman) logged in on IP 99.241.41.155
+[TOPSOJ] [auth] [INFO] [2024-01-14 01:55:20,036] User #343 (wot) logged in on IP 66.22.165.69
+[TOPSOJ] [auth] [INFO] [2024-01-14 02:08:30,836] User Ellie (zijin.geng@gmail.com) has initiated a registration request on IP 210.250.118.126
+[TOPSOJ] [auth] [INFO] [2024-01-14 02:08:32,500] User #82 (Spike) logged in on IP 76.67.28.222
+2024-01-14 02:09:14,379 INFO CTFOJ MainThread : User #367 (Ellie) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2024-01-14 02:09:20,767] User #367 (Ellie) has successfully registered on IP 210.250.118.126
+[TOPSOJ] [auth] [INFO] [2024-01-14 02:09:31,176] User #367 (Ellie) logged in on IP 210.250.118.126
+[TOPSOJ] [auth] [INFO] [2024-01-14 02:20:12,655] User #163 (dnialh) logged in on IP 104.28.205.136
+[TOPSOJ] [auth] [INFO] [2024-01-14 02:25:25,930] User #362 (jacqueline008) logged in on IP 174.95.217.42
+[TOPSOJ] [auth] [INFO] [2024-01-14 02:56:07,318] User #51 (ninja888) logged in on IP 72.140.1.223
+[TOPSOJ] [auth] [INFO] [2024-01-14 02:56:07,347] User #51 (ninja888) logged in on IP 72.140.1.223
+[TOPSOJ] [auth] [INFO] [2024-01-14 03:39:47,800] User #10 (Greb) logged in on IP 166.48.52.35
+[TOPSOJ] [auth] [INFO] [2024-01-14 03:43:53,606] User #46 (tanofgerine) logged in on IP 184.146.0.118
+[TOPSOJ] [auth] [INFO] [2024-01-14 03:57:20,365] User #231 (vsarca) logged in on IP 65.110.221.241
+[TOPSOJ] [auth] [INFO] [2024-01-14 13:15:31,056] User Emily-Li (annatang1973@gmail.com) has initiated a registration request on IP 99.229.153.173
+[TOPSOJ] [auth] [INFO] [2024-01-14 13:16:06,358] User #368 (Emily-Li) has successfully registered on IP 99.229.153.173
+[TOPSOJ] [auth] [INFO] [2024-01-14 13:16:24,169] User #368 (Emily-Li) logged in on IP 99.229.153.173
+[2024-01-14 13:50:31 +0000] [615] [INFO] Worker exiting (pid: 615)
+[2024-01-14 13:50:31 +0000] [617] [INFO] Worker exiting (pid: 617)
+[2024-01-14 13:50:31 +0000] [616] [INFO] Worker exiting (pid: 616)
+[2024-01-14 13:50:31 +0000] [510] [INFO] Handling signal: term
+[2024-01-14 13:50:31 +0000] [510] [ERROR] Worker (pid:617) was sent SIGTERM!
+[2024-01-14 13:50:31 +0000] [510] [ERROR] Worker (pid:616) was sent SIGTERM!
+[2024-01-14 13:50:31 +0000] [510] [ERROR] Worker (pid:615) was sent SIGTERM!
+[2024-01-14 13:50:31 +0000] [510] [INFO] Shutting down: Master
+[2024-01-14 13:50:31 +0000] [11174] [INFO] Starting gunicorn 21.2.0
+[2024-01-14 13:50:31 +0000] [11174] [INFO] Listening at: unix:/topsoj.sock (11174)
+[2024-01-14 13:50:31 +0000] [11174] [INFO] Using worker: sync
+[2024-01-14 13:50:31 +0000] [11177] [INFO] Booting worker with pid: 11177
+[2024-01-14 13:50:31 +0000] [11178] [INFO] Booting worker with pid: 11178
+[2024-01-14 13:50:32 +0000] [11179] [INFO] Booting worker with pid: 11179
+2024-01-14 13:50:37,543 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 13:50:37,545 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 13:50:37,842 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 13:50:37,842 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 13:50:38,083 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 13:50:38,083 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-14 13:50:42,405] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-14 13:52:31,976] User #1 (admin) logged in on IP 99.228.220.108

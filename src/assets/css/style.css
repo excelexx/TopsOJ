@@ -147,6 +147,74 @@
     transform: rotate(45deg);
 }
 
+.custom-card {
+    border: 3px solid #741f22;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.banner {
+    color: #fff;
+    background-color: #741f22;
+    padding: 15px;
+}
+
+.info-section {
+    padding: 15px;
+}
+
+.additional-info {
+    border-top: 3px solid #741f22;
+    background-color: #ffbbbd;
+    padding: 15px;
+}
+
+.flex-zone-container {
+    display: flex;
+    justify-content: center;
+}
+
+.flex-zone {
+    width: 100%;
+    background-color:rgb(0, 0, 0);
+    border: 10px solid transparent;
+    border-image: linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
+    border-image-slice: 1;
+    padding: 10px;
+    border-radius: 10px;
+    color: white;
+}
+
+.flex-zone-header {
+    text-align: center;
+    padding: 10px;
+    font-size: 30px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border: 10px solid white transparent;
+}
+
+.list-group {
+    background-color: black;
+    color: white; /* To make the text visible on the black background */
+}
+
+.list-group-item {
+    border: 2px solid silver;
+    background-color: black;
+    color: white; /* To make the text visible on the black background */
+}
+
+blockquote {
+    color: #741f22;
+    font-style: italic;
+    margin-left: 10px;
+    font-weight: 600;
+}
+
 /****************** ADMIN PAGE LAYOUT ************************/
 .admin-card {
     padding: calc(var(--bs-gutter-x)/ 2);

@@ -7,8 +7,8 @@
 <h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
-        There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.
-        These are only <b>practice problems unrelated to the contest</b>.
+        <span>There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.</span><br>
+        <span>These are only <b>practice problems unrelated to the contest</b>.</span>
         <button type="button"
                 class="btn-close"
                 data-bs-dismiss="alert"
