@@ -2,4 +2,4 @@ The area of $\bigtriangleup ABC$ is $1$. As shown in the figure, $D$ and $E$ tri
 
 If the answer is $\frac{a}{b}$, input $a^b+2ab+b^a$.
 
-![problem image](https://drive.google.com/uc?id=1x1bhoqNbzGxLGA16RN4A13tckWSVQYzA)
+<img src="/static/geo1.png" width="600px">

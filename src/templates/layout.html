@@ -36,15 +36,15 @@
                             <li><a class="nav-link" href="/problems" data-toggle="tooltip" title="Go to practice problems.">Practice</a></li>
                             <li><a class="nav-link" href="/contests" data-toggle="tooltip"  title="Go to contests.">Contests</a></li>
                             <li><a class="nav-link" href="/rankings" data-toggle="tooltip" title="Go to regular rankings (unrelated to contests).">Rankings</a></li>
-                            <li><a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions" data-toggle="tooltip" title="Go to global submissions.">Submissions</a></li>
                             {% block contest_leaderboard %}{% endblock %}
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER", "SITE_TESTER"]) %}
                                 <li>
                                 <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
                                     <div id="help-dropdown" class="dropdown-content">
-                                        <a href="/team">Our Team</a>
-                                        <a href="/changelog">Changelog</a>
-                                        <a href="https://hetrixtools.com/report/uptime/e575014d7aa861c4b98b9e6819caf51a/" target="_blank">Server Uptime</a>
+                                        <a class="nav-link" href="/team">Our Team</a>
+                                        <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
+                                        <a class="nav-link" href="/changelog">Changelog</a>
+                                        <a class="nav-link" href="https://hetrixtools.com/report/uptime/e575014d7aa861c4b98b9e6819caf51a/" target="_blank">Server Uptime</a>
                                     </div>
                                 </li>
                             {% endif %}

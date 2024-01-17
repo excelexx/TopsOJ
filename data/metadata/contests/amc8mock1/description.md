@@ -1,3 +1,21 @@
+### $\textbf{1}^\textbf{st}$ place winners **(24/25)**
+- lw202277
+- PrinceZhang
+- beef-cheese-burge
+- Placeholdername
+
+### $\textbf{2}^\textbf{nd}$ place winners **(22/25)**
+- htoshiro
+- Spike
+- brayb0t
+- yujhtheyujh
+
+### $\textbf{3}^\textbf{rd}$ place winners **(21/25)**
+- Hongxia
+- Felix
+
+*****
+
 This contest was organized by **fireheartjerry** and **qgek**
 We give sincere thanks to **excelex**, **festyve**, **lifewath**, **XTL**, **chop**, and **retix** for their valuable problem setting and/or testing.
 

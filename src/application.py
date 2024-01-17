@@ -720,46 +720,6 @@ def potd_rankings():
     result_list.sort(key=lambda x: x['potd_points'], reverse=True)
     return render_template("gym/potd_rankings.html", rank_data=result_list)
 
-@app.route("/mathgym/potds")
-@login_required
-def potds():
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 50
-
-    solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
-                             uid=session["user_id"])
-    solved = set()
-    for row in solved_data:
-        solved.add(row["problem_id"])
-
-    data = db.execute(
-        ("SELECT problems.*, COUNT(DISTINCT problem_solved.user_id) AS sols "
-         "FROM problems LEFT JOIN problem_solved ON "
-         "problems.id=problem_solved.problem_id WHERE draft=0 AND problems.id LIKE 'potd%' "
-         "GROUP BY problems.id ORDER BY id ASC LIMIT 50 OFFSET ?"), page)
-    length = len(data)
-
-    
-    for row in data:
-        tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]
-        row['tags'] = []
-        for tid in tag_ids:
-            tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
-            row['tags'].append(tag_name)
-        row['tags'].sort()
-
-    is_ongoing_contest = len(db.execute(
-        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-         "start <= datetime('now') ORDER BY end DESC")))
-    
-    attempted = db.execute("SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
-                           "AND user_id=:uid", uid=session["user_id"])
-    incorrect = set([val['problem_id'] for val in attempted if val['problem_id'] not in solved])
-    return render_template('gym/potds.html',
-                           data=data, solved=solved, length=-(-length // 50), is_ongoing_contest=is_ongoing_contest, incorrect=incorrect)
-
 @app.route("/mathgym/mentalmath")
 @login_required
 def mental_math():
