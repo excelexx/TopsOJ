@@ -615,26 +615,25 @@
     sections.forEach(section => {
         section_btn = document.querySelector("#"+section+"-btn");
         section_btn.addEventListener("click", function () {
-           sections.forEach(function (s) {
-               let currentSection = document.getElementById(s);
-               currentSection.classList.add("hidden");
-               document.getElementById(s + "-btn").classList.remove("active");
-           });
-           document.getElementById(section).classList.remove("hidden");
-           document.getElementById(section+"-btn").classList.add("active");
+            sections.forEach(function (s) {
+                let currentSection = document.getElementById(s);
+                currentSection.classList.add("hidden");
+                document.getElementById(s + "-btn").classList.remove("active");
+            });
+            document.getElementById(section).classList.remove("hidden");
+            document.getElementById(section+"-btn").classList.add("active");
         });
     });
-  const elements = document.querySelectorAll('.custom-card, .flex-zone');
-  elements.forEach(element => {
-    element.addEventListener('mouseover', () => {
-      element.style.transition = 'transform 0.4s';
-      element.style.transform = 'scale(1.02)';
+    const elements = document.querySelectorAll('.custom-card, .flex-zone');
+    elements.forEach(element => {
+        element.addEventListener('mouseover', () => {
+        element.style.transition = 'transform 0.4s';
+        element.style.transform = 'scale(1.02)';
     });
-
     element.addEventListener('mouseout', () => {
-      element.style.transition = 'transform 0.2s';
-      element.style.transform = 'scale(1)';
+        element.style.transition = 'transform 0.2s';
+        element.style.transform = 'scale(1)';
     });
-  });
-    </script>
+});
+</script>
 {% endblock %}
