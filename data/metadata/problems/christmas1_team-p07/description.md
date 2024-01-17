@@ -1,0 +1,3 @@
+A unit square is drawn with vertices $A,B,C,D.$ Denote the midpoint of side $AD$ by $E$ and the midpoint of side $BE$ as $F$. Let the area of quadrilateral $DFBC$ be $\tfrac{a}{b}$ where $\gcd(a,b)=1$. Find $100a+b$
+
+<img src="https://cdn.discordapp.com/attachments/1191085670656114759/1191153022894612550/image.png?ex=65a466b3&is=6591f1b3&hm=d81e331549c453d1586cdcfd13ed82e0a251017969959001ee1b22cafa9a116b&" width="500px">

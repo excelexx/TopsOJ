@@ -1,0 +1,1 @@
+Consider a rhombus of side length $8$, with one of the acute angles being $45^\circ$. After a $90^\circ$ turn about the center, let the area swept out be $a+b\pi+c\pi\sqrt{2}$ where $a$, $b$, $c$ are integers. Find $a+b+c$.

@@ -1,4 +1,35 @@
 /****************** HOME PAGE LAYOUT *************************/
+
+/* The container <div> - needed to position the dropdown content */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #e63d43;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover {background-color: #ddd;}
+
+/* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
+.show {display:block;}
+
 .post-card {
     margin: 16px 0 16px 0;
     position: relative;
@@ -76,6 +107,15 @@
 #problem-description {
     overflow-x: auto;
     position: relative;
+}
+
+.user-group {
+    transition: all 1s ease;
+}
+
+.user-card:hover {
+   transform: scale(1.05);
+
 }
 
 /****************** CONTEST PAGE LAYOUT **********************/
@@ -213,6 +253,12 @@ blockquote {
     font-style: italic;
     margin-left: 10px;
     font-weight: 600;
+}
+
+.v-center{
+    margin: 0;
+    position: absolute;
+    top: 50%;
 }
 
 /****************** ADMIN PAGE LAYOUT ************************/
@@ -503,9 +549,9 @@ input:-webkit-autofill:active{
 }
 
 .dropdown-menu {
-    background-color: #741f22;
+    background-color: #e63d43;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    border: 3px solid #d8d1be;
+    border: 3px solid #741f22;
     border-radius: 15px;
     right: 0;
     display: none;
@@ -559,6 +605,7 @@ input:-webkit-autofill:active{
     color: white;
     font-weight: 550;
     border-radius: 7px;
+    border: 2px solid black;
     text-align: center;
     background-color: #ff0000;
     width: 80%;
@@ -886,7 +933,7 @@ input {
 
 .dark .dropdown:hover .dropdown-menu {
     display: block;
-    background-color: #0D6EFD;
+    background-color: #741f22;
 }
 
 .dark .nav-link {
@@ -910,7 +957,7 @@ input {
 }
 
 .dark .dropdown-menu {
-    background-color: #662625!important;
+    background-color: #741f22!important;
 }
 
 .dark .dropdown-item:hover {

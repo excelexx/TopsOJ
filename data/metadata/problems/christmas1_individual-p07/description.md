@@ -1,0 +1,1 @@
+Let $ABCD$ be a square with side length 24. Let $P$ be the point on side $AB$ with $AP = 8$, and let $AC$ and $DP$ intersect at $Q$. Find the area of $\triangle CQD$.

@@ -1,0 +1,1 @@
+Compute the sum of all $x$ that satisfies $\frac{8^x + 27^x}{12^x + 18^x} = \frac{7}{6}$.

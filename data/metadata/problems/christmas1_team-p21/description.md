@@ -1,0 +1,1 @@
+What is the value of $\lfloor \log_8 9+\log_9 10+ ... + \log_{63} 64 \rfloor$?

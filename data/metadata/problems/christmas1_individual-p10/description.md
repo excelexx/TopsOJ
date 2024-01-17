@@ -1,0 +1,1 @@
+The set $S$ consists of distinct integers such that the smallest is $0$ and the largest is $2015$. What is the minimum possible average value of the numbers in $S$?

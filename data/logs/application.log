@@ -1460,3 +1460,1197 @@ ValueError: invalid literal for int() with base 10: 'onotsolve'
 2024-01-14 13:50:38,083 DEBUG root MainThread : Settings validation: Homepage file exists.
 [TOPSOJ] [auth] [INFO] [2024-01-14 13:50:42,405] User #2 (fireheartjerry) logged in on IP 99.228.220.108
 [TOPSOJ] [auth] [INFO] [2024-01-14 13:52:31,976] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-14 14:03:25,688] User #340 (CoolAndrew) logged in on IP 216.58.16.118
+[2024-01-14 14:04:10 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:11177)
+[2024-01-14 14:04:12 +0000] [11174] [ERROR] Worker (pid:11177) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:04:12 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:11178)
+[2024-01-14 14:04:12 +0000] [11178] [INFO] Worker exiting (pid: 11178)
+[2024-01-14 14:04:12 +0000] [12015] [INFO] Booting worker with pid: 12015
+[2024-01-14 14:04:12 +0000] [11174] [ERROR] Worker (pid:11178) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:04:12 +0000] [12017] [INFO] Booting worker with pid: 12017
+2024-01-14 14:04:23,051 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:04:23,065 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 14:04:23,429 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:04:23,438 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-14 14:04:27,168] User #340 (CoolAndrew) logged in on IP 216.58.16.118
+[2024-01-14 14:05:10 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:11179)
+[2024-01-14 14:05:12 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12015)
+[2024-01-14 14:05:12 +0000] [12015] [INFO] Worker exiting (pid: 12015)
+[2024-01-14 14:05:12 +0000] [11174] [ERROR] Worker (pid:11179) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:05:13 +0000] [12039] [INFO] Booting worker with pid: 12039
+[2024-01-14 14:05:13 +0000] [11174] [ERROR] Worker (pid:12015) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:05:13 +0000] [12040] [INFO] Booting worker with pid: 12040
+[TOPSOJ] [auth] [INFO] [2024-01-14 14:05:22,512] User #340 (CoolAndrew) logged in on IP 216.58.16.118
+[2024-01-14 14:05:43 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12039)
+[2024-01-14 14:05:46 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12040)
+[2024-01-14 14:05:48 +0000] [11174] [ERROR] Worker (pid:12039) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:05:48 +0000] [11174] [ERROR] Worker (pid:12040) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:05:48 +0000] [12052] [INFO] Booting worker with pid: 12052
+[2024-01-14 14:05:48 +0000] [12053] [INFO] Booting worker with pid: 12053
+2024-01-14 14:05:49,708 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-14 14:06:17,353 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:06:17,472 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 14:06:17,591 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:06:17,679 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-14 14:06:19 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12052)
+[2024-01-14 14:06:19 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12053)
+[2024-01-14 14:06:19 +0000] [12053] [INFO] Worker exiting (pid: 12053)
+[2024-01-14 14:06:19 +0000] [12052] [INFO] Worker exiting (pid: 12052)
+[2024-01-14 14:06:20 +0000] [11174] [ERROR] Worker (pid:12053) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:06:20 +0000] [11174] [ERROR] Worker (pid:12052) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:06:20 +0000] [12062] [INFO] Booting worker with pid: 12062
+[2024-01-14 14:06:20 +0000] [12063] [INFO] Booting worker with pid: 12063
+[2024-01-14 14:06:51 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12062)
+[2024-01-14 14:06:53 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12063)
+[2024-01-14 14:06:56 +0000] [11174] [ERROR] Worker (pid:12062) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:06:56 +0000] [11174] [ERROR] Worker (pid:12063) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:06:56 +0000] [12078] [INFO] Booting worker with pid: 12078
+[2024-01-14 14:06:56 +0000] [12080] [INFO] Booting worker with pid: 12080
+[2024-01-14 14:06:57 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12017)
+[2024-01-14 14:06:59 +0000] [11174] [ERROR] Worker (pid:12017) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:06:59 +0000] [12083] [INFO] Booting worker with pid: 12083
+2024-01-14 14:07:04,701 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:07:04,716 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 14:07:04,994 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:07:05,035 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-14 14:07:30 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12083)
+[2024-01-14 14:07:35 +0000] [11174] [ERROR] Worker (pid:12083) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:07:35 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12080)
+[2024-01-14 14:07:35 +0000] [12080] [INFO] Worker exiting (pid: 12080)
+[2024-01-14 14:07:35 +0000] [12100] [INFO] Booting worker with pid: 12100
+[2024-01-14 14:07:36 +0000] [11174] [ERROR] Worker (pid:12080) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:07:36 +0000] [12109] [INFO] Booting worker with pid: 12109
+[2024-01-14 14:08:09 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12100)
+[2024-01-14 14:08:15 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12109)
+[2024-01-14 14:08:28 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12078)
+[2024-01-14 14:08:42 +0000] [11174] [ERROR] Worker (pid:12100) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:08:42 +0000] [11174] [ERROR] Worker (pid:12109) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:08:42 +0000] [12123] [INFO] Booting worker with pid: 12123
+[2024-01-14 14:08:42 +0000] [12124] [INFO] Booting worker with pid: 12124
+[2024-01-14 14:08:42 +0000] [11174] [ERROR] Worker (pid:12078) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:08:43 +0000] [12125] [INFO] Booting worker with pid: 12125
+[2024-01-14 14:09:16 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12123)
+[2024-01-14 14:09:21 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12124)
+[2024-01-14 14:09:25 +0000] [11174] [CRITICAL] WORKER TIMEOUT (pid:12125)
+[2024-01-14 14:09:32 +0000] [11174] [ERROR] Worker (pid:12123) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:09:32 +0000] [11174] [ERROR] Worker (pid:12124) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:09:32 +0000] [11174] [ERROR] Worker (pid:12125) was sent SIGKILL! Perhaps out of memory?
+[2024-01-14 14:09:32 +0000] [12154] [INFO] Booting worker with pid: 12154
+[2024-01-14 14:09:32 +0000] [12155] [INFO] Booting worker with pid: 12155
+[2024-01-14 14:09:32 +0000] [12156] [INFO] Booting worker with pid: 12156
+2024-01-14 14:09:38,212 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:09:38,214 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 14:09:38,532 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:09:38,532 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 14:09:38,697 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:09:38,697 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-14 14:09:39,054] User #340 (CoolAndrew) logged in on IP 216.58.16.118
+2024-01-14 14:09:39,216 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-14 14:09:39,324 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-14 14:09:39,604] User #340 (CoolAndrew) logged in on IP 216.58.16.118
+[TOPSOJ] [auth] [INFO] [2024-01-14 14:09:45,986] User #340 (CoolAndrew) logged in on IP 216.58.16.118
+[2024-01-14 14:10:05 +0000] [12154] [INFO] Worker exiting (pid: 12154)
+[2024-01-14 14:10:05 +0000] [12155] [INFO] Worker exiting (pid: 12155)
+[2024-01-14 14:10:05 +0000] [12156] [INFO] Worker exiting (pid: 12156)
+[2024-01-14 14:10:05 +0000] [11174] [INFO] Handling signal: term
+[2024-01-14 14:10:06 +0000] [11174] [ERROR] Worker (pid:12155) was sent SIGTERM!
+[2024-01-14 14:10:06 +0000] [11174] [ERROR] Worker (pid:12156) was sent SIGTERM!
+[2024-01-14 14:10:06 +0000] [11174] [ERROR] Worker (pid:12154) was sent SIGTERM!
+[2024-01-14 14:10:06 +0000] [11174] [INFO] Shutting down: Master
+[2024-01-14 14:10:44 +0000] [525] [INFO] Starting gunicorn 21.2.0
+[2024-01-14 14:10:44 +0000] [525] [INFO] Listening at: unix:/topsoj.sock (525)
+[2024-01-14 14:10:44 +0000] [525] [INFO] Using worker: sync
+[2024-01-14 14:10:44 +0000] [597] [INFO] Booting worker with pid: 597
+[2024-01-14 14:10:44 +0000] [598] [INFO] Booting worker with pid: 598
+[2024-01-14 14:10:45 +0000] [600] [INFO] Booting worker with pid: 600
+2024-01-14 14:10:49,975 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:10:49,977 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 14:10:50,182 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:10:50,184 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-14 14:10:50,473 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-14 14:10:50,474 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [problem] [INFO] [2024-01-14 14:29:01,070] User #16 (qgek) created problem potd_0039
+[TOPSOJ] [auth] [INFO] [2024-01-14 16:13:35,544] User snowfallcity (ctqq@gmail.com) has initiated a registration request on IP 142.186.132.230
+[TOPSOJ] [auth] [INFO] [2024-01-14 16:15:08,440] User snowy_m (ctianqq@gmail.com) has initiated a registration request on IP 142.186.132.230
+[TOPSOJ] [auth] [INFO] [2024-01-14 16:15:32,163] User #370 (snowy_m) has successfully registered on IP 142.186.132.230
+[TOPSOJ] [auth] [INFO] [2024-01-14 16:15:36,529] User #370 (snowy_m) logged in on IP 142.186.132.230
+[TOPSOJ] [auth] [INFO] [2024-01-14 16:26:39,417] User #82 (Spike) logged in on IP 76.67.28.222
+[TOPSOJ] [auth] [INFO] [2024-01-14 17:42:30,967] User #342 (Civical) logged in on IP 160.32.200.243
+[TOPSOJ] [problem] [INFO] [2024-01-14 18:50:54,850] User #16 (qgek) created problem potd_0040
+[TOPSOJ] [auth] [INFO] [2024-01-14 19:02:13,153] User #289 (DesiSpy) logged in on IP 74.199.42.37
+2024-01-14 19:09:51,983 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-14 19:09:54,855 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-14 19:24:12,922] User #342 (Civical) logged in on IP 160.32.200.243
+[TOPSOJ] [auth] [INFO] [2024-01-14 19:28:55,977] User #82 (Spike) logged in on IP 207.219.108.179
+[TOPSOJ] [auth] [INFO] [2024-01-14 19:46:10,724] User Felix (luciasyj123@gmail.com) has initiated a registration request on IP 99.228.46.156
+[TOPSOJ] [auth] [INFO] [2024-01-14 19:47:02,247] User #371 (Felix) has successfully registered on IP 99.228.46.156
+[TOPSOJ] [auth] [INFO] [2024-01-14 19:47:14,858] User #371 (Felix) logged in on IP 99.228.46.156
+[TOPSOJ] [auth] [INFO] [2024-01-14 19:48:00,442] User #195 (festyve) logged in on IP 209.202.192.20
+2024-01-14 19:50:45,355 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-14 19:50:46,405 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-14 19:50:46,560 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-14 19:50:46,736 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-14 19:50:46,927 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-14 20:31:15,428] User #350 (beef-cheese-burge) logged in on IP 174.95.130.209
+[TOPSOJ] [auth] [INFO] [2024-01-14 20:33:04,612] User #50 (chocoglaze) logged in on IP 64.229.80.85
+[TOPSOJ] [auth] [INFO] [2024-01-14 21:09:34,118] User #294 (brayb0t) logged in on IP 67.235.204.91
+[TOPSOJ] [auth] [INFO] [2024-01-14 21:26:59,523] User Alicialiu (alicialiu2019@gmail.com) has initiated a registration request on IP 99.241.37.32
+[TOPSOJ] [auth] [INFO] [2024-01-14 21:27:07,786] User #372 (Alicialiu) has successfully registered on IP 99.241.37.32
+[TOPSOJ] [auth] [INFO] [2024-01-14 21:27:11,177] User #372 (Alicialiu) logged in on IP 99.241.37.32
+[TOPSOJ] [auth] [INFO] [2024-01-14 21:27:51,365] User #372 (Alicialiu) logged in on IP 99.241.37.32
+[TOPSOJ] [auth] [INFO] [2024-01-14 21:56:34,808] User #45 (XTL) logged in on IP 99.225.156.157
+[TOPSOJ] [auth] [INFO] [2024-01-14 23:29:07,822] User #163 (dnialh) logged in on IP 24.23.248.163
+2024-01-14 23:29:07,846 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-14 23:52:35,756] User dhiloshan (dhiloshan@gmail.com) has initiated a registration request on IP 99.228.237.190
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:06:41,364] User #76 (lw202277) logged in on IP 99.228.250.246
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:10:56,493] User #373 (dhiloshan) initiated a password reset from IP 99.228.237.190
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:11:09,417] User with email dhiloshan@gmail.com has cancelled registration on IP 99.228.237.190
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:11:35,602] User dhiloshan (dhiloshan@gmail.com) has initiated a registration request on IP 99.228.237.190
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:12:10,279] User #373 (dhiloshan) has successfully registered on IP 99.228.237.190
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:12:17,060] User #373 (dhiloshan) logged in on IP 99.228.237.190
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:22:17,604] User #373 (dhiloshan) logged in on IP 99.228.237.190
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:27:32,906] User #361 (SofinaZhu) logged in on IP 99.229.129.64
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:37:00,846] User #21 (excelex) logged in on IP 70.55.40.128
+2024-01-15 00:58:37,157 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.255.243.118
+2024-01-15 00:58:49,580 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.255.243.118
+[TOPSOJ] [auth] [INFO] [2024-01-15 00:59:03,940] User #129 (htoshiro) logged in on IP 99.255.243.118
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:30:20,037] User Yuhan (yuhan988@gmail.com) has initiated a registration request on IP 142.161.62.98
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:33:55,314] User YuhanW (yuhanw988@gmail.com) has initiated a registration request on IP 142.161.62.98
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:34:10,620] User #375 (YuhanW) has successfully registered on IP 142.161.62.98
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:34:38,716] User #375 (YuhanW) logged in on IP 142.161.62.98
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:35:57,434] User #289 (DesiSpy) logged in on IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:35:57,870] User #375 (YuhanW) logged in on IP 142.161.62.98
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:36:07,185] User #289 (DesiSpy) logged in on IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:42:52,706] User #375 (YuhanW) logged in on IP 142.161.62.98
+2024-01-15 01:43:17,126 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-15 01:43:29,397 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:55:25,259] User Madelynli (madelynli0115@gmail.com) has initiated a registration request on IP 67.70.4.111
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:59:14,898] User #376 (Madelynli) has successfully registered on IP 67.70.4.111
+[TOPSOJ] [auth] [INFO] [2024-01-15 01:59:35,900] User #376 (Madelynli) logged in on IP 67.70.4.111
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:00:21,215] User #40 (herosoulz) logged in on IP 74.15.5.63
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:02:02,811] User Sunzeyuan (lihuadai0@gmail.com) has initiated a registration request on IP 198.200.64.57
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:02:06,963] User #16 (qgek) logged in on IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:03:16,727] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:04:11,077] User #376 (Madelynli) logged in on IP 67.70.4.111
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:06:51,414] User #129 (htoshiro) logged in on IP 99.255.243.118
+2024-01-15 02:09:38,875 INFO CTFOJ MainThread : Incorrect login attempt from IP 67.70.4.111
+2024-01-15 02:09:52,463 INFO CTFOJ MainThread : Incorrect login attempt from IP 67.70.4.111
+2024-01-15 02:10:03,986 INFO CTFOJ MainThread : Incorrect login attempt from IP 67.70.4.111
+2024-01-15 02:10:17,709 INFO CTFOJ MainThread : Incorrect login attempt from IP 67.70.4.111
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:10:35,599] User #4 (Retix) logged in on IP 142.198.250.103
+2024-01-15 02:11:24,935 INFO CTFOJ MainThread : Incorrect login attempt from IP 67.70.4.111
+2024-01-15 02:11:59,022 INFO CTFOJ MainThread : Incorrect login attempt from IP 67.70.4.111
+2024-01-15 02:12:21,324 INFO CTFOJ MainThread : Incorrect login attempt from IP 67.70.4.111
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:12:30,550] User #376 (Madelynli) logged in on IP 67.70.4.111
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:12:48,352] User #376 (Madelynli) logged in on IP 67.70.4.111
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:22:23,182] User #1 (admin) exported problem p03 from contest christmas1_team to christmas1_team-p03
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:22:33,377] User #1 (admin) exported problem p04 from contest christmas1_team to christmas1_team-p04
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:22:43,115] User #1 (admin) exported problem p05 from contest christmas1_team to christmas1_team-p05
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:22:48,589] User #1 (admin) exported problem p06 from contest christmas1_team to christmas1_team-p06
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:22:53,878] User #1 (admin) exported problem p07 from contest christmas1_team to christmas1_team-p07
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:23:06,604] User #1 (admin) exported problem p08 from contest christmas1_team to christmas1_team-p08
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:23:23,596] User #1 (admin) exported problem p09 from contest christmas1_team to christmas1_team-p09
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:23:34,294] User #1 (admin) exported problem p10 from contest christmas1_team to christmas1_team-p10
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:23:44,919] User #1 (admin) exported problem p11 from contest christmas1_team to christmas1_team-p11
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:24:04,214] User #1 (admin) exported problem p12 from contest christmas1_team to christmas1_team-p12
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:24:15,885] User #1 (admin) exported problem p13 from contest christmas1_team to christmas1_team-p13
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:24:22,248] User #1 (admin) exported problem p14 from contest christmas1_team to christmas1_team-p14
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:24:33,208] User #1 (admin) exported problem p15 from contest christmas1_team to christmas1_team-p15
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:24:40,397] User #1 (admin) exported problem p16 from contest christmas1_team to christmas1_team-p16
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:25:18,154] User #1 (admin) exported problem p17 from contest christmas1_team to christmas1_team-p17
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:25:30,525] User #1 (admin) exported problem p18 from contest christmas1_team to christmas1_team-p18
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:25:44,241] User #1 (admin) exported problem p19 from contest christmas1_team to christmas1_team-p19
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:25:56,197] User #1 (admin) exported problem p20 from contest christmas1_team to christmas1_team-p20
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:26:02,669] User #1 (admin) exported problem p21 from contest christmas1_team to christmas1_team-p21
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:26:25,806] User #1 (admin) exported problem p22 from contest christmas1_team to christmas1_team-p22
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:26:34,617] User #1 (admin) exported problem p23 from contest christmas1_team to christmas1_team-p23
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:26:41,837] User #1 (admin) exported problem p24 from contest christmas1_team to christmas1_team-p24
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:26:48,138] User #1 (admin) exported problem p25 from contest christmas1_team to christmas1_team-p25
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:26:55,508] User #1 (admin) exported problem p26 from contest christmas1_team to christmas1_team-p26
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:27:01,429] User #1 (admin) exported problem p27 from contest christmas1_team to christmas1_team-p27
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:27:12,180] User #1 (admin) exported problem p28 from contest christmas1_team to christmas1_team-p28
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:27:31,019] User #1 (admin) exported problem p29 from contest christmas1_team to christmas1_team-p29
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:27:35,244] User #1 (admin) exported problem p30 from contest christmas1_team to christmas1_team-p30
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:27:44,180] User #1 (admin) updated problem christmas1_team-p29
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:28:30,031] User #1 (admin) exported problem p01 from contest christmas1_individual to christmas1_individual-p01
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:28:40,579] User #1 (admin) exported problem p02 from contest christmas1_individual to christmas1_individual-p02
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:28:45,788] User #1 (admin) exported problem p03 from contest christmas1_individual to christmas1_individual-p03
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:28:50,618] User #1 (admin) exported problem p04 from contest christmas1_individual to christmas1_individual-p04
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:28:55,723] User #1 (admin) exported problem p05 from contest christmas1_individual to christmas1_individual-p05
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:29:03,603] User #1 (admin) exported problem p06 from contest christmas1_individual to christmas1_individual-p06
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:29:15,148] User #1 (admin) exported problem p07 from contest christmas1_individual to christmas1_individual-p07
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:29:20,968] User #1 (admin) exported problem p08 from contest christmas1_individual to christmas1_individual-p08
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:29:40,798] User #1 (admin) exported problem p09 from contest christmas1_individual to christmas1_individual-p09
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:30:01,038] User #1 (admin) exported problem p10 from contest christmas1_individual to christmas1_individual-p10
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:30:06,702] User #1 (admin) exported problem p11 from contest christmas1_individual to christmas1_individual-p11
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:30:11,850] User #1 (admin) exported problem p12 from contest christmas1_individual to christmas1_individual-p12
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:30:22,362] User #1 (admin) exported problem p13 from contest christmas1_individual to christmas1_individual-p13
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:30:29,183] User #1 (admin) exported problem p14 from contest christmas1_individual to christmas1_individual-p14
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:30:37,509] User #1 (admin) exported problem p15 from contest christmas1_individual to christmas1_individual-p15
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:30:42,643] User #1 (admin) exported problem p16 from contest christmas1_individual to christmas1_individual-p16
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:30:50,800] User #1 (admin) exported problem p17 from contest christmas1_individual to christmas1_individual-p17
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:30:56,353] User #1 (admin) exported problem p18 from contest christmas1_individual to christmas1_individual-p18
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:31:02,778] User #1 (admin) exported problem p19 from contest christmas1_individual to christmas1_individual-p19
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:31:08,985] User #1 (admin) exported problem p20 from contest christmas1_individual to christmas1_individual-p20
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:32:35,135] User #1 (admin) exported problem s1p1 from contest christmas1_guts to christmas1_guts-s1p1
+[TOPSOJ] [problem] [INFO] [2024-01-15 02:32:41,149] User #1 (admin) deleted problem christmas1_guts-s1p1
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:35:42,683] User #350 (beef-cheese-burge) logged in on IP 142.180.190.30
+[TOPSOJ] [auth] [INFO] [2024-01-15 02:50:31,990] User Hannah_2024 (201104@yahoo.ca) has initiated a registration request on IP 99.240.192.6
+2024-01-15 02:56:01,235 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.240.192.6
+2024-01-15 02:56:29,437 INFO CTFOJ MainThread : User #378 (Hannah_2024) tried to login but has not comfirmed their account
+2024-01-15 03:07:00,710 INFO CTFOJ MainThread : User #378 (Hannah_2024) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2024-01-15 03:18:31,166] User stonks (rio.cao@student.tdsb.on.ca) has initiated a registration request on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 03:18:56,332] User #379 (stonks) has successfully registered on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 03:19:07,643] User #379 (stonks) logged in on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 03:39:46,312] User #342 (Civical) logged in on IP 160.32.200.243
+[TOPSOJ] [auth] [INFO] [2024-01-15 03:42:42,091] User #21 (excelex) logged in on IP 70.55.40.128
+[TOPSOJ] [auth] [INFO] [2024-01-15 03:56:59,489] User #107 (yujhtheyujh) logged in on IP 45.74.67.3
+2024-01-15 03:59:38,606 INFO CTFOJ MainThread : Incorrect login attempt from IP 74.15.5.63
+[TOPSOJ] [auth] [INFO] [2024-01-15 03:59:49,078] User #40 (herosoulz) logged in on IP 74.15.5.63
+[TOPSOJ] [auth] [INFO] [2024-01-15 05:15:53,874] User ethan (lilylilin@hotmail.com) has initiated a registration request on IP 38.20.179.14
+[TOPSOJ] [auth] [INFO] [2024-01-15 05:17:34,292] User #380 (ethan) has successfully registered on IP 38.20.179.14
+[TOPSOJ] [auth] [INFO] [2024-01-15 05:17:49,059] User #380 (ethan) logged in on IP 38.20.179.14
+[TOPSOJ] [auth] [INFO] [2024-01-15 12:57:37,321] User #76 (lw202277) logged in on IP 99.228.250.246
+[TOPSOJ] [auth] [INFO] [2024-01-15 13:24:28,681] User #76 (lw202277) logged in on IP 149.57.28.41
+[TOPSOJ] [auth] [INFO] [2024-01-15 13:29:54,031] User #289 (DesiSpy) logged in on IP 74.199.42.37
+2024-01-15 13:29:55,521 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-15 13:40:29,205] User #1 (admin) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-15 13:43:48,601] User #40 (herosoulz) logged in on IP 76.9.209.30
+[TOPSOJ] [auth] [INFO] [2024-01-15 13:44:06,957] User #40 (herosoulz) logged in on IP 76.9.209.30
+[2024-01-15 13:59:25 +0000] [525] [INFO] Handling signal: term
+[2024-01-15 13:59:25 +0000] [597] [INFO] Worker exiting (pid: 597)
+[2024-01-15 13:59:25 +0000] [598] [INFO] Worker exiting (pid: 598)
+[2024-01-15 13:59:25 +0000] [600] [INFO] Worker exiting (pid: 600)
+[2024-01-15 13:59:27 +0000] [525] [INFO] Shutting down: Master
+[2024-01-15 14:00:00 +0000] [535] [INFO] Starting gunicorn 21.2.0
+[2024-01-15 14:00:00 +0000] [535] [INFO] Listening at: unix:/topsoj.sock (535)
+[2024-01-15 14:00:00 +0000] [535] [INFO] Using worker: sync
+[2024-01-15 14:00:00 +0000] [614] [INFO] Booting worker with pid: 614
+[2024-01-15 14:00:00 +0000] [615] [INFO] Booting worker with pid: 615
+[2024-01-15 14:00:00 +0000] [618] [INFO] Booting worker with pid: 618
+2024-01-15 14:00:04,967 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-15 14:00:04,967 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-15 14:00:05,158 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-15 14:00:05,158 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-15 14:00:05,519 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-15 14:00:05,521 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-15 14:06:25,902 INFO CTFOJ MainThread : Incorrect login attempt from IP 199.243.248.202
+2024-01-15 14:07:02,671 INFO CTFOJ MainThread : Incorrect login attempt from IP 199.243.248.202
+2024-01-15 14:07:27,626 INFO CTFOJ MainThread : Incorrect login attempt from IP 199.243.248.202
+[TOPSOJ] [auth] [INFO] [2024-01-15 14:07:37,330] User #95 (Moonlight) logged in on IP 199.243.248.202
+[TOPSOJ] [auth] [INFO] [2024-01-15 14:11:50,804] User #246 (NotPoggo) logged in on IP 76.9.209.30
+[TOPSOJ] [problem] [INFO] [2024-01-15 14:20:56,338] User #1 (admin) deleted problem test
+[TOPSOJ] [auth] [INFO] [2024-01-15 14:22:51,269] User #21 (excelex) logged in on IP 184.151.190.191
+[TOPSOJ] [auth] [INFO] [2024-01-15 14:28:48,284] User #251 (get-isekaid-by-truck-kun) logged in on IP 199.235.43.251
+[TOPSOJ] [auth] [INFO] [2024-01-15 14:34:54,519] User #16 (qgek) logged in on IP 76.9.209.70
+[TOPSOJ] [problem] [INFO] [2024-01-15 14:37:09,829] User #1 (admin) created problem potd_0041
+[TOPSOJ] [auth] [INFO] [2024-01-15 14:48:31,190] User #37 (lptoggled) initiated a password reset from IP 199.243.248.194
+[TOPSOJ] [auth] [INFO] [2024-01-15 14:49:31,608] User #37 completed a password reset from IP 199.243.248.194
+[TOPSOJ] [auth] [INFO] [2024-01-15 14:49:47,597] User #37 (lptoggled) logged in on IP 199.243.248.194
+2024-01-15 14:52:04,420 INFO CTFOJ MainThread : Incorrect login attempt from IP 209.221.90.250
+[TOPSOJ] [auth] [INFO] [2024-01-15 15:32:27,760] User #21 (excelex) logged in on IP 104.28.133.19
+2024-01-15 15:33:05,780 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 779, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Next'
+2024-01-15 15:33:07,895 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 779, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Next'
+2024-01-15 15:33:09,107 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 779, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Next'
+2024-01-15 15:33:10,242 ERROR application MainThread : Exception on /problems [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 779, in problems
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Next'
+[TOPSOJ] [auth] [INFO] [2024-01-15 16:22:39,787] User #16 (qgek) logged in on IP 76.9.209.70
+2024-01-15 16:22:39,910 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-15 16:30:49,503] User #76 (lw202277) logged in on IP 99.209.28.242
+2024-01-15 16:35:56,437 ERROR application MainThread : Exception on /users/DesiSpy/profile/edit [POST]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1051, in editprofile
+    return render_template('problem/edit_problem.html', user_data=user_data[0]), 400
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/root/TopsOJ/src/templates/problem/edit_problem.html", line 1, in top-level template code
+    {% extends "layout.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/layout.html", line 13, in top-level template code
+    <title>{% block title %}{% endblock %} • {{ CLUB_NAME }}</title>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/templates/problem/edit_problem.html", line 3, in block 'title'
+    {% block title %}Edit {{ data["name"] }}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 466, in getitem
+    return obj[argument]
+           ~~~^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'data' is undefined
+2024-01-15 17:00:57,828 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.9.209.70
+2024-01-15 17:01:11,169 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.9.209.70
+2024-01-15 17:01:48,060 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.9.209.70
+2024-01-15 17:01:55,452 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.9.209.70
+2024-01-15 17:02:07,156 INFO CTFOJ MainThread : Incorrect login attempt from IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-15 17:02:17,695] User #9 (botman) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-15 17:08:26,802] User #19 (Munch) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-15 17:22:49,616] User #79 (awesomeming327) logged in on IP 72.222.157.50
+[TOPSOJ] [auth] [INFO] [2024-01-15 17:36:12,017] User #120 (lukas142434) initiated a password reset from IP 99.241.136.143
+[TOPSOJ] [auth] [INFO] [2024-01-15 17:55:24,613] User #120 completed a password reset from IP 99.241.136.143
+[TOPSOJ] [auth] [INFO] [2024-01-15 17:55:28,646] User #120 (lukas142434) logged in on IP 99.241.136.143
+[TOPSOJ] [auth] [INFO] [2024-01-15 17:58:55,401] User #16 (qgek) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-15 18:34:06,369] User #131 (n6than) logged in on IP 75.98.203.150
+[TOPSOJ] [auth] [INFO] [2024-01-15 18:45:38,883] User #222 (Snowfall) logged in on IP 138.51.70.134
+[TOPSOJ] [auth] [INFO] [2024-01-15 19:06:29,828] User #1 (admin) logged in on IP 78.31.205.49
+[TOPSOJ] [auth] [INFO] [2024-01-15 19:14:53,067] User #76 (lw202277) logged in on IP 149.57.28.42
+[TOPSOJ] [auth] [INFO] [2024-01-15 19:37:13,783] User #195 (festyve) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-15 19:37:23,732] Permissions changed for user #195 (festyve). Granted ['ADMIN'].  Performed by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-15 19:37:32,877] User #195 (festyve) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-15 19:53:27,915] Permissions changed for user #195 (festyve). Revoked ['ADMIN'].  Performed by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2024-01-15 19:53:54,899] User #43 (pro37_497) logged in on IP 72.143.205.96
+[2024-01-15 19:54:05 +0000] [535] [INFO] Handling signal: term
+[2024-01-15 19:54:05 +0000] [614] [INFO] Worker exiting (pid: 614)
+[2024-01-15 19:54:05 +0000] [615] [INFO] Worker exiting (pid: 615)
+[2024-01-15 19:54:05 +0000] [618] [INFO] Worker exiting (pid: 618)
+[2024-01-15 19:54:05 +0000] [535] [ERROR] Worker (pid:614) was sent SIGTERM!
+[2024-01-15 19:54:06 +0000] [535] [INFO] Shutting down: Master
+[2024-01-15 19:54:06 +0000] [10145] [INFO] Starting gunicorn 21.2.0
+[2024-01-15 19:54:06 +0000] [10145] [INFO] Listening at: unix:/topsoj.sock (10145)
+[2024-01-15 19:54:06 +0000] [10145] [INFO] Using worker: sync
+[2024-01-15 19:54:06 +0000] [10147] [INFO] Booting worker with pid: 10147
+[2024-01-15 19:54:06 +0000] [10148] [INFO] Booting worker with pid: 10148
+[2024-01-15 19:54:06 +0000] [10149] [INFO] Booting worker with pid: 10149
+2024-01-15 19:54:09,832 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-15 19:54:09,833 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-15 19:54:10,039 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-15 19:54:10,039 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-15 19:54:10,232 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-15 19:54:10,233 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-15 19:54:39,345] User #43 (pro37_497) logged in on IP 72.143.205.96
+[TOPSOJ] [auth] [INFO] [2024-01-15 20:05:43,574] User #285 (RyanStaal) logged in on IP 80.60.187.132
+[TOPSOJ] [auth] [INFO] [2024-01-15 20:21:45,908] User #76 (lw202277) logged in on IP 99.209.28.242
+[TOPSOJ] [auth] [INFO] [2024-01-15 20:52:35,108] User #131 (n6than) logged in on IP 78.31.205.133
+[TOPSOJ] [auth] [INFO] [2024-01-15 21:23:24,417] User samm (lloydminecraft990@gmail.com) has initiated a registration request on IP 99.229.97.220
+[TOPSOJ] [auth] [INFO] [2024-01-15 21:24:27,534] User sammeng0125 (ilku83765@gmail.com) has initiated a registration request on IP 99.229.97.220
+[TOPSOJ] [auth] [INFO] [2024-01-15 21:25:41,642] User #382 (sammeng0125) has successfully registered on IP 99.229.97.220
+[TOPSOJ] [auth] [INFO] [2024-01-15 21:25:55,722] User #382 (sammeng0125) logged in on IP 99.229.97.220
+[TOPSOJ] [auth] [INFO] [2024-01-15 21:39:52,732] User #195 (festyve) logged in on IP 209.202.192.20
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:08:32,711] User #129 (htoshiro) logged in on IP 99.255.243.118
+2024-01-15 22:31:07,221 INFO CTFOJ MainThread : Incorrect login attempt from IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:31:15,501] User #379 (stonks) logged in on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:42:01,388] User stonksup (riocao921@outlook.com) has initiated a registration request on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:42:58,012] User #383 (stonksup) has successfully registered on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:45:58,899] User #362 (jacqueline008) logged in on IP 174.95.217.42
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:46:37,950] User #383 (stonksup) logged in on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:46:38,159] User #383 (stonksup) logged in on IP 216.165.196.214
+[2024-01-15 22:46:50 +0000] [10145] [CRITICAL] WORKER TIMEOUT (pid:10148)
+[2024-01-15 22:46:50 +0000] [10148] [INFO] Worker exiting (pid: 10148)
+[2024-01-15 22:46:50 +0000] [10145] [ERROR] Worker (pid:10148) exited with code 1
+[2024-01-15 22:46:50 +0000] [10145] [ERROR] Worker (pid:10148) exited with code 1.
+[2024-01-15 22:46:50 +0000] [14981] [INFO] Booting worker with pid: 14981
+2024-01-15 22:46:52,432 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-15 22:46:52,434 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:51:25,062] User #383 (stonksup) logged in on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:51:25,445] User #383 (stonksup) logged in on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:51:54,933] User #383 (stonksup) logged in on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-15 22:52:35,773] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-15 23:10:13,386] User #289 (DesiSpy) logged in on IP 74.199.42.37
+2024-01-15 23:11:18,602 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-15 23:23:32,458] User #375 (YuhanW) logged in on IP 142.161.62.98
+[TOPSOJ] [auth] [INFO] [2024-01-15 23:46:06,739] User #16 (qgek) logged in on IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2024-01-15 23:50:31,829] User DK66666 (dwang2013@hotmail.com) has initiated a registration request on IP 172.98.153.152
+[TOPSOJ] [auth] [INFO] [2024-01-15 23:52:39,517] User #350 (beef-cheese-burge) logged in on IP 142.180.190.30
+[TOPSOJ] [auth] [INFO] [2024-01-15 23:53:52,940] User #361 (SofinaZhu) logged in on IP 99.229.129.64
+[TOPSOJ] [auth] [INFO] [2024-01-15 23:55:19,948] User Sushi (dwang@hotmail.com) has initiated a registration request on IP 172.98.153.152
+[TOPSOJ] [auth] [INFO] [2024-01-15 23:56:11,133] User #385 (DK66666) has successfully registered on IP 172.98.153.152
+[TOPSOJ] [auth] [INFO] [2024-01-16 00:11:06,720] User stonksstonks (wejaci1883@wentcity.com) has initiated a registration request on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-16 00:11:38,657] User #387 (stonksstonks) has successfully registered on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-16 00:12:02,832] User #387 (stonksstonks) logged in on IP 216.165.196.214
+[TOPSOJ] [auth] [INFO] [2024-01-16 00:12:10,809] User #387 (stonksstonks) logged in on IP 216.165.196.214
+2024-01-16 00:12:50,274 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-16 00:13:08,400] User #382 (sammeng0125) logged in on IP 99.229.97.220
+[TOPSOJ] [auth] [INFO] [2024-01-16 00:27:19,770] User #366 (TheRoyalCookie) logged in on IP 72.137.93.193
+[TOPSOJ] [auth] [INFO] [2024-01-16 00:59:54,239] User #2 (fireheartjerry) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:03:58,961] User Boba (dragonfire341608@gmail.com) has initiated a registration request on IP 99.240.179.208
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:04:37,988] User #388 (Boba) has successfully registered on IP 99.240.179.208
+2024-01-16 01:04:58,695 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:05:40,181] User #388 (Boba) logged in on IP 99.240.179.208
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:16:53,029] User #1 (admin) logged in on IP 99.228.220.108
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:17:12,640] User #76 (lw202277) logged in on IP 99.228.250.246
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:28:23,228] User #191 (altgek) logged in on IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:32:06,656] User #76 (lw202277) logged in on IP 149.57.28.74
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:34:26,637] User jerry (yuye_pan@ridleycollege.com) has initiated a registration request on IP 45.56.196.11
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:34:39,543] User Tony_2048_109 (tonywu2048@gmail.com) has initiated a registration request on IP 173.35.225.191
+2024-01-16 01:34:52,439 INFO CTFOJ MainThread : User #390 (Tony_2048_109) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:34:59,656] User #390 (Tony_2048_109) has successfully registered on IP 173.35.225.191
+2024-01-16 01:35:11,971 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:35:16,913] User #390 (Tony_2048_109) logged in on IP 173.35.225.191
+2024-01-16 01:35:18,836 INFO CTFOJ MainThread : Incorrect login attempt from IP 45.56.196.11
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:35:28,818] User #390 (Tony_2048_109) logged in on IP 173.35.225.191
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:36:10,689] User hsisvvssj (350748398pan@gmail.com) has initiated a registration request on IP 45.56.196.11
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:41:32,756] User Ivyxie323 (wenyue323@gmail.com) has initiated a registration request on IP 99.228.216.214
+2024-01-16 01:42:21,146 INFO CTFOJ MainThread : User #392 (Ivyxie323) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:42:35,277] User #392 (Ivyxie323) has successfully registered on IP 99.228.216.214
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:42:39,269] User #392 (Ivyxie323) logged in on IP 99.228.216.214
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:43:14,689] User #392 (Ivyxie323) logged in on IP 99.228.216.214
+2024-01-16 01:43:15,665 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:43:25,878] User #43 (pro37_497) logged in on IP 142.113.110.45
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:43:44,151] User dhis (918545pan@gmail.com) has initiated a registration request on IP 204.14.72.196
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:44:04,263] User #393 (dhis) has successfully registered on IP 204.14.72.196
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:46:22,874] User #391 (hsisvvssj) has successfully registered on IP 204.14.72.196
+2024-01-16 01:46:34,984 INFO CTFOJ MainThread : Incorrect login attempt from IP 204.14.72.196
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:48:55,685] User 毓烨 (stonesound@126.com) has initiated a registration request on IP 204.14.72.196
+2024-01-16 01:49:18,590 INFO CTFOJ MainThread : User #394 (毓烨) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:49:34,540] User #394 (毓烨) has successfully registered on IP 99.228.255.159
+[TOPSOJ] [auth] [INFO] [2024-01-16 01:50:23,186] User #394 (毓烨) logged in on IP 204.14.72.196
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:28:22,684] User ddsd (lirichard717@gmail.com) has initiated a registration request on IP 184.146.81.114
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:31:18,609] User #395 (ddsd) has successfully registered on IP 184.146.81.114
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:35:36,346] User zhou2193 (zhou2193@hotmail.com) has initiated a registration request on IP 184.146.81.114
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:36:17,298] User #396 (zhou2193) has successfully registered on IP 184.146.81.114
+2024-01-16 02:39:41,781 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:39:54,080] User #395 (ddsd) logged in on IP 184.146.81.114
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:40:21,308] User #395 (ddsd) logged in on IP 184.146.81.114
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:47:43,115] User dingledooper (ho3.14159@gmail.com) has initiated a registration request on IP 128.189.252.39
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:48:25,684] User #397 (dingledooper) has successfully registered on IP 128.189.252.39
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:48:28,257] User #397 (dingledooper) logged in on IP 128.189.252.39
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:49:27,457] User #395 (ddsd) logged in on IP 184.146.81.114
+[TOPSOJ] [auth] [INFO] [2024-01-16 02:59:43,726] User #107 (yujhtheyujh) logged in on IP 45.74.67.3
+[TOPSOJ] [auth] [INFO] [2024-01-16 03:07:14,039] User #19 (Munch) logged in on IP 142.126.198.190
+[TOPSOJ] [auth] [INFO] [2024-01-16 03:21:46,833] User #69 (Placeholdername) logged in on IP 99.228.79.122
+[TOPSOJ] [auth] [INFO] [2024-01-16 03:44:17,777] User #21 (excelex) logged in on IP 70.55.40.128
+[TOPSOJ] [auth] [INFO] [2024-01-16 04:01:02,103] User #16 (qgek) logged in on IP 99.241.203.216
+[TOPSOJ] [auth] [INFO] [2024-01-16 04:13:12,927] User #45 (XTL) logged in on IP 99.225.156.157
+[TOPSOJ] [auth] [INFO] [2024-01-16 04:27:58,347] User #21 (excelex) logged in on IP 172.226.162.71
+[TOPSOJ] [auth] [INFO] [2024-01-16 12:24:40,379] User #76 (lw202277) logged in on IP 99.228.250.246
+[TOPSOJ] [auth] [INFO] [2024-01-16 14:04:19,240] User #21 (excelex) logged in on IP 69.158.246.127
+[TOPSOJ] [auth] [INFO] [2024-01-16 14:23:52,321] User #9 (botman) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-16 14:24:36,724] User #2 (fireheartjerry) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-16 14:24:59,107] User #1 (admin) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-16 14:37:55,983] User qhmvazsi (qhmvazsi@sharklasers.com) has initiated a registration request on IP 199.235.251.251
+[TOPSOJ] [auth] [INFO] [2024-01-16 14:38:22,541] User #398 (qhmvazsi) has successfully registered on IP 199.235.251.251
+[TOPSOJ] [auth] [INFO] [2024-01-16 14:38:29,951] User #398 (qhmvazsi) logged in on IP 199.235.251.251
+[TOPSOJ] [auth] [INFO] [2024-01-16 14:42:23,480] Permissions changed for user #9 (botman). Granted ['ADMIN']. Revoked ['PROBLEM_MANAGER'].  Performed by user #1 (admin)
+2024-01-16 15:02:43,045 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-16 15:02:46,558 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-16 15:10:41,681] User #76 (lw202277) logged in on IP 149.57.28.221
+2024-01-16 15:41:17,261 ERROR application MainThread : Exception on /team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1099, in team
+    return render_template("team.html")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 95, in _get_source_fast
+    return loader.get_source(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 204, in get_source
+    contents = f.read().decode(self.encoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 27800: invalid start byte
+2024-01-16 15:41:22,523 ERROR application MainThread : Exception on /team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1099, in team
+    return render_template("team.html")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 95, in _get_source_fast
+    return loader.get_source(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 204, in get_source
+    contents = f.read().decode(self.encoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 27800: invalid start byte
+2024-01-16 15:42:05,524 ERROR application MainThread : Exception on /team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1099, in team
+    return render_template("team.html")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 95, in _get_source_fast
+    return loader.get_source(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 204, in get_source
+    contents = f.read().decode(self.encoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 27800: invalid start byte
+2024-01-16 15:42:26,333 ERROR application MainThread : Exception on /team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1099, in team
+    return render_template("team.html")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 95, in _get_source_fast
+    return loader.get_source(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 204, in get_source
+    contents = f.read().decode(self.encoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 27800: invalid start byte
+2024-01-16 15:43:10,890 ERROR application MainThread : Exception on /team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1099, in team
+    return render_template("team.html")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 95, in _get_source_fast
+    return loader.get_source(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 204, in get_source
+    contents = f.read().decode(self.encoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 27800: invalid start byte
+2024-01-16 15:43:43,474 ERROR application MainThread : Exception on /team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1099, in team
+    return render_template("team.html")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 95, in _get_source_fast
+    return loader.get_source(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 204, in get_source
+    contents = f.read().decode(self.encoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 28059: invalid start byte
+2024-01-16 15:50:40,841 ERROR application MainThread : Exception on /team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1099, in team
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 98, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: team.html
+2024-01-16 15:50:42,204 ERROR application MainThread : Exception on /team [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 175, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1099, in team
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/templating.py", line 98, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: team.html
+[2024-01-16 15:50:48 +0000] [10145] [INFO] Handling signal: term
+[2024-01-16 15:50:48 +0000] [10147] [INFO] Worker exiting (pid: 10147)
+[2024-01-16 15:50:48 +0000] [10149] [INFO] Worker exiting (pid: 10149)
+[2024-01-16 15:50:48 +0000] [14981] [INFO] Worker exiting (pid: 14981)
+[2024-01-16 15:50:48 +0000] [10145] [ERROR] Worker (pid:10147) was sent SIGTERM!
+[2024-01-16 15:50:49 +0000] [10145] [INFO] Shutting down: Master
+[2024-01-16 15:50:49 +0000] [3775358] [INFO] Starting gunicorn 21.2.0
+[2024-01-16 15:50:49 +0000] [3775358] [INFO] Listening at: unix:/topsoj.sock (3775358)
+[2024-01-16 15:50:49 +0000] [3775358] [INFO] Using worker: sync
+[2024-01-16 15:50:49 +0000] [3775360] [INFO] Booting worker with pid: 3775360
+[2024-01-16 15:50:49 +0000] [3775361] [INFO] Booting worker with pid: 3775361
+[2024-01-16 15:50:49 +0000] [3775362] [INFO] Booting worker with pid: 3775362
+2024-01-16 15:50:52,653 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:50:52,655 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-16 15:50:52,860 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:50:52,861 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-16 15:50:53,194 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:50:53,195 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-16 15:51:09 +0000] [3775358] [INFO] Handling signal: term
+[2024-01-16 15:51:09 +0000] [3775360] [INFO] Worker exiting (pid: 3775360)
+[2024-01-16 15:51:09 +0000] [3775361] [INFO] Worker exiting (pid: 3775361)
+[2024-01-16 15:51:09 +0000] [3775362] [INFO] Worker exiting (pid: 3775362)
+[2024-01-16 15:51:09 +0000] [3775358] [ERROR] Worker (pid:3775361) was sent SIGTERM!
+[2024-01-16 15:51:09 +0000] [3775358] [ERROR] Worker (pid:3775362) was sent SIGTERM!
+[2024-01-16 15:51:09 +0000] [3775358] [ERROR] Worker (pid:3775360) was sent SIGTERM!
+[2024-01-16 15:51:10 +0000] [3775358] [INFO] Shutting down: Master
+[2024-01-16 15:51:10 +0000] [3776783] [INFO] Starting gunicorn 21.2.0
+[2024-01-16 15:51:10 +0000] [3776783] [INFO] Listening at: unix:/topsoj.sock (3776783)
+[2024-01-16 15:51:10 +0000] [3776783] [INFO] Using worker: sync
+[2024-01-16 15:51:10 +0000] [3776785] [INFO] Booting worker with pid: 3776785
+[2024-01-16 15:51:10 +0000] [3776786] [INFO] Booting worker with pid: 3776786
+[2024-01-16 15:51:10 +0000] [3776787] [INFO] Booting worker with pid: 3776787
+2024-01-16 15:51:13,006 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:51:13,007 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-16 15:51:13,349 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:51:13,351 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-16 15:51:13,808 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:51:13,809 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-16 15:51:52 +0000] [3776783] [INFO] Handling signal: term
+[2024-01-16 15:51:52 +0000] [3776785] [INFO] Worker exiting (pid: 3776785)
+[2024-01-16 15:51:52 +0000] [3776786] [INFO] Worker exiting (pid: 3776786)
+[2024-01-16 15:51:52 +0000] [3776787] [INFO] Worker exiting (pid: 3776787)
+[2024-01-16 15:51:52 +0000] [3776783] [ERROR] Worker (pid:3776786) was sent SIGTERM!
+[2024-01-16 15:51:52 +0000] [3776783] [ERROR] Worker (pid:3776785) was sent SIGTERM!
+[2024-01-16 15:51:52 +0000] [3776783] [INFO] Shutting down: Master
+[2024-01-16 15:51:53 +0000] [3779126] [INFO] Starting gunicorn 21.2.0
+[2024-01-16 15:51:53 +0000] [3779126] [INFO] Listening at: unix:/topsoj.sock (3779126)
+[2024-01-16 15:51:53 +0000] [3779126] [INFO] Using worker: sync
+[2024-01-16 15:51:53 +0000] [3779127] [INFO] Booting worker with pid: 3779127
+[2024-01-16 15:51:53 +0000] [3779128] [INFO] Booting worker with pid: 3779128
+[2024-01-16 15:51:53 +0000] [3779129] [INFO] Booting worker with pid: 3779129
+2024-01-16 15:51:55,998 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:51:55,999 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-16 15:51:56 +0000] [3779128] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 1101, in <module>
+    @app.route("/changelog")
+     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/scaffold.py", line 436, in decorator
+    self.add_url_rule(rule, endpoint, f, **options)
+  File "/root/.venv/lib/python3.11/site-packages/flask/scaffold.py", line 51, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1059, in add_url_rule
+    raise AssertionError(
+AssertionError: View function mapping is overwriting an existing endpoint function: team
+[2024-01-16 15:51:56 +0000] [3779128] [INFO] Worker exiting (pid: 3779128)
+[2024-01-16 15:51:56 +0000] [3779126] [ERROR] Worker (pid:3779128) exited with code 3
+2024-01-16 15:51:56,204 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:51:56,204 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-16 15:51:56 +0000] [3779129] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 1101, in <module>
+    @app.route("/changelog")
+     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/scaffold.py", line 436, in decorator
+    self.add_url_rule(rule, endpoint, f, **options)
+  File "/root/.venv/lib/python3.11/site-packages/flask/scaffold.py", line 51, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1059, in add_url_rule
+    raise AssertionError(
+AssertionError: View function mapping is overwriting an existing endpoint function: team
+[2024-01-16 15:51:56 +0000] [3779129] [INFO] Worker exiting (pid: 3779129)
+[2024-01-16 15:51:56 +0000] [3779126] [ERROR] Worker (pid:3779129) exited with code 3
+2024-01-16 15:51:56,448 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:51:56,448 DEBUG root MainThread : Settings validation: Homepage file exists.
+[2024-01-16 15:51:56 +0000] [3779127] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/root/TopsOJ/src/wsgi.py", line 1, in <module>
+    from application import app
+  File "/root/TopsOJ/src/application.py", line 1101, in <module>
+    @app.route("/changelog")
+     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/scaffold.py", line 436, in decorator
+    self.add_url_rule(rule, endpoint, f, **options)
+  File "/root/.venv/lib/python3.11/site-packages/flask/scaffold.py", line 51, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1059, in add_url_rule
+    raise AssertionError(
+AssertionError: View function mapping is overwriting an existing endpoint function: team
+[2024-01-16 15:51:56 +0000] [3779127] [INFO] Worker exiting (pid: 3779127)
+[2024-01-16 15:52:49 +0000] [3782525] [INFO] Starting gunicorn 21.2.0
+[2024-01-16 15:52:49 +0000] [3782525] [INFO] Listening at: unix:/topsoj.sock (3782525)
+[2024-01-16 15:52:49 +0000] [3782525] [INFO] Using worker: sync
+[2024-01-16 15:52:49 +0000] [3782526] [INFO] Booting worker with pid: 3782526
+[2024-01-16 15:52:49 +0000] [3782527] [INFO] Booting worker with pid: 3782527
+[2024-01-16 15:52:49 +0000] [3782528] [INFO] Booting worker with pid: 3782528
+2024-01-16 15:52:51,996 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:52:51,997 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-16 15:52:52,267 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:52:52,268 DEBUG root MainThread : Settings validation: Homepage file exists.
+2024-01-16 15:52:52,417 DEBUG root MainThread : Settings validation: Email credentials valid.
+2024-01-16 15:52:52,417 DEBUG root MainThread : Settings validation: Homepage file exists.
+[TOPSOJ] [auth] [INFO] [2024-01-16 16:06:05,220] User #370 (snowy_m) logged in on IP 24.51.233.99
+[TOPSOJ] [auth] [INFO] [2024-01-16 16:47:11,130] User swapnilkabir (swapnil.kabir@student.tdsb.on.ca) has initiated a registration request on IP 97.108.201.185
+2024-01-16 16:47:19,991 INFO CTFOJ MainThread : User #399 (swapnilkabir) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2024-01-16 16:47:41,549] User #399 (swapnilkabir) has successfully registered on IP 97.108.201.185
+[TOPSOJ] [auth] [INFO] [2024-01-16 16:48:21,520] User #399 (swapnilkabir) logged in on IP 97.108.201.185
+2024-01-16 17:11:37,772 INFO CTFOJ MainThread : Incorrect login attempt from IP 99.29.116.111
+[TOPSOJ] [auth] [INFO] [2024-01-16 17:11:46,731] User #206 (davis) logged in on IP 99.29.116.111
+[TOPSOJ] [auth] [INFO] [2024-01-16 17:41:15,549] User #76 (lw202277) logged in on IP 99.209.28.242
+[TOPSOJ] [auth] [INFO] [2024-01-16 17:42:27,318] User #21 (excelex) logged in on IP 104.28.133.20
+2024-01-16 17:53:01,270 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-16 17:53:04,619 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+[TOPSOJ] [auth] [INFO] [2024-01-16 17:53:36,317] User #163 (dnialh) logged in on IP 163.114.132.134
+[TOPSOJ] [auth] [INFO] [2024-01-16 18:27:15,301] User #76 (lw202277) logged in on IP 149.57.28.221
+[TOPSOJ] [auth] [INFO] [2024-01-16 19:06:04,896] User #1 (admin) logged in on IP 64.40.156.77
+[TOPSOJ] [auth] [INFO] [2024-01-16 19:54:26,121] User #7 (lizzybear) logged in on IP 76.9.209.70
+[TOPSOJ] [auth] [INFO] [2024-01-16 20:00:11,158] User #69 (Placeholdername) logged in on IP 99.228.79.122
+2024-01-16 20:00:29,581 ERROR application MainThread : Exception on /submissions [GET]
+Traceback (most recent call last):
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/helpers.py", line 146, in decorated_function
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/TopsOJ/src/application.py", line 1139, in user_submissions
+    page = (int(page) - 1) * 50
+            ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'First'
+[TOPSOJ] [auth] [INFO] [2024-01-16 20:01:06,242] User #344 (not_vot) logged in on IP 207.236.13.198
+[TOPSOJ] [auth] [INFO] [2024-01-16 20:26:10,876] User #76 (lw202277) logged in on IP 99.209.28.242
+[TOPSOJ] [auth] [INFO] [2024-01-16 20:28:13,815] User #105 (Ivan_Li) logged in on IP 24.57.42.120
+[TOPSOJ] [auth] [INFO] [2024-01-16 20:55:56,937] User #395 (ddsd) logged in on IP 184.146.81.114
+[TOPSOJ] [auth] [INFO] [2024-01-16 20:59:35,784] User #382 (sammeng0125) logged in on IP 99.229.97.220
+[TOPSOJ] [auth] [INFO] [2024-01-16 21:00:55,138] User #21 (excelex) logged in on IP 70.55.40.128
+[TOPSOJ] [auth] [INFO] [2024-01-16 21:49:32,413] User #289 (DesiSpy) logged in on IP 74.199.42.37
+[TOPSOJ] [auth] [INFO] [2024-01-16 21:55:16,213] User #19 (Munch) logged in on IP 142.126.198.190
+[TOPSOJ] [problem] [INFO] [2024-01-16 22:09:05,689] User #21 (excelex) updated problem 22_aime_II_p08
+[TOPSOJ] [problem] [INFO] [2024-01-16 22:09:13,561] User #21 (excelex) updated problem 22_aime_II_p08
+[TOPSOJ] [auth] [INFO] [2024-01-16 22:20:59,047] User #371 (Felix) logged in on IP 99.228.46.156
+[TOPSOJ] [auth] [INFO] [2024-01-16 22:22:34,548] User #40 (herosoulz) logged in on IP 74.15.5.63
+2024-01-16 22:22:35,963 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-16 22:24:50,561] User #76 (lw202277) logged in on IP 149.57.28.77
+[TOPSOJ] [auth] [INFO] [2024-01-16 22:35:55,504] User kaylynz (arwenevenstar340@gmail.com) has initiated a registration request on IP 99.239.43.163
+[TOPSOJ] [auth] [INFO] [2024-01-16 22:36:20,379] User #400 (kaylynz) has successfully registered on IP 99.239.43.163
+[TOPSOJ] [auth] [INFO] [2024-01-16 22:36:45,071] User #400 (kaylynz) logged in on IP 99.239.43.163
+[TOPSOJ] [auth] [INFO] [2024-01-16 22:37:14,637] User #400 (kaylynz) logged in on IP 99.239.43.163
+[TOPSOJ] [auth] [INFO] [2024-01-16 22:38:59,634] User #43 (pro37_497) logged in on IP 142.113.110.45
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:18:18,710] User #226 (nicholasrweng) logged in on IP 199.80.247.2
+2024-01-16 23:22:48,368 INFO flask_wtf.csrf MainThread : The CSRF token has expired.
+2024-01-16 23:24:21,760 INFO CTFOJ MainThread : Incorrect login attempt from IP 72.136.106.190
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:24:37,415] User #394 (毓烨) logged in on IP 72.136.106.190
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:32:20,495] User kpatel42 (k.patel518007@gmail.com) has initiated a registration request on IP 174.119.184.222
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:32:28,451] User #401 (kpatel42) has successfully registered on IP 174.119.184.222
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:32:34,916] User #401 (kpatel42) logged in on IP 174.119.184.222
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:33:55,910] User #76 (lw202277) logged in on IP 99.228.250.246
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:37:52,981] User #361 (SofinaZhu) logged in on IP 99.229.129.64
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:41:03,875] User #385 (DK66666) logged in on IP 172.98.153.152
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:41:25,155] User #3 (jdabtieu) logged in on IP 72.53.247.147
+2024-01-16 23:56:53,267 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+2024-01-16 23:56:55,909 INFO flask_wtf.csrf MainThread : The CSRF session token is missing.
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:56:58,452] User #19 (Munch) logged in on IP 142.126.198.190
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:57:04,166] User #19 (Munch) logged in on IP 142.126.198.190
+2024-01-16 23:57:04,454 INFO flask_wtf.csrf MainThread : The CSRF tokens do not match.
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:57:12,532] User #19 (Munch) logged in on IP 142.126.198.190
+[TOPSOJ] [auth] [INFO] [2024-01-16 23:57:32,005] User #19 (Munch) logged in on IP 142.126.198.190
+[TOPSOJ] [auth] [INFO] [2024-01-17 00:00:08,904] User #2 (fireheartjerry) logged in on IP 64.40.156.27
+[TOPSOJ] [auth] [INFO] [2024-01-17 00:01:10,057] User #382 (sammeng0125) logged in on IP 99.229.97.220
+[TOPSOJ] [auth] [INFO] [2024-01-17 00:04:54,503] User #294 (brayb0t) logged in on IP 67.235.204.91
+[TOPSOJ] [auth] [INFO] [2024-01-17 00:08:41,708] User #375 (YuhanW) logged in on IP 142.161.62.98

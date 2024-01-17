@@ -1094,9 +1094,15 @@ def rankings():
     return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page)
 
 @app.route("/team")
-@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "SITE_TESTER"])
 def team():
-    return render_template("team.html")
+    return render_template("info/team.html")
+
+@app.route("/changelog")
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "SITE_TESTER"])
+def changelog():
+    return render_template("info/changelog.html")
+
 
 @app.route("/submissions")
 @login_required

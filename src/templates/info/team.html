@@ -1,0 +1,640 @@
+{% extends "layout.html" %}
+
+{% block title %}Our Team{% endblock %}
+{% block active %}Our Team{% endblock %}
+
+<style>
+   .dark .user-group {
+        color: black!important;
+   }
+</style>
+
+{% block main %}
+<h1>Our Team</h1>
+<div id="tab-group">
+    <button id="executive-directors-btn" type="button" class="btn btn-lg btn-outline-primary active growable" style="border-width: 0px;">Executive Directors</button>
+    <button id="directors-btn" type="button" class="btn btn-lg btn-outline-primary growable" style="border-width: 0px; margin-left: 5px;">Directors</button>
+    <button id="devs-btn" type="button" class="btn btn-lg btn-outline-primary growable" style="border-width: 0px;margin-left: 5px;">Developers</button>
+    <button id="psetters-btn" type="button" class="btn btn-lg btn-outline-primary growable" style="border-width: 0px; margin-left: 5px;">Problem Setters</button>
+    <button id="ptesters-btn" type="button" class="btn btn-lg btn-outline-primary growable" style="border-width: 0px; margin-left: 5px;">Problem Testers</button>
+    <button id="marketers-btn" type="button" class="btn btn-lg btn-outline-primary growable" style="border-width: 0px; margin-left: 5px;">Marketers+</button>
+</div>
+<div class="row" style="margin-top: 20px;" id="executive-directors">
+    <div class="col-sm">
+        <div class="user-group">
+            <div class="custom-card">
+                <div class="banner">
+                    <h4>Jerry Li</h4>
+                </div>
+                <div class="info-section">
+                    <p><b >Name:</b> Jerry Li</p>
+                    <p><b>Age and Grade:</b> 15, Grade 10</p>
+                    <p><b>School:</b> Marc Garneau C.I. (Canada)</p>
+                    <p><b>TopsOJ Username:</b> fireheartjerry</p>
+                    <p><b>Discord Username:</b> acidstar.com</p>
+                </div>
+                <div class="additional-info">
+                    <h5>Additional Information</h5>
+                    <p>I enjoy competitive programming, playing sports, and doing competitive math. I also enjoy practicing physics.</p>
+                    <p>Reaching the stars without a rocket.</p>
+                    <p style="color: #656565; font-style: oblique;">Founder • Executive Director • Lead Developer</p>
+                </div>
+            </div>
+            <div class="flex-zone-container">
+                <div class="flex-zone">
+                    <div class="flex-zone-header">
+                        <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                    </div>
+                    <ul class="list-group">
+                        <li class="list-group-item"><b>Founded TopsOJ</b></li>
+                        <li class="list-group-item"><b>Pascal 2023 - Top 20</b></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+                <h4>Jerry Yang</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Jerry Yang</p>
+                <p><b>Age and Grade:</b> 15, Grade 10</p>
+                <p><b>School:</b> Marc Garneau C.I. (Canada)</p>
+                <p><b>TopsOJ Username:</b> qgek</p>
+                <p><b>Discord Username:</b> qgek</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>Hi everyone, I am qgek, or Jerry Yang. I hope you enjoy TopsOJ and thank you for your support! I am one of the chairs of TopsOJ and one of the main problem setters. I enjoy doing math, playing minecraft, and arm-wrestling.</p>
+                <p style="color: #656565; font-style: oblique;">Executive Director • Problem Setter • Problem Tester</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>AMC 10 2023 - 136.5 and 138</b></li>
+                <li class="list-group-item"><b>Fryer 2022 - 36/40</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Alex Zhang</h4>
+            </div>
+            <div class="info-section">
+            <p><b>Name:</b> Alex Zhang</p>
+            <p><b>Age and Grade:</b> 15, Grade 10</p>
+            <p><b>School:</b> Marc Garneau C.I. (Canada)</p>
+            <p><b>TopsOJ Username:</b> excelex</p>
+            <p><b>Discord Username:</b> excelex</p>
+            </div>
+            <div class="additional-info">
+            <h5>Additional Information</h5>
+            <p>Aside from math, music is a big part of my life, and I can be seen walking around Toronto vibing to Taylor Swift. I have been enjoying singing and playing the violin for many years and have been in all sorts of ensembles, including an acapella club.</p>
+            <p style="color: #656565; font-style: oblique;">Executive Director • Problem Setter • Marketer</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+                <ul class="list-group">
+                    <li class="list-group-item"><b>AMC 10B - 124.5</b></li>
+                    <li class="list-group-item"><b>Fryer 2022 - 39/40</b></li>
+                    <li class="list-group-item"><b>OMC - Tied for 1st</b></li>
+                    <li class="list-group-item"><b>DECA International Finalist</b></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row hidden" style="margin-top: 20px;" id="directors">
+    <div class="col-sm">
+        <div class="user-group">
+            <div class="custom-card">
+                <div class="banner">
+                    <h4>Maxim Mohareb</h4>
+                </div>
+                <div class="info-section">
+                    <p><b >Name:</b> Maxim Mohareb</p>
+                    <p><b>Age and Grade:</b> 15, Grade 10</p>
+                    <p><b>School:</b> Marc Garneau C.I. (Canada)</p>
+                    <p><b>TopsOJ Username:</b> Retix</p>
+                    <p><b>Discord Username:</b> retix_</p>
+                </div>
+                <div class="additional-info">
+                    <h5>Additional Information</h5>
+                    <p>If Napoleon had time to author math proofs while conquering Europe, why can't you?</p>
+                    <p style="color: #656565; font-style: oblique;">Founder • Director</p>
+                </div>
+            </div>
+            <div class="flex-zone-container">
+                <div class="flex-zone">
+                    <div class="flex-zone-header">
+                        <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                    </div>
+                    <ul class="list-group">
+                        <li class="list-group-item"><b>Founded TopsOJ</b></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Ansh Agarwal</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Ansh Agarwal</p>
+                <p><b>Age and Grade:</b> 15, Grade 10</p>
+                <p><b>School:</b> Marc Garneau C.I. (Canada)</p>
+                <p><b>TopsOJ Username:</b> Munch</p>
+                <p><b>Discord Username:</b> lifewrath</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>Nickname: munch</p>
+                <p style="color: #656565; font-style: oblique;">Director • Problem Setter • Problem Tester</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>AMC 10A 2022 - 120</b></li>
+                <li class="list-group-item"><b>4x AIME Qual (Since g7)</b></li>
+                <li class="list-group-item"><b>AIME I 2022 - 7</b></li>
+                <li class="list-group-item"><b>COMC 2022 - 62.5</b></li>
+                <li class="list-group-item"><b>COMC 2023 - 65 (CMOQR)</b></li>
+                <li class="list-group-item"><b>AMC 8 2022 - Perfect</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Tom Sharma</h4>
+            </div>
+            <div class="info-section">
+            <p><b>Name:</b> Tom Sharma</p>
+            <p><b>Age and Grade:</b> 15, Grade 10</p>
+            <p><b>Country:</b> Canada</p>
+            <p><b>TopsOJ Username:</b> botman</p>
+            </div>
+            <div class="additional-info">
+            <h5>Additional Information</h5>
+            <p>Gaming.</p>
+            <p>In time of difficulties, we must not lose sight of our achievements.</p>
+            <p style="color: #656565; font-style: oblique;">Director • Developer</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+                <ul class="list-group">
+                    <li class="list-group-item"><b>USACO - Gold</b></li>
+                    <li class="list-group-item"><b>Fryer 2022 - Perfect Score</b></li>
+                    <li class="list-group-item"><b>AMC 10B 2023 - 139.5</b></li>
+                    <li class="list-group-item"><b>Peak Immortal 2 rank in valorant</b></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row hidden" style="margin-top: 20px;" id="devs">
+    <div class="col-sm">
+        <div class="user-group">
+            <div class="custom-card">
+                <div class="banner">
+                    <h4>Michael Zhang</h4>
+                </div>
+                <div class="info-section">
+                    <p><b >Name:</b> Michael Zhang</p>
+                    <p><b>Age and Grade:</b> 15, Grade 10</p>
+                    <p><b>School:</b> Marc Garneau C.I. (Canada)</p>
+                    <p><b>TopsOJ Username:</b> festyve</p>
+                    <p><b>Discord Username:</b> festyve</p>
+                </div>
+                <div class="additional-info">
+                    <h5>Additional Information</h5>
+                    <p>competitive programming :(</p>
+                    <p>I guess we'll never know</p>
+                    <p style="color: #656565; font-style: oblique;">Developer • Problem Setter</p>
+                </div>
+            </div>
+            <div class="flex-zone-container">
+                <div class="flex-zone">
+                    <div class="flex-zone-header">
+                        <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                    </div>
+                    <ul class="list-group">
+                        <li class="list-group-item"><b>USACO Silver</b></li>
+                        <li class="list-group-item"><b>AMC 10A 2023 - 132</b></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Jonathan Wu</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Jonathan Wu</p>
+                <p><b>School:</b> Harvard University (USA)</p>
+                <p><b>TopsOJ Username:</b> jdabtieu</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>ctf ctf ctf</p>
+                <p>Currently looking for summer 2025 internships</p>
+                <p style="color: #656565; font-style: oblique;">Honorary Developer</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>1st place (perfect) in multiple waterloo contests</b></li>
+                <li class="list-group-item"><b>Got into Harvard</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row hidden" style="margin-top: 20px;" id="psetters">
+        <div class="col-sm">
+        <div class="user-group">
+            <div class="custom-card">
+                <div class="banner">
+                    <h4>Ming Yang</h4>
+                </div>
+                <div class="info-section">
+                    <p><b >Name:</b> Ming Yang</p>
+                    <p><b>Age and Grade:</b> 16, Grade 11</p>
+                    <p><b>TopsOJ Username:</b> awesomeming327</p>
+                    <p><b>Discord Username:</b> ming327</p>
+                </div>
+                <div class="additional-info">
+                    <h5>Additional Information</h5>
+                    <p>I say "xooks" at least 15 times a day.</p>
+                    <p>Xooks.</p>
+                    <p style="color: #656565; font-style: oblique;">Lead Problem Setter • Problem Tester</p>
+                </div>
+            </div>
+            <div class="flex-zone-container">
+                <div class="flex-zone">
+                    <div class="flex-zone-header">
+                        <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                    </div>
+                    <ul class="list-group">
+                        <li class="list-group-item"><b>IMO 2023 - Silver</b></li>
+                        <li class="list-group-item"><b>APMO 2023 - Silver</b></li>
+                        <li class="list-group-item"><b>USAMO 2023 - Honourable Mention</b></li>
+                        <li class="list-group-item"><b>CMO 2023 - Honourable Mention</b></li>
+                        <li class="list-group-item"><b>2x COMC Perfect Scores</b></li>
+                        <li class="list-group-item"><b>AIME - 14</b></li>
+                        <li class="list-group-item"><b>2021 AMC 10 - Perfect Score</b></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Joshua Liu</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Joshua Liu</p>
+                <p><b>Age and Grade:</b> 13, Grade 8</p>
+                <p><b>School:</b> Davidson Academy Online (USA)</p>
+                <p><b>TopsOJ Username:</b> _blobheart_</p>
+                <p><b>Discord Username:</b> joshylikesmath</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>Math is hard, and life is hard. Therefore math is life!</p>
+                <p>If a geo problem exists, I will coordbash it.</p>
+                <p style="color: #656565; font-style: oblique;">Problem Setter • Problem Tester</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>AMC 10A 2023 - Perfect Score</b></li>
+                <li class="list-group-item"><b>4x AIME Qual</b></li>
+                <li class="list-group-item"><b>AIME - 9</b></li>
+                <li class="list-group-item"><b>USAJMO - Honorable Mention</b></li>
+                <li class="list-group-item"><b>3x MATHCOUNTS National Qualifier</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row hidden" style="margin-top: 20px;" id="ptesters">
+    <div class="col-sm">
+        <div class="user-group">
+            <div class="custom-card">
+                <div class="banner">
+                    <h4>Bailey Min</h4>
+                </div>
+                <div class="info-section">
+                    <p><b >Name:</b> Bailey Min</p>
+                    <p><b>Age and Grade:</b> 15, Grade 10</p>
+                    <p><b>School:</b> Marc Garneau C.I. (Canada)</p>
+                    <p><b>TopsOJ Username:</b> Cheese_is_good</p>
+                    <p><b>Discord Username:</b> cheese_isgood</p>
+                </div>
+                <div class="additional-info">
+                    <h5>Additional Information</h5>
+                    <p>I do anywhere from 1-6 hours of math a day depending on how motivated I am at that moment. I also do CS (this one's definitely a work in progress), play guitar, beatbox, snowboard, and talk about cheese slightly more than the average person.</p>
+                    <p style="color: #656565; font-style: oblique;">Problem Tester</p>
+                </div>
+            </div>
+            <div class="flex-zone-container">
+                <div class="flex-zone">
+                    <div class="flex-zone-header">
+                        <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                    </div>
+                    <ul class="list-group">
+                        <li class="list-group-item"><b>2x AIME Qual</b></li>
+                        <li class="list-group-item"><b>Pascal 2023 - Top 20</b></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Eric Ning</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Eric Ning</p>
+                <p><b>Age and Grade:</b> 15, Grade 10</p>
+                <p><b>School:</b> William Lyon Mackenzie C.I. (Canada)</p>
+                <p><b>TopsOJ Username:</b> ninja888</p>
+                <p><b>Discord Username:</b> ninja888</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>(failing) on the math / competitive programming / chess grind</p>
+                <p style="color: #656565; font-style: oblique;">Problem Tester</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>COMC 2022 - 68/80</b></li>
+                <li class="list-group-item"><b>CSMC 2023 - 50/60</b></li>
+                <li class="list-group-item"><b>AMC 10A/B 2023 - 120+</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Steven Qiao</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Steven Qiao</p>
+                <p><b>Age and Grade:</b> 17, Grade 12</p>
+                <p><b>School:</b> Bluevale C.I. (Canada)</p>
+                <p><b>TopsOJ Username:</b> yunz_qiao</p>
+                <p><b>Discord Username:</b> average.math.noob</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>Rank 30 primo</p>
+                <p>someone who got a 4 in AP calc AB truly needs to improve in math</p>
+                <p style="color: #656565; font-style: oblique;">Problem Tester</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>AMC 12B - 118.5</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+    <hr style="margin-top: 15px;">
+    <div class="col-sm">
+        <div class="user-group">
+            <div class="custom-card">
+                <div class="banner">
+                    <h4>Victor Wen</h4>
+                </div>
+                <div class="info-section">
+                    <p><b>Name:</b> Victor Wen</p>
+                    <p><b>School:</b> St. Roberts CHS (Canada)</p>
+                    <p><b>TopsOJ Username:</b> pro37_497</p>
+                    <p><b>Discord Username:</b> pro37497</p>
+                </div>
+                <div class="additional-info">
+                    <h5>Additional Information</h5>
+                    <p>I play badminton and grind apex >~<</p>
+                    <p>If fish could fly then I'll be good at math</p>
+                    <p style="color: #656565; font-style: oblique;">Problem Tester</p>
+                </div>
+            </div>
+            <div class="flex-zone-container">
+                <div class="flex-zone">
+                    <div class="flex-zone-header">
+                        <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                    </div>
+                    <ul class="list-group">
+                        <li class="list-group-item"><b>Professional Skier</b></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Maggie Pang</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Maggie Pang</p>
+                <p><b>Age and Grade:</b> 17, Grade 12</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>My mathematical interests include group theory (or any mention of symmetry or lack thereof), knot invariants (or topology in general), and all sorts of other interesting geometry (tiles, slices, algebraic varieties, etc.). Although various objects take something like 6 hours to fold, I very much enjoy origami and the math that goes behind things like polypolyhedra, tessellations, crease patterns, and auxetic surfaces.</p>
+                <p>I'm not insane.</p>
+                <p style="color: #656565; font-style: oblique;">Problem Tester</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>Can identify EVERY country flag and find them on Sporcle</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row hidden" style="margin-top: 20px;" id="marketers">
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Lucas Fang</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Lucas Fang</p>
+                <p><b>Age and Grade:</b> 14, Grade 9</p>
+                <p><b>School:</b> St Roberts CHS (Canada)</p>
+                <p><b>TopsOJ Username:</b> lucas</p>
+                <p><b>Discord Username:</b> luckuso</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>Taylor Swift on top.</p>
+                <p>Success is one percent inspiration, 98 percent perspiration, and 2 percent attention to detail.</p>
+                <p style="color: #656565; font-style: oblique;">Marketer • Poster Designer</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>Been on a reality TV show before</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Elizabeth Soutchanski</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Elizabeth Soutchanski</p>
+                <p><b>Age and Grade:</b> 15, Grade 10</p>
+                <p><b>TopsOJ Username:</b> lizzybear</p>
+                <p><b>Discord Username:</b> dinosaeur</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>Looking forward to competing at SLC again this year! I've participated in a variety of other competitions in my school career, including the Bow Seat Ocean Awareness Art Contest last year, and doing the Junior Breakthrough Contest three years in a row, submitting a high effort digitally hand drawn animation each time. Furthermore, I've participated in business and other STEM competitions, including attending the national FUSE business competition in eight grade. In my free time, I enjoy volunteering at a hospital and utilizing my marketing skills for growing my educational social media account with over 15,700 followers. :)</p>
+                <p>"Know all the theories, master all the techniques, but as you touch a human soul be just another human soul ." -Carl Jung</p>
+                <p style="color: #656565; font-style: oblique;">Marketer • Graphic Designer</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>HOSA 2022 and 2023 - FLC</b></li>
+                <li class="list-group-item"><b>HOSA 2023 - SLC</b></li>
+                <li class="list-group-item"><b>HOSA 2023 - ILC</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm">
+        <div class="custom-card">
+            <div class="banner">
+            <h4>Swapnil Kabir</h4>
+            </div>
+            <div class="info-section">
+                <p><b>Name:</b> Swapnil Kabir</p>
+                <p><b>Age and Grade:</b> 15, Grade 10</p>
+                <p><b>School:</b> Marc Garneau C.I. (Canada)</p>
+                <p><b>TopsOJ Username:</b> lucas</p>
+                <p><b>Discord Username:</b> frenchpeppa</p>
+            </div>
+            <div class="additional-info">
+                <h5>Additional Information</h5>
+                <p>I tend to gravitate towards the social sciences: history, geography, economics, politics, and the like. Maybe that's because most of my family are MPs.</p>
+                <p>"Geography has made us neighbours. History has made us friends. Economics has made us partners. And necessity has made us allies." - John F. Kennedy, Address Before the Canadian Parliament</p>
+                <p style="color: #656565; font-style: oblique;">Marketer • Outreach Manager</p>
+            </div>
+        </div>
+        <div class="flex-zone-container">
+            <div class="flex-zone">
+                <div class="flex-zone-header">
+                    <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                </div>
+            <ul class="list-group">
+                <li class="list-group-item"><b>DECA Internationals - International Finalist</b></li>
+                <li class="list-group-item"><b>2022 Canadian Geographic Challenge - Provincial Champion, 2nd Place in National Final</b></li>
+            </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}
+{% block script %}
+<script>
+    let sections = ["executive-directors", "directors", "devs", "psetters", "ptesters", "marketers"];
+    sections.forEach(section => {
+        section_btn = document.querySelector("#"+section+"-btn");
+        section_btn.addEventListener("click", function () {
+           sections.forEach(function (s) {
+               let currentSection = document.getElementById(s);
+               currentSection.classList.add("hidden");
+               document.getElementById(s + "-btn").classList.remove("active");
+           });
+           document.getElementById(section).classList.remove("hidden");
+           document.getElementById(section+"-btn").classList.add("active");
+        });
+    });
+  const elements = document.querySelectorAll('.custom-card, .flex-zone');
+  elements.forEach(element => {
+    element.addEventListener('mouseover', () => {
+      element.style.transition = 'transform 0.4s';
+      element.style.transform = 'scale(1.02)';
+    });
+
+    element.addEventListener('mouseout', () => {
+      element.style.transition = 'transform 0.2s';
+      element.style.transform = 'scale(1)';
+    });
+  });
+    </script>
+{% endblock %}
