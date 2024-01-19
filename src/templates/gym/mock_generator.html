@@ -1,0 +1,220 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ mock_type }} Mock Generator{% endblock %}
+{% block active %}Math Gym{% endblock %}
+
+{% block main %}
+
+<style>
+    img {
+        transition: 0.3s ease-in-out;
+    }
+
+    img:hover {
+        transform: scale(1.02);
+    }
+
+    .answer-choice {
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    .answer-choice:hover {
+        background-color: #f0e9d6;
+    }
+
+    .dark .answer-choice {
+        color: white!important;
+        background-color: #414141!important;
+    }
+
+    .dark option {
+        color: white!important;
+        background-color: #414141!important;
+    }
+
+    .dark span {
+        color: black!important;
+    }
+</style>
+
+<h1>Mock Generator</h1>
+{% if not generate %}
+<p>Welcome to the Mock Generator! Each generated mock is guaranteed to be unique and high quality. If there are any issues with the mock please tell us in our discord server. Please select a mock type from the dropdown below (note that your timer will immediately start when you submit):</p>
+<form id="mock-form" action="" method="GET">
+    <select class="form-select answer-choice" aria-label="Mock Type" id="type" name="type" style="border: 1px solid gray; margin-bottom: 2px;">
+        <option value="amc8">AMC 8</option>
+        <option value="amc10">AMC 10</option>
+        <option value="amc12">AMC 12</option>
+        <option value="aime">AIME</option>
+    </select>
+    <button class="btn btn-outline-primary" style="width: 100%; margin-top: 10px;" id="generate-mock-btn">Generate Mock</button>
+</form>
+<script>
+    document.querySelector('#generate-mock-btn').addEventListener("click", function () {
+        var mockType = document.getElementById('type').value;
+        var start = confirm("The timer will immediately start, press OK to continue.");
+    });
+</script>
+{% else %}
+<div class="flex">
+    <div style="flex: 3.5; overflow-x: auto">
+        {% for problem in problems %}
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title">Problem {{ loop.index }}</h2>
+                    <img src="/{{ problem }}" class="card-img-top" style="border-radius: 25px;"><br>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div style="flex: 1; margin-left: 1.5%; height: auto; right: 0;" class="card">
+        <div class="sticky">
+            <h2>Answer Choices</h2>
+            <span>Time left: </span><div id="timer" style="font-weight: bold; margin-top: 10px; font-size: 24px; background-color: lightblue;">01:15:00</div><br>
+            <div id="dropdowns" style="height: 500px; overflow-y: scroll;">
+                {% for problem in problems %}
+                    <select class="form-select answer-choice" aria-label="Choices For problems {{ loop.index }}" id="answer-choice-{{ loop.index }}" style="border: 1px solid gray; margin-bottom: 2px;">
+                        <option value="no-answer" selected>Blank choice (problem {{loop.index}})</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                    </select>
+                {% endfor %}
+            </div>
+            <button class="btn btn-outline-primary" style="width: 100%; margin-top: 20px;" onclick="submitAnswers()">Submit Answers</button>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block script %}
+<script>
+    function showCustomAlert(message, user_answers) {
+        var overlay = document.createElement("div");
+        overlay.style.position = "fixed";
+        overlay.style.top = "0";
+        overlay.style.left = "0";
+        overlay.style.width = "100%";
+        overlay.style.height = "100%";
+        overlay.style.backgroundColor = "rgba(0, 0, 0, 0.5)";
+        overlay.style.display = "flex";
+        overlay.style.justifyContent = "center";
+        overlay.style.alignItems = "center";
+        overlay.style.zIndex = "9999";
+
+        var alertBox = document.createElement("div");
+        alertBox.style.backgroundColor = "white";
+        alertBox.style.padding = "40px";
+        alertBox.style.borderRadius = "5px";
+        alertBox.style.boxShadow = "0 2px 5px rgba(0, 0, 0, 0.3)";
+        alertBox.style.textAlign = "center";
+        alertBox.style.position = "relative";
+
+        var closeButton = document.createElement("button");
+        closeButton.textContent = "x";
+        closeButton.style.position = "absolute";
+        closeButton.style.top = "5px";
+        closeButton.style.right = "5px";
+        closeButton.style.border = "none";
+        closeButton.style.backgroundColor = "transparent";
+        closeButton.style.fontSize = "20px";
+        closeButton.style.cursor = "pointer";
+        closeButton.style.fontWeight = "normal"; // Add this line to set the initial font weight
+        closeButton.style.color = "#000000"; // Add this line to set the initial text color
+        closeButton.addEventListener("mouseover", function() {
+            closeButton.style.fontWeight = "bold";
+            closeButton.style.color = "#741f22"; // Add this line to set the text color when hovered over
+        });
+        closeButton.addEventListener("mouseout", function() {
+            closeButton.style.fontWeight = "normal";
+            closeButton.style.color = "#000000"; // Add this line to reset the text color when not hovered over
+        });
+        closeButton.addEventListener("click", function() {
+            document.body.removeChild(overlay);
+        });
+        var messageElement = document.createElement("span");
+        messageElement.textContent = message;
+        messageElement.style.marginTop = "20px";
+        messageElement.style.fontSize = "30px";
+        messageElement.style.fontWeight = "bold";
+        messageElement.style.animation = "flash 0.5s 4";
+
+        var userAnswersList = document.createElement("ul");
+        userAnswersList.classList.add("list-group");
+
+        var scrollDiv = document.createElement("div");
+        scrollDiv.style.width = "500px";
+        scrollDiv.style.height = "500px";
+        scrollDiv.style.overflowY = "scroll";
+
+        for (var i = 0; i < user_answers.length; i++) {
+            var listItem = document.createElement("li");
+            listItem.classList.add("list-group-item");
+            var problemsText = document.createElement("strong");
+            problemsText.textContent = "problems " + (i + 1) + ": ";
+            listItem.appendChild(problemsText);
+            listItem.appendChild(document.createTextNode(user_answers[i]));
+            listItem.style.textAlign = "left"; // Add this line to align the text to the left
+            scrollDiv.appendChild(listItem);
+        }
+        alertBox.appendChild(closeButton);
+        alertBox.appendChild(messageElement);
+        alertBox.appendChild(scrollDiv);
+        overlay.appendChild(alertBox);
+        document.body.appendChild(overlay);
+    }
+
+    function updateRadioSelection(value) {
+        var radios = document.querySelectorAll('input[type="radio"]');
+        radios.forEach(function(radio) {
+            if (radio.value === value) {
+                radio.checked = true;
+            }
+        });
+    }
+    function submitAnswers() {
+        var answers = [];
+        for (var i = 1; i <= {{ problems|length }}; i++) {
+            var select = document.getElementById('answer-choice-' + i);
+            answers.push(select.value);
+        }
+        showCustomAlert("Thank you for submitting!", answers);
+        return answers;
+    }
+
+    function startTimer() {
+        var timerElement = document.getElementById("timer");
+        var hours = 1;
+        var minutes = 15;
+        var seconds = 0;
+
+        var timerInterval = setInterval(function() {
+            var formattedTime = hours.toString().padStart(2, "0") + ":" + minutes.toString().padStart(2, "0") + ":" + seconds.toString().padStart(2, "0");
+            document.title = "{{ mock_type }} Mock • " + formattedTime + " • TopsOJ";
+            if (hours === 0 && minutes === 0 && seconds === 0) {
+                clearInterval(timerInterval);
+                timerElement.textContent = "Time is up!";
+                user_answers = submitAnswers();
+
+                showCustomAlert("Time is up!", submitAnswers());
+            } else {
+                if (seconds === 0) {
+                    if (minutes === 0) {
+                        hours--;
+                        minutes = 59;
+                    } else {
+                        minutes--;
+                    }
+                    seconds = 59;
+                } else {
+                    seconds--;
+                }
+                timerElement.textContent = formattedTime;
+            }
+        }, 1000);
+    }
+    startTimer();
+</script>
+{% endblock %}
