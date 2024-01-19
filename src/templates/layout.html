@@ -37,17 +37,15 @@
                             <li><a class="nav-link" href="/contests" data-toggle="tooltip"  title="Go to contests.">Contests</a></li>
                             <li><a class="nav-link" href="/rankings" data-toggle="tooltip" title="Go to regular rankings (unrelated to contests).">Rankings</a></li>
                             {% block contest_leaderboard %}{% endblock %}
-                            {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER", "SITE_TESTER"]) %}
-                                <li>
-                                <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
-                                    <div id="help-dropdown" class="dropdown-content">
-                                        <a class="nav-link" href="/team">Our Team</a>
-                                        <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
-                                        <a class="nav-link" href="/changelog">Changelog</a>
-                                        <a class="nav-link" href="https://hetrixtools.com/report/uptime/e575014d7aa861c4b98b9e6819caf51a/" target="_blank">Server Uptime</a>
-                                    </div>
-                                </li>
-                            {% endif %}
+                            <li>
+                            <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
+                                <div id="help-dropdown" class="dropdown-content">
+                                    <a class="nav-link" href="/team">Our Team</a>
+                                    <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
+                                    <a class="nav-link" href="/changelog">Changelog</a>
+                                    <a class="nav-link" href="https://hetrixtools.com/report/uptime/e575014d7aa861c4b98b9e6819caf51a/" target="_blank">Server Uptime</a>
+                                </div>
+                            </li>
                         </ul>
                         <ul class="navbar-nav">
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
@@ -142,9 +140,9 @@
         <footer>
             <hr>
             <p class="text-center" id="footer-text">
-                &copy; <span id="copyright-year"></span>, {{ CLUB_NAME }} v24.1.1
-                <a href="/terms">Terms of Service</a> -
-                <a href="/privacy">Privacy Policy</a> -
+                &copy; <span id="copyright-year"></span>, {{ CLUB_NAME }} v24.1.2
+                <a href="/terms">Terms of Service</a> •
+                <a href="/privacy">Privacy Policy</a> •
                 <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a>
             </p>
         </footer>
@@ -192,5 +190,6 @@
     if (target !== dropdownRelease && !dropdownContent.contains(target)) {
       dropdownContent.style.display = 'none';
     }
-  });    </script>
+  });
+</script>
 </html>

@@ -3,13 +3,67 @@
 {% block title %}Our Team{% endblock %}
 {% block active %}Our Team{% endblock %}
 
+{% block main %}
+
 <style>
-   .dark .user-group {
+    .custom-card {
+        border: 3px solid #741f22;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .custom-card:hover {
+        transform: scale(1.02);
+    }
+    
+    .banner {
+        color: #fff;
+        background-color: #741f22;
+        padding: 15px;
+    }
+    
+    .info-section {
+        padding: 15px;
+    }
+    
+    .additional-info {
+        border-top: 3px solid #741f22;
+        background-color: #ffbbbd;
+        padding: 15px;
+    }
+    
+    .flex-zone-container {
+        display: flex;
+        justify-content: center;
+    }
+    
+    .flex-zone {
+        width: 100%;
+        background-color:rgb(0, 0, 0);
+        border: 10px solid transparent;
+        border-image: linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
+        border-image-slice: 1;
+        padding: 10px;
+        border-radius: 10px;
+        color: white;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .flex-zone:hover {
+        transform: scale(1.02);
+    }
+
+    .dark .additional-info {
         color: black!important;
-   }
+    }
+
+    .dark .additional-info p {
+        color: black!important;
+    }
 </style>
 
-{% block main %}
 <h1>Our Team</h1>
 <div id="tab-group">
     <button id="executive-directors-btn" type="button" class="btn btn-lg btn-outline-primary active growable" style="border-width: 0px;">Executive Directors</button>
@@ -79,6 +133,7 @@
             <ul class="list-group">
                 <li class="list-group-item"><b>AMC 10 2023 - 136.5 and 138</b></li>
                 <li class="list-group-item"><b>Fryer 2022 - 36/40</b></li>
+                <li class="list-group-item"><b>Former Minecraft Ranked Bedwars Sapphire Prestige (peak 510 elo), Ranked 533rd globally</b></li>
             </ul>
             </div>
         </div>
@@ -566,12 +621,11 @@
                     <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
                 </div>
             <ul class="list-group">
-                <li class="list-group-item"><b>HOSA 2022 and 2023 - FLC</b></li>
-                <li class="list-group-item"><b>HOSA 2023 - SLC</b></li>
-                <li class="list-group-item"><b>HOSA 2023 - ILC</b></li>
+                <li class="list-group-item"><b>HOSA ILC 2023</b></li>
             </ul>
             </div>
         </div>
+
     </div>
     <div class="col-sm">
         <div class="custom-card">
@@ -582,7 +636,7 @@
                 <p><b>Name:</b> Swapnil Kabir</p>
                 <p><b>Age and Grade:</b> 15, Grade 10</p>
                 <p><b>School:</b> Marc Garneau C.I. (Canada)</p>
-                <p><b>TopsOJ Username:</b> lucas</p>
+                <p><b>TopsOJ Username:</b> swapnilkabir</p>
                 <p><b>Discord Username:</b> frenchpeppa</p>
             </div>
             <div class="additional-info">
@@ -599,7 +653,6 @@
                 </div>
             <ul class="list-group">
                 <li class="list-group-item"><b>DECA Internationals - International Finalist</b></li>
-                <li class="list-group-item"><b>2022 Canadian Geographic Challenge - Provincial Champion, 2nd Place in National Final</b></li>
             </ul>
             </div>
         </div>
@@ -624,16 +677,18 @@
             document.getElementById(section+"-btn").classList.add("active");
         });
     });
-    const elements = document.querySelectorAll('.custom-card, .flex-zone');
+    /*const elements = document.querySelectorAll('.custom-card, .flex-zone');
     elements.forEach(element => {
         element.addEventListener('mouseover', () => {
-        element.style.transition = 'transform 0.4s';
+        element.style.transition = 'transform 0.25s';
         element.style.transform = 'scale(1.02)';
+        element.style
     });
     element.addEventListener('mouseout', () => {
-        element.style.transition = 'transform 0.2s';
+        element.style.transition = 'transform 0.25s';
         element.style.transform = 'scale(1)';
+        element.style
     });
-});
+});*/
 </script>
 {% endblock %}
