@@ -6,6 +6,7 @@ import sys
 import zipfile
 from datetime import datetime
 from io import BytesIO
+import random
 
 import jwt
 from flask import (abort, Flask, flash, redirect, render_template, request,
@@ -729,6 +730,33 @@ def mental_math():
 @login_required
 def resources():
     return render_template("gym/resources.html")
+
+def get_random_files(directory, num_files):
+    png_files = [f for f in os.listdir(directory) if f.endswith('.png')]
+    return random.sample(png_files, min(num_files, len(png_files)))
+
+@app.route("/mathgym/mockgenerator", methods=["GET", "POST"])
+@login_required
+def mockgenerator():
+    mock_type = request.args.get("type")
+    if not mock_type:
+        return render_template("gym/mock_generator.html", generate=False)
+    else:
+        base_directory = f"static/problemlists/{mock_type}/"
+        subdirectories = []
+        if mock_type == "aime":
+            subdirectories = ["1to3", "3to6", "6to9", "9to12", "12to15"]
+        else:
+            subdirectories = ["1to5", "5to10", "10to15", "15to20", "20to25"]
+        problems = []
+        for subdirectory in subdirectories:
+            pth = os.path.join(base_directory, subdirectory)
+            random_files = get_random_files(pth, 5)
+            for i in range(5):
+                problems.append(os.path.join(pth+'/', random_files[i]))
+        flash("Here are your problems! Your timer has started.", "success")
+        return render_template("gym/mock_generator.html", problems=problems, generate=True, time="01:15:00", mock_type="AMC 10")
+    
 
 @app.route('/problems')
 @login_required

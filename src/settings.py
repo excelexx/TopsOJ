@@ -45,7 +45,7 @@ PythonAnywhere, but with Nginx, you should add this line to your server block:
 Apache/other proxies should also set the header to the real user IP.
 If you enable this option, you MUST set the X-Forwarded-For header.
 """
-USE_X_FORWARDED_FOR = True
+USE_X_FORWARDED_FOR = False
 
 """
 CLUB_NAME should store the name of your CTF club. It will be displayed in the navbar,
