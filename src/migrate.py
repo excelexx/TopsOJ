@@ -22,7 +22,7 @@ if confirm != 'y':
 
 db = cs50.SQL("sqlite:///database.db")
 
-answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))
+"""answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))
 def convert(pid):
     # 98 fermat p05
     year, _, problem = pid.split("_")
@@ -37,7 +37,28 @@ def get_answer(pid):
 def write_file(filename, text):
     with open(filename, 'w') as file:
         file.write(text)
-    return
+    return"""
+    
+directory = "static/problemlists/amc8"
+for root, dirs, files in os.walk(directory):
+    for file in files:
+        if "amc8" not in file:
+            file_path = os.path.join(root, file)
+            os.remove(file_path)
+            
+directory = "static/problemlists/amc10"
+for root, dirs, files in os.walk(directory):
+    for file in files:
+        if "amc10" not in file:
+            file_path = os.path.join(root, file)
+            os.remove(file_path)
+
+directory = "static/problemlists/amc12"
+for root, dirs, files in os.walk(directory):
+    for file in files:
+        if "amc12" not in file:
+            file_path = os.path.join(root, file)
+            os.remove(file_path)
 
 db.execute("BEGIN")
 
