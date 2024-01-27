@@ -57,7 +57,7 @@
             {% for i in range(data | length) %}
             <tr>
                 <td>{{ i + 1 }}</td>
-                <td class="username">{{ data[i]["username"] }}</td>
+                <td class="username" {% if window_time and check_perm(["ADMIN", "SUPERADMIN"]) %}title="Started window at {{ data[i]['start_time'] }}" data-toggle="tooltip"{% endif %}>{{ data[i]["username"] }}{% if data[i]["window_ended"] and check_perm(["ADMIN", "SUPERADMIN"]) %}<span style="font-weight: bold; margin-left: 10px;">(window ended)</span>{% endif %}</td>
                 <td>{{ data[i]["points"] }}</td>
                 {% if data[i]["lastAC"] %}
                     {% if window_time %}

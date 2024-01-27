@@ -666,10 +666,13 @@ def contest_scoreboard(contest_id):
         "hidden=0 ORDER BY points DESC, lastAC ASC"),
         cid=contest_id)
     
+    def custom_sort(row):
+        return (-row['points'], row['time_taken'][0])
+
     if contest_info[0]['use_window_timer']:
         end_time = db.execute("SELECT user_id, end_time FROM contest_users WHERE contest_id=:cid", cid=contest_id)
         end_time = {row['user_id'] : pytz.utc.localize(datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S")) for row in end_time}
-        write_file("test.txt", str(data))
+        
         for row in data:
             if row['lastAC']:
                 row['lastAC'] = pytz.utc.localize(datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S"))
@@ -680,9 +683,10 @@ def contest_scoreboard(contest_id):
                 row['time_taken'].append(f"{hours:02d}:{minutes:02d}:{seconds:02d}")
             else:
                 row['time_taken'] = [0, "00:00:00"]
-        data.sort(key=lambda x: x['points'])
-        data.sort(key=lambda x: x['time_taken'])
-
+            user_end_time = end_time[row['user_id']]
+            row['window_ended'] = user_end_time < datetime.now(UTC)
+            row['start_time'] = user_end_time - timedelta(seconds=contest_info[0]['window_time_seconds'])
+        data.sort(key=custom_sort)
     if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         hidden = db.execute(
             ("SELECT user_id, points, lastAC, username FROM contest_users "

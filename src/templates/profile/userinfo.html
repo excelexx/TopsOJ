@@ -26,7 +26,7 @@
     <br>
     🎯 <span data-toggle="tooltip" title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
     <br>
-    💯 <span data-toggle="tooltip" title="The amount of problems {{ user_data["username"] }} has solved, and the corresponding percentage.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}, which is <b>{{ percentage_solved }}%</b> of all problems.</span>
+    💯 <span data-toggle="tooltip" title="The amount of problems {{ user_data["username"] }} has solved, and the corresponding percentage.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
     <br>
     <hr>
 
@@ -42,7 +42,7 @@
     <hr>
 
     <div id="rank-by-points">
-        <span data-toggle="tooltip" title="The rank of the user by their points. Lower is better." style="font-weight: bold; font-size: 20px;{% if points_gradient %} background: {{ points_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Points: <span>{{ rank_by_points }}</span>, (Better than {{ percentage_by_points }}% of users)</span>
+        <span data-toggle="tooltip" title="The rank of the user by their points. Lower is better." style="font-weight: bold; font-size: 20px;{% if points_gradient %} background: {{ points_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Points: <span>{{ rank_by_points }}</span></span>
         {% if rank_by_points == 1 %}
             <img src="../../../assets/images/gold.png"
             class="icon growable"
@@ -67,7 +67,7 @@
     </div>
     <br>
     <div id="rank-by-solved">
-        <span data-toggle="tooltip" title="The rank of the user by their problems solved. Lower is better." style="font-weight: bold; font-size: 20px; {% if solved_gradient %} background: {{ solved_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Problems Solved: <span>{{ rank_by_solved }}</span>, (Better than {{ percentage_by_solved }}% of users)</span>
+        <span data-toggle="tooltip" title="The rank of the user by their problems solved. Lower is better." style="font-weight: bold; font-size: 20px; {% if solved_gradient %} background: {{ solved_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Problems Solved: <span>{{ rank_by_solved }}</span></span>
         {% if rank_by_solved == 1 %}
             <img src="../../../assets/images/gold.png"
             class="icon growable"
@@ -90,6 +90,90 @@
             style="width: 24px; display: inline; margin-bottom: 5px;">
         {% endif %}
     </div>
-    <br>
+    <hr>
+    <h3 style="font-weight: bold;">Percentiles</h3><br>
+    <div class="row">
+        <div class="progress" style="align-items: center;" data-value='{{ percentage_solved }}'>
+            <span class="progress-left">
+                        <span class="progress-bar border-primary"></span>
+            </span>
+            <span class="progress-right">
+                        <span class="progress-bar border-primary"></span>
+            </span>
+            <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Solved</span><br><span class="h2" style="font-weight: bold;">{{ percentage_solved }}</span><sup class="h4">%</sup><br><span>of all problems</span></div>
+        </div>
+        <div class="progress" style="align-items: center; margin-left: 10px;" data-value='{{ percentage_by_points }}'>
+            <span class="progress-left">
+                        <span class="progress-bar border-primary"></span>
+            </span>
+            <span class="progress-right">
+                        <span class="progress-bar border-primary"></span>
+            </span>
+            <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Better than</span><br><span class="h2" style="font-weight: bold;">{{ percentage_by_points }}</span><sup class="h4">%</sup><br><span>of all users<br>(by points)</span></div>
+        </div>
+        <div class="progress" style="align-items: center; margin-left: 10px;" data-value='{{ percentage_by_solved }}'>
+            <span class="progress-left">
+                        <span class="progress-bar border-primary"></span>
+            </span>
+            <span class="progress-right">
+                        <span class="progress-bar border-primary"></span>
+            </span>
+            <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Better than</span><br><span class="h2" style="font-weight: bold;">{{ percentage_by_solved }}</span><sup class="h4">%</sup><br><span>of all users<br>(by solved)</span></div>
+        </div>
+    </div>
 </div>
+{% endblock %}
+{% block script %}
+<script>
+    var progressElements = document.querySelectorAll(".progress");
+    var animationTriggered = {};
+    progressElements.forEach(function(progressElement) {
+        animationTriggered[progressElement.innerHTML] = false
+    });
+
+    function checkScroll() {
+        var scrollPosition = window.scrollY || window.pageYOffset;
+        var windowHeight = window.innerHeight;
+
+        progressElements.forEach(function(progressElement) {
+            var elementPosition = progressElement.offsetTop;
+            var elementHeight = progressElement.offsetHeight;
+
+            if (scrollPosition + windowHeight >= elementPosition && scrollPosition <= elementPosition + elementHeight) {
+                if (!animationTriggered[progressElement.innerHTML]) {
+                    animateProgress(progressElement);
+                    animationTriggered[progressElement.innerHTML] = true;
+                }
+            } else {
+                animationTriggered[progressElement.innerHTML] = false;
+            }
+        });
+    }
+
+    function animateProgress(progressElement) {
+        console.log("Animating " + progressElement.innerHTML);
+        var value = progressElement.getAttribute('data-value');
+        var left = progressElement.querySelector('.progress-left .progress-bar');
+        var right = progressElement.querySelector('.progress-right .progress-bar');
+
+        if (value > 0) {
+            if (value <= 50) {
+                right.style.transform = 'rotate(' + percentageToDegrees(value) + 'deg)';
+            } else {
+                right.style.transform = 'rotate(180deg)';
+                left.style.transform = 'rotate(' + percentageToDegrees(value - 50) + 'deg)';
+            }
+        }
+
+        // Add transition
+        right.style.transition = 'transform 0.8s cubic-bezier(0.5, 0, 1, 1)';
+        left.style.transition = 'transform 0.8s cubic-bezier(0, 0, 0.5, 1) 0.8s';
+    }
+
+    function percentageToDegrees(percentage) {
+        return percentage / 100 * 360;
+    }
+
+    window.addEventListener('scroll', checkScroll);
+</script>
 {% endblock %}
