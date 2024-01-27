@@ -61,7 +61,8 @@ for root, dirs, files in os.walk(directory):
             os.remove(file_path)
 
 db.execute("BEGIN")
-
+db.execute("ALTER TABLE contest_users DROP COLUMN start_time")
+db.execute("ALTER TABLE contest_users ADD COLUMN end_time")
 
 """
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):

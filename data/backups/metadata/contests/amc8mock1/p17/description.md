@@ -10,6 +10,6 @@ A geometric sequence is a sequence of numbers such that the ratio between any tw
 
 Several of the cells are already filled, as shown. What is the sum of the values of every cell?
 
-<img src="/static/p1.17.png" width="200px">
+<img src="/static/p1.17.png" width="200px"><br>
 
 $(\textbf{A})\;32\quad(\textbf{B})\;35\quad(\textbf{C})\;33\quad(\textbf{D})\;34\quad(\textbf{E})\;38$

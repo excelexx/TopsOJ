@@ -4,9 +4,13 @@ import requests
 import shutil
 import sys
 import zipfile
-from datetime import datetime
+from datetime import datetime, UTC
 from io import BytesIO
 import random
+import pytz
+
+import warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning) 
 
 import jwt
 from flask import (abort, Flask, flash, redirect, render_template, request,
@@ -20,6 +24,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from helpers import *  # noqa
 from db import db
 from middlewares import ProxyFix
+import re
 
 #from fuzzywuzzy import fuzz
 
@@ -211,7 +216,7 @@ def dl_contest(contest_id, problem_id):
         return abort(404)
     # Ensure contest started or user is admin
     start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S")
-    if datetime.utcnow() < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+    if datetime.now(UTC) < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         return abort(404)
     problem = db.execute(("SELECT * FROM contest_problems WHERE contest_id=? "
                           "AND problem_id=?"), contest_id, problem_id)
@@ -357,7 +362,7 @@ def confirm_register(token):
     if not token:
         flash("Email verification link invalid", "danger")
         return redirect("/register")
-    if datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f") < datetime.utcnow():
+    if datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f") < datetime.now(UTC):
         db.execute(
             "DELETE FROM users WHERE verified=0 and email=:email", email=token['email'])
         flash("Email verification link expired. Please register again using the same email.",  # noqa
@@ -417,7 +422,7 @@ def confirm_login(token):
         flash('Invalid login verification link', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 400
-    if datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f") < datetime.utcnow():
+    if datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f") < datetime.now(UTC):
         flash('Login verification link expired; Please re-login', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 401
@@ -556,7 +561,7 @@ def reset_password_user(token):
         sys.stderr.write(str(e))
         user_id = 0
     if not user_id or datetime.strptime(token["expiration"],
-                                        "%Y-%m-%dT%H:%M:%S.%f") < datetime.utcnow():
+                                        "%Y-%m-%dT%H:%M:%S.%f") < datetime.now(UTC):
         flash('Password reset link expired/invalid', 'danger')
         return redirect('/forgotpassword')
 
@@ -592,6 +597,15 @@ def contests():
          "start <= datetime('now') ORDER BY end DESC"))
     future = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') ORDER BY start DESC")
+    for contest in current:
+        contest['first_time'] = False
+        user_info = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest['id'], uid=session['user_id'])
+        if not user_info:
+            contest['first_time'] = True
+        else:
+            contest['window_ended'] = None
+            if contest['use_window_timer']:
+                contest['window_ended'] = datetime.now(UTC) > pytz.utc.localize(datetime.strptime(user_info[0]['end_time'], "%Y-%m-%d %H:%M:%S"))
     return render_template("contest/contests.html",
                            past=past, current=current, future=future)
 
@@ -738,25 +752,125 @@ def get_random_files(directory, num_files):
 @app.route("/mathgym/mockgenerator", methods=["GET", "POST"])
 @login_required
 def mockgenerator():
-    mock_type = request.args.get("type")
-    if not mock_type:
-        return render_template("gym/mock_generator.html", generate=False)
-    else:
-        base_directory = f"static/problemlists/{mock_type}/"
-        subdirectories = []
-        if mock_type == "aime":
-            subdirectories = ["1to3", "3to6", "6to9", "9to12", "12to15"]
-        else:
-            subdirectories = ["1to5", "5to10", "10to15", "15to20", "20to25"]
-        problems = []
-        for subdirectory in subdirectories:
-            pth = os.path.join(base_directory, subdirectory)
-            random_files = get_random_files(pth, 5)
-            for i in range(5):
-                problems.append(os.path.join(pth+'/', random_files[i]))
-        flash("Here are your problems! Your timer has started.", "success")
-        return render_template("gym/mock_generator.html", problems=problems, generate=True, time="01:15:00", mock_type="AMC 10")
-    
+    contest_type = request.args.get("contest-type")
+    mock_type = request.args.get("mock-type")
+    year_type = request.args.get("year-type")
+    type = request.args.get("type-form")
+    if request.method == "GET":
+        problems, answers, pids = [], [], []
+        if not contest_type or not mock_type or not year_type:
+            return render_template("gym/mock_generator.html", generate=False)
+        time_map = {
+            "amc10": "01:15:00",
+            "amc12": "01:15:00",
+            "amc8": "00:40:00",
+            "aime": "03:00:00"
+        }
+
+        time = time_map[contest_type]
+        if mock_type == "unique":
+            base_directory = f"static/problemlists/{contest_type}/"
+            subdirectories = []
+            lim = 5
+            if contest_type == "aime":
+                subdirectories = ["1to3", "3to6", "6to9", "9to12", "12to15"]
+                lim = 3
+            else:
+                subdirectories = ["1to5", "5to10", "10to15", "15to20", "20to25"]
+
+            for subdirectory in subdirectories:
+                pth = os.path.join(base_directory, subdirectory)
+                random_files = get_random_files(pth, lim)
+                for f in random_files:
+                    parts = f.split('_')
+                    num = parts[-1][1:-4].zfill(2)
+                    pids.append('_'.join(parts[:-1]) + '_p' + num)
+                    problems.append(os.path.join(pth+'/', f))
+                    answer_file = f.replace('.png', '_ans.txt')
+                    with open(os.path.join(pth+'/', answer_file), 'r', encoding="utf-8") as f:
+                        answers.append(f.read())
+        elif mock_type == "year":
+            if contest_type in ["amc8", "amc10", "amc12"]:
+                raw_pnames = []
+                base_directory = f"static/AMC/{contest_type[3:]}/{year_type}"
+                if contest_type != "amc8":
+                    base_directory += f"/{type}"
+                for f in os.listdir(base_directory):
+                    parts = f.split('_')
+                    num = parts[-1][1:-4].zfill(2)
+                    raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
+                problems = [p.replace("_p0", "_p") for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])]
+                pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
+                answers_raw = db.execute("SELECT flag FROM problems WHERE id IN (?)", pids)
+                answers = [a['flag'] for a in answers_raw]
+            elif contest_type == "aime":
+                raw_pnames = []
+                base_directory = f"static/AIME/{type}/{year_type}"
+                for f in os.listdir(base_directory):
+                    parts = f.split('_')
+                    num = parts[-1][1:-4].zfill(2)
+                    raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
+                problems = [p.replace("_p0", "_p") for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])]
+                pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
+                answers_raw = db.execute("SELECT flag FROM problems WHERE id IN (?)", pids)
+                answers = [a['flag'] for a in answers_raw]
+        formatted_contest_type = ""
+        mx_score = 0
+        contest_types = {
+            "amc10": ("AMC 10", 150),
+            "amc12": ("AMC 12", 150),
+            "amc8": ("AMC 8", 25),
+            "aime": ("AIME", 15)
+        }
+        formatted_contest_type, mx_score = contest_types.get(contest_type, ("", 0))
+        title = f"Mock {formatted_contest_type}"
+        if mock_type == "unique":
+            title += " (Unique)"
+        elif mock_type == "year":
+            if contest_type == "aime":
+                title += " "
+            title += f"{type} ({year_type})"
+        flash("Here are your problems! The timer has started.", "success")
+        return render_template("gym/mock_generator.html", problems=problems, answers=answers, generate=True, time=time, contest_type=formatted_contest_type, mock_type=mock_type, year_type=year_type, max_score=mx_score, type=type, title=title, pids=pids)
+
+    score = request.form.get("score")
+    time = request.form.get("time")
+    correct = request.form.getlist("correct[]")
+    wrong = request.form.getlist("wrong[]")
+    blank = request.form.getlist("blank[]") if contest_type in ["amc10", "amc12"] else []
+    user_answers = request.form.getlist("user_answers[]")
+    pid_list = request.form.getlist("pid_list[]")
+
+    correct = (correct[0].split(',') if correct[0] else []) if correct else []
+    wrong = (wrong[0].split(',') if wrong[0] else []) if wrong else []
+    blank = (blank[0].split(',') if blank[0] else []) if blank else []
+    user_answers = user_answers[0].split(',') if user_answers[0] else []
+    pid_list = pid_list[0].split(',') if pid_list[0] else []
+    pid_to_user_answers = {pid_list[i]: user_answers[i] for i in range(len(pid_list))}
+
+    for problem in correct:
+        data = db.execute("SELECT flag, point_value FROM problems WHERE id=?", problem)[0]
+        answer = data["flag"]
+        check = db.execute("SELECT * FROM problem_solved WHERE user_id=:uid AND problem_id=:pid", uid=session["user_id"], pid=problem)
+        if not check:
+            db.execute("INSERT INTO problem_solved (user_id, problem_id) VALUES (?, ?)", session["user_id"], problem)
+            db.execute(("UPDATE users SET total_points=total_points+:pv, "
+                        "problems_solved=problems_solved+1 WHERE id=:uid"),
+                    pv=data["point_value"], uid=session["user_id"])
+        db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
+                    "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
+                user_id=session["user_id"], problem_id=problem, check=1, flag=answer)
+
+    for problem in wrong:
+        if pid_to_user_answers[problem] == "no-answer":
+            continue
+        db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
+                    "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
+                user_id=session["user_id"], problem_id=problem, check=0, flag=pid_to_user_answers[problem])
+
+    flash("Mock Saved! New problems have been added to your profiles and submissions.", "success")
+    return redirect("/mathgym/mockgenerator")
+
 
 @app.route('/problems')
 @login_required
@@ -1082,14 +1196,16 @@ def rankings():
     return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page)
 
 @app.route("/team")
-@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "SITE_TESTER"])
 def team():
     return render_template("info/team.html")
 
 @app.route("/changelog")
-@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "SITE_TESTER"])
 def changelog():
     return render_template("info/changelog.html")
+
+@app.route("/discordserver")
+def discordserver():
+    return render_template("info/discordserver.html")
 
 
 @app.route("/submissions")

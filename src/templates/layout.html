@@ -34,6 +34,7 @@
                             <li><a class="nav-link" href="/" data-toggle="tooltip" title="Go to the homepage of TopsOJ.">Home</a></li>
                             <li><a class="nav-link" href="/mathgym" data-toggle="tooltip" title="Work out your math muscles!">Math Gym</a></li>
                             <li><a class="nav-link" href="/problems" data-toggle="tooltip" title="Go to practice problems.">Practice</a></li>
+                            <li><a class="nav-link" href="/mathgym/mockgenerator" data-toggle="tooltip" title="Work out your math muscles!">Mock Generator</a></li>
                             <li><a class="nav-link" href="/contests" data-toggle="tooltip"  title="Go to contests.">Contests</a></li>
                             <li><a class="nav-link" href="/rankings" data-toggle="tooltip" title="Go to regular rankings (unrelated to contests).">Rankings</a></li>
                             {% block contest_leaderboard %}{% endblock %}
@@ -42,6 +43,7 @@
                                 <div id="help-dropdown" class="dropdown-content">
                                     <a class="nav-link" href="/team">Our Team</a>
                                     <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
+                                    <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
                                     <a class="nav-link" href="/changelog">Changelog</a>
                                     <a class="nav-link" href="https://hetrixtools.com/report/uptime/e575014d7aa861c4b98b9e6819caf51a/" target="_blank">Server Uptime</a>
                                 </div>
@@ -136,13 +138,14 @@
                 {% endif %}
             {% endwith %}
             {% block main %}{% endblock %}
+            {% block post_main %}{% endblock %}
         </main>
         <footer>
             <hr>
             <p class="text-center" id="footer-text">
                 &copy; <span id="copyright-year"></span>, {{ CLUB_NAME }} v24.1.2
-                <a href="/terms">Terms of Service</a> •
-                <a href="/privacy">Privacy Policy</a> •
+                <a href="/terms">Terms of Service</a> �
+                <a href="/privacy">Privacy Policy</a> �
                 <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a>
             </p>
         </footer>

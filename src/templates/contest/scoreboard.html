@@ -45,9 +45,9 @@
         <thead class="table-dark">
             <tr>
                 <th scope="col" style="width: 12%;">Rank</th>
-                <th scope="col" style="width: 40%;">Username</th>
+                <th scope="col" style="width: 45%;">Username</th>
                 <th scope="col" style="width: 18%;">Points</th>
-                <th scope="col" style="width: 30%;">Most recent AC submission</th>
+                <th scope="col" style="width: 25%;">{% if window_time %}Time Taken (HH:MM:SS){% else %}Latest AC{% endif %}</th>
                 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                     <th scope="col" style="width: 10%">Actions</th>
                 {% endif %}
@@ -60,7 +60,11 @@
                 <td class="username">{{ data[i]["username"] }}</td>
                 <td>{{ data[i]["points"] }}</td>
                 {% if data[i]["lastAC"] %}
-                    <td class="dt">{{ data[i]["lastAC"] }}</td>
+                    {% if window_time %}
+                        <td><code>{{ data[i]["time_taken"][1] }} ({{ data[i]["time_taken"][0] }} seconds)</code></td>
+                    {% else %}
+                        <td class="dt">{{ data[i]["lastAC"] }}</td>
+                    {% endif %}
                 {% else %}
                     <td>None</td>
                 {% endif %}
@@ -79,6 +83,12 @@
                                  alt="Hide user"
                                  title="Hide user">
                         </a>
+                        <a href="#">
+                            <img src="/assets/images/reset.svg"
+                                 class="icon scoreboard-reset"
+                                 alt="Reset user time"
+                                 title="Reset user time">
+                        </a>
                     </td>
                 {% endif %}
             </tr>
@@ -95,7 +105,7 @@
                     <th scope="col" style="width: 12%;">Rank</th>
                     <th scope="col" style="width: 40%;">Username</th>
                     <th scope="col" style="width: 18%;">Points</th>
-                    <th scope="col" style="width: 30%;">Most recent AC submission</th>
+                    <th scope="col" style="width: 30%;">{% if window_time %}Time Taken HH:MM:SS{% else %}Latest AC{% endif %}</th>
                     {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                         <th scope="col" style="width: 10%">Actions</th>
                     {% endif %}
@@ -126,6 +136,12 @@
                                      class="icon scoreboard-unhide"
                                      alt="Unhide user"
                                      title="Unhide user">
+                            </a>
+                            <a href="#">
+                                <img src="/assets/images/reset.svg"
+                                     class="icon scoreboard-reset"
+                                     alt="Reset user time"
+                                     title="Reset user time">
                             </a>
                         </td>
                     {% endif %}
@@ -175,6 +191,18 @@
                                                "Click here to confirm");
                 confirmDiv.querySelector("input[name=user_id]").setAttribute("value", userId);
                 confirmDiv.querySelector("form").setAttribute("action", path + "/unhide");
+            });
+        }
+        for (let node of document.getElementsByClassName("scoreboard-reset")) {
+            node.parentElement.addEventListener("click", function() {
+                var username = this.parentElement.getAttribute("data-username");
+                var userId = this.parentElement.getAttribute("data-id");
+                confirmDiv.style.display = "block";
+                confirmDiv.querySelector(".btn")
+                        .setAttribute("value", `Are you sure you want to reset ${username}'s window time? ` +
+                                               "Click here to confirm");
+                confirmDiv.querySelector("input[name=user_id]").setAttribute("value", userId);
+                confirmDiv.querySelector("form").setAttribute("action", path + "/reset_timer");
             });
         }
     </script>
