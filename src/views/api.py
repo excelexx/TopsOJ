@@ -57,9 +57,11 @@ def problem():
 
 @api.route("/profile")
 def profiledata():
-    if "id" not in request.args:
-        return json_fail("Must provide user ID", 400)
-    uid = request.args["id"]
+    if "id" not in request.args and "username" not in request.args:
+        return json_fail("Must provide user ID or username", 400)
+    uid = request.args["id"] if "id" in request.args else -1
+    username = request.args["username"] if "username" in request.args else None
+    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
     data = db.execute("SELECT * FROM users WHERE id=:uid", uid=uid)
     if len(data) == 0:
         return json_fail("User not found", 404)
@@ -280,6 +282,19 @@ def contest_scoreboard(contest_id):
     resp.headers['Content-Type'] = 'application/json; charset=utf-8'
     return resp
 
+@api.route("/contest/user/endtime")
+def contest_user():
+    if "cid" not in request.args:
+        return json_fail("Must provide contest ID", 400)
+    if "username" not in request.args:
+        return json_fail("Must provide username", 400)
+    contest_id = request.args["cid"]
+    username = request.args["username"]
+    user_id = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+    user_info = db.execute("SELECT end_time FROM contest_users WHERE user_id=:uid AND contest_id=:cid", uid=user_id, cid=contest_id)
+    if not user_info:
+        return json_fail("User not found", 404)
+    return json_success(user_info[0]['end_time'])
 
 @api.route("/contests")
 @api_login_required

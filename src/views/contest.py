@@ -106,7 +106,9 @@ def contest(contest_id):
                 if int(row['category'].split(' ')[-1]) == highest_set:
                     break
                 row['viewable'] = 2
-    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+    end_time_contest = db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id)
+    ended = contest_ended(end_time_contest)
+    end_time_contest = end_time_contest[0]['end']
     scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
                         "WHERE id=:cid"),
@@ -120,22 +122,23 @@ def contest(contest_id):
         cid=contest_id, uid=session["user_id"])
     time_left = 0
     first_time = False
+    started = datetime.now(UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
     if len(user_info) == 0 and datetime.now(UTC) < pytz.utc.localize(datetime.strptime(contest_info[0]["end"], "%Y-%m-%d %H:%M:%S")):
-        message = "This is your first time participating in this contest!"
-        duration_seconds = 0
-        if contest_info[0]["use_window_timer"]:
-            duration_seconds = contest_info[0]['window_time_seconds']
-            hours = duration_seconds // 3600
-            minutes = (duration_seconds % 3600) // 60
-            seconds = duration_seconds % 60
-            time_left = duration_seconds
-        end_time = datetime.now(UTC)+timedelta(seconds=duration_seconds)
-        write_file("test.txt", f"End time: {end_time}\nCurrent time: {datetime.now(UTC)}")
-        db.execute("INSERT INTO contest_users (contest_id, user_id, end_time) VALUES(:cid, :uid, :end_time)",
-                   cid=contest_id, uid=session["user_id"], end_time=end_time)
-        db.execute("UPDATE users SET contests_completed=contests_completed+1 WHERE id=?",
-                   session["user_id"])
-        first_time = True
+        if started:
+            message = "This is your first time participating in this contest!"
+            duration_seconds = 0
+            if contest_info[0]["use_window_timer"]:
+                duration_seconds = contest_info[0]['window_time_seconds']
+                hours = duration_seconds // 3600
+                minutes = (duration_seconds % 3600) // 60
+                seconds = duration_seconds % 60
+                time_left = duration_seconds
+            end_time = datetime.now(UTC)+timedelta(seconds=duration_seconds)
+            db.execute("INSERT INTO contest_users (contest_id, user_id, end_time) VALUES(:cid, :uid, :end_time)",
+                    cid=contest_id, uid=session["user_id"], end_time=end_time)
+            db.execute("UPDATE users SET contests_completed=contests_completed+1 WHERE id=?",
+                    session["user_id"])
+            first_time = True
     elif contest_info[0]["use_window_timer"]:
         end_time = pytz.utc.localize(datetime.strptime(user_info[0]["end_time"], "%Y-%m-%d %H:%M:%S"))
         current_time = datetime.now(UTC)
@@ -149,15 +152,21 @@ def contest(contest_id):
             minutes = int((time_remaining % 3600) // 60)
             seconds = int(time_remaining % 60)
             time_left = time_remaining
-    end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
-    if time_left:
-        hours = int(time_left // 3600)
-        minutes = int((time_left % 3600) // 60)
-        seconds = int(time_left % 60)
-        time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
-        if time_left[0] == '-':
-            time_left = "00:00:00"
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time)
+    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+    if not ended and started:
+        end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
+        if time_left:
+            hours = int(time_left // 3600)
+            minutes = int((time_left % 3600) // 60)
+            seconds = int(time_left % 60)
+            time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+            if time_left[0] == '-':
+                time_left = "00:00:00"
+    else:
+        time_left = ""
+        end_time = ""
+        
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
@@ -373,33 +382,34 @@ def contest_problem(contest_id, problem_id):
             if problem_number > 1:
                 can_prev = True
                 prev = f"s{set_number}p{problem_number - 1}"
+    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+    if not ended:
+        end_t = db.execute(
+            "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
+            cid=contest_id, uid=session["user_id"])[0]['end_time']
+        time_left = 0
+        if contest_info[0]["use_window_timer"]:
+            end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
+            current_time = datetime.now(UTC)
+            duration_seconds = contest_info[0]['window_time_seconds']
+            if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+                flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
+                return redirect("/contests")
+            else:
+                time_remaining = (end_time-current_time).total_seconds()
+                hours = int(time_remaining // 3600)
+                minutes = int((time_remaining % 3600) // 60)
+                seconds = int(time_remaining % 60)
+                time_left = time_remaining
+        end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
 
-    end_t = db.execute(
-        "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
-        cid=contest_id, uid=session["user_id"])[0]['end_time']
-    time_left = 0
-    if contest_info[0]["use_window_timer"]:
-        end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
-        current_time = datetime.now(UTC)
-        duration_seconds = contest_info[0]['window_time_seconds']
-        if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
-            flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
-            return redirect("/contests")
-        else:
-            time_remaining = (end_time-current_time).total_seconds()
-            hours = int(time_remaining // 3600)
-            minutes = int((time_remaining % 3600) // 60)
-            seconds = int(time_remaining % 60)
-            time_left = time_remaining
-    end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
-
-    if time_left:
-        hours = int(time_left // 3600)
-        minutes = int((time_left % 3600) // 60)
-        seconds = int(time_left % 60)
-        time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
-        if time_left[0] == '-':
-            time_left = "00:00:00"
+        if time_left:
+            hours = int(time_left // 3600)
+            minutes = int((time_left % 3600) // 60)
+            seconds = int(time_left % 60)
+            time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+            if time_left[0] == '-':
+                time_left = "00:00:00"
     if request.method == "GET":
         return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time)
 
@@ -651,6 +661,7 @@ def edit_contest_problem(contest_id, problem_id):
 @login_required
 def contest_scoreboard(contest_id):
     # Ensure contest exists
+    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
@@ -659,6 +670,11 @@ def contest_scoreboard(contest_id):
     if not (contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
         flash('You are not allowed to view the scoreboard!', 'danger')
         return redirect(request.referrer)
+
+    user_data = db.execute("SELECT points FROM contest_users WHERE user_id=:uid", uid=session["user_id"])
+    if not user_data and not ended:
+        flash("You are not allowed to view the scoreboard unless you participate in this contest!", 'danger')
+        return redirect("/contests")
 
     data = db.execute(
         ("SELECT user_id, points, lastAC, username FROM contest_users "
@@ -700,33 +716,36 @@ def contest_scoreboard(contest_id):
              "hidden=1 AND user_id=:uid ORDER BY points DESC, lastAC ASC"),
             cid=contest_id, uid=session["user_id"])
 
-    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
-    end_t = db.execute(
-        "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
-        cid=contest_id, uid=session["user_id"])[0]['end_time']
-    time_left = 0
-    if contest_info[0]["use_window_timer"]:
-        end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
-        current_time = datetime.now(UTC)
-        duration_seconds = contest_info[0]['window_time_seconds']
-        if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
-            flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
-            return redirect("/contests")
-        else:
-            time_remaining = (end_time-current_time).total_seconds()
-            hours = int(time_remaining // 3600)
-            minutes = int((time_remaining % 3600) // 60)
-            seconds = int(time_remaining % 60)
-            time_left = time_remaining
-    end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
+    if not ended:
+        end_t = db.execute(
+            "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
+            cid=contest_id, uid=session["user_id"])[0]['end_time']
+        time_left = 0
+        if contest_info[0]["use_window_timer"]:
+            end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
+            current_time = datetime.now(UTC)
+            duration_seconds = contest_info[0]['window_time_seconds']
+            if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+                flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
+                return redirect("/contests")
+            else:
+                time_remaining = (end_time-current_time).total_seconds()
+                hours = int(time_remaining // 3600)
+                minutes = int((time_remaining % 3600) // 60)
+                seconds = int(time_remaining % 60)
+                time_left = time_remaining
+        end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
 
-    if time_left:
-        hours = int(time_left // 3600)
-        minutes = int((time_left % 3600) // 60)
-        seconds = int(time_left % 60)
-        time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
-        if time_left[0] == '-':
-            time_left = "00:00:00"
+        if time_left:
+            hours = int(time_left // 3600)
+            minutes = int((time_left % 3600) // 60)
+            seconds = int(time_left % 60)
+            time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+            if time_left[0] == '-':
+                time_left = "00:00:00"
+    else:
+        time_left = 0
+        end_time = "00:00:00"
     return render_template("contest/scoreboard.html",
                            title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended, time_left=time_left, end_time=end_time)
 

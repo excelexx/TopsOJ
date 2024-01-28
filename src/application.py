@@ -216,7 +216,7 @@ def dl_contest(contest_id, problem_id):
         return abort(404)
     # Ensure contest started or user is admin
     start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S")
-    if datetime.now(UTC) < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+    if datetime.now(UTC) < pytz.utc.localize(start) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         return abort(404)
     problem = db.execute(("SELECT * FROM contest_problems WHERE contest_id=? "
                           "AND problem_id=?"), contest_id, problem_id)
@@ -362,7 +362,7 @@ def confirm_register(token):
     if not token:
         flash("Email verification link invalid", "danger")
         return redirect("/register")
-    if datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f") < datetime.now(UTC):
+    if pytz.utc.localize(datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(UTC):
         db.execute(
             "DELETE FROM users WHERE verified=0 and email=:email", email=token['email'])
         flash("Email verification link expired. Please register again using the same email.",  # noqa
@@ -422,7 +422,7 @@ def confirm_login(token):
         flash('Invalid login verification link', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 400
-    if datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f") < datetime.now(UTC):
+    if pytz.utc.localize(datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(UTC):
         flash('Login verification link expired; Please re-login', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 401
@@ -560,8 +560,8 @@ def reset_password_user(token):
     except Exception as e:
         sys.stderr.write(str(e))
         user_id = 0
-    if not user_id or datetime.strptime(token["expiration"],
-                                        "%Y-%m-%dT%H:%M:%S.%f") < datetime.now(UTC):
+    if not user_id or pytz.utc.localize(datetime.strptime(token["expiration"],
+                                        "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(UTC):
         flash('Password reset link expired/invalid', 'danger')
         return redirect('/forgotpassword')
 
@@ -641,7 +641,7 @@ def create_contest():
     # Ensure start and end dates are valid
     check_start = datetime.strptime(start, "%Y-%m-%dT%H:%M:%S.%fZ")
     check_end = datetime.strptime(end, "%Y-%m-%dT%H:%M:%S.%fZ")
-    if check_end < check_start:
+    if pytz.utc.localize(check_end) < pytz.utc.localize(check_start):
         flash('Contest cannot end before it starts!', 'danger')
         return render_template("contest/create.html"), 400
 

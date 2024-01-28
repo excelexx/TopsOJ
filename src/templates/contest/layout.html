@@ -4,7 +4,7 @@
 <li><a class="nav-link" href="{{ '/'.join(request.path.split('/')[:3]) }}/scoreboard">Contest Rankings</a></li>
 {% endblock %}
 {% block post_main %}
-{% if time_left %}
+{% if time_left and not ended %}
 <div class="floating-widget" id="floatingWidget">
     <div class="widget-header" style="font-size: 20px;">
         <span >Time left: </span>
@@ -60,18 +60,23 @@
     let timerInterval = setInterval(decrementTimer, 500);
     
     function updateTimer() {
-        timerElement.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;;
+        timerElement.textContent = `${String(Math.max(hours, 0)).padStart(2, '0')}:${String(Math.max(minutes, 0)).padStart(2, '0')}:${String(Math.max(seconds, 0)).padStart(2, '0')}`;;
     }
     console.log('{{ end_time }}');
     function decrementTimer() {
-        let currentTime = new Date();
-        var split = '{{ end_time }}'.split(" ");
-        var date_split = split[0].split("-");
-        var final = date_split[1] + "/" + date_split[2] + "/" + date_split[0] + " " + split[1];
-        var endTime = new Date(final + " UTC");
-        let timeDiff = Math.floor((endTime - currentTime) / 1000); // time difference in seconds
+        function formatDate(raw) {
+            var split = raw.split(" ");
+            var date_split = split[0].split("-");
+            var final = date_split[1] + "/" + date_split[2] + "/" + date_split[0] + " " + split[1];
+            return new Date(final + " UTC");
+        }
 
-        if (timeDiff <= 0) {
+        let currentTime = new Date();
+        var endTime = formatDate("{{ end_time }}")
+        let timeDiff = Math.floor((endTime - currentTime) / 1000); // time difference in seconds
+        var contest_end_time = formatDate("{{ end_time_contest }}");
+        console.log(endTime, contest_end_time);
+        if (timeDiff <= 0 || currentTime == contest_end_time) {
             clearInterval(timerInterval);
             {% if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                 alert('Time is up!');
@@ -81,7 +86,6 @@
             hours = Math.floor(timeDiff / 3600);
             minutes = Math.floor((timeDiff % 3600) / 60);
             seconds = timeDiff % 60;
-
             updateTimer();
         }
     }

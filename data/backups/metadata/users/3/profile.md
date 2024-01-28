@@ -1,0 +1,1 @@
+i retired from contest math
