@@ -29,6 +29,16 @@
     </button>
 </div>
 {% endif %}
+{% if last_sub %}
+<div class="alert alert-info alert-dismissible fade show" role="alert">
+    Your last submission was <span style="font-weight: bold">{{ last_sub[0]['ans'] }}</span>.
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+    </button>
+</div>
+{% endif %}
     <h1>
         {% if show_verdict or ended %}
             {% if data["solved"] %}
@@ -77,17 +87,6 @@
             {% endif %}
             <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem</a>
         {% endif %}
-        <!--
-        {% if can_prev_set %}
-            <br>
-            <a class="btn btn-outline-info" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a guts contest, click this button to go to the previous set of problems." style="margin-top: 10px; margin-right: 5px;" href="{{ prev_set }}">Go to previous set</a>
-        {% endif %}
-        {% if can_next_set %}
-            {% if not can_prev_set %}
-                <br>
-            {% endif %}
-            <a class="btn btn-outline-info" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a guts contest, click this button to go to the next set of problem." style="margin-top: 10px;" href="{{ nxt_set }}">Go to next set</a>
-        {% endif %}-->
 
     </div>
     <div style="flex: 1; padding: 4px;">

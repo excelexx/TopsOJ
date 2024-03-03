@@ -120,13 +120,11 @@
                     <ul id="taglist" class="list-group">
                         {% for tag in tags %}
                             <li class="list-group-item d-flex justify-content-between align-items-center"
-                                onmouseover="this.style.opacity=1"
-                                onmouseout="this.style.opacity=0.5"
-                                style="background: transparent;">
+                                style="background-color: white;">
                                 <label class="check-container">
                                     <input type="checkbox" {{ 'checked' if selected_tags and tag in selected_tags }} id="{{ tag }}">
                                     <span class="checkmark"></span>
-                                    {{ tag }}
+                                    <div style="color: black;">{{ tag }}</div>
                                 </label><br>
                             </li>
                         {% endfor %}

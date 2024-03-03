@@ -1193,7 +1193,7 @@ def rankings():
     if length == 0:
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page)
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'])
 
 @app.route("/team")
 def team():
@@ -1211,6 +1211,20 @@ def discordserver():
 @app.route("/submissions")
 @login_required
 def user_submissions():
+    query = """
+        SELECT c.id
+        FROM contests c
+        INNER JOIN contest_users cu ON c.id = cu.contest_id
+        WHERE cu.user_id = ? 
+            AND c.start <= datetime('now') 
+            AND c.end >= datetime('now')
+            AND c.scoreboard_visible = 0
+    """
+
+    curr_contests = db.execute(query, session["user_id"])
+    if len(curr_contests) != 0 and not check_perm(["ADMIN", "SUPERADMIN"]):
+        flash("You cannot view submissions while in a contest where the scoreboard is hidden!", "danger")
+        return redirect("/")
     submissions = None
 
     modifier = " WHERE"

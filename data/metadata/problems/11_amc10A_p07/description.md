@@ -1,4 +1,4 @@
-<img src="/static/AMC/10/2011/A/11_amc10A_p7.png" width="800px">
+<img src="/static/AMC/10/2011/A/11_amc10A_p7.png" width="900px">
 
 ___
 

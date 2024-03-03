@@ -4,6 +4,15 @@
 {% block active %}Rankings{% endblock %}
 
 {% block main %}
+<style>
+    .client-username {
+        background-color: #ffffb6!important;
+    }
+
+    .dark .client-username {
+        background-color: #424200!important;
+    }
+</style>
 <h1>Rankings</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
@@ -31,8 +40,8 @@
             <tbody>
                 {% for i in range(user_data | length) %}
                     {% if not user_data[i]["banned"] %}
-                        <tr>
-                            <td>
+                        <tr {% if user_data[i]["username"] == client_username %}data-toggle="tooltip" title="This is you!"{% endif %}>
+                            <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>
                                 {{ page + i + 1 }}
                                 {% if user_data[i]["image"] %}
                                     <img src="{{ user_data[i]["image"] }}"
@@ -42,10 +51,10 @@
                                     data-toggle="tooltip">
                                 {% endif %}
                             </td>
-                            <td class="username"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
-                            <td>{{ user_data[i]["total_points"] }}</td>
-                            <td>{{ user_data[i]["contests_completed"] }}</td>
-                            <td>{{ user_data[i]["problems_solved"] }}</td>
+                            <td class="username{% if user_data[i]["username"] == client_username %} client-username{% endif %}"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
+                            <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["total_points"] }}</td>
+                            <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["contests_completed"] }}</td>
+                            <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["problems_solved"] }}</td>
                         </tr>
                     {% endif %}
                 {% endfor %}
