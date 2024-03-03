@@ -740,6 +740,56 @@ def potd_rankings():
 def mental_math():
     return render_template("gym/mentalmath.html")
 
+@app.route("/mathgym/triangulate", methods=["GET", "POST"])
+@login_required
+def triangulate():
+    last_play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid", uid=session["user_id"])
+    time_left = None
+    rated = False
+    if last_play_time:
+        last_play_time = pytz.utc.localize(datetime.strptime(last_play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"))
+        if datetime.now(UTC) - last_play_time > timedelta(hours=4):
+            rated = True
+        time_left = timedelta(hours=4) - (datetime.now(UTC) - last_play_time)
+    else:
+        rated = True
+    if request.method == "GET":
+        if not rated:
+            hours, remainder = divmod(time_left.seconds, 3600)
+            minutes, seconds = divmod(remainder, 60)
+            end_time = datetime.now(UTC) + time_left
+            time_left = f"{hours}:{minutes}:{seconds}"
+            return render_template("gym/triangulate.html", rated=rated, time_left=time_left, end_time=end_time)
+        return render_template("gym/triangulate.html", rated=rated)
+    score = float(request.form.get("score"))
+    play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+    if play_time:
+        if datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=4):
+            db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+            user_lb_info = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+            if user_lb_info:
+                if score > user_lb_info[0]['score']:
+                    db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='triangulate'", score=score, uid=session["user_id"])
+            else:
+                db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')", session["user_id"], score)
+    else:
+        db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'triangulate')", session["user_id"])
+        db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')", session["user_id"], score)
+    logger.info((f"User #{session['user_id']} ({session['username']}) played a game of triangulate."))
+    return redirect("/mathgym/triangulate")
+
+@app.route("/mathgym/triangulate/leaderboard")
+@login_required
+def triangulate_leaderboard():
+    rank_data = db.execute("""
+        SELECT gl.user_id, gl.score, u.username
+        FROM game_leaderboard AS gl
+        JOIN users AS u ON gl.user_id = u.id
+        WHERE gl.game_type = 'triangulate'
+        ORDER BY gl.score ASC
+    """)
+    return render_template("gym/triangulate_rankings.html", rank_data=rank_data)
+
 @app.route("/mathgym/resources")
 @login_required
 def resources():
