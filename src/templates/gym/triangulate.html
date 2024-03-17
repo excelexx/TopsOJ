@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 
-{% block title %}Triangulation{% endblock %}
+{% block title %}Triangulate - Play{% endblock %}
 {% block active %}Math Gym{% endblock %}
 
 {% block main %}
@@ -18,8 +18,9 @@
     }
 
     .triangulate-time-left {
-        font-family: 'Press Start 2P', cursive;
+        font-family: "Courier New", Courier, monospace;
         font-size: 24px;
+        font-weight: bold;
         color: #1abc9c!important;
         background-color: #496684;
         padding: 5px 10px;
@@ -56,21 +57,21 @@
 <br><br>
 <a href="/mathgym/triangulate/leaderboard" id="lb-btn" class="gradient-button" style="font-size: 40px">Leaderboard</a>
 <div id="game-div" class="hidden">
-    <div class="info-section" style="top: 0; background-color: white; padding: 10px; border: 2px solid #741f22; border-radius: 10px; box-shadow: 0 0 10px rgba(116, 31, 34, 0.5); text-align: center;">
+    <div class="row">
+    <div class="info-section col-sm" style="top: 0; background-color: white; padding: 10px; border: 2px solid #741f22; border-radius: 10px; box-shadow: 0 0 10px rgba(116, 31, 34, 0.5); text-align: center;">
         <h1 style="font-size: 50px; margin-bottom: 10px; color: #741f22!important; text-shadow: 2px 2px 4px rgba(116, 31, 34, 0.5);">Triangulate</h1>
-        <p id="best" style="font-size: 26px; margin-bottom: 5px; color: #741f22!important; text-shadow: 1px 1px 2px rgba(116, 31, 34, 0.5);">Your best score (lower is better): N/A</p>
+        <p id="best" style="font-size: 26px; margin-bottom: 5px; color: #741f22!important; text-shadow: 1px 1px 2px rgba(116, 31, 34, 0.5);">Your best score (lower is better): {{ best_score }}</p>
         <p id="current" style="font-size: 26px; margin-bottom: 5px; color: #741f22!important; text-shadow: 1px 1px 2px rgba(116, 31, 34, 0.5);">Your current score (lower is better): 0</p>
     </div><br>
-    <div class="row">
-        <div class="instructions col-sm" style="background-color: #f2f2f2; padding: 20px; border-radius: 10px; z-index: 9999; border: 2px solid black; border-radius: 5px; width: 30%;">
+        <div class="instructions col-sm" style="background-color: #f2f2f2; padding: 20px; border-radius: 10px; z-index: 9999; border: 2px solid black; border-radius: 5px; width: 96%; left: 2%;">
             <p id="text" style="font-size: 40px; margin-bottom: 10px; font-weight: bold;">Find the location of the centroid!</p>
             <p id="explanation" style="font-size: 25px; margin-top: 10px;">The centroid is the intersection of the medians of the triangle. It can be seen as an average of the vertices of the triangle.</p>
             <hr>
             <p id="stats" style="font-size: 25px; font-weight: bold; color: blue; margin-bottom: 5px;"></p>
             <button class="btn btn-lg btn-success hidden" id="submit" style="font-size: 25px;">Play Again (unrated)</button>
-        </div>
-        <canvas class="col-sm" id="game" width="800" height="500" style="border: 2px solid black; background-color: #f2f2f2; border-radius: 5px; padding: 0px; margin: 0px;"></canvas>
-    </div>
+        </div></div>
+        <br>
+        <canvas class="col-sm" id="game" width="600%" height="600px" style="border: 2px solid black; background-color: #f2f2f2; border-radius: 5px; padding: 0px; margin: 0px; overflow-x: scroll;"></canvas>
 </div>
 <form method="post" id="game-submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>

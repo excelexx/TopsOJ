@@ -744,13 +744,15 @@ def mental_math():
 @login_required
 def triangulate():
     last_play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid", uid=session["user_id"])
+    best_score = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+    best_score = "N/A" if not best_score else best_score[0]['score']
     time_left = None
     rated = False
     if last_play_time:
         last_play_time = pytz.utc.localize(datetime.strptime(last_play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"))
-        if datetime.now(UTC) - last_play_time > timedelta(hours=4):
+        if datetime.now(UTC) - last_play_time > timedelta(hours=3):
             rated = True
-        time_left = timedelta(hours=4) - (datetime.now(UTC) - last_play_time)
+        time_left = timedelta(hours=3) - (datetime.now(UTC) - last_play_time)
     else:
         rated = True
     if request.method == "GET":
@@ -759,8 +761,8 @@ def triangulate():
             minutes, seconds = divmod(remainder, 60)
             end_time = datetime.now(UTC) + time_left
             time_left = f"{hours}:{minutes}:{seconds}"
-            return render_template("gym/triangulate.html", rated=rated, time_left=time_left, end_time=end_time)
-        return render_template("gym/triangulate.html", rated=rated)
+            return render_template("gym/triangulate.html", rated=rated, time_left=time_left, end_time=end_time, best_score=best_score)
+        return render_template("gym/triangulate.html", rated=rated, best_score=best_score)
     score = float(request.form.get("score"))
     play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
     if play_time:
@@ -768,7 +770,7 @@ def triangulate():
             db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
             user_lb_info = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
             if user_lb_info:
-                if score > user_lb_info[0]['score']:
+                if score < user_lb_info[0]['score']:
                     db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='triangulate'", score=score, uid=session["user_id"])
             else:
                 db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')", session["user_id"], score)
@@ -1257,6 +1259,9 @@ def changelog():
 def discordserver():
     return render_template("info/discordserver.html")
 
+@app.route("/uptime")
+def uptime():
+    return render_template("info/uptime.html")
 
 @app.route("/submissions")
 @login_required
