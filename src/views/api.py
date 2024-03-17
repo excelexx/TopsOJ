@@ -61,7 +61,8 @@ def profiledata():
         return json_fail("Must provide user ID or username", 400)
     uid = request.args["id"] if "id" in request.args else -1
     username = request.args["username"] if "username" in request.args else None
-    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+    if username:
+        uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
     data = db.execute("SELECT * FROM users WHERE id=:uid", uid=uid)
     if len(data) == 0:
         return json_fail("User not found", 404)

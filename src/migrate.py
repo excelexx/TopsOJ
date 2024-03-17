@@ -61,8 +61,10 @@ for root, dirs, files in os.walk(directory):
             os.remove(file_path)
 
 db.execute("BEGIN")
-db.execute("ALTER TABLE contest_users DROP COLUMN start_time")
-db.execute("ALTER TABLE contest_users ADD COLUMN end_time")
+
+db.execute("CREATE TABLE 'game_leaderboard' ('id' integer PRIMARY KEY NOT NULL, 'user_id' integer NOT NULL, 'game_type' varchar(64) NOT NULL, 'score' integer NOT NULL DEFAULT(0));")
+db.execute("CREATE TABLE 'game_times' ('id' integer PRIMARY KEY NOT NULL, 'user_id' integer NOT NULL, 'game_type' varchar(64) NOT NULL, 'last_play_time' datetime NOT NULL);")
+
 
 """
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):

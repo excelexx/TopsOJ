@@ -740,6 +740,58 @@ def potd_rankings():
 def mental_math():
     return render_template("gym/mentalmath.html")
 
+@app.route("/mathgym/triangulate", methods=["GET", "POST"])
+@login_required
+def triangulate():
+    last_play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid", uid=session["user_id"])
+    best_score = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+    best_score = "N/A" if not best_score else best_score[0]['score']
+    time_left = None
+    rated = False
+    if last_play_time:
+        last_play_time = pytz.utc.localize(datetime.strptime(last_play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"))
+        if datetime.now(UTC) - last_play_time > timedelta(hours=3):
+            rated = True
+        time_left = timedelta(hours=3) - (datetime.now(UTC) - last_play_time)
+    else:
+        rated = True
+    if request.method == "GET":
+        if not rated:
+            hours, remainder = divmod(time_left.seconds, 3600)
+            minutes, seconds = divmod(remainder, 60)
+            end_time = datetime.now(UTC) + time_left
+            time_left = f"{hours}:{minutes}:{seconds}"
+            return render_template("gym/triangulate.html", rated=rated, time_left=time_left, end_time=end_time, best_score=best_score)
+        return render_template("gym/triangulate.html", rated=rated, best_score=best_score)
+    score = float(request.form.get("score"))
+    play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+    if play_time:
+        if datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=4):
+            db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+            user_lb_info = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+            if user_lb_info:
+                if score < user_lb_info[0]['score']:
+                    db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='triangulate'", score=score, uid=session["user_id"])
+            else:
+                db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')", session["user_id"], score)
+    else:
+        db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'triangulate')", session["user_id"])
+        db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')", session["user_id"], score)
+    logger.info((f"User #{session['user_id']} ({session['username']}) played a game of triangulate."))
+    return redirect("/mathgym/triangulate")
+
+@app.route("/mathgym/triangulate/leaderboard")
+@login_required
+def triangulate_leaderboard():
+    rank_data = db.execute("""
+        SELECT gl.user_id, gl.score, u.username
+        FROM game_leaderboard AS gl
+        JOIN users AS u ON gl.user_id = u.id
+        WHERE gl.game_type = 'triangulate'
+        ORDER BY gl.score ASC
+    """)
+    return render_template("gym/triangulate_rankings.html", rank_data=rank_data)
+
 @app.route("/mathgym/resources")
 @login_required
 def resources():
@@ -1193,7 +1245,7 @@ def rankings():
     if length == 0:
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page)
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'])
 
 @app.route("/team")
 def team():
@@ -1207,10 +1259,27 @@ def changelog():
 def discordserver():
     return render_template("info/discordserver.html")
 
+@app.route("/uptime")
+def uptime():
+    return render_template("info/uptime.html")
 
 @app.route("/submissions")
 @login_required
 def user_submissions():
+    query = """
+        SELECT c.id
+        FROM contests c
+        INNER JOIN contest_users cu ON c.id = cu.contest_id
+        WHERE cu.user_id = ? 
+            AND c.start <= datetime('now') 
+            AND c.end >= datetime('now')
+            AND c.scoreboard_visible = 0
+    """
+
+    curr_contests = db.execute(query, session["user_id"])
+    if len(curr_contests) != 0 and not check_perm(["ADMIN", "SUPERADMIN"]):
+        flash("You cannot view submissions while in a contest where the scoreboard is hidden!", "danger")
+        return redirect("/")
     submissions = None
 
     modifier = " WHERE"

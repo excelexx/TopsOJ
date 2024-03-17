@@ -57,11 +57,11 @@
             {% for i in range(data | length) %}
             <tr>
                 <td>{{ i + 1 }}</td>
-                <td class="username" {% if window_time and check_perm(["ADMIN", "SUPERADMIN"]) %}title="Started window at {{ data[i]['start_time'] }}" data-toggle="tooltip"{% endif %}>{{ data[i]["username"] }}{% if data[i]["window_ended"] and check_perm(["ADMIN", "SUPERADMIN"]) %}<span style="font-weight: bold; margin-left: 10px;">(window ended)</span>{% endif %}</td>
+                <td class="username" {% if window_time and started and check_perm(["ADMIN", "SUPERADMIN"]) %}title="Started window at {{ data[i]['start_time'] }}" data-toggle="tooltip"{% endif %}>{{ data[i]["username"] }}{% if started and data[i]["window_ended"] and check_perm(["ADMIN", "SUPERADMIN"]) %}<span style="font-weight: bold; margin-left: 10px;">(window ended)</span>{% endif %}</td>
                 <td>{{ data[i]["points"] }}</td>
                 {% if data[i]["lastAC"] %}
                     {% if window_time %}
-                        <td><code>{{ data[i]["time_taken"][1] }} ({{ data[i]["time_taken"][0] }} seconds)</code></td>
+                        <td><code>{% if started %}{{ data[i]["time_taken"][1] }} ({{ data[i]["time_taken"][0] }} seconds){% endif %}</code></td>
                     {% else %}
                         <td class="dt">{{ data[i]["lastAC"] }}</td>
                     {% endif %}

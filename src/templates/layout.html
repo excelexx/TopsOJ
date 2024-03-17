@@ -31,12 +31,12 @@
                 <div class="collapse navbar-collapse" id="navbar" data-active="{% block active %}{% endblock %}">
                     {% if session.user_id %}
                         <ul class="navbar-nav me-auto">
-                            <li><a class="nav-link" href="/" data-toggle="tooltip" title="Go to the homepage of TopsOJ.">Home</a></li>
-                            <li><a class="nav-link" href="/mathgym" data-toggle="tooltip" title="Work out your math muscles!">Math Gym</a></li>
-                            <li><a class="nav-link" href="/problems" data-toggle="tooltip" title="Go to practice problems.">Practice</a></li>
-                            <li><a class="nav-link" href="/mathgym/mockgenerator" data-toggle="tooltip" title="Work out your math muscles!">Mock Generator</a></li>
-                            <li><a class="nav-link" href="/contests" data-toggle="tooltip"  title="Go to contests.">Contests</a></li>
-                            <li><a class="nav-link" href="/rankings" data-toggle="tooltip" title="Go to regular rankings (unrelated to contests).">Rankings</a></li>
+                            <li><a class="nav-link" href="/">Home</a></li>
+                            <li><a class="nav-link" href="/mathgym">Math Gym</a></li>
+                            <li><a class="nav-link" href="/problems">Practice</a></li>
+                            <li><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
+                            <li><a class="nav-link" href="/contests">Contests</a></li>
+                            <li><a class="nav-link" href="/rankings">Rankings</a></li>
                             {% block contest_leaderboard %}{% endblock %}
                             <li>
                             <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
@@ -45,7 +45,7 @@
                                     <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
                                     <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
                                     <a class="nav-link" href="/changelog">Changelog</a>
-                                    <a class="nav-link" href="https://uptime.topsoj.com/" target="_blank">Server Uptime</a>
+                                    <a class="nav-link" href="/uptime" target="_blank">Server Uptime</a>
                                 </div>
                             </li>
                         </ul>
