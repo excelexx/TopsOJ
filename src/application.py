@@ -940,6 +940,18 @@ def problems():
     if not title:
         title = None
 
+    points_ub = request.args.get("pub")
+    points_lb = request.args.get("plb")
+    if (points_ub and not points_lb) or (not points_ub and points_lb):
+        flash("Invalid point range, must have both upperbound and lowerbound", "danger")
+        return redirect(url_for("problems"))
+    if not points_ub and not points_lb:
+        points_ub = None
+        points_lb = None
+    else:
+        points_ub = int(points_ub)
+        points_lb = int(points_lb)
+
     tags = request.args.get("tags")
     if not tags:
         tags = None
@@ -974,6 +986,9 @@ def problems():
         modifier += " AND (LOWER(p.name) LIKE ? OR LOWER(p.id) LIKE ?)"
         processed = '%' + title.lower() + '%'
         args += [processed, processed]
+    if points_ub is not None and points_lb is not None:
+        modifier += " AND p.point_value BETWEEN ? AND ?"
+        args += [points_lb, points_ub]
     if tags is not None:
         query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
         query += " LEFT JOIN tags t ON pt.tag_id = t.id"
@@ -1020,6 +1035,8 @@ def problems():
     submitted_users = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM submissions")[0]['cnt']
     subs = db.execute("SELECT COUNT(*) as cnt FROM submissions")[0]['cnt']
     empty_problems = total_problems-submitted_problems
+    plb = points_lb if points_lb else 1
+    pub = points_ub if points_ub else 10
     if (length == 0):
         flash('No such problems exist.', 'warning')
         return redirect(url_for("problems"))
@@ -1027,7 +1044,7 @@ def problems():
                            data=data, solved=solved, length=-(-length // 50),
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
                            total_problems=total_problems, submitted_problems=submitted_problems,
-                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs)
+                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])

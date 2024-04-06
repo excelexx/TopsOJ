@@ -89,11 +89,11 @@
         </table>
     </div>
     <div style="flex: 1; margin-left: 1.5%; height: auto;">
-        <div class="card sticky">
-            <p style="font-weight: bold; font-size: 30px;">Search Problems</h3>
-            <div class="dropdown" id="category-selector" style="margin-bottom: 8px;">
+        <div class="card sticky" style="overflow-y: scroll; height: 650px;">
+            <center><p style="font-weight: bold; font-size: 30px;">Filter Problems</p></center>
+            <div class="dropdown" id="category-selector">
                 <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown" style="width: 100%; border: 1px solid #741F22; color: #741F22; background-color: transparent; padding: 4px; position: relative;"><b>Category</b><span class="caret"></span></button>
-                <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu" style="max-height: 250px; overflow-y: scroll; position: absolute; margin-left: 20px;">
+                <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu" style="max-height: 250px; overflow-y: scroll; position: absolute; margin-left: 20px; width: 100%;">
                     <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
                     <li><div class="dropdown-divider" style="margin-bottom: 8px; margin-left: 2px;"><div></li>
                     {% for category in categories %}
@@ -105,16 +105,32 @@
                     {% endfor %}
                 </ul>
             </div>
+            <hr>
             <div id="title-search">
-                <div class="form-floating" style="display: flex; margin-bottom: 8px;">
+                <div class="form-floating" style="display: flex; margin-bottom: -10px;">
                     <input class="form-control mb-3" type="text" id="search-by-title" placeholder=""{% if title %} value="{{ title }}"{% endif %}>
                     <label for="search-by-title">Title / ID</label>
                     <div class="input-group-append">
-                        <button class="btn btn-outline-info" id="filter-problem-name" type="button" style="margin-top: 0px; padding: 10px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Filter</button>
+                        <button class="btn btn-outline-info" id="filter-problem-name" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Filter</button>
                     </div>
                 </div>
-            </div>
-            <div id="tag-search" style="margin-bottom: 8px; margin-top: -15px;">
+            </div> <hr>
+            <div id="points-search">
+                <button class="btn btn-outline-info" id="filter-points" type="button" style="font-size: 20px; cursor: pointer; width: 100%; display: block; margin-bottom: 15px;">Filter by Points</button>
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <b style="font-size: 23px;">Points Range:</b>
+                    <span class="values" style="margin-left: 10px;">
+                        <span id="range1">1</span>
+                        <span>&dash;</span>
+                        <span id="range2">10</span>
+                    </span>
+                </div> <br>
+                <div class="slider-track"></div>
+                <input type="range" style="display: block; margin-top: -2%; z-index: 9999;" min="1" max="10" value="{{ plb }}" id="slider-1" oninput="slideOne()">
+                <input type="range" style="display: block; margin-top: -2%;" min="1" max="10" value="{{ pub }}" id="slider-2" oninput="slideTwo()">
+                <br>
+            </div> <hr>
+            <div id="tag-search">
                 <button class="btn btn-outline-info" id="filter-tags" type="button" style="font-size: 20px; cursor: pointer; width: 100%; display: block; margin-bottom: 8px;">Filter by Tags</button>
                 <div id="tags" style="height: 250px; overflow-y: scroll; border: 1px solid gray; border-radius: 5px; padding: 2px;">
                     <ul id="taglist" class="list-group">
@@ -131,13 +147,47 @@
                     </ul>
                     <br>
                 </div>
-            </div>
-            <button class="btn btn-outline-info" id="zero-solves" style="margin-bottom: 8px;">Problems with Zero Solves</button>
+            </div> <hr>
+            <button class="btn btn-outline-info" id="zero-solves" style="margin-bottom: 8px;">Problems with Zero Solves</button> <hr>
             <a href="/problems" class="btn btn-outline-danger" id="reset-filters">Reset Filters</a>
         </div>
     </div>
 </div>
 <script>
+    // Filter by points
+    window.onload = function(){
+        slideOne();
+        slideTwo();
+    }
+    
+    let sliderOne = document.getElementById("slider-1");
+    let sliderTwo = document.getElementById("slider-2");
+    let displayValOne = document.getElementById("range1");
+    let displayValTwo = document.getElementById("range2");
+    let minGap = 0;
+    let sliderTrack = document.querySelector(".slider-track");
+    let sliderMaxValue = 10; // Update the maximum value here
+    
+    function slideOne(){
+        if(parseInt(sliderTwo.value) - parseInt(sliderOne.value) <= minGap){
+            sliderOne.value = parseInt(sliderTwo.value) - minGap;
+        }
+        displayValOne.textContent = sliderOne.value;
+        fillColor();
+    }
+    function slideTwo(){
+        if(parseInt(sliderTwo.value) - parseInt(sliderOne.value) <= minGap){
+            sliderTwo.value = parseInt(sliderOne.value) + minGap;
+        }
+        displayValTwo.textContent = sliderTwo.value;
+        fillColor();
+    }
+    function fillColor(){
+        percent1 = (sliderOne.value / sliderMaxValue) * 100;
+        percent2 = (sliderTwo.value / sliderMaxValue) * 100;
+        sliderTrack.style.background = `linear-gradient(to right, #dadae5 ${percent1}% , #3264fe ${percent1}% , #3264fe ${percent2}%, #dadae5 ${percent2}%)`;
+    }
+
     document.querySelectorAll('.category-select').forEach(function(item) {
         const categoryValue = item.textContent.trim();
         const url = new URL(document.location.href);
@@ -256,6 +306,41 @@
         }
 
         window.location.href = decodeURIComponent(url.toString());
+    });
+
+    document.querySelector("#filter-points").addEventListener("click", function () {
+        const url = new URL(document.location.href);
+        const range1 = document.getElementById("range1").textContent;
+        const range2 = document.getElementById("range2").textContent;
+
+    
+        if (url.searchParams.has('plb')) {
+            url.searchParams.set('plb', range1);
+        } else {
+            if (url.search) {
+                url.search += '&plb=' + range1;
+            } else {
+                url.search = '?plb=' + range1;
+            }
+        }
+        
+        if (url.searchParams.has('pub')) {
+            url.searchParams.set('pub', range2);
+        } else {
+            if (url.search) {
+                url.search += '&pub=' + range2;
+            } else {
+                url.search = '?pub=' + range2;
+            }
+        }
+        
+        if (range1 == "0" && range2 == "10") {
+            url.searchParams.delete('points');
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
     });
 </script>
 {% endblock %}
