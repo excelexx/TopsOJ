@@ -25,7 +25,11 @@
                     <td>{{ row["id"] }}</td>
                     <td class="dt">{{ row["date"] }}</td>
                     <td><a href="/users/{{ row["username"] }}/profile">{{ row["username"] }}</a></td>
-                    <td><a href="/problem/{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
+                    {% if row["contest_id"] %}
+                        <td><a href="/contest/{{ row["contest_id"] }}-{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
+                    {% else %}
+                        <td><a href="/problem/{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
+                    {% endif %}
                     <td>{{ row["contest_id"] }}</td>
                     <td>{{ 'AC' if row["correct"] else 'WA' }}</td>
                 </tr>

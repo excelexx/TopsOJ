@@ -62,7 +62,28 @@
         </table>
     </div>
     <div style="flex: 1; margin-left: 12px;">
-        <div class="card sticky">
+        <div class="card sticky" style="height: 360px; overflow-y: scroll;">
+            <h3 id="points-date" data-toggle="tooltip">Most Points (Last 7 Days)</h3>
+            <table class="table table-hover table-full-width">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col" style="width: 30%; font-size: 15px;">Rank</th>
+                        <th scope="col" style="width: 40%; font-size: 15px;">Username</th>
+                        <th scope="col" style="width: 30%; font-size: 15px;">Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in range(points_last_week | length) %}
+                        <tr>
+                            <td>{{ i + 1 }}</td>
+                            <td class="username"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
+                            <td>{{ points_last_week[i]["total_points"] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="card sticky" style="top: 380px; margin-top: 10px;">
             <h3>Search Users</h3>
             <form>
                 <div class="form-floating">
@@ -100,5 +121,10 @@
    </tbody>
 </table>
 {% endif %}
-
+<script>
+    var currentDate = new Date();
+    var oneWeekAgo = new Date(currentDate.getTime() - (7 * 24 * 60 * 60 * 1000));
+    var formattedDate = oneWeekAgo.toISOString().split('T')[0];
+    document.getElementById("points-date").title = "Since " + formattedDate;
+</script>
 {% endblock %}

@@ -25,6 +25,7 @@ from helpers import *  # noqa
 from db import db
 from middlewares import ProxyFix
 import re
+from datetime import datetime, timedelta
 
 #from fuzzywuzzy import fuzz
 
@@ -1255,7 +1256,18 @@ def rankings():
     if length == 0:
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'] if session.get("username") else None)
+
+    points_last_week = db.execute(""" SELECT u.username, SUM(p.point_value) AS total_points
+                           FROM users u
+                           JOIN submissions s ON u.id = s.user_id
+                           JOIN problems p ON s.problem_id = p.id
+                           WHERE s.date >= datetime('now', '-7 days')
+                           GROUP BY u.username
+                           ORDER BY total_points DESC
+                           LIMIT 5;
+                           """)
+        
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'] if session.get("username") else None, points_last_week=points_last_week)
 
 @app.route("/team")
 def team():
