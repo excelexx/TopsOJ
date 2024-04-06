@@ -1,0 +1,261 @@
+{% extends "layout.html" %}
+
+{% block title %}Problems{% endblock %}
+{% block active %}Practice{% endblock %}
+
+{% block main %}
+<h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
+{% if is_ongoing_contest %}
+<div class="alert alert-info alert-dismissible fade show" role="alert">
+        <span>There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.</span><br>
+        <span>These are only <b>practice problems unrelated to the contest</b>.</span>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"></button>
+</div>
+{% endif %}
+<b>{{ submitted_users }}</b> users have submitted a total of <b>{{ subs }}</b> times to <b>{{ submitted_problems }}</b> problems, while <b style="color: #741f22;">{{ empty_problems }}</b> problems wait for one solve!
+<br><br>
+<div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div> <br>
+<div class="flex-desktop">
+    <div style="flex: 3.5; overflow-x: auto">
+        <table class="table table-hover table-full-width">
+            <thead class="table-dark" style="position: sticky; top: 0;">
+                <tr>
+                    <th scope="col" style="width: 9%;">Status</th>
+                    <th scope="col" style="width: 34%;">Name</th>
+                    <th scope="col" style="width: 28%;">Tags</th>
+                    <th scope="col" style="width: 15%;">Category</th>
+                    <th scope="col" style="width: 7%;">Value</th>
+                    <th scope="col" style="width: 7%;">Users</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td>
+                        {% if row["id"] in solved %}
+                            <img class="icon growable"
+                                src="/assets/images/checkmark.png"
+                                data-toggle="tooltip"
+                                alt="Solved"
+                                title="You have solved this problem."
+                                style="width: 24px; height: 24px;"
+                                onerror="this.src='/assets/images/check.png'">
+                        {% elif row["id"] in incorrect %}
+                            <img class="icon growable"
+                                src="/assets/images/blank.png"
+                                data-toggle="tooltip"
+                                alt="Attempted"
+                                title="You have attempted this problem."
+                                style="width: 24px; height: 24px;"
+                                onerror="this.src='/assets/images/blank.png'">
+                        {% else %}
+                            <img class="icon growable"
+                                src="/assets/images/wrong.png"
+                                data-toggle="tooltip"
+                                alt="Did not attempt"
+                                title="You have not attempted this problem."
+                                style="width: 24px; height: 24px;"
+                                onerror="this.src='/assets/images/times.png'">
+                        {% endif %}
+                    </td>
+                    <td><a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a></td>
+                    <td>
+                        {% if row["tags"] %}
+                            {% for tag in row["tags"] %}
+                                <span class="badge bg-primary rounded-pill" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</span>
+                            {% endfor %}
+                {% else %}
+                            <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
+                        {% endif %}
+
+            </td>
+                    <td>{{ row["category"] }}</td>
+                    <td>{{ row["point_value"] }}</td>
+                    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+                        <td><a href="/admin/submissions?problem_id={{ row["id"] }}&correct=AC">
+                            {{ row["sols"] }}
+                        </a></td>
+                    {% else %}
+                        <td><a href="/submissions?problem_id={{ row["id"] }}&correct=AC">
+                            {{ row["sols"] }}
+                        </a></td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div style="flex: 1; margin-left: 1.5%; height: auto;">
+        <div class="card sticky">
+            <p style="font-weight: bold; font-size: 30px;">Search Problems</h3>
+            <div class="dropdown" id="category-selector" style="margin-bottom: 8px;">
+                <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown" style="width: 100%; border: 1px solid #741F22; color: #741F22; background-color: transparent; padding: 4px; position: relative;"><b>Category</b><span class="caret"></span></button>
+                <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu" style="max-height: 250px; overflow-y: scroll; position: absolute; margin-left: 20px;">
+                    <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
+                    <li><div class="dropdown-divider" style="margin-bottom: 8px; margin-left: 2px;"><div></li>
+                    {% for category in categories %}
+                        {% if selected == category['category'] %}
+                            <a title="You are currently filtering this category." class="dropdown-item"><option disabled style="background-color: lightgray; cursor: not-allowed;">{{ category['category'] }}</option></a>
+                        {% else %}
+                            <a class="dropdown-item category-select"><option>{{ category['category'] }}</option></a>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            <div id="title-search">
+                <div class="form-floating" style="display: flex; margin-bottom: 8px;">
+                    <input class="form-control mb-3" type="text" id="search-by-title" placeholder=""{% if title %} value="{{ title }}"{% endif %}>
+                    <label for="search-by-title">Title / ID</label>
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-info" id="filter-problem-name" type="button" style="margin-top: 0px; padding: 10px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Filter</button>
+                    </div>
+                </div>
+            </div>
+            <div id="tag-search" style="margin-bottom: 8px; margin-top: -15px;">
+                <button class="btn btn-outline-info" id="filter-tags" type="button" style="font-size: 20px; cursor: pointer; width: 100%; display: block; margin-bottom: 8px;">Filter by Tags</button>
+                <div id="tags" style="height: 250px; overflow-y: scroll; border: 1px solid gray; border-radius: 5px; padding: 2px;">
+                    <ul id="taglist" class="list-group">
+                        {% for tag in tags %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center"
+                                style="background-color: white;">
+                                <label class="check-container">
+                                    <input type="checkbox" {{ 'checked' if selected_tags and tag in selected_tags }} id="{{ tag }}">
+                                    <span class="checkmark"></span>
+                                    <div style="color: black;">{{ tag }}</div>
+                                </label><br>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <br>
+                </div>
+            </div>
+            <button class="btn btn-outline-info" id="zero-solves" style="margin-bottom: 8px;">Problems with Zero Solves</button>
+            <a href="/problems" class="btn btn-outline-danger" id="reset-filters">Reset Filters</a>
+        </div>
+    </div>
+</div>
+<script>
+    document.querySelectorAll('.category-select').forEach(function(item) {
+        const categoryValue = item.textContent.trim();
+        const url = new URL(document.location.href);
+
+        if (url.searchParams.has('category')) {
+            url.searchParams.set('category', categoryValue);
+        } else {
+            if (url.search) {
+                url.search += '&category=' + categoryValue;
+            } else {
+                url.search = '?category=' + categoryValue;
+            }
+        } if (item.textContent == "All") {
+            url.searchParams.delete('category')
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        } if (url.searchParams.has('title')) {
+            url.searchParams.delete('title')
+        }
+        
+        item.href = url.toString();
+    });
+
+    document.querySelector("#zero-solves").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('nosolves')) {
+            url.searchParams.set('nosolves', 'true');
+        } else {
+            if (url.search) {
+                url.search += '&nosolves=true';
+            } else {
+                url.search = '?nosolves=true';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    filter_btn = document.querySelector("#filter-problem-name");
+    title_search = document.querySelector("#search-by-title");
+
+    filter_btn.addEventListener("click", handleTitleFilter);
+    title_search.addEventListener("keypress", function (event) {
+        if (event.key === 'Enter') {
+            handleTitleFilter();
+        }
+    });
+    
+    function handleTitleFilter() {
+        const search = title_search.value.trim();
+        const url = new URL(document.location.href);
+    
+        if (url.searchParams.has('title')) {
+            url.searchParams.set('title', search);
+        } else {
+            if (url.search) {
+                url.search += '&title=' + search;
+            } else {
+                url.search = '?title=' + search;
+            }
+        } if (search == "") {
+            url.searchParams.delete('title');
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    }
+
+    const url = new URL(document.location.href);
+    url.searchParams.delete('category');
+    document.querySelector("#filter-no-categories").href = url.toString();
+
+    var no_tag = document.querySelector('#None');
+    var other_tags = document.querySelectorAll('input[type="checkbox"]:not(#None)');
+    no_tag.addEventListener('change', function () {
+        other_tags.forEach(function (checkbox) {
+            checkbox.disabled = no_tag.checked;
+            if (no_tag.checked) {
+                checkbox.checked = false;
+            } if (checkbox.disabled) {
+                checkbox.parentNode.style.color = '#808080';
+                checkbox.parentNode.style.textDecoration = 'line-through';
+                checkbox.parentNode.style.cursor = 'not-allowed';
+                checkbox.parentNode.title = 'You cannot select this because you have selected the "None" value.';
+            } else {
+                checkbox.parentNode.style.color = '';
+                checkbox.parentNode.style.textDecoration = '';
+                checkbox.parentNode.style.cursor = '';
+                checkbox.parentNode.title = '';
+            }
+        });
+    });
+
+    document.querySelector("#filter-tags").addEventListener("click", function () {
+        let checked_values = JSON.stringify([...document.querySelectorAll('#taglist input:checked')].map(checkbox => checkbox.id)).trim();
+        if (checked_values == "[\"None\"]") {
+            checked_values = "[]";
+        } const tagsearch = encodeURIComponent(checked_values);
+        const url = new URL(document.location.href);
+    
+        if (url.searchParams.has('tags')) {
+            url.searchParams.set('tags', tagsearch);
+        } else {
+            if (url.search) {
+                url.search += '&tags=' + tagsearch;
+            } else {
+                url.search = '?tags=' + tagsearch;
+            }
+        } if (checked_values == "[]") {
+            url.searchParams.delete('tags');
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+
+        window.location.href = decodeURIComponent(url.toString());
+    });
+</script>
+{% endblock %}
