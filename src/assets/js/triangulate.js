@@ -150,8 +150,8 @@ function createOverlay() {
                 "The incenter is the center of the circle tangent to all the sides of the triangle. It is also the intersection of the angle bisectors.",
                 "The orthocenter is the intersection of the 3 altitudes of the triangle."
             ];
-            const width = 500;
-            const height = 500;
+            const width = 250;
+            const height = 250;
             var cc = document.getElementById("game");
             cc.style.width = width;
             cc.style.height = height;
@@ -163,7 +163,7 @@ function createOverlay() {
                 by = Math.floor(Math.random()*height);
                 cy = Math.floor(Math.random()*height);
                 area = Math.abs(ax*by+bx*cy+cx*ay-(ay*bx+by*cx+cy*ax))/2;
-                if(area < 500 || area > 7500){
+                if(area < 10000 || area > 12500){
                     return 0;
                 }
                 sides = Array(Math.sqrt((cx-bx)*(cx-bx)+(cy-by)*(cy-by)),
@@ -180,7 +180,7 @@ function createOverlay() {
                                 (bx-cx)/(cy-by)*(centerX[3]-ax)+ay);
                 centerY[3] = ay+by+cy-2*centerY[1];
                 for(var i = 0; i<3; ++i){ //Restrict max angle
-                    if((sides[i]*sides[i]-sides[(i+1)%3]*sides[(i+1)%3]-sides[(i+2)%3]*sides[(i+2)%3])/(2*sides[(i+1)%3]*sides[(i+2)%3])<-0.99){
+                    if((sides[i]*sides[i]-sides[(i+1)%3]*sides[(i+1)%3]-sides[(i+2)%3]*sides[(i+2)%3])/(2*sides[(i+1)%3]*sides[(i+2)%3])<-0.8){
                         return 0;
                     }
                 }
@@ -214,7 +214,7 @@ function createOverlay() {
                     document.getElementById("submit").innerHTML = "Play again (unrated)";
                 }  const timeDiff = (Date.now()-timestamp)/1000;
                 const distance = Math.sqrt((centerX[level]-cursorX)*(centerX[level]-cursorX)+(centerY[level]-cursorY)*(centerY[level]-cursorY));
-                score += ((timeDiff*2+distance*3)/5)*(2500/area);
+                score += ((timeDiff*2+distance*3)/5)*(10000/area);
                 document.getElementById("current").innerHTML = "Your current score: "+ score.toFixed(2);
                 if((score<best || best<0) && level==3){
                     best = score;

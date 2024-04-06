@@ -1,4 +1,4 @@
-<img src="/static/AIME/I/2004/04_aime_I_p1.png" width="800px"><br>Leading zeroes must be inputted, so if your answer is 34, then input 034
+<img src="/static/AIME/I/2004/04_aime_I_p1.png" width="900px"><br>Leading zeroes must be inputted, so if your answer is 34, then input 034
 
 ___
 

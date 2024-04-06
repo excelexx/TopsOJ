@@ -6,7 +6,7 @@
 OMC: 48
 OIME: 65
 Gauss: 150
-Pascal: 144
+Pascal: 150
 CIMC: 55
 AMC 8: 24
 AMC 10: 145.5
