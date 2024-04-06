@@ -71,23 +71,25 @@
             <b>Category:</b> {{ data["category"] }}<br>
             <b>Points:</b> {{ data["point_value"] }}<br>
             <b><a href="/problems">Back to practice</a></b>
-            {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-                <br><a href="/admin/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
-                <br><a href="/admin/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
-            {% else %}
-                <br><a href="/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
-                <br><a href="/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
-            {% endif %}
-            {% if data["editorial"] %}
-                <br><a href="{{ request.path }}/editorial">View editorial</a>
-            {% endif %}
-            {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
-                <br><a href="{{ request.path }}/editeditorial">Create/edit editorial</a>
-                <br><a href="{{ request.path }}/edit">Edit problem</a>
-                <br><a href="{{ request.path }}/download">Download problem</a>
-                <br><a href="#" class="btn-delete fw-bold text-danger">Delete problem</a>
-                {% if data["draft"] %}
-                    <br><a href="#" class="btn-publish fw-bold">Publish draft</a>
+            {% if session.user_id %}
+                {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+                    <br><a href="/admin/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
+                    <br><a href="/admin/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
+                {% else %}
+                    <br><a href="/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
+                    <br><a href="/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
+                {% endif %}
+                {% if data["editorial"] %}
+                    <br><a href="{{ request.path }}/editorial">View editorial</a>
+                {% endif %}
+                {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
+                    <br><a href="{{ request.path }}/editeditorial">Create/edit editorial</a>
+                    <br><a href="{{ request.path }}/edit">Edit problem</a>
+                    <br><a href="{{ request.path }}/download">Download problem</a>
+                    <br><a href="#" class="btn-delete fw-bold text-danger">Delete problem</a>
+                    {% if data["draft"] %}
+                        <br><a href="#" class="btn-publish fw-bold">Publish draft</a>
+                    {% endif %}
                 {% endif %}
             {% endif %}
         </div>

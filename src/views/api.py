@@ -27,7 +27,6 @@ def get_api_key():
 
 
 @api.route("/problem")
-@api_login_required
 def problem():
     if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
@@ -298,7 +297,6 @@ def contest_user():
     return json_success(user_info[0]['end_time'])
 
 @api.route("/contests")
-@api_login_required
 def contests():
     if "id" not in request.args:
         return json_fail("Must specify ids", 400)

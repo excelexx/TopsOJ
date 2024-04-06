@@ -16,11 +16,10 @@ logger = logging.getLogger("TOPSOJ")
 
 
 @api.route('<problem_id>', methods=["GET", "POST"])
-@login_required
 def problem(problem_id):
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
-    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team']
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
 
     # Ensure problem exists
     if len(data) != 1 or (data[0]["draft"] == 1 and not check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])):
@@ -29,7 +28,7 @@ def problem(problem_id):
     data[0]["editorial"] = read_file(f"metadata/problems/{problem_id}/editorial.md")
     data[0]["solved"] = len(
         db.execute("SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?",
-                   session["user_id"], problem_id)) == 1
+                   session["user_id"], problem_id)) == 1 if session.get("user_id") else False
 
     tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)]
     tags = []
@@ -52,7 +51,7 @@ def problem(problem_id):
             nxt = "/problem/"+increment(data[0]['id'])
 
     if request.method == "GET":
-        return render_template('problem/problem.html', data=data[0], username=session['username'], tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account)
+        return render_template('problem/problem.html', data=data[0], username=session['username'] if session.get("user_id") else "" , tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account)
     
     if team_account:
         flash("You are using a team account, so you aren't allowed to submit to problems!", "danger")
@@ -60,6 +59,10 @@ def problem(problem_id):
 
     # Reached via POST
     ans = request.form.get("answer")
+    
+    if not session.get("user_id"):
+        flash('You must be logged in to submit an answer', 'warning')
+        return render_template('problem/problem.html', data=data[0]), 400
 
     if not ans:
         flash('Cannot submit an empty answer', 'danger')

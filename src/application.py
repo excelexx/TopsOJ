@@ -588,7 +588,6 @@ def reset_password_user(token):
 
 
 @app.route("/contests")
-@login_required
 def contests():
     past = db.execute(
         "SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC")
@@ -684,9 +683,8 @@ def create_contest():
     return redirect("/contest/" + contest_id)
 
 @app.route("/mathgym")
-@login_required
 def math_gym():
-    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team']
+    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
     if team_account:
         flash("You are using a team account, so you aren't allowed to access the math gym!", "danger")
         return redirect("/")
@@ -698,7 +696,6 @@ def math_gym():
     return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1], is_ongoing_contest=is_ongoing_contest)
 
 @app.route("/mathgym/potdrankings")
-@login_required
 def potd_rankings():
     user_info = db.execute("SELECT user_id FROM problem_solved WHERE problem_id LIKE 'potd%' GROUP BY user_id ORDER BY COUNT(*) DESC")
     result_list = []
@@ -925,7 +922,6 @@ def mockgenerator():
 
 
 @app.route('/problems')
-@login_required
 def problems():
     page = request.args.get("page")
     if not page:
@@ -967,7 +963,7 @@ def problems():
         nosolve = bool(nosolve)
 
     solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
-                             uid=session["user_id"])
+                             uid=session["user_id"]) if session.get("user_id") else []
     solved = set()
     selected_tags = set()
     for row in solved_data:
@@ -1024,7 +1020,7 @@ def problems():
          "start <= datetime('now') ORDER BY end DESC")))
     
     attempted = db.execute("SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
-                           "AND user_id=:uid", uid=session["user_id"])
+                           "AND user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
     incorrect = set([val['problem_id'] for val in attempted if val['problem_id'] not in solved])
     tags_raw = db.execute(("SELECT DISTINCT tags.name FROM tags "
                            "JOIN problem_tags ON tags.id = problem_tags.tag_id;"))
@@ -1149,7 +1145,6 @@ def draft_problems():
                            data=data, length=-(-length // 50))
 
 @app.route("/users/<username>/profile")
-@login_required
 def profile(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
@@ -1157,7 +1152,6 @@ def profile(username):
     return render_template("profile/profile.html", user_data=user_info[0])
 
 @app.route("/users/<username>/profile/userinfo")
-@login_required
 def userinfo(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
@@ -1228,7 +1222,6 @@ def editprofile(username):
     return redirect(f"/users/{username}/profile")
 
 @app.route("/rankings")
-@login_required
 def rankings():
     query = request.args.get("q")
     modifier = ""
@@ -1262,7 +1255,7 @@ def rankings():
     if length == 0:
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'])
+    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'] if session.get("username") else None)
 
 @app.route("/team")
 def team():
@@ -1281,7 +1274,6 @@ def uptime():
     return render_template("info/uptime.html")
 
 @app.route("/submissions")
-@login_required
 def user_submissions():
     query = """
         SELECT c.id
@@ -1292,11 +1284,11 @@ def user_submissions():
             AND c.end >= datetime('now')
             AND c.scoreboard_visible = 0
     """
-
-    curr_contests = db.execute(query, session["user_id"])
-    if len(curr_contests) != 0 and not check_perm(["ADMIN", "SUPERADMIN"]):
-        flash("You cannot view submissions while in a contest where the scoreboard is hidden!", "danger")
-        return redirect("/")
+    if session.get("user_id"):
+        curr_contests = db.execute(query, session["user_id"])
+        if len(curr_contests) != 0 and not check_perm(["ADMIN", "SUPERADMIN"]):
+            flash("You cannot view submissions while in a contest where the scoreboard is hidden!", "danger")
+            return redirect("/")
     submissions = None
 
     modifier = " WHERE"
