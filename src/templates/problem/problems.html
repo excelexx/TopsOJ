@@ -119,16 +119,20 @@
                 <button class="btn btn-outline-info" id="filter-points" type="button" style="font-size: 20px; cursor: pointer; width: 100%; display: block; margin-bottom: 15px;">Filter by Points</button>
                 <div style="display: flex; align-items: center; justify-content: space-between;">
                     <b style="font-size: 23px;">Points Range:</b>
-                    <span class="values" style="margin-left: 10px;">
+                    <span class="values" style="margin-left: 10px; display: block;">
                         <span id="range1">1</span>
                         <span>&dash;</span>
                         <span id="range2">10</span>
                     </span>
                 </div> <br>
-                <div class="slider-track"></div>
-                <input type="range" style="display: block; margin-top: -2%; z-index: 9999;" min="1" max="10" value="{{ plb }}" id="slider-1" oninput="slideOne()">
-                <input type="range" style="display: block; margin-top: -2%;" min="1" max="10" value="{{ pub }}" id="slider-2" oninput="slideTwo()">
-                <br>
+                <div class="slider-container">
+                    <div class="slider-track"></div>
+                    <div class="slider-container">
+                        <input type="range" style="display: block; transform: translateY(-350%);" min="1" max="10" value="{{ plb }}" id="slider-1" oninput="slideOne()">
+                        <input type="range" style="display: block; transform: translateY(-450%);" min="1" max="10" value="{{ pub }}" id="slider-2" oninput="slideTwo()">
+                        <div class="slider-track"></div>
+                    </div>
+                </div>
             </div> <hr>
             <div id="tag-search">
                 <button class="btn btn-outline-info" id="filter-tags" type="button" style="font-size: 20px; cursor: pointer; width: 100%; display: block; margin-bottom: 8px;">Filter by Tags</button>

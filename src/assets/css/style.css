@@ -294,12 +294,16 @@ input[type="range"]{
 }
 .slider-track{
     width: 100%;
-    height: 5px;
+    height: 8px;
     position: relative;
     margin: auto;
     top: 0;
     bottom: 0;
     border-radius: 5px;
+}
+.slider-container{
+    position: relative;
+    z-index: 1;
 }
 input[type="range"]::-webkit-slider-runnable-track{
     -webkit-appearance: none;
@@ -319,9 +323,10 @@ input[type="range"]::-webkit-slider-thumb{
     width: 1.7em;
     background-color: #000000;
     cursor: pointer;
-    margin-top: -9px;
+    position: sticky;
     pointer-events: auto;
     border-radius: 50%;
+    top: 0%;
 }
 .dark input[type="range"]::-webkit-slider-thumb {
     background-color: #ffffff!important;
