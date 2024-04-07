@@ -3,6 +3,7 @@ import sys
 import os
 import json
 from tqdm import tqdm
+import os
 
 msg = """
 Before migrating, please confirm the following:
@@ -39,7 +40,7 @@ def write_file(filename, text):
         file.write(text)
     return"""
     
-directory = "static/problemlists/amc8"
+"""directory = "static/problemlists/amc8"
 for root, dirs, files in os.walk(directory):
     for file in files:
         if "amc8" not in file:
@@ -58,12 +59,36 @@ for root, dirs, files in os.walk(directory):
     for file in files:
         if "amc12" not in file:
             file_path = os.path.join(root, file)
-            os.remove(file_path)
+            os.remove(file_path)"""
 
 db.execute("BEGIN")
 
-db.execute("CREATE TABLE 'game_leaderboard' ('id' integer PRIMARY KEY NOT NULL, 'user_id' integer NOT NULL, 'game_type' varchar(64) NOT NULL, 'score' integer NOT NULL DEFAULT(0));")
-db.execute("CREATE TABLE 'game_times' ('id' integer PRIMARY KEY NOT NULL, 'user_id' integer NOT NULL, 'game_type' varchar(64) NOT NULL, 'last_play_time' datetime NOT NULL);")
+search_terms = ["cayley", "fermat", "pascal"]
+metadata_folder = "../data/metadata/"
+
+for root, dirs, files in os.walk(metadata_folder):
+    for dir_name in dirs:
+        if any(term in dir_name.lower() for term in search_terms):
+            dir_path = os.path.join(root, dir_name)
+            description_md_path = os.path.join(dir_path, "description.md")
+            description_html_path = os.path.join(dir_path, "description.html")
+            with open(description_md_path, "r+") as file:
+                content = file.read()
+                content = content.replace("**Full credit to this problem is given to the [CEMC](https://cemc.uwaterloo.ca/), you may view all Pascal contests [here](https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf).**", "**[Pascal](https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf), by [CEMC](https://cemc.uwaterloo.ca/), is licensed under the [CC BY-NC 3.0 DEED](https://creativecommons.org/licenses/by-nc/3.0/), they do not endorse TopsOJ in any way.**")
+                content = content.replace("**Full credit to this problem is given to the [CEMC](https://cemc.uwaterloo.ca/), you may view all Cayley contests [here](https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf).**", "**[Cayley](https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf), by [CEMC](https://cemc.uwaterloo.ca/), is licensed under the [CC BY-NC 3.0 DEED](https://creativecommons.org/licenses/by-nc/3.0/), they do not endorse TopsOJ in any way.**")
+                content = content.replace("**Full credit to this problem is given to the [CEMC](https://cemc.uwaterloo.ca/), you may view all Fermat contests [here](https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf).**", "**[Fermat](https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf), by [CEMC](https://cemc.uwaterloo.ca/), is licensed under the [CC BY-NC 3.0 DEED](https://creativecommons.org/licenses/by-nc/3.0/), they do not endorse TopsOJ in any way.**")
+                file.seek(0)
+                file.write(content)
+                file.truncate()
+            with open(description_html_path, "r+") as file:
+                content = file.read()
+                # print the occurances of the string
+                content = content.replace("<p><b>Full credit to this problem is given to the <a href=\"https://cemc.uwaterloo.ca/\">CEMC</a>, you may view all Pascal contests <a href=\"https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf\">here</a>.</b></p>", "<p><b><a href=\"https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf\">Pascal</a>, by <a href=\"https://cemc.uwaterloo.ca/\">CEMC</a>, is licensed under the <a href=\"https://creativecommons.org/licenses/by-nc/3.0/\">CC BY-NC 3.0 DEED</a>, they do not endorse TopsOJ in any way.</b></p>")
+                content = content.replace("<p><b>Full credit to this problem is given to the <a href=\"https://cemc.uwaterloo.ca/\">CEMC</a>, you may view all Cayley contests <a href=\"https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf\">here</a>.</b></p>", "<p><b><a href=\"https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf\">Cayley</a>, by <a href=\"https://cemc.uwaterloo.ca/\">CEMC</a>, is licensed under the <a href=\"https://creativecommons.org/licenses/by-nc/3.0/\">CC BY-NC 3.0 DEED</a>, they do not endorse TopsOJ in any way.</b></p>")
+                content = content.replace("<p><b>Full credit to this problem is given to the <a href=\"https://cemc.uwaterloo.ca/\">CEMC</a>, you may view all Fermat contests <a href=\"https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf\">here</a>.</b></p>", "<p><b><a href=\"https://www.cemc.uwaterloo.ca/contests/past_contests.html#pcf\">Fermat</a>, by <a href=\"https://cemc.uwaterloo.ca/\">CEMC</a>, is licensed under the <a href=\"https://creativecommons.org/licenses/by-nc/3.0/\">CC BY-NC 3.0 DEED</a>, they do not endorse TopsOJ in any way.</b></p>")
+                file.seek(0)
+                file.write(content)
+                file.truncate()
 
 
 """
