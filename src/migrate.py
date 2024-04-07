@@ -2,7 +2,6 @@ import cs50
 import sys
 import os
 import json
-from tqdm import tqdm
 import os
 
 msg = """
