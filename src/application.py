@@ -802,6 +802,10 @@ def get_random_files(directory, num_files):
 @app.route("/mathgym/mockgenerator", methods=["GET", "POST"])
 @login_required
 def mockgenerator():
+    # temporarily restrict access
+    if not check_perm(["ADMIN", "SUPERADMIN"]):
+        flash("The mock generator is currently under maintenance, please be patient while the developers fix it.", "danger")
+        return redirect("/mathgym")
     contest_type = request.args.get("contest-type")
     mock_type = request.args.get("mock-type")
     year_type = request.args.get("year-type")
@@ -844,6 +848,9 @@ def mockgenerator():
                 raw_pnames = []
                 base_directory = f"static/AMC/{contest_type[3:]}/{year_type}"
                 if contest_type != "amc8":
+                    if int(year_type) == 2024:
+                        flash("2024 AMC 10/12 has not happened yet.", "danger")
+                        return redirect("/mathgym/mockgenerator")
                     base_directory += f"/{type}"
                 for f in os.listdir(base_directory):
                     parts = f.split('_')
