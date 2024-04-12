@@ -802,10 +802,6 @@ def get_random_files(directory, num_files):
 @app.route("/mathgym/mockgenerator", methods=["GET", "POST"])
 @login_required
 def mockgenerator():
-    # temporarily restrict access
-    if not check_perm(["ADMIN", "SUPERADMIN"]):
-        flash("The mock generator is currently under maintenance, please be patient while the developers fix it.", "danger")
-        return redirect("/mathgym")
     contest_type = request.args.get("contest-type")
     mock_type = request.args.get("mock-type")
     year_type = request.args.get("year-type")
