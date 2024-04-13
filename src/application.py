@@ -158,23 +158,35 @@ def index():
     data = db.execute(
         "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page)
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
-    future_recent = db.execute(
+    contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
-    current = db.execute(
+    points_all_time = db.execute("SELECT username, total_points FROM users ORDER BY total_points DESC LIMIT 3")
+    points_last_week = db.execute("""SELECT u.username, SUM(p.point_value) AS total_points
+                         FROM users u
+                         JOIN (SELECT DISTINCT problem_id, user_id
+                             FROM submissions
+                             WHERE correct = 1
+                             AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
+                         JOIN problems p ON s.problem_id = p.id
+                         GROUP BY u.username
+                         ORDER BY total_points DESC
+                         LIMIT 3;
+                         """)
+    # select all current ongoing contests
+    ongoing_contests = db.execute(
         ("SELECT * FROM contests WHERE end > datetime('now') AND "
         "start <= datetime('now') ORDER BY end DESC"))
+    recent_contests = db.execute(
+        ("SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC LIMIT 3"))
     if not session.get("username"):
 
         template = read_file(app.config['HOMEPAGE_FILE'])
         template_type = int(template[20])
         return render_template(f"home_fragment/home{template_type}.html",
                                data=data,
-                               length=-(-length // 10), current=current, future=future_recent)
+                               length=-(-length // 10))
     else:
-        is_ongoing_contest = len(db.execute(
-            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-            "start <= datetime('now') ORDER BY end DESC")))
-        return render_template("index.html", data=data, length=-(-length // 10), is_ongoing_contest=is_ongoing_contest)
+        return render_template("index.html", data=data, length=-(-length // 10), points_all_time=points_all_time, points_last_week=points_last_week, recent_contests=recent_contests, ongoing_contests=ongoing_contests, contests_happening_soon=contests_happening_soon)
 
 
 @app.route("/privacy")
@@ -1260,15 +1272,17 @@ def rankings():
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
 
-    points_last_week = db.execute(""" SELECT u.username, SUM(p.point_value) AS total_points
-                           FROM users u
-                           JOIN submissions s ON u.id = s.user_id
-                           JOIN problems p ON s.problem_id = p.id
-                           WHERE s.date >= datetime('now', '-7 days')
-                           GROUP BY u.username
-                           ORDER BY total_points DESC
-                           LIMIT 5;
-                           """)
+    points_last_week = db.execute("""SELECT u.username, SUM(p.point_value) AS total_points
+                         FROM users u
+                         JOIN (SELECT DISTINCT problem_id, user_id
+                             FROM submissions
+                             WHERE correct = 1
+                             AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
+                         JOIN problems p ON s.problem_id = p.id
+                         GROUP BY u.username
+                         ORDER BY total_points DESC
+                         LIMIT 3;
+                         """)
         
     return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'] if session.get("username") else None, points_last_week=points_last_week)
 

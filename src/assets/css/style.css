@@ -1243,6 +1243,10 @@ input {
     color: white!important;
 }
 
+.dark h4 {
+    color: white!important;
+}
+
 .dark .svg-brand {
     filter: invert(98%) sepia(4%) saturate(6487%) hue-rotate(164deg) brightness(94%) contrast(114%);
 }
