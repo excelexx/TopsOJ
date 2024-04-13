@@ -57,7 +57,7 @@
         {% endfor %}
     </div>
     <div style="flex: 1; margin-left: 12px;">
-        <div class="card sticky" style="height: 275px;">
+        <div class="card sticky" style="max-height: 275px;" id="all-time-lb">
             <h3>Most Points (All Time)</h3>
             <table class="table table-hover table-full-width">
                 <thead class="table-dark">
@@ -78,7 +78,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="card sticky" style="top: 300px; margin-top: 10px;">
+        <div class="card sticky" style="top: 300px; margin-top: 10px;" id="last-week-lb">
             <h3>Most Points (Last 7 Days)</h3>
             <table class="table table-hover table-full-width">
                 <thead class="table-dark">
@@ -133,5 +133,6 @@
             document.querySelector("#confirm input[name='aid']").setAttribute("value", id);
         });
     }
+    document.getElementById("last-week-lb").style.top = (document.getElementById("all-time-lb").offsetHeight + 20) + "px";
 </script>
 {% endblock %}
