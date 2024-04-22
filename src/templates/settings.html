@@ -5,18 +5,22 @@
 
 {% block main %}
 <h1>Settings</h1> <br>
-<a class="btn btn-danger fw-bold" href="/settings/changepassword" role="button">Change Password</a>
-<br>
-<br>
-<a class="btn btn-danger fw-bold" href="/settings/toggle2fa" role="button">Toggle 2FA</a>
-<br>
-<br>
-<a class="btn btn-danger fw-bold" href="#" id="btnApi" role="button">Generate New API Key</a>
-<br>
-<div class="hidden">
-    <h3>Keep your API key safe. Do not share it with anyone!</h3>
-    <textarea disabled class="apikey font-mono" cols="36" rows="1"></textarea>
-</div>
+<div class="col" style="margin-left: 10px;">
+    <a class="btn btn-danger fw-bold row" href="/settings/changepassword" role="button">Change Password</a>
+    <br>
+    <br>
+    <a class="btn btn-danger fw-bold row" href="/settings/toggle2fa" role="button">Toggle 2FA</a>
+    <br>
+    <br>
+    <a class="btn btn-danger fw-bold row" href="#" id="btnApi" role="button">Generate New API Key</a>
+    <br>
+    <div class="hidden">
+        <h3>Keep your API key safe. Do not share it with anyone!</h3>
+        <textarea disabled class="apikey font-mono" cols="36" rows="1"></textarea>
+    </div>
+    <br>
+        <a class="btn btn-danger fw-bold row"{% if highlight_tags %} style="box-shadow: 0px 0px 7px 7px lightblue;"{% endif %} href="/settings/toggletags" id="btnApi" role="button">Toggle Tag Showing (Currently {% if show_tags %}ON{% else %}OFF{% endif %})</a>
+    </div>
 {% endblock %}
 {% block script %}
 <script>

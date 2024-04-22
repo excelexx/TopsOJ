@@ -25,7 +25,7 @@
                 <tr>
                     <th scope="col" style="width: 9%;">Status</th>
                     <th scope="col" style="width: 34%;">Name</th>
-                    <th scope="col" style="width: 28%;">Tags</th>
+                    <th scope="col" style="width: 28%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
                     <th scope="col" style="width: 15%;">Category</th>
                     <th scope="col" style="width: 7%;">Value</th>
                     <th scope="col" style="width: 7%;">Users</th>
@@ -63,15 +63,18 @@
                     </td>
                     <td><a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a></td>
                     <td>
-                        {% if row["tags"] %}
-                            {% for tag in row["tags"] %}
-                                <span class="badge bg-primary rounded-pill" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</span>
-                            {% endfor %}
-                {% else %}
-                            <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
+                        {% if show_tags %}
+                            {% if row["tags"] %}
+                                {% for tag in row["tags"] %}
+                                    <span class="badge bg-primary rounded-pill" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
+                            {% endif %}
+                        {% else %}
+                            <a class="badge bg-danger rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center;">Hidden</span>
                         {% endif %}
-
-            </td>
+                    </td>
                     <td>{{ row["category"] }}</td>
                     <td>{{ row["point_value"] }}</td>
                     {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}

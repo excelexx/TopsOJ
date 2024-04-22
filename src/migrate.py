@@ -62,31 +62,10 @@ for root, dirs, files in os.walk(directory):
 
 db.execute("BEGIN")
 
-search_terms = ["cayley", "fermat", "pascal"]
-metadata_folder = "../data/metadata/"
-
-for root, dirs, files in os.walk(metadata_folder):
-    for dir_name in dirs:
-        if any(term in dir_name.lower() for term in search_terms):
-            dir_path = os.path.join(root, dir_name)
-            description_md_path = os.path.join(dir_path, "description.md")
-            description_html_path = os.path.join(dir_path, "description.html")
-            with open(description_md_path, "r+") as file:
-                content = file.read()
-                content = content.replace(", they do not endorse TopsOJ in any way.", ". They are not affiliated with or endorse TopsOJ in any way.")
-                file.seek(0)
-                file.write(content)
-                file.truncate()
-            with open(description_html_path, "r+") as file:
-                content = file.read()
-                # print the occurances of the string
-                content = content.replace(", they do not endorse TopsOJ in any way.", ". They are not affiliated with or endorse TopsOJ in any way.")
-                file.seek(0)
-                file.write(content)
-                file.truncate()
+db.execute("ALTER TABLE users ADD COLUMN show_global_tags boolean NOT NULL DEFAULT(1)")
 
 
-"""
+""" Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
     for file in os.listdir(f"static/fermat/{year}"):
         pid = file[:-4]

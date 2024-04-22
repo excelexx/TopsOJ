@@ -457,7 +457,9 @@ def confirm_login(token):
 @app.route("/settings")
 @login_required
 def settings():
-    return render_template("settings.html")
+    highlight_tags = bool(request.args.get("highlight_tags"))
+    show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags']
+    return render_template("settings.html", show_tags=show_tags, highlight_tags=highlight_tags)
 
 
 @app.route("/settings/changepassword", methods=["GET", "POST"])
@@ -524,6 +526,12 @@ def toggle2fa():
                 extra={"section": "auth"})
     return redirect("/settings")
 
+@app.route("/settings/toggletags")
+@login_required
+def toggletags():
+    show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags']
+    db.execute("UPDATE users SET show_global_tags=:new_show_tags WHERE id=:uid", new_show_tags=not show_tags,uid=session["user_id"])
+    return redirect("/settings")
 
 @app.route("/forgotpassword", methods=["GET", "POST"])
 def forgotpassword():
@@ -1049,6 +1057,7 @@ def problems():
     empty_problems = total_problems-submitted_problems
     plb = points_lb if points_lb else 1
     pub = points_ub if points_ub else 10
+    show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags'] if session.get("user_id") else True
     if (length == 0):
         flash('No such problems exist.', 'warning')
         return redirect(url_for("problems"))
@@ -1056,7 +1065,7 @@ def problems():
                            data=data, solved=solved, length=-(-length // 50),
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
                            total_problems=total_problems, submitted_problems=submitted_problems,
-                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub)
+                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
