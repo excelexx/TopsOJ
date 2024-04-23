@@ -24,11 +24,11 @@
             <thead class="table-dark" style="position: sticky; top: 0;">
                 <tr>
                     <th scope="col" style="width: 9%;">Status</th>
-                    <th scope="col" style="width: 34%;">Name</th>
+                    <th scope="col" id="name-col" style="width: 34%; cursor: pointer;">Name</th>
                     <th scope="col" style="width: 28%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
-                    <th scope="col" style="width: 15%;">Category</th>
-                    <th scope="col" style="width: 7%;">Value</th>
-                    <th scope="col" style="width: 7%;">Users</th>
+                    <th scope="col" id="cat-col" style="width: 15%; cursor: pointer;">Category</th>
+                    <th scope="col" id="points-col" style="width: 7%; cursor: pointer;">Value</th>
+                    <th scope="col" id="solved-col" style="width: 7%; cursor: pointer;">Users</th>
                 </tr>
             </thead>
             <tbody>
@@ -246,6 +246,90 @@
                 url.search += '&clienthidesolves=true';
             } else {
                 url.search = '?clienthidesolves=true';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    document.querySelector("#name-col").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('order')) {
+            if (url.searchParams.get('order') == 'name') {
+                url.searchParams.set('order', '-name');
+            } else {
+                url.searchParams.set('order', 'name');
+            }
+        } else {
+            if (url.search) {
+                url.search += '&order=name';
+            } else {
+                url.search = '?order=name';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    document.querySelector("#cat-col").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('order')) {
+            if (url.searchParams.get('order') == 'category') {
+                url.searchParams.set('order', '-category');
+            } else {
+                url.searchParams.set('order', 'category');
+            }
+        } else {
+            if (url.search) {
+                url.search += '&order=category';
+            } else {
+                url.search = '?order=category';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    document.querySelector("#points-col").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('order')) {
+            if (url.searchParams.get('order') == 'points') {
+                url.searchParams.set('order', '-points');
+            } else {
+                url.searchParams.set('order', 'points');
+            }
+        } else {
+            if (url.search) {
+                url.search += '&order=points';
+            } else {
+                url.search = '?order=points';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    document.querySelector("#solved-col").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('order')) {
+            if (url.searchParams.get('order') == 'solves') {
+                url.searchParams.set('order', '-solves');
+            } else {
+                url.searchParams.set('order', 'solves');
+            }
+        } else {
+            if (url.search) {
+                url.search += '&order=solves';
+            } else {
+                url.search = '?order=solves';
             }
         } if (url.searchParams.has('page')) {
             url.searchParams.delete('page')

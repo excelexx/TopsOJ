@@ -991,6 +991,10 @@ def problems():
         clienthidesolves = None
     else:
         clienthidesolves = bool(clienthidesolves)
+    
+    order_type = request.args.get("order")
+    if not order_type:
+        order_type = None
 
     solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
                              uid=session["user_id"]) if session.get("user_id") else []
@@ -1032,7 +1036,23 @@ def problems():
 
     query += modifier+')'
     count_query += modifier+')'
-    query += " GROUP BY p.id ORDER BY id ASC LIMIT 50 OFFSET ?"
+    query += " GROUP BY p.id "
+    if order_type:
+        reverse = order_type[0] == '-'
+        if reverse:
+            order_type = order_type[1:]
+        if order_type == "name":
+            query += " ORDER BY p.name"
+        elif order_type == "category":
+            query += " ORDER BY category"
+        elif order_type == "points":
+            query += " ORDER BY p.point_value"
+        elif order_type == "solves":
+            query += " ORDER BY sols"
+        query += " DESC" if reverse else " ASC"
+    else:
+        query += " ORDER BY p.id ASC"
+    query += " LIMIT 50 OFFSET ?"
     args.append(page)
     data = db.execute(query, *args)
     length = db.execute(count_query, *(args[:-1]))
