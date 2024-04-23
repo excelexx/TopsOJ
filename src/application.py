@@ -986,6 +986,12 @@ def problems():
     else:
         nosolve = bool(nosolve)
 
+    clienthidesolves = request.args.get("clienthidesolves")
+    if not clienthidesolves:
+        clienthidesolves = None
+    else:
+        clienthidesolves = bool(clienthidesolves)
+
     solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
                              uid=session["user_id"]) if session.get("user_id") else []
     solved = set()
@@ -1020,6 +1026,9 @@ def problems():
     if nosolve is not None and nosolve:
         count_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
         modifier += " AND problem_solved.problem_id IS NULL"
+    if clienthidesolves is not None and clienthidesolves:
+        modifier += " AND p.id NOT IN (?)"
+        args.append(list(solved))
 
     query += modifier+')'
     count_query += modifier+')'

@@ -155,7 +155,9 @@
                     <br>
                 </div>
             </div> <hr>
-            <button class="btn btn-outline-info" id="zero-solves" style="margin-bottom: 8px;">Problems with Zero Solves</button> <hr>
+            <button class="btn btn-outline-info" id="zero-solves" style="margin-bottom: 8px;">Problems with Zero Solves</button>
+            <button class="btn btn-outline-info" id="client-hide-solves" style="margin-bottom: 8px;">Problems I Haven't Solved</button>
+            <hr>
             <a href="/problems" class="btn btn-outline-danger" id="reset-filters">Reset Filters</a>
         </div>
     </div>
@@ -227,6 +229,23 @@
                 url.search += '&nosolves=true';
             } else {
                 url.search = '?nosolves=true';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    document.querySelector("#client-hide-solves").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('clienthidesolves')) {
+            url.searchParams.set('clienthidesolves', 'true');
+        } else {
+            if (url.search) {
+                url.search += '&clienthidesolves=true';
+            } else {
+                url.search = '?clienthidesolves=true';
             }
         } if (url.searchParams.has('page')) {
             url.searchParams.delete('page')
