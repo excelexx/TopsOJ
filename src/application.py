@@ -1389,7 +1389,7 @@ def user_submissions():
                               f"LEFT JOIN users ON user_id=users.id {modifier}"
                               " LIMIT 50 OFFSET ?"), *args)
 
-    return render_template("submissions_user.html", data=submissions, length=-(-length // 50))
+    return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
 
 # Error handling
 def errorhandler(e):

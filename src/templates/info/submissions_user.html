@@ -54,15 +54,7 @@
                            name="problem_id"
                            placeholder="Filter by problem ID">
                     <label for="problem_id">Problem ID</label>
-                </div>
-                <div class="form-floating">
-                    <input class="form-control mb-3"
-                           id="contest_id"
-                           name="contest_id"
-                           placeholder="Filter by contest ID"
-                           {% if not check_perm(["ADMIN", "SUPERADMIN"]) %} disabled style="cursor: not-allowed;" {% endif %}>
-                    <label for="contest_id">Contest ID</label>
-                </div>   
+                </div>  
                 <div class="form-floating">
                     <select class="form-control form-select mb-3" id="correct" name="correct">
                         <option value="">All</option>
