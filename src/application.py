@@ -1371,13 +1371,6 @@ def user_submissions():
         modifier += " problem_id=? AND"
         args.append(query.get("problem_id"))
 
-    if query.get("contest_id"):
-        if query.get("contest_id") == "None":
-            modifier += " contest_id IS NULL AND"
-        else:
-            modifier += " contest_id=? AND"
-            args.append(query.get("contest_id"))
-
     if query.get("correct"):
         modifier += " correct=? AND"
         args.append(query.get("correct") == "AC")
