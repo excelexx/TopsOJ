@@ -31,8 +31,6 @@ from datetime import datetime, timedelta
 
 #from fuzzywuzzy import fuzz
 
-UTC = timezone.utc
-
 app = Flask(__name__)
 
 try:
