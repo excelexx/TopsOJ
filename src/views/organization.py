@@ -64,6 +64,10 @@ def remove_user(org_id):
         flash("User is not in this organization.", "danger")
         return redirect("/organization/" + org_id + "/members")
     
+    if user_id == session["user_id"]:
+        flash("You can not remove yourself from an organization.", "danger")
+        return redirect("/organization/" + org_id + "/members")
+    
     db.execute("DELETE FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id)
     db.execute("DELETE FROM organization_join_requests WHERE org_id=? AND user_id=?", org_id, user_id)
 
