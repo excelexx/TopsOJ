@@ -40,7 +40,75 @@ def org_members(org_id):
     page = (int(page) - 1) * 50
 
     user_data = db.execute("SELECT users.* FROM users INNER JOIN organization_members ON users.id=organization_members.user_id WHERE organization_members.org_id=? ORDER BY total_points DESC LIMIT 50 OFFSET ?", org_id, page)
-    return render_template("organization/members.html", org_data=org_data[0], user_data=user_data)
+    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+    return render_template("organization/members.html", org_data=org_data[0], user_data=user_data, is_owner=is_owner)
+
+@api.route("/<org_id>/remove", methods=["POST"])
+@login_required
+def remove_user(org_id):
+    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
+    if len(org_data) == 0:
+        return render_template("organization/org_noexist.html"), 404
+
+    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+    can_remove = is_owner or check_perm(["ADMIN", "SUPERADMIN"])
+    if not can_remove:
+        return redirect("/")
+
+    user_id = request.form.get("user_id")
+    if not user_id:
+        flash("No user ID specified, please try again.", "danger")
+        return redirect("/organization/" + org_id + "/members")
+    
+    if not db.execute("SELECT * FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id):
+        flash("User is not in this organization.", "danger")
+        return redirect("/organization/" + org_id + "/members")
+    
+    db.execute("DELETE FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id)
+    db.execute("DELETE FROM organization_join_requests WHERE org_id=? AND user_id=?", org_id, user_id)
+
+    flash("User and their join requests (if any) successfully removed from organization.", "success")
+    logger.info((f"User #{user_id} removed from organization {org_data[0]['name']} ({org_data[0]['id']}) by "
+                 f"user #{session['user_id']} ({session['username']})"),
+                extra={"section": "contest"})
+    return redirect("/organization/" + org_id + "/members")
+
+@api.route("/<org_id>/transfer", methods=["POST"])
+@login_required
+def transfer_org(org_id):
+    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
+    if len(org_data) == 0:
+        return render_template("organization/org_noexist.html"), 404
+
+    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+    can_transfer = is_owner or check_perm(["ADMIN", "SUPERADMIN"])
+    if not can_transfer:
+        return redirect("/")
+
+    new_owner_id = request.form.get("new_owner_id")
+    if not new_owner_id:
+        flash("No user ID specified, please try again.", "danger")
+        return redirect("/organization/" + org_id + "/members")
+
+    if not db.execute("SELECT * FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id):
+        flash("User is not in this organization.", "danger")
+        return redirect("/organization/" + org_id + "/members")
+    
+    current_owner_id = db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
+    if new_owner_id == current_owner_id:
+        flash("The user you are trying to transfer ownership to is already the owner.", "danger")
+        return redirect("/organization/" + org_id + "/members")
+    new_owner_username = db.execute("SELECT username FROM users WHERE id=:uid", uid=new_owner_id)[0]
+    current_owner_username = db.execute("SELECT username FROM users WHERE id=:uid", uid=current_owner_id)[0]
+    db.execute("UPDATE organizations SET owner_id=:new_owner_id WHERE id=:oid", new_owner_id, org_id)
+    db.execute("UPDATE organization_members SET admin=1 WHERE org_id=? AND user_id=?", org_id, new_owner_id)
+    db.execute("UPDATE organization_members SET admin=0 WHERE org_id=? AND user_id=?", org_id, current_owner_id)
+
+    flash(f"Organization ownership successfully transferred to {new_owner_data['username']} ({new_owner_id}).", "success")
+    logger.info((f"Ownership of organization {org_data[0]['name']} ({org_data[0]['id']}) transferred from user #{current_owner_id} ({current_owner_username}) to user #{new_owner_id} ({new_owner_username}) by "
+                 f"user #{session['user_id']} ({session['username']})"),
+                extra={"section": "contest"})
+    return redirect("/organization/" + org_id + "/members")
 
 @api.route("/<org_id>/join")
 @login_required

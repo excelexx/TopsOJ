@@ -4,15 +4,10 @@ import requests
 import shutil
 import sys
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime
 from io import BytesIO
 import random
 import pytz
-
-UTC = timezone.utc
-
-import warnings
-warnings.filterwarnings("ignore", category=DeprecationWarning) 
 
 import jwt
 from flask import (abort, Flask, flash, redirect, render_template, request,
@@ -233,7 +228,7 @@ def dl_contest(contest_id, problem_id):
         return abort(404)
     # Ensure contest started or user is admin
     start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S")
-    if datetime.now(UTC) < pytz.utc.localize(start) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+    if datetime.now(pytz.UTC) < pytz.utc.localize(start) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         return abort(404)
     problem = db.execute(("SELECT * FROM contest_problems WHERE contest_id=? "
                           "AND problem_id=?"), contest_id, problem_id)
@@ -379,7 +374,7 @@ def confirm_register(token):
     if not token:
         flash("Email verification link invalid", "danger")
         return redirect("/register")
-    if pytz.utc.localize(datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(UTC):
+    if pytz.utc.localize(datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(pytz.UTC):
         db.execute(
             "DELETE FROM users WHERE verified=0 and email=:email", email=token['email'])
         flash("Email verification link expired. Please register again using the same email.",  # noqa
@@ -439,7 +434,7 @@ def confirm_login(token):
         flash('Invalid login verification link', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 400
-    if pytz.utc.localize(datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(UTC):
+    if pytz.utc.localize(datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(pytz.UTC):
         flash('Login verification link expired; Please re-login', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 401
@@ -586,7 +581,7 @@ def reset_password_user(token):
         sys.stderr.write(str(e))
         user_id = 0
     if not user_id or pytz.utc.localize(datetime.strptime(token["expiration"],
-                                        "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(UTC):
+                                        "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(pytz.UTC):
         flash('Password reset link expired/invalid', 'danger')
         return redirect('/forgotpassword')
 
@@ -629,7 +624,7 @@ def contests():
         else:
             contest['window_ended'] = None
             if contest['use_window_timer']:
-                contest['window_ended'] = datetime.now(UTC) > pytz.utc.localize(datetime.strptime(user_info[0]['end_time'], "%Y-%m-%d %H:%M:%S"))
+                contest['window_ended'] = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(user_info[0]['end_time'], "%Y-%m-%d %H:%M:%S"))
     return render_template("contest/contests.html",
                            past=past, current=current, future=future)
 
@@ -772,23 +767,23 @@ def triangulate():
     rated = False
     if last_play_time:
         last_play_time = pytz.utc.localize(datetime.strptime(last_play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"))
-        if datetime.now(UTC) - last_play_time > timedelta(hours=3):
+        if datetime.now(pytz.UTC) - last_play_time > timedelta(hours=3):
             rated = True
-        time_left = timedelta(hours=3) - (datetime.now(UTC) - last_play_time)
+        time_left = timedelta(hours=3) - (datetime.now(pytz.UTC) - last_play_time)
     else:
         rated = True
     if request.method == "GET":
         if not rated:
             hours, remainder = divmod(time_left.seconds, 3600)
             minutes, seconds = divmod(remainder, 60)
-            end_time = datetime.now(UTC) + time_left
+            end_time = datetime.now(pytz.UTC) + time_left
             time_left = f"{hours}:{minutes}:{seconds}"
             return render_template("gym/triangulate.html", rated=rated, time_left=time_left, end_time=end_time, best_score=best_score)
         return render_template("gym/triangulate.html", rated=rated, best_score=best_score)
     score = float(request.form.get("score"))
     play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
     if play_time:
-        if datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=4):
+        if datetime.now(pytz.UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=4):
             db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
             user_lb_info = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
             if user_lb_info:

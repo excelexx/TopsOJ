@@ -9,13 +9,11 @@ from io import BytesIO
 
 from helpers import *  # noqa
 from db import db
-from datetime import datetime, timedelta, UTC
+from datetime import datetime, timedelta
 import pytz
 
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
-
-
 
 @api.route("/<contest_id>")
 @login_required
@@ -35,7 +33,7 @@ def contest(contest_id):
         return redirect("/contests")   
 
     # Ensure contest started or user is admin
-    started = datetime.now(UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
+    started = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
     if not started and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
@@ -122,7 +120,7 @@ def contest(contest_id):
         cid=contest_id, uid=session["user_id"])
     time_left = 0
     first_time = False
-    if len(user_info) == 0 and datetime.now(UTC) < pytz.utc.localize(datetime.strptime(contest_info[0]["end"], "%Y-%m-%d %H:%M:%S")):
+    if len(user_info) == 0 and datetime.now(pytz.UTC) < pytz.utc.localize(datetime.strptime(contest_info[0]["end"], "%Y-%m-%d %H:%M:%S")):
         duration_seconds = 0
         if contest_info[0]["use_window_timer"]:
             duration_seconds = contest_info[0]['window_time_seconds']
@@ -130,7 +128,7 @@ def contest(contest_id):
             minutes = (duration_seconds % 3600) // 60
             seconds = duration_seconds % 60
             time_left = duration_seconds
-        end_time = datetime.now(UTC)+timedelta(seconds=duration_seconds) if started else pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))+timedelta(seconds=duration_seconds)
+        end_time = datetime.now(pytz.UTC)+timedelta(seconds=duration_seconds) if started else pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))+timedelta(seconds=duration_seconds)
         db.execute("INSERT INTO contest_users (contest_id, user_id, end_time) VALUES(:cid, :uid, :end_time)",
                 cid=contest_id, uid=session["user_id"], end_time=end_time)
         db.execute("UPDATE users SET contests_completed=contests_completed+1 WHERE id=?",
@@ -138,7 +136,7 @@ def contest(contest_id):
         first_time = True
     elif contest_info[0]["use_window_timer"] and started and not ended:
         end_time = pytz.utc.localize(datetime.strptime(user_info[0]["end_time"], "%Y-%m-%d %H:%M:%S"))
-        current_time = datetime.now(UTC)
+        current_time = datetime.now(pytz.UTC)
         duration_seconds = contest_info[0]['window_time_seconds']
         if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
             flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
@@ -315,9 +313,9 @@ def contest_problem(contest_id, problem_id):
     # Ensure contest started or user is admin
     check = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
     start = pytz.utc.localize(datetime.strptime(check[0]["start"], "%Y-%m-%d %H:%M:%S"))
-    started = datetime.now(UTC) > start
+    started = datetime.now(pytz.UTC) > start
 
-    if datetime.now(UTC) < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
+    if datetime.now(pytz.UTC) < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
 
@@ -382,7 +380,7 @@ def contest_problem(contest_id, problem_id):
                 can_prev = True
                 prev = f"s{set_number}p{problem_number - 1}"
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
-    started = datetime.now(UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
+    started = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
     if not ended and started:
         end_t = db.execute(
             "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
@@ -390,7 +388,7 @@ def contest_problem(contest_id, problem_id):
         time_left = 0
         if contest_info[0]["use_window_timer"]:
             end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
-            current_time = datetime.now(UTC)
+            current_time = datetime.now(pytz.UTC)
             duration_seconds = contest_info[0]['window_time_seconds']
             if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
                 flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
@@ -670,7 +668,7 @@ def contest_scoreboard(contest_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
     
-    started = datetime.now(UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
+    started = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
 
     # Ensure proper permissions
     if not (contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
@@ -709,8 +707,8 @@ def contest_scoreboard(contest_id):
                 row['time_taken'].append(f"{hours:02d}:{minutes:02d}:{seconds:02d}")
             else:
                 row['time_taken'] = [0, "00:00:00"]
-            user_end_time = end_time[row['user_id']] if not ended else datetime.now(UTC)
-            row['window_ended'] = user_end_time < datetime.now(UTC) or ended
+            user_end_time = end_time[row['user_id']] if not ended else datetime.now(pytz.UTC)
+            row['window_ended'] = user_end_time < datetime.now(pytz.UTC) or ended
             row['start_time'] = user_end_time - timedelta(seconds=contest_info[0]['window_time_seconds'])
         data.sort(key=custom_sort)
     if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
@@ -733,7 +731,7 @@ def contest_scoreboard(contest_id):
         time_left = 0
         if contest_info[0]["use_window_timer"]:
             end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
-            current_time = datetime.now(UTC)
+            current_time = datetime.now(pytz.UTC)
             duration_seconds = contest_info[0]['window_time_seconds']
             if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
                 flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
@@ -846,7 +844,7 @@ def contest_reset(contest_id):
     duration_seconds = db.execute("SELECT window_time_seconds as duration FROM contests WHERE id=:cid", cid=contest_id)[0]['duration']
     db.execute(
         "UPDATE contest_users SET end_time=:end_time WHERE user_id=:uid AND contest_id=:cid",
-        uid=user_id, cid=contest_id, end_time=datetime.now(UTC) + timedelta(seconds=duration_seconds))
+        uid=user_id, cid=contest_id, end_time=datetime.now(pytz.UTC) + timedelta(seconds=duration_seconds))
     flash("Successfully reset user's time window", "success")
 
     logger.info((f"User #{user_id}'s time window has been reset from contest {contest_id} by "
