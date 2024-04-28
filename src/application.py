@@ -4,10 +4,12 @@ import requests
 import shutil
 import sys
 import zipfile
-from datetime import datetime, UTC
+from datetime import datetime, timezone
 from io import BytesIO
 import random
 import pytz
+
+UTC = timezone.utc
 
 import warnings
 warnings.filterwarnings("ignore", category=DeprecationWarning) 

@@ -47,7 +47,7 @@ if [[ $(which nano | wc -c) -eq 0 ]]; then
 fi
 
 # Create virtualenv to isolate dependencies
-python -m venv .
+python3 -m venv .
 if [[ $? != 0 ]]; then
     echo "venv creation failed. Make sure you have Python 3 and the virtualenv package installed."
     echo "**STOPPING**"
