@@ -43,7 +43,7 @@ def org_members(org_id):
     is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
     return render_template("organization/members.html", org_data=org_data[0], user_data=user_data, is_owner=is_owner)
 
-@api.route("/<org_id>/remove", methods=["POST"])
+@api.route("/<org_id>/members/remove", methods=["POST"])
 @login_required
 def remove_user(org_id):
     org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
@@ -77,7 +77,7 @@ def remove_user(org_id):
                 extra={"section": "contest"})
     return redirect("/organization/" + org_id + "/members")
 
-@api.route("/<org_id>/transfer", methods=["POST"])
+@api.route("/<org_id>/members/transfer", methods=["POST"])
 @login_required
 def transfer_org(org_id):
     org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)

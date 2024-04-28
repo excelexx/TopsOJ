@@ -80,7 +80,7 @@
             confirmDiv.style.display = "block";
             confirmDiv.querySelector(".btn")
                     .setAttribute("value", `Are you sure you want to remove ${username} from this organization?` +
-                                           "The user will have to rejoin or send a new request to come back. Click here to confirm.");
+                                           " The user will have to rejoin or send a new request to come back. Click here to confirm.");
             confirmDiv.querySelector("input[name=user_id]").setAttribute("value", userId);
             confirmDiv.querySelector("form").setAttribute("action", path + "/remove");
         });
@@ -92,7 +92,7 @@
             confirmDiv.style.display = "block";
             confirmDiv.querySelector(".btn")
                     .setAttribute("value", `Are you sure you want to transfer ownership to ${username}?` +
-                                           "This action is irreversible. Click here to confirm.");
+                                           " This action is irreversible. Click here to confirm.");
             confirmDiv.querySelector("input[name=user_id]").setAttribute("value", userId);
             confirmDiv.querySelector("form").setAttribute("action", path + "/transfer");
         });
