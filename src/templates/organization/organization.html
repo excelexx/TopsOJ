@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ data['name'] }}{% endblock %}
+{% block active %}Rankings{% endblock %}
+
+{% block main %}
+<h1>Organization - <b>{{ data['name'] }}</b></h1><hr>
+<a id="confirm" style="display: none;" class="btn btn-danger">
+    Are you sure you want to leave this organization? Click here to confirm.
+</a>
+<div class="flex">
+    <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
+        <h4><b>Owner:</b> <a href="/users/{{ owner }}/profile">{{ owner }}</a></h4>
+        <h4><b>Date Created:</b> {{ data['date_created'] }}</h4>
+        <h4><b>Member Count:</b> {{ member_count }}</h4>
+        <hr>
+        <div id="org-description"></div>
+    </div>
+    <div style="flex: 1; padding: 4px;">
+        {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+            <h3>Admin Actions</h3>
+            <a href="/admin/organizations">Back to all organizations</a> <br>
+            <a class="btn btn-outline-info" href="/organization/{{ data['id'] }}/edit" role="button" style="margin-top: 8px;">Edit</a>
+            <a class="btn btn-outline-info" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 8px;">Manage Members</a>
+            <a class="btn btn-outline-primary" href="/organization/{{ data['id'] }}/requests" role="button" style="margin-top: 8px;">View Join Requests</a>
+            <a class="btn btn-outline-info" href="/problems?category={{ data['name'] }}" role="button" style="margin-top: 8px;">View Private Problems</a>
+            <a class="btn btn-outline-info" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 8px;">View Private Contests</a>
+            {% if inside_organization %}
+                <hr>
+                <a class="btn btn-outline-danger" href="/organization/{{ data['id'] }}/leave" role="button" style="margin-top: 8px;">Leave</a>
+            {% else %}
+                <hr>
+                <a class="btn btn-outline-success" href="/organization/{{ data['id'] }}/join" role="button" style="margin-top: 8px;">Join</a>
+            {% endif %}
+            <hr>
+            <a class="btn btn-outline-danger" href="/organization/{{ data['id'] }}/delete" role="button" style="margin-top: 8px;">Delete</a>
+        {% elif owned %}
+            <h3>Owner Actions</h3>
+            <a href="/admin/organizations">Back to all organizations</a> <br>
+            <a class="btn btn-outline-info" href="/organization/{{ data['id'] }}/edit" role="button" style="margin-top: 8px;">Edit</a>
+            <a class="btn btn-outline-info" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 8px;">Manage Members</a>
+            <a class="btn btn-outline-primary" href="/organization/{{ data['id'] }}/requests" role="button" style="margin-top: 8px;">View Join Requests</a>
+            <a class="btn btn-outline-info" href="/problems?category={{ data['name'] }}" role="button" style="margin-top: 8px;">View Private Problems</a>
+            <a class="btn btn-outline-info" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 8px;">View Private Contests</a>
+        {% else %}
+            <h3>Actions</h3>
+            <a href="/organizations">Back to all organizations</a> <br>
+            <a class="btn btn-outline-info" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 8px;">View Members</a>
+            {% if session.user_id %}
+                {% if inside_organization %}
+                    <div class="btn btn-outline-danger" id="leave-btn" role="button" style="margin-top: 8px;">Leave</a>
+                {% else %}
+                    {% if data['private'] %}
+                        <a class="btn btn-outline-warning" href="/organization/{{ data['id'] }}/request" role="button" style="margin-top: 8px;">Request Membership</a>
+                    {% else %}
+                        <a class="btn btn-outline-success" href="/organization/{{ data['id'] }}/join" role="button" style="margin-top: 8px;">Join</a>
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+    fetch("/api/organizations?id="+{{ data['id'] }}).then(b => b.text()).then(b => JSON.parse(b)).then(b => {
+        if (b["status"] !== "success") {
+            conWsole.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            return;
+        }
+        document.getElementById("org-description").innerHTML = b["data"]["description_html"];
+    });
+    document.querySelector("#leave-btn").addEventListener("click", function () {
+        document.querySelector("#confirm").style.display = "block";
+        document.querySelector("#confirm").setAttribute("href", "/organization/{{ data['id'] }}/leave");
+        window.scrollTo(0, 0);
+    });
+</script>
+{% endblock %}

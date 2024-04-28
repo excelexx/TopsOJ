@@ -311,14 +311,6 @@ def contests():
 
 @api.route("/announcements")
 def announcement():
-    if app.config["USE_HOMEPAGE"] and read_file(app.config['HOMEPAGE_FILE'])[20] == '2':
-        return _announcement()
-    elif not api_logged_in():
-        return json_fail("Unauthorized", 401)
-    return _announcement()
-
-
-def _announcement():
     if "id" not in request.args:
         return json_fail("Must specify ids", 400)
     nums = [int(e) for e in request.args["id"].split(",") if e.isdigit()][:10]
@@ -327,6 +319,20 @@ def _announcement():
     for item in res:
         returns[str(item["id"])+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
         returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+    return json_success(returns)
+
+@api.route("/organizations")
+def organization():
+    if "id" not in request.args:
+        return json_fail("Must specify id", 400)
+    org_id = request.args["id"]
+    res = db.execute("SELECT * FROM organizations WHERE id=:oid", oid=org_id)
+    description_md = read_file(f"metadata/organizations/{org_id}.md")
+    description_html = read_file(f"metadata/organizations/{org_id}.html")
+    returns = {
+        "description_md": description_md,
+        "description_html": description_html
+    }
     return json_success(returns)
 
 

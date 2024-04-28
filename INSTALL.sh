@@ -83,6 +83,29 @@ CREATE TABLE 'users' (
     'team_account' boolean NOT NULL DEFAULT(0),
     'show_global_tags' boolean NOT NULL DEFAULT(1)
 );
+CREATE TABLE 'organizations' (
+    'id' integer PRIMARY KEY NOT NULL,
+    'name' varchar(256) NOT NULL,
+    'private' boolean NOT NULL DEFAULT(0),
+    'owner_id' integer NOT NULL,
+    'date_created' datetime NOT NULL DEFAULT(datetime('now')),
+    UNIQUE(name) ON CONFLICT ABORT
+);
+CREATE TABLE 'organization_members' (
+    'org_id' integer NOT NULL,
+    'user_id' integer NOT NULL,
+    'admin' boolean NOT NULL DEFAULT(0),
+    'date_joined' datetime NOT NULL DEFAULT(datetime('now')),
+    UNIQUE(org_id, user_id) ON CONFLICT ABORT
+);
+CREATE TABLE 'organization_join_requests' (
+    'id' integer PRIMARY KEY NOT NULL,
+    'org_id' integer NOT NULL,
+    'user_id' integer NOT NULL,
+    'date_sent' datetime NOT NULL DEFAULT(datetime('now')),
+    'accepted' boolean NOT NULL DEFAULT(0),
+    'message' varchar(1005) NOT NULL,
+);
 CREATE TABLE 'user_perms' (
     'user_id' integer NOT NULL,
     'perm_id' integer NOT NULL,
@@ -117,7 +140,9 @@ CREATE TABLE 'problems' (
     'flag_hint' varchar(256) NOT NULL DEFAULT(''),
     'instanced' boolean NOT NULL DEFAULT(0),
     'contest_problem' boolean NOT NULL DEFAULT(0),
-    'contest_problem_num' integer NOT NULL DEFAULT(0)
+    'contest_problem_num' integer NOT NULL DEFAULT(0),
+    'private_org' integer NOT NULL DEFAULT(0),
+    'private' boolean NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'problem_solved' (
     'user_id' integer NOT NULL,

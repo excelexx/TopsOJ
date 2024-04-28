@@ -1,12 +1,12 @@
 {% extends "layout.html" %}
 
-{% block title %}Nonexistent contest{% endblock %}
+{% block title %}Nonexistent Contest{% endblock %}
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-<h1>Nonexistent contest</h1>
+<h1>Nonexistent Contest</h1>
 <div>
-    The contest with id {{ request.path.split('/')[2] }} does not exist.
+    The contest with id <code>{{ request.path.split('/')[2] }}</code> does not exist.
 </div>
 <a href="/">Back to home</a>
 {% endblock %}

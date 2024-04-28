@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}Request to Join{% endblock %}
+{% block active %}Rankings{% endblock %}
+
+{% block main %}
+<h1>Request to Join "{{ org_data['name'] }}"</h1>
+<div class="card" style="margin-top: 10px;">
+    <b>Enter your reason for joining/requesting (max 1000):</b>
+    <form id="req-form" method="POST">
+        <textarea class="form-control" rows="5" required style="margin-top: 10px;" id="request-message" name="request-message"></textarea><br>
+        <p><b id="char-count">1000</b> characters remaining.</p>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    </form>
+    <button class="btn btn-lg btn-success" id="submit">Submit</button>
+</div>
+<script>
+    const textarea = document.getElementById('request-message');
+    const charCount = document.getElementById('char-count');
+    const submitButton = document.getElementById('submit');
+    textarea.addEventListener('input', function(event) {
+        const currentLength = textarea.value.length;
+        charCount.textContent = currentLength;
+        const maxCharLimit = 1000;
+        const remainingChars = maxCharLimit - currentLength;
+        charCount.textContent = remainingChars;
+        if (remainingChars < 0) {
+            charCount.style.color = 'red';
+        } else {
+            charCount.style.color = '';
+        }
+    });
+    submitButton.addEventListener('click', function(event) {
+        const currentLength = textarea.value.length;
+        const maxCharLimit = 1000;
+        if (currentLength > maxCharLimit) {
+            alert('Your message exceeds the maximum character limit of 1000.');
+            event.preventDefault();
+        } else {
+            document.getElementById('req-form').submit();
+        }
+    });
+</script>
+{% endblock %}

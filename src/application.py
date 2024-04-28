@@ -31,6 +31,8 @@ from datetime import datetime, timedelta
 
 #from fuzzywuzzy import fuzz
 
+UTC = timezone.utc
+
 app = Flask(__name__)
 
 try:
@@ -79,10 +81,12 @@ from views.api import api as view_api  # noqa
 from views.contest import api as view_contest  # noqa
 from views.problem import api as view_problem  # noqa
 from views.admin import api as view_admin  # noqa
+from views.organization import api as view_organization  # noqa
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
 app.register_blueprint(view_problem, url_prefix="/problem")
 app.register_blueprint(view_admin, url_prefix="/admin")
+app.register_blueprint(view_organization, url_prefix="/organization")
 
 # Validate settings
 if not app.config['TESTING']:
@@ -1004,7 +1008,12 @@ def problems():
     selected_tags = set()
     for row in solved_data:
         solved.add(row["problem_id"])
-
+    
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set()
+    for row in org_data:
+        organizations.add(row["org_id"])
+    
     # create query
     query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
     count_query = "SELECT COUNT(*) AS cnt FROM problems p"
@@ -1035,10 +1044,17 @@ def problems():
     if clienthidesolves is not None and clienthidesolves:
         modifier += " AND p.id NOT IN (?)"
         args.append(list(solved))
+    
+    modifier += " AND (p.private=0"
+    if organizations:
+        modifier += " OR p.private_org IN (?))"
+        args.append(list(organizations))
+    else:
+        modifier += ")"
 
     query += modifier+')'
     count_query += modifier+')'
-    query += " GROUP BY p.id "
+    query += " GROUP BY p.id"
     if order_type:
         reverse = order_type[0] == '-'
         if reverse:
@@ -1185,7 +1201,6 @@ def create_problem():
     flash('Problem successfully created', 'success')
     return redirect("/problem/" + problem_id)
 
-
 @app.route('/problems/draft')
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def draft_problems():
@@ -1325,6 +1340,54 @@ def rankings():
                          """)
         
     return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'] if session.get("username") else None, points_last_week=points_last_week)
+
+@app.route("/organizations")
+def organizations():
+    query = """
+    SELECT o.*, u.username AS owner_username, COUNT(DISTINCT om.user_id) AS users
+    FROM organizations AS o
+    JOIN users AS u ON o.owner_id = u.id
+    LEFT JOIN organization_members AS om ON o.id = om.org_id
+    GROUP BY o.name
+    ORDER BY o.name ASC
+    """
+    data = db.execute(query)
+    owned_organizations_data = db.execute("SELECT id FROM organizations WHERE owner_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    owned = set()
+    for org in owned_organizations_data:
+        owned.add(org["id"])
+    return render_template("organization/organizations.html", data=data, owned=owned)
+
+@app.route("/organizations/create", methods=["GET", "POST"])
+@admin_required
+def create_organization():
+    if request.method == "GET":
+        return render_template("organization/createorganization.html")
+
+    name = request.form.get("name")
+    owner_id = request.form.get("owner")
+    description_md = request.form.get("description_md").replace('\r', '')
+    description_html = request.form.get("description_html").replace('\r', '')
+    private = request.form.get("private_org")
+    
+    if not name or not owner_id or not description_md:
+        flash('You have not entered all required fields.', 'danger')
+        return render_template("organization/createorganization.html"), 400
+    
+    private = bool(private)
+
+    db.execute("INSERT INTO organizations (name, owner_id, private) VALUES (:name, :owner_id, :private)", name=name, owner_id=owner_id, private=private)
+    org_id = db.execute("SELECT id FROM organizations WHERE name=:name", name=name)[0]["id"]
+    db.execute("INSERT INTO organization_members (org_id, user_id, admin) VALUES (:org_id, :owner_id, 1)", org_id=org_id, owner_id=owner_id)
+    
+    write_file('metadata/organizations/' + str(org_id) + '.md', description_md)
+    write_file('metadata/organizations/' + str(org_id) + '.html', description_html)
+
+    logger.info((f"User #{session['user_id']} ({session['username']}) created "
+                 f"organization {org_id}"), extra={"section": "organization"})
+
+    flash('Organization successfully created', 'success')
+    return redirect("/organizations")
 
 @app.route("/team")
 def team():

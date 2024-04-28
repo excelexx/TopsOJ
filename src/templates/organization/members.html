@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}Members - {{ org_data['name'] }}{% endblock %}
+{% block active %}Rankings{% endblock %}
+
+{% block main %}
+<table class="table table-hover table-full-width">
+    <thead class="table-dark">
+        <tr>
+            <th scope="col" style="width: 13%;">Rank</th>
+            <th scope="col" style="width: 40%;">Username</th>
+            <th scope="col" style="width: 19%;">Points</th>
+            <th scope="col" style="width: 19%;">Contests Participated</th>
+            <th scope="col" style="width: 19%;">Problems Solved</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i in range(user_data | length) %}
+            {% if not user_data[i]["banned"] %}
+                <tr {% if user_data[i]["username"] == client_username %}data-toggle="tooltip" title="This is you!"{% endif %}>
+                    <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>
+                        {{ i+1 }}
+                        {% if user_data[i]["image"] %}
+                            <img src="{{ user_data[i]["image"] }}"
+                            class="icon growable"
+                            style="width: 24px; margin-left: 10px;"
+                            title="{{ user_data[i]["title"] }}"
+                            data-toggle="tooltip">
+                        {% endif %}
+                    </td>
+                    <td class="username{% if user_data[i]["username"] == client_username %} client-username{% endif %}"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
+                    <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["total_points"] }}</td>
+                    <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["contests_completed"] }}</td>
+                    <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["problems_solved"] }}</td>
+                </tr>
+            {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

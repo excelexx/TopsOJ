@@ -65,7 +65,6 @@ def admin_submissions():
     return render_template("admin/submissions.html",
                            data=submissions, length=-(-length // 50))
 
-
 @api.route("/users")
 @admin_required
 def admin_users():
@@ -335,14 +334,12 @@ def delete_announcement():
 @api.route("/editannouncement/<aid>", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def editannouncement(aid):
-    data = db.execute("SELECT * FROM announcements WHERE id=:aid", aid=aid)
+    data = db.execute("SELECT name FROM announcements WHERE id=:aid", aid=aid)
 
     # Ensure announcement exists
     if len(data) == 0:
         flash('That announcement does not exist', 'danger')
         return redirect("/")
-
-    data[0]["description"] = read_file('metadata/announcements/' + aid + '.md')
 
     if request.method == "GET":
         return render_template('admin/editannouncement.html', data=data[0])

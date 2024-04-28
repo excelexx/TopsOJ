@@ -115,7 +115,6 @@
         idList.push({{ announcement['id'] }})
     {% endfor %}
     fetch("/api/announcements?id="+idList).then(b => b.text()).then(b => JSON.parse(b)).then(b => {
-        console.log(b);
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;

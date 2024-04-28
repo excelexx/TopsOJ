@@ -79,6 +79,22 @@
     margin: 3px;
 }
 
+.client-username {
+    background-color: #ffffb6!important;
+}
+
+.dark .client-username {
+    background-color: #424200!important;
+}
+
+.accepted-request {
+    background-color: #9dffb7!important;
+}
+
+.dark .accepted-request {
+    background-color: #103500!important;
+}
+
 /****************** PROBLEM PAGE LAYOUT **********************/
 .flag-submit {
     width: 90%;
