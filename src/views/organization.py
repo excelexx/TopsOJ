@@ -99,8 +99,10 @@ def transfer_org(org_id):
     if new_owner_id == current_owner_id:
         flash("The user you are trying to transfer ownership to is already the owner.", "danger")
         return redirect("/organization/" + org_id + "/members")
+
     new_owner_username = db.execute("SELECT username FROM users WHERE id=:uid", uid=new_owner_id)[0]['username']
     current_owner_username = db.execute("SELECT username FROM users WHERE id=:uid", uid=current_owner_id)[0]['username']
+
     db.execute("UPDATE organizations SET owner_id=? WHERE id=?", new_owner_id, org_id)
     db.execute("UPDATE organization_members SET admin=1 WHERE org_id=? AND user_id=?", org_id, new_owner_id)
     db.execute("UPDATE organization_members SET admin=0 WHERE org_id=? AND user_id=?", org_id, current_owner_id)
