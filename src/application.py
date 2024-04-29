@@ -1213,7 +1213,8 @@ def profile(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
-    return render_template("profile/profile.html", user_data=user_info[0])
+    organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
+    return render_template("profile/profile.html", user_data=user_info[0], organizations=organizations)
 
 @app.route("/users/<username>/profile/userinfo")
 def userinfo(username):
@@ -1222,44 +1223,47 @@ def userinfo(username):
         return render_template("error/404.html"), 404
     uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]["id"]
     submissions = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid"), uid=uid)[0]["cnt"]
-    rank_by_points = db.execute(("SELECT total_points, (SELECT COUNT(DISTINCT total_points) + 1 "
-                                "FROM users AS u2 WHERE u2.total_points > u1.total_points) AS " "rank_by_points FROM users AS u1 WHERE username=:username AND banned=0 "),
-                                username=username)[0]["rank_by_points"]
-    rank_by_solved = db.execute(("SELECT problems_solved, (SELECT COUNT(DISTINCT problems_solved) + 1 "
-                                "FROM users AS u2 WHERE u2.problems_solved > u1.problems_solved) AS " "rank_by_solved FROM users AS u1 WHERE username=:username AND banned=0 "),
-                                username=username)[0]["rank_by_solved"]
+
+    better_points_users = db.execute("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE total_points > (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
+    worse_points_users = db.execute("SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE total_points < (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
+    total_points = better_points_users + worse_points_users
+    write_file("test.txt", str(better_points_users)+" "+str(worse_points_users)+" "+str(total_points))
+
+    better_solves_users = db.execute("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE problems_solved > (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
+    worse_solves_users = db.execute("SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE problems_solved < (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
+    total_solves = better_solves_users + worse_solves_users
+    
     total_problems = db.execute("SELECT COUNT(*) AS cnt FROM problems")[0]["cnt"]
     percentage_solved = round(user_info[0]['problems_solved'] / total_problems * 100, 2)
-
-    total_users = db.execute("SELECT COUNT(*) AS cnt FROM users WHERE banned=0")[0]["cnt"]
-    percentage_by_points = round((total_users - rank_by_points + 1) / total_users * 100, 2)
-    percentage_by_solved = round((total_users - rank_by_solved + 1) / total_users * 100, 2)
+    percentage_by_points = round((total_points - better_points_users + 1) / total_points * 100, 2)
+    percentage_by_solved = round((total_solves - better_solves_users + 1) / total_solves * 100, 2)
 
     points_gradient, solved_gradient = "", ""
-    if rank_by_points == 1:
+    if better_points_users == 1:
         points_gradient = "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_points == 2:
+    elif better_points_users == 2:
         points_gradient = "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_points == 3:
+    elif better_points_users == 3:
         points_gradient = "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_points == 4:
+    elif better_points_users == 4:
         points_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_points == 5:
+    elif better_points_users == 5:
         points_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
 
-
-    if rank_by_solved == 1:
+    if better_solves_users == 1:
         solved_gradient = "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_solved == 2:
+    elif better_solves_users == 2:
         solved_gradient = "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_solved == 3:
+    elif better_solves_users == 3:
         solved_gradient = "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_solved == 4:
+    elif better_solves_users == 4:
         solved_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
-    elif rank_by_solved == 5:
+    elif better_solves_users == 5:
         solved_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+
+    organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
     
-    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=rank_by_points, rank_by_solved=rank_by_solved, points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved, percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved)
+    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=better_points_users, rank_by_solved=better_solves_users, points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved, percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved, organizations=organizations)
 
 @app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
 @login_required

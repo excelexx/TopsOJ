@@ -50,7 +50,7 @@
             {% for row in data %}
                 <tr {% if row['id'] in owned %}data-toggle="tooltip" title="You own this organization."{% endif %}>
                     <td {% if row['id'] in owned %}class="client-username"{% endif %}><a href="/organization/{{ row["id"] }}">{{ row["name"] }}</a></td>
-                    <td {% if row['id'] in owned %}class="client-username"{% endif %}>{{ row["owner_username"] }}</td>
+                    <td {% if row['id'] in owned %}class="client-username"{% endif %}><a href="/users/{{ row['owner_username'] }}/profile">{{ row["owner_username"] }}</a></td>
                     <td {% if row['id'] in owned %}class="client-username"{% endif %}><a href="/organization/{{ row["id"] }}/members">{{ row["users"] }}</a></td>
                     <td {% if row['id'] in owned %}class="client-username"{% endif %}>{{ 'Yes' if row["private"]  else 'No' }}</td>
                 </tr>

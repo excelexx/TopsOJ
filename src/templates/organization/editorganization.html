@@ -10,7 +10,7 @@
 {% block main %}
 <h1>Edit Organization</h1> <br>
 <form autocomplete="off" method="post">
-    {% if not is_owner %}
+    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
         <p>Editing the name will change <b>all</b> problem categories related to this organization. It is recommended to not change the name frequently as it may cause confusion to users.</p>
         <div class="form-floating">
             <input autofocus

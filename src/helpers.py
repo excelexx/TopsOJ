@@ -293,7 +293,23 @@ def contest_exists(contest_id):
     """
     Checks if the contest with contest_id exists
     """
-    return len(db.execute("SELECT * FROM contests WHERE id=:id", id=contest_id)) == 1
+    return len(db.execute("SELECT id FROM contests WHERE id=:id", id=contest_id)) == 1
+
+def org_exists(org_id):
+    from application import db
+    """
+    Checks if the organization with org_id exists
+    """
+    return len(db.execute("SELECT id FROM organizations WHERE id=:id", id=org_id)) == 1
+
+def has_org_perms(org_id):
+    from application import db
+    """
+    Checks if the current user has admin perms in an organization (owner or admin)
+    """
+    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+    return is_owner or check_perm(["ADMIN", "SUPERADMIN"])
+    
 
 
 def login_chk(rows):

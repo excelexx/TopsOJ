@@ -4,6 +4,7 @@
 {% block active %}Rankings{% endblock %}
 
 {% block main %}
+<h1>Members of "{{ org_data['name'] }}"</h1>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) or is_owner %}
     <div id="confirm" class="hidden">
         <form method="post" style="margin-bottom: 1rem;">

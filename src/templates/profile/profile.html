@@ -53,6 +53,13 @@
         💯 <span title="The amount of problems {{ user_data["username"] }} has solved.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
         <br>
     </details>
+    {% if organizations %}
+        <br>
+        <b>Organizations: </b>
+        {% for org in organizations %}
+            <a href="/organization/{{ org["id"] }}" class="badge bg-primary rounded-pill growable" style="cursor: pointer; padding: 6px; margin-left: 5px;">{{ org["name"] }}</a>
+        {% endfor %}
+    {% endif %}
     <hr>
     <div id="user-written"></div>
 </div>

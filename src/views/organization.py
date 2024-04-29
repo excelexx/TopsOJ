@@ -12,10 +12,10 @@ logger = logging.getLogger("TOPSOJ")
 
 @api.route("/<org_id>")
 def organization(org_id):
-    data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    if len(data) == 0:
+    if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
     
+    data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
     owner = db.execute("SELECT username FROM users WHERE id=:oid", oid = data[0]["owner_id"])[0]["username"]
     member_count = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM organization_members WHERE org_id=:oid", oid = org_id)[0]["cnt"]
     inside_organization = False
@@ -33,10 +33,10 @@ def organization(org_id):
 
 @api.route("/<org_id>/members")
 def org_members(org_id):
-    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    if len(org_data) == 0:
+    if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
 
+    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
     user_data = db.execute("SELECT users.* FROM users INNER JOIN organization_members ON users.id=organization_members.user_id WHERE organization_members.org_id=? ORDER BY total_points DESC", org_id)
     is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
     return render_template("organization/members.html", org_data=org_data[0], user_data=user_data, is_owner=is_owner)
@@ -44,15 +44,13 @@ def org_members(org_id):
 @api.route("/<org_id>/members/remove", methods=["POST"])
 @login_required
 def remove_user(org_id):
-    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    if len(org_data) == 0:
+    if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
 
-    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
-    can_remove = is_owner or check_perm(["ADMIN", "SUPERADMIN"])
-    if not can_remove:
+    if not has_org_perms(org_id):
         return redirect("/")
 
+    org_data = db.execute("SELECT name, id FROM organizations WHERE id=:oid", oid = org_id)
     user_id = request.form.get("user_id")
     if not user_id:
         flash("No user ID specified, please try again.", "danger")
@@ -76,14 +74,11 @@ def remove_user(org_id):
 
 @api.route("/<org_id>/members/transfer", methods=["POST"])
 @login_required
-def transfer_org(org_id):
-    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    if len(org_data) == 0:
+def transfer_ownership(org_id):
+    if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
 
-    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
-    can_transfer = is_owner or check_perm(["ADMIN", "SUPERADMIN"])
-    if not can_transfer:
+    if not has_org_perms(org_id):
         return redirect("/")
 
     new_owner_id = request.form.get("user_id")
@@ -94,6 +89,8 @@ def transfer_org(org_id):
     if not db.execute("SELECT * FROM organization_members WHERE org_id=? AND user_id=?", org_id, new_owner_id):
         flash("User is not in this organization.", "danger")
         return redirect("/organization/" + org_id + "/members")
+
+    org_data = db.execute("SELECT name, id FROM organizations WHERE id=:oid", oid = org_id)
     
     current_owner_id = db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
     if new_owner_id == current_owner_id:
@@ -113,12 +110,25 @@ def transfer_org(org_id):
                 extra={"section": "contest"})
     return redirect("/organization/" + org_id + "/members")
 
+@api.route("/<org_id>/dashboard")
+@login_required
+def org_dashboard(org_id):
+    if not org_exists(org_id):
+        return render_template("organization/org_noexist.html"), 404
+
+    if not has_org_perms(org_id):
+        return redirect("/")
+
+    data = db.execute("SELECT * FROM organizations WHERE id=?", org_id)
+    return render_template("organization/dashboard.html", data=data[0])
+
+
 @api.route("/<org_id>/join")
 @login_required
 def join_org(org_id):
-    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    if len(org_data) == 0:
+    if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
+    org_data = db.execute("SELECT private, name FROM organizations WHERE id=:oid", oid = org_id)
     if org_data[0]['private'] and not check_perm(["ADMIN", "SUPERADMIN"]):
         flash("You can not join a private organization unless you request to join.", "danger")
         return redirect("/organization/" + org_id)
@@ -131,9 +141,9 @@ def join_org(org_id):
 @api.route("/<org_id>/request", methods=["GET", "POST"])
 @login_required
 def request_join(org_id):
-    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    if len(org_data) == 0:
+    if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
+    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
     if not org_data[0]['private']:
         return redirect("/organization/" + org_id + "/join")
     if check_perm(["ADMIN", "SUPERADMIN"]):
@@ -163,11 +173,12 @@ def request_join(org_id):
 @api.route("/<org_id>/requests")
 @login_required
 def view_org_requests(org_id):
-    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
-    can_view = is_owner or check_perm(["ADMIN", "SUPERADMIN"])
+    if not org_exists(org_id):
+        return render_template("organization/org_noexist.html"), 404
 
-    if not can_view:
+    if not has_org_perms(org_id):
         return redirect("/")
+
     org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
     if len(org_data) == 0:
         return render_template("organization/org_noexist.html"), 404
@@ -180,15 +191,13 @@ def view_org_requests(org_id):
 @api.route("/<org_id>/acceptrequest/<req_id>")
 @login_required
 def acceptrequest(org_id, req_id):
-    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    if len(org_data) == 0:
+    if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
 
-    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
-    can_accept = is_owner or check_perm(["ADMIN", "SUPERADMIN"])
-    if not can_accept:
+    if not has_org_perms(org_id):
         return redirect("/")
 
+    org_name = db.execute("SELECT name FROM organizations WHERE id=:oid", oid = org_id)[0]['name']
     req_data = db.execute("SELECT * FROM organization_join_requests WHERE id=:rid", rid = req_id)
     if len(req_data) == 0:
         flash("That request does not exist.", "danger")
@@ -197,17 +206,17 @@ def acceptrequest(org_id, req_id):
     db.execute("INSERT INTO organization_members (org_id, user_id) VALUES (?, ?)", org_id, req_data[0]["user_id"])
     db.execute("UPDATE organization_join_requests SET accepted=1 WHERE id=:rid", rid = req_id)
     
-    flash(f'Successfully accepted the request to join the organization \"{org_data[0]['name']}\".', 'success')
+    flash(f'Successfully accepted the request to join the organization \"{org_name}\"', 'success')
     return redirect("/organization/" + org_id + "/members")
 
 @api.route("/<org_id>/leave")
 @login_required
 def leave_org(org_id):
-    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
+    if not org_exists(org_id):
+        return render_template("organization/org_noexist.html"), 404
+    org_name = db.execute("SELECT name FROM organizations WHERE id=:oid", oid = org_id)[0]['name']
     is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
     in_org = db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"])
-    if len(org_data) == 0:
-        return render_template("organization/org_noexist.html"), 404
     if not in_org:
         flash("You are not in this organization.", "danger")
         return redirect("/organization/" + org_id)
@@ -215,7 +224,7 @@ def leave_org(org_id):
         flash("You can not leave an organization you own. Ask an admin to transfer ownership or delete this organization.", "danger")
         return redirect("/organization/" + org_id)
     db.execute("DELETE FROM organization_members WHERE org_id=? AND user_id=?", org_id, session["user_id"])
-    flash(f'You have left the organization \"{org_data[0]['name']}\".', 'success')
+    flash(f'You have left the organization \"{org_name}\".', 'success')
     logger.info((f"User #{session['user_id']} ({session['username']}) left "
                  f"organization {org_id}"), extra={"section": "organization"})
     return redirect("/organization/" + org_id)
@@ -223,21 +232,20 @@ def leave_org(org_id):
 @api.route("/<org_id>/edit", methods=["GET", "POST"])
 @login_required
 def editorganization(org_id):
-    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
-    can_edit = is_owner or check_perm(["ADMIN", "SUPERADMIN"])
+    if not org_exists(org_id):
+        flash('That organization does not exist', 'danger')
+        return redirect("/organization/organizations")
 
-    if not can_edit:
+    if not has_org_perms(org_id):
         return redirect("/")
 
     data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid=org_id)
-    if len(data) == 0:
-        flash('That organization does not exist', 'danger')
-        return redirect("/organization/organizations")
-        
+    is_owner = session["user_id"] == data[0]["owner_id"] if session.get("user_id") else False
+
     if request.method == "GET":
         return render_template("organization/editorganization.html", data=data[0], is_owner=is_owner)
     
-    new_name = data[0]["name"] if is_owner else request.form.get("name")
+    new_name = data[0]["name"] if is_owner and not check_perm(["ADMIN", "SUPERADMIN"]) else request.form.get("name")
     new_description_md = request.form.get("description_md").replace('\r', '')
     new_description_html = request.form.get("description_html").replace('\r', '')
 
@@ -262,17 +270,20 @@ def editorganization(org_id):
 @api.route("/<org_id>/delete", methods=["GET", "POST"])
 @admin_required
 def delete_org(org_id):
-    data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid=org_id)
-    
-    if len(data) == 0:
-        return render_template("organization/org_noexist.html")
+    if not org_exists(org_id):
+        return render_template("organization/org_noexist.html"), 404
+    name = db.execute("SELECT name FROM organizations WHERE id=:oid", oid=org_id)[0]['name']
         
     if request.method == "GET":
-        return render_template("organization/delete_confirm.html", data=data[0]['name'])
+        return render_template("organization/delete_confirm.html", data=name)
+
+    if not has_org_perms(org_id):
+        return redirect("/")
     
     db.execute("BEGIN")
     db.execute("DELETE FROM organizations WHERE id=:oid", oid=org_id)
     db.execute("DELETE FROM organization_members WHERE org_id=:oid", oid=org_id)
+    db.execute("DELETE FROM organization_join_requests WHERE org_id=:oid", oid=org_id)
     db.execute("COMMIT")
     
     os.remove('metadata/organizations/' + org_id + '.md')
