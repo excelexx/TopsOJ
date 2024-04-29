@@ -91,7 +91,7 @@ def transfer_org(org_id):
         flash("No user ID specified, please try again.", "danger")
         return redirect("/organization/" + org_id + "/members")
     
-    if not db.execute("SELECT * FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id):
+    if not db.execute("SELECT * FROM organization_members WHERE org_id=? AND user_id=?", org_id, new_owner_id):
         flash("User is not in this organization.", "danger")
         return redirect("/organization/" + org_id + "/members")
     
@@ -99,13 +99,13 @@ def transfer_org(org_id):
     if new_owner_id == current_owner_id:
         flash("The user you are trying to transfer ownership to is already the owner.", "danger")
         return redirect("/organization/" + org_id + "/members")
-    new_owner_username = db.execute("SELECT username FROM users WHERE id=:uid", uid=new_owner_id)[0]
-    current_owner_username = db.execute("SELECT username FROM users WHERE id=:uid", uid=current_owner_id)[0]
-    db.execute("UPDATE organizations SET owner_id=:new_owner_id WHERE id=:oid", new_owner_id, org_id)
+    new_owner_username = db.execute("SELECT username FROM users WHERE id=:uid", uid=new_owner_id)[0]['username']
+    current_owner_username = db.execute("SELECT username FROM users WHERE id=:uid", uid=current_owner_id)[0]['username']
+    db.execute("UPDATE organizations SET owner_id=? WHERE id=?", new_owner_id, org_id)
     db.execute("UPDATE organization_members SET admin=1 WHERE org_id=? AND user_id=?", org_id, new_owner_id)
     db.execute("UPDATE organization_members SET admin=0 WHERE org_id=? AND user_id=?", org_id, current_owner_id)
 
-    flash(f"Organization ownership successfully transferred to {new_owner_data['username']} ({new_owner_id}).", "success")
+    flash(f"Organization ownership successfully transferred to {new_owner_username} ({new_owner_id}).", "success")
     logger.info((f"Ownership of organization {org_data[0]['name']} ({org_data[0]['id']}) transferred from user #{current_owner_id} ({current_owner_username}) to user #{new_owner_id} ({new_owner_username}) by "
                  f"user #{session['user_id']} ({session['username']})"),
                 extra={"section": "contest"})
