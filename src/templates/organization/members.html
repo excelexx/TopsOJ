@@ -45,8 +45,8 @@
                     <td>{{ user_data[i]["contests_completed"] }}</td>
                     <td>{{ user_data[i]["problems_solved"] }}</td>
                     {% if check_perm(["ADMIN", "SUPERADMIN"]) or is_owner %}
-                        <td data-id="{{ user_data[i]['user_id'] }}" data-username="{{ user_data[i]['username'] }}">
-                            <a href="#">
+                        <td>
+                            <a href="#" data-id="{{ user_data[i]['id'] }}" data-username="{{ user_data[i]['username'] }}">
                                 <img src="/assets/images/remove.png"
                                      onerror="this.src='/assets/images/restrict.png'"
                                      class="icon remove-user"
@@ -54,7 +54,7 @@
                                      alt="Remove user"
                                      title="Remove user">
                             </a>
-                            <a href="#">
+                            <a href="#" data-id="{{ user_data[i]['id'] }}" data-username="{{ user_data[i]['username'] }}">
                                 <img src="/assets/images/transfer.png"
                                      class="icon transfer-ownership"
                                      data-toggle="tooltip"
@@ -75,8 +75,8 @@
     const confirmDiv = document.getElementById("confirm");
     for (let node of document.getElementsByClassName("remove-user")) {
         node.parentElement.addEventListener("click", function() {
-            var username = this.parentElement.getAttribute("data-username");
-            var userId = this.parentElement.getAttribute("data-id");
+            var username = this.getAttribute("data-username");
+            var userId = this.getAttribute("data-id");
             confirmDiv.style.display = "block";
             confirmDiv.querySelector(".btn")
                     .setAttribute("value", `Are you sure you want to remove ${username} from this organization?` +
@@ -87,8 +87,8 @@
     }
     for (let node of document.getElementsByClassName("transfer-ownership")) {
         node.parentElement.addEventListener("click", function() {
-            var username = this.parentElement.getAttribute("data-username");
-            var userId = this.parentElement.getAttribute("data-id");
+            var username = this.getAttribute("data-username");
+            var userId = this.getAttribute("data-id");
             confirmDiv.style.display = "block";
             confirmDiv.querySelector(".btn")
                     .setAttribute("value", `Are you sure you want to transfer ownership to ${username}?` +
