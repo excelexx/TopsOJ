@@ -267,7 +267,83 @@ def editorganization(org_id):
     flash('Organization successfully edited', 'success')
     return redirect("/organization/" + org_id)
 
+@api.route("/<org_id>/createproblem", methods=["GET", "POST"])
+@login_required
+def createproblem(org_id):
+    if not org_exists(org_id):
+        return render_template("organization/org_noexist.html"), 404
 
+    if not has_org_perms(org_id):
+        return redirect("/")
+
+    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
+    if request.method == "GET":
+        return render_template("organization/createproblem.html", org_data=org_data[0])
+    
+    problem_id = request.form.get("id")
+    name = request.form.get("name")
+    category = org_data['name']
+    description_md = request.form.get("description_md").replace('\r', '')
+    description_html = request.form.get("description_html").replace('\r', '')
+    hints_md = request.form.get("hints_md").replace('\r', '')
+    hints_html = request.form.get("hints_html").replace('\r', '')
+    point_value = request.form.get("point_value")
+    ans = request.form.get("answer")
+    taglist = request.form.getlist("taglist[]")
+    taglist = json.loads(taglist[0]) if taglist else []
+
+    if (not problem_id or not name or not description_md or not point_value
+            or not category or not ans):
+        flash('You have not entered all required fields', 'danger')
+        return render_template("problem/create.html"), 400
+
+    # Check if problem ID is valid
+    if not verify_text(problem_id):
+        flash('Invalid problem ID', 'danger')
+        return render_template("problem/create.html"), 400
+
+    # Check if flag is valid
+    if not verify_flag(ans):
+        flash('Invalid flag', 'danger')
+        return render_template("problem/create.html"), 400
+
+    description_md = description_md.replace('\r', '')
+    if not hints_md:
+        hints_md = ""
+
+    problem_info = db.execute("SELECT id FROM problems WHERE id=:problem_id OR name=:name",
+                              problem_id=problem_id, name=name)
+    if len(problem_info) != 0:
+        flash('A problem with this name or ID already exists', 'danger')
+        return render_template("organization/createproblem.html"), 400
+
+    db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
+                "flag_hint, instanced, private, private_org) VALUES (:id, :name, :point_value, :category, "
+                ":flag, :draft, :fhint, :inst)"),
+               id=problem_id, name=name, point_value=point_value, category=category,
+               flag=ans, draft=False, fhint="", inst=False, private=True, private_org=org_id)
+
+    # Add to tags table
+    tags_raw = db.execute("SELECT name FROM tags")
+    curr_tags = [] if not tags_raw else set([val['name'] for val in tags_raw])
+    for tag in taglist:
+        if tag not in curr_tags:
+            db.execute("INSERT INTO tags (name) VALUES (:name)", name=tag)
+        tid = db.execute("SELECT id FROM tags WHERE name=:name", name=tag)[0]['id']
+        db.execute(("INSERT INTO problem_tags (tag_id, problem_id) "
+                    "VALUES (:tid, :pid)"), tid=tid, pid=problem_id)
+
+    os.makedirs('metadata/problems/' + problem_id)
+    write_file('metadata/problems/' + problem_id + '/description.md', description_md)
+    write_file('metadata/problems/' + problem_id + '/description.html', description_html)
+    write_file('metadata/problems/' + problem_id + '/hints.md', hints_md)
+    write_file('metadata/problems/' + problem_id + '/hints.html', hints_html)
+    open('metadata/problems/' + problem_id + '/editorial.md', 'w').close()
+
+    flash('Problem successfully created', 'success')
+    logger.info((f"User #{session['user_id']} ({session['username']}) created "
+                 f"a private problem (id: {problem_id}, title: {name}) problem in organization {org_data['name']} ({org_id})"), extra={"section": "organization"})
+    return redirect("/problem/" + problem_id)
 
 @api.route("/<org_id>/delete", methods=["GET", "POST"])
 @admin_required

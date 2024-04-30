@@ -44,6 +44,7 @@
     <input type="hidden" id="md_inp_hint" name="hints_md">
     <input type="hidden" id="html_inp_hint" name="hints_html">
 
+    <span>Refer <a href="https://artofproblemsolving.com/wiki/index.php/AoPS_Wiki:Competition_ratings" target="_blank">here</a> for point value scales</span>
     <div class="form-floating">
         <input class="form-control mb-3"
                type="number"
@@ -79,6 +80,7 @@
         <input type="checkbox" id="draft" name="draft">
         <label for="draft">Draft?</label>
     </div>
+
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>

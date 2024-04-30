@@ -24,6 +24,14 @@ def problem(problem_id):
     # Ensure problem exists
     if len(data) != 1 or (data[0]["draft"] == 1 and not check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])):
         return render_template("problem/problem_noexist.html"), 404
+    
+    # Ensure user has perms to view the problem (if private)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set()
+    for row in org_data:
+        organizations.add(row["org_id"])
+    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/problems")
 
     data[0]["editorial"] = read_file(f"metadata/problems/{problem_id}/editorial.md")
     data[0]["solved"] = len(
@@ -109,6 +117,14 @@ def publish_problem(problem_id):
     if len(data) != 1:
         return render_template("problem/problem_noexist.html"), 404
 
+    # Ensure user has perms to view the problem (if private)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set()
+    for row in org_data:
+        organizations.add(row["org_id"])
+    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/problems")
+
     db.execute("UPDATE problems SET draft=0 WHERE id=:problem_id", problem_id=problem_id)
 
     logger.info(f"User #{session['user_id']} ({session['username']}) published {problem_id}",  # noqa
@@ -130,11 +146,19 @@ def problem_editorial(problem_id):
     if data[0]["draft"] == 1 and session["admin"] != 1:
         return render_template("problem/problem_noexist.html"), 404
 
+    # Ensure user has perms to view the problem (if private)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set()
+    for row in org_data:
+        organizations.add(row["org_id"])
+    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/problems")
+
     return render_template('problem/problemeditorial.html', data=data[0])
 
 
 @api.route('<problem_id>/edit', methods=["GET", "POST"])
-@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def editproblem(problem_id):
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
@@ -149,6 +173,14 @@ def editproblem(problem_id):
     # Ensure problem exists
     if len(data) == 0:
         return render_template("problem/problem_noexist.html"), 404
+
+    # Ensure user has perms to view the problem (if private)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set()
+    for row in org_data:
+        organizations.add(row["org_id"])
+    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/problems")
 
     if request.method == "GET":
         return render_template('problem/edit_problem.html', data=data[0], tags=sorted(tag_names))
@@ -254,6 +286,14 @@ def problem_editeditorial(problem_id):
     if len(data) == 0:
         return render_template("problem/problem_noexist.html"), 404
 
+    # Ensure user has perms to view the problem (if private)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set()
+    for row in org_data:
+        organizations.add(row["org_id"])
+    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/problems")
+
     if request.method == "GET":
         return render_template('problem/edit_editorial.html', data=data[0])
 
@@ -287,6 +327,14 @@ def delete_problem(problem_id):
     if len(data) == 0:
         return render_template("problem/problem_noexist.html"), 404
 
+    # Ensure user has perms to view the problem (if private)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set()
+    for row in org_data:
+        organizations.add(row["org_id"])
+    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/problems")
+
     db.execute("BEGIN")
     db.execute("DELETE FROM problems WHERE id=:pid", pid=problem_id)
     db.execute(
@@ -310,6 +358,20 @@ def delete_problem(problem_id):
 @api.route('<problem_id>/download')
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def download_problem(problem_id):
+    data = db.execute("SELECT * FROM problems WHERE id=:pid", pid=problem_id)
+
+    # Ensure problem exists
+    if len(data) == 0:
+        return render_template("problem/problem_noexist.html"), 404
+
+    # Ensure user has perms to view the problem (if private)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set()
+    for row in org_data:
+        organizations.add(row["org_id"])
+    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return render_template("problem/problem_noexist.html"), 404
+
     temp_zipfile = BytesIO()
     zf = zipfile.ZipFile(temp_zipfile, 'w', zipfile.ZIP_DEFLATED)
     for file in os.listdir(f'metadata/problems/{problem_id}'):

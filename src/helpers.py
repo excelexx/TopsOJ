@@ -309,8 +309,6 @@ def has_org_perms(org_id):
     """
     is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
     return is_owner or check_perm(["ADMIN", "SUPERADMIN"])
-    
-
 
 def login_chk(rows):
     """
