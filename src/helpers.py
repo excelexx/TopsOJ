@@ -160,6 +160,18 @@ def admin_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
+def org_admin_required(f):
+    """
+    Decorate routes to require organization ownership or site admin perms.
+    """
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if session.get("user_id") is None:
+            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+        if not has_org_perms(request.view_args["org_id"]):
+            return redirect("/")
+        return f(*args, **kwargs)
+    return decorated_function
 
 def perm_required(perms):
     """
