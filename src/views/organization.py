@@ -267,6 +267,8 @@ def editorganization(org_id):
     flash('Organization successfully edited', 'success')
     return redirect("/organization/" + org_id)
 
+
+
 @api.route("/<org_id>/delete", methods=["GET", "POST"])
 @admin_required
 def delete_org(org_id):
@@ -284,6 +286,8 @@ def delete_org(org_id):
     db.execute("DELETE FROM organizations WHERE id=:oid", oid=org_id)
     db.execute("DELETE FROM organization_members WHERE org_id=:oid", oid=org_id)
     db.execute("DELETE FROM organization_join_requests WHERE org_id=:oid", oid=org_id)
+    db.execute("UPDATE problems SET private=0 WHERE private_org=:oid AND private=1", oid=org_id)
+    db.execute("UPDATE problems SET private_org=0 WHERE private_org=:oid", oid=org_id)
     db.execute("COMMIT")
     
     os.remove('metadata/organizations/' + org_id + '.md')
