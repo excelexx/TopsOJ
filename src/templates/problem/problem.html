@@ -103,7 +103,7 @@
 <script>
     const problemId = "{{ request.path.split('/')[2] }}";
     const hints = document.getElementById("hint");
-    fetch("/api/problem?id=" + problemId).then(b => b.text())
+    fetch("/api/publicproblem?id=" + problemId).then(b => b.text())
             .then(b => JSON.parse(b)).then(b => {
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);

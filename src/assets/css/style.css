@@ -1017,6 +1017,10 @@ input {
     color: #ffffff!important;
 }
 
+.btn-primary {
+    background-color: #741F22!important;
+}
+
 .black {
     color: #000000!important;
 }
@@ -1220,10 +1224,6 @@ input {
 
 .dark h2 {
     color: white!important;
-}
-
-.dark .btn-primary {
-    background-color: #741F22!important;
 }
 
 .dark label {

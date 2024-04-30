@@ -26,8 +26,8 @@ def get_api_key():
     return new_key
 
 
-@api.route("/problem")
-def problem():
+@api.route("/publicproblem")
+def public_problem():
     if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
     problem_id = request.args["id"]
@@ -35,7 +35,46 @@ def problem():
     data = db.execute("SELECT * FROM problems WHERE id=:pid", pid=problem_id)
     if len(data) == 0 or (data[0]["draft"] and not api_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])):
         return json_fail("Problem not found", 404)
+    
+    if data['private']:
+        return json_fail("Problem is private", 403)
+    
+    hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")
+    hints_html = read_file(f"metadata/problems/{problem_id}/hints.html")
+    editorial_md = read_file(f"metadata/problems/{problem_id}/editorial.md")
+    editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html") if exists(f"metadata/problems/{problem_id}/editorial.html") else ""
+    description_md = read_file(f"metadata/problems/{problem_id}/description.md")
+    description_html = read_file(f"metadata/problems/{problem_id}/description.html")
 
+    returns = {
+        "description_md": description_md,
+        "description_html": description_html,
+        "hints_md": hints_md,
+        "hints_html": hints_html,
+        "editorial_md": editorial_md,
+        "editorial_html": editorial_html,
+        "flag_hint": data[0]["flag_hint"],
+    }
+    return json_success(returns)
+
+
+@api.route("/privateproblem")
+@api_login_required
+def private_problem():
+    if "id" not in request.args:
+        return json_fail("Must provide problem ID", 400)
+    problem_id = request.args["id"]
+
+    data = db.execute("SELECT * FROM problems WHERE id=:pid", pid=problem_id)
+    if len(data) == 0 or (data[0]["draft"] and not api_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])):
+        return json_fail("Problem not found", 404)
+    
+    if not data['private']:
+        return json_fail("Problem is public, please use /publicproblem path", 403)
+    
+    if not has_org_perms(data['private_org']):
+        return json_fail("You do not have permission to view this problem", 403)
+    
     hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")
     hints_html = read_file(f"metadata/problems/{problem_id}/hints.html")
     editorial_md = read_file(f"metadata/problems/{problem_id}/editorial.md")

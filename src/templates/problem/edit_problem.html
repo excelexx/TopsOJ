@@ -110,7 +110,7 @@
     var desc_opened = false;
     !async function() {
         var md_desc_data, html_desc_data;
-        const apiResponse = await fetch("/api/problem?id=" + problemId)
+        const apiResponse = await fetch("/api/publicproblem?id=" + problemId)
         .then((response) => response.json()).catch((error) => {
             console.error(error);
             throw error;
@@ -146,14 +146,14 @@
     const html_hint = document.querySelector("#hint_html");
     var hint_opened = false;
     !async function() {
-        const md_hint_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
+        const md_hint_data = await fetch("/api/publicproblem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
             } return b["data"]["hints_md"];
         }).catch(e => { console.error(e); });
-        const html_hint_data = await fetch("/api/problem?id="+problemId).then(b => b.text())
+        const html_hint_data = await fetch("/api/publicproblem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);

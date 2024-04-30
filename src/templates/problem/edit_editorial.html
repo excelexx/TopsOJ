@@ -31,14 +31,14 @@
     const res_html = document.querySelector("#resultHTML");
     var opened = false;
     !async function() {
-        const md_data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
+        const md_data = await fetch("/api/publicproblem?id=" + problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
             } return b["data"]["editorial_md"];
         }).catch(e => { console.error(e); });
-        const html_data = await fetch("/api/problem?id=" + problemId).then(b => b.text())
+        const html_data = await fetch("/api/publicproblem?id=" + problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
