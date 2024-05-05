@@ -249,7 +249,7 @@ def editorganization(org_id):
     flash('Organization successfully edited', 'success')
     return redirect("/organization/" + org_id)
 
-@api.route("/<org_id>/problems/create", methods=["GET", "POST"])
+@api.route("/<org_id>/createproblem", methods=["GET", "POST"])
 @org_admin_required
 def createproblem(org_id):
     if not org_exists(org_id):
@@ -259,7 +259,7 @@ def createproblem(org_id):
     if request.method == "GET":
         return render_template("organization/createproblem.html", org_data=org_data[0])
     
-    problem_id = request.form.get("id")
+    problem_id = "org-" + str(org_id) + "-" + request.form.get("id")
     name = request.form.get("name")
     category = org_data['name']
     description_md = request.form.get("description_md").replace('\r', '')
@@ -274,17 +274,17 @@ def createproblem(org_id):
     if (not problem_id or not name or not description_md or not point_value
             or not category or not ans):
         flash('You have not entered all required fields', 'danger')
-        return render_template("problem/create.html"), 400
+        return render_template("organization/createproblem.html"), 400
 
     # Check if problem ID is valid
     if not verify_text(problem_id):
         flash('Invalid problem ID', 'danger')
-        return render_template("problem/create.html"), 400
+        return render_template("organization/createproblem.html"), 400
 
     # Check if flag is valid
     if not verify_flag(ans):
         flash('Invalid flag', 'danger')
-        return render_template("problem/create.html"), 400
+        return render_template("organization/createproblem.html"), 400
 
     description_md = description_md.replace('\r', '')
     if not hints_md:
@@ -297,8 +297,8 @@ def createproblem(org_id):
         return render_template("organization/createproblem.html"), 400
 
     db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
-                "flag_hint, instanced, private, private_org) VALUES (:id, :name, :point_value, :category, "
-                ":flag, :draft, :fhint, :inst)"),
+                "flag_hint, instanced, private_org) VALUES (:id, :name, :point_value, :category, "
+                ":flag, :draft, :fhint, :inst, :private_org)"),
                id=problem_id, name=name, point_value=point_value, category=category,
                flag=ans, draft=False, fhint="", inst=False, private=True, private_org=org_id)
 

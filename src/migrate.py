@@ -66,8 +66,7 @@ db.execute("BEGIN")
 db.execute("CREATE TABLE organization_members (org_id integer NOT NULL, user_id integer NOT NULL, admin boolean NOT NULL DEFAULT(0), 'date_joined' datetime NOT NULL DEFAULT(datetime('now')), UNIQUE(org_id, user_id) ON CONFLICT ABORT);")
 db.execute("CREATE TABLE 'organization_join_requests' ('id' integer PRIMARY KEY NOT NULL, 'org_id' integer NOT NULL, 'user_id' integer NOT NULL, 'date_sent' datetime NOT NULL DEFAULT(datetime('now'));")
 
-db.execute("ALTER TABLE problems ADD COLUMN private_org integer NOT NULL DEFAULT(0);")
-db.execute("ALTER TABLE problems ADD COLUMN private boolean NOT NULL DEFAULT(0);")
+db.execute("ALTER TABLE problems ADD COLUMN private_org integer;")
 db.execute("ALTER TABLE organization_join_requests ADD COLUMN 'accepted' boolean NOT NULL DEFAULT(0);")
 db.execute("ALTER TABLE organization_join_requests ADD COLUMN 'message' varchar(1005) NOT NULL;")
 """

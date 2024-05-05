@@ -27,9 +27,7 @@ def problem(problem_id):
     
     # Ensure user has perms to view the problem (if private)
     org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set()
-    for row in org_data:
-        organizations.add(row["org_id"])
+    organizations = set([row["org_id"] for row in org_data])
     if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/problems")
 

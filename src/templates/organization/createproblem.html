@@ -6,6 +6,7 @@
 {% block main %}
 <h1>Create Private Problem For "{{ org_data['name'] }}"</h1> <br>
 <form autocomplete="off" method="post" id="create" name="create" enctype="multipart/form-data">
+    <span>The string <code>org-{{ org_data['id'] }}-</code> will be prepended to the problem ID.</span>
     <div class="form-floating">
         <input class="form-control mb-3" type="text" id="id" name="id" placeholder="Problem ID" required>
         <label for="id">Problem ID</label>
@@ -44,6 +45,7 @@
     <input type="hidden" id="md_inp_hint" name="hints_md">
     <input type="hidden" id="html_inp_hint" name="hints_html">
 
+    <span>Refer <a href="https://artofproblemsolving.com/wiki/index.php/AoPS_Wiki:Competition_ratings">here</a> for point value scales</span>
     <div class="form-floating">
         <input class="form-control mb-3"
                type="number"
@@ -52,7 +54,6 @@
                placeholder="Point Value"
                required>
         <label for="point_value">Point Value</label>
-        <span>Refer <a href="https://artofproblemsolving.com/wiki/index.php/AoPS_Wiki:Competition_ratings">here</a> for point value scales</span>
     </div>
 
     <div class="form-floating">
