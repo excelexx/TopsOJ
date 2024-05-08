@@ -67,6 +67,7 @@ db.execute("CREATE TABLE organization_members (org_id integer NOT NULL, user_id 
 db.execute("CREATE TABLE 'organization_join_requests' ('id' integer PRIMARY KEY NOT NULL, 'org_id' integer NOT NULL, 'user_id' integer NOT NULL, 'date_sent' datetime NOT NULL DEFAULT(datetime('now'));")
 
 db.execute("ALTER TABLE problems ADD COLUMN private_org integer;")
+db.execute("ALTER TABLE problems ADD COLUMN private NOT NULL DEFAULT(0);")
 db.execute("ALTER TABLE organization_join_requests ADD COLUMN 'accepted' boolean NOT NULL DEFAULT(0);")
 db.execute("ALTER TABLE organization_join_requests ADD COLUMN 'message' varchar(1005) NOT NULL;")
 """

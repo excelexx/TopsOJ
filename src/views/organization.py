@@ -256,12 +256,15 @@ def createproblem(org_id):
         return render_template("organization/org_noexist.html"), 404
 
     org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
+    if not org_data[0]["private"]:
+        return redirect("/organization/" + org_id)
+    
     if request.method == "GET":
         return render_template("organization/createproblem.html", org_data=org_data[0])
     
     problem_id = "org-" + str(org_id) + "-" + request.form.get("id")
     name = request.form.get("name")
-    category = org_data['name']
+    category = org_data[0]["name"]
     description_md = request.form.get("description_md").replace('\r', '')
     description_html = request.form.get("description_html").replace('\r', '')
     hints_md = request.form.get("hints_md").replace('\r', '')
@@ -283,7 +286,7 @@ def createproblem(org_id):
 
     # Check if flag is valid
     if not verify_flag(ans):
-        flash('Invalid flag', 'danger')
+        flash('Invalid answer', 'danger')
         return render_template("organization/createproblem.html"), 400
 
     description_md = description_md.replace('\r', '')
@@ -297,10 +300,10 @@ def createproblem(org_id):
         return render_template("organization/createproblem.html"), 400
 
     db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
-                "flag_hint, instanced, private_org) VALUES (:id, :name, :point_value, :category, "
-                ":flag, :draft, :fhint, :inst, :private_org)"),
+                " private, private_org) VALUES (:id, :name, :point_value, :category, "
+                ":flag, :draft, :private, :private_org)"),
                id=problem_id, name=name, point_value=point_value, category=category,
-               flag=ans, draft=False, fhint="", inst=False, private=True, private_org=org_id)
+               flag=ans, draft=False, private=True, private_org=org_id)
 
     # Add to tags table
     tags_raw = db.execute("SELECT name FROM tags")
@@ -321,7 +324,7 @@ def createproblem(org_id):
 
     flash('Problem successfully created', 'success')
     logger.info((f"User #{session['user_id']} ({session['username']}) created "
-                 f"a private problem (id: {problem_id}, title: {name}) problem in organization {org_data['name']} ({org_id})"), extra={"section": "organization"})
+                 f"a private problem (id: {problem_id}, title: {name}) problem in organization {org_data[0]['name']} ({org_id})"), extra={"section": "organization"})
     return redirect("/problem/" + problem_id)
 
 @api.route("/<org_id>/delete", methods=["GET", "POST"])

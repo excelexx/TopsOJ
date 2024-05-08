@@ -4,7 +4,7 @@
 {% block active %}Practice{% endblock %}
 
 {% block preload %}
-<link rel="preload" href="/api/problem?id={{ request.path.split('/')[2] }}" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id={{ request.path.split('/')[2] }}" as="fetch" crossorigin="anonymous">
 {% endblock %}
 
 {% block main %}
@@ -48,15 +48,17 @@
     <input type="hidden" id="md_inp_hint" name="hints_md">
     <input type="hidden" id="html_inp_hint" name="hints_html">
 
-    <div class="form-floating">
-        <input class="form-control mb-3"
-               name="category"
-               id="category"
-               value="{{ data['category'] }}"
-               placeholder="Category"
-               required>
-        <label for="category">Category</label>
-    </div>
+    {% if not data["private"] %}
+        <div class="form-floating">
+            <input class="form-control mb-3"
+                name="category"
+                id="category"
+                value="{{ data['category'] }}"
+                placeholder="Category"
+                required>
+            <label for="category">Category</label>
+        </div>
+    {% endif %}
 
     <div style="position: relative;">
         <div class="form-floating">
@@ -110,7 +112,7 @@
     var desc_opened = false;
     !async function() {
         var md_desc_data, html_desc_data;
-        const apiResponse = await fetch("/api/publicproblem?id=" + problemId)
+        const apiResponse = await fetch("/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id=" + problemId)
         .then((response) => response.json()).catch((error) => {
             console.error(error);
             throw error;
@@ -146,14 +148,14 @@
     const html_hint = document.querySelector("#hint_html");
     var hint_opened = false;
     !async function() {
-        const md_hint_data = await fetch("/api/publicproblem?id="+problemId).then(b => b.text())
+        const md_hint_data = await fetch("/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
             } return b["data"]["hints_md"];
         }).catch(e => { console.error(e); });
-        const html_hint_data = await fetch("/api/publicproblem?id="+problemId).then(b => b.text())
+        const html_hint_data = await fetch("/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id="+problemId).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);

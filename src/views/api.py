@@ -36,7 +36,7 @@ def public_problem():
     if len(data) == 0 or (data[0]["draft"] and not api_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])):
         return json_fail("Problem not found", 404)
     
-    if data['private']:
+    if data[0]['private']:
         return json_fail("Problem is private", 403)
     
     hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")
@@ -69,10 +69,10 @@ def private_problem():
     if len(data) == 0 or (data[0]["draft"] and not api_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])):
         return json_fail("Problem not found", 404)
     
-    if not data['private']:
+    if not data[0]['private']:
         return json_fail("Problem is public, please use /publicproblem path", 403)
     
-    if not has_org_perms(data['private_org']):
+    if not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=data[0]["private_org"], uid=session["user_id"]):
         return json_fail("You do not have permission to view this problem", 403)
     
     hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")

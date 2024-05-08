@@ -168,10 +168,6 @@ def editproblem(problem_id):
     # Extract tag names from the result
     tag_names = [tag['name'] for tag in tags]
 
-    # Ensure problem exists
-    if len(data) == 0:
-        return render_template("problem/problem_noexist.html"), 404
-
     # Ensure user has perms to view the problem (if private)
     org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
     organizations = set()
@@ -180,19 +176,23 @@ def editproblem(problem_id):
     if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/problems")
 
+    # Ensure problem exists
+    if len(data) == 0:
+        return render_template("problem/problem_noexist.html"), 404
+
     if request.method == "GET":
         return render_template('problem/edit_problem.html', data=data[0], tags=sorted(tag_names))
 
     # Reached via POST
-
+    
     new_name = request.form.get("name")
     new_description_md = request.form.get("description_md")
     new_description_html = request.form.get("description_html")
     new_hint_md = request.form.get("hints_md")
     new_hint_html = request.form.get("hints_html")
-    new_category = request.form.get("category")
+    new_category = data[0]["category"] if data[0]["private"] else request.form.get("category")
     new_points = int(request.form.get("point_value"))
-    new_flag = request.form.get("answer")
+    new_answer = request.form.get("answer")
     new_instanced = bool(request.form.get("instanced"))
     new_taglist_raw = request.form.getlist("taglist[]")
     new_taglist = set(json.loads(new_taglist_raw[0])) if new_taglist_raw else []
@@ -201,8 +201,8 @@ def editproblem(problem_id):
         flash('You have not entered all required fields. To submit the hints or the description, you must open the markdown editor at least once.', 'danger')
         return render_template('problem/edit_problem.html', data=data[0]), 400
 
-    if new_flag:
-        if not verify_flag(new_flag):
+    if new_answer:
+        if not verify_flag(new_answer):
             flash('Invalid answer', 'danger')
             return render_template('problem/edit_problem.html', data=data[0]), 400
         if request.form.get("rejudge"):
@@ -217,7 +217,7 @@ def editproblem(problem_id):
             db.execute("DELETE FROM problem_solved WHERE problem_id=:pid", pid=problem_id)
             db.execute(("UPDATE submissions SET correct=1 WHERE "
                         "problem_id=:pid AND submitted=:flag"),
-                       pid=problem_id, flag=new_flag)
+                       pid=problem_id, flag=new_answer)
             db.execute(("INSERT INTO problem_solved (user_id, problem_id) "
                         "SELECT DISTINCT user_id, problem_id FROM submissions WHERE "
                         "problem_id=:pid AND correct=1"), pid=problem_id)
@@ -228,8 +228,7 @@ def editproblem(problem_id):
                 pv=data[0]["point_value"], pid=problem_id
             )
     else:
-        new_flag = data[0]["flag"]
-        #new_flag_hint = data[0]["flag_hint"]
+        new_answer = data[0]["flag"]
 
     new_description_md = new_description_md.replace('\r', '')
     if not new_hint_md:
@@ -238,7 +237,7 @@ def editproblem(problem_id):
     db.execute(("UPDATE problems SET name=:name, category=:category, point_value=:pv, "
                 "flag=:flag, flag_hint=:fhint, instanced=:inst WHERE id=:problem_id"),
                name=new_name, category=new_category, pv=new_points,
-               problem_id=problem_id, flag=new_flag, fhint="",
+               problem_id=problem_id, flag=new_answer, fhint="",
                inst=new_instanced)
     db.execute(
         ("UPDATE users SET total_points=total_points+:dpv WHERE id IN "

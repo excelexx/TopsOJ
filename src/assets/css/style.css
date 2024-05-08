@@ -219,15 +219,8 @@
     border: 10px solid white transparent;
 }
 
-.list-group {
-    background-color: black;
-    color: white; /* To make the text visible on the black background */
-}
-
 .list-group-item {
-    border: 2px solid silver;
-    background-color: black;
-    color: white; /* To make the text visible on the black background */
+    border-width: 2px;
 }
 
 blockquote {
