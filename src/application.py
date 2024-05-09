@@ -1082,7 +1082,7 @@ def problems():
             row['tags'].append(tag_name)
         row['tags'].sort()
 
-    categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0 OR private_org IN (?)", set(organizations))
+    categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0 OR private_org IN (?)", list(organizations))
     categories.sort(key=lambda x: x['category'])
 
     is_ongoing_contest = len(db.execute(

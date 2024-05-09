@@ -106,6 +106,14 @@ CREATE TABLE 'organization_join_requests' (
     'accepted' boolean NOT NULL DEFAULT(0),
     'message' varchar(1005) NOT NULL,
 );
+CREATE TABLE 'messages' {
+    'id' integer PRIMARY KEY NOT NULL,
+    'sender_id' integer NOT NULL,
+    'recipient_id' integer NOT NULL,
+    'date_sent' datetime NOT NULL DEFAULT(datetime('now')),
+    'message' varchar(1005) NOT NULL,
+    'read' boolean NOT NULL DEFAULT(0)
+};
 CREATE TABLE 'user_perms' (
     'user_id' integer NOT NULL,
     'perm_id' integer NOT NULL,

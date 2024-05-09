@@ -62,9 +62,18 @@ for root, dirs, files in os.walk(directory):
 
 db.execute("BEGIN")
 
-db.execute("CREATE TABLE organizations (id integer PRIMARY KEY NOT NULL, name varchar(256) NOT NULL, private boolean NOT NULL DEFAULT(0), owner_id integer NOT NULL, 'date_created' datetime NOT NULL DEFAULT(datetime('now')), UNIQUE(name) ON CONFLICT ABORT);")
-db.execute("CREATE TABLE organization_members (org_id integer NOT NULL, user_id integer NOT NULL, admin boolean NOT NULL DEFAULT(0), 'date_joined' datetime NOT NULL DEFAULT(datetime('now')), UNIQUE(org_id, user_id) ON CONFLICT ABORT);")
-db.execute("CREATE TABLE 'organization_join_requests' ('id' integer PRIMARY KEY NOT NULL, 'org_id' integer NOT NULL, 'user_id' integer NOT NULL, 'date_sent' datetime NOT NULL DEFAULT(datetime('now')), 'accepted' boolean NOT NULL DEFAULT(0), 'message' varchar(1005) NOT NULL);")
+"""
+CREATE TABLE 'messages' {
+    'id' integer PRIMARY KEY NOT NULL,
+    'sender_id' integer NOT NULL,
+    'recipient_id' integer NOT NULL,
+    'date_sent' datetime NOT NULL DEFAULT(datetime('now')),
+    'message' varchar(1005) NOT NULL,
+    'read' boolean NOT NULL DEFAULT(0)
+};
+"""
+
+db.execute("CREATE TABLE messages (id INTEGER PRIMARY KEY NOT NULL, sender_id INTEGER NOT NULL, recipient_id INTEGER NOT NULL, date_sent DATETIME NOT NULL DEFAULT(datetime('now')), message VARCHAR(1005) NOT NULL, read BOOLEAN NOT NULL DEFAULT(0))")
 
 """ Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
