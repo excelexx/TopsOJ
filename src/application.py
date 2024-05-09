@@ -4,23 +4,17 @@ import requests
 import shutil
 import sys
 import zipfile
-<<<<<<< HEAD
 from datetime import datetime
-=======
 from datetime import datetime, timezone
->>>>>>> 083c82da6e851a01edaaaab17eaad688dba3132d
 from io import BytesIO
 import random
 import pytz
 
-<<<<<<< HEAD
-=======
 UTC = timezone.utc
 
 import warnings
 warnings.filterwarnings("ignore", category=DeprecationWarning) 
 
->>>>>>> 083c82da6e851a01edaaaab17eaad688dba3132d
 import jwt
 from flask import (abort, Flask, flash, redirect, render_template, request,
                    send_from_directory, send_file, session, url_for)

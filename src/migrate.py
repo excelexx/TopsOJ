@@ -64,13 +64,7 @@ db.execute("BEGIN")
 
 db.execute("CREATE TABLE organizations (id integer PRIMARY KEY NOT NULL, name varchar(256) NOT NULL, private boolean NOT NULL DEFAULT(0), owner_id integer NOT NULL, 'date_created' datetime NOT NULL DEFAULT(datetime('now')), UNIQUE(name) ON CONFLICT ABORT);")
 db.execute("CREATE TABLE organization_members (org_id integer NOT NULL, user_id integer NOT NULL, admin boolean NOT NULL DEFAULT(0), 'date_joined' datetime NOT NULL DEFAULT(datetime('now')), UNIQUE(org_id, user_id) ON CONFLICT ABORT);")
-db.execute("CREATE TABLE 'organization_join_requests' ('id' integer PRIMARY KEY NOT NULL, 'org_id' integer NOT NULL, 'user_id' integer NOT NULL, 'date_sent' datetime NOT NULL DEFAULT(datetime('now'));")
-
-db.execute("ALTER TABLE problems ADD COLUMN private_org integer;")
-db.execute("ALTER TABLE problems ADD COLUMN private NOT NULL DEFAULT(0);")
-db.execute("ALTER TABLE organization_join_requests ADD COLUMN 'accepted' boolean NOT NULL DEFAULT(0);")
-db.execute("ALTER TABLE organization_join_requests ADD COLUMN 'message' varchar(1005) NOT NULL;")
-
+db.execute("CREATE TABLE 'organization_join_requests' ('id' integer PRIMARY KEY NOT NULL, 'org_id' integer NOT NULL, 'user_id' integer NOT NULL, 'date_sent' datetime NOT NULL DEFAULT(datetime('now')), 'accepted' boolean NOT NULL DEFAULT(0), 'message' varchar(1005) NOT NULL);")
 
 """ Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):

@@ -64,8 +64,8 @@ def remove_user(org_id):
     db.execute("DELETE FROM organization_join_requests WHERE org_id=? AND user_id=?", org_id, user_id)
 
     flash("User and their join requests (if any) successfully removed from organization.", "success")
-    logger.info((f"User #{user_id} removed from organization {org_data[0]['name']} ({org_data[0]['id']}) by "
-                 f"user #{session['user_id']} ({session['username']})"),
+    logger.info((f'User #{user_id} removed from organization {org_data[0]["name"]} ({org_data[0]["id"]}) by '
+                 f'user #{session["user_id"]} ({session["username"]})'),
                 extra={"section": "contest"})
     return redirect("/organization/" + org_id + "/members")
 
@@ -99,8 +99,8 @@ def transfer_ownership(org_id):
     db.execute("UPDATE organization_members SET admin=0 WHERE org_id=? AND user_id=?", org_id, current_owner_id)
 
     flash(f"Organization ownership successfully transferred to {new_owner_username} ({new_owner_id}).", "success")
-    logger.info((f"Ownership of organization {org_data[0]['name']} ({org_data[0]['id']}) transferred from user #{current_owner_id} ({current_owner_username}) to user #{new_owner_id} ({new_owner_username}) by "
-                 f"user #{session['user_id']} ({session['username']})"),
+    logger.info((f'Ownership of organization {org_data[0]["name"]} ({org_data[0]["id"]}) transferred from user #{current_owner_id} ({current_owner_username}) to user #{new_owner_id} ({new_owner_username}) by '
+                 f'user #{session["user_id"]} ({session["username"]})'),
                 extra={"section": "contest"})
     return redirect("/organization/" + org_id + "/members")
 
@@ -124,7 +124,7 @@ def join_org(org_id):
         flash("You can not join a private organization unless you request to join.", "danger")
         return redirect("/organization/" + org_id)
     db.execute("INSERT INTO organization_members (org_id, user_id) VALUES (?, ?)", org_id, session["user_id"])
-    flash(f'You have joined the organization \"{org_data[0]['name']}\".', 'success')
+    flash(f'You have joined the organization \"{org_data[0]["name"]}\".', 'success')
     logger.info((f"User #{session['user_id']} ({session['username']}) joined "
                  f"organization {org_id}"), extra={"section": "organization"})
     return redirect("/organization/" + org_id)
@@ -139,7 +139,7 @@ def request_join(org_id):
         return redirect("/organization/" + org_id + "/join")
     if check_perm(["ADMIN", "SUPERADMIN"]):
         db.execute("INSERT INTO organization_members (org_id, user_id, admin) VALUES (?, ?, 1)", org_id, session["user_id"])
-        flash(f'You have been automatically added to the organization \"{org_data[0]['name']}\" as an admin.', 'success')
+        flash(f'You have been automatically added to the organization \"{org_data[0]["name"]}\" as an admin.', 'success')
         logger.info((f"User #{session['user_id']} ({session['username']}) joined "
                      f"organization {org_id} as an admin"), extra={"section": "organization"})
         return redirect("/organization/" + org_id)
@@ -156,7 +156,7 @@ def request_join(org_id):
         flash("Request message cannot be empty.", "danger")
         return render_template("organization/requestjoin.html", org_data=org_data[0]), 400
     db.execute("INSERT INTO organization_join_requests (org_id, user_id, message) VALUES (?, ?, ?)", org_id, session["user_id"], request_message)
-    flash(f'Your request to join the organization \"{org_data[0]['name']}\" has been sent.', 'success')
+    flash(f'Your request to join the organization \"{org_data[0]["name"]}\" has been sent.', 'success')
     logger.info((f"User #{session['user_id']} ({session['username']}) requested to join "
                     f"organization {org_id}"), extra={"section": "organization"})
     return redirect("/organization/" + org_id)
