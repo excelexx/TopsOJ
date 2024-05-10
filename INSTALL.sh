@@ -149,7 +149,7 @@ CREATE TABLE 'problems' (
     'instanced' boolean NOT NULL DEFAULT(0),
     'contest_problem' boolean NOT NULL DEFAULT(0),
     'contest_problem_num' integer NOT NULL DEFAULT(0),
-    'private_org' integer NOT NULL DEFAULT(0),
+    'private_org' integer,
     'private' boolean NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'problem_solved' (
