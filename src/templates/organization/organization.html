@@ -59,6 +59,7 @@
             return;
         }
         document.getElementById("org-description").innerHTML = b["data"]["description_html"];
+        renderLatex();
     });
     document.querySelector("#leave-btn").addEventListener("click", function () {
         document.querySelector("#confirm").style.display = "block";
