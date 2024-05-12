@@ -1,36 +1,9 @@
 {% extends "layout.html" %}
 
 {% block title %}Organizations{% endblock %}
-{% block active %}Rankings{% endblock %}
+{% block active %}Organizations{% endblock %}
 
 {% block main %}
-<style>
-    .active-tab {
-        background-color: #f6f6f6!important;
-        border: solid #741f22 2px!important;
-    }
-
-    .tab {
-        color: black!important;
-    }
-
-    .dark .active-tab {
-        background-color: #2f2f2f!important;
-        border: solid lightgray 2px!important;
-    }
-
-    .dark .tab {
-        color: white!important;
-    }
-</style>
-<div class="flex-desktop">
-    <h1 style="flex: 3.5">Organizations</h1>
-    <ul class="nav nav-tabs" style="flex: 1">
-        <li class="nav-item"><a class="tab nav-link" aria-current="page" href="/rankings">User Rankings</a></li>
-        <li class="nav-item"><a class="tab nav-link active-tab" aria-current="page" href="/organizations" style="margin-left: 5px;">Organizations</a></li>
-
-    </ul>
-</div>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
     <a class="btn btn-outline-success" href="/organizations/create" role="button" style="margin-top: 10px;">Create Organization</a>
 {% else %}

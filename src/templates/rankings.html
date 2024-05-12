@@ -4,33 +4,6 @@
 {% block active %}Rankings{% endblock %}
 
 {% block main %}
-<style>
-    .active-tab {
-        background-color: #f6f6f6!important;
-        border: solid #741f22 2px!important;
-    }
-
-    .tab {
-        color: black!important;
-    }
-
-    .dark .active-tab {
-        background-color: #2f2f2f!important;
-        border: solid lightgray 2px!important;
-    }
-
-    .dark .tab {
-        color: white!important;
-    }
-</style>
-<div class="flex-desktop">
-    <h1 style="flex: 3.5">Rankings</h1>
-    <ul class="nav nav-tabs" style="flex: 1">
-        <li class="nav-item"><a class="tab nav-link active-tab" aria-current="page" href="/rankings">User Rankings</a></li>
-        <li class="nav-item"><a class="tab nav-link" aria-current="page" href="/organizations" style="margin-left: 5px;">Organizations</a></li>
-
-    </ul>
-</div>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         <span>There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.</span><br>

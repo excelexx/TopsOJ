@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 
 {% block title %}Edit Organization{% endblock %}
-{% block active %}Rankings{% endblock %}
+{% block active %}Organizations{% endblock %}
 
 {% block preload %}
 <link rel="preload" href="/api/organizations?id={{ data['id'] }}" as="fetch" crossorigin="anonymous">
