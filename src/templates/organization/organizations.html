@@ -4,6 +4,7 @@
 {% block active %}Organizations{% endblock %}
 
 {% block main %}
+<h1>Organizations</h1>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
     <a class="btn btn-outline-success" href="/organizations/create" role="button" style="margin-top: 10px;">Create Organization</a>
 {% else %}
