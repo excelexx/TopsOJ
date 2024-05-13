@@ -62,20 +62,7 @@ for root, dirs, files in os.walk(directory):
 
 db.execute("BEGIN")
 
-"""
-CREATE TABLE 'messages' {
-    'id' integer PRIMARY KEY NOT NULL,
-    'sender_id' integer NOT NULL,
-    'recipient_id' integer NOT NULL,
-    'date_sent' datetime NOT NULL DEFAULT(datetime('now')),
-    'message' varchar(1005) NOT NULL,
-    'read' boolean NOT NULL DEFAULT(0)
-};
-"""
-db.execute("ALTER TABLE problems ADD COLUMN 'private_org' integer")
-db.execute("ALTER TABLE problems ADD COLUMN 'private' boolean NOT NULL DEFAULT(0)")
-
-# CREATE TABLE IF NOT EXISTS "problems" (    'id' varchar(64) NOT NULL UNIQUE,    'name' varchar(256) NOT NULL,    'point_value' integer NOT NULL DEFAULT(0),    'category' varchar(64),    'flag' varchar(256) NOT NULL,    'draft' boolean NOT NULL DEFAULT(0),    'flag_hint' varchar(256) NOT NULL DEFAULT(''),    'instanced' boolean NOT NULL DEFAULT(0), 'contest_problem' boolean NOT NULL DEFAULT(0), 'contest_problem_num' integer NOT NULL DEFAULT(0), private_org integer, private NOT NULL DEFAULT(0));
+db.execute("ALTER TABLE organizations ADD COLUMN 'join_code' varchar(64)")
 
 """ Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):

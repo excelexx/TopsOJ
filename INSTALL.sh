@@ -89,6 +89,7 @@ CREATE TABLE 'organizations' (
     'private' boolean NOT NULL DEFAULT(0),
     'owner_id' integer NOT NULL,
     'date_created' datetime NOT NULL DEFAULT(datetime('now')),
+    'join_code' varchar(64) NOT NULL,
     UNIQUE(name) ON CONFLICT ABORT
 );
 CREATE TABLE 'organization_members' (
