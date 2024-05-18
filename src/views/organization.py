@@ -20,15 +20,14 @@ def organization(org_id):
     member_count = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM organization_members WHERE org_id=:oid", oid = org_id)[0]["cnt"]
     inside_organization = False
     owned = False
+    pending_request = False
     if session.get("user_id"):
         user_org_data = db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"])
+        pending_request = len(db.execute("SELECT * FROM organization_join_requests WHERE org_id=? AND user_id=? AND accepted=0", org_id, session["user_id"])) > 0
         if user_org_data:
             inside_organization = True
             if user_org_data[0]["admin"] == 1:
                 owned = True
-    pending_request = False
-    if session.get("user_id"):
-        pending_request = len(db.execute("SELECT * FROM organization_join_requests WHERE org_id=? AND user_id=? AND accepted=0", org_id, session["user_id"])) > 0
     return render_template("organization/organization.html", data=data[0], owner=owner, member_count=member_count,inside_organization=inside_organization, owned=owned, pending_request=pending_request)
 
 @api.route("/<org_id>/members")
@@ -121,7 +120,6 @@ def join_org(org_id):
         return render_template("organization/org_noexist.html"), 404
     org_data = db.execute("SELECT private, name FROM organizations WHERE id=:oid", oid = org_id)
     if org_data[0]['private'] and not check_perm(["ADMIN", "SUPERADMIN"]):
-        flash("You can not join a private organization unless you request to join.", "danger")
         return redirect("/organization/" + org_id)
     db.execute("INSERT INTO organization_members (org_id, user_id) VALUES (?, ?)", org_id, session["user_id"])
     flash(f'You have joined the organization \"{org_data[0]["name"]}\".', 'success')
@@ -194,14 +192,15 @@ def acceptrequest(org_id, req_id):
     flash(f'Successfully accepted the request to join the organization \"{org_name}\"', 'success')
     return redirect("/organization/" + org_id + "/members")
 
-@api.route("/<org_id>/leave")
+@api.route("/<org_id>/leave",  methods=["POST"])
 @login_required
 def leave_org(org_id):
     if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
     org_name = db.execute("SELECT name FROM organizations WHERE id=:oid", oid = org_id)[0]['name']
-    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
-    in_org = db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"])
+    user_id = request.form.get("user_id")
+    is_owner = user_id == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
+    in_org = db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = user_id)
     if not in_org:
         flash("You are not in this organization.", "danger")
         return redirect("/organization/" + org_id)

@@ -7,6 +7,7 @@ import secrets
 import re
 import requests
 import urllib.parse
+import pytz
 from typing import Optional
 from datetime import datetime, timedelta
 from functools import wraps
@@ -252,7 +253,7 @@ def create_jwt(data, secret_key, time=1800):
     """
     Creates a JWT token containing data and encrypted using secret_key
     """
-    data['expiration'] = (datetime.utcnow() + timedelta(seconds=time)).isoformat()
+    data['expiration'] = (datetime.now(pytz.UTC) + timedelta(seconds=time)).isoformat()
     return jwt.encode(data, secret_key, algorithm='HS256')
 
 
@@ -382,8 +383,8 @@ def contest_ended(info):
     Returns whether the contest is over or not
     info should be an array (len 1) of a dict representing the contest data from the db
     """
-    end = datetime.strptime(info[0]["end"], "%Y-%m-%d %H:%M:%S")
-    return datetime.utcnow() > end
+    end = pytz.UTC.localize(datetime.strptime(info[0]["end"], "%Y-%m-%d %H:%M:%S"))
+    return datetime.now(pytz.UTC) > end
 
 
 def rejudge_contest_problem(contest_id, problem_id, new_flag):
