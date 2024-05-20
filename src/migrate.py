@@ -62,7 +62,10 @@ for root, dirs, files in os.walk(directory):
 
 db.execute("BEGIN")
 
-db.execute("ALTER TABLE organizations ADD COLUMN 'join_code' varchar(64)")
+"""db.execute("ALTER TABLE organizations ADD COLUMN 'join_code' varchar(64)")
+"""
+
+db.execute("DROP TABLE organization_join_requests")
 
 """ Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):

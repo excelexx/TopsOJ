@@ -99,14 +99,6 @@ CREATE TABLE 'organization_members' (
     'date_joined' datetime NOT NULL DEFAULT(datetime('now')),
     UNIQUE(org_id, user_id) ON CONFLICT ABORT
 );
-CREATE TABLE 'organization_join_requests' (
-    'id' integer PRIMARY KEY NOT NULL,
-    'org_id' integer NOT NULL,
-    'user_id' integer NOT NULL,
-    'date_sent' datetime NOT NULL DEFAULT(datetime('now')),
-    'accepted' boolean NOT NULL DEFAULT(0),
-    'message' varchar(1005) NOT NULL,
-);
 CREATE TABLE 'messages' {
     'id' integer PRIMARY KEY NOT NULL,
     'sender_id' integer NOT NULL,

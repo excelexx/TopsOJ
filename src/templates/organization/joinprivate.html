@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Join Private Organization{% endblock %}
+{% block active %}Organizations{% endblock %}
+
+{% block main %}
+<h1>Join "{{ org_data['name'] }}"</h1>
+<div class="card">
+    <b>To join this organization you must enter the password.</b>
+    <div class="card-body">
+        <div class="form-floating">
+            <input autofocus
+                class="form-control mb-3"
+                name="password"
+                id="password"
+                placeholder="Enter Organization Password"
+                required>
+            <label for="name">Enter Organization Password</label>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <button type="submit" class="btn btn-lg btn-success" style="display: block; width: 100%;">Join</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

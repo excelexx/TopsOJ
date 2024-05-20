@@ -44,15 +44,7 @@
             <a href="/organizations">Back to all organizations</a> <br>
             <a class="btn btn-outline-primary" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 8px;">View Members</a>
             {% if session.user_id %}
-                {% if data['private'] %}
-                    {% if pending_request %}
-                        <a class="btn btn-primary" role="button" style="margin-top: 8px;">Your Request is Pending</a>
-                    {% else %}
-                        <a class="btn btn-warning" href="/organization/{{ data['id'] }}/request" role="button" style="margin-top: 8px;">Request Membership</a>
-                    {% endif %}
-                {% else %}
-                    <a class="btn btn-success" href="/organization/{{ data['id'] }}/join" role="button" style="margin-top: 8px;">Join</a>
-                {% endif %}
+                <a class="btn btn-warning" href="/organization/{{ data['id'] }}/{% if data['private'] %}joinprivate{% else %}join{% endif %}" role="button" style="margin-top: 8px;">Join</a>
             {% endif %}
         {% endif %}
     </div>

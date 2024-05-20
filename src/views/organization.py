@@ -20,15 +20,13 @@ def organization(org_id):
     member_count = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM organization_members WHERE org_id=:oid", oid = org_id)[0]["cnt"]
     inside_organization = False
     owned = False
-    pending_request = False
     if session.get("user_id"):
         user_org_data = db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"])
-        pending_request = len(db.execute("SELECT * FROM organization_join_requests WHERE org_id=? AND user_id=? AND accepted=0", org_id, session["user_id"])) > 0
         if user_org_data:
             inside_organization = True
             if user_org_data[0]["admin"] == 1:
                 owned = True
-    return render_template("organization/organization.html", data=data[0], owner=owner, member_count=member_count,inside_organization=inside_organization, owned=owned, pending_request=pending_request)
+    return render_template("organization/organization.html", data=data[0], owner=owner, member_count=member_count,inside_organization=inside_organization, owned=owned)
 
 @api.route("/<org_id>/members")
 def org_members(org_id):
@@ -60,7 +58,6 @@ def remove_user(org_id):
         return redirect("/organization/" + org_id + "/members")
 
     db.execute("DELETE FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id)
-    db.execute("DELETE FROM organization_join_requests WHERE org_id=? AND user_id=?", org_id, user_id)
 
     flash("User and their join requests (if any) successfully removed from organization.", "success")
     logger.info((f'User #{user_id} removed from organization {org_data[0]["name"]} ({org_data[0]["id"]}) by '
@@ -127,70 +124,25 @@ def join_org(org_id):
                  f"organization {org_id}"), extra={"section": "organization"})
     return redirect("/organization/" + org_id)
 
-@api.route("/<org_id>/request", methods=["GET", "POST"])
+@api.route("/<org_id>/joinprivate", methods=["GET", "POST"])
 @login_required
-def request_join(org_id):
+def join_private_org(org_id):
     if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
-    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
+    org_data = db.execute("SELECT private, name FROM organizations WHERE id=:oid", oid = org_id)
     if not org_data[0]['private']:
-        return redirect("/organization/" + org_id + "/join")
-    if check_perm(["ADMIN", "SUPERADMIN"]):
-        db.execute("INSERT INTO organization_members (org_id, user_id, admin) VALUES (?, ?, 1)", org_id, session["user_id"])
-        flash(f'You have been automatically added to the organization \"{org_data[0]["name"]}\" as an admin.', 'success')
-        logger.info((f"User #{session['user_id']} ({session['username']}) joined "
-                     f"organization {org_id} as an admin"), extra={"section": "organization"})
         return redirect("/organization/" + org_id)
     if request.method == "GET":
-        return render_template("organization/requestjoin.html", org_data=org_data[0])
-    if db.execute("SELECT * FROM organization_join_requests WHERE org_id=? AND user_id=? AND accepted=0", org_id, session["user_id"]):
-        flash("You already have a pending request to join this organization.", "danger")
-        return render_template("organization/requestjoin.html", org_data=org_data[0]), 400
-    request_message = request.form.get("request-message")
-    if len(request_message) > 1000:
-        flash("Request message exceeds 1000 character limit.", "danger")
-        return render_template("organization/requestjoin.html", org_data=org_data[0]), 400
-    if not request_message:
-        flash("Request message cannot be empty.", "danger")
-        return render_template("organization/requestjoin.html", org_data=org_data[0]), 400
-    db.execute("INSERT INTO organization_join_requests (org_id, user_id, message) VALUES (?, ?, ?)", org_id, session["user_id"], request_message)
-    flash(f'Your request to join the organization \"{org_data[0]["name"]}\" has been sent.', 'success')
-    logger.info((f"User #{session['user_id']} ({session['username']}) requested to join "
-                    f"organization {org_id}"), extra={"section": "organization"})
-    return redirect("/organization/" + org_id)
-
-@api.route("/<org_id>/requests")
-@org_admin_required
-def view_org_requests(org_id):
-    if not org_exists(org_id):
-        return render_template("organization/org_noexist.html"), 404
-
-    org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    if len(org_data) == 0:
-        return render_template("organization/org_noexist.html"), 404
+        return render_template("organization/joinprivate.html", org_data=org_data[0])
     
-    name = db.execute("SELECT name FROM organizations WHERE id=:oid", oid=org_id)[0]["name"]
-    join_requests = db.execute("SELECT organization_join_requests.*, users.username FROM organization_join_requests JOIN users ON organization_join_requests.user_id = users.id WHERE org_id=? ORDER BY date_sent DESC", org_id)
+    password = request.form.get("password")
+    if not password:
+        flash("Password cannot be empty.", "danger")
+        return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
+    if not check_password_hash(org_data[0]["password"], password):
+        flash("Incorrect password.", "danger")
+        return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
     
-    return render_template("organization/viewrequests.html", name=name, org_id=org_id, join_requests=join_requests)
-
-@api.route("/<org_id>/acceptrequest/<req_id>")
-@org_admin_required
-def acceptrequest(org_id, req_id):
-    if not org_exists(org_id):
-        return render_template("organization/org_noexist.html"), 404
-
-    org_name = db.execute("SELECT name FROM organizations WHERE id=:oid", oid = org_id)[0]['name']
-    req_data = db.execute("SELECT * FROM organization_join_requests WHERE id=:rid", rid = req_id)
-    if len(req_data) == 0:
-        flash("That request does not exist.", "danger")
-        return redirect("/organization/" + org_id + "/requests")
-    
-    db.execute("INSERT INTO organization_members (org_id, user_id) VALUES (?, ?)", org_id, req_data[0]["user_id"])
-    db.execute("UPDATE organization_join_requests SET accepted=1 WHERE id=:rid", rid = req_id)
-    
-    flash(f'Successfully accepted the request to join the organization \"{org_name}\"', 'success')
-    return redirect("/organization/" + org_id + "/members")
 
 @api.route("/<org_id>/leave",  methods=["POST"])
 @login_required
@@ -339,7 +291,6 @@ def delete_org(org_id):
     db.execute("BEGIN")
     db.execute("DELETE FROM organizations WHERE id=:oid", oid=org_id)
     db.execute("DELETE FROM organization_members WHERE org_id=:oid", oid=org_id)
-    db.execute("DELETE FROM organization_join_requests WHERE org_id=:oid", oid=org_id)
     db.execute("UPDATE problems SET private=0 WHERE private_org=:oid AND private=1", oid=org_id)
     db.execute("UPDATE problems SET private_org=0 WHERE private_org=:oid", oid=org_id)
     db.execute("COMMIT")

@@ -41,7 +41,17 @@
     <div>
         <input type="checkbox" id="private_org" name="private_org">
         <label for="private_org">Private Organization</label>
-    </div> <br>
+    </div>
+    <div class="form-floating hidden">
+        <input autofocus
+               class="form-control mb-3"
+               name="password"
+               id="password"
+               placeholder="Join Password"
+               required>
+        <label for="name">Join Password</label>
+    </div>
+    <br>
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
@@ -64,6 +74,13 @@
             document.querySelector("#html_inp_desc").value = result.html;
             if (!desc_opened) desc_opened = true;
         }).catch((e) => { console.error(e); });
+    });
+    document.querySelector("#private_org").addEventListener("change", function() {
+        if (this.checked) {
+            document.querySelector("#password").parentElement.classList.remove("hidden");
+        } else {
+            document.querySelector("#password").parentElement.classList.add("hidden");
+        }
     });
 </script>
 {% endblock %}

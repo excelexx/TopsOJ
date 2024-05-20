@@ -1378,8 +1378,10 @@ def create_organization():
         return render_template("organization/createorganization.html"), 400
     
     private = bool(private)
+    if private:
+        password_hash = generate_password_hash(request.form.get("password"))
 
-    db.execute("INSERT INTO organizations (name, owner_id, private) VALUES (:name, :owner_id, :private)", name=name, owner_id=owner_id, private=private)
+    db.execute("INSERT INTO organizations (name, owner_id, private, join_code) VALUES (:name, :owner_id, :private, :password)", name=name, owner_id=owner_id, private=private, password=password_hash)
     org_id = db.execute("SELECT id FROM organizations WHERE name=:name", name=name)[0]["id"]
     db.execute("INSERT INTO organization_members (org_id, user_id, admin) VALUES (:org_id, :owner_id, 1)", org_id=org_id, owner_id=owner_id)
     
