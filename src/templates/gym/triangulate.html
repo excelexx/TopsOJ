@@ -50,8 +50,12 @@
 </style>
 <h1>Triangulate</h1>
 <p>Play this fun math game involving speed and accuracy!</p>
-{% if not rated %}
-<p id="countdown" style="font-size: 24px; margin-bottom: 10px;">Next rated game in <span class="triangulate-time-left">{{ time_left }}</span></p>
+{% if no_account %}
+    <p>Create an account to play rated games!</p>
+{% else %}
+    {% if not rated %}
+        <p id="countdown" style="font-size: 24px; margin-bottom: 10px;">Next rated game in <span class="triangulate-time-left">{{ time_left }}</span></p>
+    {% endif %}
 {% endif %}
 <div class="{% if rated %}gradient-button{% else %}btn btn-outline-primary{% endif %}" id="start-game" style="font-size: 40px">{% if rated %}Play <b>Rated</b> Game{% else %}Play Unrated Game{% endif %}</div>
 <br><br>
