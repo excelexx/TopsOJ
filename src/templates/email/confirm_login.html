@@ -96,7 +96,7 @@ body {
                 <pre>
 Dear {{ username }},
 
-If you have recently tried to login to your {{ CLUB_NAME }} account, click on the following link to confirm your login:
+If you have recently tried to login to your {{ CLUB_NAME }} account, <b>PASTE</b> the below link into your browser. Clicking it does not work, you must copy and paste it for the log-in to be successful.
 
 {{ url_for('confirm_login', token=token, _external=True) }}
 

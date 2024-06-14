@@ -13,7 +13,7 @@
         <div class="see-more-wrapper">
             <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
         </div>
-        <h3>
+        <h3 id="{{ contest['id'] }}">
             <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
             {% if contest['standard'] %}
                 <span data-toggle="tooltip" title="This will be a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
@@ -61,7 +61,7 @@
         <div class="see-more-wrapper">
             <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
         </div>
-        <h3>
+        <h3 id="{{ contest['id'] }}">
             <a href="/contest/{{ contest['id'] }}" id="contest-{{ contest['id'] }}-link">{{ contest["name"] }}</a>
             {% if contest['first_time'] %}
             <script>
@@ -154,7 +154,7 @@
         <div class="see-more-wrapper">
             <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
         </div>
-        <h3>
+        <h3 id="{{ contest['id'] }}">
             <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
             {% if contest['standard'] %}
                 <span data-toggle="tooltip" title="This was a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>

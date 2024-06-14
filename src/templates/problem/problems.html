@@ -452,5 +452,12 @@
     
         window.location.href = url.toString();
     });
+
+    window.addEventListener("beforeunload", function () {
+        console.log("efefef");
+        if (url.searchParams.get('page') == 'Last') {
+            alert("gleb");
+        }
+    });
 </script>
 {% endblock %}

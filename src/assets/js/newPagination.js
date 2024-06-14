@@ -37,7 +37,7 @@ if (paginationDiv != null) {
 
         // kvp looks like ['key1=value1', 'key2=value2', ...]
         var kvp = document.location.search.substr(1).split('&');
-        let i = 0;
+        let i = 0, new_value = value;
 
         for(; i < kvp.length; i++){
             if (kvp[i].startsWith('page=')) {
@@ -46,6 +46,10 @@ if (paginationDiv != null) {
                 kvp[i] = pair.join('=');
                 break;
             }
+        }
+
+        if (value == "Last") {
+            new_value = totalPages;
         }
 
         if(i >= kvp.length){

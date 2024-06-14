@@ -440,7 +440,7 @@ def confirm_login(token):
         flash('Invalid login verification link', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 400
-    if pytz.utc.localize(datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(pytz.UTC):
+    if datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f%z") < datetime.now(pytz.UTC):
         flash('Login verification link expired; Please re-login', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 401
@@ -586,8 +586,7 @@ def reset_password_user(token):
     except Exception as e:
         sys.stderr.write(str(e))
         user_id = 0
-    if not user_id or pytz.utc.localize(datetime.strptime(token["expiration"],
-                                        "%Y-%m-%dT%H:%M:%S.%f")) < datetime.now(pytz.UTC):
+    if not user_id or datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f%z") < datetime.now(pytz.UTC):
         flash('Password reset link expired/invalid', 'danger')
         return redirect('/forgotpassword')
 
