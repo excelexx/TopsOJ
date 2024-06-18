@@ -187,9 +187,7 @@ def index():
 
         template = read_file(app.config['HOMEPAGE_FILE'])
         template_type = int(template[20])
-        return render_template(f"home_fragment/home{template_type}.html",
-                               data=data,
-                               length=-(-length // 10))
+        return render_template(f"homepage.html")
     else:
         return render_template("index.html", data=data, length=-(-length // 10), points_all_time=points_all_time, points_last_week=points_last_week, recent_contests=recent_contests, ongoing_contests=ongoing_contests, contests_happening_soon=contests_happening_soon)
 
