@@ -104,7 +104,7 @@ if (paginationDiv != null) {
                     insertParam(totalPages);
                     break;
                 default:
-                    insertParam(this.innerText);
+                    insertParam(this.innerText.trim());
                 }
             });
         }
