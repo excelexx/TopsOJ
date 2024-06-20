@@ -1383,6 +1383,7 @@ def create_organization():
         return render_template("organization/createorganization.html"), 400
     
     private = bool(private)
+    password_hash = None
     if private:
         password = request.form.get("password")
         password_confirmation = request.form.get("password_confirmation")
