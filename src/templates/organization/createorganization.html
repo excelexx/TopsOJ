@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 
-{% block title %}Create Announcement{% endblock %}
+{% block title %}Create Organization{% endblock %}
 {% block active %}Organizations{% endblock %}
 
 {% block main %}
@@ -47,9 +47,22 @@
                class="form-control mb-3"
                name="password"
                id="password"
-               placeholder="Join Password"
+               placeholder="Password"
+               type="password"
+               autocomplete="new-password"
                required>
-        <label for="name">Join Password</label>
+        <label for="name">Password (at least 8 characters)</label>
+    </div>
+    <div class="form-floating hidden">
+        <input autofocus
+               class="form-control mb-3"
+               name="password_confirmation"
+               id="password_confirmation"
+               placeholder="Password Confirmation"
+               type="password"
+               autocomplete="new-password"
+               required>
+        <label for="name">Confirm Password</label>
     </div>
     <br>
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
@@ -78,8 +91,10 @@
     document.querySelector("#private_org").addEventListener("change", function() {
         if (this.checked) {
             document.querySelector("#password").parentElement.classList.remove("hidden");
+            document.querySelector("#password_confirmation").parentElement.classList.remove("hidden");
         } else {
             document.querySelector("#password").parentElement.classList.add("hidden");
+            document.querySelector("#password_confirmation").parentElement.classList.add("hidden");
         }
     });
 </script>
