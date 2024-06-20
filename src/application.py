@@ -145,9 +145,10 @@ def check_for_testing():
 
 @app.before_request
 def check_for_team():
-    team_account = db.execute("SELECT team_account AS team FROM users WHERE username=?", session.get("username"))
-    if team_account and team_account[0]['team']:
-        flash("You are using a team account, most features are disabled.", "team")
+    if session.get("username"):
+        team_account = db.execute("SELECT team_account AS team FROM users WHERE username=?", session.get("username"))
+        if team_account and team_account[0]['team']:
+            flash("You are using a team account, most features are disabled.", "team")
 
 @app.route("/")
 def index():
@@ -333,6 +334,11 @@ def register():
                                site_key=app.config['HCAPTCHA_SITE']), code
     email = email.lower()
 
+    if password == '12345678':
+        flash("Please choose a password better than that.", "danger")
+        return render_template("auth/register.html",
+                               site_key=app.config['HCAPTCHA_SITE']), 400
+  
     # Ensure captcha is valid
     if app.config['USE_CAPTCHA']:
         if not check_captcha(app.config['HCAPTCHA_SECRET'],
@@ -1380,7 +1386,18 @@ def create_organization():
     
     private = bool(private)
     if private:
-        password_hash = generate_password_hash(request.form.get("password"))
+        password = request.form.get("password")
+        password_confirmation = request.form.get("password_confirmation")
+        if not password or len(password) < 8:
+            flash('Password must be at least 8 characters long.', 'danger')
+            return render_template("organization/createorganization.html"), 400
+        if password == '12345678':
+            flash('Please choose a password better than that.', 'danger')
+            return render_template("organization/createorganization.html"), 400
+        if password != password_confirmation:
+            flash('Passwords do not match.', 'danger')
+            return render_template("organization/createorganization.html"), 400
+        password_hash = generate_password_hash(password)
 
     db.execute("INSERT INTO organizations (name, owner_id, private, join_code) VALUES (:name, :owner_id, :private, :password)", name=name, owner_id=owner_id, private=private, password=password_hash)
     org_id = db.execute("SELECT id FROM organizations WHERE name=:name", name=name)[0]["id"]
