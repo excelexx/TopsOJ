@@ -129,20 +129,23 @@ def join_org(org_id):
 def join_private_org(org_id):
     if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
-    org_data = db.execute("SELECT private, name FROM organizations WHERE id=:oid", oid = org_id)
+    org_data = db.execute("SELECT private, name, join_code FROM organizations WHERE id=:oid", oid = org_id)
     if not org_data[0]['private']:
         return redirect("/organization/" + org_id)
     if request.method == "GET":
         return render_template("organization/joinprivate.html", org_data=org_data[0])
-    
     password = request.form.get("password")
     if not password:
         flash("Password cannot be empty.", "danger")
         return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
-    if not check_password_hash(org_data[0]["password"], password):
+    if not check_password_hash(org_data[0]["join_code"], password):
         flash("Incorrect password.", "danger")
         return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
-    
+    flash(f'You have joined the organization \"{org_data[0]["name"]}\".', 'success')
+    db.execute("INSERT INTO organization_members (org_id, user_id) VALUES (?, ?)", org_id, session["user_id"])
+    logger.info((f"User #{session['user_id']} ({session['username']}) joined "
+                 f"organization {org_id}"), extra={"section": "organization"})
+    return redirect("/organization/" + org_id)
 
 @api.route("/<org_id>/leave",  methods=["POST"])
 @login_required
@@ -151,6 +154,9 @@ def leave_org(org_id):
         return render_template("organization/org_noexist.html"), 404
     org_name = db.execute("SELECT name FROM organizations WHERE id=:oid", oid = org_id)[0]['name']
     user_id = request.form.get("user_id")
+    if not user_id:
+        flash("No user ID specified, please try again.", "danger")
+        return redirect("/organization/" + org_id)
     is_owner = user_id == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
     in_org = db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = user_id)
     if not in_org:
