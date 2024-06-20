@@ -1240,7 +1240,6 @@ def userinfo(username):
     better_points_users = db.execute("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE total_points > (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
     worse_points_users = db.execute("SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE total_points < (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
     total_points = better_points_users + worse_points_users
-    write_file("test.txt", str(better_points_users)+" "+str(worse_points_users)+" "+str(total_points))
 
     better_solves_users = db.execute("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE problems_solved > (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
     worse_solves_users = db.execute("SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE problems_solved < (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
@@ -1286,7 +1285,6 @@ def editprofile(username):
         return render_template("error/404.html"), 404
     uid = user_data[0]["id"]
     if (session["username"] != username or session["user_id"] != uid) and not check_perm(["SUPERADMIN"]):
-        write_file("test.txt", "very bad")
         return render_template("error/404.html"), 404
     if request.method == "GET":
         return render_template('profile/edit_profile.html', user_data=user_data[0])

@@ -23,7 +23,7 @@
                id="owner"
                placeholder="Owner (ID)"
                required>
-        <label for="name">Owner (ID)</label>
+        <label for="owner">Owner (ID)</label>
     </div>
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
     <div class="row" id="description" style="margin-top: 7px;">
@@ -42,28 +42,7 @@
         <input type="checkbox" id="private_org" name="private_org">
         <label for="private_org">Private Organization</label>
     </div>
-    <div class="form-floating hidden">
-        <input autofocus
-               class="form-control mb-3"
-               name="password"
-               id="password"
-               placeholder="Password"
-               type="password"
-               autocomplete="new-password"
-               required>
-        <label for="name">Password (at least 8 characters)</label>
-    </div>
-    <div class="form-floating hidden">
-        <input autofocus
-               class="form-control mb-3"
-               name="password_confirmation"
-               id="password_confirmation"
-               placeholder="Password Confirmation"
-               type="password"
-               autocomplete="new-password"
-               required>
-        <label for="name">Confirm Password</label>
-    </div>
+    <div id="private_org_fields"></div>
     <br>
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
@@ -77,7 +56,7 @@
     md_raw_description.innerText = "The markdown for the organization description goes here...";
     html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
     document.querySelector("#open_description").addEventListener("click", function() {
-        let inp_desc_data = "Type your announcement markdown here...";
+        let inp_desc_data = "Type your description markdown here...";
         if (desc_opened) inp_desc_data = md_raw_description.innerText;
         md2html_interactive(inp_desc_data).then((result) => {
             md_raw_description.innerText = result.md;
@@ -88,13 +67,40 @@
             if (!desc_opened) desc_opened = true;
         }).catch((e) => { console.error(e); });
     });
+
     document.querySelector("#private_org").addEventListener("change", function() {
+        const privateOrgFields = document.querySelector("#private_org_fields");
         if (this.checked) {
-            document.querySelector("#password").parentElement.classList.remove("hidden");
-            document.querySelector("#password_confirmation").parentElement.classList.remove("hidden");
+            const passwordField = document.createElement("div");
+            passwordField.className = "form-floating";
+            passwordField.innerHTML = `
+                <input class="form-control mb-3"
+                       name="password"
+                       id="password"
+                       placeholder="Password"
+                       type="password"
+                       autocomplete="new-password"
+                       required>
+                <label for="password">Password (at least 8 characters)</label>
+            `;
+            const passwordConfirmationField = document.createElement("div");
+            passwordConfirmationField.className = "form-floating";
+            passwordConfirmationField.innerHTML = `
+                <input class="form-control mb-3"
+                       name="password_confirmation"
+                       id="password_confirmation"
+                       placeholder="Password Confirmation"
+                       type="password"
+                       autocomplete="new-password"
+                       required>
+                <label for="password_confirmation">Confirm Password</label>
+            `;
+            privateOrgFields.appendChild(passwordField);
+            privateOrgFields.appendChild(passwordConfirmationField);
         } else {
-            document.querySelector("#password").parentElement.classList.add("hidden");
-            document.querySelector("#password_confirmation").parentElement.classList.add("hidden");
+            while (privateOrgFields.firstChild) {
+                privateOrgFields.removeChild(privateOrgFields.firstChild);
+            }
         }
     });
 </script>
