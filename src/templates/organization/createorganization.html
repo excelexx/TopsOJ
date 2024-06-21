@@ -56,7 +56,7 @@
     md_raw_description.innerText = "The markdown for the organization description goes here...";
     html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
     document.querySelector("#open_description").addEventListener("click", function() {
-        let inp_desc_data = "Type your description markdown here...";
+        let inp_desc_data = "*No organization description provided.*";
         if (desc_opened) inp_desc_data = md_raw_description.innerText;
         md2html_interactive(inp_desc_data).then((result) => {
             md_raw_description.innerText = result.md;
