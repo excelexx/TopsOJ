@@ -12,6 +12,7 @@
                 <h5 class="card-title"><b>Members & Security</b></h5>
                 <p class="card-text">Manage the organization description and members.</p>
                 <a class="btn btn-primary" href="/organization/{{ data['id'] }}/members" role="button">Manage Members</a>
+                <a class="btn btn-primary" href="/organization/{{ data['id'] }}/edit" role="button">Edit Description</a>
                 {% if data['private'] %}
                     <a class="btn btn-primary" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 10px;">Change Join Password</a>
                 {% endif %}
