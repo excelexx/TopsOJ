@@ -15,6 +15,28 @@
     {% endif %}
     {{ data["name"] }}
 </h1>
+<div id="time-taken">
+    <input id="start" name="controls" type="radio" class="hidden">
+    <input id="stop" name="controls" type="radio" class="hidden">
+    <input id="reset" name="controls" type="radio" class="hidden">
+    
+        <div class="problem-timer px-2">
+            <span>Time Passed: <b style="font-family: monospace;">00:00:00.00</b></span>
+        </div>
+    
+    <div class="problem-timer-controls">
+        <label for="start">
+            <i class="fa fa-play"></i>
+        </label>
+        <label for="stop">
+            <i class="fa fa-pause"></i>
+        </label>
+        <label for="reset">
+            <i class="fa fa-refresh"></i>
+        </label>
+    </div>
+</div>
+<hr>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
     <div id="confirm" style="display: none;">
         <form method="post" style="margin-bottom: 1rem;" action="">
@@ -120,21 +142,57 @@
         hints.classList.toggle("hidden");
     });
 
-    const answerInput = document.getElementById("answer");
-    const submitButton = document.getElementById("submit");
+    {% if timed_mode %}
+        // Select necessary elements
+        const startRadio = document.getElementById('start');
+        const stopRadio = document.getElementById('stop');
+        const resetRadio = document.getElementById('reset');
+        const timerDisplay = document.querySelector('#time-taken .problem-timer span');
 
-    {% if not team_account %}
-        answerInput.addEventListener("input", function() {
-            if (answerInput.value.trim() === "") {
-                submitButton.style.transition = "background-color 0.5s";
-                submitButton.style.backgroundColor = "";
-            } else {
-                submitButton.style.transition = "background-color 0.5s";
-                submitButton.style.backgroundColor = "#741F22";
+        let startTime = 0; // Variable to store start time in milliseconds
+        let timerInterval; // Variable to hold the setInterval reference
+
+        // Function to format time in HH:mm:ss.SS format
+        function formatTime(milliseconds) {
+            const totalSeconds = Math.floor(milliseconds / 1000);
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            const millisecondsFormatted = Math.floor((milliseconds % 1000) / 10);
+
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${millisecondsFormatted.toString().padStart(2, '0')}`;
+        }
+
+        // Event listener for start button
+        startRadio.addEventListener('change', function() {
+            if (startRadio.checked) {
+                // Start the timer
+                const startTimeStamp = Date.now() - startTime;
+                timerInterval = setInterval(function() {
+                    const elapsedTime = Date.now() - startTimeStamp;
+                    timerDisplay.textContent = formatTime(elapsedTime);
+                }, 10);
+            }
+        });
+
+        // Event listener for stop button
+        stopRadio.addEventListener('change', function() {
+            if (stopRadio.checked) {
+                // Pause the timer
+                clearInterval(timerInterval);
+            }
+        });
+
+        // Event listener for reset button
+        resetRadio.addEventListener('change', function() {
+            if (resetRadio.checked) {
+                // Reset the timer
+                clearInterval(timerInterval);
+                startTime = 0;
+                timerDisplay.textContent = '00:00:00.00';
             }
         });
     {% endif %}
-
 </script>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
 <script>

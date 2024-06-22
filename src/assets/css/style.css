@@ -1005,6 +1005,52 @@ input {
     }
 }
 
+/*********************************** PROBLEM TIMER ***********************************/
+
+.problem-timer {
+    overflow: hidden;
+    display: inline-block;
+    border-radius: 10px;
+    font-size: 1.5em;
+}
+
+.problem-timer-controls label {
+    cursor: pointer;
+    font-size: 1em;
+    border-radius: 50%;
+    color: white;
+    display: inline-flex;
+    width: 2.5em;
+    height: 2.5em;
+    justify-content: center;
+    align-items: center;
+}
+
+.problem-timer-controls label:nth-child(1) {
+    background-color: #4caf50;
+}
+
+.problem-timer-controls label:nth-child(1):hover {
+    background-color: #81c784;
+}
+
+.problem-timer-controls label:nth-child(2) {
+    background-color: #f44336;
+}
+
+.problem-timer-controls label:nth-child(2):hover {
+    background-color: #e57373;
+}
+
+.problem-timer-controls label:nth-child(3) {
+    background-color: #2196f3;
+}
+
+.problem-timer-controls label:nth-child(3):hover {
+    background-color: #64b5f6;
+}
+
+
 /****************** COLOURS **********************************/
 .white {
     color: #ffffff!important;

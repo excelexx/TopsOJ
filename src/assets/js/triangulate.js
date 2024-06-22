@@ -106,7 +106,7 @@ function createOverlay() {
         countdownText.style.fontSize = "48px";
         countdownText.style.fontWeight = "bold";
         countdownText.style.color = "#ffffff";
-        countdownText.textContent = pre_text + seconds; // Initial countdown value
+        countdownText.textContent = pre_text + seconds.toFixed(1); // Initial countdown value with 1/10th of seconds
         countdownOverlay.appendChild(countdownText);
     
         document.body.appendChild(countdownOverlay);
@@ -114,14 +114,14 @@ function createOverlay() {
         // Countdown timer
         var count = seconds;
         var countdownInterval = setInterval(function() {
-            count--;
-            countdownText.textContent = pre_text + count.toString();
-            if (count === 0) {
+            count -= 0.1;
+            countdownText.textContent = pre_text + count.toFixed(1).toString();
+            if (count <= 0) {
                 clearInterval(countdownInterval);
                 countdownOverlay.style.display = "none";
 
             }
-        }, 1000);
+        }, 100);
     }
 
     document.querySelector("#start-button").addEventListener("click", function() {

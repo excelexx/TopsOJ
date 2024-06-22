@@ -21,6 +21,7 @@ def problem(problem_id):
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
     team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
+    timed_mode = db.execute("SELECT timed_mode FROM users WHERE id=:uid", uid=session["user_id"])[0]['timed_mode'] if session.get("user_id") else False
 
     # Ensure problem exists
     if len(data) != 1 or (data[0]["draft"] == 1 and not check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])):
@@ -58,7 +59,7 @@ def problem(problem_id):
             nxt = "/problem/"+increment(data[0]['id'])
 
     if request.method == "GET":
-        return render_template('problem/problem.html', data=data[0], username=session['username'] if session.get("user_id") else "" , tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account)
+        return render_template('problem/problem.html', data=data[0], username=session['username'] if session.get("user_id") else "" , tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account, timed_mode=timed_mode)
     
     if team_account:
         flash("You are using a team account, so you aren't allowed to submit to problems!", "danger")
