@@ -468,7 +468,8 @@ def confirm_login(token):
 def settings():
     highlight_tags = bool(request.args.get("highlight_tags"))
     show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags']
-    return render_template("settings.html", show_tags=show_tags, highlight_tags=highlight_tags)
+    timed_mode = db.execute("SELECT timed_mode FROM users WHERE id=:uid", uid=session["user_id"])[0]['timed_mode']
+    return render_template("settings.html", show_tags=show_tags, highlight_tags=highlight_tags, timed_mode=timed_mode)
 
 
 @app.route("/settings/changepassword", methods=["GET", "POST"])
@@ -540,6 +541,15 @@ def toggle2fa():
 def toggletags():
     show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags']
     db.execute("UPDATE users SET show_global_tags=:new_show_tags WHERE id=:uid", new_show_tags=not show_tags,uid=session["user_id"])
+    flash("Successfully changed tag showing setting.", "success")
+    return redirect("/settings")
+
+@app.route("/settings/toggletimed")
+@login_required
+def toggletimed():
+    timed_mode = db.execute("SELECT timed_mode FROM users WHERE id=:uid", uid=session["user_id"])[0]['timed_mode']
+    db.execute("UPDATE users SET timed_mode=:new_timed_mode WHERE id=:uid", new_timed_mode=not timed_mode,uid=session["user_id"])
+    flash("Successfully changed timed mode setting.", "success")
     return redirect("/settings")
 
 @app.route("/forgotpassword", methods=["GET", "POST"])

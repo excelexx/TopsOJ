@@ -5,22 +5,40 @@
 
 {% block main %}
 <h1>Settings</h1> <br>
-<div class="col" style="margin-left: 10px;">
-    <a class="btn btn-danger fw-bold row" href="/settings/changepassword" role="button">Change Password</a>
-    <br>
-    <br>
-    <a class="btn btn-danger fw-bold row" href="/settings/toggle2fa" role="button">Toggle 2FA</a>
-    <br>
-    <br>
-    <a class="btn btn-danger fw-bold row" href="#" id="btnApi" role="button">Generate New API Key</a>
-    <br>
-    <div class="hidden">
-        <h3>Keep your API key safe. Do not share it with anyone!</h3>
-        <textarea disabled class="apikey font-mono" cols="36" rows="1"></textarea>
+<div class="row g-3">
+    <div class="col-md-6">
+        <a class="btn btn-lg btn-danger fw-bold w-100" href="/settings/changepassword" role="button">Change Password</a>
     </div>
-    <br>
-        <a class="btn btn-danger fw-bold row"{% if highlight_tags %} style="box-shadow: 0px 0px 7px 7px lightblue;"{% endif %} href="/settings/toggletags" id="btnApi" role="button">Toggle Tag Showing (Currently {% if show_tags %}ON{% else %}OFF{% endif %})</a>
+    <div class="col-md-6">
+        <a class="btn btn-lg btn-danger fw-bold w-100" href="/settings/toggle2fa" role="button">Toggle 2FA</a>
     </div>
+    <div class="col-md-6">
+        <a class="btn btn-lg btn-primary fw-bold w-100" href="#" id="btnApi" role="button">Generate New API Key</a>
+        <div class="col-12 mt-3 hidden" id="apiKeyInfo">
+            <h4>Keep your API key safe. Do not share it with anyone!</h4>
+            <details>
+                <summary>Click to reveal API key</summary>
+                <textarea disabled class="apikey font-mono" cols="36" rows="1"></textarea>
+            </details>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <a class="btn btn-lg btn-primary fw-bold w-100" {% if highlight_tags %} style="box-shadow: 0 0 7px 7px lightblue;"{% endif %} href="/settings/toggletags" id="btnApi" role="button">
+            Toggle Tag Showing (Currently <u>{% if show_tags %}ON{% else %}OFF{% endif %}</u>)
+        </a>
+    </div>
+    <div class="col-md-6">
+        <a class="btn btn-lg btn-primary fw-bold w-100" {% if highlight_tags %} style="box-shadow: 0 0 7px 7px lightblue;"{% endif %} href="/settings/toggletimed" id="btnApi" role="button">
+            Toggle Timed Mode (Currently <u>{% if timed_mode %}ON{% else %}OFF{% endif %}</u>)
+        </a>
+    </div>
+    <div class="col-12">
+        <details class="mt-3">
+            <summary>What is Timed Mode?</summary>
+            <p>Timed mode is a feature that lets you measure how long it takes you to solve a problem by displaying a timer and telling you your time taken once you submit a correct answer.</p>
+        </details>
+    </div>
+</div>
 {% endblock %}
 {% block script %}
 <script>
@@ -33,7 +51,7 @@
         }).then(b => b.text()).then(b => {
             const outputDiv = document.querySelector(".apikey");
             outputDiv.value = b;
-            outputDiv.parentElement.classList.remove("hidden");
+            outputDiv.parentElement.parentElement.classList.remove("hidden");
         });
     });
 </script>

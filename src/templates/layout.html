@@ -68,7 +68,7 @@
                                        type="checkbox" style="margin-top: 12px;">
                             </div>
                             <div class="dropdown" id="user-dropdown" style="top: 7%;">
-                                <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" style="background: transparent;"> Welcome, <b>{{ session.username }}</b>.<span class="caret"></span></button>
+                                <button class="btn dropdown-toggle" data-bs-toggle="dropdown" style="background: transparent; border-color: #DACFBE!important; color: white;"> Welcome, <b>{{ session.username }}</b>.<span class="caret"></span></button>
                                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
                                     <li><a class="dropdown-item" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
                                     <li><a class="dropdown-item" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile/edit">Edit Profile</a></li>
