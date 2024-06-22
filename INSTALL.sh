@@ -81,7 +81,8 @@ CREATE TABLE 'users' (
     'contests_completed' integer NOT NULL DEFAULT(0),
     'problems_solved' integer NOT NULL DEFAULT(0),
     'team_account' boolean NOT NULL DEFAULT(0),
-    'show_global_tags' boolean NOT NULL DEFAULT(1)
+    'show_global_tags' boolean NOT NULL DEFAULT(1),
+    'timed_mode' boolean NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'organizations' (
     'id' integer PRIMARY KEY NOT NULL,
