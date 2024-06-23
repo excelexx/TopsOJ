@@ -17,7 +17,6 @@ logger = logging.getLogger("TOPSOJ")
 
 @api.route('<problem_id>', methods=["GET", "POST"])
 def problem(problem_id):
-    write_file("test.txt", str(session)+"\n"+str(session.get("user_id")))
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
     team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
