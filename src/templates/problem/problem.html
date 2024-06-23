@@ -15,27 +15,29 @@
     {% endif %}
     {{ data["name"] }}
 </h1>
-<div id="time-taken">
-    <input id="start" name="controls" type="radio" class="hidden">
-    <input id="stop" name="controls" type="radio" class="hidden">
-    <input id="reset" name="controls" type="radio" class="hidden">
-    
-        <div class="problem-timer px-2">
-            <span>Time Passed: <b style="font-family: monospace;">00:00:00.00</b></span>
+{% if timed_mode %}
+    <div id="time-taken">
+        <input id="start" name="controls" type="radio" class="hidden">
+        <input id="stop" name="controls" type="radio" class="hidden">
+        <input id="reset" name="controls" type="radio" class="hidden">
+        
+            <div class="problem-timer px-2">
+                <span>Time Passed: <b style="font-family: monospace;">00:00:00.00</b></span>
+            </div>
+        
+        <div class="problem-timer-controls">
+            <label for="start">
+                <i class="fa fa-play"></i>
+            </label>
+            <label for="stop">
+                <i class="fa fa-pause"></i>
+            </label>
+            <label for="reset">
+                <i class="fa fa-refresh"></i>
+            </label>
         </div>
-    
-    <div class="problem-timer-controls">
-        <label for="start">
-            <i class="fa fa-play"></i>
-        </label>
-        <label for="stop">
-            <i class="fa fa-pause"></i>
-        </label>
-        <label for="reset">
-            <i class="fa fa-refresh"></i>
-        </label>
     </div>
-</div>
+{% endif %}
 <hr>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
     <div id="confirm" style="display: none;">
@@ -166,7 +168,6 @@
         // Event listener for start button
         startRadio.addEventListener('change', function() {
             if (startRadio.checked) {
-                // Start the timer
                 const startTimeStamp = Date.now() - startTime;
                 timerInterval = setInterval(function() {
                     const elapsedTime = Date.now() - startTimeStamp;
