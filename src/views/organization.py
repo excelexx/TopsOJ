@@ -118,7 +118,10 @@ def join_org(org_id):
     org_data = db.execute("SELECT private, name FROM organizations WHERE id=:oid", oid = org_id)
     if org_data[0]['private'] and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/organization/" + org_id)
-    db.execute("INSERT INTO organization_members (org_id, user_id) VALUES (?, ?)", org_id, session["user_id"])
+    if db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"]):
+        flash("You are already in this organization.", 'danger'), 400
+        return redirect("/organization/" + org_id)
+    db.execute("INSERT INTO organization_members (org_id, user_id, admin) VALUES (?, ?, ?)", org_id, session["user_id"], check_perm(["ADMIN", "SUPERADMIN"]))
     flash(f'You have joined the organization \"{org_data[0]["name"]}\".', 'success')
     logger.info((f"User #{session['user_id']} ({session['username']}) joined "
                  f"organization {org_id}"), extra={"section": "organization"})
@@ -141,6 +144,9 @@ def join_private_org(org_id):
     if not check_password_hash(org_data[0]["join_code"], password):
         flash("Incorrect password.", "danger")
         return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
+    if db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"]):
+        flash("You are already in this organization.", 'danger'), 400
+        return redirect("/organization/" + org_id)
     flash(f'You have joined the organization \"{org_data[0]["name"]}\".', 'success')
     db.execute("INSERT INTO organization_members (org_id, user_id) VALUES (?, ?)", org_id, session["user_id"])
     logger.info((f"User #{session['user_id']} ({session['username']}) joined "
