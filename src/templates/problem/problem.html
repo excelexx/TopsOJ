@@ -166,12 +166,12 @@
         }
 
         // Event listener for start button
+        let current_time_milliseconds = 0;
         startRadio.addEventListener('change', function() {
             if (startRadio.checked) {
-                const startTimeStamp = Date.now() - startTime;
                 timerInterval = setInterval(function() {
-                    const elapsedTime = Date.now() - startTimeStamp;
-                    timerDisplay.innerHTML = `<span>Time Passed: <b style="font-family: monospace;">${formatTime(elapsedTime)}</b></span>`;
+                    current_time_milliseconds += 10;
+                    timerDisplay.innerHTML = `<span>Time Passed: <b style="font-family: monospace;">${formatTime(current_time_milliseconds)}</b></span>`;
                 }, 10);
             }
         });
@@ -189,7 +189,7 @@
             if (resetRadio.checked) {
                 // Reset the timer
                 clearInterval(timerInterval);
-                startTime = 0;
+                current_time_milliseconds = 0;
                 timerDisplay.innerHTML = '<span>Time Passed: <b style="font-family: monospace;">00:00:00.00</b></span>';
             }
         });
