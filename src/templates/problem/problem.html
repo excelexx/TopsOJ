@@ -95,7 +95,7 @@
         </form>
 
         <div>
-            <b>Category:</b> {{ data["category"] }}<br>
+            <b>Category:</b> <a href="/problems?category={{ data["category"] }}">{{ data["category"] }}</a><br>
             <b>Points:</b> {{ data["point_value"] }}<br>
             <b><a href="/problems">Back to practice</a></b>
             {% if session.user_id %}
