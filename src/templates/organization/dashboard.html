@@ -19,26 +19,28 @@
             </div>
         </div>
     </div>
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-red">
-            <div class="card-body">
-                <h5 class="card-title"><b>Data Management</b></h5>
-                <p class="card-text">Manage the organization data, including problems, contests, and content.</p>
-                {% if data['private'] %}
-                    <a class="btn btn-primary" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
-                    <a style="margin-left: 5px;" class="btn btn-secondary" href="/organization/{{ data['id'] }}/createproblem" role="button">Create Private Problem</a>
-                    <br>
-                    <a class="btn btn-primary" style="margin-top: 10px;" href="/organization/{{ data['id'] }}/edit" role="button">Edit Description</a>
+    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+        <div class="col-sm-6 admin-card">
+            <div class="card bg-ld-red">
+                <div class="card-body">
+                    <h5 class="card-title"><b>Data Management</b></h5>
+                    <p class="card-text">Manage the organization data, including problems, contests, and content.</p>
+                    {% if data['private'] %}
+                        <a class="btn btn-primary" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
+                        <a style="margin-left: 5px;" class="btn btn-secondary" href="/organization/{{ data['id'] }}/createproblem" role="button">Create Private Problem</a>
+                        <br>
+                        <a class="btn btn-primary" style="margin-top: 10px;" href="/organization/{{ data['id'] }}/edit" role="button">Edit Description</a>
 
-                {% endif %}
-                {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                    <hr>
-                    <span><b style="color: red!important;">WARNING:</b> Deleting an organization is <b>irreversible</b>.</span>
-                    <br>
-                    <a class="btn btn-outline-danger" href="/organization/{{ data['id'] }}/delete" role="button" style="margin-top: 10px;">Delete</a>
-                {% endif %}
+                    {% endif %}
+                    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                        <hr>
+                        <span><b style="color: red!important;">WARNING:</b> Deleting an organization is <b>irreversible</b>.</span>
+                        <br>
+                        <a class="btn btn-outline-danger" href="/organization/{{ data['id'] }}/delete" role="button" style="margin-top: 10px;">Delete</a>
+                    {% endif %}
+                </div>
             </div>
         </div>
-    </div>
+    {% endif %}
 </div>
 {% endblock %}
