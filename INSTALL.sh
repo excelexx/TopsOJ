@@ -82,7 +82,8 @@ CREATE TABLE 'users' (
     'problems_solved' integer NOT NULL DEFAULT(0),
     'team_account' boolean NOT NULL DEFAULT(0),
     'show_global_tags' boolean NOT NULL DEFAULT(1),
-    'timed_mode' boolean NOT NULL DEFAULT(0)
+    'timed_mode' boolean NOT NULL DEFAULT(0),
+    'streak' integer NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'organizations' (
     'id' integer PRIMARY KEY NOT NULL,
@@ -100,14 +101,6 @@ CREATE TABLE 'organization_members' (
     'date_joined' datetime NOT NULL DEFAULT(datetime('now')),
     UNIQUE(org_id, user_id) ON CONFLICT ABORT
 );
-CREATE TABLE 'messages' {
-    'id' integer PRIMARY KEY NOT NULL,
-    'sender_id' integer NOT NULL,
-    'recipient_id' integer NOT NULL,
-    'date_sent' datetime NOT NULL DEFAULT(datetime('now')),
-    'message' varchar(1005) NOT NULL,
-    'read' boolean NOT NULL DEFAULT(0)
-};
 CREATE TABLE 'user_perms' (
     'user_id' integer NOT NULL,
     'perm_id' integer NOT NULL,
