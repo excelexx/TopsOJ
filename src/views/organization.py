@@ -20,13 +20,17 @@ def organization(org_id):
     member_count = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM organization_members WHERE org_id=:oid", oid = org_id)[0]["cnt"]
     inside_organization = False
     owned = False
+
     if session.get("user_id"):
         user_org_data = db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"])
         if user_org_data:
             inside_organization = True
             if user_org_data[0]["admin"] == 1:
                 owned = True
-    return render_template("organization/organization.html", data=data[0], owner=owner, member_count=member_count,inside_organization=inside_organization, owned=owned)
+
+    all_time_points = db.execute("SELECT users.* FROM users INNER JOIN organization_members ON users.id=organization_members.user_id WHERE organization_members.org_id=? ORDER BY total_points DESC LIMIT ?", org_id, min(3, member_count))
+
+    return render_template("organization/organization.html", data=data[0], owner=owner, member_count=member_count,inside_organization=inside_organization, owned=owned, all_time_points=all_time_points)
 
 @api.route("/<org_id>/members")
 def org_members(org_id):
@@ -36,6 +40,7 @@ def org_members(org_id):
     org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
     user_data = db.execute("SELECT users.* FROM users INNER JOIN organization_members ON users.id=organization_members.user_id WHERE organization_members.org_id=? ORDER BY total_points DESC", org_id)
     is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+
     return render_template("organization/members.html", org_data=org_data[0], user_data=user_data, is_owner=is_owner)
 
 @api.route("/<org_id>/members/remove", methods=["POST"])
