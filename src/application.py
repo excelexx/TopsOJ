@@ -940,7 +940,7 @@ def mockgenerator():
 
             elif contest_type == "aime":
                 raw_pnames = []
-                base_directory = f"static/AIME/{type}/{year_type}"
+                base_directory = f"static/AIME/{+type if int(year_type) >= 2000 else 'pre_2000'}/{year_type}"
                 for f in os.listdir(base_directory):
                     parts = f.split('_')
                     num = parts[-1][1:-4].zfill(2)
