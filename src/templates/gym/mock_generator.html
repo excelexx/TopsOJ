@@ -147,16 +147,17 @@
         var contest_type = document.querySelector('#contest-type').value;
         var mock_type = document.querySelector('#mock-type').value;
         var still_needed = false;
+        var year = document.querySelector('#year-type').value;
 
         if (mock_type == "year") {
             if (contest_type == "amc10" || contest_type == "amc12") {
                 document.querySelector('#type-form-exterior').innerHTML = `<select class="form-select answer-choice" aria-label="Type" id="type-form" name="type-form" style="border: 1px solid gray; margin-bottom: 2px;"><option value="" selected>------</option><option value="A">A</option><option value="B">B</option></select><br>`;
-            } else if (contest_type == "aime") {
+            } else if (contest_type == "aime" && year >= 2000) {
                 document.querySelector('#type-form-exterior').innerHTML = `<select class="form-select answer-choice" aria-label="Type" id="type-form" name="type-form" style="border: 1px solid gray; margin-bottom: 2px;"><option value="" selected>------</option><option value="I">I</option><option value="II">II</option></select><br>`;
             }
 
             document.querySelector('#year-container').classList.remove('hidden');
-            if (contest_type == "amc10" || contest_type == "amc12" || contest_type == "aime") {
+            if (contest_type == "amc10" || contest_type == "amc12" || (contest_type == "aime" && year >= 2000)) {
                 still_needed = true;
                 document.querySelector("#type-container").classList.remove('hidden');
             }
