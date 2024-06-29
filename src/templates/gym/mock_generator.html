@@ -181,10 +181,11 @@
     function submitMock() {
         var contest_type = document.querySelector('#contest-type').value;
         var mock_type = document.querySelector('#mock-type').value;
+        var year = document.querySelector('#year-type').value;
         var year_type = "", type = "";
         if (mock_type == "year") {
             year_type = document.querySelector('#year-type').value;
-            if (contest_type == "amc10" || contest_type == "amc12" || contest_type == "aime") {
+            if (contest_type == "amc10" || contest_type == "amc12" || (contest_type == "aime" && year >= 2000)) {
                 type = document.querySelector('#type-form').value;
             }
         } else {
