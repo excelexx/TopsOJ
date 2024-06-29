@@ -95,17 +95,19 @@ function createOverlay() {
         countdownOverlay.style.left = "0";
         countdownOverlay.style.width = "100%";
         countdownOverlay.style.height = "100%";
-        countdownOverlay.style.backgroundColor = "rgba(0, 0, 0, 0.5)";
+        countdownOverlay.style.backdropFilter = "blur(7px)";
         countdownOverlay.style.display = "flex";
         countdownOverlay.style.justifyContent = "center";
         countdownOverlay.style.alignItems = "center";
         countdownOverlay.style.zIndex = "9999";
+        countdownOverlay.style.transition = "opacity 0.5s ease-in"; // Add transition for fade effect
     
         var countdownText = document.createElement("div");
         countdownText.style.fontFamily = "Arial, sans-serif";
         countdownText.style.fontSize = "48px";
         countdownText.style.fontWeight = "bold";
-        countdownText.style.color = "#ffffff";
+        countdownText.style.color = "black!important";
+        countdownText.style.textShadow = "0 0 5px black";
         countdownText.textContent = pre_text + seconds.toFixed(1); // Initial countdown value with 1/10th of seconds
         countdownOverlay.appendChild(countdownText);
     
@@ -114,14 +116,19 @@ function createOverlay() {
         // Countdown timer
         var count = seconds;
         var countdownInterval = setInterval(function() {
-            count -= 0.1;
-            countdownText.textContent = pre_text + count.toFixed(1).toString();
+            count -= 0.01;
+            if (count < 0) {
+                count = 0;
+            }
+            countdownText.textContent = pre_text + count.toFixed(2).toString() + "s";
             if (count <= 0) {
                 clearInterval(countdownInterval);
-                countdownOverlay.style.display = "none";
-
+                countdownOverlay.style.opacity = "0"; // Start fading out
+                setTimeout(function() {
+                    countdownOverlay.style.display = "none";
+                }, 500);
             }
-        }, 100);
+        }, 10);
     }
 
     document.querySelector("#start-button").addEventListener("click", function() {
@@ -129,7 +136,7 @@ function createOverlay() {
         document.querySelector("#game-overlay").style.display = "none";
         document.querySelector("#lb-btn").style.display = "none";
         document.querySelector("#game-div").classList.remove("hidden");
-        startCountdown("", 5);
+        startCountdown("Game Starting In ", 5);
         window.scrollTo(0, document.body.scrollHeight);
         setTimeout(function() {
             var canvas;
@@ -289,7 +296,7 @@ function createOverlay() {
         
             function nextLevel() {
                 if (level < 3) {
-                    startCountdown("", 3);
+                    startCountdown("Next Level In ", 3);
                     setTimeout(function() {
                         canClick = true;
                         if (level == 3) {
@@ -307,7 +314,7 @@ function createOverlay() {
                         drawTriangle();
                         cursorX = -1;
                         timestamp = Date.now();
-                    }, 3000);
+                    }, 3500);
                 } else {
                     var overlay = document.createElement("div");
                     overlay.style.position = "fixed";
@@ -386,7 +393,7 @@ function createOverlay() {
                 takeSub();
                 nextLevel();
             });
-        }, 5000);
+        }, 5500);
     });
 }
 
