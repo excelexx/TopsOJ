@@ -21,8 +21,8 @@
     <hr>
     <a class="badge bg-primary rounded-pill growable"
        style="padding: 10px; font-size: 15px; margin-right: 10px;"
-       href="{% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-            /admin/submissions?username={{ user_data["username"] }}&problem_id=&correct="
+       href={% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+            "/admin/submissions?username={{ user_data["username"] }}&problem_id=&correct="
         {% else %}
             "/submissions?username={{ user_data["username"] }}&problem_id=&correct="
         {% endif %}>

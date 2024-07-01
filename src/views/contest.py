@@ -363,7 +363,7 @@ def contest_problem(contest_id, problem_id):
             can_prev = False
             nxt_set = "s1p1"
         elif problem_id != "set_bonus":
-            problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
+            problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1' AND contest_id=:cid", cid=contest_id)[0]['cnt']
             categories = db.execute("SELECT category FROM contest_problems WHERE category LIKE 'Set%'")
             total_sets = max(int(val['category'].split(' ')[-1]) for val in categories)
             set_number, problem_number = map(int, re.findall(r'\d+', problem_id))

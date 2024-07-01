@@ -48,13 +48,14 @@
 </h4>
 
 {% if not generate %}
-<p>Welcome to the Mock Generator! Each generated mock is guaranteed to be unique. If there are any issues with the mock please tell us in our discord server.<br><b>Note that the timer automatically starts upon generation</b>.</p>
+<p>Welcome to the Mock Generator! Each generated mock is guaranteed to be unique. If there are any issues with the mock please tell us in our discord server.<br><b>Note that the timer automatically starts upon generation</b>.</p><br>
+<b class="card">The AMC 8 Generator is currently experiencing technical difficulties, please be patient while the development team works on it.</b><br><br>
 <span><b>Select a contest to mock:</b></span><br>
 <div id="contest-container">
     <form id="contest-form" action="" method="GET">
         <select class="form-select answer-choice" aria-label="Contest" id="contest-type" name="contest-type" style="border: 1px solid gray; margin-bottom: 2px;">
             <option value="" selected>------</option>
-            <option value="amc8">AMC 8</option>
+            <option disabled value="amc8">AMC 8</option>
             <option value="amc10">AMC 10</option>
             <option value="amc12">AMC 12</option>
             <option value="aime">AIME</option>
@@ -181,12 +182,17 @@
     function submitMock() {
         var contest_type = document.querySelector('#contest-type').value;
         var mock_type = document.querySelector('#mock-type').value;
-        var year = document.querySelector('#year-type').value;
+        
         var year_type = "", type = "";
         if (mock_type == "year") {
             year_type = document.querySelector('#year-type').value;
-            if (contest_type == "amc10" || contest_type == "amc12" || (contest_type == "aime" && year >= 2000)) {
-                type = document.querySelector('#type-form').value;
+            if (contest_type == "amc10" || contest_type == "amc12" || contest_type == "aime") {
+                var year = document.querySelector('#year-type').value;
+                if (year >= 2000) {
+                    type = document.querySelector('#type-form').value;
+                } else {
+                    type = "-";
+                }
             }
         } else {
             year_type = "-1";
