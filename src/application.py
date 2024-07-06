@@ -637,7 +637,7 @@ def contests():
         "SELECT * FROM contests WHERE start > datetime('now') ORDER BY start DESC")
     for contest in current:
         contest['first_time'] = False
-        user_info = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest['id'], uid=session['user_id'])
+        user_info = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest['id'], uid=session['user_id']) if session.get("user_id") else {}
         if not user_info:
             contest['first_time'] = True
         else:
