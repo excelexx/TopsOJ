@@ -55,7 +55,7 @@
     <form id="contest-form" action="" method="GET">
         <select class="form-select answer-choice" aria-label="Contest" id="contest-type" name="contest-type" style="border: 1px solid gray; margin-bottom: 2px;">
             <option value="" selected>------</option>
-            <option disabled value="amc8">AMC 8</option>
+            <option value="amc8">AMC 8</option>
             <option value="amc10">AMC 10</option>
             <option value="amc12">AMC 12</option>
             <option value="aime">AIME</option>
@@ -466,7 +466,7 @@
             anchorElement.target = "_blank";
             problem_div.appendChild(document.createElement("br"));
             problem_div.appendChild(anchorElement);
-            {% if contest_type != "AIME" or contest_type != "AMC 8" %}
+            {% if contest_type == "AMC 10" or contest_type == "AMC 12" %}
                 if (select.value == "no-answer") {
                     blank.push(problemIds[i-1]);
                     score += 1.5;
@@ -597,7 +597,7 @@
         countdownOverlay.style.left = "0";
         countdownOverlay.style.width = "100%";
         countdownOverlay.style.height = "100%";
-        countdownOverlay.style.backdropFilter = "blur(7px)";
+        countdownOverlay.style.backdropFilter = "blur(8px)";
         countdownOverlay.style.display = "flex";
         countdownOverlay.style.justifyContent = "center";
         countdownOverlay.style.alignItems = "center";

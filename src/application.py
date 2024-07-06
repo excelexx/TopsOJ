@@ -902,6 +902,16 @@ def mockgenerator():
                 pids = [f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}" for year, tp, problem in zip(years, types, problems)]
                 problems = [os.path.join(base_path, f"{year}/{tp}/{fname}") for year, tp, fname in zip(years, types, file_names)]
             
+            elif contest_type == "amc8":
+                for group in ranges_2:
+                    random.shuffle(group)
+                problems = [problem for group in ranges_2 for problem in group]
+                base_path = f"static/AMC/8/"
+                years = [year if year != 2021 else random.choice([2020, 2022]) for year in years]
+                file_names = [f"{str(year)[-2:]}_{contest_type}_p{problem}.png" for year, problem in zip(years, problems)]
+                pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
+                problems = [os.path.join(base_path, f"{year}/{fname}") for year, fname in zip(years, file_names)]
+            
             elif contest_type == "aime":
                 for group in ranges_1:
                     random.shuffle(group)
@@ -921,6 +931,7 @@ def mockgenerator():
                 pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
                 problems = [os.path.join(base_path, f"{year}/{fname}") for year, fname in zip(years,file_names)]
 
+            write_file("test.txt", str(years) + "\n\n" + str(pids) + "\n\n" + str([db.execute("SELECT id, flag FROM problems WHERE id=:pid", pid=pid) for pid in pids]))
             answers = [db.execute("SELECT flag FROM problems WHERE id=:pid", pid=pid)[0]['flag'] for pid in pids]    
         elif mock_type == "year":
             if contest_type in ["amc8", "amc10", "amc12"]:
