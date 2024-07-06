@@ -185,6 +185,7 @@ def editcontest(contest_id):
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     show_verdict = bool(request.form.get("show_verdict"))
     team = bool(request.form.get("team"))
+    new_export_category = request.form.get("export_category")
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -201,8 +202,8 @@ def editcontest(contest_id):
         return render_template("contest/edit.html"), 400
 
     db.execute(("UPDATE contests SET name=?, start=datetime(?), end=datetime(?), "
-                "scoreboard_visible=?, team_contest=?, show_verdict=? WHERE id=?"),
-               new_name, start, end, scoreboard_visible, team, show_verdict, contest_id)
+                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=? WHERE id=?"),
+               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, contest_id)
 
     write_file(f'metadata/contests/{contest_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/description.html', new_description_html)
@@ -1035,7 +1036,7 @@ def export_contest_problem(contest_id, problem_id):
     db.execute(("INSERT INTO problems(id, name, point_value, category, flag) "
                 "VALUES(:id, :name, :pv, :cat, :flag)"),
                id=new_id, name=new_name, pv=new_points,
-               cat=data[0]["category"], flag=data[0]["flag"])
+               cat=data[0]["category"] if data1[0]['standard'] else data1[0]['export_category'], flag=data[0]["flag"])
 
     db.execute("INSERT INTO problem_solved(user_id, problem_id) SELECT user_id, :new_id "
                "FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid",

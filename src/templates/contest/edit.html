@@ -71,6 +71,21 @@
         <input type="checkbox" id="show_verdict" name="show_verdict" {% if data['show_verdict'] %}checked{% endif %}>
         <label for="show_verdict">Show Problem Verdicts?</label>
     </div>
+
+    {% if not data['standard'] %}
+        <div class="form-floating">
+            <input class="form-control mb-3"
+                name="export_category"
+                id="export_category"
+                placeholder="Export Category"
+                type="export_category"
+                autocomplete="new-export_category"
+                value="{{ data['export_category'] }}"
+                required>
+            <label for="export_category">Export Category</label>
+        </div>
+    {% endif %}
+
     <hr>
 
     <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Edit">

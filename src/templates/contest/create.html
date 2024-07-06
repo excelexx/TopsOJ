@@ -96,6 +96,8 @@
         <label for="standard">Standard Contest? (Blank for Guts)</label>
     </div>
 
+    <div id="guts_fields"></div>
+
     <div style="margin-bottom: 7px; margin-top: 15px;">
         <input type="checkbox" id="team" name="team">
         <label for="team">Is this contest for a team?</label>
@@ -145,6 +147,29 @@
 
     document.querySelector('#use_window_timer').addEventListener('change', function () {
         document.getElementById('window_time').style.display = this.checked ? 'block' : 'none';
+    });
+
+    document.querySelector("#standard").addEventListener("change", function() {
+        const gutsFields = document.querySelector("#guts_fields");
+        if (!this.checked) {
+            const expCatField = document.createElement("div");
+            expCatField.className = "form-floating";
+            expCatField.innerHTML = `
+                <input class="form-control mb-3"
+                       name="export_category"
+                       id="export_category"
+                       placeholder="Export Category"
+                       type="export_category"
+                       autocomplete="new-export_category"
+                       required>
+                <label for="export_category">Export Category</label>
+            `;
+            gutsFields.appendChild(expCatField);
+        } else {
+            while (gutsFields.firstChild) {
+                gutsFields.removeChild(gutsFields.firstChild);
+            }
+        }
     });
 </script>
 {% endblock %}
