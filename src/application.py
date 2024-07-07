@@ -834,6 +834,10 @@ def triangulate_leaderboard():
     """)
     return render_template("gym/triangulate_rankings.html", rank_data=rank_data)
 
+@app.route("/mathgym/beperfect")
+def be_perfect():
+    return render_template("gym/beperfect.html")
+
 @app.route("/mathgym/resources")
 def resources():
     return render_template("gym/resources.html")

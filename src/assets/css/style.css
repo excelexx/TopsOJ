@@ -10,7 +10,7 @@
 .dropdown-content {
     display: none;
     position: absolute;
-    background-color: #e63d43;
+    background-color: #741f22;
     min-width: 160px;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
@@ -580,6 +580,10 @@ input[type="range"]:active::-webkit-slider-thumb{
     min-width: 450px;
 }
 
+.white-anchor {
+    color: white!important;
+}
+
 .card {
     padding: 16px;
     background-color: #F6F6F6!important;
@@ -666,7 +670,7 @@ input:-webkit-autofill:active{
 }
 
 .dropdown-menu {
-    background-color: #e63d43;
+    background-color: #741f22;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     border-radius: 15px;
     right: 0;
@@ -682,7 +686,7 @@ input:-webkit-autofill:active{
 }
 
 .dropdown-item {
-    color: #ffffff;
+    color: #ffffff!important;
     text-align: center;
     transition: 0.25s ease-in-out;
 }
@@ -722,7 +726,6 @@ input:-webkit-autofill:active{
     color: white;
     font-weight: 550;
     border-radius: 7px;
-    border: 2px solid black;
     text-align: center;
     background-color: #ff0000;
     width: 80%;
@@ -1137,7 +1140,8 @@ input {
 }
 
 .dark .page-item.active .page-link {
-    background-color: #741F22!important;
+    background-color: #9aedff!important;
+    color: white!important;
     border: 1px solid white!important;
 }
 
@@ -1158,8 +1162,8 @@ input {
     margin-top: 16px;
 }
 
-.dark a:not(.btn) {
-    color: #3388ff;
+.dark a:not(.btn):not(.badge) {
+    color: #9aedff;
 }
 
 .dark .form-control:disabled, .dark .form-control[readonly] {
@@ -1191,21 +1195,8 @@ input {
     color: white;
 }
 
-.dark .dropdown-item {
-    color: #92BEFE!important;
-}
-
-.dark .dropdown:hover .dropdown-menu {
-    display: block;
-    background-color: #741f22;
-}
-
 .dark .nav-link {
     color: rgba(255, 255, 255, 0.55)!important;
-}
-
-.dark a {
-    color: #9aedff!important;
 }
 
 .dark p {
@@ -1214,10 +1205,6 @@ input {
 
 .dark h2 {
     color: white!important;
-}
-
-.dark .dropdown-item {
-    color: #92BEFE!important;
 }
 
 .dark .dropdown-menu {

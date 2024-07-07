@@ -367,7 +367,7 @@ function createOverlay() {
         
             function timer(){
                 if(canClick){
-                    document.getElementById("stats").innerHTML = "Your time: " + ((Date.now()-timestamp)/1000).toFixed(1);
+                    document.getElementById("stats").innerHTML = "Your time: " + ((Date.now()-timestamp)/1000).toFixed(2);
                 }
             }
         

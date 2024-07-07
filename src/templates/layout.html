@@ -72,9 +72,9 @@
                             <div class="dropdown" id="user-dropdown" style="top: 7%;">
                                 <button class="btn dropdown-toggle" data-bs-toggle="dropdown" style="background: transparent; border-color: #DACFBE!important; color: white;"> Welcome, <b>{{ session.username }}</b>.<span class="caret"></span></button>
                                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
-                                    <li><a class="dropdown-item" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
-                                    <li><a class="dropdown-item" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile/edit">Edit Profile</a></li>
-                                    <li><a class="dropdown-item" href="/settings">Settings</a></li>
+                                    <li><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
+                                    <li><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile/edit">Edit Profile</a></li>
+                                    <li><a class="dropdown-item text-decoration-none" href="/settings">Settings</a></li>
                                     <li><div class="dropdown-divider" style="margin-bottom: 16px;"><div></li>
                                     <li><a class="dropdown-item logout" href="/logout">Log Out</a></li>
                                 </ul>
@@ -199,30 +199,33 @@
         $(function () {
             $('[data-toggle="tooltip"]').tooltip()
         });
+
+        window.onload = function() { renderLatex(); };
+
         document.addEventListener('DOMContentLoaded', function () {
             var currentYear = new Date().getFullYear();
             document.getElementById('copyright-year').textContent = "2023 - "+currentYear;
         });
 
-  var dropdownContent = document.getElementById('help-dropdown');
-  var dropdownRelease = document.getElementById('help-dropdown-release');
+        var dropdownContent = document.getElementById('help-dropdown');
+        var dropdownRelease = document.getElementById('help-dropdown-release');
 
-  // Show/hide dropdown on anchor click
-  dropdownRelease.addEventListener('click', function(event) {
-    event.stopPropagation(); // Prevents the click event from reaching the document
-    if (dropdownContent.style.display === 'block') {
-      dropdownContent.style.display = 'none';
-    } else {
-      dropdownContent.style.display = 'block';
-    }
-  });
+        // Show/hide dropdown on anchor click
+        dropdownRelease.addEventListener('click', function(event) {
+            event.stopPropagation(); // Prevents the click event from reaching the document
+            if (dropdownContent.style.display === 'block') {
+            dropdownContent.style.display = 'none';
+            } else {
+            dropdownContent.style.display = 'block';
+            }
+        });
 
-  // Hide dropdown when clicking anywhere outside of it
-  document.addEventListener('click', function(event) {
-    var target = event.target;
-    if (target !== dropdownRelease && !dropdownContent.contains(target)) {
-      dropdownContent.style.display = 'none';
-    }
-  });
+        // Hide dropdown when clicking anywhere outside of it
+        document.addEventListener('click', function(event) {
+            var target = event.target;
+            if (target !== dropdownRelease && !dropdownContent.contains(target)) {
+            dropdownContent.style.display = 'none';
+            }
+        });
 </script>
 </html>
