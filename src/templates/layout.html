@@ -47,11 +47,11 @@
                             <li><a class="nav-link" href="/problems">Practice</a></li>
                             <li><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
                             <li><a class="nav-link" href="/contests">Contests</a></li>
+                            {% block contest_leaderboard %}{% endblock %}
                             <li><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li><a class="nav-link" href="/organizations">Organizations</a></li>
-                            {% block contest_leaderboard %}{% endblock %}
                             <li>
-                            <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
+                                <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
                                 <div id="help-dropdown" class="dropdown-content">
                                     <a class="nav-link" href="/team">Our Team</a>
                                     <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
@@ -69,7 +69,7 @@
                                 <input class="form-check-input dark-toggle"
                                        type="checkbox" style="margin-top: 12px;">
                             </div>
-                            <div class="dropdown" id="user-dropdown" style="top: 7%;">
+                            <div class="dropdown" style="top: 7%;">
                                 <button class="btn dropdown-toggle" data-bs-toggle="dropdown" style="background: transparent; border-color: #DACFBE!important; color: white;"> Welcome, <b>{{ session.username }}</b>.<span class="caret"></span></button>
                                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
                                     <li><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
@@ -181,7 +181,6 @@
         </footer>
 
         <script src="/assets/js/nav.js"></script>
-        <script src="/assets/js/dropDownAnimate.js"></script>
         <script src="/assets/js/stackedit.min.js"></script>
         <script src="/assets/js/katex.min.js"></script>
         <script src="/assets/js/auto-render.min.js"></script>
@@ -207,24 +206,31 @@
             document.getElementById('copyright-year').textContent = "2023 - "+currentYear;
         });
 
-        var dropdownContent = document.getElementById('help-dropdown');
-        var dropdownRelease = document.getElementById('help-dropdown-release');
+        var dropdownContent = document.querySelector('.dropdown-content');
+        var dropdownRelease = document.querySelector('.dropdown-toggle');
 
         // Show/hide dropdown on anchor click
-        dropdownRelease.addEventListener('click', function(event) {
-            event.stopPropagation(); // Prevents the click event from reaching the document
-            if (dropdownContent.style.display === 'block') {
-            dropdownContent.style.display = 'none';
+        dropdownRelease.addEventListener('click', function() {
+            if (dropdownContent.style.display === 'none') {
+                dropdownContent.style.display = 'block';
             } else {
-            dropdownContent.style.display = 'block';
+                dropdownContent.style.display = 'none';
             }
         });
 
         // Hide dropdown when clicking anywhere outside of it
+        function hideDropdown() {
+            dropdownContent.style.display = 'none';
+        }
+
+        dropdownRelease.addEventListener('click', function() {
+            dropdownContent.style.display = 'block';
+        });
+
         document.addEventListener('click', function(event) {
             var target = event.target;
             if (target !== dropdownRelease && !dropdownContent.contains(target)) {
-            dropdownContent.style.display = 'none';
+                hideDropdown();
             }
         });
 </script>
