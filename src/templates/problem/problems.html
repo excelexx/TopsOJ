@@ -19,16 +19,16 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
 <br><br>
 <div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div> <br>
 <div class="flex-desktop">
-    <div style="flex: 3.5; overflow-x: auto">
+    <div style="flex: 3.1; overflow-x: auto">
         <table class="table table-hover table-full-width">
             <thead class="table-dark" style="position: sticky; top: 0;">
                 <tr>
-                    <th scope="col" style="width: 9%;">Status</th>
-                    <th scope="col" id="name-col" style="width: 34%; cursor: pointer;">Name</th>
-                    <th scope="col" style="width: 28%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
-                    <th scope="col" id="cat-col" style="width: 15%; cursor: pointer;">Category</th>
-                    <th scope="col" id="points-col" style="width: 7%; cursor: pointer;">Value</th>
-                    <th scope="col" id="solved-col" style="width: 7%; cursor: pointer;">Users</th>
+                    <th scope="col" style="width: 10%;">Status</th>
+                    <th scope="col" id="name-col" style="width: 29%; cursor: pointer;">Name</th>
+                    <th scope="col" style="width: 29%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
+                    <th scope="col" id="cat-col" style="width: 16%; cursor: pointer;">Category</th>
+                    <th scope="col" id="points-col" style="width: 8%; cursor: pointer;">Value</th>
+                    <th scope="col" id="solved-col" style="width: 8%; cursor: pointer;">Users</th>
                 </tr>
             </thead>
             <tbody>
@@ -91,7 +91,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </tbody>
         </table>
     </div>
-    <div style="flex: 1; margin-left: 1.5%; height: auto;">
+    <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
         <div class="card sticky" style="overflow-y: scroll; height: 650px;">
             <center><p style="font-weight: bold; font-size: 30px;">Filter Problems</p></center>
             <div class="dropdown" id="category-selector">
