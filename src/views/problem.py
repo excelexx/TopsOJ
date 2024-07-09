@@ -100,27 +100,26 @@ def problem(problem_id):
         uid=session["user_id"], pid=problem_id)
     streak_broken, streak_added, first_streak = False, False, False
     streak_bonus, new_streak = 0, 0
-    write_file("test.txt", str(most_recent_sub_date))
     if len(check) == 0:
         # Get difference in days between the most recent submission and the current submission
         current_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=session["user_id"])[0]['streak']
         previous_AC_submissions = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1", uid=session["user_id"])
-        if most_recent_sub_date:
+        if len(most_recent_sub_date) > 0:
             most_recent_sub_date = most_recent_sub_date[0]['date']
             diff = (datetime.now(pytz.UTC)-pytz.utc.localize(datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S"))).days
-            if diff == 1:
+            if diff == 1 or current_streak == 0:
                 streak_added = True
                 db.execute("UPDATE users SET streak=streak+1 WHERE id=:uid", uid=session["user_id"])
-            elif diff > 1 and current_streak > 1:
+            elif diff > 1:
                 streak_broken = True
                 db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=session["user_id"])
-        elif len(previous_AC_submissions) == 0:
+        elif len(previous_AC_submissions) == 1:
             db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=session["user_id"])
             first_streak = True
         new_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=session["user_id"])[0]['streak']
-        
+
         # bonus is logarithm function
-        streak_bonus = floor(log(new_streak))
+        streak_bonus = floor(log(max(1, new_streak)))
 
         db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
                    uid=session["user_id"], pid=problem_id)

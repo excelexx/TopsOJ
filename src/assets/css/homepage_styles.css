@@ -10717,8 +10717,21 @@ html {
   transform: scale(1.05);
 }
 
+@keyframes glow {
+	0% {
+		box-shadow: 0 0 4em #741f22;
+	}
+	50% {
+		box-shadow: 0 0 0.5em #741f22;
+	}
+	100% {
+		box-shadow: 0 0 4em #741f22;
+	}
+}
+
 .glowing-border {
   outline: none;
   border-color: #741f22;
   box-shadow: 0 0 4em #741f22;
+  animation: glow 5s ease-in-out infinite;
 }
