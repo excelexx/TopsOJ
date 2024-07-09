@@ -6,10 +6,8 @@
 {% block main %}
 <h1>Mental Math Practice</h1>
 <div id="score" style="display: none;"></div>
-<div id="elapsed-time" style="display: none; color: #741F22; font-size: 35px; font-weight: bold;"></div>
-<div id="mentalmath">
-    <table id="drills" class="table table-bordered table-hover"></table>
-</div>
+<h2 id="elapsed-time" class="badge bg-primary hidden" style="font-size: 25px;"></h2>
+<div id="mentalmath"><table id="drills" class="table table-bordered table-hover"></table></div>
 <button onclick="clearDrills();" class="badge bg-primary rounded-pill growable" id="clear-drills" style="display: none; padding: 10px; font-size: 20px;">Clear Drills</button>
 <div id="info" class="card">
     <h3 style="font-weight: bold; color: #741F22">What is this Drill?</h3>
@@ -36,8 +34,8 @@
     <input class="form-control mb-3" id="numOps" placeholder="Number of Operations" required>
     <label for="numDrills">Number of Operations</label>
 </div>
-<button onclick="generateDrills();" class="badge bg-primary rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Generate Drills</button>
-<a href="/mathgym" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px; margin-left: 10px;">Back to Math Gym</a>
+<a onclick="generateDrills();" class="btn btn-primary btn-lg my-2">Generate Drills</button>
+<a href="/mathgym" class="btn btn-secondary btn-lg m-2">Back to Math Gym</a>
 
     <!-- Your custom scripts -->
     <script>
@@ -61,6 +59,7 @@
             var formattedSeconds = padZero(seconds);
 
             time_div = document.querySelector("#elapsed-time");
+            time_div.classList.remove("hidden");
             time_div.innerText = "Time: " + formattedHours + ":" + formattedMinutes + ":" + formattedSeconds;
             time_div.style.display = "block";
         }

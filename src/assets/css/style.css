@@ -1059,7 +1059,7 @@ input {
 }
 
 .dark .page-item.active .page-link {
-    background-color: #9aedff!important;
+    background-color: #16bbe0!important;
     color: white!important;
     border: 1px solid white!important;
 }
@@ -1073,7 +1073,9 @@ input {
 }
 
 .dark .form-select {
-    background-image: url("data:image/svg+xml,<svg style='filter: invert(100%)' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/></svg>")
+    background-image: url("data:image/svg+xml,<svg style='filter: invert(100%)' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/></svg>")!important;
+    color: white!important;
+    background-color: #2F2F2F!important;
 }
 
 #hint-container {
@@ -1163,7 +1165,7 @@ input {
     color: white!important;
 }
 
-.dark label {
+.dark .label {
     color: white!important;
 }
 
@@ -1186,6 +1188,7 @@ input {
 
 .dark .card {
     background-color: #2f2f2f!important;
+    border-color: #D8D1BE!important;
 }
 
 .dark .container {
@@ -1298,7 +1301,3 @@ input {
     opacity: 1;
 }
 
-.dark label {
-    color: white!important;
-    opacity: 0.75;
-}

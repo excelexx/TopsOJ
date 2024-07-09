@@ -24,12 +24,12 @@
     </div>
     <div class="col-md-6">
         <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" {% if highlight_tags %} style="box-shadow: 0 0 7px 7px lightblue;"{% endif %} href="/settings/toggletags" id="btnApi" role="button">
-            Toggle Tag Showing (Currently <u>{% if show_tags %}ON{% else %}OFF{% endif %}</u>)
+            Toggle Tag Showing <span class="badge bg-dark">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
         </a>
     </div>
     <div class="col-md-6">
         <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" href="/settings/toggletimed" id="timedmodetoggle" role="button">
-            Toggle Timed Mode (Currently <u>{% if timed_mode %}ON{% else %}OFF{% endif %}</u>)
+            Toggle Timed Mode <span class="badge bg-dark">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
         </a>
     </div>
     <div class="col-12">
