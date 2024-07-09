@@ -120,7 +120,7 @@ def problem(problem_id):
         new_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=session["user_id"])[0]['streak']
         
         # bonus is logarithm function
-        streak_bonus = floor(log(new_streak))+5
+        streak_bonus = floor(log(new_streak))
 
         db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
                    uid=session["user_id"], pid=problem_id)
