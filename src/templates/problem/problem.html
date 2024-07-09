@@ -194,6 +194,43 @@
             }
         });
     {% endif %}
+
+    {% if streak_added or streak_broken or new_streak %}
+        // Display a custom overlay for a streak increase or break
+        const streakOverlay = document.createElement('div');
+        streakOverlay.classList.add('streak-overlay');
+
+        const streak_message = document.createElement('div');
+        streak_message.classList.add('streak-message');
+
+        let title, message;
+        {% if streak_added %}
+            title = "Streak Increased!";
+            message = `You have increased your streak! It is now at {{ new_streak }}. Additionally, you got a streak bonus of {{ streak_bonus }} points!`;
+        {% elif streak_broken %}
+            title = "Streak Broken!";
+            message = "You have broken your streak! Your streak has been reset to 1.";
+        {% elif new_streak %}
+            title = "You Have Started a Streak!";
+            message = "Thank you for your first submission to TopsOJ! You have begun your first streak.";
+        {% endif %}
+
+        streak_message.innerHTML = `
+            <h1 class="display-4 fw-bold">${title}</h1>
+            <p class="lead">${message}</p>
+            <hr class="my-4">
+            <span>Streaks are a measure of your consistency in solving problems. Once you reach a certain streak, you will get bonus points for problems (bonus points are not counted in the weekly leaderboard). Keep it up!</span><br><br>
+            <p class="lead">
+            <a class="btn btn-outline-primary close" href="#" role="button">Close &times;</a>
+            </p>
+        `;
+
+        streakOverlay.appendChild(streak_message);
+        document.body.appendChild(streakOverlay);
+        streak_message.querySelector('.close').addEventListener('click', () => {
+            document.body.removeChild(streakOverlay);
+        });
+    {% endif %}
 </script>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
 <script>
