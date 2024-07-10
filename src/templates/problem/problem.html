@@ -206,13 +206,13 @@
         let title, message;
         {% if streak_added %}
             title = "Streak Increased!";
-            message = `You have increased your streak! It is now at {{ new_streak }}. Additionally, you got a streak bonus of {{ streak_bonus }} points!`;
+            message = `You have increased your streak! It is now at {{ new_streak }}. {% if streak_bonus > 0 %}Additionally, you got a streak bonus of {{ streak_bonus }} points{% else %}Keep submitting to get a streak bonus{% endif %}!`;
         {% elif streak_broken %}
             title = "Streak Broken!";
             message = "You have broken your streak! Your streak has been reset to 1.";
-        {% elif new_streak %}
+        {% elif first_streak %}
             title = "You Have Started a Streak!";
-            message = "Thank you for your first submission to TopsOJ! You have begun your first streak.";
+            message = "You have restarted a new streak! Submit every day to maintain this.";
         {% endif %}
 
         streak_message.innerHTML = `

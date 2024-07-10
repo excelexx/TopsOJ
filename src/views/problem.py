@@ -85,7 +85,7 @@ def problem(problem_id):
         return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode), 400
 
     check = data[0]["flag"] == ans
-    most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid ORDER BY date DESC LIMIT 1", uid=session["user_id"])
+    most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 ORDER BY date DESC LIMIT 1", uid=session["user_id"])
     db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
                 "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
                user_id=session["user_id"], problem_id=problem_id, check=check, flag=ans)
@@ -106,7 +106,8 @@ def problem(problem_id):
         previous_AC_submissions = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1", uid=session["user_id"])
         if len(most_recent_sub_date) > 0:
             most_recent_sub_date = most_recent_sub_date[0]['date']
-            diff = (datetime.now(pytz.UTC)-pytz.utc.localize(datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S"))).days
+            diff = (datetime.now(pytz.UTC).date()-pytz.utc.localize(datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S")).date()).days
+            # write_file("test2.txt", f"{previous_AC_submissions}\n{most_recent_sub_date}\n{diff}\n{datetime.now(pytz.UTC)}\n{pytz.utc.localize(datetime.strptime(most_recent_sub_date, '%Y-%m-%d %H:%M:%S'))}")
             if diff == 1 or current_streak == 0:
                 streak_added = True
                 db.execute("UPDATE users SET streak=streak+1 WHERE id=:uid", uid=session["user_id"])
