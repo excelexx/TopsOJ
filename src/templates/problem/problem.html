@@ -195,8 +195,7 @@
         });
     {% endif %}
 
-    {% if 1==1 %}
-    {% elif streak_added or streak_broken or new_streak %}
+    {% if streak_added or streak_broken or first_streak %}
         // Display a custom overlay for a streak increase or break
         const streakOverlay = document.createElement('div');
         streakOverlay.classList.add('streak-overlay');
@@ -222,7 +221,7 @@
             <hr class="my-4">
             <span>Streaks are a measure of your consistency in solving problems. Once you reach a certain streak, you will get bonus points for problems (bonus points are not counted in the weekly leaderboard). Keep it up!</span><br><br>
             <p class="lead">
-            <a class="btn btn-outline-primary close" href="#" role="button">Close &times;</a>
+            <a class="btn btn-outline-secondary close" href="#" role="button">Close &times;</a>
             </p>
         `;
 

@@ -213,6 +213,9 @@
     padding: 10px;
     font-size: 30px;
     font-weight: bold;
+    background: #ffd700;
+    background: -moz-linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
+    background: -webkit-linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
     background: linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -394,6 +397,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-practice {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, lightblue, white);
+    border-image: -webkit-linear-gradient(to right, white, lightblue, white);
     border-image: linear-gradient(to right, white, lightblue, white);
     padding: 10px;
     border-image-slice: 1;
@@ -403,6 +409,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-potd {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, pink, white);
+    border-image: -webkit-linear-gradient(to right, white, pink, white);
     border-image: linear-gradient(to right, white, pink, white);
     padding: 10px;
     border-image-slice: 1;
@@ -412,6 +421,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-mentalmath {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, red, white);
+    border-image: -webkit-linear-gradient(to right, white, red, white);
     border-image: linear-gradient(to right, white, red, white);
     padding: 10px;
     border-image-slice: 1;
@@ -421,6 +433,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-blitz {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, yellow, white);
+    border-image: -webkit-linear-gradient(to right, white, yellow, white);
     border-image: linear-gradient(to right, white, yellow, white);
     padding: 10px;
     border-image-slice: 1;
@@ -439,6 +454,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-zen {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, blue, white);
+    border-image: -webkit-linear-gradient(to right, white, blue, white);
     border-image: linear-gradient(to right, white, blue, white);
     padding: 10px;
     border-image-slice: 1;
@@ -448,6 +466,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-mock {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, green, white);
+    border-image: -webkit-linear-gradient(to right, white, green, white);
     border-image: linear-gradient(to right, white, green, white);
     padding: 10px;
     border-image-slice: 1;
@@ -457,6 +478,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-resources {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, orange, white);
+    border-image: -webkit-linear-gradient(to right, white, orange, white);
     border-image: linear-gradient(to right, white, orange, white);
     padding: 10px;
     border-image-slice: 1;
@@ -482,7 +506,11 @@ input[type="range"]:active::-webkit-slider-thumb{
 }
 
 .streak-message {
-    background-color: rgba(200, 200, 200, 0.4);
+    background: rgb(223,141,60);
+    background: -moz-linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(196,61,61,1) 100%);
+    background: -webkit-linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(196,61,61,1) 100%);
+    background: linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(196,61,61,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#df8d3c",endColorstr="#c43d3d",GradientType=1);
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.75);
@@ -1235,19 +1263,28 @@ input {
 .dark .gym-card-practice {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, lightblue, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(173,216,230,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(173,216,230,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(173,216,230,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-potd {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, pink, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,192,203,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,192,203,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,192,203,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-mentalmath {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, red, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,0,45,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,0,45,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,0,45,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-blitz {
@@ -1265,19 +1302,28 @@ input {
 .dark .gym-card-zen {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, blue, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,0,255,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,0,255,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,0,255,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-mock {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, green, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,128,0,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,128,0,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,128,0,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-resources {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, orange, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,165,0,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,165,0,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,165,0,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .tag-list-item {
@@ -1326,3 +1372,6 @@ input {
     opacity: 1;
 }
 
+.btn-outline-primary{
+    --bs-btn-color:#007BFF;--bs-btn-border-color:#007BFF;--bs-btn-hover-bg:#007BFF;--bs-btn-hover-border-color:#007BFF;--bs-btn-active-bg:#007BFF;--bs-btn-active-border-color:#007BFF;--bs-btn-disabled-color:#007BFF;--bs-btn-disabled-border-color:#007BFF;
+}
