@@ -83,7 +83,8 @@ CREATE TABLE 'users' (
     'team_account' boolean NOT NULL DEFAULT(0),
     'show_global_tags' boolean NOT NULL DEFAULT(1),
     'timed_mode' boolean NOT NULL DEFAULT(0),
-    'streak' integer NOT NULL DEFAULT(0)
+    'streak' integer NOT NULL DEFAULT(0),
+    'max_streak' integer NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'organizations' (
     'id' integer PRIMARY KEY NOT NULL,
