@@ -14,6 +14,7 @@
              alt="Solved" onerror="this.src='/assets/images/check.png'">
     {% endif %}
     {{ data["name"] }}
+    {% if data["private"] %}<a href="/organization/{{ data["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This problem is private to the organization "{{ private_org_name }}"' data-toggle="tooltip">Private</a>{% endif %}
 </h1>
 {% if timed_mode %}
     <div id="time-taken">

@@ -5,6 +5,13 @@
 
 {% block main %}
 <h1>Dashboard - {{ data['name'] }}</h1>
+<div id="confirm" style="display: none;">
+    <form method="post" style="margin-bottom: 1rem;">
+        <input class="btn btn-danger" type="submit">
+        <input type="hidden" name="org_id">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    </form>
+</div>
 <div class="row">
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-green">
@@ -14,7 +21,7 @@
                 <a class="btn btn-primary" href="/organization/{{ data['id'] }}/members" role="button">Manage Members</a>
                 <a class="btn btn-primary" href="/organization/{{ data['id'] }}/edit" role="button">Edit Description</a>
                 {% if data['private'] %}
-                    <a class="btn btn-primary" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 10px;">Change Join Password</a>
+                    <a class="btn btn-primary" href="/organization/{{ data['id'] }}/changepassword" role="button" style="margin-top: 10px;">Change Join Password</a>
                 {% endif %}
             </div>
         </div>
@@ -30,9 +37,9 @@
                         <a style="margin-left: 5px;" class="btn btn-secondary" href="/organization/{{ data['id'] }}/createproblem" role="button">Create Private Problem</a>
                         <br>
                         <a class="btn btn-primary" style="margin-top: 10px;" href="/organization/{{ data['id'] }}/edit" role="button">Edit Description</a>
-
                     {% endif %}
                     {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                        <a class="btn btn-primary org-resetpass" href="#" role="button" style="margin-top: 10px;">Reset Password</a>
                         <hr>
                         <span><b style="color: red!important;">WARNING:</b> Deleting an organization is <b>irreversible</b>.</span>
                         <br>
@@ -43,4 +50,21 @@
         </div>
     {% endif %}
 </div>
+{% endblock %}
+{% block script %}
+<script>
+    function createForm(msg, path, orgId) {
+        document.getElementById("confirm").style.display = "";
+        document.querySelector("#confirm .btn").setAttribute("value", msg);
+        document.querySelector("#confirm form").setAttribute("action", path);
+        document.querySelector("#confirm input[name=org_id]").setAttribute("value", orgId);
+    }
+
+    for (let node of document.getElementsByClassName("org-resetpass")) {
+        node.addEventListener("click", function() {
+            var msg = `Are you sure you want to reset this organization's password? Click here to confirm.`;
+            createForm(msg, "/organization/{{ data['id'] }}/resetpass", {{ data['id'] }});
+        });
+    }
+</script>
 {% endblock %}

@@ -72,7 +72,7 @@ def private_problem():
     if not data[0]['private']:
         return json_fail("Problem is public, please use /publicproblem path", 403)
     
-    if not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=data[0]["private_org"], uid=session["user_id"]):
+    if not check_perm(["ADMIN", "SUPERADMIN"]) and not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=data[0]["private_org"], uid=session["user_id"]):
         return json_fail("You do not have permission to view this problem", 403)
     
     hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")

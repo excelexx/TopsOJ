@@ -62,7 +62,8 @@ for root, dirs, files in os.walk(directory):
 
 db.execute("BEGIN")
 
-db.execute("ALTER TABLE contests ADD COLUMN 'export_category' varchar(64)")
+db.execute("ALTER TABLE contests ADD COLUMN 'private_org' integer")
+db.execute("ALTER TABLE contests ADD COLUMN 'private' boolean NOT NULL DEFAULT(0)")
 
 """ Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):

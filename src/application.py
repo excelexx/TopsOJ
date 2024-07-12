@@ -1129,12 +1129,13 @@ def problems():
         modifier += " AND p.id NOT IN (?)"
         args.append(list(solved))
     
-    modifier += " AND (p.private=0"
-    if organizations:
-        modifier += " OR p.private_org IN (?))"
-        args.append(list(organizations))
-    else:
-        modifier += ")"
+    if not check_perm(["ADMIN", "SUPERADMIN"]):
+        modifier += " AND (p.private=0"
+        if organizations:
+            modifier += " OR p.private_org IN (?))"
+            args.append(list(organizations))
+        else:
+            modifier += ")"
 
     query += modifier+')'
     count_query += modifier+')'

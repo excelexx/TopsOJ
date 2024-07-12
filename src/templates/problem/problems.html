@@ -23,8 +23,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         <table class="table table-hover table-full-width">
             <thead class="table-dark" style="position: sticky; top: 0;">
                 <tr>
-                    <th scope="col" style="width: 10%;">Status</th>
-                    <th scope="col" id="name-col" style="width: 29%; cursor: pointer;">Name</th>
+                    <th scope="col" style="width: 9%;">Status</th>
+                    <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
                     <th scope="col" style="width: 29%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
                     <th scope="col" id="cat-col" style="width: 16%; cursor: pointer;">Category</th>
                     <th scope="col" id="points-col" style="width: 8%; cursor: pointer;">Value</th>
@@ -61,7 +61,10 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                                 onerror="this.src='/assets/images/times.png'">
                         {% endif %}
                     </td>
-                    <td><a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a></td>
+                    <td>
+                        <a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a>
+                        {% if row["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
+                    </td>
                     <td>
                         {% if show_tags %}
                             {% if row["tags"] %}

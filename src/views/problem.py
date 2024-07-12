@@ -63,11 +63,11 @@ def problem(problem_id):
             nxt = "/problem/"+increment(data[0]['id'])
 
     if request.method == "GET":
-        return render_template('problem/problem.html', data=data[0], username=session['username'] if session.get("user_id") else "" , tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account, timed_mode=timed_mode)
+        return render_template('problem/problem.html', data=data[0], username=session['username'] if session.get("user_id") else "" , tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
     
     if team_account:
         flash("You are using a team account, so you aren't allowed to submit to problems!", "danger")
-        return render_template('problem/problem.html', data=data[0]), 400
+        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
 
     # Reached via POST
     ans = request.form.get("answer")
@@ -78,11 +78,11 @@ def problem(problem_id):
 
     if not ans:
         flash('Cannot submit an empty answer', 'danger')
-        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode), 400
+        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
 
     if not verify_flag(ans):
         flash('Invalid answer', 'danger')
-        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode), 400
+        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
 
     check = data[0]["flag"] == ans
     most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 ORDER BY date DESC LIMIT 1", uid=session["user_id"])
@@ -92,7 +92,7 @@ def problem(problem_id):
 
     if not check:
         flash('The answer you submitted was incorrect', 'danger')
-        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode)
+        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
     # Check if user already solved this problem
     check = db.execute(
@@ -133,7 +133,7 @@ def problem(problem_id):
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
 
-    return render_template('problem/problem.html', data=data[0], username=session['username'], can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, streak_broken=streak_broken, streak_added=streak_added, first_streak=first_streak, new_streak=new_streak, timed_mode=timed_mode, streak_bonus=streak_bonus)
+    return render_template('problem/problem.html', data=data[0], username=session['username'], can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, streak_broken=streak_broken, streak_added=streak_added, first_streak=first_streak, new_streak=new_streak, timed_mode=timed_mode, streak_bonus=streak_bonus, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
 
 @api.route('<problem_id>/publish', methods=["POST"])
