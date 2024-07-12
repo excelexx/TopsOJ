@@ -22,13 +22,13 @@
     {% endif %}
 
     <b>Basic Statistics</b><br><br>
-    📅 <span data-toggle="tooltip" title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
+    ⌚ <span data-toggle="tooltip" title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
     <br>
     🎯 <span data-toggle="tooltip" title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
     <br>
     💯 <span data-toggle="tooltip" title="The amount of problems {{ user_data["username"] }} has solved, and the corresponding percentage.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
     <br>
-    📅 <span title="The current streak of {{ user_data["username"] }}.">Streak of <b>{{ user_data["streak"] }}</b> {{ 'day' if user_data["streak"] == 1 else 'days' }}</span>
+    📅 <span title="The current streak of {{ user_data["username"] }}.">Current streak: <b>{{ user_data["streak"] }}</b> {{ 'day' if user_data["streak"] == 1 else 'days' }}</span>
     <hr>
 
     <b>Advanced Statistics</b><br><br>
