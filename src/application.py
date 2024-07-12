@@ -1429,11 +1429,16 @@ def rankings():
 
 @app.route("/organizations")
 def organizations():
+    return redirect("/organizations/public")
+
+@app.route("/organizations/public")
+def organizations_public():
     query = """
     SELECT o.*, u.username AS owner_username, COUNT(DISTINCT om.user_id) AS users
     FROM organizations AS o
     JOIN users AS u ON o.owner_id = u.id
     LEFT JOIN organization_members AS om ON o.id = om.org_id
+    WHERE 
     GROUP BY o.name
     ORDER BY o.name ASC
     """
