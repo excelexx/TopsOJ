@@ -1438,16 +1438,34 @@ def organizations_public():
     FROM organizations AS o
     JOIN users AS u ON o.owner_id = u.id
     LEFT JOIN organization_members AS om ON o.id = om.org_id
-    WHERE 
+    WHERE o.private=0
     GROUP BY o.name
     ORDER BY o.name ASC
     """
     data = db.execute(query)
-    owned_organizations_data = db.execute("SELECT id FROM organizations WHERE owner_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    owned_organizations_data = db.execute("SELECT id FROM organizations WHERE owner_id=:uid AND private=0", uid=session["user_id"]) if session.get("user_id") else []
     owned = set()
     for org in owned_organizations_data:
         owned.add(org["id"])
     return render_template("organization/organizations.html", data=data, owned=owned)
+
+@app.route("/organizations/private")
+def organizations_private():
+    query = """
+    SELECT o.*, u.username AS owner_username, COUNT(DISTINCT om.user_id) AS users
+    FROM organizations AS o
+    JOIN users AS u ON o.owner_id = u.id
+    LEFT JOIN organization_members AS om ON o.id = om.org_id
+    WHERE o.private=1
+    GROUP BY o.name
+    ORDER BY o.name ASC
+    """
+    data = db.execute(query)
+    owned_organizations_data = db.execute("SELECT id FROM organizations WHERE owner_id=:uid AND private=1", uid=session["user_id"]) if session.get("user_id") else []
+    owned = set()
+    for org in owned_organizations_data:
+        owned.add(org["id"])
+    return render_template("organization/organizations.html", data=data, owned=owned, private=True)
 
 @app.route("/organizations/create", methods=["GET", "POST"])
 @admin_required
