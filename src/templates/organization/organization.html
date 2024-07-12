@@ -43,11 +43,12 @@
             {% endif %}
         {% elif inside_organization %}
             <h3>Actions</h3>
-            <a href="/organizations">Back to all organizations</a> <br>
-            <a class="btn btn-outline-primary" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 8px;">View Members</a>
+            <a href="/organizations">Back to all organizations</a> <hr>
+            <a class="btn btn-outline-primary mt-1" href="/organization/{{ data['id'] }}/members" role="button">View Members</a>
             {% if data['private'] %}
-                <a class="btn btn-outline-primary" href="/problems?category={{ data['name'] }}" role="button" style="margin-top: 8px;">View Private Problems</a>
-                <a class="btn btn-outline-primary" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 8px;">View Private Contests</a>
+                <br>
+                <a class="btn btn-outline-primary mt-1" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
+                <a class="btn btn-outline-primary mt-1" href="/organization/{{ data['id'] }}/members" role="button">View Private Contests</a>
             {% endif %}
             {% if not owned %}
                 <hr>

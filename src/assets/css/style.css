@@ -1372,6 +1372,13 @@ input {
     opacity: 1;
 }
 
-.btn-outline-primary{
-    --bs-btn-color:#007BFF;--bs-btn-border-color:#007BFF;--bs-btn-hover-bg:#007BFF;--bs-btn-hover-border-color:#007BFF;--bs-btn-active-bg:#007BFF;--bs-btn-active-border-color:#007BFF;--bs-btn-disabled-color:#007BFF;--bs-btn-disabled-border-color:#007BFF;
+.dark .btn-outline-primary {
+    --bs-btn-color:#007BFF!important;
+    --bs-btn-border-color:#007BFF!important;
+    --bs-btn-hover-bg:#007BFF!important;
+    --bs-btn-hover-border-color:#007BFF!important;
+    --bs-btn-active-bg:#007BFF!important;
+    --bs-btn-active-border-color:#007BFF!important;
+    --bs-btn-disabled-color:#007BFF!important;
+    --bs-btn-disabled-border-color:#007BFF!important;
 }

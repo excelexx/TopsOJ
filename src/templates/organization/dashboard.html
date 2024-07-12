@@ -36,6 +36,9 @@
                         <a class="btn btn-primary" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
                         <a style="margin-left: 5px;" class="btn btn-secondary" href="/organization/{{ data['id'] }}/createproblem" role="button">Create Private Problem</a>
                         <br>
+                        <a class="btn btn-primary" href="/problems?category={{ data['name'] }}" role="button">View Private Contests</a>
+                        <a style="margin-left: 5px;" class="btn btn-secondary" href="/organization/{{ data['id'] }}/createcontest" role="button">Create Private Contest</a>
+                        <br>
                         <a class="btn btn-primary" style="margin-top: 10px;" href="/organization/{{ data['id'] }}/edit" role="button">Edit Description</a>
                     {% endif %}
                     {% if check_perm(["ADMIN", "SUPERADMIN"]) %}

@@ -31,7 +31,14 @@
                         <td><a href="/problem/{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
                     {% endif %}
                     <td>{{ row["contest_id"] }}</td>
-                    <td>{{ 'AC' if row["correct"] else 'WA' }}</td>
+                    {% if row["username"] == session.username %}
+                        <td onclick='alert({{ row["submitted"] | tojson }})'><a href="#" onclick="return false;">
+                            {{ 'AC' if row["correct"] else 'WA' }}
+                        </a>
+                        </td>
+                    {% else %}
+                        <td>{{ 'AC' if row["correct"] else 'WA' }}</td>
+                    {% endif %}
                 </tr>
                 {% endfor %}
             </tbody>
