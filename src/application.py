@@ -634,6 +634,24 @@ def contests():
          "start <= datetime('now') ORDER BY end DESC"))
     future = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') ORDER BY start DESC")
+
+    organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
+    past = [contest for contest in past if not (contest['private'] and contest['private_org'] not in organizations)]
+    current = [contest for contest in current if not (contest['private'] and contest['private_org'] not in organizations)]
+    future = [contest for contest in future if not (contest['private'] and contest['private_org'] not in organizations)]
+
+    for contest in past:
+        if contest['private']:
+            contest['organization_name'] = db.execute("SELECT name FROM organizations WHERE id=:org_id", org_id=contest['private_org'])[0]['name']
+
+    for contest in current:
+        if contest['private']:
+            contest['organization_name'] = db.execute("SELECT name FROM organizations WHERE id=:org_id", org_id=contest['private_org'])[0]['name']
+
+    for contest in future:
+        if contest['private']:
+            contest['organization_name'] = db.execute("SELECT name FROM organizations WHERE id=:org_id", org_id=contest['private_org'])[0]['name']
+
     for contest in current:
         contest['first_time'] = False
         user_info = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest['id'], uid=session['user_id']) if session.get("user_id") else {}
@@ -1093,10 +1111,7 @@ def problems():
     for row in solved_data:
         solved.add(row["problem_id"])
     
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set()
-    for row in org_data:
-        organizations.add(row["org_id"])
+    organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
     
     # create query
     query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"

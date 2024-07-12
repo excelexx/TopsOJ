@@ -142,15 +142,16 @@ def join_private_org(org_id):
     org_data = db.execute("SELECT private, name, join_code FROM organizations WHERE id=:oid", oid = org_id)
     if not org_data[0]['private']:
         return redirect("/organization/" + org_id)
-    if request.method == "GET":
-        return render_template("organization/joinprivate.html", org_data=org_data[0])
-    password = request.form.get("password")
-    if not password:
-        flash("Password cannot be empty.", "danger")
-        return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
-    if not check_password_hash(org_data[0]["join_code"], password):
-        flash("Incorrect password.", "danger")
-        return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
+    if not check_perm(["ADMIN", "SUPERADMIN"]):
+        if request.method == "GET":
+            return render_template("organization/joinprivate.html", org_data=org_data[0])
+        password = request.form.get("password")
+        if not password:
+            flash("Password cannot be empty.", "danger")
+            return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
+        if not check_password_hash(org_data[0]["join_code"], password):
+            flash("Incorrect password.", "danger")
+            return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
     if db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"]):
         flash("You are already in this organization.", 'danger'), 400
         return redirect("/organization/" + org_id)

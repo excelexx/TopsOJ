@@ -38,9 +38,13 @@ def contest(contest_id):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
 
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set([row["org_id"] for row in org_data])
+    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/contests")
+
     title = contest_info[0]["name"]
     scoreboard_key = contest_info[0]["scoreboard_key"]
-
     guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)[0]['standard']
     
     solved_info = db.execute(
@@ -161,7 +165,8 @@ def contest(contest_id):
         time_left = ""
         end_time = ""
         
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest)
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"]
+)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])

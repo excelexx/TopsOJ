@@ -39,6 +39,8 @@
         {% else %}
             <span data-toggle="tooltip" title="This is a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
         {% endif %}
+        {% if private %}<a href="/organization/{{ private_org }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ org_name }}"' data-toggle="tooltip">Private</a>{% endif %}
+
         <span class="dropdown" id="contest-dropdown" style="display: inline-flex; margin-left: 15px;">
        	    <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
             <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">
