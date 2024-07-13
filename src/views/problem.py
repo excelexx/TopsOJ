@@ -85,7 +85,7 @@ def problem(problem_id):
         return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
 
     check = data[0]["flag"] == ans
-    most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 ORDER BY date DESC LIMIT 1", uid=session["user_id"])
+    most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 AND contest_id IS NULL ORDER BY date DESC LIMIT 1", uid=session["user_id"])
     db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
                 "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
                user_id=session["user_id"], problem_id=problem_id, check=check, flag=ans)
