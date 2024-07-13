@@ -379,6 +379,11 @@ def createcontest(org_id):
     flash('Contest successfully created', 'success')
     return redirect("/contest/" + contest_id)
 
+@api.route("/<org_id>/<contest_id>/addproblem", methods=["GET", "POST"])
+@admin_required
+def addproblem(org_id, contest_id):
+    pass
+
 @api.route("/<org_id>/changepassword", methods=["GET", "POST"])
 @org_admin_required
 def change_password(org_id):

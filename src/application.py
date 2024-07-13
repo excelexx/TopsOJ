@@ -178,9 +178,11 @@ def index():
                          LIMIT 3;
                          """)
     # select all current ongoing contests
-    ongoing_contests = db.execute(
-        ("SELECT * FROM contests WHERE end > datetime('now') AND "
-        "start <= datetime('now') ORDER BY end DESC"))
+    organizations = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
+    is_ongoing_contest = len(db.execute(
+        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+         "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
+        orgs=organizations))
     recent_contests = db.execute(
         ("SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC LIMIT 3"))
     if not session.get("username"):
@@ -189,7 +191,7 @@ def index():
         template_type = int(template[20])
         return render_template(f"homepage.html")
     else:
-        return render_template("index.html", data=data, length=-(-length // 10), points_all_time=points_all_time, points_last_week=points_last_week, recent_contests=recent_contests, ongoing_contests=ongoing_contests, contests_happening_soon=contests_happening_soon)
+        return render_template("index.html", data=data, length=-(-length // 10), points_all_time=points_all_time, points_last_week=points_last_week, recent_contests=recent_contests, is_ongoing_contest=is_ongoing_contest, contests_happening_soon=contests_happening_soon)
 
 
 @app.route("/privacy")
@@ -747,9 +749,11 @@ def math_gym():
         return redirect("/")
     mcp_raw = db.execute("SELECT id FROM problems WHERE id LIKE 'potd%' AND draft=0 ORDER BY id;")
     all_potds = [val['id'] for val in mcp_raw]
+    organizations = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
     is_ongoing_contest = len(db.execute(
         ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-         "start <= datetime('now') ORDER BY end DESC")))
+         "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
+        orgs=organizations))
     return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1], is_ongoing_contest=is_ongoing_contest)
 
 @app.route("/mathgym/potdrankings")
@@ -1186,9 +1190,11 @@ def problems():
     categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0 OR private_org IN (?)", list(organizations))
     categories.sort(key=lambda x: x['category'])
 
+    organizations = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
     is_ongoing_contest = len(db.execute(
         ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-         "start <= datetime('now') ORDER BY end DESC")))
+         "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
+        orgs=organizations))
     
     attempted = db.execute("SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
                            "AND user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
@@ -1411,9 +1417,11 @@ def rankings():
                        "LIMIT 50 OFFSET ?"), *args, page)
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
+    organizations = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
     is_ongoing_contest = len(db.execute(
         ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-         "start <= datetime('now') ORDER BY end DESC")))
+         "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
+        orgs=organizations))
     if int(page) <= 1 and not query:
         user_info[0]["image"] = "../assets/images/gold.png"
         user_info[1]["image"] = "../assets/images/silver.png"
