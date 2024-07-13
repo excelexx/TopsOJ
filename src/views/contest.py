@@ -690,6 +690,11 @@ def contest_scoreboard(contest_id):
         flash("You are not allowed to view the scoreboard unless you participate in this contest!", 'danger')
         return redirect("/contests")
 
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set([row["org_id"] for row in org_data])
+    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/contests")
+
     data = db.execute(
         ("SELECT user_id, points, lastAC, username FROM contest_users "
         "JOIN users on user_id=users.id WHERE contest_users.contest_id=:cid AND "

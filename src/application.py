@@ -178,11 +178,17 @@ def index():
                          LIMIT 3;
                          """)
     # select all current ongoing contests
-    organizations = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
-    is_ongoing_contest = len(db.execute(
-        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-         "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
-        orgs=organizations))
+    is_ongoing_contest = False
+    if check_perm(["ADMIN", "SUPERADMIN"]):
+        is_ongoing_contest = len(db.execute(
+            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+            "start <= datetime('now') ORDER BY end DESC")))
+    else:
+        org_ids = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
+        is_ongoing_contest = len(db.execute(
+            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+            "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
+            orgs=org_ids))
     recent_contests = db.execute(
         ("SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC LIMIT 3"))
     if not session.get("username"):
@@ -638,9 +644,10 @@ def contests():
         "SELECT * FROM contests WHERE start > datetime('now') ORDER BY start DESC")
 
     organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
-    past = [contest for contest in past if not (contest['private'] and contest['private_org'] not in organizations)]
-    current = [contest for contest in current if not (contest['private'] and contest['private_org'] not in organizations)]
-    future = [contest for contest in future if not (contest['private'] and contest['private_org'] not in organizations)]
+    if not check_perm(["ADMIN", "SUPERADMIN"]):
+        past = [contest for contest in past if not (contest['private'] and contest['private_org'] not in organizations)]
+        current = [contest for contest in current if not (contest['private'] and contest['private_org'] not in organizations)]
+        future = [contest for contest in future if not (contest['private'] and contest['private_org'] not in organizations)]
 
     for contest in past:
         if contest['private']:
@@ -749,11 +756,17 @@ def math_gym():
         return redirect("/")
     mcp_raw = db.execute("SELECT id FROM problems WHERE id LIKE 'potd%' AND draft=0 ORDER BY id;")
     all_potds = [val['id'] for val in mcp_raw]
-    organizations = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
-    is_ongoing_contest = len(db.execute(
-        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-         "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
-        orgs=organizations))
+    is_ongoing_contest = False
+    if check_perm(["ADMIN", "SUPERADMIN"]):
+        is_ongoing_contest = len(db.execute(
+            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+            "start <= datetime('now') ORDER BY end DESC")))
+    else:
+        org_ids = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
+        is_ongoing_contest = len(db.execute(
+            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+            "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
+            orgs=org_ids))
     return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1], is_ongoing_contest=is_ongoing_contest)
 
 @app.route("/mathgym/potdrankings")
@@ -1189,11 +1202,17 @@ def problems():
     categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0 OR private_org IN (?)", list(organizations))
     categories.sort(key=lambda x: x['category'])
 
-    organizations = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
-    is_ongoing_contest = len(db.execute(
-        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-         "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
-        orgs=organizations))
+    is_ongoing_contest = False
+    if check_perm(["ADMIN", "SUPERADMIN"]):
+        is_ongoing_contest = len(db.execute(
+            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+            "start <= datetime('now') ORDER BY end DESC")))
+    else:
+        org_ids = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
+        is_ongoing_contest = len(db.execute(
+            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+            "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
+            orgs=org_ids))
     
     attempted = db.execute("SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
                            "AND user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
@@ -1416,11 +1435,17 @@ def rankings():
                        "LIMIT 50 OFFSET ?"), *args, page)
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
-    organizations = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
-    is_ongoing_contest = len(db.execute(
-        ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-         "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
-        orgs=organizations))
+    is_ongoing_contest = False
+    if check_perm(["ADMIN", "SUPERADMIN"]):
+        is_ongoing_contest = len(db.execute(
+            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+            "start <= datetime('now') ORDER BY end DESC")))
+    else:
+        org_ids = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
+        is_ongoing_contest = len(db.execute(
+            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+            "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
+            orgs=org_ids))
     if int(page) <= 1 and not query:
         user_info[0]["image"] = "../assets/images/gold.png"
         user_info[1]["image"] = "../assets/images/silver.png"
