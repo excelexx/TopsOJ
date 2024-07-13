@@ -28,6 +28,78 @@
         <h4><b>Member Count:</b> {{ member_count }}</h4>
         <hr>
         <div id="org-description"></div>
+        {% if data['private'] %}
+            <hr>
+            <h3>Upcoming Contests</h3>
+            {% if upcoming_contests | length == 0 %}
+                <p><em>There are no upcoming contests in this organization.</em></p>
+            {% else %}
+                <table class="table table-hover table-full-width">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col" style="width: 40%;">Contest Name</th>
+                            <th scope="col" style="width: 30%;">Start Time</th>
+                            <th scope="col" style="width: 30%;">End Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contest in upcoming_contests %}
+                            <tr>
+                                <td><a href="/contest/{{ contest['id'] }}">{{ contest['name'] }}</a></td>
+                                <td>{{ contest['start'] }}</td>
+                                <td>{{ contest['end'] }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+            <h3>Current Contests</h3>
+            {% if current_contests | length == 0 %}
+                <p><em>There are no current contests in this organization.</em></p>
+            {% else %}
+                <table class="table table-hover table-full-width">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col" style="width: 40%;">Contest Name</th>
+                            <th scope="col" style="width: 30%;">Start Time</th>
+                            <th scope="col" style="width: 30%;">End Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contest in current_contests %}
+                            <tr>
+                                <td><a href="/contest/{{ contest['id'] }}">{{ contest['name'] }}</a></td>
+                                <td>{{ contest['start'] }}</td>
+                                <td>{{ contest['end'] }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+            <h3>Past Contests</h3>
+            {% if past_contests | length == 0 %}
+                <p><em>There are no past contests in this organization.</em></p>
+            {% else %}
+                <table class="table table-hover table-full-width">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col" style="width: 40%;">Contest Name</th>
+                            <th scope="col" style="width: 30%;">Start Time</th>
+                            <th scope="col" style="width: 30%;">End Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contest in past_contests %}
+                            <tr>
+                                <td><a href="/contest/{{ contest['id'] }}">{{ contest['name'] }}</a></td>
+                                <td>{{ contest['start'] }}</td>
+                                <td>{{ contest['end'] }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        {% endif %}
     </div>
     <div style="flex: 1.75; padding: 4px;">
         {% if check_perm(["ADMIN", "SUPERADMIN"]) or owned %}

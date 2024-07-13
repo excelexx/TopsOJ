@@ -6,7 +6,7 @@
 {% block main %}
 <h1>Future Contests</h1>
 {% if future | length == 0 %}
-	There are no future contests.
+	<p><em>There are no future contests.</p></em>
 {% endif %}
 {% for contest in future %}
     <div class="card post-card" style="max-height: 600px;">
@@ -46,7 +46,7 @@
 <hr>
 <h1>Ongoing Contests</h1>
 {% if current | length == 0 %}
-	There are no ongoing contests.
+    <p><em>There are no ongoing contests.</em></p>
 {% else %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     Note that you cannot change your submission after answering a problem.
@@ -149,7 +149,7 @@
 <hr>
 <h1>Past Contests</h1>
 {% if past | length == 0 %}
-	There are no past contests.
+	<p><em>There are no past contests.</p></em>
 {% endif %}
 {% for contest in past %}
     <div class="card post-card" style="max-height: 600px;">

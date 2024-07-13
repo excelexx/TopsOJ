@@ -32,8 +32,12 @@ def organization(org_id):
                 owned = True
 
     all_time_points = db.execute("SELECT users.* FROM users INNER JOIN organization_members ON users.id=organization_members.user_id WHERE organization_members.org_id=? ORDER BY total_points DESC LIMIT ?", org_id, min(3, member_count))
+    
+    upcoming_contests = db.execute("SELECT * FROM contests WHERE private_org=:oid AND start > datetime('now') ORDER BY start ASC", oid = org_id)
+    current_contests = db.execute("SELECT * FROM contests WHERE private_org=:oid AND start <= datetime('now') AND end >= datetime('now') ORDER BY start ASC", oid = org_id)
+    past_contests = db.execute("SELECT * FROM contests WHERE private_org=:oid AND end < datetime('now') ORDER BY end DESC", oid = org_id)
 
-    return render_template("organization/organization.html", data=data[0], owner=owner, member_count=member_count,inside_organization=inside_organization, owned=owned, all_time_points=all_time_points)
+    return render_template("organization/organization.html", data=data[0], owner=owner, member_count=member_count,inside_organization=inside_organization, owned=owned, all_time_points=all_time_points, upcoming_contests=upcoming_contests, current_contests=current_contests, past_contests=past_contests)
 
 @api.route("/<org_id>/members")
 def org_members(org_id):
