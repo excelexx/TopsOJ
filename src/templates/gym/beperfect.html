@@ -8,18 +8,6 @@
     <div id="score" style="display: none;"></div>
     <h2 id="elapsed-time" class="badge bg-primary hidden" style="font-size: 25px;"></h2>
     <div class="container-fluid card hidden" id="drills"></div>
-    <div id="info" class="card">
-        <h3 style="font-weight: bold; color: #741F22">What is this Drill?</h3>
-        <span>Train your ability to memorize perfect squares! The objective of this drill is to recall and state perfect squares as quickly and accurately as possible, without using any paper. Being able to swiftly and correctly identify perfect squares is very beneficial in math contests. Focus on memorizing squares of numbers to enhance your mental math skills.</span>
-        <br>
-        <span><b>Number of drills:</b> how many questions/drills to generate.</span>
-        <span><b>Minimum number:</b> the minimum number to be used in the perfect square.</span>
-        <span><b>Maximum number:</b> the maximum number to be used in the perfect square.</span>
-        <span><b>Game mode:</b> you can either give the square given a base (standard), or give a base given a square (reversed).</span>
-        <br>
-        <span>You will be given the questions one-by-one, every time you answer correctly it will automatically move on.</span>
-    </div>
-    <br>
     <div class="form-floating">
         <input class="form-control mb-3" id="numDrills" placeholder="Number of Drills" required>
         <label for="numDrills">Number of Drills</label>
@@ -41,6 +29,18 @@
     </div> <br>
     <a class="btn btn-primary btn-lg my-2" id="create-game">Create Game</button>
     <a href="/mathgym" class="btn btn-secondary btn-lg m-2">Back to Math Gym</a>
+    <br>
+    <div id="info" class="card">
+        <h3 style="font-weight: bold; color: #741F22">What is this Drill?</h3>
+        <span>Train your ability to memorize perfect squares! The objective of this drill is to recall and state perfect squares as quickly and accurately as possible, without using any paper. Being able to swiftly and correctly identify perfect squares is very beneficial in math contests. Focus on memorizing squares of numbers to enhance your mental math skills.</span>
+        <br>
+        <span><b>Number of drills:</b> how many questions/drills to generate.</span>
+        <span><b>Minimum number:</b> the minimum number to be used in the perfect square.</span>
+        <span><b>Maximum number:</b> the maximum number to be used in the perfect square.</span>
+        <span><b>Game mode:</b> you can either give the square given a base (standard), or give a base given a square (reversed).</span>
+        <br>
+        <span>You will be given the questions one-by-one, every time you answer correctly it will automatically move on.</span>
+    </div>
 {% endblock %}
 {% block script %}
 <script>
