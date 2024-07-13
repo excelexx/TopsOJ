@@ -47,6 +47,7 @@
             {% endif %}
         {% endif %}
         {{ data["name"] }}
+        {% if private %}<a href="/organization/{{ private_org }}" class="badge bg-secondary rounded-pill growable mx-1" title='This problem is private to the organization "{{ org_name }}" and in a private contest.' data-toggle="tooltip">Private</a>{% endif %}
     </h1>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
     <div id="confirm" style="display: none;">
@@ -124,7 +125,9 @@
                             Publish problem
                         </a>
                 {% endif %}
-                <br><a href="{{ request.path }}/export">Export problem</a>
+                {% if not private %}
+                    <br><a href="{{ request.path }}/export">Export problem</a>
+                {% endif %}
             {% endif %}
         </div>
     </div>
