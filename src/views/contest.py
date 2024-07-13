@@ -466,7 +466,6 @@ def contest_problem(contest_id, problem_id):
                           uid=uid, cid=contest_id, pid=problem_id, start=start)[0]["cnt"]+1
 
     # if user is not admin or limit is infinite
-    write_file("test.txt", str((sub_cnt > limit or limit != -1)))
     if (sub_cnt > limit and limit != -1 and started) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         flash(f'You have reached your submission limit of {limit} for this question. You may no longer submit.', 'warning')
         return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub)
@@ -969,7 +968,6 @@ def contest_add_problem(contest_id):
     # if this problem is in a guts contest, add the requirements to contest_lock
     if guts:
         required_problems = request.form.getlist("selected_problems[]")
-        write_file("test.txt", str(required_problems))
         for requirement in required_problems:
             if requirement:
                 db.execute(("INSERT INTO contest_lock(contest_id, problem_id, required_id) "

@@ -956,7 +956,6 @@ def mockgenerator():
                 pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
                 problems = [os.path.join(base_path, f"{year}/{fname}") for year, fname in zip(years,file_names)]
 
-            write_file("test.txt", str(years) + "\n\n" + str(pids) + "\n\n" + str([db.execute("SELECT id, flag FROM problems WHERE id=:pid", pid=pid) for pid in pids]))
             answers = [db.execute("SELECT flag FROM problems WHERE id=:pid", pid=pid)[0]['flag'] for pid in pids]    
         elif mock_type == "year":
             if contest_type in ["amc8", "amc10", "amc12"]:
