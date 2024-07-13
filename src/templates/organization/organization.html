@@ -28,7 +28,7 @@
         <h4><b>Member Count:</b> {{ member_count }}</h4>
         <hr>
         <div id="org-description"></div>
-        {% if data['private'] %}
+        {% if data['private'] and inside_organization %}
             <hr>
             <h3>Upcoming Contests</h3>
             {% if upcoming_contests | length == 0 %}
