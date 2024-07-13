@@ -299,8 +299,14 @@ def contest_problem(contest_id, problem_id):
     
     uid = session["user_id"]
     
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set([row["org_id"] for row in org_data])
+    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/contests")
+
     # check if problem is viewable if it is a guts contest
-    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)[0]['standard']
+    guts = not contest_info[0]["standard"]
     if guts:
         raw = db.execute(("SELECT DISTINCT required_id FROM contest_lock "
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
@@ -314,7 +320,6 @@ def contest_problem(contest_id, problem_id):
         if valid != len(requirements) and not check_perm(["ADMIN", "SUPERADMIN"]):
             flash('You have not solved the required problems to view this question!', 'danger')
             return redirect(f"/contest/{contest_id}")
-    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
 
     # Ensure contest started or user is admin
     check = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
@@ -511,6 +516,7 @@ def contest_problem(contest_id, problem_id):
     else:
         flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
     return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict, sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+
 @api.route('/<contest_id>/problem/<problem_id>/delete', methods=["POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def delete_contest_problem(contest_id, problem_id):
