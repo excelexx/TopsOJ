@@ -1236,7 +1236,7 @@ def problems():
     
     # Get top 5 problems by most recent submissions in the past 7 days
     top_5_problems = db.execute("""
-        SELECT p.*, COUNT(*) AS cnt, COUNT(DISTINCT problem_solved.user_id) AS sols
+        SELECT p.*, COUNT(id) AS cnt, COUNT(DISTINCT problem_solved.user_id) AS sols
         FROM submissions s
         JOIN problems p ON s.problem_id = p.id
         LEFT JOIN problem_solved ON p.id=problem_solved.problem_id
