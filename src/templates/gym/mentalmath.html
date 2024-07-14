@@ -39,6 +39,13 @@
 
     <!-- Your custom scripts -->
     <script>
+        if (localStorage.getItem("mentalmath_num")) {
+            document.querySelector("#numDrills").value = localStorage.getItem("mentalmath_num");
+            document.querySelector("#numOps").value = localStorage.getItem("mentalmath_numOps");
+            document.querySelector("#maxNum").value = localStorage.getItem("mentalmath_maxNum");
+            document.querySelector("#minNum").value = localStorage.getItem("mentalmath_minNum");
+        }
+
         var maxNum = 100, minNum = 0, numOps, num;
         var answers = [], num;
         var generated = false, submitted = false;
@@ -133,6 +140,10 @@
                 return;
             }
             clearDrills();
+            localStorage.setItem("mentalmath_num", num);
+            localStorage.setItem("mentalmath_numOps", numOps);
+            localStorage.setItem("mentalmath_maxNum", maxNum);
+            localStorage.setItem("mentalmath_minNum", minNum);
 
             var final = "<tr><th>EXPRESSION</th> <th>YOUR ANSWER</th></tr>";
             answers.splice(0, answers.length);

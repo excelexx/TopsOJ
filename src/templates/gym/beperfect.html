@@ -44,6 +44,13 @@
 {% endblock %}
 {% block script %}
 <script>
+    if (localStorage.getItem('beperfect_numDrills')) {
+        document.getElementById('numDrills').value = localStorage.getItem('beperfect_numDrills');
+        document.getElementById('minNum').value = localStorage.getItem('beperfect_minNum');
+        document.getElementById('maxNum').value = localStorage.getItem('beperfect_maxNum');
+        document.getElementById('numOps').value = localStorage.getItem('beperfect_gameMode');
+    }
+
     let drills = [];
     let timerInterval;
     let startTime;
@@ -65,6 +72,11 @@
         if (!confirmGenerate) {
             return;
         }
+
+        localStorage.setItem('beperfect_numDrills', numDrills);
+        localStorage.setItem('beperfect_minNum', minNum);
+        localStorage.setItem('beperfect_maxNum', maxNum);
+        localStorage.setItem('beperfect_gameMode', gameMode);
 
         // Append line breaks to the drills container
         const drillsContainer = document.getElementById('drills');
