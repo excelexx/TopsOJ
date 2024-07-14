@@ -1191,6 +1191,10 @@ def problems():
     data = db.execute(query, *args)
     length = db.execute(count_query, *(args[:-1]))
     
+    if (length == 0):
+        flash('No such problems exist.', 'warning')
+        return redirect("/problems")
+    
     for row in data:
         tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]
         row['tags'] = []
@@ -1229,14 +1233,24 @@ def problems():
     plb = points_lb if points_lb else 1
     pub = points_ub if points_ub else 10
     show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags'] if session.get("user_id") else True
-    if (length == 0):
-        flash('No such problems exist.', 'warning')
-        return redirect(url_for("problems"))
+    
+    # Get top 5 problems by most recent submissions in the past 7 days
+    top_5_problems = db.execute("""
+        SELECT p.*, COUNT(*) AS cnt, COUNT(DISTINCT problem_solved.user_id) AS sols
+        FROM submissions s
+        JOIN problems p ON s.problem_id = p.id
+        LEFT JOIN problem_solved ON p.id=problem_solved.problem_id
+        WHERE s.date >= datetime('now', '-7 days')
+        GROUP BY s.problem_id
+        ORDER BY cnt DESC
+        LIMIT 5
+    """)
+    
     return render_template('problem/problems.html',
                            data=data, solved=solved, length=-(-length // 50),
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
                            total_problems=total_problems, submitted_problems=submitted_problems,
-                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags)
+                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags, top_5_problems=top_5_problems)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
