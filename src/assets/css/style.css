@@ -1382,3 +1382,8 @@ input {
     --bs-btn-disabled-color:#007BFF!important;
     --bs-btn-disabled-border-color:#007BFF!important;
 }
+
+.dark .problem-image {
+    -webkit-filter: invert(1);
+   filter: invert(1);
+}
