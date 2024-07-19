@@ -1008,7 +1008,7 @@ VAR_LIM = (sqrt(VAR_PER_CONTEST**2 + 4 * BETA2 * VAR_PER_CONTEST) - VAR_PER_CONT
 SD_LIM = sqrt(VAR_LIM)
 TANH_C = sqrt(3) / pi
 
-def tie_ranker(iterable, key=attrgetter('points')):
+def tie_ranker(iterable, key):
     rank = 0
     delta = 1
     last = None
@@ -1139,7 +1139,13 @@ def rate_contest(contest_id):
     contest_info = contest_info[0]
     
     contest_users = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid", cid=contest_id)
-    users = [db.execute("SELECT * from users WHERE id=:uid", uid=cuser["user_id"]) for cuser in contest_users]
+    users = [db.execute("SELECT * from users WHERE id=:uid", uid=cuser["user_id"])[0] for cuser in contest_users]
+    
+    ranking = list(tie_ranker(
+        contest_users, lambda item: (item["points"], item["lastAC"]-item["start_time"])
+    ))
+    old_mean = [user["last_mean"] for user in users]
+    times_ranked = [user["time"] for user in users]
 
     rating, mean, performance = recalculate_ratings(ranking, old_mean, times_ranked, historical_p)
 
