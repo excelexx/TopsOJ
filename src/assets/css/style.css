@@ -32,6 +32,10 @@
     text-align: center;
 }
 
+#problem-description {
+    font-size: 1.25em!important;
+}
+
 /* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
 .show {display:block;}
 
@@ -1384,6 +1388,11 @@ input {
 }
 
 .dark .problem-image {
+    -webkit-filter: invert(1)!important;
+    filter: invert(1)!important;
+}
+
+.dark .latexcenter {
     -webkit-filter: invert(1);
    filter: invert(1);
 }
