@@ -71,7 +71,7 @@ tag_ids = {
     "Counting and probability" : 9,
     "Trigonometry" : 18,
 }
-tag_data = json.load(open("amc10_tags.json"))
+tag_data = json.load(open("amc12_tags.json"))
 for row in tag_data:
     db.execute(("INSERT INTO problem_tags (tag_id, problem_id) VALUES (:tid, :pid)"), tid=tag_ids[row["category"]], pid=row["id"])
 
