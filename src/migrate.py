@@ -1,6 +1,5 @@
 import cs50
 import sys
-import os
 import json
 import os
 
@@ -62,8 +61,20 @@ for root, dirs, files in os.walk(directory):
 
 db.execute("BEGIN")
 
-db.execute("ALTER TABLE contests ADD COLUMN 'private_org' integer")
-db.execute("ALTER TABLE contests ADD COLUMN 'private' boolean NOT NULL DEFAULT(0)")
+# db.execute("ALTER TABLE contests ADD COLUMN 'private_org' integer")
+# db.execute("ALTER TABLE contests ADD COLUMN 'private' boolean NOT NULL DEFAULT(0)")
+
+tag_ids = {
+    "Algebra" : 1,
+    "Geometry" : 3,
+    "Number theory" : 6,
+    "Counting and probability" : 9,
+    "Trigonometry" : 18,
+}
+tag_data = json.load(open("amc10_tags.json"))
+for row in tag_data:
+    db.execute(("INSERT INTO problem_tags (tag_id, problem_id) VALUES (:tid, :pid)"), tid=tag_ids[row["category"]], pid=row["id"])
+
 
 """ Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
