@@ -21,7 +21,7 @@
                 <p class="card-text">Manage the organization description and members.</p>
                 <div class="btn-group btn-group d-flex" role="group" aria-label="Manage Members & Description">
                     <a class="btn btn-outline-primary flex-fill" href="/organization/{{ data['id'] }}/members" role="button">Manage Members</a>
-                    <a class="btn btn-outline-primary flex-fill" href="/organization/{{ data['id'] }}/edit" role="button">Edit Description</a>
+                    <a class="btn btn-outline-primary flex-fill" href="/organization/{{ data['id'] }}/edit" role="button">Edit Organization</a>
                     {% if data['private'] %}
                     <a class="btn btn-outline-primary" href="/organization/{{ data['id'] }}/changepassword" role="button">Change Join Password</a>
                 {% endif %}
