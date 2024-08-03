@@ -73,13 +73,13 @@
         <br> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f">Discord server</a></b>
         {% if can_prev %}
             <br>
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem</a>
+            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem (SHIFT + Left Arrow)</a>
         {% endif %}
         {% if can_next %}
             {% if not can_prev %}
                 <br>
             {% endif %}
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem</a>
+            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem (SHIFT + Right Arrow)</a>
         {% endif %}
 
     </div>
@@ -232,6 +232,20 @@
             document.body.removeChild(streakOverlay);
         });
     {% endif %}
+
+    document.addEventListener('keydown', function(event) {
+        {% if can_next %}
+            if (event.shiftKey && event.key === 'ArrowRight') {
+                window.location.href = "{{ nxt }}";
+            }
+        {% endif %}
+        {% if can_prev %}
+            if (event.shiftKey && event.key === 'ArrowLeft') {
+                window.location.href = "{{ prev }}";
+            }
+        {% endif %}
+    });
+
 </script>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
 <script>
