@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Console{% endblock %}
+{% block active %}Admin Console{% endblock %}
+
+{% block main %}
+<h1>Admin Console</h1>
+<div class="row">
+    {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
+    <div class="col-sm-6 admin-card">
+        <div class="card bg-ld-green">
+            <div class="card-body">
+                <h5 class="card-title"><b>User Management</b></h5>
+                <p class="card-text">Manage users and their submissions.</p>
+                {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                <a class="btn btn-primary" href="/admin/users" role="button">Users</a>
+                <a class="btn btn-primary" href="/admin/createteamaccount" role="button" style="margin-left: 8px;">Create Team Account</a>
+                <br>
+                <br>
+                {% endif %}
+                <a class="btn btn-primary" href="/admin/submissions" role="button">Submissions</a>
+                <a class="btn btn-primary" href="/organizations" role="button" style="margin-left: 8px;">Manage Organizations</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+    <div class="col-sm-6 admin-card">
+        <div class="card bg-ld-red">
+            <div class="card-body">
+                <h5 class="card-title"><b>Create Announcements & Contests</b></h5>
+                <p class="card-text">Create and post new announcements and contests.</p>
+                <a class="btn btn-primary" href="/admin/createannouncement" role="button">Create Announcement</a>
+                <br>
+                <br>
+                <a class="btn btn-primary" href="/contests/create" role="button">Create Contest</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
+    <div class="col-sm-6 admin-card">
+        <div class="card bg-ld-purple">
+            <div class="card-body">
+                <h5 class="card-title"><b>Manage Problems</b></h5>
+                <p class="card-text">Create problems and view draft problems.</p>
+                <a class="btn btn-primary" href="/problems/create" role="button">Create Problem</a>
+                <br>
+                <br>
+                <a class="btn btn-primary" href="/problems/draft" role="button">View Draft Problems</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+    <div class="col-sm-6 admin-card">
+        <div class="card bg-ld-blue">
+            <div class="card-body">
+                <h5 class="card-title"><b>Manage Homepage</b></h5>
+                <p class="card-text">Edit and preview your homepage, if enabled in site settings.</p>
+                <a class="btn btn-primary" href="/admin/edithomepage" role="button">Edit Homepage</a>
+                <br>
+                <br>
+                <a class="btn btn-primary" href="/admin/previewhomepage" role="button">Preview Homepage</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+<hr>
+<p>
+    The only thing maintenance mode should be used for is to make significant changes to the
+    database that requires nobody writes to it during that time, as well as 5 minutes before a
+    reboot to let users know that the site will be down momentarily. If the application is rebooted,
+    maintenance mode will remain on. To disable it, log in as an admin account and navigate back to
+    this page or remove the 'maintenance_mode' file on the server.
+</p>
+<form action="/admin/maintenance" method="POST">
+    {% if maintenance_mode %}
+        <input type="submit" class="btn btn-danger fw-bold" value="Disable Maintenance Mode">
+    {% else %}
+        <input type="submit" class="btn btn-danger fw-bold" value="Enable Maintenance Mode">
+    {% endif %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+</form>
+{% endif %}
+{% endblock %}
