@@ -46,7 +46,6 @@ app.jinja_env.globals.update(check_perm=check_perm)
 if app.config["USE_X_FORWARDED_FOR"]:
     app.wsgi_app = ProxyFix(app.wsgi_app)
 
-
 # Configure logging
 LOG_HANDLER = logging.FileHandler(app.config['LOGGING_FILE_LOCATION'])
 LOG_HANDLER.setFormatter(
@@ -805,6 +804,36 @@ def potd_rankings():
     result_list.sort(key=lambda x: x['most_recent_sub'])
     result_list.sort(key=lambda x: x['potd_points'], reverse=True)
     return render_template("gym/potd_rankings.html", rank_data=result_list)
+
+@app.route("/submit-time",methods=['POST'])
+@login_required
+def submit_time():
+    try:
+        data=request.get_json()
+        time_taken=int(data.get('timeTaken'))
+
+        print('time taken:',time_taken)
+
+        if time_taken is None or not isinstance(time_taken, int):
+            raise ValueError("Invalid timeTaken value")
+
+        # Update the user's time_taken_on_mental_math value
+        user_id = session.get("user_id")  # Assuming current_user.id gives the user's ID
+        db.execute(
+            "UPDATE users SET time_taken_on_mental_math = ? WHERE id = ?",
+            time_taken, user_id
+        )
+
+        result = db.execute(
+            "SELECT time_taken_on_mental_math FROM users WHERE id = ?", user_id
+        )
+
+        print(result)
+
+        return "", 200
+    except Exception as e:
+        print(f"Error processing timeTaken: {e}")
+        return "", 400
 
 @app.route("/mathgym/mentalmath")
 @login_required
