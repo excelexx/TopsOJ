@@ -315,6 +315,7 @@
                     // User did not answer or invalid input
                     answerLabel.style.backgroundColor = "#ffb582";
                     addSymbol(questionRow, "blank");
+                    timeTaken+=1000;
                     blank++;
                 } else {
                     if (userAnswer === correctAnswer) {
@@ -326,6 +327,7 @@
                         // Wrong answer
                         answerLabel.style.backgroundColor = "#e8617b";
                         addSymbol(questionRow, "wrong");
+                        timeTaken+=1000;
                         wrong++;
                     }
                 }
@@ -342,7 +344,9 @@
 
             // Send timeTaken to the server
             console.log("before sending");
-            sendTimeToServer(timeTaken/num);
+            console.log(numOps);
+            sendTimeToServer(timeTaken/num/numOps);
+            console.log(timeTaken/num/numOps);
             console.log("after sending");
 
         }
