@@ -805,12 +805,27 @@ def potd_rankings():
     result_list.sort(key=lambda x: x['potd_points'], reverse=True)
     return render_template("gym/potd_rankings.html", rank_data=result_list)
 
+@app.route("/mathgym/mentalmathrankings")
+def mental_math_rankings():
+    user_info = db.execute("SELECT username,id,time_taken_on_mental_math FROM users ORDER BY time_taken_on_mental_math ASC")
+    result_list = []
+    for user_dict in user_info:
+        user_id = user_dict['id']
+
+        result_dict = {
+            'username': user_dict['username'],
+            'potd_points': user_dict['time_taken_on_mental_math']/1000
+        }
+        result_list.append(result_dict)
+    result_list.sort(key=lambda x: x['potd_points'], reverse=False)
+    return render_template("gym/mentalmath_rankings.html", rank_data=result_list)
+
 @app.route("/submit-time",methods=['POST'])
 @login_required
 def submit_time():
     try:
         data=request.get_json()
-        time_taken=int(data.get('timeTaken'))
+        time_taken=int(data.get('timeTaken')*1000)
 
         print('time taken:',time_taken)
 
@@ -819,6 +834,10 @@ def submit_time():
 
         # Update the user's time_taken_on_mental_math value
         user_id = session.get("user_id")  # Assuming current_user.id gives the user's ID
+        time_taken=int((time_taken+db.execute(
+            "SELECT time_taken_on_mental_math FROM users WHERE id = ?", user_id
+        )[0]['time_taken_on_mental_math']*2)/3)
+        
         db.execute(
             "UPDATE users SET time_taken_on_mental_math = ? WHERE id = ?",
             time_taken, user_id
