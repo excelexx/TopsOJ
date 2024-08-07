@@ -3,6 +3,12 @@
 {% block title %}{{ title }}{% endblock %}
 {% block active %}Contests{% endblock %}
 
+{% if style in ["amc", "aime"] %}
+{% block preload %}
+
+{% endblock %}
+{% endif %}
+
 {% block main %}
 {% if ended %}
     <div class="alert alert-info alert-dismissible fade show" role="alert">
@@ -17,7 +23,7 @@
     </div>
 {% else %}
     <div class="alert alert-info alert-dismissible fade show" role="alert">
-        {% if guts %}
+        {% if style == "guts" %}
         <span>Since this is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest, the submission limit for every problem is <b>1</b>.</span>
         <br><span>You must have one submission in each required problem to view the next problem, you can view requirements in show/hide requirements.</span>
         {% else %}
@@ -31,14 +37,9 @@
         </button>
     </div>
 {% endif %}
-<div style="display: flex; align-items: center;">
 <div style="position: relative; margin-bottom: 0.5rem;">
     <h1 style="display: inline;">{{ title }}</h1>
-        {% if not guts %}
-            <span data-toggle="tooltip" title="This is a standard contest." class="badge bg-primary rounded-pill growable" style="margin-left: 5px;">STANDARD</span>
-        {% else %}
-            <span data-toggle="tooltip" title="This is a guts contest." class="badge bg-info rounded-pill growable" style="margin-left: 5px;">GUTS</span>
-        {% endif %}
+        <span data-toggle="tooltip" title="This is a(n) {{ style }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ style|upper }}</span>
         {% if private %}<a href="/organization/{{ private_org }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ org_name }}"' data-toggle="tooltip">Private</a>{% endif %}
 
         <span class="dropdown" id="contest-dropdown" style="display: inline-flex; margin-left: 15px;">
@@ -67,6 +68,7 @@
         </div>
     </div>
 </div>
+{% if style in ["guts", "standard"] %}
 <div style="overflow-x: auto;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark">
@@ -168,6 +170,45 @@
         </tbody>
     </table>
 </div>
+{% elif style == "amc" %}
+<div id="problems" class="hidden">
+    <hr>
+    {% for i in range(problem_cnt) %}
+        <div class="d-flex">
+            <span class="lead fs-2">Problem {{ i + 1 }}</span>
+            <span><a href="./{{ contest_id }}/problem/p{{ "%02d" % (i + 1) }}/edit" >
+                <img src="/assets/images/pencil.svg"
+                    onerror="this.src='/assets/images/pencil.png'"
+                    alt="Edit problem {{ i+1 }}"
+                    class="icon svg-brand growable mx-3 mt-3"
+                    style="width: 16px; height: 16px;">
+            </a></span>
+        </div>
+        <hr class="mt-0 mb-3" style="width: 40%; color: #741f22; margin-bottom: 1em!important;">
+        <div style="padding: 0.75em; border: 2px solid black; border-radius: 1em;" class="mb-2">
+            <div id="problem-{{i}}" class="contest-problem"></div>
+        </div>
+        <div class="d-flex">
+            <span style="flex: 0.5;" class="fw-bold">Select your option:</span>
+            <select class="form-select form-select-lg answer-choices" aria-label="Select option" id="select-{{ i+1 }}" style="flex: 3.5;">
+                <option value="blank" selected>Blank</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
+            </select>
+        </div>
+        <hr style="border-width: 0.2em;">
+    {% endfor %}
+    <form action="/api/contest/public/problem" method="POST" id="user-responses" class="hidden">
+        <input type="hidden" name="cid" value="{{ contest_id }}">
+        {% for i in range(problem_cnt) %}
+            <input type="hidden" name="p{{ i + 1 }}" value="blank">
+        {% endfor %}
+    </form>
+</div>
+{% endif %}
 {% endblock %}
 {% block script %}
 <script>
@@ -186,6 +227,25 @@
         }
     }
 
-    
+    {% if style == "amc" %}
+    const contestId = "{{ request.path.split('/')[2] }}";
+    const problem_cnt = {{ problem_cnt }};
+    for (let i = 1; i <= problem_cnt; i++) {
+        fetch("/api/contest{% if private %}private{% else %}public{% endif %}/problem?cid=" + contestId + "&pid=p" + i.toString().padStart(2, '0')).then(b => b.text())
+                .then(b => JSON.parse(b)).then(b => {
+            if (b["status"] !== "success") {
+                console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                return;
+            } document.querySelector("#problem-" + (i - 1)).innerHTML = b["data"]["description_html"];
+            renderLatex();
+        });
+    } document.querySelector("#problems").classList.remove("hidden");
+    choice_dropdowns = document.querySelectorAll(".answer-choices");
+    choice_dropdowns.forEach((dropdown, i) => {
+        dropdown.addEventListener("change", function() {
+            document.querySelector(`input[name="p${i + 1}"]`).value = dropdown.value;
+        });
+    });
+    {% endif %}
 </script>
 {% endblock %}

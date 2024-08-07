@@ -45,7 +45,7 @@ def contest(contest_id):
 
     title = contest_info[0]["name"]
     scoreboard_key = contest_info[0]["scoreboard_key"]
-    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)[0]['standard']
+    style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
     
     solved_info = db.execute(
         "SELECT problem_id FROM contest_solved WHERE contest_id=:cid AND user_id=:uid",
@@ -88,14 +88,14 @@ def contest(contest_id):
             "problem_id": problem_id,
             "solved": 1 if problem_id in solved_data else 0,
             "submitted": 1 if problem_id in contest_user_submissions else 0,
-            "viewable": 1 if required_subs >= len(requirements) or not guts else 0,
+            "viewable": 1 if required_subs >= len(requirements) or style != 'guts' else 0,
             "required": sorted(requirements),
             "point_value": row["point_value"],
             "sols": solve_count[problem_id] if problem_id in solve_count else 0,
             "dynamic": 0 if row["score_users"] == -1 else 1,
         }
         data.append(keys)
-    if guts:
+    if style == 'guts':
         problems_per_set = db.execute("SELECT COUNT(category) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
         viewable_categories = sorted([val['category'] for val in data if val['submitted'] and val['viewable']])
         set_numbers = [int(search(r"^Set (\d+)$", val).group(1)) for val in viewable_categories if 'Set' in val]
@@ -165,8 +165,7 @@ def contest(contest_id):
         time_left = ""
         end_time = ""
         
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, guts=guts, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else ""
-)
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, style=style, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "", problem_cnt=db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt'], contest_id=contest_id)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
@@ -304,10 +303,13 @@ def contest_problem(contest_id, problem_id):
     organizations = set([row["org_id"] for row in org_data])
     if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/contests")
+    
+    if contest_info[0]["style"] in ["amc", "aime"]:
+        return redirect(f"/contest/{contest_id}")
 
     # check if problem is viewable if it is a guts contest
-    guts = not contest_info[0]["standard"]
-    if guts:
+    style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
+    if style == 'guts':
         raw = db.execute(("SELECT DISTINCT required_id FROM contest_lock "
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
                                       pid=problem_id, cid=contest_id)
@@ -355,10 +357,10 @@ def contest_problem(contest_id, problem_id):
     nxt_set, prev_set = "", ""
     can_next, can_prev = False, False
     can_next_set, can_prev_set = False, False
-    if not guts:
+    if style != 'guts':
         if problem_id == "basic":
             can_next = True
-            nxt = "s1p1"
+            nxt = "p01"
         else:
             problem_number = int(problem_id[1:])
             can_next = problem_number < total_problems
@@ -583,7 +585,7 @@ def edit_contest_problem(contest_id, problem_id):
     if len(data) != 1:
         return render_template("contest/contest_problem_noexist.html"), 404
 
-    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)[0]['standard']
+    style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
     names = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
     ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
@@ -591,7 +593,7 @@ def edit_contest_problem(contest_id, problem_id):
     requirements = [req['required_id'] for req in req_raw]
 
     if request.method == "GET":
-        return render_template('contest/edit_problem.html', data=data[0], guts=guts, prob_list=prob_list, requirements=requirements)
+        return render_template('contest/edit_problem.html', data=data[0], style=style, prob_list=prob_list, requirements=requirements)
 
     # Reached via POST
 
@@ -642,7 +644,7 @@ def edit_contest_problem(contest_id, problem_id):
                name=new_name, category=new_category, flag=new_flag, cid=contest_id,
                pid=problem_id, fhint="", inst=new_instanced)
 
-    if guts:
+    if style == 'guts':
         required_problems = set(request.form.getlist("selected_problems[]"))
         existing_problems_raw = db.execute("SELECT DISTINCT problem_id FROM contest_lock WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
         existing_problems = set([prob['problem_id'] for prob in existing_problems_raw])
@@ -881,13 +883,13 @@ def contest_add_problem(contest_id):
         flash('This contest has already ended', 'danger')
         return redirect('/contest/' + contest_id)
     
-    guts = not db.execute("SELECT standard FROM contests WHERE id=:cid", cid=contest_id)[0]['standard']
+    style = contest_info[0]['style']
     names = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
     ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
     
     if request.method == "GET":
-        return render_template("contest/create_problem.html", guts=guts, prob_list=prob_list)
+        return render_template("contest/create_problem.html", style=style, prob_list=prob_list)
 
     # Reached via POST
 
@@ -925,7 +927,7 @@ def contest_add_problem(contest_id):
         flash('Submission limit must be -1, 0, or a positive integer', 'danger')
         return render_template("contest/create_problem.html"), 400
 
-    if guts:
+    if style == "guts":
         if submission_limit not in [0, 1]:
             flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
             return render_template("contest/create_problem.html"), 400
@@ -976,7 +978,7 @@ def contest_add_problem(contest_id):
                    inst=instanced, sub_lim=submission_limit)
     
     # if this problem is in a guts contest, add the requirements to contest_lock
-    if guts:
+    if style == "guts":
         required_problems = request.form.getlist("selected_problems[]")
         for requirement in required_problems:
             if requirement:

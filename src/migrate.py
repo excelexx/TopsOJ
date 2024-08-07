@@ -9,7 +9,7 @@ Before migrating, please confirm the following:
  - You have write permissions in the current directory
  - The site is shut down. For this migration, maintenance mode is not enough. The site should be completely down.
  - You have made a full database backup. This is a significant migration that can result in unexpected errors.
- - All API keys will be invalidated. You should tell API users to regenerate API keys after the migration.
+ 
 Please note that migration is a one-way operation. Once it is completed, you will not be able to revert to the previous version without a database backup.
 
 Are you sure you wish to migrate? [y/n] """
@@ -61,10 +61,13 @@ for root, dirs, files in os.walk(directory):
 
 db.execute("BEGIN")
 
-# db.execute("ALTER TABLE contests ADD COLUMN 'private_org' integer")
-# db.execute("ALTER TABLE contests ADD COLUMN 'private' boolean NOT NULL DEFAULT(0)")
+# TO BE RUN
+db.execute("ALTER TABLE contests ADD COLUMN 'style' varchar(64) NOT NULL DEFAULT('standard');")
+db.execute("UPDATE contests SET style='standard' WHERE standard=1;")
+db.execute("UPDATE contests SET style='guts' WHERE standard=0;")
+db.execute("ALTER TABLE contests DROP COLUMN 'standard';")
 
-tag_ids = {
+"""tag_ids = {
     "Algebra" : 1,
     "Geometry" : 3,
     "Number theory" : 6,
@@ -73,7 +76,7 @@ tag_ids = {
 }
 tag_data = json.load(open("amc12_tags.json"))
 for row in tag_data:
-    db.execute(("INSERT INTO problem_tags (tag_id, problem_id) VALUES (:tid, :pid)"), tid=tag_ids[row["category"]], pid=row["id"])
+    db.execute(("INSERT INTO problem_tags (tag_id, problem_id) VALUES (:tid, :pid)"), tid=tag_ids[row["category"]], pid=row["id"])"""
 
 
 """ Enhance attribution

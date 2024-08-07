@@ -36,6 +36,10 @@
     font-size: 1.25em!important;
 }
 
+.contest-problem {
+    font-size: 1.25em!important;
+}
+
 /* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
 .show {display:block;}
 

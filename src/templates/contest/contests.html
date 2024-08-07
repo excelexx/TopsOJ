@@ -16,11 +16,7 @@
         </div>
         <h3 id="{{ contest['id'] }}">
             <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
-            {% if contest['standard'] %}
-                <span data-toggle="tooltip" title="This will be a standard contest." class="badge bg-primary rounded-pill growable ml-2">STANDARD</span>
-            {% else %}
-                <span data-toggle="tooltip" title="This will be a guts contest." class="badge bg-info rounded-pill growable ml-2">GUTS</span>
-            {% endif %}
+            <span data-toggle="tooltip" title="This will be a(n) {{ contest['style'] }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ contest['style']|upper }}</span>
             {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}
         </h3>
         <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
@@ -118,11 +114,7 @@
                 });
             </script>
             {% endif %}
-            {% if contest['standard'] %}
-                <span data-toggle="tooltip" title="This is a standard contest." class="badge bg-primary rounded-pill growable ml-2">STANDARD</span>
-            {% else %}
-                <span data-toggle="tooltip" title="This is a guts contest." class="badge bg-info rounded-pill growable ml-2">GUTS</span>
-            {% endif %}
+            <span data-toggle="tooltip" title="This is a(n) {{ contest['style'] }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ contest['style']|upper }}</span>
             <span data-toggle="tooltip" title="{% if contest['first_time'] %}You have not joined this contest yet{% else %}{% if contest['window_ended'] %}Your window has ended for this contest. You can view it after the contest ends.{% else %}You are currently participating in this contest.{% endif %}{% endif %}" class="badge bg-{% if contest['first_time'] %}secondary{% else %}{% if contest['window_ended'] %}danger{% else %}success{% endif %}{% endif %} rounded-pill growable ml-2">{% if contest['first_time'] %}Not Participating{% else %}{% if contest['window_ended'] %}<s style="color: #666; font-weight: normal;">Participating</s>{% else %}Participating{% endif %}{% endif %}</span>
             {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}
         </h3>
@@ -159,11 +151,7 @@
         </div>
         <h3 id="{{ contest['id'] }}">
             <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
-            {% if contest['standard'] %}
-                <span data-toggle="tooltip" title="This was a standard contest." class="badge bg-primary rounded-pill growable ml-2">STANDARD</span>
-            {% else %}
-                <span data-toggle="tooltip" title="This was a guts contest." class="badge bg-info rounded-pill growable ml-2">GUTS</span>
-            {% endif %}
+            <span data-toggle="tooltip" title="This was a(n) {{ contest['style'] }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ contest['style']|upper }}</span>
             {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}
         </h3>
         <p style="margin-bottom: 0; font-size: 20px;"><b>Start:</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>

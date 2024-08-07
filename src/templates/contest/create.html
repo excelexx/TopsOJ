@@ -59,7 +59,7 @@
                required>
     </div>
 
-    <div style="margin-bottom: 7px; margin-top: 15px;">
+    <div class="mb-2 mt-3">
         <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible">
         <label for="scoreboard_visible">Scoreboard Visible?</label>
     </div> <hr>
@@ -75,7 +75,21 @@
         <label for="submission_limit">Submission Limit (-1 for none)</label>
     </div>
 
-    <div style="margin-bottom: 7px; margin-top: 15px;">
+    <div class="mb-2 mt-3">
+        Select a contest style:
+        <select class="form-select" id="style-select">
+            <option value="standard" selected>Standard</option>
+            <option value="guts">Guts</option>
+            <option value="amc">AMC Style</option>
+            <option value="aime">AIME Style</option>
+        </select>
+        <input type="hidden" id="style" name="style" value="standard">
+    </div>
+
+    <div id="style_fields"></div>
+    <hr>
+
+    <div class="mb-2 mt-3">
         <input type="checkbox" id="use_window_timer" name="use_window_timer">
         <label for="use_window_timer">Use Timed Window?</label>
     </div>
@@ -91,19 +105,12 @@
         </div>
     </div>
 
-    <div style="margin-bottom: 7px; margin-top: 15px;">
-        <input type="checkbox" id="standard" name="standard" checked>
-        <label for="standard">Standard Contest? (Blank for Guts)</label>
-    </div>
-
-    <div id="guts_fields"></div>
-
-    <div style="margin-bottom: 7px; margin-top: 15px;">
+    <div class="mb-2 mt-3">
         <input type="checkbox" id="team" name="team">
         <label for="team">Is this contest for a team?</label>
     </div>
 
-    <div style="margin-bottom: 7px; margin-top: 15px;">
+    <div class="mb-2 mt-3">
         <input type="checkbox" id="show_verdicts" name="show_verdicts">
         <label for="show_verdicts">Show Problem Verdicts?</label>
     </div><hr>
@@ -149,26 +156,32 @@
         document.getElementById('window_time').style.display = this.checked ? 'block' : 'none';
     });
 
-    document.querySelector("#standard").addEventListener("change", function() {
-        const gutsFields = document.querySelector("#guts_fields");
-        if (!this.checked) {
-            const expCatField = document.createElement("div");
-            expCatField.className = "form-floating";
-            expCatField.innerHTML = `
-                <input class="form-control mb-3"
-                       name="export_category"
-                       id="export_category"
-                       placeholder="Export Category"
-                       type="export_category"
-                       autocomplete="new-export_category"
-                       required>
-                <label for="export_category">Export Category</label>
-            `;
-            gutsFields.appendChild(expCatField);
-        } else {
-            while (gutsFields.firstChild) {
-                gutsFields.removeChild(gutsFields.firstChild);
+    document.querySelector("#style-select").addEventListener("change", function() {
+        new_style = document.querySelector("#style-select").value;
+        document.querySelector("#style").value = new_style;
+        if (new_style === "guts") {
+            const gutsFields = document.querySelector("#style_fields");
+            if (!this.checked) {
+                const expCatField = document.createElement("div");
+                expCatField.className = "form-floating";
+                expCatField.innerHTML = `
+                    <input class="form-control mb-3"
+                        name="export_category"
+                        id="export_category"
+                        placeholder="Export Category"
+                        type="export_category"
+                        autocomplete="new-export_category"
+                        required>
+                    <label for="export_category">Export Category</label>
+                `;
+                gutsFields.appendChild(expCatField);
+            } else {
+                while (gutsFields.firstChild) {
+                    gutsFields.removeChild(gutsFields.firstChild);
+                }
             }
+        } else {
+            document.querySelector("#submission_limit").disabled = true;
         }
     });
 </script>

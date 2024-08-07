@@ -81,7 +81,7 @@
         <label for="point_value">Point Value</label>
     </div>
 
-{% if guts %}
+{% if style=="guts" %}
     <div class="form-floating">
         <div id="guts_restrictions">
             <p>This problem is part of a contest that is marked as a guts type. Please select the problem id's that should be solved before viewing this problem. Multiple can be selected.</p>
@@ -157,14 +157,14 @@
     const html_description = document.querySelector("#description_html");
     var desc_opened = false;
     !async function() {
-        const md_desc_data = await fetch(`/api/contest/problem?cid=${contestId}&pid=${problemId}`).then(b => b.text())
+        const md_desc_data = await fetch(`/api/contest{% if data['private'] %}private{% else %}public{% endif %}/problem?cid=${contestId}&pid=${problemId}`).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
             } return b["data"]["description_md"];
         }).catch(e => { console.error(e); });
-        const html_desc_data = await fetch(`/api/contest/problem?cid=${contestId}&pid=${problemId}`).then(b => b.text())
+        const html_desc_data = await fetch(`/api/contest{% if data['private'] %}private{% else %}public{% endif %}/problem?cid=${contestId}&pid=${problemId}`).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
@@ -198,14 +198,14 @@
     const html_hint = document.querySelector("#hint_html");
     var hint_opened = false;
     !async function() {
-        const md_hint_data = await fetch(`/api/publiccontest/problem?cid=${contestId}&pid=${problemId}`).then(b => b.text())
+        const md_hint_data = await fetch(`/api/contest{% if data['private'] %}private{% else %}public{% endif %}/problem?cid=${contestId}&pid=${problemId}`).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
                 return;
             } return b["data"]["hints_md"];
         }).catch(e => { console.error(e); });
-        const html_hint_data = await fetch(`/api/publiccontest/problem?cid=${contestId}&pid=${problemId}`).then(b => b.text())
+        const html_hint_data = await fetch(`/api/contest{% if data['private'] %}private{% else %}public{% endif %}/problem?cid=${contestId}&pid=${problemId}`).then(b => b.text())
         .then(b => JSON.parse(b)).then(b => {
             if (b['status'] !== "success") {
                 console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);

@@ -153,7 +153,7 @@ CREATE TABLE 'contests'
     'scoreboard_visible' boolean NOT NULL DEFAULT (1),
     'scoreboard_key' varchar(36),
     'duration_seconds' integer,
-    'standard' boolean NOT NULL DEFAULT (1),
+    'style' varchar(64) NOT NULL DEFAULT('standard'),
     'window_time_seconds' integer NOT NULL DEFAULT(-1),
     'use_window_timer' boolean NOT NULL DEFAULT(0),
     'default_submission_limit' integer NOT NULL DEFAULT(-1),

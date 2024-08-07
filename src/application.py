@@ -712,10 +712,10 @@ def create_contest():
     description_md = request.form.get("description_md").replace('\r', '')
     description_html = request.form.get("description_html").replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
-    standard = bool(request.form.get("standard"))
+    style = request.form.get("style")
     use_window_timer = bool(request.form.get("use_window_timer"))
     window_time = -1
-    submission_limit = int(request.form.get("submission_limit"))
+    submission_limit = int(request.form.get("submission_limit")) if style not in ["amc", "aime"] else 1
     show_verdict = bool(request.form.get("show_verdicts"))
     team = bool(request.form.get("team"))
     export_category = request.form.get("export_category")
@@ -727,7 +727,11 @@ def create_contest():
         flash('Submission limit must be -1 or a positive integer', 'danger')
         return render_template("contest/create.html"), 400
 
-    if not standard and submission_limit != 1:
+    if style not in ["standard", "guts", "amc", "aime"]:
+        flash('Invalid contest style', 'danger')
+        return render_template("contest/create.html"), 400
+
+    if style == "guts" and submission_limit != 1:
         flash('This is a guts contest, so the submission limit MUST be 1', 'danger')
         return render_template("contest/create.html"), 400
 
@@ -735,9 +739,9 @@ def create_contest():
         flash('Description cannot be empty', 'danger')
         return render_template("contest/create.html"), 400
 
-    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, standard, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category)"
+    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category)"
          " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
-        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, standard, submission_limit, use_window_timer, window_time, show_verdict, team, export_category)
+        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, style, submission_limit, use_window_timer, window_time, show_verdict, team, export_category)
 
     os.makedirs('metadata/contests/' + contest_id)
     write_file('metadata/contests/' + contest_id + '/description.md', description_md)
