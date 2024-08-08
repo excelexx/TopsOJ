@@ -19,7 +19,54 @@ if confirm != 'y':
     print('Aborting...')
     sys.exit()
 
-db = cs50.SQL("sqlite:///database.db")
+import sqlite3
+
+def add_column_with_default(db_path, table_name, new_column_name, default_value):
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+    
+    # Get the existing columns and their types
+    existing_columns = get_table_columns(cursor, table_name)
+    
+    # Define the new column with its default value
+    new_column_def = f"{new_column_name} INTEGER DEFAULT {default_value}"
+    
+    # Create a new table with the additional column
+    create_table_sql = f"""
+    CREATE TABLE {table_name}_new (
+        {', '.join(existing_columns)},
+        {new_column_def}
+    );
+    """
+    cursor.execute(create_table_sql)
+    
+    # Copy data from the old table to the new table
+    columns_names = ', '.join([col.split(' ')[0] for col in existing_columns])
+    insert_sql = f"""
+    INSERT INTO {table_name}_new ({columns_names})
+    SELECT {columns_names}
+    FROM {table_name};
+    """
+    cursor.execute(insert_sql)
+    
+    # Drop the old table
+    cursor.execute(f"DROP TABLE {table_name};")
+    
+    # Rename the new table
+    cursor.execute(f"ALTER TABLE {table_name}_new RENAME TO {table_name};")
+    
+    conn.commit()
+    conn.close()
+
+def get_table_columns(cursor, table_name):
+    """Get column names and types of the table."""
+    cursor.execute(f"PRAGMA table_info({table_name});")
+    columns = cursor.fetchall()
+    return [f"{column[1]} {column[2]}" for column in columns]
+
+# Usage
+add_column_with_default('database.db', 'users', 'time_taken_on_mental_math', 10000)
+
 
 """answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))
 def convert(pid):
@@ -59,22 +106,8 @@ for root, dirs, files in os.walk(directory):
             file_path = os.path.join(root, file)
             os.remove(file_path)"""
 
-db.execute("BEGIN")
-
 # db.execute("ALTER TABLE contests ADD COLUMN 'private_org' integer")
 # db.execute("ALTER TABLE contests ADD COLUMN 'private' boolean NOT NULL DEFAULT(0)")
-
-tag_ids = {
-    "Algebra" : 1,
-    "Geometry" : 3,
-    "Number theory" : 6,
-    "Counting and probability" : 9,
-    "Trigonometry" : 18,
-}
-tag_data = json.load(open("amc12_tags.json"))
-for row in tag_data:
-    db.execute(("INSERT INTO problem_tags (tag_id, problem_id) VALUES (:tid, :pid)"), tid=tag_ids[row["category"]], pid=row["id"])
-
 
 """ Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
@@ -105,7 +138,5 @@ for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
                 id=pid, name=title, point_value=points, category="Fermat",
                 flag=answer, draft=0, fhint="", inst=False)
 """
-
-db.execute("COMMIT")
 
 print('Migration completed.')
