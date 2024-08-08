@@ -83,7 +83,8 @@ CREATE TABLE 'users' (
     'team_account' boolean NOT NULL DEFAULT(0),
     'show_global_tags' boolean NOT NULL DEFAULT(1),
     'timed_mode' boolean NOT NULL DEFAULT(0),
-    'streak' integer NOT NULL DEFAULT(0)
+    'streak' integer NOT NULL DEFAULT(0),
+    'rating' integer
 );
 CREATE TABLE 'organizations' (
     'id' integer PRIMARY KEY NOT NULL,
@@ -194,6 +195,7 @@ CREATE TABLE 'contest_problems' (
     'flag_hint' varchar(256) NOT NULL DEFAULT(''),
     'instanced' boolean NOT NULL DEFAULT(0),
     'submission_limit' integer NOT NULL DEFAULT(-1),
+    'rating' integer,
     UNIQUE(contest_id, problem_id) ON CONFLICT ABORT
 );
 CREATE TABLE 'contest_lock' (
