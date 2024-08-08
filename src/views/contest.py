@@ -12,6 +12,8 @@ from db import db
 from datetime import datetime, timedelta
 import pytz
 
+from hashlib import sha256
+
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
 
@@ -519,6 +521,51 @@ def contest_problem(contest_id, problem_id):
         flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
     return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict, sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
 
+@api.route('/<contest_id>/submit', methods=["POST"])
+@login_required
+def contest_submit(contest_id):
+    # Ensure contest exists
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    if len(contest_info) != 1:
+        return render_template("contest/contest_noexist.html"), 404
+
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set([row["org_id"] for row in org_data])
+    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/contests")
+    
+    if contest_info[0]['style'] not in ["amc", "aime"]:
+        flash("This contest does not support submitting answers", "danger")
+        return redirect("/contest/" + contest_id)
+    
+    problem_count = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt']
+
+    user_answers, answer_key = [], []
+    score = 0.0
+    for i in range(1, problem_count+1):
+        choice = request.form.get(f"p{i}")
+        if not choice:
+            choice = "blank"
+        user_answers.append({"problem_id": f"p{str(i).zfill(2)}", "choice": choice})
+        correct_answer = db.execute("SELECT flag FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=f"p{str(i).zfill(2)}")[0]['flag']
+        answer_key.append({"problem_id": f"p{str(i).zfill(2)}", "choice": correct_answer})
+    
+    for i in range(1, problem_count+1):
+        problem_id = f"p{str(i).zfill(2)}"
+        db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
+            "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
+            uid=uid, pid=problem_id, cid=contest_id,
+            correct=(user_answers[i-1]["choice"] == answer_key[i-1]["choice"]), flag=user_answers[i-1]["choice"])
+        if user_answers[i-1]["choice"] == "blank":
+            score += 1.5
+        elif user_answers[i-1]["choice"] == answer_key[i-1]["choice"]:
+            score += 6.0
+    
+    db.execute(("UPDATE contest_users SET lastAC=datetime('now'), "
+            "points=:points WHERE contest_id=:cid AND user_id=:uid"),
+           cid=contest_id, points=score, uid=uid)
+            
+            
 @api.route('/<contest_id>/problem/<problem_id>/delete', methods=["POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def delete_contest_problem(contest_id, problem_id):

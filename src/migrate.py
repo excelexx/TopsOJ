@@ -61,11 +61,12 @@ for root, dirs, files in os.walk(directory):
 
 db.execute("BEGIN")
 
-# TO BE RUN
+# RAN LOCALLY
 db.execute("ALTER TABLE contests ADD COLUMN 'style' varchar(64) NOT NULL DEFAULT('standard');")
 db.execute("UPDATE contests SET style='standard' WHERE standard=1;")
 db.execute("UPDATE contests SET style='guts' WHERE standard=0;")
 db.execute("ALTER TABLE contests DROP COLUMN 'standard';")
+db.execute("ALTER TABLE contest_users ADD COLUMN 'submitted' boolean NOT NULL DEFAULT(0);")
 
 """tag_ids = {
     "Algebra" : 1,
