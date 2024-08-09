@@ -171,7 +171,7 @@ CREATE TABLE 'announcements' (
 CREATE TABLE 'contest_users' (
     'contest_id' varchar(32) NOT NULL,
     'user_id' integer NOT NULL,
-    'points' integer NOT NULL DEFAULT (0),
+    'points' real NOT NULL DEFAULT (0),
     'lastAC' datetime,
     'hidden' integer NOT NULL DEFAULT(0),
     'start_time' datetime,

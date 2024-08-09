@@ -224,6 +224,7 @@
         {% for i in range(problem_cnt) %}
             <input type="hidden" name="p{{ i + 1 }}" value="blank">
         {% endfor %}
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         <input class="btn btn-primary btn-lg" id="submit-btn" type="submit" value="Submit Answers" style="width: 100%;">
     </form>
 </div>
@@ -259,10 +260,15 @@
             renderLatex();
         });
     } document.querySelector("#problems").classList.remove("hidden");
-    choice_dropdowns = document.querySelectorAll(".answer-choices");
-    choice_dropdowns.forEach((dropdown, i) => {
+    document.querySelectorAll(".answer-choices").forEach((dropdown, i) => {
+        dropdown.value = localStorage.getItem(`p${i + 1}`) || "blank";
+        document.querySelector(`input[name="p${i + 1}"]`).value = dropdown.value;
+    });
+
+    document.querySelectorAll(".answer-choices").forEach((dropdown, i) => {
         dropdown.addEventListener("change", function() {
             document.querySelector(`input[name="p${i + 1}"]`).value = dropdown.value;
+            localStorage.setItem(`p${i + 1}`, dropdown.value);
         });
     });
 
@@ -282,7 +288,6 @@
             event.preventDefault();
             return;
         }
-        alert("Your answers have been submitted. You can view your results on the scoreboard.");
     });
     {% endif %}
 </script>

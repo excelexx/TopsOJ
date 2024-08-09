@@ -62,7 +62,7 @@
     function updateTimer() {
         timerElement.textContent = `${String(Math.max(hours, 0)).padStart(2, '0')}:${String(Math.max(minutes, 0)).padStart(2, '0')}:${String(Math.max(seconds, 0)).padStart(2, '0')}`;;
     }
-    console.log('{{ end_time }}');
+
     function decrementTimer() {
         function formatDate(raw) {
             var split = raw.split(" ");
@@ -75,7 +75,6 @@
         var endTime = formatDate("{{ end_time }}")
         let timeDiff = Math.floor((endTime - currentTime) / 1000); // time difference in seconds
         var contest_end_time = formatDate("{{ end_time_contest }}");
-        console.log(endTime, contest_end_time);
         if (timeDiff <= 0 || currentTime == contest_end_time) {
             clearInterval(timerInterval);
             {% if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}

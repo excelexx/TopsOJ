@@ -66,7 +66,13 @@ db.execute("ALTER TABLE contests ADD COLUMN 'style' varchar(64) NOT NULL DEFAULT
 db.execute("UPDATE contests SET style='standard' WHERE standard=1;")
 db.execute("UPDATE contests SET style='guts' WHERE standard=0;")
 db.execute("ALTER TABLE contests DROP COLUMN 'standard';")
+
 db.execute("ALTER TABLE contest_users ADD COLUMN 'submitted' boolean NOT NULL DEFAULT(0);")
+
+db.execute("ALTER TABLE contest_users RENAME COLUMN points TO points_old;")
+db.execute("ALTER TABLE contest_users ADD COLUMN points real NOT NULL DEFAULT(0.0);")
+db.execute("UPDATE contest_users SET points = points_old;")
+db.execute("ALTER TABLE contest_users DROP COLUMN points_old;")
 
 """tag_ids = {
     "Algebra" : 1,

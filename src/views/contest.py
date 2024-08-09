@@ -535,13 +535,18 @@ def contest_submit(contest_id):
         return redirect("/contests")
     
     if contest_info[0]['style'] not in ["amc", "aime"]:
-        flash("This contest does not support submitting answers", "danger")
+        flash("This contest does not support submitting answers.", "danger")
+        return redirect("/contest/" + contest_id)
+    
+    submitted = db.execute("SELECT submitted FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session["user_id"])[0]["submitted"]
+    if submitted:
+        flash("You have already submitted your answers.", "danger")
         return redirect("/contest/" + contest_id)
     
     problem_count = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt']
-
     user_answers, answer_key = [], []
     score = 0.0
+
     for i in range(1, problem_count+1):
         choice = request.form.get(f"p{i}")
         if not choice:
@@ -549,21 +554,30 @@ def contest_submit(contest_id):
         user_answers.append({"problem_id": f"p{str(i).zfill(2)}", "choice": choice})
         correct_answer = db.execute("SELECT flag FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=f"p{str(i).zfill(2)}")[0]['flag']
         answer_key.append({"problem_id": f"p{str(i).zfill(2)}", "choice": correct_answer})
-    
+        
     for i in range(1, problem_count+1):
         problem_id = f"p{str(i).zfill(2)}"
         db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
             "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
-            uid=uid, pid=problem_id, cid=contest_id,
+            uid=session["user_id"], pid=problem_id, cid=contest_id,
             correct=(user_answers[i-1]["choice"] == answer_key[i-1]["choice"]), flag=user_answers[i-1]["choice"])
         if user_answers[i-1]["choice"] == "blank":
             score += 1.5
         elif user_answers[i-1]["choice"] == answer_key[i-1]["choice"]:
             score += 6.0
-    
+            db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
+                        "VALUES(:cid, :uid, :pid)"),
+                       cid=contest_id, pid=problem_id, uid=session["user_id"])
+
     db.execute(("UPDATE contest_users SET lastAC=datetime('now'), "
-            "points=:points WHERE contest_id=:cid AND user_id=:uid"),
-           cid=contest_id, points=score, uid=uid)
+            "points=:points, submitted=1 WHERE contest_id=:cid AND user_id=:uid"),
+           cid=contest_id, points=score, uid=session["user_id"])
+    
+    message = "Your answers have been submitted into our database."
+    if contest_info[0]['scoreboard_visible']:
+        message += " You can view the scoreboard to see your results and ranking."
+    flash(message, "success")
+    return redirect("/contest/" + contest_id)
             
             
 @api.route('/<contest_id>/problem/<problem_id>/delete', methods=["POST"])
@@ -819,7 +833,7 @@ def contest_scoreboard(contest_id):
         time_left = 0
         end_time = "00:00:00"
     return render_template("contest/scoreboard.html",
-                           title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended, time_left=time_left, end_time=end_time, started=started)
+                           title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended, time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"])
 
 
 @api.route("/<contest_id>/scoreboard/ban", methods=["POST"])
