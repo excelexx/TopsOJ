@@ -161,7 +161,8 @@ CREATE TABLE 'contests'
     'show_verdict' boolean NOT NULL DEFAULT(1),
     'export_category' varchar(64),
     'private_org' integer,
-    'private' boolean NOT NULL DEFAULT(0)
+    'private' boolean NOT NULL DEFAULT(0),
+    'rated' boolean NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'announcements' (
     'id' integer PRIMARY KEY NOT NULL,
