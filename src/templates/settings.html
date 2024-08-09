@@ -7,13 +7,13 @@
 <h1>Settings</h1> <br>
 <div class="row g-3">
     <div class="col-md-6">
-        <a class="btn btn-lg btn-danger fw-bold w-100" href="/settings/changepassword" role="button">Change Password</a>
+        <a class="btn btn-lg btn-danger fw-bold w-100 white-anchor" href="/settings/changepassword" role="button">Change Password</a>
     </div>
     <div class="col-md-6">
-        <a class="btn btn-lg btn-danger fw-bold w-100" href="/settings/toggle2fa" role="button">Toggle 2FA</a>
+        <a class="btn btn-lg btn-danger fw-bold w-100 white-anchor" href="/settings/toggle2fa" role="button">Toggle 2FA</a>
     </div>
     <div class="col-md-6">
-        <a class="btn btn-lg btn-primary fw-bold w-100" href="#" id="btnApi" role="button">Generate New API Key</a>
+        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" href="#" id="btnApi" role="button">Generate New API Key</a>
         <div class="col-12 mt-3 hidden" id="apiKeyInfo">
             <h4>Keep your API key safe. Do not share it with anyone!</h4>
             <details>
@@ -23,13 +23,13 @@
         </div>
     </div>
     <div class="col-md-6">
-        <a class="btn btn-lg btn-primary fw-bold w-100" {% if highlight_tags %} style="box-shadow: 0 0 7px 7px lightblue;"{% endif %} href="/settings/toggletags" id="btnApi" role="button">
-            Toggle Tag Showing (Currently <u>{% if show_tags %}ON{% else %}OFF{% endif %}</u>)
+        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" {% if highlight_tags %} style="box-shadow: 0 0 7px 7px lightblue;"{% endif %} href="/settings/toggletags" id="btnApi" role="button">
+            Toggle Tag Showing <span class="badge bg-dark">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
         </a>
     </div>
     <div class="col-md-6">
-        <a class="btn btn-lg btn-primary fw-bold w-100" href="/settings/toggletimed" id="timedmodetoggle" role="button">
-            Toggle Timed Mode (Currently <u>{% if timed_mode %}ON{% else %}OFF{% endif %}</u>)
+        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" href="/settings/toggletimed" id="timedmodetoggle" role="button">
+            Toggle Timed Mode <span class="badge bg-dark">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
         </a>
     </div>
     <div class="col-12">

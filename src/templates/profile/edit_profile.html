@@ -5,19 +5,18 @@
 {% block active %}Edit Profile{% endblock %}
 
 {% block main %}
-<h1>Edit Profile</h1> <br>
+<h1>Edit Profile</h1>
 <form autocomplete="off" method="post">
-    <button title="Standard markdown and latex is supported." class="btn btn-secondary fw-bold" id="open_prof" type="button">Open Markdown Editor</button>
-    <div class="row" id="profile">
+    <button title="Standard markdown and latex is supported." class="btn btn-secondary fw-bold" id="open_prof" type="button">Open Markdown Editor</button><br><br>
         <div class="col-sm">
             <h4><u>Raw Markdown - Profile</u></h4>
             <div id="profile_md_raw"></div>
-        </div>
+        </div><hr>
         <div class="col-sm">
             <h4><u>Resulting HTML - Profile</u></h4>
             <div id="profile_html"></div>
         </div>
-    </div> <hr>
+    <hr>
     <input type="hidden" id="md_inp_prof" name="profile_md">
     <input type="hidden" id="html_inp_prof" name="profile_html">
     <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Submit">

@@ -14,6 +14,7 @@
              alt="Solved" onerror="this.src='/assets/images/check.png'">
     {% endif %}
     {{ data["name"] }}
+    {% if data["private"] %}<a href="/organization/{{ data["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This problem is private to the organization "{{ private_org_name }}".' data-toggle="tooltip">Private</a>{% endif %}
 </h1>
 {% if timed_mode %}
     <div id="time-taken">
@@ -57,7 +58,7 @@
             <div id="hint" class="card hidden"></div>
         </div> <br>
         <details>
-            <summary class="btn btn-outline-info" style="padding: 6px; font-size: 15px;"><b>Show/Hide Problem Tags</b></summary> <br><br>
+            <summary class="btn btn-secondary fw-bold" style="padding: 8px; font-size: 15px;">Show/Hide Problem Tags</summary> <br><br>
             <span><b>Problem Tags:</b></span>
             {% if tags %}
                 {% for tag in tags %}
@@ -72,13 +73,13 @@
         <br> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f">Discord server</a></b>
         {% if can_prev %}
             <br>
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem</a>
+            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem (SHIFT + Left Arrow)</a>
         {% endif %}
         {% if can_next %}
             {% if not can_prev %}
                 <br>
             {% endif %}
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem</a>
+            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem (SHIFT + Right Arrow)</a>
         {% endif %}
 
     </div>
@@ -194,6 +195,57 @@
             }
         });
     {% endif %}
+
+    {% if streak_added or streak_broken or first_streak %}
+        // Display a custom overlay for a streak increase or break
+        const streakOverlay = document.createElement('div');
+        streakOverlay.classList.add('streak-overlay');
+
+        const streak_message = document.createElement('div');
+        streak_message.classList.add('streak-message');
+
+        let title, message;
+        {% if streak_added %}
+            title = "Streak Increased!";
+            message = `You have increased your streak! It is now at {{ new_streak }}. {% if streak_bonus > 0 %}Additionally, you got a streak bonus of {{ streak_bonus }} points{% else %}Keep submitting to get a streak bonus{% endif %}!`;
+        {% elif streak_broken %}
+            title = "Streak Broken!";
+            message = "You have broken your streak! Your streak has been reset to 1.";
+        {% elif first_streak %}
+            title = "You Have Started a Streak!";
+            message = "You have restarted a new streak! Submit every day to maintain this.";
+        {% endif %}
+
+        streak_message.innerHTML = `
+            <h1 class="display-4 fw-bold">${title}</h1>
+            <p class="lead">${message}</p>
+            <hr class="my-4">
+            <span>Streaks are a measure of your consistency in solving problems. Once you reach a certain streak, you will get bonus points for problems (bonus points are not counted in the weekly leaderboard). Keep it up!</span><br><br>
+            <p class="lead">
+            <a class="btn btn-outline-secondary close" href="#" role="button">Close &times;</a>
+            </p>
+        `;
+
+        streakOverlay.appendChild(streak_message);
+        document.body.appendChild(streakOverlay);
+        streak_message.querySelector('.close').addEventListener('click', () => {
+            document.body.removeChild(streakOverlay);
+        });
+    {% endif %}
+
+    document.addEventListener('keydown', function(event) {
+        {% if can_next %}
+            if (event.shiftKey && event.key === 'ArrowRight') {
+                window.location.href = "{{ nxt }}";
+            }
+        {% endif %}
+        {% if can_prev %}
+            if (event.shiftKey && event.key === 'ArrowLeft') {
+                window.location.href = "{{ prev }}";
+            }
+        {% endif %}
+    });
+
 </script>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
 <script>

@@ -10,7 +10,7 @@
 .dropdown-content {
     display: none;
     position: absolute;
-    background-color: #e63d43;
+    background-color: #741f22;
     min-width: 160px;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
@@ -30,6 +30,10 @@
     background-color: #d8d1be;
     font-weight: 525;
     text-align: center;
+}
+
+#problem-description {
+    font-size: 1.25em!important;
 }
 
 /* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
@@ -213,6 +217,9 @@
     padding: 10px;
     font-size: 30px;
     font-weight: bold;
+    background: #ffd700;
+    background: -moz-linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
+    background: -webkit-linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
     background: linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -394,6 +401,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-practice {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, lightblue, white);
+    border-image: -webkit-linear-gradient(to right, white, lightblue, white);
     border-image: linear-gradient(to right, white, lightblue, white);
     padding: 10px;
     border-image-slice: 1;
@@ -403,6 +413,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-potd {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, pink, white);
+    border-image: -webkit-linear-gradient(to right, white, pink, white);
     border-image: linear-gradient(to right, white, pink, white);
     padding: 10px;
     border-image-slice: 1;
@@ -412,6 +425,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-mentalmath {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, red, white);
+    border-image: -webkit-linear-gradient(to right, white, red, white);
     border-image: linear-gradient(to right, white, red, white);
     padding: 10px;
     border-image-slice: 1;
@@ -421,6 +437,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-blitz {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, yellow, white);
+    border-image: -webkit-linear-gradient(to right, white, yellow, white);
     border-image: linear-gradient(to right, white, yellow, white);
     padding: 10px;
     border-image-slice: 1;
@@ -439,6 +458,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-zen {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, blue, white);
+    border-image: -webkit-linear-gradient(to right, white, blue, white);
     border-image: linear-gradient(to right, white, blue, white);
     padding: 10px;
     border-image-slice: 1;
@@ -448,6 +470,9 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-mock {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, green, white);
+    border-image: -webkit-linear-gradient(to right, white, green, white);
     border-image: linear-gradient(to right, white, green, white);
     padding: 10px;
     border-image-slice: 1;
@@ -457,12 +482,44 @@ input[type="range"]:active::-webkit-slider-thumb{
 .gym-card-resources {
     background-color: white;
     border: 20px solid transparent;
+    border-image: white;
+    border-image: -moz-linear-gradient(to right, white, orange, white);
+    border-image: -webkit-linear-gradient(to right, white, orange, white);
     border-image: linear-gradient(to right, white, orange, white);
     padding: 10px;
     border-image-slice: 1;
     border-radius: 10px;
 }
 
+.blurred *:not(.streak-overlay) {
+    filter: blur(5px);
+}
+
+/* CSS to style the overlay */
+.streak-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(8px);
+}
+
+.streak-message {
+    background: rgb(223,141,60);
+    background: -moz-linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(196,61,61,1) 100%);
+    background: -webkit-linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(196,61,61,1) 100%);
+    background: linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(196,61,61,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#df8d3c",endColorstr="#c43d3d",GradientType=1);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.75);
+    width: 60%;
+}
 
 .user-ban {
     background-color: #dfa6a7;
@@ -580,6 +637,10 @@ input[type="range"]:active::-webkit-slider-thumb{
     min-width: 450px;
 }
 
+.white-anchor {
+    color: white!important;
+}
+
 .card {
     padding: 16px;
     background-color: #F6F6F6!important;
@@ -665,36 +726,31 @@ input:-webkit-autofill:active{
     -webkit-background-clip: text;
 }
 
-.dropdown-menu {
-    background-color: #e63d43;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    border-radius: 15px;
-    right: 0;
-    display: none;
+.dropdown:hover>.dropdown-menu {
+    display: block;
+}
+  
+.dropdown>.dropdown-toggle:active {
     pointer-events: none;
 }
 
-.dropdown-menu.show {
-    height: auto;
-    transition: opacity 0.3s ease;
-    opacity: 1;
-    display: block;
+.dropdown-menu {
+    background-color: #741f22;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    border-radius: 15px;
+    right: 0;
 }
 
 .dropdown-item {
-    color: #ffffff;
+    color: #ffffff!important;
     text-align: center;
-    transition: 0.25s ease-in-out;
+    transition: background-color 0.25s ease-in-out;
 }
 
 .dropdown-item:hover {
     font-weight: 525;
-    width: 90%;
-    height: 90%;
-    margin-left: 5%;
     background-color: #d8d1be;
     color: white;
-    border-radius: 7px;
 }
 
 .dropdown-item.active {
@@ -722,7 +778,6 @@ input:-webkit-autofill:active{
     color: white;
     font-weight: 550;
     border-radius: 7px;
-    border: 2px solid black;
     text-align: center;
     background-color: #ff0000;
     width: 80%;
@@ -825,82 +880,6 @@ input {
 	100% {
 		background-position: 0% 50%;
 	}
-}
-
-@media (min-width: 768px) {
-  .animate {
-    animation-duration: 0.5s;
-    -webkit-animation-duration: 0.5s;
-    animation-fill-mode: both;
-    -webkit-animation-fill-mode: both;
-  }
-}
-
-@keyframes slideIn {
-  0% {
-    transform: translateY(-1.25rem);
-    opacity: 0;
-  }
-
-  100% {
-    transform: translateY(0rem);
-    opacity: 1;
-  }
-}
-
-@-webkit-keyframes slideIn {
-  0% {
-    -webkit-transform: transform;
-    -webkit-opacity: 0;
-  }
-
-  100% {
-    -webkit-transform: translateY(0);
-    -webkit-opacity: 1;
-  }
-}
-
-.slideIn {
-  -webkit-animation-name: slideIn;
-  animation-name: slideIn;
-}
-
-@media (min-width: 768px) {
-  .animate {
-    animation-duration: 0.5s;
-    -webkit-animation-duration: 0.5s;
-    animation-fill-mode: both;
-    -webkit-animation-fill-mode: both;
-  }
-}
-
-@keyframes slideOut {
-  0% {
-    transform: translateY(0rem);
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateY(-1.25rem);
-    opacity: 0;
-  }
-}
-
-@-webkit-keyframes slideOut {
-  0% {
-    -webkit-transform: translateY(0rem);
-    -webkit-opacity: 1;
-  }
-
-  100% {
-    -webkit-transform: translateY(-1.25rem);
-    -webkit-opacity: 0;
-  }
-}
-
-.slideOut {
-  -webkit-animation-name: slideOut;
-  animation-name: slideOut;
 }
   
 .progress {
@@ -1137,7 +1116,8 @@ input {
 }
 
 .dark .page-item.active .page-link {
-    background-color: #741F22!important;
+    background-color: #16bbe0!important;
+    color: white!important;
     border: 1px solid white!important;
 }
 
@@ -1150,7 +1130,9 @@ input {
 }
 
 .dark .form-select {
-    background-image: url("data:image/svg+xml,<svg style='filter: invert(100%)' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/></svg>")
+    background-image: url("data:image/svg+xml,<svg style='filter: invert(100%)' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/></svg>")!important;
+    color: white!important;
+    background-color: #2F2F2F!important;
 }
 
 #hint-container {
@@ -1158,8 +1140,8 @@ input {
     margin-top: 16px;
 }
 
-.dark a:not(.btn) {
-    color: #3388ff;
+.dark a:not(.btn):not(.badge) {
+    color: #9aedff;
 }
 
 .dark .form-control:disabled, .dark .form-control[readonly] {
@@ -1191,21 +1173,8 @@ input {
     color: white;
 }
 
-.dark .dropdown-item {
-    color: #92BEFE!important;
-}
-
-.dark .dropdown:hover .dropdown-menu {
-    display: block;
-    background-color: #741f22;
-}
-
 .dark .nav-link {
     color: rgba(255, 255, 255, 0.55)!important;
-}
-
-.dark a {
-    color: #9aedff!important;
 }
 
 .dark p {
@@ -1214,14 +1183,6 @@ input {
 
 .dark h2 {
     color: white!important;
-}
-
-.dark .dropdown-item {
-    color: #92BEFE!important;
-}
-
-.dark .dropdown-menu {
-    background-color: #741f22!important;
 }
 
 .dark .dropdown-item:hover {
@@ -1261,7 +1222,7 @@ input {
     color: white!important;
 }
 
-.dark label {
+.dark .label {
     color: white!important;
 }
 
@@ -1284,6 +1245,7 @@ input {
 
 .dark .card {
     background-color: #2f2f2f!important;
+    border-color: #D8D1BE!important;
 }
 
 .dark .container {
@@ -1305,19 +1267,28 @@ input {
 .dark .gym-card-practice {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, lightblue, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(173,216,230,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(173,216,230,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(173,216,230,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-potd {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, pink, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,192,203,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,192,203,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,192,203,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-mentalmath {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, red, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,0,45,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,0,45,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,0,45,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-blitz {
@@ -1335,19 +1306,28 @@ input {
 .dark .gym-card-zen {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, blue, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,0,255,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,0,255,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,0,255,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-mock {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, green, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,128,0,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,128,0,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,128,0,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .gym-card-resources {
     background-color: #414141!important;
     border-image-slice: 1!important;
-    border-image: linear-gradient(to right, #414141, orange, #414141);
+    border-image: rgb(65,65,65);
+    border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,165,0,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: -webkit-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,165,0,1) 50%, rgba(65,65,65,1) 100%);
+    border-image: linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,165,0,1) 50%, rgba(65,65,65,1) 100%);
 }
 
 .dark .tag-list-item {
@@ -1396,7 +1376,23 @@ input {
     opacity: 1;
 }
 
-.dark label {
-    color: white!important;
-    opacity: 0.75;
+.dark .btn-outline-primary {
+    --bs-btn-color:#007BFF!important;
+    --bs-btn-border-color:#007BFF!important;
+    --bs-btn-hover-bg:#007BFF!important;
+    --bs-btn-hover-border-color:#007BFF!important;
+    --bs-btn-active-bg:#007BFF!important;
+    --bs-btn-active-border-color:#007BFF!important;
+    --bs-btn-disabled-color:#007BFF!important;
+    --bs-btn-disabled-border-color:#007BFF!important;
+}
+
+.dark .problem-image {
+    -webkit-filter: invert(1)!important;
+    filter: invert(1)!important;
+}
+
+.dark .latexcenter {
+    -webkit-filter: invert(1);
+   filter: invert(1);
 }

@@ -19,19 +19,19 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
 <br><br>
 <div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div> <br>
 <div class="flex-desktop">
-    <div style="flex: 3.1; overflow-x: auto">
+    <div style="flex: 3.1; overflow-x: auto;">
         <table class="table table-hover table-full-width">
             <thead class="table-dark" style="position: sticky; top: 0;">
                 <tr>
-                    <th scope="col" style="width: 10%;">Status</th>
-                    <th scope="col" id="name-col" style="width: 29%; cursor: pointer;">Name</th>
+                    <th scope="col" style="width: 9%;">Status</th>
+                    <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
                     <th scope="col" style="width: 29%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
                     <th scope="col" id="cat-col" style="width: 16%; cursor: pointer;">Category</th>
                     <th scope="col" id="points-col" style="width: 8%; cursor: pointer;">Value</th>
                     <th scope="col" id="solved-col" style="width: 8%; cursor: pointer;">Users</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="lead">
                 {% for row in data %}
                 <tr>
                     <td>
@@ -61,7 +61,10 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                                 onerror="this.src='/assets/images/times.png'">
                         {% endif %}
                     </td>
-                    <td><a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a></td>
+                    <td>
+                        <a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a>
+                        {% if row["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
+                    </td>
                     <td>
                         {% if show_tags %}
                             {% if row["tags"] %}
@@ -92,11 +95,11 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         </table>
     </div>
     <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
-        <div class="card sticky" style="overflow-y: scroll; height: 650px;">
-            <center><p style="font-weight: bold; font-size: 30px;">Filter Problems</p></center>
-            <div class="dropdown" id="category-selector">
-                <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown" style="width: 100%; border: 1.5px solid #741F22; color: #741F22; background-color: transparent!important; padding: 4px; position: relative;"><b>Category</b><span class="caret"></span></button>
-                <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu" style="max-height: 250px; overflow-y: scroll; position: absolute; margin-left: 20px; width: 100%;">
+        <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
+            <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
+            <div class="dropdown">
+                <button class="btn btn-primary dropdown-toggle" data-toggle="dropdown" style="width: 100%; border: 1.5px solid #741F22; color: #741F22; background-color: transparent!important; padding: 4px;"><b>Category</b><span class="caret"></span></button>
+                <div class="dropdown-menu" style="max-height: 250px; overflow-y: auto; width: 100%; z-index: 9999;" aria-labelledby="dropdownMenuButton">
                     <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
                     <li><div class="dropdown-divider" style="margin-bottom: 8px; margin-left: 2px;"><div></li>
                     {% for category in categories %}
@@ -106,7 +109,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                             <a class="dropdown-item category-select" style="color: white!important; z-index: 9999!important;"><option>{{ category['category'] }}</option></a>
                         {% endif %}
                     {% endfor %}
-                </ul>
+                </div>
             </div>
             <hr>
             <div id="title-search">
@@ -160,15 +163,22 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             <hr>
             <a href="/problems" class="btn btn-outline-danger" id="reset-filters">Reset Filters</a>
         </div>
+        <div class="card sticky mt-1" style="top: 60vh; height: 39vh; overflow-y: scroll;">
+            <center><h2 style="font-weight: bold;" class="mb-2">Popular Problems</h2></center>
+            {% for problem in top_5_problems %}
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">{{ problem['name'] }}</h5>
+                    <small class="text-muted d-flex">{{ problem['sols'] }} solves<br>{{ problem['point_value'] }} points</small>
+                </div>
+                <p class="card-text text-secondary">{{ problem['category'] }}</p>
+                <a href="/problem/{{ problem['id'] }}" class="btn btn-sm btn-outline-primary">View Problem</a>
+                <hr>
+            {% endfor %}
+        </div>
     </div>
 </div>
 <script>
     // Filter by points
-    window.onload = function(){
-        slideOne();
-        slideTwo();
-    }
-    
     let sliderOne = document.getElementById("slider-1");
     let sliderTwo = document.getElementById("slider-2");
     let displayValOne = document.getElementById("range1");
@@ -184,6 +194,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         displayValOne.textContent = sliderOne.value;
         fillColor();
     }
+
     function slideTwo(){
         if(parseInt(sliderTwo.value) - parseInt(sliderOne.value) <= minGap){
             sliderTwo.value = parseInt(sliderOne.value) + minGap;
@@ -191,11 +202,17 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         displayValTwo.textContent = sliderTwo.value;
         fillColor();
     }
+
     function fillColor(){
         percent1 = (sliderOne.value / sliderMaxValue) * 100;
         percent2 = (sliderTwo.value / sliderMaxValue) * 100;
         sliderTrack.style.background = `linear-gradient(to right, #dadae5 ${percent1}% , #3264fe ${percent1}% , #3264fe ${percent2}%, #dadae5 ${percent2}%)`;
     }
+
+    window.addEventListener("load", function(){
+        slideOne();
+        slideTwo();
+    });
 
     document.querySelectorAll('.category-select').forEach(function(item) {
         const categoryValue = item.textContent.trim();

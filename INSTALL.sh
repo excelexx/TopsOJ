@@ -159,7 +159,9 @@ CREATE TABLE 'contests'
     'default_submission_limit' integer NOT NULL DEFAULT(-1),
     'team_contest' boolean NOT NULL DEFAULT(0),
     'show_verdict' boolean NOT NULL DEFAULT(1),
-    'export_category' varchar(64)
+    'export_category' varchar(64),
+    'private_org' integer,
+    'private' boolean NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'announcements' (
     'id' integer PRIMARY KEY NOT NULL,
