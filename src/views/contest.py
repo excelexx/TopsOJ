@@ -4,6 +4,7 @@ import logging
 import os
 import shutil
 import zipfile
+from math import sqrt
 from re import match, search
 from io import BytesIO
 
@@ -133,8 +134,8 @@ def contest(contest_id):
             seconds = duration_seconds % 60
             time_left = duration_seconds
         end_time = datetime.now(pytz.UTC)+timedelta(seconds=duration_seconds) if started else pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))+timedelta(seconds=duration_seconds)
-        db.execute("INSERT INTO contest_users (contest_id, user_id, end_time) VALUES(:cid, :uid, :end_time)",
-                cid=contest_id, uid=session["user_id"], end_time=end_time)
+        db.execute("INSERT INTO contest_users (contest_id, user_id, end_time, rating) VALUES(:cid, :uid, :end_time, :rating)",
+                cid=contest_id, uid=session["user_id"], end_time=end_time, rating=user_info["rating"])
         db.execute("UPDATE users SET contests_completed=contests_completed+1 WHERE id=?",
                 session["user_id"])
         first_time = True
@@ -1007,6 +1008,82 @@ def contest_add_problem(contest_id):
                 extra={"section": "contest"})
     return redirect("/contest/" + contest_id + "/problem/" + problem_id)
 
+@api.route('/<contest_id>/rate', methods=['POST'])
+@admin_required
+def rate_contest(contest_id):
+    # Based on the Codeforces rating algorithm
+
+    # Probability that user with rating i beats user with rating j
+    def prob(i, j):
+        return 1/(1+10**((j-i)/400))
+    
+    def custom_sort(row):
+        return (-row['points'], row['time_taken'][0])
+
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    if len(contest_info) != 1:
+        return render_template("contest/contest_noexist.html"), 404
+    
+    if not contest_ended(contest_info):
+        flash("This contest has not yet ended.")
+        return redirect('/contests')
+    
+    contest_info = contest_info[0]
+    contest_users = sorted(
+        db.execute("SELECT * FROM contest_users WHERE contest_id=:cid", cid=contest_id),
+        key = custom_sort
+    )
+    ratings, rankings, uids = zip(*sorted(
+        [(user["rating"], i+1, user["user_id"]) for i, user in enumerate(contest_users)]
+    ))
+
+    ratings = [1000 if rating is None else rating for rating in ratings]
+
+    # expected contest rank
+    seeds = [sum([prob(j,i)+1 for j in ratings if j != i]) for i in ratings]
+    sz = min(len(uids), int(4*sqrt(len(uids))))
+    exclusive_sum = 0
+    total_sum = 0
+
+    diffs = [0 for _ in uids]
+
+    for i, user in enumerate(uids):
+        mean = sqrt(rankings[i]*seeds[i])
+        
+        # binary search the rating value that would give a seed of mean
+        lo = 0
+        hi = 8000
+        guess = (lo+hi)/2
+        new_seed = sum([prob(j,guess)+1 for j in ratings if j != i])
+        
+        while new_seed - mean > 1:
+            if new_seed > mean:
+                hi = guess
+            else:
+                lo = guess
+            
+            guess = (lo+hi)/2
+            new_seed = sum([prob(j,guess)+1 for j in ratings if j != i])
+        
+        diffs[i] = (guess-ratings[i])/2
+
+        if i < sz:
+            exclusive_sum += diffs[i]
+        total_sum += diffs[i]
+    
+    inc = -total_sum/len(uids) - 1 + min(max(-exclusive_sum/sz - 10), 0)
+    
+    for i, user in enumerate(uids):
+        db.execute(
+            "UPDATE users\n" + 
+            "SET rating :rating\n" +
+            "WHERE id=:uid",
+            rating = ratings[i]+diffs[i]+inc,
+            uid = user
+        )
+    
+    flash("Contest successfully rated", "success")
+    return redirect(f"/contest/{contest_id}")
 
 @api.route('/<contest_id>/problem/<problem_id>/export', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
