@@ -1087,7 +1087,7 @@ def rate_contest(contest_id):
         return render_template("contest/contest_noexist.html"), 404
     
     if not contest_ended(contest_info):
-        flash("This contest has not yet ended.")
+        flash("This contest has not yet ended.", "danger")
         return redirect('/contests')
     
     contest_info = contest_info[0]
@@ -1099,7 +1099,7 @@ def rate_contest(contest_id):
         [(user["rating"], i+1, user["user_id"]) for i, user in enumerate(contest_users)]
     ))
 
-    ratings = [1000 if rating is None else rating for rating in ratings]
+    ratings = [1000 if not rating else rating for rating in ratings]
 
     # expected contest rank
     seeds = [sum([prob(j,i)+1 for j in ratings if j != i]) for i in ratings]
@@ -1137,9 +1137,7 @@ def rate_contest(contest_id):
     
     for i, user in enumerate(uids):
         db.execute(
-            "UPDATE users\n" + 
-            "SET rating :rating\n" +
-            "WHERE id=:uid",
+            "UPDATE users SET rating=:rating WHERE id=:uid",
             rating = ratings[i]+diffs[i]+inc,
             uid = user
         )
