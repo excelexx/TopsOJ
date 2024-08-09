@@ -1075,7 +1075,6 @@ def contest_add_problem(contest_id):
 @admin_required
 def rate_contest(contest_id):
     # Based on the Codeforces rating algorithm
-
     # Probability that user with rating i beats user with rating j
     def prob(i, j):
         return 1/(1+10**((j-i)/400))
