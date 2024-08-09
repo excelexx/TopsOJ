@@ -73,6 +73,7 @@ db.execute("ALTER TABLE contest_users RENAME COLUMN points TO points_old;")
 db.execute("ALTER TABLE contest_users ADD COLUMN points real NOT NULL DEFAULT(0.0);")
 db.execute("UPDATE contest_users SET points = points_old;")
 db.execute("ALTER TABLE contest_users DROP COLUMN points_old;")
+db.execute("ALTER TABLE users ADD COLUMN rating integer")
 
 """tag_ids = {
     "Algebra" : 1,

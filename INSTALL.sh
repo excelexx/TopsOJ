@@ -198,7 +198,6 @@ CREATE TABLE 'contest_problems' (
     'flag_hint' varchar(256) NOT NULL DEFAULT(''),
     'instanced' boolean NOT NULL DEFAULT(0),
     'submission_limit' integer NOT NULL DEFAULT(-1),
-    'rating' integer,
     UNIQUE(contest_id, problem_id) ON CONFLICT ABORT
 );
 CREATE TABLE 'contest_lock' (
