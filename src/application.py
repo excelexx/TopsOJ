@@ -823,7 +823,7 @@ def get_problem_name(problem_id):
 
 @app.route("/problemranking/<problem_id>")
 def problem_rankings(problem_id):
-    user_info = db.execute("SELECT user_id,time_taken FROM problem_solved WHERE problem_id = :problem_id ORDER BY time_taken ASC",
+    user_info = db.execute("SELECT user_id,time_taken FROM problem_solved WHERE problem_id = :problem_id AND time_taken!=-1 ORDER BY time_taken ASC",
                            problem_id=problem_id)
     result_list = []
     for user_dict in user_info:

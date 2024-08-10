@@ -20,6 +20,19 @@ logger = logging.getLogger("TOPSOJ")
 
 @api.route('<problem_id>', methods=["GET", "POST"])
 def problem(problem_id):
+    #check if the user has already solved the problem
+    solved=db.execute("SELECT * FROM problem_solved WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
+    if len(solved)==0:
+        #if it has not already solved the problem, check if it has seen the problem before
+        now=datetime.now().isoformat()
+        solving=db.execute("SELECT * FROM unfinished_problems WHERE problem_id = :problem_id AND user_id = :user_id",problem_id=problem_id,user_id=session['user_id'])
+        if len(solving)==0:
+            #record the time the user first saw the problem
+            print(1)
+            db.execute("INSERT INTO unfinished_problems (problem_id,user_id,start_time) VALUES (:problem_id,:user_id,:start_time)",
+                       problem_id=problem_id,user_id=session['user_id'],start_time=now)
+    
+
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
     team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
@@ -122,8 +135,18 @@ def problem(problem_id):
         # bonus is logarithm function
         streak_bonus = floor(log(max(1, new_streak)))
 
-        db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
-                   uid=session["user_id"], pid=problem_id)
+        #calculate time taken
+        solved=db.execute("SELECT * FROM unfinished_problems WHERE user_id=:user_id AND problem_id=:problem_id",user_id=session['user_id'],problem_id=problem_id)
+        start_time=solved[0]['start_time']
+        start_time=datetime.fromisoformat(start_time)
+
+        delta=datetime.now()-start_time
+        delta=delta.total_seconds()
+
+        db.execute("INSERT INTO problem_solved(user_id, problem_id, time_taken) VALUES(:uid, :pid, :time_taken)",
+                   uid=session["user_id"], pid=problem_id, time_taken=delta)
+
+        db.execute("DELETE FROM unfinished_problems WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
 
         # Update total points and problems solved
         db.execute(("UPDATE users SET total_points=total_points+:pv, "
@@ -133,7 +156,7 @@ def problem(problem_id):
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
 
-    return render_template('problem/problem.html', username=session['username'], can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, streak_broken=streak_broken, streak_added=streak_added, first_streak=first_streak, new_streak=new_streak, timed_mode=timed_mode, streak_bonus=streak_bonus, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+    return render_template('problem/problem.html', data=data[0], username=session['username'], can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, streak_broken=streak_broken, streak_added=streak_added, first_streak=first_streak, new_streak=new_streak, timed_mode=timed_mode, streak_bonus=streak_bonus, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
 
 @api.route('<problem_id>/publish', methods=["POST"])
