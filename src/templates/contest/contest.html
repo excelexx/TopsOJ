@@ -62,12 +62,25 @@
                     <a class="dropdown-item" href="{{ request.path }}/drafts">View Draft Problems</a>
                     {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                         <a class="dropdown-item" href="{{ request.path }}/notify">Notify Participants</a>
+                        {% if ended %}
+                        <a class="dropdown-item" href="#" id="update-ratings">Update Ratings</a>
+                        {% endif %}
                     {% endif %}
                 {% endif %}
 	    </ul>
         </div>
     </div>
 </div>
+{% if ended %}
+    <div id="confirm-rate" class="hidden">
+        <form method="post" style="margin-bottom: 1rem;" id="form-problem-rate" action="/contest/{{ contest_id }}/rate">
+            <input class="btn btn-danger"
+                type="submit"
+                value="Are you sure you want to update contest ratings?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        </form>
+    </div>
+{% endif %}
 {% if style in ["guts", "standard"] %}
 <div style="overflow-x: auto;">
     <table class="table table-hover table-full-width">
@@ -246,6 +259,12 @@
             });
         }
     }
+
+    {% if rated %}
+        document.querySelector("#update-ratings").addEventListener("click", function() {
+            document.getElementById("confirm-rate").style.display = "block";
+        });
+    {% endif %}
 
     {% if style == "amc" %}
     const contestId = "{{ request.path.split('/')[2] }}";

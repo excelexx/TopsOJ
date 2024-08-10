@@ -175,8 +175,9 @@ CREATE TABLE 'contest_users' (
     'points' real NOT NULL DEFAULT (0),
     'lastAC' datetime,
     'hidden' integer NOT NULL DEFAULT(0),
-    'start_time' datetime,
+    'end_time' datetime,
     'submitted' boolean NOT NULL DEFAULT(0),
+    'rating' integer,
     UNIQUE(contest_id, user_id) ON CONFLICT ABORT
 );
 CREATE TABLE 'contest_solved' (
@@ -224,6 +225,13 @@ CREATE TABLE 'game_times' (
     'user_id' integer NOT NULL,
     'game_type' varchar(64) NOT NULL,
     'last_play_time' datetime NOT NULL
+);
+CREATE TABLE 'rating_updates' (
+    'id' integer PRIMARY KEY NOT NULL,
+    'user_id' integer NOT NULL,
+    'contest_id' varchar(32) NOT NULL,
+    'rating' integer NOT NULL,
+    'date' datetime NOT NULL
 );
 INSERT INTO 'users' VALUES(1, 'admin', 'pbkdf2:sha256:150000\$XoLKRd3I\$2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', datetime('now'), 0, 1, 0, NULL, 0, 0, 0);
 INSERT INTO 'user_perms' VALUES(1, 0); -- helpers.py: SUPERADMIN

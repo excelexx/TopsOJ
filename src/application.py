@@ -714,6 +714,7 @@ def create_contest():
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     style = request.form.get("style")
     use_window_timer = bool(request.form.get("use_window_timer"))
+    rated = bool(request.form.get("rated"))
     window_time = -1
     submission_limit = int(request.form.get("submission_limit")) if style not in ["amc", "aime"] else 1
     show_verdict = bool(request.form.get("show_verdicts"))
@@ -732,16 +733,15 @@ def create_contest():
         return render_template("contest/create.html"), 400
 
     if style == "guts" and submission_limit != 1:
-        flash('This is a guts contest, so the submission limit MUST be 1', 'danger')
-        return render_template("contest/create.html"), 400
+        submission_limit = 1
 
     if not description_md:
         flash('Description cannot be empty', 'danger')
         return render_template("contest/create.html"), 400
 
-    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category)"
-         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
-        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, style, submission_limit, use_window_timer, window_time, show_verdict, team, export_category)
+    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category, rated)"
+         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
+        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, style, submission_limit, use_window_timer, window_time, team, show_verdict, export_category, rated)
 
     os.makedirs('metadata/contests/' + contest_id)
     write_file('metadata/contests/' + contest_id + '/description.md', description_md)

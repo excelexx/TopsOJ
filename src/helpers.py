@@ -424,3 +424,9 @@ def rejudge_contest_problem(contest_id, problem_id, new_flag):
     db.execute(("UPDATE contest_users SET points=points+:points WHERE user_id IN (SELECT "
                 "user_id FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid)"),
                points=old_points, cid=contest_id, pid=problem_id)
+
+def debug(obj):
+    """
+    Debugging function to print out objects
+    """
+    write_file("test.txt", str(obj))

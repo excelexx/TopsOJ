@@ -12,8 +12,7 @@ from helpers import *  # noqa
 from db import db
 from datetime import datetime, timedelta
 import pytz
-
-from hashlib import sha256
+import random, json
 
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
@@ -136,8 +135,9 @@ def contest(contest_id):
             seconds = duration_seconds % 60
             time_left = duration_seconds
         end_time = datetime.now(pytz.UTC)+timedelta(seconds=duration_seconds) if started else pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))+timedelta(seconds=duration_seconds)
+        rating = db.execute("SELECT rating FROM users WHERE id=:uid", uid=session["user_id"])[0]["rating"]
         db.execute("INSERT INTO contest_users (contest_id, user_id, end_time, rating) VALUES(:cid, :uid, :end_time, :rating)",
-                cid=contest_id, uid=session["user_id"], end_time=end_time, rating=user_info["rating"])
+                cid=contest_id, uid=session["user_id"], end_time=end_time, rating=rating)
         db.execute("UPDATE users SET contests_completed=contests_completed+1 WHERE id=?",
                 session["user_id"])
         first_time = True
@@ -154,6 +154,9 @@ def contest(contest_id):
             minutes = int((time_remaining % 3600) // 60)
             seconds = int(time_remaining % 60)
             time_left = time_remaining
+    if len(user_info) != 0 and user_info[0]["submitted"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+        flash("You have already submitted to this contest. You may no longer view this contest until it ends.", "danger")
+        return redirect("/contests")
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     if not ended and started:
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
@@ -168,7 +171,7 @@ def contest(contest_id):
         time_left = ""
         end_time = ""
         
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, style=style, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "", problem_cnt=db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt'], contest_id=contest_id)
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, style=style, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "", problem_cnt=db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt'], contest_id=contest_id, rated=contest_info[0]['rated'])
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
@@ -192,6 +195,7 @@ def editcontest(contest_id):
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     show_verdict = bool(request.form.get("show_verdict"))
     team = bool(request.form.get("team"))
+    new_rated = bool(request.form.get("rated"))
     new_export_category = request.form.get("export_category")
 
     if not new_name:
@@ -209,8 +213,8 @@ def editcontest(contest_id):
         return render_template("contest/edit.html"), 400
 
     db.execute(("UPDATE contests SET name=?, start=datetime(?), end=datetime(?), "
-                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=? WHERE id=?"),
-               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, contest_id)
+                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=?, rated=? WHERE id=?"),
+               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, new_rated, contest_id)
 
     write_file(f'metadata/contests/{contest_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/description.html', new_description_html)
@@ -762,8 +766,8 @@ def contest_scoreboard(contest_id):
     data = db.execute(
         ("SELECT user_id, points, lastAC, username FROM contest_users "
         "JOIN users on user_id=users.id WHERE contest_users.contest_id=:cid AND "
-        "hidden=0 ORDER BY points DESC, lastAC ASC"),
-        cid=contest_id)
+        "hidden=0 AND lastAC < :contest_end ORDER BY points DESC, lastAC ASC"),
+        cid=contest_id, contest_end=contest_info[0]["end"])
     
     def custom_sort(row):
         return (-row['points'], row['time_taken'][0])
@@ -777,7 +781,7 @@ def contest_scoreboard(contest_id):
         end_time = {row['user_id'] : pytz.utc.localize(datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S")) for row in end_time if row['end_time']}
         
         for row in data:
-            if row['lastAC'] and not ended:
+            if row['lastAC']:
                 row['lastAC'] = pytz.utc.localize(datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S"))
                 row['time_taken'] = [int(contest_info[0]['window_time_seconds']-(end_time[row['user_id']] - row['lastAC']).total_seconds())]
                 hours = int(row['time_taken'][0] // 3600)
@@ -1074,74 +1078,112 @@ def contest_add_problem(contest_id):
 @api.route('/<contest_id>/rate', methods=['POST'])
 @admin_required
 def rate_contest(contest_id):
-    # Based on the Codeforces rating algorithm
-    # Probability that user with rating i beats user with rating j
-    def prob(i, j):
-        return 1/(1+10**((j-i)/400))
-    
-    def custom_sort(row):
-        return (-row['points'], row['time_taken'][0])
-
+    # Fetch contest information
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
     
     if not contest_ended(contest_info):
         flash("This contest has not yet ended.", "danger")
-        return redirect('/contests')
+        return redirect(f"/contest/{contest_id}")
     
     contest_info = contest_info[0]
-    contest_users = sorted(
-        db.execute("SELECT * FROM contest_users WHERE contest_id=:cid", cid=contest_id),
-        key = custom_sort
-    )
-    ratings, rankings, uids = zip(*sorted(
-        [(user["rating"], i+1, user["user_id"]) for i, user in enumerate(contest_users)]
-    ))
 
-    ratings = [1000 if not rating else rating for rating in ratings]
+    if not contest_info['rated']:
+        flash("This contest is not rated.", "danger")
+        return redirect(f"/contest/{contest_id}")
 
-    # expected contest rank
-    seeds = [sum([prob(j,i)+1 for j in ratings if j != i]) for i in ratings]
-    sz = min(len(uids), int(4*sqrt(len(uids))))
-    exclusive_sum = 0
-    total_sum = 0
+    def prob(ra, rb):
+        return 1 / (1 + 10**((rb - ra) / 400))
 
-    diffs = [0 for _ in uids]
-
-    for i, user in enumerate(uids):
-        mean = sqrt(rankings[i]*seeds[i])
-        
-        # binary search the rating value that would give a seed of mean
-        lo = 0
-        hi = 8000
-        guess = (lo+hi)/2
-        new_seed = sum([prob(j,guess)+1 for j in ratings if j != i])
-        
-        while new_seed - mean > 1:
-            if new_seed > mean:
-                hi = guess
+    def getrankrating(contestants, rank):
+        left, right = 1, 8000
+        while right - left > 1:
+            mid = (left + right) // 2
+            seed_mid = 1 + sum(prob(u['rating'], mid) for u in contestants)
+            print(seed_mid, mid)
+            if seed_mid < rank:
+                right = mid
             else:
-                lo = guess
-            
-            guess = (lo+hi)/2
-            new_seed = sum([prob(j,guess)+1 for j in ratings if j != i])
-        
-        diffs[i] = (guess-ratings[i])/2
+                left = mid
+        print(rank, left)
+        # print(e)
+        return left
 
-        if i < sz:
-            exclusive_sum += diffs[i]
-        total_sum += diffs[i]
+    # Fetch user data
+    user_data = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND hidden=0 AND lastAC < :contest_end", cid=contest_id, contest_end=contest_info['end'])
     
-    inc = -total_sum/len(uids) - 1 + min(max(-exclusive_sum/sz - 10), 0)
+    # Fetch end times
+    end_time_data = db.execute("SELECT user_id, end_time FROM contest_users WHERE contest_id=:cid AND hidden=0", cid=contest_id)
+    end_times = {row['user_id']: pytz.utc.localize(datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S")) for row in end_time_data if row['end_time']}
     
-    for i, user in enumerate(uids):
-        db.execute(
-            "UPDATE users SET rating=:rating WHERE id=:uid",
-            rating = ratings[i]+diffs[i]+inc,
-            uid = user
-        )
+    # Process time taken for each user
+    for row in user_data:
+        if contest_info['use_window_timer']:
+            if row['lastAC']:
+                row['lastAC'] = pytz.utc.localize(datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S"))
+                row['time_taken'] = [int(contest_info['window_time_seconds'] - (end_times[row['user_id']] - row['lastAC']).total_seconds())]
+            else:
+                row['time_taken'] = [0, "00:00:00"]
+        else:
+            if not row['lastAC']:
+                row['time_taken'] = [0]
+            else:
+                lastAC_time = pytz.utc.localize(datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S"))
+                contest_start = pytz.utc.localize(datetime.strptime(contest_info['start'], "%Y-%m-%d %H:%M:%S"))
+                row['time_taken'] = [int((lastAC_time - contest_start).total_seconds())]
+
+    # Sort users by points and time_taken
+    contest_users = sorted(user_data, key=lambda row: (-row['points'], row['time_taken'][0]))
+
+    # Add necessary data
+    for rank, row in enumerate(contest_users):
+        row['rating'] = 1000 if not row['rating'] else row['rating']
+        row['rank'] = rank + 1
     
+    for row in contest_users:
+        row['seed'] = 1 + sum(prob(u['rating'], row['rating']) for u in contest_users if u != row)
+    
+    for row in contest_users:
+        rank = sqrt(row['rank']*row['seed'])
+        row['rating_needed'] = getrankrating(contest_users, rank)
+        row['rating_delta'] = (row['rating_needed'] - row['rating']) // 2
+
+    # Sort users by rating desc
+    contest_users.sort(key=lambda row: row['rating'], reverse=True)
+    
+    # Ensure total rating delta does not exceed 0
+    inc = (-sum(row['rating_delta'] for row in contest_users) / len(contest_users)) - 1
+    for row in contest_users:
+        row['rating_delta'] += inc
+        
+    # Prevent rating inflation
+    zero_sum_cnt = min(4*sqrt(len(contest_users)), len(contest_users))
+    inc = min(max((-sum(row['rating_delta'] for row in contest_users[:int(zero_sum_cnt)]) / zero_sum_cnt), -10), 0)
+    for row in contest_users:
+        row['rating_delta'] += inc
+    
+    # Validate the rating deltas
+    contest_users.sort(key=lambda row: row['points'], reverse=True)
+    for i in range(len(contest_users)):
+        for j in range(i+1, len(contest_users)):
+            if contest_users[i]['rating'] > contest_users[j]['rating']:
+                if contest_users[i]['rating'] + contest_users[i]['rating_delta'] >= contest_users[j]['rating'] + contest_users[j]['rating_delta']:
+                    raise RuntimeError(f"First rating invarient failed while comparing {contest_users[i]['user_id']} and {contest_users[j]['user_id']}")
+            if contest_users[i]['rating'] < contest_users[j]['rating']:
+                if contest_users[i]['rating_delta'] >= contest_users[j]['rating_delta']:
+                    raise RuntimeError(f"Second rating invarient failed while comparing {contest_users[i]['user_id']} and {contest_users[j]['user_id']}")
+    
+    # Update user ratings in the database
+    for row in contest_users:
+        new_rating = int(row['rating'] + row['rating_delta'])
+        user_id = row['user_id']
+        db.execute("UPDATE users SET rating=:rating WHERE id=:uid", rating=new_rating, uid=user_id)
+        db.execute("INSERT INTO rating_updates(user_id, contest_id, rating, date) VALUES(:uid, :cid, :rating, :contest_end)", uid=user_id, cid=contest_id, rating=new_rating, contest_end=contest_info['end'])
+
+    logger.info((f"User #{session['user_id']} ({session['username']}) rated contest {contest_id}"
+                    f"{contest_id}"),
+                    extra={"section": "problem"})
     flash("Contest successfully rated", "success")
     return redirect(f"/contest/{contest_id}")
 
