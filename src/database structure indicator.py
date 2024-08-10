@@ -1,4 +1,7 @@
 import sqlite3
+from cs50 import SQL
+
+db=SQL("sqlite:///database.db")
 
 def print_tree(cursor, table_name, level=0):
     """Print table name and its columns in a tree-like structure."""
@@ -34,5 +37,11 @@ def main():
     # Close connection
     conn.close()
 
+def prnt():
+    ans=db.execute("SELECT problem_id,user_id FROM problem_solved")
+
+    print(ans[0:10])
+
 if __name__ == "__main__":
     main()
+    #prnt()

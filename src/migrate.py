@@ -19,6 +19,8 @@ if confirm != 'y':
     print('Aborting...')
     sys.exit()
 
+db=cs50.SQL("sqlite:///database.db")
+
 import sqlite3
 
 def add_column_with_default(db_path, table_name, new_column_name, default_value):
@@ -66,6 +68,24 @@ def get_table_columns(cursor, table_name):
 
 # Usage
 add_column_with_default('database.db', 'users', 'time_taken_on_mental_math', 10000)
+
+def change():
+    ans=db.execute("SELECT problem_id,user_id FROM problem_solved")
+    db.execute("ALTER TABLE problem_solved ADD COLUMN time_taken INTEGER")
+
+    for i in ans:
+        i['time_taken']=100000000000000
+
+    for i in ans:
+        db.execute("""UPDATE problem_solved
+                   SET time_taken=:time_taken
+                   WHERE problem_id=:problem_id AND user_id=:user_id
+                   """,
+                   time_taken=i['time_taken'],
+                   problem_id=i['problem_id'],
+                   user_id=i['user_id'])
+
+change()
 
 
 """answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))

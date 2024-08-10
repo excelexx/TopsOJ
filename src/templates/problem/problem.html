@@ -57,6 +57,7 @@
             </btn>
             <div id="hint" class="card hidden"></div>
         </div> <br>
+        <a id="rankinglink" href="" class="btn btn-secondary fw-bold" style="margin-bottom: 10px; font-size: 15px; padding: 8px;">Go to problem ranking</a>
         <details>
             <summary class="btn btn-secondary fw-bold" style="padding: 8px; font-size: 15px;">Show/Hide Problem Tags</summary> <br><br>
             <span><b>Problem Tags:</b></span>
@@ -127,6 +128,13 @@
 {% block script %}
 <script>
     const problemId = "{{ request.path.split('/')[2] }}";
+    document.addEventListener('DOMContentLoaded', function() {
+        let problemId = "{{ request.path.split('/')[2] }}";
+
+        let rankingLink = document.getElementById('rankinglink');
+
+        rankingLink.href = `/problemranking/${problemId}`;
+    });
     const hints = document.getElementById("hint");
     fetch("/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id=" + problemId).then(b => b.text())
             .then(b => JSON.parse(b)).then(b => {

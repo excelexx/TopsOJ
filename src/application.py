@@ -805,6 +805,38 @@ def potd_rankings():
     result_list.sort(key=lambda x: x['potd_points'], reverse=True)
     return render_template("gym/potd_rankings.html", rank_data=result_list)
 
+def get_user_name(user_id):
+    name=db.execute("SELECT username FROM users WHERE id = :user_id",user_id=user_id)
+
+    if name:
+        return name[0]['username']
+    else:
+        return None
+
+def get_problem_name(problem_id):
+    name=db.execute("SELECT name FROM problems WHERE id = :problem_id",problem_id=problem_id)
+
+    if name:
+        return name[0]['name']
+    else:
+        return None
+
+@app.route("/problemranking/<problem_id>")
+def problem_rankings(problem_id):
+    user_info = db.execute("SELECT user_id,time_taken FROM problem_solved WHERE problem_id = :problem_id ORDER BY time_taken ASC",
+                           problem_id=problem_id)
+    result_list = []
+    for user_dict in user_info:
+        user_id = user_dict['user_id']
+
+        result_dict = {
+            'username': get_user_name(user_id),
+            'potd_points': user_dict['time_taken']
+        }
+        result_list.append(result_dict)
+    result_list.sort(key=lambda x: x['potd_points'], reverse=False)
+    return render_template("problem/problem_rankings.html", rank_data=result_list, problem_name=get_problem_name(problem_id), problem_id=problem_id)
+
 @app.route("/mathgym/mentalmathrankings")
 def mental_math_rankings():
     user_info = db.execute("SELECT username,id,time_taken_on_mental_math FROM users ORDER BY time_taken_on_mental_math ASC")
