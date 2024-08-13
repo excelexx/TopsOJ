@@ -86,7 +86,14 @@ db.execute("ALTER TABLE contest_users ADD COLUMN rating integer")"""
 #                'date' datetime NOT NULL
 #            );
 #           """)
-db.execute("ALTER TABLE contests ADD COLUMN weight real NOT NULL DEFAULT(0);")
+# db.execute("ALTER TABLE contests ADD COLUMN weight real NOT NULL DEFAULT(0);")
+db.execute("""
+        CREATE TABLE 'courses' (
+            'id' varchar(64) NOT NULL UNIQUE,
+            'name' varchar(256) NOT NULL,
+            'date_created' datetime NOT NULL
+        )
+           """)
 
 """tag_ids = {
     "Algebra" : 1,

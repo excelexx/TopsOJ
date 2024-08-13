@@ -10,7 +10,7 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-green">
             <div class="card-body">
-                <h5 class="card-title"><b>User Management</b></h5>
+                <h5 class="card-title fw-bold">User Management</h5>
                 <p class="card-text">Manage users and their submissions.</p>
                 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                 <a class="btn btn-primary" href="/admin/users" role="button">Users</a>
@@ -28,8 +28,8 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-red">
             <div class="card-body">
-                <h5 class="card-title"><b>Create Announcements & Contests</b></h5>
-                <p class="card-text">Create and post new announcements and contests.</p>
+                <h5 class="card-title fw-bold">Create Site Content</h5>
+                <p class="card-text">Create and post new announcements, contests, &amp; courses.</p>
                 <a class="btn btn-primary" href="/admin/createannouncement" role="button">Create Announcement</a>
                 <br>
                 <br>
@@ -42,7 +42,7 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-purple">
             <div class="card-body">
-                <h5 class="card-title"><b>Manage Problems</b></h5>
+                <h5 class="card-title fw-bold">Manage Problems</h5>
                 <p class="card-text">Create problems and view draft problems.</p>
                 <a class="btn btn-primary" href="/problems/create" role="button">Create Problem</a>
                 <br>
@@ -56,7 +56,7 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-blue">
             <div class="card-body">
-                <h5 class="card-title"><b>Manage Homepage</b></h5>
+                <h5 class="card-title fw-bold">Manage Homepage</h5>
                 <p class="card-text">Edit and preview your homepage, if enabled in site settings.</p>
                 <a class="btn btn-primary" href="/admin/edithomepage" role="button">Edit Homepage</a>
                 <br>
