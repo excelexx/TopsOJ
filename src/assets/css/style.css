@@ -530,9 +530,7 @@ input[type="range"]:active::-webkit-slider-thumb{
     color: red;
 }
 
-.username > a.username:not(.btn) {
-    color: inherit;
-}
+
 
 .perm-select .multiselect-dropdown {
     min-width: 60px;

@@ -276,6 +276,23 @@ def profiledata():
     }
     return json_success(returns)
 
+@api.route("/rating")
+def rating():
+    if "id" not in request.args and "username" not in request.args:
+        return json_fail("Must provide user ID or username", 400)
+    uid = request.args["id"] if "id" in request.args else None
+    username = request.args["username"] if "username" in request.args else None
+    if username:
+        uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+    data = db.execute("SELECT rating FROM users WHERE id=:uid", uid=uid)
+    if len(data) == 0:
+        return json_fail("User not found", 404)
+    
+    returns = {
+        "rating": data[0]["rating"]
+    }
+    return json_success(returns)
+
 @api.route("/homepage")
 def homepage():
     if app.config["USE_HOMEPAGE"]:

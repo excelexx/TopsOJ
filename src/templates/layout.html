@@ -233,5 +233,28 @@
                 hideDropdown();
             }
         });
+
+        // Colored usernames if they are rated
+        var usernames = document.querySelectorAll('.username');
+        usernames.forEach(function(username) {
+            fetch("/api/rating?username=" + username.textContent).then(b => b.text())
+                    .then(b => JSON.parse(b)).then(b => {
+                if (b["status"] !== "success") {
+                    console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+                    return;
+                } let rating = b["data"]["rating"];
+                if (rating !== null) {
+                    html = username.innerHTML;
+                    username.innerHTML = "<b><b>" + html + "</b></b>";
+                    let anchor = username.querySelector('a'), css = "";
+                    if (rating <= 1000) {
+                        css += "color: #CD7F32!important";
+                    } else if (rating <= 1200) {
+                        css += "color: #D6BD38!important";
+                    }
+                    anchor.style.cssText = css;
+                }
+            });
+        });
 </script>
 </html>

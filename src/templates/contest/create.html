@@ -110,6 +110,17 @@
         <label for="rated">Rated?</label>
     </div>
 
+    <div id="weight" style="display: none">
+        <div class="form-floating">
+            <input class="form-control mb-3"
+                   type="number"
+                   id="weight"
+                   name="weight"
+                   placeholder="Contest Weight">
+            <label for="weight">Contest Weight (0-1 inclusive)</label>
+        </div>
+    </div>
+
     <div class="mb-2 mt-3">
         <input type="checkbox" id="team" name="team">
         <label for="team">Is this contest for a team?</label>
@@ -159,6 +170,10 @@
 
     document.querySelector('#use_window_timer').addEventListener('change', function () {
         document.getElementById('window_time').style.display = this.checked ? 'block' : 'none';
+    });
+
+    document.querySelector('#rated').addEventListener('change', function () {
+        document.getElementById('weight').style.display = this.checked ? 'block' : 'none';
     });
 
     document.querySelector("#style-select").addEventListener("change", function() {
