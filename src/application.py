@@ -720,6 +720,7 @@ def create_contest():
     show_verdict = bool(request.form.get("show_verdicts"))
     team = bool(request.form.get("team"))
     export_category = request.form.get("export_category")
+    weight = float(request.form.get("weight"))
     
     if use_window_timer:
         window_time = request.form.get("window_time")
@@ -738,10 +739,14 @@ def create_contest():
     if not description_md:
         flash('Description cannot be empty', 'danger')
         return render_template("contest/create.html"), 400
+    
+    if not (0 <= weight <= 1):
+        flash('Contest weight must be between 0 and 1, inclusive.', 'danger')
+        return render_template("contest/create.html"), 400
 
-    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category, rated)"
-         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
-        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, style, submission_limit, use_window_timer, window_time, team, show_verdict, export_category, rated)
+    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category, rated, weight)"
+         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
+        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, style, submission_limit, use_window_timer, window_time, team, show_verdict, export_category, rated, weight)
 
     os.makedirs('metadata/contests/' + contest_id)
     write_file('metadata/contests/' + contest_id + '/description.md', description_md)

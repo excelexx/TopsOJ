@@ -4,7 +4,7 @@ import logging
 import os
 import shutil
 import zipfile
-from math import sqrt
+from math import sqrt, pow
 from re import match, search
 from io import BytesIO
 
@@ -197,6 +197,7 @@ def editcontest(contest_id):
     team = bool(request.form.get("team"))
     new_rated = bool(request.form.get("rated"))
     new_export_category = request.form.get("export_category")
+    new_weight = float(request.form.get("weight"))
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -210,11 +211,14 @@ def editcontest(contest_id):
     check_end = pytz.utc.localize(datetime.strptime(end, "%Y-%m-%dT%H:%M:%S.%fZ"))
     if check_end < check_start:
         flash('Contest cannot end before it starts!', 'danger')
-        return render_template("contest/edit.html"), 400
+        return render_template("contest/edit.html", data=data[0]), 400
+    if not (0 <= new_weight <= 1):
+        flash('Contest weight must be between 0 and 1, inclusive.', 'danger')
+        return render_template("contest/edit.html", data=data[0]), 400
 
     db.execute(("UPDATE contests SET name=?, start=datetime(?), end=datetime(?), "
-                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=?, rated=? WHERE id=?"),
-               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, new_rated, contest_id)
+                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=?, rated=?, weight=? WHERE id=?"),
+               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, new_rated, new_weight, contest_id)
 
     write_file(f'metadata/contests/{contest_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/description.html', new_description_html)
@@ -1176,7 +1180,8 @@ def rate_contest(contest_id):
     
     # Update user ratings in the database
     for row in contest_users:
-        new_rating = int(row['rating'] + row['rating_delta'])
+        new_rating = int(row['rating'] + (1+float(contest_info["weight"]))*float(row['rating_delta']))
+        debug(contest_info['weight'])
         user_id = row['user_id']
         db.execute("UPDATE users SET rating=:rating WHERE id=:uid", rating=new_rating, uid=user_id)
         db.execute("INSERT INTO rating_updates(user_id, contest_id, rating, date) VALUES(:uid, :cid, :rating, :contest_end)", uid=user_id, cid=contest_id, rating=new_rating, contest_end=contest_info['end'])
@@ -1231,7 +1236,7 @@ def export_contest_problem(contest_id, problem_id):
     db.execute(("INSERT INTO problems(id, name, point_value, category, flag) "
                 "VALUES(:id, :name, :pv, :cat, :flag)"),
                id=new_id, name=new_name, pv=new_points,
-               cat=data[0]["category"] if data1[0]['standard'] else data1[0]['export_category'], flag=data[0]["flag"])
+               cat=data1[0]["export_category"] if data1[0]['style'] == "guts" else data[0]['category'], flag=data[0]["flag"])
 
     db.execute("INSERT INTO problem_solved(user_id, problem_id) SELECT user_id, :new_id "
                "FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid",

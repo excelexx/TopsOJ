@@ -77,15 +77,16 @@ db.execute("ALTER TABLE contest_users DROP COLUMN points_old;")
 db.execute("ALTER TABLE users ADD COLUMN rating integer")
 db.execute("ALTER TABLE contests ADD COLUMN rated boolean NOT NULL DEFAULT(0)")
 db.execute("ALTER TABLE contest_users ADD COLUMN rating integer")"""
-db.execute("""
-            CREATE TABLE 'rating_updates' (
-                'id' integer PRIMARY KEY NOT NULL,
-                'user_id' integer NOT NULL,
-                'contest_id' varchar(32) NOT NULL,
-                'rating' integer NOT NULL,
-                'date' datetime NOT NULL
-            );
-           """)
+#db.execute("""
+#            CREATE TABLE 'rating_updates' (
+#                'id' integer PRIMARY KEY NOT NULL,
+#                'user_id' integer NOT NULL,
+#                'contest_id' varchar(32) NOT NULL,
+#                'rating' integer NOT NULL,
+#                'date' datetime NOT NULL
+#            );
+#           """)
+db.execute("ALTER TABLE contests ADD COLUMN weight real NOT NULL DEFAULT(0);")
 
 """tag_ids = {
     "Algebra" : 1,
