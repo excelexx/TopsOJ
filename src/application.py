@@ -77,11 +77,13 @@ csrf.init_app(app)
 # Load API
 from views.api import api as view_api  # noqa
 from views.contest import api as view_contest  # noqa
+from views.course import api as view_course # noqa
 from views.problem import api as view_problem  # noqa
 from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
+app.register_blueprint(view_course, url_prefix="/course")
 app.register_blueprint(view_problem, url_prefix="/problem")
 app.register_blueprint(view_admin, url_prefix="/admin")
 app.register_blueprint(view_organization, url_prefix="/organization")

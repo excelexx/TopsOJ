@@ -94,6 +94,7 @@ db.execute("ALTER TABLE contest_users ADD COLUMN rating integer")"""
 #             'date_created' datetime NOT NULL
 #         )
 #            """)
+db.execute("ALTER TABLE courses ADD COLUMN public boolean NOT NULL")
 
 """tag_ids = {
     "Algebra" : 1,
