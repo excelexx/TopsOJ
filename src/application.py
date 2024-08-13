@@ -1650,6 +1650,10 @@ def user_submissions():
 
     return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
 
+@app.route("/courses")
+def courses():
+    return render_template("course/courses.html")
+
 # Error handling
 def errorhandler(e):
     if not isinstance(e, HTTPException):

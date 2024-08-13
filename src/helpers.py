@@ -207,7 +207,7 @@ def send_email(subject, sender, recipients, text, bcc=None):
 
 
 def read_file(filename):
-    with open(filename, 'r') as file:
+    with open(filename, 'r', errors='ignore') as file:
         return file.read()
 
 

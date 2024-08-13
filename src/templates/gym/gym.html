@@ -36,20 +36,20 @@
             <div class="card-body">
                 <h4 class="card-title"><b>Practice Problems</b></h5>
                 <p class="card-text">Explore thousands of practice problems in all the big contests.</p>
-                <a class="badge bg-info rounded-pill growable" href="/problems" role="button" style="margin-bottom: 15px; padding: 8px; font-size: 15px;"><b>All Problems</b></a>
-                <a class="badge bg-primary rounded-pill growable" href="/rankings" role="button" style="margin-bottom: 15px; padding: 8px; font-size: 15px; margin-left: 10px;"><b>Global Rankings</b></a>
-                <details style="margin-bottom: 5px;">
-                    <summary style="margin-bottom: 5px; color: #741F22;"><b>MAA Categories</b></summary>
-                    <div id="amc-8-grouping" style="margin-bottom: 5px;">
+                <a class="badge bg-info rounded-pill growable fs-6 mb-4 p-2" href="/problems"><b>All Problems</b></a>
+                <a class="badge bg-primary rounded-pill growable fs-6 mb-4 p-2 mx-2" href="/rankings" role="button"><b>Global Rankings</b></a><br>
+                <details><summary class="mb-2 fs-4" style="color: #741f22;" href="#maa_cat" aria-expanded="false" aria-controls="maa_cat" data-bs-toggle="collapse" role="button"><u><b>MAA Categories</b></u></summary></details>
+                <div class="collapse mb-2" id="maa_cat">
+                    <div class="mb-2">
                         <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 8: </span>
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="problems?category=AMC%208" role="button">AMC 8</a>
                     </div>
-                    <div id="amc-10-grouping" style="margin-bottom: 5px;">
+                    <div class="mb-2">
                         <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 10: </span>
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/problems?category=AMC%2010A" role="button" style="margin-right: 10px;">AMC 10A</a>
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px" href="/problems?category=AMC%2010B" role="button">AMC 10B</a>
                     </div>
-                    <div id="amc-12-grouping" style="margin-bottom: 5px;">
+                    <div class="mb-2">
                         <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 12: </span>
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/problems?category=AMC%2012A" role="button" style="margin-right: 10px;">AMC 12A</a>
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/problems?category=AMC%2012B" role="button">AMC 12B</a>
@@ -59,22 +59,22 @@
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/problems?category=AIME%20I" role="button" style="margin-right: 10px;">AIME I</a>
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/problems?category=AIME%20II" role="button">AIME II</a>
                     </div>
-                </details>
-                <details>
-                    <summary style="margin-bottom: 5px; color: #741F22;"><b>CEMC Categories</b></summary>
-                    <div id="amc-8-grouping" style="margin-bottom: 5px;">
+                </div>
+                <details><summary class="mb-2 fs-4" style="color: #741f22;" href="#cemc_cat" aria-expanded="false" aria-controls="cemc_cat" data-bs-toggle="collapse" role="button"><u><b>CEMC Categories</b></u></summary></details>
+                <div class="collapse mb-2" id="cemc_cat">
+                    <div class="mb-2">
                         <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">Pascal: </span>
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="problems?category=Pascal" role="button">Pascal</a>
                     </div>
-                    <div id="amc-10-grouping" style="margin-bottom: 5px;">
+                    <div class="mb-2">
                         <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">Cayley: </span>
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px" href="/problems?category=Cayley" role="button">Cayley</a>
                     </div>
-                    <div id="amc-12-grouping" style="margin-bottom: 5px;">
+                    <div class="mb-2">
                         <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">Fermat: </span>
                         <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/problems?category=Fermat" role="button">Fermat</a>
                     </div>
-                </details>
+                </div>
             </div>
         </div>
     </div>

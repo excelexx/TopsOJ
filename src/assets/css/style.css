@@ -1398,3 +1398,7 @@ input {
     -webkit-filter: invert(1);
    filter: invert(1);
 }
+
+.dark u {
+    color: white!important;
+}
