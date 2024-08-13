@@ -19,6 +19,7 @@ def print_tree(cursor, table_name, level=0):
         column_default = column[4]
         column_pk = column[5]
         print(f"{indent}  - Column: {column_name}, Type: {column_type}, Not Null: {column_notnull}, Default: {column_default}, PK: {column_pk}")
+    print()
 
 def main():
     # Connect to SQLite database

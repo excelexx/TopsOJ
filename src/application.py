@@ -1266,6 +1266,12 @@ def problems():
         query += " DESC" if reverse else " ASC"
     else:
         query += " ORDER BY p.id ASC"
+    data = db.execute(query, *args)
+    selectable_problems=[]
+
+    for i in data:
+        selectable_problems.append(i['id'])
+
     query += " LIMIT 50 OFFSET ?"
     args.append(page)
     data = db.execute(query, *args)
@@ -1330,7 +1336,8 @@ def problems():
                            data=data, solved=solved, length=-(-length // 50),
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
                            total_problems=total_problems, submitted_problems=submitted_problems,
-                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags, top_5_problems=top_5_problems)
+                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags, top_5_problems=top_5_problems,
+                           selectable_problems=selectable_problems)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])

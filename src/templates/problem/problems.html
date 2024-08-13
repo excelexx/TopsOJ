@@ -162,6 +162,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             <button class="btn btn-outline-info" id="client-hide-solves" style="margin-bottom: 8px;">Problems I Haven't Solved</button>
             <hr>
             <a href="/problems" class="btn btn-outline-danger" id="reset-filters">Reset Filters</a>
+            <button class="btn btn-outline-info" id="get-random-item">Get Random Problem</button>
         </div>
         <div class="card sticky mt-1" style="top: 60vh; height: 39vh; overflow-y: scroll;">
             <center><h2 style="font-weight: bold;" class="mb-2">Popular Problems</h2></center>
@@ -178,6 +179,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     </div>
 </div>
 <script>
+    const initial_items={{ selectable_problems | tojson }};
+    let items=[...initial_items];
     // Filter by points
     let sliderOne = document.getElementById("slider-1");
     let sliderTwo = document.getElementById("slider-2");
@@ -186,6 +189,19 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     let minGap = 0;
     let sliderTrack = document.querySelector(".slider-track");
     let sliderMaxValue = 10; // Update the maximum value here
+
+    function get_random_item(){
+        if(items.length==0){
+            alert("no problems available");
+            return;
+        }
+
+        const randomItem = items[Math.floor(Math.random() * items.length)];
+        const link = "/problem/" + encodeURIComponent(randomItem);
+        window.location.href = link;
+
+        return;
+    }
     
     function slideOne(){
         if(parseInt(sliderTwo.value) - parseInt(sliderOne.value) <= minGap){
@@ -476,5 +492,6 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             alert("gleb");
         }
     });
+    document.getElementById('get-random-item').addEventListener('click', get_random_item);
 </script>
 {% endblock %}
