@@ -1224,15 +1224,15 @@ def problems():
                 FROM submissions
                 GROUP BY user_id, problem_id)
                 SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id
-                LEFT JOIN wrong ON p.id=wrong.problem_id WHERE wrong.correct=0 AND wrong.user_id=?"""
+                LEFT JOIN wrong ON p.id=wrong.problem_id"""
         count_query = """WITH wrong AS (
                 SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
                 FROM submissions
                 GROUP BY user_id, problem_id)
                 SELECT COUNT(*) AS cnt FROM problems p
-                LEFT JOIN wrong ON p.id=wrong.problem_id WHERE wrong.correct=0 AND wrong.user_id=?"""
+                LEFT JOIN wrong ON p.id=wrong.problem_id"""
         args.append(session['user_id'])
-        modifier = " AND (draft=0"
+        modifier = " WHERE wrong.correct=0 AND wrong.user_id=? AND (draft=0"
 
     if category is not None:
         modifier += " AND category=?"
