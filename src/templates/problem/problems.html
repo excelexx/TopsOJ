@@ -160,6 +160,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </div> <hr>
             <button class="btn btn-outline-info" id="zero-solves" style="margin-bottom: 8px;">Problems with Zero Solves</button>
             <button class="btn btn-outline-info" id="client-hide-solves" style="margin-bottom: 8px;">Problems I Haven't Solved</button>
+            <button class="btn btn-outline-info" id="silly" style="margin-bottom: 8px;">Problems I sillied on</button>
             <hr>
             <a href="/problems" class="btn btn-outline-danger" id="reset-filters">Reset Filters</a>
             <button class="btn btn-outline-info" id="get-random-item">Get Random Problem</button>
@@ -279,6 +280,23 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 url.search += '&clienthidesolves=true';
             } else {
                 url.search = '?clienthidesolves=true';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    document.querySelector("#silly").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('silly')) {
+            url.searchParams.set('silly', 'true');
+        } else {
+            if (url.search) {
+                url.search += '&silly=true';
+            } else {
+                url.search = '?silly=true';
             }
         } if (url.searchParams.has('page')) {
             url.searchParams.delete('page')

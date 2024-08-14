@@ -1151,6 +1151,9 @@ def mockgenerator():
 
 @app.route('/problems')
 def problems():
+    silly=request.args.get("silly",default="false")
+    silly= silly=="true"
+    
     page = request.args.get("page")
     if not page:
         page = "1"
@@ -1210,10 +1213,26 @@ def problems():
     organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
     
     # create query
-    query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
-    count_query = "SELECT COUNT(*) AS cnt FROM problems p"
-    modifier = " WHERE (draft=0"
     args = []
+    modifier = " WHERE (draft=0"
+    if not silly:
+        query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+        count_query = "SELECT COUNT(*) AS cnt FROM problems p"
+    else:
+        query = """WITH wrong AS (
+                SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
+                FROM submissions
+                GROUP BY user_id, problem_id)
+                SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id
+                LEFT JOIN wrong ON p.id=wrong.problem_id WHERE wrong.correct=0 AND wrong.user_id=?"""
+        count_query = """WITH wrong AS (
+                SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
+                FROM submissions
+                GROUP BY user_id, problem_id)
+                SELECT COUNT(*) AS cnt FROM problems p
+                LEFT JOIN wrong ON p.id=wrong.problem_id WHERE wrong.correct=0 AND wrong.user_id=?"""
+        args.append(session['user_id'])
+        modifier = " AND (draft=0"
 
     if category is not None:
         modifier += " AND category=?"
