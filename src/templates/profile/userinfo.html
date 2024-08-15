@@ -5,6 +5,7 @@
 {% block active %}Profile{% endblock %}
 
 {% block main %}
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <div class="profileDiv">
     <h1>User Info - <span class="username" data-rating="{{ user_data["rating"] }}"><a href="#">{{ user_data["username"] }}</a></span></h1>
     <hr>
@@ -94,7 +95,7 @@
         {% endif %}
     </div>
     <hr>
-    <h3 style="font-weight: bold;">Percentiles</h3><br>
+    <h3 class="fw-bold">Percentiles</h3><br>
     <div class="row">
         <div class="progress" style="align-items: center;" data-value='{{ percentage_solved }}'>
             <span class="progress-left">
@@ -124,6 +125,10 @@
             <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Better than</span><br><span class="h2" style="font-weight: bold;">{{ percentage_by_solved }}</span><sup class="h4">%</sup><br><span>of all users<br>(by solved)</span></div>
         </div>
     </div>
+    <hr>
+    <h3 class="fw-bold">Rating Graph</h3>
+    <div id="rating_graph" style="width: 100%; height: 500px; background-color: #f8f9fa; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); border-radius: 10px; padding: 20px;"></div>
+
 </div>
 {% endblock %}
 {% block script %}
@@ -154,7 +159,6 @@
     }
 
     function animateProgress(progressElement) {
-        console.log("Animating " + progressElement.innerHTML);
         var value = progressElement.getAttribute('data-value');
         var left = progressElement.querySelector('.progress-left .progress-bar');
         var right = progressElement.querySelector('.progress-right .progress-bar');
@@ -178,5 +182,62 @@
     }
 
     window.addEventListener('scroll', checkScroll);
+
+    // Rating graph
+    // Process Data
+    let update_data = {{ rating_updates|safe }};
+    console.log(update_data);
+
+    // Extract x (dates) and y (ratings) arrays
+    const xArray = update_data.map(item => new Date(item.date));
+    const yArray = update_data.map(item => item.rating);
+
+    // Define Data
+    const data = [{
+        x: xArray,
+        y: yArray,
+        mode: "lines+markers",
+        marker: {
+            color: 'blue',
+            size: 8,
+            symbol: 'circle'
+        },
+        line: {
+            color: '#007bff',
+            width: 3
+        }
+    }];
+
+    // Define Layout
+    const layout = {
+        xaxis: {
+            title: "Date",
+            type: "date",
+            tickformat: "%Y-%m-%d",
+            gridcolor: '#e9ecef'
+        },
+        yaxis: {
+            title: "Rating",
+            gridcolor: '#e9ecef'
+        },
+        title: {
+            text: `<a href="#" style="color: #007bff; text-decoration: none;"><b>{{ user_data['username'] }}</b></a>'s Rating Over Time`,
+            font: {
+                size: 24,
+                color: '#343a40'
+            }
+        },
+        plot_bgcolor: '#ffffff',
+        paper_bgcolor: '#f8f9fa',
+        margin: {
+            l: 50,  // Left margin
+            r: 50,  // Right margin
+            t: 70,  // Top margin
+            b: 50   // Bottom margin
+        }
+    };
+
+    // Display using Plotly
+    Plotly.newPlot("rating_graph", data, layout);
 </script>
 {% endblock %}

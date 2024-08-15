@@ -1418,8 +1418,9 @@ def userinfo(username):
         solved_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
 
     organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
+    rating_updates = db.execute("SELECT * FROM rating_updates WHERE user_id=:uid ORDER BY date DESC", uid=user_info[0]["id"])
     
-    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=better_points_users, rank_by_solved=better_solves_users, points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved, percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved, organizations=organizations)
+    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=better_points_users, rank_by_solved=better_solves_users, points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved, percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved, organizations=organizations, rating_updates=rating_updates)
 
 @app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
 @login_required
