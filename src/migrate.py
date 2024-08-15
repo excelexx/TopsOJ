@@ -61,8 +61,8 @@ for root, dirs, files in os.walk(directory):
 
 db.execute("BEGIN")
 
-# RAN LOCALLY
-"""db.execute("ALTER TABLE contests ADD COLUMN 'style' varchar(64) NOT NULL DEFAULT('standard');")
+# RAN REMOTELY
+db.execute("ALTER TABLE contests ADD COLUMN 'style' varchar(64) NOT NULL DEFAULT('standard');")
 db.execute("UPDATE contests SET style='standard' WHERE standard=1;")
 db.execute("UPDATE contests SET style='guts' WHERE standard=0;")
 db.execute("ALTER TABLE contests DROP COLUMN 'standard';")
@@ -76,7 +76,7 @@ db.execute("ALTER TABLE contest_users DROP COLUMN points_old;")
 
 db.execute("ALTER TABLE users ADD COLUMN rating integer")
 db.execute("ALTER TABLE contests ADD COLUMN rated boolean NOT NULL DEFAULT(0)")
-db.execute("ALTER TABLE contest_users ADD COLUMN rating integer")"""
+db.execute("ALTER TABLE contest_users ADD COLUMN rating integer")
 db.execute("""
             CREATE TABLE 'rating_updates' (
                 'id' integer PRIMARY KEY NOT NULL,
