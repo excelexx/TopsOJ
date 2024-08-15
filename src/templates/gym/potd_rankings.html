@@ -36,7 +36,7 @@
             {% for i in range(rank_data | length) %}
             <tr>
                 <td>{{ i + 1 }}</td>
-                <td class="username"><a href="/users/{{ rank_data[i]["username"] }}/profile">{{ rank_data[i]["username"] }}</a></td>
+                <td class="username" data-rating="{{ rank_data[i]["rating"] }}"><a href="/users/{{ rank_data[i]["username"] }}/profile">{{ rank_data[i]["username"] }}</a></td>
                 <td>{{ rank_data[i]["potd_points"] }}</td>
                 <td>{{ rank_data[i]["most_recent_sub"] }}</td>
             </tr>

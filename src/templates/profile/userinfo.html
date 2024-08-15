@@ -6,7 +6,7 @@
 
 {% block main %}
 <div class="profileDiv">
-    <h1>User Info - <b>{{ user_data["username"] }}</b></h1>
+    <h1>User Info - <span class="username" data-rating="{{ user_data["rating"] }}"><a href="#">{{ user_data["username"] }}</a></span></h1>
     <hr>
     <a class="badge bg-info rounded-pill growable"
        style="padding: 10px; font-size: 15px;"
@@ -25,6 +25,8 @@
     ⌚ <span data-toggle="tooltip" title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
     <br>
     🎯 <span data-toggle="tooltip" title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
+    <br>
+    💪 <span title="The rating of {{ user_data["username"] }}.">Rating: <b>{{ user_data["rating"] }}</b></span>
     <br>
     💯 <span data-toggle="tooltip" title="The amount of problems {{ user_data["username"] }} has solved, and the corresponding percentage.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
     <br>

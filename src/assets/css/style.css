@@ -1146,7 +1146,7 @@ input {
     color: #9aedff;
 }
 
-.dark .form-control:disabled, .dark .form-control[readonly] {
+.dark .form-control:disabled, .dark .form-control[readonly], .dark li:not(.nav-li) {
     background-color: #3f3f3f;
 }
 
@@ -1179,31 +1179,15 @@ input {
     color: rgba(255, 255, 255, 0.55)!important;
 }
 
-.dark p {
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5 {
     color: white!important;
 }
 
-.dark h2 {
+.dark p, .dark b, .dark .fw-bold {
     color: white!important;
 }
 
-.dark .dropdown-item:hover {
-    color: white!important;
-}
-
-.dark .dropdown-item.active {
-    color: white!important;
-}
-
-.dark .dropdown-item.active:hover {
-    color: white!important;
-}
-
-.dark .dropdown-item.logout {
-    color: white!important;
-}
-
-.dark .dropdown-item.logout:hover {
+.dark .dropdown-item:hover, .dark .dropdown-item.active, .dark .dropdown-item.active:hover, .dark .dropdown-item.logout, .dark .dropdown-item.logout:hover {
     color: white!important;
 }
 
@@ -1211,17 +1195,9 @@ input {
     color: black!important;
 }
 
-.dark b {
-    color: white!important;
-}
-
 .dark hr {
     color: white!important;
     opacity: 0.75!important;
-}
-
-.dark h2 {
-    color: white!important;
 }
 
 .dark .label {
@@ -1252,14 +1228,6 @@ input {
 
 .dark .container {
     background: rgb(65, 65, 65);
-}
-
-.dark h3 {
-    color: white!important;
-}
-
-.dark h4 {
-    color: white!important;
 }
 
 .dark .svg-brand {

@@ -16,16 +16,17 @@
 </div>
 {% endif %}
 <div id="pagination" data-pages="{{ length }}" style="margin-top: 10px;"></div>
+<span class="lead">Click on a column title to sort by that column.</span>
 <div class="flex-desktop">
     <div style="flex: 3.5; overflow-x: auto;">
         <table class="table table-hover table-full-width">
             <thead class="table-dark">
                 <tr>
                     <th scope="col" style="width: 13%;">Rank</th>
-                    <th scope="col" style="width: 40%;">Username</th>
-                    <th scope="col" style="width: 19%;">Points</th>
-                    <th scope="col" style="width: 19%;">Rating</th>
-                    <th scope="col" style="width: 19%">Problems Solved</th>
+                    <th scope="col" style="width: 35%;">Username</th>
+                    <th scope="col" style="width: 19%;" id="points-col">Points</th>
+                    <th scope="col" style="width: 19%;" id="rating-col">Rating</th>
+                    <th scope="col" style="width: 24%" id="solved-col">Problems Solved</th>
                 </tr>
             </thead>
             <tbody>
@@ -42,7 +43,7 @@
                                     data-toggle="tooltip">
                                 {% endif %}
                             </td>
-                            <td class="username{% if user_data[i]["username"] == client_username %} client-username{% endif %}"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
+                            <td class="username{% if user_data[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ user_data[i]["rating"] }}"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
                             <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["total_points"] }}</td>
                             <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{% if user_data[i]["rating"] %}{{ user_data[i]["rating"] }}{% else %}Unrated{% endif %}</td>
                             <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["problems_solved"] }}</td>
@@ -67,7 +68,7 @@
                     {% for i in range(points_last_week | length) %}
                         <tr>
                             <td>{{ i + 1 }}</td>
-                            <td class="username"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
+                            <td class="username" data-rating="{{ points_last_week[i]["rating"] }}"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
                             <td>{{ points_last_week[i]["total_points"] }}</td>
                         </tr>
                     {% endfor %}

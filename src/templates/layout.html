@@ -42,16 +42,16 @@
                 <div class="collapse navbar-collapse" id="navbar" data-active="{% block active %}{% endblock %}">
                     {% if session.user_id %}
                         <ul class="navbar-nav me-auto">
-                            <li><a class="nav-link" href="/">Home</a></li>
-                            <li><a class="nav-link" href="/mathgym">Math Gym</a></li>
-                            <li><a class="nav-link" href="/problems">Practice</a></li>
-                            <li><a class="nav-link" href="/courses">Courses</a></li>
-                            <li><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
-                            <li><a class="nav-link" href="/contests">Contests</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             {% block contest_leaderboard %}{% endblock %}
-                            <li><a class="nav-link" href="/rankings">Rankings</a></li>
-                            <li><a class="nav-link" href="/organizations/public">Organizations</a></li>
-                            <li>
+                            <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/organizations/public">Organizations</a></li>
+                            <li class="nav-li">
                                 <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
                                 <div id="help-dropdown" class="dropdown-content">
                                     <a class="nav-link" href="/team">Our Team</a>
@@ -64,7 +64,7 @@
                         </ul>
                         <ul class="navbar-nav">
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
-                            <li><a class="nav-link" href="/admin/console" style="margin-top: 5%;">Admin Console</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/admin/console" style="margin-top: 5%;">Admin Console</a></li>
                             {% endif %}
                             <div class="form-check form-switch nav-link">
                                 <input class="form-check-input dark-toggle"
@@ -73,24 +73,24 @@
                             <div class="dropdown" style="top: 7%;">
                                 <button class="btn dropdown-toggle" data-bs-toggle="dropdown" style="background: transparent; border-color: #DACFBE!important; color: white;"> Hello, <b>{{ session.username }}</b>.<span class="caret"></span></button>
                                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
-                                    <li><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
-                                    <li><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile/edit">Edit Profile</a></li>
-                                    <li><a class="dropdown-item text-decoration-none" href="/settings">Settings</a></li>
-                                    <li><div class="dropdown-divider" style="margin-bottom: 16px;"><div></li>
-                                    <li><a class="dropdown-item logout" href="/logout">Log Out</a></li>
+                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
+                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile/edit">Edit Profile</a></li>
+                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/settings">Settings</a></li>
+                                    <li class="nav-li"><div class="dropdown-divider" style="margin-bottom: 16px;"><div></li>
+                                    <li class="nav-li"><a class="dropdown-item logout" href="/logout">Log Out</a></li>
                                 </ul>
                             </div>
                         </ul>
                     {% else %}
                         <ul class="navbar-nav me-auto">
-                            <li><a class="nav-link" href="/">Home</a></li>
-                            <li><a class="nav-link" href="/mathgym">Math Gym</a></li>
-                            <li><a class="nav-link" href="/problems">Practice</a></li>
-                            <li><a class="nav-link" href="/courses">Courses</a></li>
-                            <li><a class="nav-link" href="/contests">Contests</a></li>
-                            <li><a class="nav-link" href="/rankings">Rankings</a></li>
-                            <li><a class="nav-link" href="/organizations/public">Organizations</a></li>
-                            <li>
+                            <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/organizations/public">Organizations</a></li>
+                            <li class="nav-li">
                             <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
                                 <div id="help-dropdown" class="dropdown-content" style="z-index: 9999;">
                                     <a class="nav-link" href="/team">Our Team</a>
@@ -106,8 +106,8 @@
                                 <input class="form-check-input dark-toggle"
                                        type="checkbox">
                             </div>
-                            <li><a class="nav-link" href="/register">Register</a></li>
-                            <li><a class="nav-link" href="/login">Log In</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/register">Register</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/login">Log In</a></li>
                         </ul>
                     {% endif %}
                 </div>
@@ -239,34 +239,40 @@
         // Colored usernames if they are rated
         var usernames = document.querySelectorAll('.username');
         usernames.forEach(function(username) {
-            fetch("/api/rating?username=" + username.textContent).then(b => b.text())
-                    .then(b => JSON.parse(b)).then(b => {
-                if (b["status"] !== "success") {
-                    console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-                    return;
-                } let rating = b["data"]["rating"];
-                if (rating !== null) {
-                    html = username.innerHTML;
-                    username.innerHTML = "<b><b>" + html + "</b></b>";
-                    let anchor = username.querySelector('a'), css = "";
-                    if (rating <= 1000) {
-                        css += "color: #CD7F32!important";
-                    } else if (rating <= 1200) {
-                        css += "color: #D6BD38!important";
-                    } else if (rating <= 1400) {
-
-                    } else if (rating <= 1600) {
-
-                    } else if (rating <= 2000) {
-
-                    } else if (rating <= 2400) {
-
-                    } else {
-
-                    }
-                    anchor.style.cssText = css;
+            rating = username.dataset.rating;
+            if (rating != "None" && rating != null) {
+                rating = parseInt(rating);
+                html = username.innerHTML;
+                username.innerHTML = "<b><b>" + html + "</b></b>";
+                let anchor = username.querySelector('a'), css = "", title="";
+                if (rating <= 1000) {
+                    css += "color: #CD7F32!important";
+                    title = "Bronze Rank"
+                } else if (rating <= 1200) {
+                    css += "color: #D6BD38!important";
+                    title = "Gold Rank"
+                } else if (rating <= 1400) {
+                    css += "color: #19BE67!important";
+                    title = "Emerald Rank"
+                } else if (rating <= 1600) {
+                    css += "color: #07B4B4!important";
+                    title = "Diamond Rank"
+                } else if (rating <= 1800) {
+                    css += "color: #2576F5!important;";
+                    title = "Sapphire Rank"
+                } else if (rating <= 2200) {
+                    css += "color: #DB5BFF!important;";
+                    title = "Crystal Rank"
+                } else if (rating <= 2600) {
+                    css += "color: #8B3DD9!important;";
+                    title = "Amethyst Rank"
+                } else {
+                    css += "color: black!important; text-shadow: -0.75px -0.75px 0 red, 0.75px -0.75px 0 red, -0.75px 0.75px 0 red, 0.75px 0.75px 0 red, 0 0 7.5px red!important";
+                    title = "Obsidian Rank"
                 }
-            });
+                anchor.style.cssText = css;
+                anchor.title = title;
+            }
         });
 </script>
 </html>

@@ -168,7 +168,7 @@ def index():
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
     points_all_time = db.execute("SELECT username, total_points FROM users ORDER BY total_points DESC LIMIT 3")
-    points_last_week = db.execute("""SELECT u.username, SUM(p.point_value) AS total_points
+    points_last_week = db.execute("""SELECT u.username, u.rating, SUM(p.point_value) AS total_points
                          FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
@@ -810,7 +810,8 @@ def potd_rankings():
         result_dict = {
             'username': result['username'],
             'potd_points': one_pointers + 2*two_pointers,
-            'most_recent_sub': result['closest']
+            'most_recent_sub': result['closest'],
+            'rating': db.execute("SELECT rating FROM users WHERE id=:uid", uid=user_id)[0]['rating']
         }
         result_list.append(result_dict)
     result_list.sort(key=lambda x: x['most_recent_sub'])
@@ -871,7 +872,7 @@ def triangulate():
 @app.route("/mathgym/triangulate/leaderboard")
 def triangulate_leaderboard():
     rank_data = db.execute("""
-        SELECT gl.user_id, gl.score, u.username
+        SELECT gl.user_id, gl.score, u.username, u.rating
         FROM game_leaderboard AS gl
         JOIN users AS u ON gl.user_id = u.id
         WHERE gl.game_type = 'triangulate'
@@ -1486,7 +1487,7 @@ def rankings():
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
 
-    points_last_week = db.execute("""SELECT u.username, SUM(p.point_value) AS total_points
+    points_last_week = db.execute("""SELECT u.username, u.rating, SUM(p.point_value) AS total_points
                          FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
@@ -1646,7 +1647,7 @@ def user_submissions():
                              "LEFT JOIN users ON user_id=users.id") + modifier, *args))
 
     args.append(page)
-    submissions = db.execute(("SELECT submissions.*, users.username FROM submissions "
+    submissions = db.execute(("SELECT submissions.*, users.username, users.rating FROM submissions "
                               f"LEFT JOIN users ON user_id=users.id {modifier}"
                               " LIMIT 50 OFFSET ?"), *args)
 
@@ -1655,6 +1656,51 @@ def user_submissions():
 @app.route("/courses")
 def courses():
     return render_template("course/courses.html")
+
+@app.route("/courses/create", methods=["GET", "POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+def create_course():
+    if request.method == "GET":
+        return render_template("course/create.html")
+
+    # Reached via POST
+
+    course_id = request.form.get("id")
+    name = request.form.get("name")
+    description_md = request.form.get("description_md")
+    description_html = request.form.get("description_html")
+    public = bool(request.form.get("public"))
+
+    if (not course_id or not name or not description_md or not description_html):
+        flash('You have not entered all required fields', 'danger')
+        return render_template("course/create.html"), 400
+
+    # Check if course ID is valid
+    if not verify_text(course_id):
+        flash('Invalid course ID', 'danger')
+        return render_template("course/create.html"), 400
+
+    description_md = description_md.replace('\r', '')
+
+    # Ensure course does not already exist
+    course_info = db.execute("SELECT id FROM courses WHERE id=:course_id OR name=:name",
+                              course_id=course_id, name=name)
+    if len(course_info) != 0:
+        flash('A course with this name or ID already exists', 'danger')
+        return render_template("course/create.html"), 409
+
+    # Modify courses table
+    db.execute(("INSERT INTO courses (id, name, public, date_created)"
+                " VALUES (?, ?, ?, datetime('now'))"),
+                course_id, name, public)
+
+    os.makedirs('metadata/courses/' + course_id)
+    write_file('metadata/courses/' + course_id + '/description.md', description_md)
+    write_file('metadata/courses/' + course_id + '/description.html', description_html)
+    logger.info((f"User #{session['user_id']} ({session['username']}) created "
+                 f"course {course_id}"), extra={"section": "problem"})
+    flash('Course successfully created', 'success')
+    return redirect("/course/" + course_id)
 
 # Error handling
 def errorhandler(e):
