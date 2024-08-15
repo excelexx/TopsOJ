@@ -17,9 +17,9 @@
     <div class="col-sm-6 admin-card">
         <div class="card bg-ld-green">
             <div class="card-body">
-                <h5 class="card-title"><b>Members & Security</b></h5>
+                <h5 class="card-title"><b>Members &amp; Security</b></h5>
                 <p class="card-text">Manage the organization description and members.</p>
-                <div class="btn-group btn-group d-flex" role="group" aria-label="Manage Members & Description">
+                <div class="btn-group btn-group d-flex" role="group" aria-label="Manage Members &amp; Description">
                     <a class="btn btn-outline-primary flex-fill" href="/organization/{{ data['id'] }}/members" role="button">Manage Members</a>
                     <a class="btn btn-outline-primary flex-fill" href="/organization/{{ data['id'] }}/edit" role="button">Edit Organization</a>
                     {% if data['private'] %}
@@ -36,11 +36,11 @@
                     <h5 class="card-title"><b>Data Management</b></h5>
                     <p class="card-text">Manage the organization data, including problems, contests, and content.</p>
                     {% if data['private'] %}
-                        <div class="btn-group btn-group-sm d-flex" role="group" aria-label="Contests & Problems">
+                        <div class="btn-group btn-group-sm d-flex" role="group" aria-label="Contests &amp; Problems">
                             <a class="btn btn-outline-primary flex-fill" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
                             <a class="btn btn-outline-primary flex-fill" href="/contests" role="button">View Private Contests</a>
                         </div>
-                        <div class="btn-group btn-group-sm d-flex mt-2" role="group" aria-label="Contests & Problems">
+                        <div class="btn-group btn-group-sm d-flex mt-2" role="group" aria-label="Contests &amp; Problems">
                             <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createproblem" role="button">Create Private Problem</a>
                             <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createcontest" role="button">Create Private Contest</a>
                         </div>

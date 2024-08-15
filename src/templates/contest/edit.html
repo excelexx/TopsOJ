@@ -40,10 +40,10 @@
                type="datetime-local"
                id="start"
                name="start"
-               placeholder="Start Date & Time"
+               placeholder="Start Date &amp; Time"
                value="{{ data['start'] }}"
                required>
-        <label for="start">Start Date & Time</label>
+        <label for="start">Start Date &amp; Time</label>
     </div>
 
     <div class="form-floating">
@@ -51,10 +51,10 @@
                type="datetime-local"
                id="end"
                name="end"
-               placeholder="End Date & Time"
+               placeholder="End Date &amp; Time"
                value="{{ data['end'] }}"
                required>
-        <label for="end">End Date & Time</label>
+        <label for="end">End Date &amp; Time</label>
     </div>
 
     <div class="mb-2 mt-3">
@@ -67,6 +67,18 @@
         <label for="rated">Rated?</label>
     </div>
 
+    <div id="weight" {% if not data['rated'] %}style="display: none"{% endif %}>
+        <div class="form-floating">
+            <input class="form-control mb-3"
+                   type="float"
+                   id="weight"
+                   name="weight"
+                   placeholder="Contest Weight"
+                   value="{{ data['weight'] }}">
+            <label for="weight">Contest Weight (0-1 inclusive)</label>
+        </div>
+    </div>
+
     <div class="mb-2 mt-3">
         <input type="checkbox" id="team" name="team" {% if data['team_contest'] %}checked{% endif %}>
         <label for="team">Is this contest for a team?</label>
@@ -77,7 +89,7 @@
         <label for="show_verdict">Show Problem Verdicts?</label>
     </div>
 
-    {% if not data['standard'] %}
+    {% if data['style'] == "guts" %}
         <div class="form-floating">
             <input class="form-control mb-3"
                 name="export_category"
@@ -152,6 +164,10 @@
             var str = (new Date(Date.parse(mon + " 1, 2012")).getMonth() + 1).toString();
             return str.length == 2 ? str : "0" + str;
         }
+    });
+
+    document.querySelector('#rated').addEventListener('change', function () {
+        document.getElementById('weight').style.display = this.checked ? 'block' : 'none';
     });
 
     document.querySelector("form").onsubmit = function(event) {

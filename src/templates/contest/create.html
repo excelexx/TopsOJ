@@ -40,22 +40,22 @@
     <input type="hidden" id="html_inp_desc" name="description_html">
 
     <div class="form">
-        <label for="start"><b>Start Date & Time</b></label>
+        <label for="start"><b>Start Date &amp; Time</b></label>
         <input class="form-control mb-3"
                type="datetime-local"
                id="start"
                name="start"
-               placeholder="Start Date & Time"
+               placeholder="Start Date &amp; Time"
                required>
     </div>
 
     <div class="form">
-        <label for="end"><b>End Date & Time</b></label>
+        <label for="end"><b>End Date &amp; Time</b></label>
         <input class="form-control mb-3"
                type="datetime-local"
                id="end"
                name="end"
-               placeholder="End Date & Time"
+               placeholder="End Date &amp; Time"
                required>
     </div>
 
@@ -110,6 +110,17 @@
         <label for="rated">Rated?</label>
     </div>
 
+    <div id="weight" style="display: none">
+        <div class="form-floating">
+            <input class="form-control mb-3"
+                   type="float"
+                   id="weight"
+                   name="weight"
+                   placeholder="Contest Weight">
+            <label for="weight">Contest Weight (0-1 inclusive)</label>
+        </div>
+    </div>
+
     <div class="mb-2 mt-3">
         <input type="checkbox" id="team" name="team">
         <label for="team">Is this contest for a team?</label>
@@ -159,6 +170,10 @@
 
     document.querySelector('#use_window_timer').addEventListener('change', function () {
         document.getElementById('window_time').style.display = this.checked ? 'block' : 'none';
+    });
+
+    document.querySelector('#rated').addEventListener('change', function () {
+        document.getElementById('weight').style.display = this.checked ? 'block' : 'none';
     });
 
     document.querySelector("#style-select").addEventListener("change", function() {

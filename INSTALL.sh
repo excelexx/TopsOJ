@@ -162,7 +162,8 @@ CREATE TABLE 'contests'
     'export_category' varchar(64),
     'private_org' integer,
     'private' boolean NOT NULL DEFAULT(0),
-    'rated' boolean NOT NULL DEFAULT(0)
+    'rated' boolean NOT NULL DEFAULT(0),
+    'weight' real NOT NULL DEFAULT(0)
 );
 CREATE TABLE 'announcements' (
     'id' integer PRIMARY KEY NOT NULL,
@@ -233,6 +234,12 @@ CREATE TABLE 'rating_updates' (
     'rating' integer NOT NULL,
     'date' datetime NOT NULL
 );
+CREATE TABLE 'courses' (
+    'id' varchar(64) NOT NULL UNIQUE,
+    'name' varchar(256) NOT NULL,
+    'date_created' datetime NOT NULL,
+    'public' boolean NOT NULL
+)
 INSERT INTO 'users' VALUES(1, 'admin', 'pbkdf2:sha256:150000\$XoLKRd3I\$2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', datetime('now'), 0, 1, 0, NULL, 0, 0, 0);
 INSERT INTO 'user_perms' VALUES(1, 0); -- helpers.py: SUPERADMIN
 EOF

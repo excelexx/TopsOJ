@@ -77,11 +77,13 @@ csrf.init_app(app)
 # Load API
 from views.api import api as view_api  # noqa
 from views.contest import api as view_contest  # noqa
+from views.course import api as view_course # noqa
 from views.problem import api as view_problem  # noqa
 from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
+app.register_blueprint(view_course, url_prefix="/course")
 app.register_blueprint(view_problem, url_prefix="/problem")
 app.register_blueprint(view_admin, url_prefix="/admin")
 app.register_blueprint(view_organization, url_prefix="/organization")
@@ -166,7 +168,7 @@ def index():
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
     points_all_time = db.execute("SELECT username, total_points FROM users ORDER BY total_points DESC LIMIT 3")
-    points_last_week = db.execute("""SELECT u.username, SUM(p.point_value) AS total_points
+    points_last_week = db.execute("""SELECT u.username, u.rating, SUM(p.point_value) AS total_points
                          FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
@@ -720,6 +722,7 @@ def create_contest():
     show_verdict = bool(request.form.get("show_verdicts"))
     team = bool(request.form.get("team"))
     export_category = request.form.get("export_category")
+    weight = float(request.form.get("weight"))
     
     if use_window_timer:
         window_time = request.form.get("window_time")
@@ -738,10 +741,14 @@ def create_contest():
     if not description_md:
         flash('Description cannot be empty', 'danger')
         return render_template("contest/create.html"), 400
+    
+    if not (0 <= weight <= 1):
+        flash('Contest weight must be between 0 and 1, inclusive.', 'danger')
+        return render_template("contest/create.html"), 400
 
-    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category, rated)"
-         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
-        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, style, submission_limit, use_window_timer, window_time, team, show_verdict, export_category, rated)
+    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category, rated, weight)"
+         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
+        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, style, submission_limit, use_window_timer, window_time, team, show_verdict, export_category, rated, weight)
 
     os.makedirs('metadata/contests/' + contest_id)
     write_file('metadata/contests/' + contest_id + '/description.md', description_md)
@@ -803,7 +810,8 @@ def potd_rankings():
         result_dict = {
             'username': result['username'],
             'potd_points': one_pointers + 2*two_pointers,
-            'most_recent_sub': result['closest']
+            'most_recent_sub': result['closest'],
+            'rating': db.execute("SELECT rating FROM users WHERE id=:uid", uid=user_id)[0]['rating']
         }
         result_list.append(result_dict)
     result_list.sort(key=lambda x: x['most_recent_sub'])
@@ -864,7 +872,7 @@ def triangulate():
 @app.route("/mathgym/triangulate/leaderboard")
 def triangulate_leaderboard():
     rank_data = db.execute("""
-        SELECT gl.user_id, gl.score, u.username
+        SELECT gl.user_id, gl.score, u.username, u.rating
         FROM game_leaderboard AS gl
         JOIN users AS u ON gl.user_id = u.id
         WHERE gl.game_type = 'triangulate'
@@ -1410,8 +1418,9 @@ def userinfo(username):
         solved_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
 
     organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
+    rating_updates = db.execute("SELECT * FROM rating_updates WHERE user_id=:uid ORDER BY date DESC", uid=user_info[0]["id"])
     
-    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=better_points_users, rank_by_solved=better_solves_users, points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved, percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved, organizations=organizations)
+    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=better_points_users, rank_by_solved=better_solves_users, points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved, percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved, organizations=organizations, rating_updates=rating_updates)
 
 @app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
 @login_required
@@ -1449,10 +1458,17 @@ def rankings():
         page = "1"
     page = (int(page) - 1) * 50
 
-    user_info = db.execute((f"SELECT * FROM users {modifier} ORDER BY total_points DESC "
-                       "LIMIT 50 OFFSET ?"), *args, page)
+    # Leaderboard ordered by total points
+    leaderboard_points = db.execute(
+        f"SELECT * FROM users {modifier} ORDER BY total_points DESC LIMIT 50 OFFSET ?", *args, page)
+    
+    # Leaderboard ordered by rating
+    leaderboard_rating = db.execute(
+        f"SELECT * FROM users {modifier} ORDER BY rating DESC LIMIT 50 OFFSET ?", *args, page)
+    
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
+    
     is_ongoing_contest = False
     if check_perm(["ADMIN", "SUPERADMIN"]):
         is_ongoing_contest = len(db.execute(
@@ -1464,22 +1480,35 @@ def rankings():
             ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
             "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
             orgs=org_ids))
+
     if int(page) <= 1 and not query:
-        user_info[0]["image"] = "../assets/images/gold.png"
-        user_info[1]["image"] = "../assets/images/silver.png"
-        user_info[2]["image"] = "../assets/images/bronze.png"
-        user_info[3]["image"] = "../assets/images/star.png"
-        user_info[4]["image"] = "../assets/images/star.png"
-        user_info[0]["title"] = "This user is first place."
-        user_info[1]["title"] = "This user is second place."
-        user_info[2]["title"] = "This user is third place."
-        user_info[3]["title"] = "This user is fourth place."
-        user_info[4]["title"] = "This user is fifth place."
+        leaderboard_points[0]["image"] = "../assets/images/gold.png"
+        leaderboard_points[1]["image"] = "../assets/images/silver.png"
+        leaderboard_points[2]["image"] = "../assets/images/bronze.png"
+        leaderboard_points[3]["image"] = "../assets/images/star.png"
+        leaderboard_points[4]["image"] = "../assets/images/star.png"
+        leaderboard_points[0]["title"] = "This user is first place."
+        leaderboard_points[1]["title"] = "This user is second place."
+        leaderboard_points[2]["title"] = "This user is third place."
+        leaderboard_points[3]["title"] = "This user is fourth place."
+        leaderboard_points[4]["title"] = "This user is fifth place."
+
+        leaderboard_rating[0]["image"] = "../assets/images/gold.png"
+        leaderboard_rating[1]["image"] = "../assets/images/silver.png"
+        leaderboard_rating[2]["image"] = "../assets/images/bronze.png"
+        leaderboard_rating[3]["image"] = "../assets/images/star.png"
+        leaderboard_rating[4]["image"] = "../assets/images/star.png"
+        leaderboard_rating[0]["title"] = "This user is first place."
+        leaderboard_rating[1]["title"] = "This user is second place."
+        leaderboard_rating[2]["title"] = "This user is third place."
+        leaderboard_rating[3]["title"] = "This user is fourth place."
+        leaderboard_rating[4]["title"] = "This user is fifth place."
+
     if length == 0:
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
 
-    points_last_week = db.execute("""SELECT u.username, SUM(p.point_value) AS total_points
+    points_last_week = db.execute("""SELECT u.username, u.rating, SUM(p.point_value) AS total_points
                          FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
@@ -1491,7 +1520,15 @@ def rankings():
                          LIMIT 3;
                          """)
         
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'] if session.get("username") else None, points_last_week=points_last_week)
+    return render_template("rankings.html", 
+                           leaderboard_points=leaderboard_points, 
+                           leaderboard_rating=leaderboard_rating,
+                           is_ongoing_contest=is_ongoing_contest, 
+                           banned_users=banned_users, 
+                           length=-(-length // 50), 
+                           page=page, 
+                           client_username=session['username'] if session.get("username") else None, 
+                           points_last_week=points_last_week)
 
 @app.route("/organizations")
 def organizations():
@@ -1639,11 +1676,60 @@ def user_submissions():
                              "LEFT JOIN users ON user_id=users.id") + modifier, *args))
 
     args.append(page)
-    submissions = db.execute(("SELECT submissions.*, users.username FROM submissions "
+    submissions = db.execute(("SELECT submissions.*, users.username, users.rating FROM submissions "
                               f"LEFT JOIN users ON user_id=users.id {modifier}"
                               " LIMIT 50 OFFSET ?"), *args)
 
     return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
+
+@app.route("/courses")
+def courses():
+    return render_template("course/courses.html")
+
+@app.route("/courses/create", methods=["GET", "POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+def create_course():
+    if request.method == "GET":
+        return render_template("course/create.html")
+
+    # Reached via POST
+
+    course_id = request.form.get("id")
+    name = request.form.get("name")
+    description_md = request.form.get("description_md")
+    description_html = request.form.get("description_html")
+    public = bool(request.form.get("public"))
+
+    if (not course_id or not name or not description_md or not description_html):
+        flash('You have not entered all required fields', 'danger')
+        return render_template("course/create.html"), 400
+
+    # Check if course ID is valid
+    if not verify_text(course_id):
+        flash('Invalid course ID', 'danger')
+        return render_template("course/create.html"), 400
+
+    description_md = description_md.replace('\r', '')
+
+    # Ensure course does not already exist
+    course_info = db.execute("SELECT id FROM courses WHERE id=:course_id OR name=:name",
+                              course_id=course_id, name=name)
+    if len(course_info) != 0:
+        flash('A course with this name or ID already exists', 'danger')
+        return render_template("course/create.html"), 409
+
+    # Modify courses table
+    db.execute(("INSERT INTO courses (id, name, public, date_created)"
+                " VALUES (?, ?, ?, datetime('now'))"),
+                course_id, name, public)
+
+    os.makedirs('metadata/courses/' + course_id)
+    write_file('metadata/courses/' + course_id + '/description.md', description_md)
+    write_file('metadata/courses/' + course_id + '/description.html', description_html)
+    logger.info((f"User #{session['user_id']} ({session['username']}) created "
+                 f"course {course_id}"), extra={"section": "problem"})
+    flash('Course successfully created', 'success')
+    return redirect("/course/" + course_id)
 
 # Error handling
 def errorhandler(e):

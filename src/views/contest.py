@@ -4,7 +4,7 @@ import logging
 import os
 import shutil
 import zipfile
-from math import sqrt
+from math import sqrt, pow
 from re import match, search
 from io import BytesIO
 
@@ -197,6 +197,7 @@ def editcontest(contest_id):
     team = bool(request.form.get("team"))
     new_rated = bool(request.form.get("rated"))
     new_export_category = request.form.get("export_category")
+    new_weight = float(request.form.get("weight"))
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -210,11 +211,14 @@ def editcontest(contest_id):
     check_end = pytz.utc.localize(datetime.strptime(end, "%Y-%m-%dT%H:%M:%S.%fZ"))
     if check_end < check_start:
         flash('Contest cannot end before it starts!', 'danger')
-        return render_template("contest/edit.html"), 400
+        return render_template("contest/edit.html", data=data[0]), 400
+    if not (0 <= new_weight <= 1):
+        flash('Contest weight must be between 0 and 1, inclusive.', 'danger')
+        return render_template("contest/edit.html", data=data[0]), 400
 
     db.execute(("UPDATE contests SET name=?, start=datetime(?), end=datetime(?), "
-                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=?, rated=? WHERE id=?"),
-               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, new_rated, contest_id)
+                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=?, rated=?, weight=? WHERE id=?"),
+               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, new_rated, new_weight, contest_id)
 
     write_file(f'metadata/contests/{contest_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/description.html', new_description_html)
@@ -443,7 +447,7 @@ def contest_problem(contest_id, problem_id):
     if len(user) > 0 and user[0]["points"] == -999999:
         flash('You are disqualified from this contest', 'danger')
         return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
-    if len(user) == 0:
+    if len(user) == 0 and not contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id)):
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=uid)
 
@@ -764,10 +768,11 @@ def contest_scoreboard(contest_id):
         return redirect("/contests")
 
     data = db.execute(
-        ("SELECT user_id, points, lastAC, username FROM contest_users "
-        "JOIN users on user_id=users.id WHERE contest_users.contest_id=:cid AND "
-        "hidden=0 AND lastAC < :contest_end ORDER BY points DESC, lastAC ASC"),
-        cid=contest_id, contest_end=contest_info[0]["end"])
+        ("SELECT contest_users.user_id, contest_users.points, contest_users.lastAC, users.username, users.rating FROM contest_users "
+        "JOIN users ON contest_users.user_id = users.id "
+        "WHERE contest_users.contest_id = :cid AND contest_users.hidden = 0 "
+        "ORDER BY contest_users.points DESC, contest_users.lastAC ASC"),
+        cid=contest_id)
     
     def custom_sort(row):
         return (-row['points'], row['time_taken'][0])
@@ -1111,7 +1116,7 @@ def rate_contest(contest_id):
         return left
 
     # Fetch user data
-    user_data = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND hidden=0 AND lastAC < :contest_end", cid=contest_id, contest_end=contest_info['end'])
+    user_data = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND hidden=0", cid=contest_id)
     
     # Fetch end times
     end_time_data = db.execute("SELECT user_id, end_time FROM contest_users WHERE contest_id=:cid AND hidden=0", cid=contest_id)
@@ -1176,7 +1181,10 @@ def rate_contest(contest_id):
     
     # Update user ratings in the database
     for row in contest_users:
-        new_rating = int(row['rating'] + row['rating_delta'])
+        if row['rating_delta'] > 0:
+            new_rating = int(row['rating'] + (1+float(contest_info["weight"]))*float(row['rating_delta']))
+        else:
+            new_rating = int(row['rating'] + float(row['rating_delta']))
         user_id = row['user_id']
         db.execute("UPDATE users SET rating=:rating WHERE id=:uid", rating=new_rating, uid=user_id)
         db.execute("INSERT INTO rating_updates(user_id, contest_id, rating, date) VALUES(:uid, :cid, :rating, :contest_end)", uid=user_id, cid=contest_id, rating=new_rating, contest_end=contest_info['end'])
@@ -1231,7 +1239,7 @@ def export_contest_problem(contest_id, problem_id):
     db.execute(("INSERT INTO problems(id, name, point_value, category, flag) "
                 "VALUES(:id, :name, :pv, :cat, :flag)"),
                id=new_id, name=new_name, pv=new_points,
-               cat=data[0]["category"] if data1[0]['standard'] else data1[0]['export_category'], flag=data[0]["flag"])
+               cat=data1[0]["export_category"] if data1[0]['style'] == "guts" else data[0]['category'], flag=data[0]["flag"])
 
     db.execute("INSERT INTO problem_solved(user_id, problem_id) SELECT user_id, :new_id "
                "FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid",

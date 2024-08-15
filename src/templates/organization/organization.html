@@ -105,7 +105,7 @@
         {% if check_perm(["ADMIN", "SUPERADMIN"]) or owned %}
             <h3>Admin Actions</h3>
             <a href="/organizations">Back to all organizations</a> <br>
-            <div class="btn-group btn-group d-flex" role="group" aria-label="Manage Members & Description">
+            <div class="btn-group btn-group d-flex" role="group" aria-label="Manage Members &amp; Description">
                 <a class="btn btn-outline-primary" href="/organization/{{ data['id'] }}/members" role="button" style="margin-top: 8px;">View Members</a>
                 <a class="btn btn-secondary" href="/organization/{{ data['id'] }}/dashboard" style="margin-top: 8px;" role="button">Dashboard</a>
             {% if not inside_organization %}
@@ -118,7 +118,7 @@
             {% else %}
                 </div>
                 {% if data['private'] %}
-                <div class="btn-group btn-group-sm d-flex mt-2" role="group" aria-label="Contests & Problems">
+                <div class="btn-group btn-group-sm d-flex mt-2" role="group" aria-label="Contests &amp; Problems">
                     <a class="btn btn-outline-info flex-fill" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
                     <a class="btn btn-outline-info flex-fill" href="/contests" role="button">View Private Contests</a>
                 </div>
@@ -130,7 +130,7 @@
             <a class="btn btn-outline-primary mt-1" href="/organization/{{ data['id'] }}/members" role="button">View Members</a>
             {% if data['private'] %}
                 <br>
-                <div class="btn-group btn-group-sm d-flex" role="group" aria-label="Contests & Problems">
+                <div class="btn-group btn-group-sm d-flex" role="group" aria-label="Contests &amp; Problems">
                     <a class="btn btn-outline-primary flex-fill" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
                     <a class="btn btn-outline-primary flex-fill" href="/contests" role="button">View Private Contests</a>
                 </div>
