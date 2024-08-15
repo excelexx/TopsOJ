@@ -1116,7 +1116,7 @@ def rate_contest(contest_id):
         return left
 
     # Fetch user data
-    user_data = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND hidden=0 AND lastAC < :contest_end", cid=contest_id, contest_end=contest_info['end'])
+    user_data = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND hidden=0", cid=contest_id)
     
     # Fetch end times
     end_time_data = db.execute("SELECT user_id, end_time FROM contest_users WHERE contest_id=:cid AND hidden=0", cid=contest_id)
@@ -1181,8 +1181,10 @@ def rate_contest(contest_id):
     
     # Update user ratings in the database
     for row in contest_users:
-        new_rating = int(row['rating'] + (1+float(contest_info["weight"]))*float(row['rating_delta']))
-        debug(contest_info['weight'])
+        if row['rating_delta'] > 0:
+            new_rating = int(row['rating'] + (1+float(contest_info["weight"]))*float(row['rating_delta']))
+        else:
+            new_rating = int(row['rating'] + float(row['rating_delta']))
         user_id = row['user_id']
         db.execute("UPDATE users SET rating=:rating WHERE id=:uid", rating=new_rating, uid=user_id)
         db.execute("INSERT INTO rating_updates(user_id, contest_id, rating, date) VALUES(:uid, :cid, :rating, :contest_end)", uid=user_id, cid=contest_id, rating=new_rating, contest_end=contest_info['end'])
