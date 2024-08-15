@@ -1458,10 +1458,17 @@ def rankings():
         page = "1"
     page = (int(page) - 1) * 50
 
-    user_info = db.execute((f"SELECT * FROM users {modifier} ORDER BY total_points DESC "
-                       "LIMIT 50 OFFSET ?"), *args, page)
+    # Leaderboard ordered by total points
+    leaderboard_points = db.execute(
+        f"SELECT * FROM users {modifier} ORDER BY total_points DESC LIMIT 50 OFFSET ?", *args, page)
+    
+    # Leaderboard ordered by rating
+    leaderboard_rating = db.execute(
+        f"SELECT * FROM users {modifier} ORDER BY rating DESC LIMIT 50 OFFSET ?", *args, page)
+    
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
+    
     is_ongoing_contest = False
     if check_perm(["ADMIN", "SUPERADMIN"]):
         is_ongoing_contest = len(db.execute(
@@ -1473,17 +1480,30 @@ def rankings():
             ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
             "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
             orgs=org_ids))
+
     if int(page) <= 1 and not query:
-        user_info[0]["image"] = "../assets/images/gold.png"
-        user_info[1]["image"] = "../assets/images/silver.png"
-        user_info[2]["image"] = "../assets/images/bronze.png"
-        user_info[3]["image"] = "../assets/images/star.png"
-        user_info[4]["image"] = "../assets/images/star.png"
-        user_info[0]["title"] = "This user is first place."
-        user_info[1]["title"] = "This user is second place."
-        user_info[2]["title"] = "This user is third place."
-        user_info[3]["title"] = "This user is fourth place."
-        user_info[4]["title"] = "This user is fifth place."
+        leaderboard_points[0]["image"] = "../assets/images/gold.png"
+        leaderboard_points[1]["image"] = "../assets/images/silver.png"
+        leaderboard_points[2]["image"] = "../assets/images/bronze.png"
+        leaderboard_points[3]["image"] = "../assets/images/star.png"
+        leaderboard_points[4]["image"] = "../assets/images/star.png"
+        leaderboard_points[0]["title"] = "This user is first place."
+        leaderboard_points[1]["title"] = "This user is second place."
+        leaderboard_points[2]["title"] = "This user is third place."
+        leaderboard_points[3]["title"] = "This user is fourth place."
+        leaderboard_points[4]["title"] = "This user is fifth place."
+
+        leaderboard_rating[0]["image"] = "../assets/images/gold.png"
+        leaderboard_rating[1]["image"] = "../assets/images/silver.png"
+        leaderboard_rating[2]["image"] = "../assets/images/bronze.png"
+        leaderboard_rating[3]["image"] = "../assets/images/star.png"
+        leaderboard_rating[4]["image"] = "../assets/images/star.png"
+        leaderboard_rating[0]["title"] = "This user is first place."
+        leaderboard_rating[1]["title"] = "This user is second place."
+        leaderboard_rating[2]["title"] = "This user is third place."
+        leaderboard_rating[3]["title"] = "This user is fourth place."
+        leaderboard_rating[4]["title"] = "This user is fifth place."
+
     if length == 0:
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
@@ -1500,7 +1520,15 @@ def rankings():
                          LIMIT 3;
                          """)
         
-    return render_template("rankings.html", user_data=user_info, is_ongoing_contest=is_ongoing_contest, banned_users=banned_users, length=-(-length // 50), page=page, client_username=session['username'] if session.get("username") else None, points_last_week=points_last_week)
+    return render_template("rankings.html", 
+                           leaderboard_points=leaderboard_points, 
+                           leaderboard_rating=leaderboard_rating,
+                           is_ongoing_contest=is_ongoing_contest, 
+                           banned_users=banned_users, 
+                           length=-(-length // 50), 
+                           page=page, 
+                           client_username=session['username'] if session.get("username") else None, 
+                           points_last_week=points_last_week)
 
 @app.route("/organizations")
 def organizations():

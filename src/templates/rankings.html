@@ -16,37 +16,66 @@
 </div>
 {% endif %}
 <div id="pagination" data-pages="{{ length }}" style="margin-top: 10px;"></div>
-<span class="lead">Click on a column title to sort by that column.</span>
+
 <div class="flex-desktop">
-    <div style="flex: 3.5; overflow-x: auto;">
-        <table class="table table-hover table-full-width">
+    <div style="flex: 2.5; overflow-x: auto;">
+        <center style="margin-bottom: -1em;"><span class="lead fs-2">Points Leaderboard</span></center>
+        <table class="table table-hover" style="border: 1px solid #dfe2e6;">
             <thead class="table-dark">
                 <tr>
-                    <th scope="col" style="width: 13%;">Rank</th>
-                    <th scope="col" style="width: 35%;">Username</th>
-                    <th scope="col" style="width: 19%;" id="points-col">Points</th>
-                    <th scope="col" style="width: 19%;" id="rating-col">Rating</th>
-                    <th scope="col" style="width: 24%" id="solved-col">Problems Solved</th>
+                    <th scope="col" style="width: 20%;">Rank</th>
+                    <th scope="col" style="width: 50%;">Username</th>
+                    <th scope="col" style="width: 30%;">Points</th>
                 </tr>
             </thead>
             <tbody>
-                {% for i in range(user_data | length) %}
-                    {% if not user_data[i]["banned"] %}
-                        <tr {% if user_data[i]["username"] == client_username %}data-toggle="tooltip" title="This is you!"{% endif %}>
-                            <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>
+                {% for i in range(leaderboard_points | length) %}
+                    {% if not leaderboard_points[i]["banned"] %}
+                        <tr {% if leaderboard_points[i]["username"] == client_username %}data-toggle="tooltip" title="This is you!"{% endif %}>
+                            <td {% if leaderboard_points[i]["username"] == client_username %}class="client-username"{% endif %}>
                                 {{ page + i + 1 }}
-                                {% if user_data[i]["image"] %}
-                                    <img src="{{ user_data[i]["image"] }}"
+                                {% if leaderboard_points[i]["image"] %}
+                                    <img src="{{ leaderboard_points[i]["image"] }}"
                                     class="icon growable"
                                     style="width: 24px; margin-left: 10px;"
-                                    title="{{ user_data[i]["title"] }}"
+                                    title="{{ leaderboard_points[i]["title"] }}"
                                     data-toggle="tooltip">
                                 {% endif %}
                             </td>
-                            <td class="username{% if user_data[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ user_data[i]["rating"] }}"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
-                            <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["total_points"] }}</td>
-                            <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{% if user_data[i]["rating"] %}{{ user_data[i]["rating"] }}{% else %}Unrated{% endif %}</td>
-                            <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>{{ user_data[i]["problems_solved"] }}</td>
+                            <td class="username{% if leaderboard_points[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_points[i]["rating"] }}"><a href="/users/{{ leaderboard_points[i]["username"] }}/profile">{{ leaderboard_points[i]["username"] }}</a></td>
+                            <td {% if leaderboard_points[i]["username"] == client_username %}class="client-username"{% endif %}><b>{{ leaderboard_points[i]["total_points"] }}</b></td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div style="flex: 2.5; overflow-x: auto; margin-left: 0.7em;">
+        <center style="margin-bottom: -1em;"><span class="lead fs-2">Rating Leaderboard</span></center>
+        <table class="table table-hover" style="border: 1px solid #dfe2e6;">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col" style="width: 20%;">Rank</th>
+                    <th scope="col" style="width: 50%;">Username</th>
+                    <th scope="col" style="width: 30%;">Rating</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(leaderboard_rating | length) %}
+                    {% if not leaderboard_rating[i]["banned"] %}
+                        <tr {% if leaderboard_rating[i]["username"] == client_username %}data-toggle="tooltip" title="This is you!"{% endif %}>
+                            <td {% if leaderboard_rating[i]["username"] == client_username %}class="client-username"{% endif %}>
+                                {{ page + i + 1 }}
+                                {% if leaderboard_rating[i]["image"] %}
+                                    <img src="{{ leaderboard_rating[i]["image"] }}"
+                                    class="icon growable"
+                                    style="width: 24px; margin-left: 10px;"
+                                    title="{{ leaderboard_rating[i]["title"] }}"
+                                    data-toggle="tooltip">
+                                {% endif %}
+                            </td>
+                            <td class="username{% if leaderboard_rating[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_rating[i]["rating"] }}"><a href="/users/{{ leaderboard_rating[i]["username"] }}/profile">{{ leaderboard_rating[i]["username"] }}</a></td>
+                            <td {% if leaderboard_rating[i]["username"] == client_username %}class="client-username"{% endif %}><b>{% if leaderboard_rating[i]["rating"] %}{{ leaderboard_rating[i]["rating"] }}{% else %}Unrated{% endif %}</b></td>
                         </tr>
                     {% endif %}
                 {% endfor %}
@@ -91,7 +120,7 @@
     </div>
 </div>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-<br> <h2>Banned Users</h2>
+<hr> <h2>Banned Users</h2>
 <table class="table table-hover table-full-width">
     <thead class="table-dark">
         <tr>

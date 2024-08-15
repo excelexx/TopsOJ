@@ -447,7 +447,7 @@ def contest_problem(contest_id, problem_id):
     if len(user) > 0 and user[0]["points"] == -999999:
         flash('You are disqualified from this contest', 'danger')
         return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
-    if len(user) == 0:
+    if len(user) == 0 and not contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id)):
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=uid)
 
@@ -768,10 +768,11 @@ def contest_scoreboard(contest_id):
         return redirect("/contests")
 
     data = db.execute(
-        ("SELECT user_id, points, lastAC, username FROM contest_users "
-        "JOIN users on user_id=users.id WHERE contest_users.contest_id=:cid AND "
-        "hidden=0 AND lastAC < :contest_end ORDER BY points DESC, lastAC ASC"),
-        cid=contest_id, contest_end=contest_info[0]["end"])
+        ("SELECT contest_users.user_id, contest_users.points, contest_users.lastAC, users.username, users.rating FROM contest_users "
+        "JOIN users ON contest_users.user_id = users.id "
+        "WHERE contest_users.contest_id = :cid AND contest_users.hidden = 0 "
+        "ORDER BY contest_users.points DESC, contest_users.lastAC ASC"),
+        cid=contest_id)
     
     def custom_sort(row):
         return (-row['points'], row['time_taken'][0])

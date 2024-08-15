@@ -237,7 +237,7 @@
             }
         });
 
-        // Colored usernames if they are rated
+        // Colo#ff0000 usernames if they are rated
         var usernames = document.querySelectorAll('.username');
         usernames.forEach(function(username) {
             rating = username.dataset.rating;
@@ -268,7 +268,7 @@
                     css += "color: #8B3DD9!important;";
                     title = "Amethyst Rank"
                 } else {
-                    css += "color: black!important; text-shadow: -0.75px -0.75px 0 red, 0.75px -0.75px 0 red, -0.75px 0.75px 0 red, 0.75px 0.75px 0 red, 0 0 7.5px red!important";
+                    css += "color: black!important; text-shadow: -1px -1px 0 #ff0000, 1px -1px 0 #ff0000, -1px 1px 0 #ff0000, 1px 1px 0 #ff0000!important";
                     title = "Obsidian Rank"
                 }
                 anchor.style.cssText = css;

@@ -94,7 +94,7 @@
                         alertBox.style.zIndex = '10000';
                         alertBox.innerHTML = `
                             <img src="/static/favicon.png" class="icon" style="position: absolute; top: 10px; right: 10px; width: 48px; height: 48px;">
-                            <p style="font-weight: bold; text-align: center; font-size: 24px; color: #741f22!important;">The contest time window (if it exists) starts IMMEDIATELY after clicking, and you will also be added to the scoreboard.</p>
+                            <p style="font-weight: bold; text-align: center; font-size: 24px; color: #741f22!important;">The contest time window (if it exists) starts IMMEDIATELY after clicking, and you will also be added to the scoreboard.{% if contest['rated'] %} If you proceed, your performance will impact your rating as well.{% endif}</p>
                             <p style="font-weight: bold; text-align: center; font-size: 24px; color: #741f22!important;">Click the green button when you are ready to start the contest.</p>
                             <div style="display: flex; justify-content: center; margin-top: 20px;">
                                 <button class="btn btn-lg btn-success" id="ok-button">I understand that my window will immediately start and there is no going back.</button>
