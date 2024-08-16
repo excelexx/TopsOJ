@@ -173,7 +173,7 @@
                         <td><a href="/admin/submissions?problem_id={{ row['problem_id'] }}&contest_id={{ request.path[9:] }}&correct=AC">
                             {{ row["sols"] }}
                         </a></td>
-                    {% elif scoreboard %}
+                    {% elif ended %}
                         <td>{{ row["sols"] }}</td>
                     {% else %}
                         <td title="You are not allowed to view this." data-toggle="tooltip">N/A</td>

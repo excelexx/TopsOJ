@@ -45,7 +45,7 @@
                             <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
                             <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
+                            {% if check_perm(["ADMIN", "SUPERADMIN"]) %}<li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>{% endif %}
                             <li class="nav-li"><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             {% block contest_leaderboard %}{% endblock %}
@@ -86,7 +86,7 @@
                             <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
                             <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
+                            {% if check_perm(["ADMIN", "SUPERADMIN"]) %}<li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>{% endif %}
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li"><a class="nav-link" href="/organizations/public">Organizations</a></li>
@@ -237,7 +237,7 @@
             }
         });
 
-        // Colo#ff0000 usernames if they are rated
+        // Color usernames if they are rated
         var usernames = document.querySelectorAll('.username');
         usernames.forEach(function(username) {
             rating = username.dataset.rating;
@@ -248,27 +248,35 @@
                 let anchor = username.querySelector('a'), css = "", title="";
                 if (rating <= 1000) {
                     css += "color: #CD7F32!important";
+                    anchor.innerText = "[BRZ] " + anchor.innerText;
                     title = "Bronze Rank"
                 } else if (rating <= 1200) {
                     css += "color: #D6BD38!important";
+                    anchor.innerText = "[GLD] " + anchor.innerText;
                     title = "Gold Rank"
                 } else if (rating <= 1400) {
                     css += "color: #19BE67!important";
+                    anchor.innerText = "[EMR] " + anchor.innerText;
                     title = "Emerald Rank"
                 } else if (rating <= 1600) {
                     css += "color: #07B4B4!important";
+                    anchor.innerText = "[DIA] " + anchor.innerText;
                     title = "Diamond Rank"
                 } else if (rating <= 1800) {
                     css += "color: #2576F5!important;";
+                    anchor.innerText = "[SAP] " + anchor.innerText;
                     title = "Sapphire Rank"
                 } else if (rating <= 2200) {
                     css += "color: #DB5BFF!important;";
+                    anchor.innerText = "[CRY] " + anchor.innerText;
                     title = "Crystal Rank"
                 } else if (rating <= 2600) {
                     css += "color: #8B3DD9!important;";
+                    anchor.innerText = "[AMY] " + anchor.innerText;
                     title = "Amethyst Rank"
                 } else {
                     css += "color: black!important; text-shadow: -1px -1px 0 #ff0000, 1px -1px 0 #ff0000, -1px 1px 0 #ff0000, 1px 1px 0 #ff0000!important";
+                    anchor.innerText = "[OBS] " + anchor.innerText;
                     title = "Obsidian Rank"
                 }
                 anchor.style.cssText = css;
