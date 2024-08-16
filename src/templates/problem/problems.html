@@ -98,6 +98,15 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
         <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
             <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
+            <div id="search">
+                <div class="form-floating" style="display: flex; margin-bottom: -10px;">
+                    <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem">
+                    <label for="search for anything in the problem description">Search keywords</label>
+                    <div class="input-group-append">
+                        <button onclick="search_problems()" class="btn btn-outline-info" id="search-problem" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Search</button>
+                    </div>
+                </div>
+            </div>
             <div class="dropdown mb-2">
                 <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
                 <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
@@ -160,8 +169,10 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </div>
             <button class="btn btn-outline-info w-100 fs-5" id="zero-solves" style="margin-bottom: 8px;">Problems with Zero Solves</button>
             <button class="btn btn-outline-info w-100 fs-5" id="client-hide-solves" style="margin-bottom: 8px;">Problems I Haven't Solved</button>
+            <button class="btn btn-outline-info" id="silly" style="margin-bottom: 8px;">Problems I sillied on</button>
             <hr>
             <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
+            <button class="btn btn-outline-info" id="get-random-item">Get Random Problem</button>
         </div>
         <div class="card sticky mt-1" style="top: 60vh; height: 39vh; overflow-y: scroll;">
             <center><h2 style="font-weight: bold;" class="mb-2">Popular Problems</h2></center>
@@ -178,6 +189,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     </div>
 </div>
 <script>
+    const initial_items={{ selectable_problems | tojson }};
+    let items=[...initial_items];
     // Filter by points
     let sliderOne = document.getElementById("slider-1");
     let sliderTwo = document.getElementById("slider-2");
@@ -186,6 +199,40 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     let minGap = 0;
     let sliderTrack = document.querySelector(".slider-track");
     let sliderMaxValue = 10; // Update the maximum value here
+
+    function search_problems(){
+        var inputText = document.getElementById("searchProblem").value;
+
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('keywords')) {
+            url.searchParams.set('keywords', inputText);
+        } else {
+            if (url.search) {
+                url.search += '&keywords='+inputText;
+            } else {
+                url.search = '?keywords='+inputText;
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+
+        window.location.href = link;
+    }
+
+    function get_random_item(){
+        if(items.length==0){
+            alert("no problems available");
+            return;
+        }
+
+        const randomItem = items[Math.floor(Math.random() * items.length)];
+        const link = "/problem/" + encodeURIComponent(randomItem);
+        window.location.href = link;
+
+        return;
+    }
     
     function slideOne(){
         if(parseInt(sliderTwo.value) - parseInt(sliderOne.value) <= minGap){
@@ -263,6 +310,23 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 url.search += '&clienthidesolves=true';
             } else {
                 url.search = '?clienthidesolves=true';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    document.querySelector("#silly").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('silly')) {
+            url.searchParams.set('silly', 'true');
+        } else {
+            if (url.search) {
+                url.search += '&silly=true';
+            } else {
+                url.search = '?silly=true';
             }
         } if (url.searchParams.has('page')) {
             url.searchParams.delete('page')
@@ -476,5 +540,6 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             alert("gleb");
         }
     });
+    document.getElementById('get-random-item').addEventListener('click', get_random_item);
 </script>
 {% endblock %}

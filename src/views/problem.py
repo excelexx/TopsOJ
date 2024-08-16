@@ -11,15 +11,52 @@ from math import floor, log
 UTC = timezone.utc
 
 from helpers import *  # noqa
-from db import db
+from db import *
 
 api = Blueprint("problem", __name__)
 
 logger = logging.getLogger("TOPSOJ")
 
+def add_problem_into_pdatabase(pid):
+    try:
+        with open("metadata/problems/"+pid+"/description.md") as file:
+            content=file.readlines()
+            file.close()
+    except:
+        print("problem markdown file missing:",pid)
+        print("please delete problemdatabase.db, restore the old version of database.db and rerun this program")
+        raise RuntimeError("problem markdown file missing")
+        #continue
+
+    words=[]
+    for j in content:
+        cache=j.split(' ')
+        for k in cache:
+            words.append(k)
+
+    for j in words:
+        try:
+            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
+                                pid=pid,word=j)
+        except:
+            pass
+
 
 @api.route('<problem_id>', methods=["GET", "POST"])
 def problem(problem_id):
+    #check if the user has already solved the problem
+    solved=db.execute("SELECT * FROM problem_solved WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
+    if len(solved)==0:
+        #if it has not already solved the problem, check if it has seen the problem before
+        now=datetime.now().isoformat()
+        solving=db.execute("SELECT * FROM unfinished_problems WHERE problem_id = :problem_id AND user_id = :user_id",problem_id=problem_id,user_id=session['user_id'])
+        if len(solving)==0:
+            #record the time the user first saw the problem
+            print(1)
+            db.execute("INSERT INTO unfinished_problems (problem_id,user_id,start_time) VALUES (:problem_id,:user_id,:start_time)",
+                       problem_id=problem_id,user_id=session['user_id'],start_time=now)
+    
+
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
     team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
@@ -122,8 +159,18 @@ def problem(problem_id):
         # bonus is logarithm function
         streak_bonus = floor(log(max(1, new_streak)))
 
-        db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
-                   uid=session["user_id"], pid=problem_id)
+        #calculate time taken
+        solved=db.execute("SELECT * FROM unfinished_problems WHERE user_id=:user_id AND problem_id=:problem_id",user_id=session['user_id'],problem_id=problem_id)
+        start_time=solved[0]['start_time']
+        start_time=datetime.fromisoformat(start_time)
+
+        delta=datetime.now()-start_time
+        delta=delta.total_seconds()
+
+        db.execute("INSERT INTO problem_solved(user_id, problem_id, time_taken) VALUES(:uid, :pid, :time_taken)",
+                   uid=session["user_id"], pid=problem_id, time_taken=delta)
+
+        db.execute("DELETE FROM unfinished_problems WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
 
         # Update total points and problems solved
         db.execute(("UPDATE users SET total_points=total_points+:pv, "
@@ -159,6 +206,9 @@ def publish_problem(problem_id):
     logger.info(f"User #{session['user_id']} ({session['username']}) published {problem_id}",  # noqa
                 extra={"section": "problem"})
     flash('Problem successfully published', 'success')
+    
+    add_problem_into_pdatabase(problem_id)
+    
     return redirect("/problem/" + problem_id)
 
 
@@ -298,6 +348,9 @@ def editproblem(problem_id):
     write_file('metadata/problems/' + problem_id + '/description.html', new_description_html)
     write_file('metadata/problems/' + problem_id + '/hints.html', new_hint_html)
 
+    problem_db.execute("DELETE FROM problems WHERE problem_id=:pid",pid=problem_id)
+    add_problem_into_pdatabase(problem_id)
+
     logger.info((f"User #{session['user_id']} ({session['username']}) updated problem "
                  f"{problem_id}"), extra={"section": "problem"})
     flash('Problem successfully edited', 'success')
@@ -376,6 +429,8 @@ def delete_problem(problem_id):
     db.execute("DELETE FROM submissions WHERE problem_id=:pid", pid=problem_id)
     db.execute("COMMIT")
     shutil.rmtree(f"metadata/problems/{problem_id}")
+
+    problem_db.execute("DELETE FROM problems WHERE problem_id=:pid",pid=problem_id)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) deleted "
                  f"problem {problem_id}"), extra={"section": "problem"})

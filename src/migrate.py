@@ -19,7 +19,122 @@ if confirm != 'y':
     print('Aborting...')
     sys.exit()
 
-db = cs50.SQL("sqlite:///database.db")
+db=cs50.SQL("sqlite:///database.db")
+db.execute("BEGIN")
+
+#mental math time taken
+import sqlite3
+
+def add_column_with_default(db_path, table_name, new_column_name, default_value):
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+    
+    existing_columns = get_table_columns(cursor, table_name)
+    
+    new_column_def = f"{new_column_name} INTEGER DEFAULT {default_value}"
+    
+    create_table_sql = f"""
+    CREATE TABLE {table_name}_new (
+        {', '.join(existing_columns)},
+        {new_column_def}
+    );
+    """
+    cursor.execute(create_table_sql)
+    
+    columns_names = ', '.join([col.split(' ')[0] for col in existing_columns])
+    insert_sql = f"""
+    INSERT INTO {table_name}_new ({columns_names})
+    SELECT {columns_names}
+    FROM {table_name};
+    """
+    cursor.execute(insert_sql)
+    
+    cursor.execute(f"DROP TABLE {table_name};")
+    
+    cursor.execute(f"ALTER TABLE {table_name}_new RENAME TO {table_name};")
+    
+    conn.commit()
+    conn.close()
+
+def get_table_columns(cursor, table_name):
+    """Get column names and types of the table."""
+    cursor.execute(f"PRAGMA table_info({table_name});")
+    columns = cursor.fetchall()
+    return [f"{column[1]} {column[2]}" for column in columns]
+
+add_column_with_default('database.db', 'users', 'time_taken_on_mental_math', 10000)
+
+#problem time taken
+def change():
+    ans=db.execute("SELECT problem_id,user_id FROM problem_solved")
+    db.execute("ALTER TABLE problem_solved ADD COLUMN time_taken INTEGER")
+
+    for i in ans:
+        i['time_taken']=-1
+
+    for i in ans:
+        db.execute("""UPDATE problem_solved
+                   SET time_taken=:time_taken
+                   WHERE problem_id=:problem_id AND user_id=:user_id
+                   """,
+                   time_taken=i['time_taken'],
+                   problem_id=i['problem_id'],
+                   user_id=i['user_id'])
+
+change()
+
+#unsolved problems start time
+
+db.execute("""CREATE TABLE IF NOT EXISTS unfinished_problems (
+    problem_id TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    start_time TEXT NOT NULL)""")
+
+#whole text search database
+
+if not os.path.exists("problemdatabase.db"):
+    open("problemdatabase.db","w").close()
+
+problem_db=cs50.SQL("sqlite:///problemdatabase.db")
+
+problem_db.execute("""
+    CREATE TABLE problems(
+    problem_id TEXT NOT NULL,
+    keyword TEXT NOT NULL,
+    UNIQUE(problem_id,keyword)
+    )""")
+
+problem_db.execute("""
+    CREATE INDEX IF NOT EXISTS idx_problem_id ON problems(problem_id)""")
+
+problem_db.execute("""
+    CREATE INDEX IF NOT EXISTS idx_keyword ON problems(keyword)""")
+
+problems=db.execute("SELECT id FROM problems")
+
+for i in problems:
+    try:
+        with open("metadata/problems/"+i['id']+"/description.md") as file:
+            content=file.readlines()
+            file.close()
+    except:
+        print("problem markdown file missing:",i['id'])
+        print("please restore the markdown file, delete problemdatabase.db, revert to the old version of database.db and rerun this program")
+        continue
+
+    words=[]
+    for j in content:
+        cache=j.split(' ')
+        for k in cache:
+            words.append(k.lower())
+
+    for j in words:
+        try:
+            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
+                                pid=i['id'],word=j)
+        except:
+            pass
+
 
 """answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))
 def convert(pid):
@@ -59,32 +174,6 @@ for root, dirs, files in os.walk(directory):
             file_path = os.path.join(root, file)
             os.remove(file_path)"""
 
-db.execute("BEGIN")
-
-# RAN REMOTELY
-db.execute("ALTER TABLE contests ADD COLUMN weight real NOT NULL DEFAULT(0);")
-db.execute("""
-        CREATE TABLE 'courses' (
-            'id' varchar(64) NOT NULL UNIQUE,
-            'name' varchar(256) NOT NULL,
-            'date_created' datetime NOT NULL
-        )
-           """)
-db.execute("ALTER TABLE courses ADD COLUMN public boolean NOT NULL")
-db.execute("DELETE FROM contest_users WHERE lastAC > (SELECT end FROM contests WHERE id=contest_id);")
-
-"""tag_ids = {
-    "Algebra" : 1,
-    "Geometry" : 3,
-    "Number theory" : 6,
-    "Counting and probability" : 9,
-    "Trigonometry" : 18,
-}
-tag_data = json.load(open("amc12_tags.json"))
-for row in tag_data:
-    db.execute(("INSERT INTO problem_tags (tag_id, problem_id) VALUES (:tid, :pid)"), tid=tag_ids[row["category"]], pid=row["id"])"""
-
-
 """ Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
     for file in os.listdir(f"static/fermat/{year}"):
@@ -114,7 +203,6 @@ for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
                 id=pid, name=title, point_value=points, category="Fermat",
                 flag=answer, draft=0, fhint="", inst=False)
 """
-
 db.execute("COMMIT")
 
 print('Migration completed.')

@@ -24,7 +24,7 @@ from werkzeug.exceptions import HTTPException, InternalServerError, default_exce
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from helpers import *  # noqa
-from db import db
+from db import *
 from middlewares import ProxyFix
 import re
 from datetime import datetime, timedelta
@@ -45,7 +45,6 @@ app.jinja_env.globals.update(check_perm=check_perm)
 # Add middlewares
 if app.config["USE_X_FORWARDED_FOR"]:
     app.wsgi_app = ProxyFix(app.wsgi_app)
-
 
 # Configure logging
 LOG_HANDLER = logging.FileHandler(app.config['LOGGING_FILE_LOCATION'])
@@ -780,6 +779,14 @@ def math_gym():
             orgs=org_ids))
     return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1], is_ongoing_contest=is_ongoing_contest)
 
+def get_problem_name(problem_id):
+    name=db.execute("SELECT name FROM problems WHERE id = :problem_id",problem_id=problem_id)
+
+    if name:
+        return name[0]['name']
+    else:
+        return None
+
 @app.route("/mathgym/potdrankings")
 def potd_rankings():
     user_info = db.execute("SELECT user_id FROM problem_solved WHERE problem_id LIKE 'potd%' GROUP BY user_id ORDER BY COUNT(*) DESC")
@@ -817,6 +824,79 @@ def potd_rankings():
     result_list.sort(key=lambda x: x['most_recent_sub'])
     result_list.sort(key=lambda x: x['potd_points'], reverse=True)
     return render_template("gym/potd_rankings.html", rank_data=result_list)
+
+def get_user_name(user_id):
+    name=db.execute("SELECT username FROM users WHERE id = :user_id",user_id=user_id)
+
+    if name:
+        return name[0]['username']
+    else:
+        return None
+
+@app.route("/problemranking/<problem_id>")
+def problem_rankings(problem_id):
+    user_info = db.execute("SELECT user_id,time_taken FROM problem_solved WHERE problem_id = :problem_id AND time_taken!=-1 ORDER BY time_taken ASC",
+                           problem_id=problem_id)
+    result_list = []
+    for user_dict in user_info:
+        user_id = user_dict['user_id']
+
+        result_dict = {
+            'username': get_user_name(user_id),
+            'potd_points': user_dict['time_taken']
+        }
+        result_list.append(result_dict)
+    result_list.sort(key=lambda x: x['potd_points'], reverse=False)
+    return render_template("problem/problem_rankings.html", rank_data=result_list, problem_name=get_problem_name(problem_id), problem_id=problem_id)
+
+@app.route("/mathgym/mentalmathrankings")
+def mental_math_rankings():
+    user_info = db.execute("SELECT username,id,time_taken_on_mental_math FROM users ORDER BY time_taken_on_mental_math ASC")
+    result_list = []
+    for user_dict in user_info:
+        user_id = user_dict['id']
+
+        result_dict = {
+            'username': user_dict['username'],
+            'potd_points': user_dict['time_taken_on_mental_math']/1000
+        }
+        result_list.append(result_dict)
+    result_list.sort(key=lambda x: x['potd_points'], reverse=False)
+    return render_template("gym/mentalmath_rankings.html", rank_data=result_list)
+
+@app.route("/submit-time",methods=['POST'])
+@login_required
+def submit_time():
+    try:
+        data=request.get_json()
+        time_taken=int(data.get('timeTaken')*1000)
+
+        print('time taken:',time_taken)
+
+        if time_taken is None or not isinstance(time_taken, int):
+            raise ValueError("Invalid timeTaken value")
+
+        # Update the user's time_taken_on_mental_math value
+        user_id = session.get("user_id")  # Assuming current_user.id gives the user's ID
+        time_taken=int((time_taken+db.execute(
+            "SELECT time_taken_on_mental_math FROM users WHERE id = ?", user_id
+        )[0]['time_taken_on_mental_math']*2)/3)
+        
+        db.execute(
+            "UPDATE users SET time_taken_on_mental_math = ? WHERE id = ?",
+            time_taken, user_id
+        )
+
+        result = db.execute(
+            "SELECT time_taken_on_mental_math FROM users WHERE id = ?", user_id
+        )
+
+        print(result)
+
+        return "", 200
+    except Exception as e:
+        print(f"Error processing timeTaken: {e}")
+        return "", 400
 
 @app.route("/mathgym/mentalmath")
 @login_required
@@ -1080,9 +1160,17 @@ def mockgenerator():
     flash("Mock Saved! New problems have been added to your profiles and submissions.", "success")
     return redirect("/mathgym/mockgenerator")
 
-
 @app.route('/problems')
 def problems():
+    silly=request.args.get("silly",default="false")
+    if silly=='true':
+        silly=True
+    else:
+        silly=False
+
+    keywords=request.args.get("keywords",default="")
+    original=keywords
+    
     page = request.args.get("page")
     if not page:
         page = "1"
@@ -1142,10 +1230,39 @@ def problems():
     organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
     
     # create query
-    query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
-    count_query = "SELECT COUNT(*) AS cnt FROM problems p"
-    modifier = " WHERE (draft=0"
     args = []
+    modifier = " WHERE (draft=0"
+    if not silly:
+        query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+        count_query = "SELECT COUNT(*) AS cnt FROM problems p"
+    else:
+        query = """WITH wrong AS (
+                SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
+                FROM submissions
+                GROUP BY user_id, problem_id)
+                SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id
+                LEFT JOIN wrong ON p.id=wrong.problem_id"""
+        count_query = """WITH wrong AS (
+                SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
+                FROM submissions
+                GROUP BY user_id, problem_id)
+                SELECT COUNT(*) AS cnt FROM problems p
+                LEFT JOIN wrong ON p.id=wrong.problem_id"""
+        args.append(session['user_id'])
+        modifier = " WHERE wrong.correct=0 AND wrong.user_id=? AND (draft=0"
+
+    if keywords!="":
+        original=keywords
+        keywords=keywords.split(" ")
+
+        keywords_list = [keyword.lower() for keyword in keywords]
+        placeholders='?'
+        problem_query = f"SELECT problem_id FROM problems WHERE keyword IN ({placeholders})"
+        cache = problem_db.execute(problem_query, [keywords[i] for i in range(len(keywords))])
+        problems = [j['problem_id'] for j in cache]
+
+        modifier += " AND p.id IN (?)"
+        args.append(problems)
 
     if category is not None:
         modifier += " AND category=?"
@@ -1198,6 +1315,12 @@ def problems():
         query += " DESC" if reverse else " ASC"
     else:
         query += " ORDER BY p.id ASC"
+    data = db.execute(query, *args)
+    selectable_problems=[]
+
+    for i in data:
+        selectable_problems.append(i['id'])
+
     query += " LIMIT 50 OFFSET ?"
     args.append(page)
     data = db.execute(query, *args)
@@ -1262,7 +1385,8 @@ def problems():
                            data=data, solved=solved, length=-(-length // 50),
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
                            total_problems=total_problems, submitted_problems=submitted_problems,
-                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags, top_5_problems=top_5_problems)
+                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags, top_5_problems=top_5_problems,
+                           selectable_problems=selectable_problems, default=original)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
