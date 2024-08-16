@@ -89,6 +89,52 @@ db.execute("""CREATE TABLE IF NOT EXISTS unfinished_problems (
     user_id TEXT NOT NULL,
     start_time TEXT NOT NULL)""")
 
+#whole text search database
+
+if not os.path.exists("problemdatabase.db"):
+    open("problemdatabase.db","w").close()
+
+problem_db=cs50.SQL("sqlite:///problemdatabase.db")
+
+problem_db.execute("""
+    CREATE TABLE problems(
+    problem_id TEXT NOT NULL,
+    keyword TEXT NOT NULL,
+    UNIQUE(problem_id,keyword)
+    )""")
+
+problem_db.execute("""
+    CREATE INDEX IF NOT EXISTS idx_problem_id ON problems(problem_id)""")
+
+problem_db.execute("""
+    CREATE INDEX IF NOT EXISTS idx_keyword ON problems(keyword)""")
+
+problems=db.execute("SELECT id FROM problems")
+
+for i in problems:
+    try:
+        with open("metadata/problems/"+i['id']+"/description.md") as file:
+            content=file.readlines()
+            file.close()
+    except:
+        print("problem markdown file missing:",i['id'])
+        print("please delete problemdatabase.db, restore the old version of database.db and rerun this program")
+        continue
+
+    words=[]
+    for j in content:
+        cache=j.split(' ')
+        for k in cache:
+            words.append(k.lower())
+
+    for j in words:
+        try:
+            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
+                                pid=i['id'],word=j)
+        except:
+            pass
+
+
 """answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))
 def convert(pid):
     # 98 fermat p05

@@ -24,7 +24,7 @@ from werkzeug.exceptions import HTTPException, InternalServerError, default_exce
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from helpers import *  # noqa
-from db import db
+from db import *
 from middlewares import ProxyFix
 import re
 from datetime import datetime, timedelta
@@ -768,6 +768,32 @@ def math_gym():
             orgs=org_ids))
     return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1], is_ongoing_contest=is_ongoing_contest)
 
+def get_problem_name(problem_id):
+    name=db.execute("SELECT name FROM problems WHERE id = :problem_id",problem_id=problem_id)
+
+    if name:
+        return name[0]['name']
+    else:
+        return None
+
+@app.route("/search_problems")
+def search_problems():
+    keywords=request.args.get("keywords",default="")
+    if keywords=="":
+        return render_template('search.html',problems=[], default=keywords)
+
+    original=keywords
+    keywords=keywords.split(" ")
+
+    keywords_list = [keyword.lower() for keyword in keywords]
+    placeholders='?'
+    query = f"SELECT problem_id FROM problems WHERE keyword IN ({placeholders})"
+    cache = problem_db.execute(query, [keywords[i] for i in range(len(keywords))])
+    problems = {j['problem_id'] for j in cache}
+
+
+    return render_template("search.html",problems=problems, default=original)
+
 @app.route("/mathgym/potdrankings")
 def potd_rankings():
     user_info = db.execute("SELECT user_id FROM problem_solved WHERE problem_id LIKE 'potd%' GROUP BY user_id ORDER BY COUNT(*) DESC")
@@ -810,14 +836,6 @@ def get_user_name(user_id):
 
     if name:
         return name[0]['username']
-    else:
-        return None
-
-def get_problem_name(problem_id):
-    name=db.execute("SELECT name FROM problems WHERE id = :problem_id",problem_id=problem_id)
-
-    if name:
-        return name[0]['name']
     else:
         return None
 
@@ -1152,7 +1170,10 @@ def mockgenerator():
 @app.route('/problems')
 def problems():
     silly=request.args.get("silly",default="false")
-    silly= silly=="true"
+    if silly=='true':
+        silly=True
+    else:
+        silly=False
     
     page = request.args.get("page")
     if not page:
