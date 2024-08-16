@@ -118,7 +118,7 @@ for i in problems:
             file.close()
     except:
         print("problem markdown file missing:",i['id'])
-        print("please delete problemdatabase.db, restore the old version of database.db and rerun this program")
+        print("please restore the markdown file, delete problemdatabase.db, revert to the old version of database.db and rerun this program")
         continue
 
     words=[]

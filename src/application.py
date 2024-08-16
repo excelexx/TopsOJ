@@ -776,24 +776,6 @@ def get_problem_name(problem_id):
     else:
         return None
 
-@app.route("/search_problems")
-def search_problems():
-    keywords=request.args.get("keywords",default="")
-    if keywords=="":
-        return render_template('search.html',problems=[], default=keywords)
-
-    original=keywords
-    keywords=keywords.split(" ")
-
-    keywords_list = [keyword.lower() for keyword in keywords]
-    placeholders='?'
-    query = f"SELECT problem_id FROM problems WHERE keyword IN ({placeholders})"
-    cache = problem_db.execute(query, [keywords[i] for i in range(len(keywords))])
-    problems = {j['problem_id'] for j in cache}
-
-
-    return render_template("search.html",problems=problems, default=original)
-
 @app.route("/mathgym/potdrankings")
 def potd_rankings():
     user_info = db.execute("SELECT user_id FROM problem_solved WHERE problem_id LIKE 'potd%' GROUP BY user_id ORDER BY COUNT(*) DESC")
@@ -1166,7 +1148,6 @@ def mockgenerator():
     flash("Mock Saved! New problems have been added to your profiles and submissions.", "success")
     return redirect("/mathgym/mockgenerator")
 
-
 @app.route('/problems')
 def problems():
     silly=request.args.get("silly",default="false")
@@ -1174,6 +1155,9 @@ def problems():
         silly=True
     else:
         silly=False
+
+    keywords=request.args.get("keywords",default="")
+    original=keywords
     
     page = request.args.get("page")
     if not page:
@@ -1254,6 +1238,19 @@ def problems():
                 LEFT JOIN wrong ON p.id=wrong.problem_id"""
         args.append(session['user_id'])
         modifier = " WHERE wrong.correct=0 AND wrong.user_id=? AND (draft=0"
+
+    if keywords!="":
+        original=keywords
+        keywords=keywords.split(" ")
+
+        keywords_list = [keyword.lower() for keyword in keywords]
+        placeholders='?'
+        problem_query = f"SELECT problem_id FROM problems WHERE keyword IN ({placeholders})"
+        cache = problem_db.execute(problem_query, [keywords[i] for i in range(len(keywords))])
+        problems = [j['problem_id'] for j in cache]
+
+        modifier += " AND p.id IN (?)"
+        args.append(problems)
 
     if category is not None:
         modifier += " AND category=?"
@@ -1377,7 +1374,7 @@ def problems():
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
                            total_problems=total_problems, submitted_problems=submitted_problems,
                            submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags, top_5_problems=top_5_problems,
-                           selectable_problems=selectable_problems)
+                           selectable_problems=selectable_problems, default=original)
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
