@@ -54,6 +54,7 @@
                             <li class="nav-li">
                                 <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
                                 <div id="help-dropdown" class="dropdown-content">
+                                    <a class="nav-link" href="/about">About</a>
                                     <a class="nav-link" href="/team">Our Team</a>
                                     <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
                                     <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
@@ -241,42 +242,55 @@
         var usernames = document.querySelectorAll('.username');
         usernames.forEach(function(username) {
             rating = username.dataset.rating;
-            if (rating != "None" && rating != null) {
+            admin = username.dataset.admin;
+            if (admin == "1") {
+                html = username.innerHTML;
+                username.innerHTML = "<b><b>" + html + "</b></b>";
+                let anchor = username.querySelector('a');
+                anchor.innerText = "[ADM] " + anchor.innerText;
+                anchor.style.cssText = `
+                background: #f12711;
+                background: -webkit-linear-gradient(to right, #f5af19, #f12711);
+                background: linear-gradient(to right, #f5af19, #f12711);
+                -webkit-background-clip: text;
+                color: transparent;`;
+                anchor.title = "Admin";
+            } else if (rating != "None" && rating != null) {
                 rating = parseInt(rating);
                 html = username.innerHTML;
                 username.innerHTML = "<b><b>" + html + "</b></b>";
                 let anchor = username.querySelector('a'), css = "", title="";
                 if (rating <= 1000) {
                     css += "color: #CD7F32!important";
-                    anchor.innerText = "[BRZ] " + anchor.innerText;
+                    if (username.dataset.pre != "0") anchor.innerText = "[BRZ] " + anchor.innerText;
                     title = "Bronze Rank"
                 } else if (rating <= 1200) {
                     css += "color: #D6BD38!important";
-                    anchor.innerText = "[GLD] " + anchor.innerText;
+                    if (username.dataset.pre != "0") anchor.innerText = "[GLD] " + anchor.innerText;
                     title = "Gold Rank"
                 } else if (rating <= 1400) {
                     css += "color: #19BE67!important";
-                    anchor.innerText = "[EMR] " + anchor.innerText;
+                    if (username.dataset.pre != "0") anchor.innerText = "[EMR] " + anchor.innerText;
                     title = "Emerald Rank"
                 } else if (rating <= 1600) {
                     css += "color: #07B4B4!important";
-                    anchor.innerText = "[DIA] " + anchor.innerText;
+                    if (username.dataset.pre != "0") anchor.innerText = "[DIA] " + anchor.innerText;
                     title = "Diamond Rank"
                 } else if (rating <= 1800) {
                     css += "color: #2576F5!important;";
-                    anchor.innerText = "[SAP] " + anchor.innerText;
+                    if (username.dataset.pre != "0") anchor.innerText = "[SAP] " + anchor.innerText;
                     title = "Sapphire Rank"
                 } else if (rating <= 2200) {
                     css += "color: #DB5BFF!important;";
-                    anchor.innerText = "[CRY] " + anchor.innerText;
+                    if (username.dataset.pre != "0") anchor.innerText = "[CRY] " + anchor.innerText;
                     title = "Crystal Rank"
                 } else if (rating <= 2600) {
                     css += "color: #8B3DD9!important;";
-                    anchor.innerText = "[AMY] " + anchor.innerText;
+                    if (username.dataset.pre != "0") anchor.innerText = "[AMY] " + anchor.innerText;
                     title = "Amethyst Rank"
                 } else {
                     css += "color: black!important; text-shadow: -1px -1px 0 #ff0000, 1px -1px 0 #ff0000, -1px 1px 0 #ff0000, 1px 1px 0 #ff0000!important";
-                    anchor.innerText = "[OBS] " + anchor.innerText;
+                    if (username.dataset.pre != "0") anchor.innerText = "[OBS] " + anchor.innerText;
                     title = "Obsidian Rank"
                 }
                 anchor.style.cssText = css;

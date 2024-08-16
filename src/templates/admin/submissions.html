@@ -24,7 +24,7 @@
                 <tr>
                     <td>{{ row["id"] }}</td>
                     <td class="dt">{{ row["date"] }}</td>
-                    <td class="username" data-rating="{{ row["rating"] }}"><a href="/users/{{ row["username"] }}/profile">{{ row["username"] }}</a></td>
+                    <td class="username" data-rating="{{ row["rating"] }}" data-admin="{{ row["admin"] }}"><a href="/users/{{ row["username"] }}/profile">{{ row["username"] }}</a></td>
                     {% if row["contest_id"] %}
                         <td><a href="/contest/{{ row["contest_id"] }}-{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
                     {% else %}
