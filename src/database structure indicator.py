@@ -45,4 +45,6 @@ def prnt():
 
 if __name__ == "__main__":
     main()
+
+    print(db.execute("SELECT id FROM users WHERE username=:username",username="Jerrychenjikai"))
     #prnt()

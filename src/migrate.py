@@ -22,6 +22,10 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
+#add missing column
+db.execute("ALTER TABLE contests ADD COLUMN style TEXT NOT NULL DEFAULT :default",default="standard")
+
+
 #mental math time taken
 import sqlite3
 

@@ -638,6 +638,7 @@ def reset_password_user(token):
 def contests():
     past = db.execute(
         "SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC")
+    print(past[0]['style'])
     current = db.execute(
         ("SELECT * FROM contests WHERE end > datetime('now') AND "
          "start <= datetime('now') ORDER BY end DESC"))
