@@ -166,7 +166,7 @@ def index():
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
-    points_all_time = db.execute("SELECT username, total_points FROM users ORDER BY total_points DESC LIMIT 3")
+    points_all_time = db.execute("SELECT username, rating, admin, total_points FROM users ORDER BY total_points DESC LIMIT 3")
     points_last_week = db.execute("""SELECT u.username, u.rating, SUM(p.point_value) AS total_points
                          FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
@@ -214,6 +214,11 @@ def terms():
 @app.route("/docs")
 def docs():
     return redirect(app.config['DOCS_URL'])
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
 
 
 @app.route("/assets/<path:filename>")
@@ -811,15 +816,10 @@ def potd_rankings():
 
         result_dict = {
             'username': result['username'],
-            'rank': 0,  # You might want to calculate the rank based on your logic
-            'potd_points': one_pointers + 2 * two_pointers,
-            'most_recent_sub': result['closest']
-        }
-        result_dict = {
-            'username': result['username'],
             'potd_points': one_pointers + 2*two_pointers,
             'most_recent_sub': result['closest'],
-            'rating': db.execute("SELECT rating FROM users WHERE id=:uid", uid=user_id)[0]['rating']
+            'rating': db.execute("SELECT rating FROM users WHERE id=:uid", uid=user_id)[0]['rating'],
+            'admin': db.execute("SELECT admin FROM users WHERE id=:uid", uid=user_id)[0]['admin']
         }
         result_list.append(result_dict)
     result_list.sort(key=lambda x: x['most_recent_sub'])
@@ -1633,7 +1633,7 @@ def rankings():
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
 
-    points_last_week = db.execute("""SELECT u.username, u.rating, SUM(p.point_value) AS total_points
+    points_last_week = db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
                          FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
@@ -1801,7 +1801,7 @@ def user_submissions():
                              "LEFT JOIN users ON user_id=users.id") + modifier, *args))
 
     args.append(page)
-    submissions = db.execute(("SELECT submissions.*, users.username, users.rating FROM submissions "
+    submissions = db.execute(("SELECT submissions.*, users.username, users.rating, users.admin FROM submissions "
                               f"LEFT JOIN users ON user_id=users.id {modifier}"
                               " LIMIT 50 OFFSET ?"), *args)
 

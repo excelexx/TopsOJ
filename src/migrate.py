@@ -178,6 +178,24 @@ for root, dirs, files in os.walk(directory):
             file_path = os.path.join(root, file)
             os.remove(file_path)"""
 
+db.execute("BEGIN")
+
+# RAN REMOTELY
+db.execute("ALTER TABLE users ADD COLUMN 'admin' boolean NOT NULL DEFAULT(0)")
+db.execute("UPDATE users SET admin = 1 WHERE id IN (SELECT user_id FROM user_perms WHERE perm_id IN (0, 1));")
+
+"""tag_ids = {
+    "Algebra" : 1,
+    "Geometry" : 3,
+    "Number theory" : 6,
+    "Counting and probability" : 9,
+    "Trigonometry" : 18,
+}
+tag_data = json.load(open("amc12_tags.json"))
+for row in tag_data:
+    db.execute(("INSERT INTO problem_tags (tag_id, problem_id) VALUES (:tid, :pid)"), tid=tag_ids[row["category"]], pid=row["id"])"""
+
+
 """ Enhance attribution
 for year in tqdm(range(1997, 2024), desc="Adding Fermat Problems"):
     for file in os.listdir(f"static/fermat/{year}"):
