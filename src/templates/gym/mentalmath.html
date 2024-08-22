@@ -38,6 +38,7 @@
     <label for="numDrills">Number of Operations</label>
 </div>
 <a onclick="generateDrills();" class="btn btn-primary btn-lg my-2">Generate Drills</button>
+<a {% if ranked %} onclick= "generateDrills(True);"{% endif %} class="btn btn-primary btn-lg my-2">play ranked game {% if not ranked %} in {{mins}} minutes {% endif %} </button>
 <a href="/mathgym" class="btn btn-secondary btn-lg m-2">Back to Math Gym</a>
 <a href="/mathgym/mentalmathrankings" class="btn btn-secondary btn-lg m-2">Rankings</a>
 
@@ -114,11 +115,19 @@
         }
 
         // Driver function
-        function generateDrills() {
-            num = parseInt(document.querySelector("#numDrills").value);
-            numOps = parseInt(document.querySelector("#numOps").value);
-            maxNum = parseInt(document.querySelector("#maxNum").value);
-            minNum = parseInt(document.querySelector("#minNum").value);
+        function generateDrills(send_time) {
+            if(!send_time){
+                num = parseInt(document.querySelector("#numDrills").value);
+                numOps = parseInt(document.querySelector("#numOps").value);
+                maxNum = parseInt(document.querySelector("#maxNum").value);
+                minNum = parseInt(document.querySelector("#minNum").value);
+            }
+            else{
+                num = 10;
+                numOps = 2;
+                maxNum = 100;
+                minNum = 1;
+            }
             if (isNaN(num) || isNaN(numOps) || isNaN(maxNum) || isNaN(minNum)) {
                 alert("You must enter values for all fields, or you did not enter valid numbers.");
                 return;
@@ -181,7 +190,7 @@
             submit_btn.style.padding = "10px";
 
             submit_btn.onclick = function () {
-                submitAnswers();
+                submitAnswers(send_time);
             };
 
             var drillDiv = document.querySelector("#mentalmath");
@@ -279,7 +288,7 @@
             });
         }
 
-        function submitAnswers() {
+        function submitAnswers(send_time) {
             console.log("submitting answers")
             if (!generated) {
                 alert("Must generate drills first!");
@@ -344,11 +353,10 @@
             });
 
             // Send timeTaken to the server
-            console.log("before sending");
-            console.log(numOps);
-            sendTimeToServer(timeTaken/num/numOps);
-            console.log(timeTaken/num/numOps);
-            console.log("after sending");
+            if(send_time){
+                console.log(1);
+                sendTimeToServer(timeTaken);
+            }
 
         }
 

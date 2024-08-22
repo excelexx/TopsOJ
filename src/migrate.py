@@ -26,73 +26,15 @@ db.execute("BEGIN")
 db.execute("ALTER TABLE contests ADD COLUMN style TEXT NOT NULL DEFAULT :default",default="standard")
 
 
-#mental math time taken
-import sqlite3
-
-def add_column_with_default(db_path, table_name, new_column_name, default_value):
-    conn = sqlite3.connect(db_path)
-    cursor = conn.cursor()
-    
-    existing_columns = get_table_columns(cursor, table_name)
-    
-    new_column_def = f"{new_column_name} INTEGER DEFAULT {default_value}"
-    
-    create_table_sql = f"""
-    CREATE TABLE {table_name}_new (
-        {', '.join(existing_columns)},
-        {new_column_def}
-    );
-    """
-    cursor.execute(create_table_sql)
-    
-    columns_names = ', '.join([col.split(' ')[0] for col in existing_columns])
-    insert_sql = f"""
-    INSERT INTO {table_name}_new ({columns_names})
-    SELECT {columns_names}
-    FROM {table_name};
-    """
-    cursor.execute(insert_sql)
-    
-    cursor.execute(f"DROP TABLE {table_name};")
-    
-    cursor.execute(f"ALTER TABLE {table_name}_new RENAME TO {table_name};")
-    
-    conn.commit()
-    conn.close()
-
-def get_table_columns(cursor, table_name):
-    """Get column names and types of the table."""
-    cursor.execute(f"PRAGMA table_info({table_name});")
-    columns = cursor.fetchall()
-    return [f"{column[1]} {column[2]}" for column in columns]
-
-add_column_with_default('database.db', 'users', 'time_taken_on_mental_math', 10000)
-
 #problem time taken
-def change():
-    ans=db.execute("SELECT problem_id,user_id FROM problem_solved")
-    db.execute("ALTER TABLE problem_solved ADD COLUMN time_taken INTEGER")
-
-    for i in ans:
-        i['time_taken']=-1
-
-    for i in ans:
-        db.execute("""UPDATE problem_solved
-                   SET time_taken=:time_taken
-                   WHERE problem_id=:problem_id AND user_id=:user_id
-                   """,
-                   time_taken=i['time_taken'],
-                   problem_id=i['problem_id'],
-                   user_id=i['user_id'])
-
-change()
+db.execute("ALTER TABLE problem_solved ADD COLUMN time_taken INTEGER DEFAULT -1")
 
 #unsolved problems start time
 
 db.execute("""CREATE TABLE IF NOT EXISTS unfinished_problems (
-    problem_id TEXT NOT NULL,
-    user_id TEXT NOT NULL,
-    start_time TEXT NOT NULL)""")
+    problem_id varchar(64),
+    user_id INTEGER,
+    start_time DATETIME)""")
 
 #whole text search database
 
@@ -103,7 +45,7 @@ problem_db=cs50.SQL("sqlite:///problemdatabase.db")
 
 problem_db.execute("""
     CREATE TABLE problems(
-    problem_id TEXT NOT NULL,
+    problem_id VARCHAR(64),
     keyword TEXT NOT NULL,
     UNIQUE(problem_id,keyword)
     )""")
@@ -177,8 +119,6 @@ for root, dirs, files in os.walk(directory):
         if "amc12" not in file:
             file_path = os.path.join(root, file)
             os.remove(file_path)"""
-
-db.execute("BEGIN")
 
 # RAN REMOTELY
 db.execute("ALTER TABLE users ADD COLUMN 'admin' boolean NOT NULL DEFAULT(0)")

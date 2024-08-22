@@ -166,7 +166,7 @@ def index():
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
-    points_all_time = db.execute("SELECT username, rating, admin, total_points FROM users ORDER BY total_points DESC LIMIT 3")
+    points_all_time = db.execute("SELECT username, rating, total_points FROM users ORDER BY total_points DESC LIMIT 3")
     points_last_week = db.execute("""SELECT u.username, u.rating, SUM(p.point_value) AS total_points
                          FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
@@ -852,18 +852,14 @@ def problem_rankings(problem_id):
 
 @app.route("/mathgym/mentalmathrankings")
 def mental_math_rankings():
-    user_info = db.execute("SELECT username,id,time_taken_on_mental_math FROM users ORDER BY time_taken_on_mental_math ASC")
-    result_list = []
-    for user_dict in user_info:
-        user_id = user_dict['id']
-
-        result_dict = {
-            'username': user_dict['username'],
-            'potd_points': user_dict['time_taken_on_mental_math']/1000
-        }
-        result_list.append(result_dict)
-    result_list.sort(key=lambda x: x['potd_points'], reverse=False)
-    return render_template("gym/mentalmath_rankings.html", rank_data=result_list)
+    rank_data = db.execute("""
+        SELECT gl.user_id, gl.score, u.username, u.rating
+        FROM game_leaderboard AS gl
+        JOIN users AS u ON gl.user_id = u.id
+        WHERE gl.game_type = 'mentalmath'
+        ORDER BY gl.score ASC
+    """)
+    return render_template("gym/mentalmath_rankings.html", rank_data=rank_data)
 
 @app.route("/submit-time",methods=['POST'])
 @login_required
@@ -878,21 +874,23 @@ def submit_time():
             raise ValueError("Invalid timeTaken value")
 
         # Update the user's time_taken_on_mental_math value
-        user_id = session.get("user_id")  # Assuming current_user.id gives the user's ID
-        time_taken=int((time_taken+db.execute(
-            "SELECT time_taken_on_mental_math FROM users WHERE id = ?", user_id
-        )[0]['time_taken_on_mental_math']*2)/3)
+        user_id = session.get("user_id")
+
+        current_time=db.execute("SELECT * FROM game_leaderboard WHERE id=? AND game_type='mentalmath'",user_id)
+        if len(current_time)==0:
+            db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'mentalmath')", session["user_id"])
+            db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", session["user_id"], time_taken) 
         
-        db.execute(
-            "UPDATE users SET time_taken_on_mental_math = ? WHERE id = ?",
-            time_taken, user_id
-        )
-
-        result = db.execute(
-            "SELECT time_taken_on_mental_math FROM users WHERE id = ?", user_id
-        )
-
-        print(result)
+        time_taken=int((time_taken+current_time['score']*2)/3)
+        
+        if datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=3):
+            db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
+            user_lb_info = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
+            if user_lb_info:
+                if score < user_lb_info[0]['score']:
+                    db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'", score=score, uid=session["user_id"])
+            else:
+                db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", session["user_id"], score)
 
         return "", 200
     except Exception as e:
@@ -902,7 +900,11 @@ def submit_time():
 @app.route("/mathgym/mentalmath")
 @login_required
 def mental_math():
-    return render_template("gym/mentalmath.html")
+    play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
+    if datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=4):
+        return render_template("gym/mentalmath.html",ranked=True)
+    else:
+        return render_template("gym/mentalmath.html",ranked=False, mins=int(4*60-(datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"))).total_seconds()/60))
 
 @app.route("/mathgym/triangulate", methods=["GET", "POST"])
 def triangulate():

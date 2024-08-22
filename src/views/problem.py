@@ -48,7 +48,7 @@ def problem(problem_id):
     solved=db.execute("SELECT * FROM problem_solved WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
     if len(solved)==0:
         #if it has not already solved the problem, check if it has seen the problem before
-        now=datetime.now().isoformat()
+        now=datetime.now()
         solving=db.execute("SELECT * FROM unfinished_problems WHERE problem_id = :problem_id AND user_id = :user_id",problem_id=problem_id,user_id=session['user_id'])
         if len(solving)==0:
             #record the time the user first saw the problem
@@ -161,16 +161,19 @@ def problem(problem_id):
 
         #calculate time taken
         solved=db.execute("SELECT * FROM unfinished_problems WHERE user_id=:user_id AND problem_id=:problem_id",user_id=session['user_id'],problem_id=problem_id)
-        start_time=solved[0]['start_time']
-        start_time=datetime.fromisoformat(start_time)
+        if len(solved)!=0:
+            start_time=solved[0]['start_time']
 
-        delta=datetime.now()-start_time
-        delta=delta.total_seconds()
+            delta=datetime.now()-datetime.strptime(start_time,"%Y-%m-%d %H:%M:%S")
+            delta=delta.total_seconds()
+        else:
+            delta=-1
 
         db.execute("INSERT INTO problem_solved(user_id, problem_id, time_taken) VALUES(:uid, :pid, :time_taken)",
                    uid=session["user_id"], pid=problem_id, time_taken=delta)
 
-        db.execute("DELETE FROM unfinished_problems WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
+        if len(solved)!=0:
+            db.execute("DELETE FROM unfinished_problems WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
 
         # Update total points and problems solved
         db.execute(("UPDATE users SET total_points=total_points+:pv, "
