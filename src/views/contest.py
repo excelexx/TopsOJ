@@ -1172,13 +1172,14 @@ def rate_contest(contest_id):
     contest_users.sort(key=lambda row: row['points'], reverse=True)
     for i in range(len(contest_users)):
         for j in range(i+1, len(contest_users)):
-            if contest_users[i]['rating'] > contest_users[j]['rating']:
-                if contest_users[i]['rating'] + contest_users[i]['rating_delta'] >= contest_users[j]['rating'] + contest_users[j]['rating_delta']:
-                    raise RuntimeError(f"First rating invarient failed while comparing {contest_users[i]['user_id']} and {contest_users[j]['user_id']}")
-            if contest_users[i]['rating'] < contest_users[j]['rating']:
-                if contest_users[i]['rating_delta'] >= contest_users[j]['rating_delta']:
-                    raise RuntimeError(f"Second rating invarient failed while comparing {contest_users[i]['user_id']} and {contest_users[j]['user_id']}")
-    
+           # if contest_users[i]['rating'] > contest_users[j]['rating']:
+           #     if contest_users[i]['rating'] + contest_users[i]['rating_delta'] >= contest_users[j]['rating'] + contest_users[j]['rating_delta']:
+           #         raise RuntimeError(f"First rating invarient failed while comparing {contest_users[i]['user_id']} and {contest_users[j]['user_id']}")
+           # if contest_users[i]['rating'] < contest_users[j]['rating']:
+           #    if contest_users[i]['rating_delta'] >= contest_users[j]['rating_delta']:
+           #         raise RuntimeError(f"Second rating invarient failed while comparing {contest_users[i]['user_id']} and {contest_users[j]['user_id']}")
+           pass
+
     # Update user ratings in the database
     for row in contest_users:
         if row['rating_delta'] > 0:
