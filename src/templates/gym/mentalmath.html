@@ -6,6 +6,9 @@
 {% block main %}
 <h1>Mental Math Practice</h1>
 <div id="score" style="display: none;"></div>
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+</form>
 <h2 id="elapsed-time" class="badge bg-primary hidden" style="font-size: 25px;"></h2>
 <div id="mentalmath"><table id="drills" class="table table-bordered table-hover"></table></div>
 <button onclick="clearDrills();" class="badge bg-primary rounded-pill growable" id="clear-drills" style="display: none; padding: 10px; font-size: 20px;">Clear Drills</button>
@@ -36,6 +39,7 @@
 </div>
 <a onclick="generateDrills();" class="btn btn-primary btn-lg my-2">Generate Drills</button>
 <a href="/mathgym" class="btn btn-secondary btn-lg m-2">Back to Math Gym</a>
+<a href="/mathgym/mentalmathrankings" class="btn btn-secondary btn-lg m-2">Rankings</a>
 
     <!-- Your custom scripts -->
     <script>
@@ -248,7 +252,35 @@
             ];
         }
 
+        function getCSRFToken() {
+            return document.querySelector('input[name="csrf_token"]').value;
+        }
+
+        function sendTimeToServer(timeTaken) {
+            fetch('/submit-time', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCSRFToken()
+                },
+                body: JSON.stringify({ timeTaken: timeTaken })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Success:', data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+
         function submitAnswers() {
+            console.log("submitting answers")
             if (!generated) {
                 alert("Must generate drills first!");
                 return;
@@ -284,6 +316,7 @@
                     // User did not answer or invalid input
                     answerLabel.style.backgroundColor = "#ffb582";
                     addSymbol(questionRow, "blank");
+                    timeTaken+=1000;
                     blank++;
                 } else {
                     if (userAnswer === correctAnswer) {
@@ -295,6 +328,7 @@
                         // Wrong answer
                         answerLabel.style.backgroundColor = "#e8617b";
                         addSymbol(questionRow, "wrong");
+                        timeTaken+=1000;
                         wrong++;
                     }
                 }
@@ -308,6 +342,13 @@
                 top: 0,
                 behavior: 'smooth'
             });
+
+            // Send timeTaken to the server
+            console.log("before sending");
+            console.log(numOps);
+            sendTimeToServer(timeTaken/num/numOps);
+            console.log(timeTaken/num/numOps);
+            console.log("after sending");
 
         }
 

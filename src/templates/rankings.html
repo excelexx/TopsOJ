@@ -42,7 +42,7 @@
                                     data-toggle="tooltip">
                                 {% endif %}
                             </td>
-                            <td class="username{% if leaderboard_points[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_points[i]["rating"] }}"><a href="/users/{{ leaderboard_points[i]["username"] }}/profile">{{ leaderboard_points[i]["username"] }}</a></td>
+                            <td class="username{% if leaderboard_points[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_points[i]["rating"] }}" data-admin="{{ leaderboard_points[i]["admin"] }}"><a href="/users/{{ leaderboard_points[i]["username"] }}/profile">{{ leaderboard_points[i]["username"] }}</a></td>
                             <td {% if leaderboard_points[i]["username"] == client_username %}class="client-username"{% endif %}><b>{{ leaderboard_points[i]["total_points"] }}</b></td>
                         </tr>
                     {% endif %}
@@ -74,7 +74,7 @@
                                     data-toggle="tooltip">
                                 {% endif %}
                             </td>
-                            <td class="username{% if leaderboard_rating[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_rating[i]["rating"] }}"><a href="/users/{{ leaderboard_rating[i]["username"] }}/profile">{{ leaderboard_rating[i]["username"] }}</a></td>
+                            <td class="username{% if leaderboard_rating[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_rating[i]["rating"] }}" data-admin="{{ leaderboard_rating[i]["admin"] }}"><a href="/users/{{ leaderboard_rating[i]["username"] }}/profile">{{ leaderboard_rating[i]["username"] }}</a></td>
                             <td {% if leaderboard_rating[i]["username"] == client_username %}class="client-username"{% endif %}><b>{% if leaderboard_rating[i]["rating"] %}{{ leaderboard_rating[i]["rating"] }}{% else %}Unrated{% endif %}</b></td>
                         </tr>
                     {% endif %}
@@ -97,7 +97,7 @@
                     {% for i in range(points_last_week | length) %}
                         <tr>
                             <td>{{ i + 1 }}</td>
-                            <td class="username" data-rating="{{ points_last_week[i]["rating"] }}"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
+                            <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
                             <td>{{ points_last_week[i]["total_points"] }}</td>
                         </tr>
                     {% endfor %}

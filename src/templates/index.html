@@ -71,7 +71,7 @@
                     {% for i in range(points_all_time | length) %}
                         <tr>
                             <td>{{ i + 1 }}</td>
-                            <td class="username"><a href="/users/{{ points_all_time[i]["username"] }}/profile">{{ points_all_time[i]["username"] }}</a></td>
+                            <td class="username" data-rating="{{ points_all_time[i]["rating"] }}" data-admin="{{ points_all_time[i]["admin"] }}"><a href="/users/{{ points_all_time[i]["username"] }}/profile">{{ points_all_time[i]["username"] }}</a></td>
                             <td>{{ points_all_time[i]["total_points"] }}</td>
                         </tr>
                     {% endfor %}
@@ -92,18 +92,13 @@
                     {% for i in range(points_last_week | length) %}
                         <tr>
                             <td>{{ i + 1 }}</td>
-                            <td class="username"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
+                            <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
                             <td>{{ points_last_week[i]["total_points"] }}</td>
                         </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
-        <!--<div class="card sticky" style="top: 600px; margin-top: 10px;">
-            <h3>Contests</h3>
-            <hr>
-            <h4>Past Contests</h4>
-        </div>-->
     </div>
 </div>
 <div id="pagination" data-pages="{{ length }}"></div>

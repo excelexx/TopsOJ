@@ -58,7 +58,7 @@ def admin_submissions():
                         "user_id=users.id") + modifier, *args)[0]["cnt"]
 
     args.append(page)
-    submissions = db.execute(("SELECT submissions.*, users.username, users.rating FROM submissions "
+    submissions = db.execute(("SELECT submissions.*, users.username, users.rating, users.admin FROM submissions "
                               f"LEFT JOIN users ON user_id=users.id {modifier}"
                               " LIMIT 50 OFFSET ?"), *args)
 
