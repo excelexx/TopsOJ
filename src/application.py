@@ -877,11 +877,14 @@ def submit_time():
         user_id = session.get("user_id")
 
         current_time=db.execute("SELECT * FROM game_leaderboard WHERE user_id=? AND game_type='mentalmath'",user_id)
-        if len(current_time)!=0:
-            score=int((time_taken+current_time['score']*2)/3)
         
+        if len(current_time)!=0:
+            score=int((time_taken+current_time[0]['score']*2)/3)
+        
+        play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
         if datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=3):
             db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
+            
             if len(current_time)!=0:
                 if score < current_time[0]['score']:
                     db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'", score=score, uid=session["user_id"])
