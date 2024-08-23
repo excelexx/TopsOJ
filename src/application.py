@@ -876,20 +876,17 @@ def submit_time():
         # Update the user's time_taken_on_mental_math value
         user_id = session.get("user_id")
 
-        current_time=db.execute("SELECT * FROM game_leaderboard WHERE id=? AND game_type='mentalmath'",user_id)
-        if len(current_time)==0:
-            db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'mentalmath')", session["user_id"])
-            db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", session["user_id"], time_taken) 
-        
-        time_taken=int((time_taken+current_time['score']*2)/3)
+        current_time=db.execute("SELECT * FROM game_leaderboard WHERE user_id=? AND game_type='mentalmath'",user_id)
+        if len(current_time)!=0:
+            score=int((time_taken+current_time['score']*2)/3)
         
         if datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=3):
             db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
-            user_lb_info = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
-            if user_lb_info:
-                if score < user_lb_info[0]['score']:
+            if len(current_time)!=0:
+                if score < current_time[0]['score']:
                     db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'", score=score, uid=session["user_id"])
             else:
+                db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'mentalmath')", session["user_id"])
                 db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", session["user_id"], score)
 
         return "", 200

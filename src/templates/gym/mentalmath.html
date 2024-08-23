@@ -38,7 +38,8 @@
     <label for="numDrills">Number of Operations</label>
 </div>
 <a onclick="generateDrills();" class="btn btn-primary btn-lg my-2">Generate Drills</button>
-<a {% if ranked %} onclick= "generateDrills(True);"{% endif %} class="btn btn-primary btn-lg my-2">play ranked game {% if not ranked %} in {{mins}} minutes {% endif %} </button>
+{% if ranked %}<a onclick= "generateDrills(true);" class="btn btn-primary btn-lg my-2">play ranked game </button>{% endif %}
+<a>{% if not ranked %}play ranked game in {{mins}} minutes {% endif %}</a>
 <a href="/mathgym" class="btn btn-secondary btn-lg m-2">Back to Math Gym</a>
 <a href="/mathgym/mentalmathrankings" class="btn btn-secondary btn-lg m-2">Rankings</a>
 
@@ -115,7 +116,8 @@
         }
 
         // Driver function
-        function generateDrills(send_time) {
+        function generateDrills(send_time=false) {
+            console.log(111111);
             if(!send_time){
                 num = parseInt(document.querySelector("#numDrills").value);
                 numOps = parseInt(document.querySelector("#numOps").value);
