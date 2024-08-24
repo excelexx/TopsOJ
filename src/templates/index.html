@@ -71,7 +71,7 @@
                     {% for i in range(points_all_time | length) %}
                         <tr>
                             <td>{{ i + 1 }}</td>
-                            <td class="username" data-rating="{{ points_all_time[i]["rating"] }}" data-admin="{{ points_all_time[i]["admin"] }}"><a href="/users/{{ points_all_time[i]["username"] }}/profile">{{ points_all_time[i]["username"] }}</a></td>
+                            <td class="username" data-rating="{{ points_all_time[i]["rating"] }}"><a href="/users/{{ points_all_time[i]["username"] }}/profile">{{ points_all_time[i]["username"] }}</a></td>
                             <td>{{ points_all_time[i]["total_points"] }}</td>
                         </tr>
                     {% endfor %}

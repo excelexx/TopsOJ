@@ -24,9 +24,9 @@
             {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                 <li><div class="dropdown-divider" style="margin-bottom: 10px;"><div></li>
                 <li><a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:-11] }}">Submissions [ADMIN]</a></li>
-                <li><a class="dropdown-item" href="{{ request.path }}/addproblem">Add Problem</a></li>
-                <li><a class="dropdown-item" href="{{ request.path }}/drafts">View Draft Problems</a></li>
-                <li><a class="dropdown-item" href="{{ request.path }}/notify">Notify Participants</a></li>
+                <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/addproblem">Add Problem</a></li>
+                <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/drafts">View Draft Problems</a></li>
+                <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/notify">Notify Participants</a></li>
             {% endif %}
         </ul>
     </div>

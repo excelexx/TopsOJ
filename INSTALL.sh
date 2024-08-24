@@ -144,6 +144,7 @@ CREATE TABLE 'problems' (
 CREATE TABLE 'problem_solved' (
     'user_id' integer NOT NULL,
     'problem_id' varchar(64) NOT NULL,
+    'time_taken" integer DEFAULT(-1),
     UNIQUE(problem_id, user_id) ON CONFLICT ABORT
 );
 CREATE TABLE 'contests' 
@@ -240,10 +241,21 @@ CREATE TABLE 'courses' (
     'name' varchar(256) NOT NULL,
     'date_created' datetime NOT NULL,
     'public' boolean NOT NULL
-)
+);
+CREATE TABLE 'unfinished_problems' (
+    'problem_id' varchar(64) NOT NULL,
+    'user_id' integer NOT NULL,
+    'start_time' datetime NOT NULL
+);
 INSERT INTO 'users' VALUES(1, 'admin', 'pbkdf2:sha256:150000\$XoLKRd3I\$2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', datetime('now'), 0, 1, 0, NULL, 0, 0, 0);
 INSERT INTO 'user_perms' VALUES(1, 0); -- helpers.py: SUPERADMIN
 EOF
+sqlite3 problemdatabase.db << EOF
+CREATE TABLE 'problems'(
+    'problem_id' varchar(64) NOT NULL,
+    'keyword' TEXT NOT NULL,
+    UNIQUE (problem_id,keyword) ON CONFLICT IGNORE
+);
 mkdir -p "$DATA_DIR/logs" "$DATA_DIR/dl" "$DATA_DIR/backups" "$DATA_DIR/metadata/contests"
 mkdir -p "$DATA_DIR/metadata/problems" "$DATA_DIR/metadata/announcements"
 echo "Finishing setup..."

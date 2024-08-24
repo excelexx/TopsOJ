@@ -162,13 +162,16 @@ def problem(problem_id):
         # start_time=solved[0]['start_time']
         # start_time=datetime.fromisoformat(start_time)
 
-        # delta=datetime.now()-start_time
-        # delta=delta.total_seconds()
+            # delta=datetime.now()-datetime.strptime(start_time,"%Y-%m-%d %H:%M:%S")
+            # delta=delta.total_seconds()
+        else:
+            delta=-1
 
         db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
                    uid=session["user_id"], pid=problem_id)
 
-        # db.execute("DELETE FROM unfinished_problems WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
+        if len(solved)!=0:
+            # db.execute("DELETE FROM unfinished_problems WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
 
         # Update total points and problems solved
         db.execute(("UPDATE users SET total_points=total_points+:pv, "
