@@ -76,7 +76,36 @@
             return;
         } 
         const safeHTML = DOMPurify.sanitize(b["data"]["profile_html"]);
-        document.querySelector("#user-written").innerHTML = safeHTML;
+
+        const converter = new showdown.Converter();
+
+        const HTMLContent = converter.makeHtml(safeHTML);
+
+
+
+        const host = document.getElementById('user-written');
+        const shadowRoot = host.attachShadow({ mode: 'open' });
+
+        const style = document.createElement('style');
+        style.textContent = `
+        p {
+            color: black;
+            font-size: 16px;
+        }
+        h1 {
+            color: blue;
+            font-size: 24px;
+        }
+        strong {
+            font-weight: bold;
+            color: red;
+        }
+        `;
+
+        const container = document.createElement('div');
+        container.innerHTML = HTMLContent;
+        shadowRoot.append(style, container);
+        console.log(HTMLContent);
         renderLatex();
     });
 </script>
