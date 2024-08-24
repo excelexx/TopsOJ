@@ -31,9 +31,10 @@
                 <tr>
                     <td class="userid">{{ row["id"] }}</td>
                     <td class="username
-                               {{ 'user-ban' if row['banned'] }}" data-rating="{{ row['rating'] }}">
+                               {{ 'user-ban' if row['banned'] }}" data-rating="{{ row['rating'] }}"
+                                data-admin="{{ row['admin'] }}">
                         <a href="/users/{{ row['username'] }}/profile"
-                               class="c{{ 'user-ban' if row['banned'] }}"
+                               class="{{ 'user-ban' if row['banned'] }}"
                                 {% if row["banned"] %}
                                     title="This user is banned"
                                     data-toggle="tooltip"
@@ -72,6 +73,13 @@
                                  class="icon users-resetpass"
                                  alt="Reset password"
                                  title="Reset password">
+                        </a>
+                        <a href="#">
+                            <img src="/assets/images/star.png"
+                                 onerror="this.src='/assets/images/star.png'"
+                                 class="icon users-toggleadmcolor"
+                                 alt="toggle admin color"
+                                 title="toggle admin color">
                         </a>
                     </td>
                 </tr>
@@ -122,11 +130,11 @@
         });
     }
 
-    for (let node of document.getElementsByClassName("users-admin")) {
+    for (let node of document.getElementsByClassName("users-toggleadmcolor")) {
         node.parentElement.addEventListener("click", function() {
             var username = this.parentElement.getAttribute("data-username");
-            var msg = `Are you sure you want to grant/revoke admin to ${username}? Click here to confirm.`;
-            createForm(msg, "/admin/makeadmin", this.parentElement.getAttribute("data-id"));
+            var msg = `Are you sure you want to toggle admin color to ${username}? Click here to confirm.`;
+            createForm(msg, "/admin/toggleadmcolor", this.parentElement.getAttribute("data-id"));
         });
     }
 </script>

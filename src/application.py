@@ -167,7 +167,7 @@ def index():
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
     points_all_time = db.execute("SELECT username, rating, admin, total_points FROM users ORDER BY total_points DESC LIMIT 3")
-    points_last_week = db.execute("""SELECT u.username, u.rating, SUM(p.point_value) AS total_points
+    points_last_week = db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
                          FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
@@ -834,21 +834,21 @@ def get_user_name(user_id):
     else:
         return None
 
-@app.route("/problemranking/<problem_id>")
-def problem_rankings(problem_id):
-    user_info = db.execute("SELECT user_id,time_taken FROM problem_solved WHERE problem_id = :problem_id AND time_taken!=-1 ORDER BY time_taken ASC",
-                           problem_id=problem_id)
-    result_list = []
-    for user_dict in user_info:
-        user_id = user_dict['user_id']
+# @app.route("/problemranking/<problem_id>")
+# def problem_rankings(problem_id):
+#     user_info = db.execute("SELECT user_id,time_taken FROM problem_solved WHERE problem_id = :problem_id AND time_taken!=-1 ORDER BY time_taken ASC",
+#                            problem_id=problem_id)
+#     result_list = []
+#     for user_dict in user_info:
+#         user_id = user_dict['user_id']
 
-        result_dict = {
-            'username': get_user_name(user_id),
-            'potd_points': user_dict['time_taken']
-        }
-        result_list.append(result_dict)
-    result_list.sort(key=lambda x: x['potd_points'], reverse=False)
-    return render_template("problem/problem_rankings.html", rank_data=result_list, problem_name=get_problem_name(problem_id), problem_id=problem_id)
+#         result_dict = {
+#             'username': get_user_name(user_id),
+#             'potd_points': user_dict['time_taken']
+#         }
+#         result_list.append(result_dict)
+#     result_list.sort(key=lambda x: x['potd_points'], reverse=False)
+#     return render_template("problem/problem_rankings.html", rank_data=result_list, problem_name=get_problem_name(problem_id), problem_id=problem_id)
 
 @app.route("/mathgym/mentalmathrankings")
 def mental_math_rankings():
@@ -1573,10 +1573,10 @@ def editprofile(username):
 @app.route("/rankings")
 def rankings():
     query = request.args.get("q")
-    modifier = ""
+    modifier = "WHERE verified=1 AND banned=0"
     args = []
     if query:
-        modifier = "WHERE verified=1 AND banned=0 AND username LIKE ?"
+        modifier += " AND username LIKE ?"
         args = ['%' + query + '%']
     page = request.args.get("page")
     if not page:
@@ -1662,7 +1662,7 @@ def organizations():
 @app.route("/organizations/public")
 def organizations_public():
     query = """
-    SELECT o.*, u.username AS owner_username, u.rating, COUNT(DISTINCT om.user_id) AS users
+    SELECT o.*, u.username AS owner_username, u.rating, u.admin, COUNT(DISTINCT om.user_id) AS users
     FROM organizations AS o
     JOIN users AS u ON o.owner_id = u.id
     LEFT JOIN organization_members AS om ON o.id = om.org_id
@@ -1680,7 +1680,7 @@ def organizations_public():
 @app.route("/organizations/private")
 def organizations_private():
     query = """
-    SELECT o.*, u.username AS owner_username, COUNT(DISTINCT om.user_id) AS users
+    SELECT o.*, u.username AS owner_username, u.rating, u.admin, COUNT(DISTINCT om.user_id) AS users
     FROM organizations AS o
     JOIN users AS u ON o.owner_id = u.id
     LEFT JOIN organization_members AS om ON o.id = om.org_id

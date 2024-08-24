@@ -226,6 +226,30 @@ def reset_password():
     return redirect("/admin/users")
 
 
+@api.route("/toggleadmcolor", methods=["POST"])
+@admin_required
+def toggle_admin_color():
+    user_id = request.form.get("user_id")
+    if not user_id:
+        flash("Must provide user ID", "danger")
+        return redirect("/admin/users")
+
+    user = db.execute("SELECT * FROM users WHERE id=:id", id=user_id)
+
+    if len(user) == 0:
+        flash("That user doesn't exist", "danger")
+        return redirect("/admin/users")
+    
+    db.execute("UPDATE users SET admin=:adm WHERE id=:uid", adm = not user[0]["admin"], uid=user_id)
+    
+    msg = "Revoked" if user[0]["admin"] else "Granted"
+    flash(f"{msg} admin colors to {user[0]['username']}.", "success")
+    logger.info((f"User #{user_id} ({user[0]['username']})'s was granted "
+                 f"admin colors by user #{session['user_id']} ({session['username']})"),
+                extra={"section": "auth"})
+    return redirect("/admin/users")
+
+
 @api.route("/updateperms", methods=["POST"])
 @admin_required
 def update_perms():
@@ -271,8 +295,12 @@ def update_perms():
     # Update permissions
     for perm in perms_add:
         db.execute("INSERT INTO user_perms(user_id, perm_id) VALUES(?, ?)", user_id, perm)
+        if perm == 1:
+            db.execute("UPDATE users SET admin=1 WHERE id=:uid", uid=user_id)
     for perm in perms_remove:
         db.execute("DELETE FROM user_perms WHERE user_id=? AND perm_id=?", user_id, perm)
+    if 1 in perms_remove:
+        db.execute("UPDATE users SET admin=0 WHERE id=:uid", uid=user_id)
     
     # Flash and log message
     msg = f"Permissions changed for user #{user_id} ({user[0]['username']}). "

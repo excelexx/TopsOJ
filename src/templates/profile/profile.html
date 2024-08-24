@@ -7,7 +7,7 @@
 {% block main %}
 <div class="profileDiv">
     <div id="start" style="display: flex;">
-        <h1><span class="username" data-rating="{{ user_data["rating"] }}"><a href="#">{{ user_data["username"] }}</a></span>'s Profile</h1>
+        <h1><span class="username" data-rating="{{ user_data["rating"] }}" data-admin="{{ user_data["admin"] }}"><a href="#">{{ user_data["username"] }}</a></span>'s Profile</h1>
         {% if session.username == user_data["username"] or check_perm(["SUPERADMIN"]) %}
         <span><a href="./profile/edit" >
             <img src="/assets/images/pencil.svg"
