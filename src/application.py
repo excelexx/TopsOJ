@@ -1564,7 +1564,7 @@ def editprofile(username):
     new_profile_html = request.form.get("profile_html")
     if not new_profile_md:
         flash('You have not entered a description.', 'danger')
-        return render_template('problem/edit_problem.html', user_data=user_data[0]), 400
+        return render_template('profile/edit_profile.html', user_data=user_data[0]), 400
     write_file('metadata/users/' + str(uid) + '/profile.md', new_profile_md)
     write_file('metadata/users/' + str(uid) + '/profile.html', new_profile_html)
     logger.info((f"User #{session['user_id']} ({session['username']}) updated their profile."),

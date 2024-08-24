@@ -74,7 +74,9 @@
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;
-        } document.querySelector("#user-written").innerHTML = b["data"]["profile_html"];
+        } 
+        const safeHTML = DOMPurify.sanitize(b["data"]["profile_html"]);
+        document.querySelector("#user-written").innerHTML = safeHTML;
         renderLatex();
     });
 </script>
