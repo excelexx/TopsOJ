@@ -22,6 +22,64 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
+#add missing column
+db.execute("ALTER TABLE contests ADD COLUMN style varchar(32) DEFAULT :default",default="standard")
+
+
+#problem time taken
+db.execute("ALTER TABLE problem_solved ADD COLUMN time_taken INTEGER DEFAULT -1")
+
+#unsolved problems start time
+
+db.execute("""CREATE TABLE IF NOT EXISTS unfinished_problems (
+    problem_id varchar(64),
+    user_id INTEGER,
+    start_time DATETIME)""")
+
+#whole text search database
+
+if not os.path.exists("problemdatabase.db"):
+    open("problemdatabase.db","w").close()
+
+problem_db=cs50.SQL("sqlite:///problemdatabase.db")
+
+problem_db.execute("""
+    CREATE TABLE problems(
+    problem_id VARCHAR(64),
+    keyword varchar(1024),
+    UNIQUE(problem_id,keyword)
+    )""")
+
+problem_db.execute("""
+    CREATE INDEX IF NOT EXISTS idx_problem_id ON problems(problem_id)""")
+
+problem_db.execute("""
+    CREATE INDEX IF NOT EXISTS idx_keyword ON problems(keyword)""")
+
+problems=db.execute("SELECT id FROM problems")
+
+for i in problems:
+    try:
+        with open("metadata/problems/"+i['id']+"/description.md") as file:
+            content=file.readlines()
+            file.close()
+    except:
+        print("problem markdown file missing:",i['id'])
+        print("please restore the markdown file, delete problemdatabase.db, revert to the old version of database.db and rerun this program")
+        continue
+
+    words=[]
+    for j in content:
+        cache=j.split(' ')
+        for k in cache:
+            words.append(k.lower())
+
+    for j in words:
+        try:
+            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
+                                pid=i['id'],word=j)
+        except:
+            pass
 
 """answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))
 def convert(pid):
