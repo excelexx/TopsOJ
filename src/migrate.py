@@ -81,6 +81,11 @@ for i in problems:
         except:
             pass
 
+#add problem todo list
+db.execute("""CREATE TABLE IF NOT EXISTS problem_todo (
+           id varchar(64),
+           name varchar(256))""")
+
 """answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))
 def convert(pid):
     # 98 fermat p05
