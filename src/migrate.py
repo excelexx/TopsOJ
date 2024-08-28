@@ -2,6 +2,7 @@ import cs50
 import sys
 import json
 import os
+from tqdm import tqdm
 
 msg = """
 Before migrating, please confirm the following:
@@ -22,19 +23,16 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-#add missing column
-db.execute("ALTER TABLE contests ADD COLUMN style varchar(32) DEFAULT :default",default="standard")
-
-
 #problem time taken
-db.execute("ALTER TABLE problem_solved ADD COLUMN time_taken INTEGER DEFAULT -1")
+
+#db.execute("ALTER TABLE problem_solved ADD COLUMN time_taken INTEGER DEFAULT -1")
 
 #unsolved problems start time
 
-db.execute("""CREATE TABLE IF NOT EXISTS unfinished_problems (
-    problem_id varchar(64),
-    user_id INTEGER,
-    start_time DATETIME)""")
+#db.execute(CREATE TABLE IF NOT EXISTS unfinished_problems (
+#    problem_id varchar(64),
+#    user_id INTEGER,
+#    start_time DATETIME))
 
 #whole text search database
 
@@ -45,7 +43,7 @@ problem_db=cs50.SQL("sqlite:///problemdatabase.db")
 
 problem_db.execute("""
     CREATE TABLE problems(
-    problem_id VARCHAR(64),
+    problem_id varchar(64),
     keyword varchar(1024),
     UNIQUE(problem_id,keyword)
     )""")
@@ -58,7 +56,7 @@ problem_db.execute("""
 
 problems=db.execute("SELECT id FROM problems")
 
-for i in problems:
+for i in tqdm(problems, desc="Processing problems"):
     try:
         with open("metadata/problems/"+i['id']+"/description.md") as file:
             content=file.readlines()
@@ -82,9 +80,9 @@ for i in problems:
             pass
 
 #add problem todo list
-db.execute("""CREATE TABLE IF NOT EXISTS problem_todo (
-           id varchar(64),
-           name varchar(256))""")
+#db.execute(CREATE TABLE IF NOT EXISTS problem_todo (
+ #          id varchar(64),
+  #         name varchar(256)))
 
 """answers = json.load(open("/root/TopsOJ/src/static/fermat_answers.json"))
 def convert(pid):
@@ -124,10 +122,6 @@ for root, dirs, files in os.walk(directory):
             file_path = os.path.join(root, file)
             os.remove(file_path)"""
 
-
-# RAN REMOTELY
-db.execute("ALTER TABLE users ADD COLUMN 'admin' boolean NOT NULL DEFAULT(0)")
-db.execute("UPDATE users SET admin = 1 WHERE id IN (SELECT user_id FROM user_perms WHERE perm_id IN (0, 1));")
 
 """tag_ids = {
     "Algebra" : 1,

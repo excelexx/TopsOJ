@@ -1,10 +1,10 @@
 {% extends "layout.html" %}
 
-{% block title %}Add problem todo{% endblock %}
+{% block title %}Add Problem Todo{% endblock %}
 {% block active %}Admin Console{% endblock %}
 
 {% block main %}
-<h1>Add problem todo</h1>
+<h1>Add Problem Todo</h1>
 <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
