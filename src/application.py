@@ -833,23 +833,22 @@ def get_user_name(user_id):
         return name[0]['username']
     else:
         return None
-
-# @app.route("/problemranking/<problem_id>")
-# def problem_rankings(problem_id):
-#     user_info = db.execute("SELECT user_id,time_taken FROM problem_solved WHERE problem_id = :problem_id AND time_taken!=-1 ORDER BY time_taken ASC",
-#                            problem_id=problem_id)
-#     result_list = []
-#     for user_dict in user_info:
-#         user_id = user_dict['user_id']
-
-#         result_dict = {
-#             'username': get_user_name(user_id),
-#             'potd_points': user_dict['time_taken']
-#         }
-#         result_list.append(result_dict)
-#     result_list.sort(key=lambda x: x['potd_points'], reverse=False)
-#     return render_template("problem/problem_rankings.html", rank_data=result_list, problem_name=get_problem_name(problem_id), problem_id=problem_id)
-
+'''
+@app.route("/problemranking/<problem_id>")
+def problem_rankings(problem_id):
+    user_info = db.execute("SELECT user_id,time_taken FROM problem_solved WHERE problem_id = :problem_id AND time_taken!=-1 ORDER BY time_taken ASC",
+                           problem_id=problem_id)
+    result_list = []
+    for user_dict in user_info:
+        user_id = user_dict['user_id']
+        result_dict = {
+            'username': get_user_name(user_id),
+            'potd_points': user_dict['time_taken']
+        }
+        result_list.append(result_dict)
+    result_list.sort(key=lambda x: x['potd_points'], reverse=False)
+    return render_template("problem/problem_rankings.html", rank_data=result_list, problem_name=get_problem_name(problem_id), problem_id=problem_id)
+'''
 @app.route("/mathgym/mentalmathrankings")
 def mental_math_rankings():
     rank_data = db.execute("""
@@ -860,6 +859,54 @@ def mental_math_rankings():
         ORDER BY gl.score ASC
     """)
     return render_template("gym/mentalmath_rankings.html", rank_data=rank_data)
+
+@app.route("/add",methods=['POST'])
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+def add_t():
+    try:
+        data=request.get_json()
+        contest=str(data.get('contest'))
+        start=data.get('start')
+        end=data.get('end')
+
+        if contest is None or start is None or end is None or not isinstance(start, int) or not isinstance(end,int):
+            raise ValueError("Invalid submission value")
+
+        for i in range(start,end+1):
+            pid=contest
+            pid+='_'+str(i)
+
+            pname=contest
+            pname+=" "+str(i)
+
+            find=db.execute("SELECT * FROM problem_todo WHERE id=:pid",pid=pid)
+
+            if len(find)==0:
+                db.execute("INSERT INTO problem_todo (id,name) VALUES (?,?)",pid,pname)
+
+        return "", 200
+    except Exception as e:
+        print(f"Error processing timeTaken: {e}")
+        return "", 400
+
+@app.route("/done",methods=['POST'])
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+def del_t():
+    try:
+        data=request.get_json()
+        pid=str(data.get('pid'))
+        print(pid)
+
+        if pid is None:
+            raise ValueError("Invalid submission value")
+
+        db.execute("DELETE FROM problem_todo WHERE id=:pid",pid=pid)
+
+        return "", 200
+    except Exception as e:
+        print(f"Error processing timeTaken: {e}")
+        return "", 400
+
 
 @app.route("/submit-time",methods=['POST'])
 @login_required

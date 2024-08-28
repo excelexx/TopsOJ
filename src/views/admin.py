@@ -19,6 +19,17 @@ def admin_console():
     return render_template("admin/console.html", ver="v24.1.1",
                            maintenance_mode=os.path.exists('maintenance_mode'))
 
+@api.route("/problemtodo")
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+def problem_todo():
+    problems=db.execute("SELECT * FROM problem_todo")
+
+    return render_template("admin/todo.html", problems=problems)
+
+@api.route("/addtodo")
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+def add_todo():
+    return render_template("admin/addtodo.html")
 
 @api.route("/submissions")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
