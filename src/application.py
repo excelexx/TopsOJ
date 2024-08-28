@@ -648,7 +648,7 @@ def contests():
         ("SELECT * FROM contests WHERE end > datetime('now') AND "
          "start <= datetime('now') ORDER BY end DESC"))
     future = db.execute(
-        "SELECT * FROM contests WHERE start > datetime('now') ORDER BY start DESC")
+        "SELECT * FROM contests WHERE start > datetime('now') ORDER BY start ASC")
 
     organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
     if not check_perm(["ADMIN", "SUPERADMIN"]):

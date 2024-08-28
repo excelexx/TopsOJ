@@ -27,7 +27,7 @@
         <span>Since this is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest, the submission limit for every problem is <b>1</b>.</span>
         <br><span>You must have one submission in each required problem to view the next problem, you can view requirements in show/hide requirements.</span>
         {% else %}
-        <span>The contest default limit is {{ default_limit }}.</span>
+        <span>The contest default submission limit is {{ default_limit }}.</span>
         {% endif %}
         <br><span>You can hover over a problem to see its ID.</span>
         <button type="button"
@@ -173,7 +173,7 @@
                         <td><a href="/admin/submissions?problem_id={{ row['problem_id'] }}&contest_id={{ request.path[9:] }}&correct=AC">
                             {{ row["sols"] }}
                         </a></td>
-                    {% elif ended %}
+                    {% elif ended or scoreboard_visible %}
                         <td>{{ row["sols"] }}</td>
                     {% else %}
                         <td title="You are not allowed to view this." data-toggle="tooltip">N/A</td>

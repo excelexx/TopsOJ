@@ -1,8 +1,5 @@
 {% extends "layout.html" %}
 
-{% block contest_leaderboard %}
-<li><a class="nav-link" href="{{ '/'.join(request.path.split('/')[:3]) }}/scoreboard">Contest Rankings</a></li>
-{% endblock %}
 {% block post_main %}
 {% if time_left and not ended %}
 <div class="floating-widget" id="floatingWidget">
@@ -77,8 +74,7 @@
         var contest_end_time = formatDate("{{ end_time_contest }}");
         if (timeDiff <= 0 || currentTime == contest_end_time) {
             clearInterval(timerInterval);
-            {% if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-                alert('Time is up!');
+            {% if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not scoreboard %}
                 window.location.href = '/contests';
             {% endif %}
         } else {

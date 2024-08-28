@@ -36,7 +36,7 @@ logger = logging.getLogger("TOPSOJ")
 
     for j in words:
         try:
-            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
+            # problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
                                 pid=pid,word=j)
         except:
             pass"""
@@ -349,7 +349,7 @@ def editproblem(problem_id):
     write_file('metadata/problems/' + problem_id + '/description.html', new_description_html)
     write_file('metadata/problems/' + problem_id + '/hints.html', new_hint_html)
 
-    problem_db.execute("DELETE FROM problems WHERE problem_id=:pid",pid=problem_id)
+    # problem_db.execute("DELETE FROM problems WHERE problem_id=:pid",pid=problem_id)
     # add_problem_into_pdatabase(problem_id)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) updated problem "
@@ -431,7 +431,7 @@ def delete_problem(problem_id):
     db.execute("COMMIT")
     shutil.rmtree(f"metadata/problems/{problem_id}")
 
-    problem_db.execute("DELETE FROM problems WHERE problem_id=:pid",pid=problem_id)
+    # problem_db.execute("DELETE FROM problems WHERE problem_id=:pid",pid=problem_id)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) deleted "
                  f"problem {problem_id}"), extra={"section": "problem"})

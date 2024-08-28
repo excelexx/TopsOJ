@@ -171,7 +171,7 @@ def contest(contest_id):
         time_left = ""
         end_time = ""
         
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, style=style, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "", problem_cnt=db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt'], contest_id=contest_id, rated=contest_info[0]['rated'])
+    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, style=style, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "", problem_cnt=db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt'], contest_id=contest_id, rated=contest_info[0]['rated'], scoreboard_visible=contest_info[0]['scoreboard_visible'])
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
@@ -757,11 +757,6 @@ def contest_scoreboard(contest_id):
         flash('You are not allowed to view the scoreboard!', 'danger')
         return redirect(request.referrer)
 
-    user_data = db.execute("SELECT points FROM contest_users WHERE user_id=:uid", uid=session["user_id"])
-    if not user_data and not ended:
-        flash("You are not allowed to view the scoreboard unless you participate in this contest!", 'danger')
-        return redirect("/contests")
-
     org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
     organizations = set([row["org_id"] for row in org_data])
     if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
@@ -779,7 +774,6 @@ def contest_scoreboard(contest_id):
 
     end_time_contest = db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id)
     ended = contest_ended(end_time_contest)
-
 
     if contest_info[0]['use_window_timer'] and started:
         end_time = db.execute("SELECT user_id, end_time FROM contest_users WHERE contest_id=:cid", cid=contest_id)
@@ -812,7 +806,8 @@ def contest_scoreboard(contest_id):
              "hidden=1 AND user_id=:uid ORDER BY points DESC, lastAC ASC"),
             cid=contest_id, uid=session["user_id"])
 
-    if not ended and started:
+    user_data = db.execute("SELECT user_id FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session["user_id"])
+    if not ended and started and len(user_data) == 1:
         end_t = db.execute(
             "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
             cid=contest_id, uid=session["user_id"])[0]['end_time']
@@ -821,15 +816,11 @@ def contest_scoreboard(contest_id):
             end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
             current_time = datetime.now(pytz.UTC)
             duration_seconds = contest_info[0]['window_time_seconds']
-            if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
-                flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
-                return redirect("/contests")
-            else:
-                time_remaining = (end_time-current_time).total_seconds()
-                hours = int(time_remaining // 3600)
-                minutes = int((time_remaining % 3600) // 60)
-                seconds = int(time_remaining % 60)
-                time_left = time_remaining
+            time_remaining = (end_time-current_time).total_seconds()
+            hours = int(time_remaining // 3600)
+            minutes = int((time_remaining % 3600) // 60)
+            seconds = int(time_remaining % 60)
+            time_left = time_remaining
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
 
         if time_left:
@@ -843,7 +834,7 @@ def contest_scoreboard(contest_id):
         time_left = 0
         end_time = "00:00:00"
     return render_template("contest/scoreboard.html",
-                           title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended, time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"])
+                           title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended, time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"], scoreboard=True)
 
 
 @api.route("/<contest_id>/scoreboard/ban", methods=["POST"])
