@@ -1,4 +1,5 @@
 import logging
+import traceback
 import os
 import requests
 import shutil
@@ -28,6 +29,7 @@ from db import *
 from middlewares import ProxyFix
 import re
 from datetime import datetime, timedelta
+from database_structure_indicator import *
 
 #from fuzzywuzzy import fuzz
 
@@ -226,6 +228,15 @@ def get_asset(filename):
     resp = send_from_directory("assets/", filename)
     resp.headers['Cache-Control'] = 'max-age=604800, must-revalidate'
     return resp
+
+@app.route("/database")
+def dbase():
+    if not check_perm(["ADMIN","SUPERADMIN"]):
+        return redirect('/')
+    database="database: "+cdb("database.db").replace('\n','<br>')
+    pdb1="problem database: "+cdb("problemdatabase.db").replace('\n','<br>')
+
+    return render_template("database.html",database=database, problemdatabase=pdb1)
 
 
 @app.route("/dl/<problem_id>.zip")
@@ -1907,6 +1918,7 @@ def create_course():
 
 # Error handling
 def errorhandler(e):
+    a=traceback.format_exc().replace('\n','<br>')
     if not isinstance(e, HTTPException):
         e = InternalServerError()
     if request.path.startswith('/api/'):
@@ -1916,7 +1928,7 @@ def errorhandler(e):
     if e.code == 404:
         return render_template("error/404.html"), 404
     if e.code == 500:
-        return render_template("error/500.html"), 500
+        return render_template("error/500.html",a=a), 500
     return render_template("error/generic.html", e=e), e.code
 
 

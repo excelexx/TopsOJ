@@ -4,9 +4,10 @@ from cs50 import SQL
 db=SQL("sqlite:///database.db")
 
 def print_tree(cursor, table_name, level=0):
+    cache=""
     """Print table name and its columns in a tree-like structure."""
     indent = '  ' * level
-    print(f"{indent}- Table: {table_name}")
+    cache+=f"{indent}- Table: {table_name}\n"
     
     # Get the columns of the table
     cursor.execute(f"PRAGMA table_info({table_name});")
@@ -18,25 +19,29 @@ def print_tree(cursor, table_name, level=0):
         column_notnull = column[3]
         column_default = column[4]
         column_pk = column[5]
-        print(f"{indent}  - Column: {column_name}, Type: {column_type}, Not Null: {column_notnull}, Default: {column_default}, PK: {column_pk}")
-    print()
+        cache+=f"{indent}  - Column: {column_name}, Type: {column_type}, Not Null: {column_notnull}, Default: {column_default}, PK: {column_pk}\n"
+    cache+="\n"
 
-def main():
+    return cache
+
+def cdb(filename):
     # Connect to SQLite database
-    conn = sqlite3.connect('database.db')
+    conn = sqlite3.connect(filename)
     cursor = conn.cursor()
+
+    cache=""
     
     # Get all table names
     cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
     tables = cursor.fetchall()
     
-    print("Database Structure:")
     for table in tables:
         table_name = table[0]
-        print_tree(cursor, table_name, level=1)
+        cache+=print_tree(cursor, table_name, level=1)
     
     # Close connection
     conn.close()
+    return cache
 
 def prnt():
     ans=db.execute("SELECT problem_id,user_id FROM problem_solved")
@@ -44,7 +49,7 @@ def prnt():
     print(ans[0:10])
 
 if __name__ == "__main__":
-    main()
+    print(cdb())
 
-    print(db.execute("SELECT id FROM users WHERE username=:username",username="Jerrychenjikai"))
+    #print(db.execute("SELECT id FROM users WHERE username=:username",username="Jerrychenjikai"))
     #prnt()

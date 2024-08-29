@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block title %}About TopsOJ{% endblock %}
+{% block active %}About{% endblock %}
+
+{% block main %}
+<h1>Database</h1>
+<p>{{database|safe}}</p>
+<p>{{problemdatabase|safe}}</p>
+{% endblock %}

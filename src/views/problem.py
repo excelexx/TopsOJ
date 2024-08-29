@@ -208,7 +208,7 @@ def publish_problem(problem_id):
                 extra={"section": "problem"})
     flash('Problem successfully published', 'success')
     
-    # add_problem_into_pdatabase(problem_id)
+    add_problem_into_pdatabase(problem_id)
     
     return redirect("/problem/" + problem_id)
 
