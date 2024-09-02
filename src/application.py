@@ -914,8 +914,9 @@ def del_t():
             raise ValueError("Invalid submission value")
 
         if pid=="all":
-            #print("delete all")
-            db.execute("DELETE FROM problem_todo")
+            keywords=str(data.get('keywords'))
+            db.execute("DELETE FROM problem_todo WHERE LOWER(id) LIKE ? OR LOWER(name) LIKE ?",
+                            '%'+keywords.lower()+'%','%'+keywords.lower()+'%')
             print("deleted all")
         else:
             db.execute("DELETE FROM problem_todo WHERE id=:pid",pid=pid)

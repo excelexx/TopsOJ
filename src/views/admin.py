@@ -22,9 +22,14 @@ def admin_console():
 @api.route("/problemtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def problem_todo():
-    problems=db.execute("SELECT * FROM problem_todo")
+    keywords=request.args.get("keywords",default="")
+    if keywords!="":
+        problems=db.execute("SELECT * FROM problem_todo WHERE LOWER(id) LIKE ? OR LOWER(name) LIKE ?",
+                            '%'+keywords.lower()+'%','%'+keywords.lower()+'%')
+    else:
+        problems=db.execute("SELECT * FROM problem_todo")
 
-    return render_template("admin/todo.html", problems=problems, length=len(problems))
+    return render_template("admin/todo.html", problems=problems, length=len(problems),default=keywords)
 
 @api.route("/addtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
