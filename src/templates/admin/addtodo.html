@@ -21,20 +21,23 @@
 <label for="EndYear">End year</label>
 <input class="form-control mb-3" type="number" step=1 id="EndYear" placeholder="End Year">
 
+<label for="cnt">Problem Count</label>
+<input class="form-control mb-3" type="number" step=1 id="cnt" placeholder="Problem Count">
+
 <button onclick="add_todo()" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Add todo</button>
 
 <script>
     function getCSRFToken() {
         return document.querySelector('input[name="csrf_token"]').value;
     }
-    function sendTimeToServer(contest,start,end) {
+    function sendTimeToServer(contest,start,end,cnt) {
         fetch('/add', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'X-CSRFToken': getCSRFToken()
             },
-            body: JSON.stringify({ contest:contest, start:start, end:end })
+            body: JSON.stringify({ contest:contest, start:start, end:end, cnt:cnt })
         })
         .then(response => {
             if (!response.ok) {
@@ -48,23 +51,29 @@
         .catch(error => {
             console.error('Error:', error);
         });
-        alert("successfully added");
+        alert("successfully added"+' '+contest+' '+start+' '+end+' '+cnt);
     }
 
     function add_todo(){
         var contest = document.getElementById("ContestName").value;
         var start = Number(document.getElementById("StartYear").value);
         var end = Number(document.getElementById("EndYear").value);
+        var cnt = Number(document.getElementById("cnt").value);
 
         if(start<0 || end<0 || !Number.isInteger(start) || !Number.isInteger(end)){
             alert("bad year value");
         }
 
+        if(cnt<0 || !Number.isInteger(cnt)){
+            alert("bad problem count value");
+        }
+
         console.log("contest", contest);
         console.log("start",start);
         console.log("end",end);
+        console.log("cnt",cnt);
 
-        sendTimeToServer(contest,start,end);
+        sendTimeToServer(contest,start,end,cnt);
     }
 </script>
 {% endblock %}

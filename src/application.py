@@ -879,21 +879,23 @@ def add_t():
         contest=str(data.get('contest'))
         start=data.get('start')
         end=data.get('end')
+        cnt=data.get('cnt')
 
-        if contest is None or start is None or end is None or not isinstance(start, int) or not isinstance(end,int):
+        if contest is None or start is None or end is None or cnt is None or not isinstance(start, int) or not isinstance(end,int) or not isinstance(cnt,int):
             raise ValueError("Invalid submission value")
 
         for i in range(start,end+1):
-            pid=contest
-            pid+='_'+str(i)
+            for j in range(cnt):
+                pid=str(i)+'_'+contest
+                pid+='_'+str(j+1)
 
-            pname=contest
-            pname+=" "+str(i)
+                pname=str(i)+' '+contest
+                pname+=' '+str(j+1)
 
-            find=db.execute("SELECT * FROM problem_todo WHERE id=:pid",pid=pid)
+                find=db.execute("SELECT * FROM problem_todo WHERE id=:pid",pid=pid)
 
-            if len(find)==0:
-                db.execute("INSERT INTO problem_todo (id,name) VALUES (?,?)",pid,pname)
+                if len(find)==0:
+                    db.execute("INSERT INTO problem_todo (id,name) VALUES (?,?)",pid,pname)
 
         return "", 200
     except Exception as e:
@@ -911,7 +913,12 @@ def del_t():
         if pid is None:
             raise ValueError("Invalid submission value")
 
-        db.execute("DELETE FROM problem_todo WHERE id=:pid",pid=pid)
+        if pid=="all":
+            #print("delete all")
+            db.execute("DELETE FROM problem_todo")
+            print("deleted all")
+        else:
+            db.execute("DELETE FROM problem_todo WHERE id=:pid",pid=pid)
 
         return "", 200
     except Exception as e:

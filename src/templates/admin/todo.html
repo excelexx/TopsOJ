@@ -4,12 +4,13 @@
 {% block active %}Admin Console{% endblock %}
 
 {% block main %}
-<h1>Problems to be Published</h1>
+<h1>Problems to be Published ({{length}})</h1>
 <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
 <a href="/admin/addtodo" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Add problems</a>
 <a href="/admin/console" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px; margin-left: 10px;">Back to Admin Console</a>
+<a onclick=sendTimeToServer("all") class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px; margin-left: 10px;">Delete All</a>
 <div style="overflow-x: auto; margin-top: 15px;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark">

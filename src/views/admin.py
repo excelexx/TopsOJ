@@ -24,7 +24,7 @@ def admin_console():
 def problem_todo():
     problems=db.execute("SELECT * FROM problem_todo")
 
-    return render_template("admin/todo.html", problems=problems)
+    return render_template("admin/todo.html", problems=problems, length=len(problems))
 
 @api.route("/addtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
