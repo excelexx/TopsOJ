@@ -27,7 +27,7 @@
             <tr>
                 <td>{{ problems[i]['id'] }}</td>
                 <td>{{ problems[i]["name"] }}</td>
-                <td><button class="badge bg-info rounded-pill growable" onclick="sendTimeToServer('{{problems[i]["id"]}}')">Added</button></td>
+                <td><button class="badge bg-info rounded-pill growable" onclick="sendTimeToServer('{{problems[i]["id"] | urlencode}}')">Added</button></td>
             </tr>
             {% endfor %}
         </tbody>

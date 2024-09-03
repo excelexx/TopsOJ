@@ -919,6 +919,7 @@ def del_t():
                             '%'+keywords.lower()+'%','%'+keywords.lower()+'%')
             print("deleted all")
         else:
+            pid=pid.replace('%20',' ')
             db.execute("DELETE FROM problem_todo WHERE id=:pid",pid=pid)
 
         return "", 200
