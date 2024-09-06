@@ -837,6 +837,30 @@ def potd_rankings():
     result_list.sort(key=lambda x: x['potd_points'], reverse=True)
     return render_template("gym/potd_rankings.html", rank_data=result_list)
 
+def add_problem_into_pdatabase(pid):
+    try:
+        with open("metadata/problems/"+pid+"/description.md") as file:
+            content=file.readlines()
+            file.close()
+    except:
+        print("problem markdown file missing:",pid)
+        print("please delete problemdatabase.db, restore the old version of database.db and rerun this program")
+        raise RuntimeError("problem markdown file missing")
+        #continue
+
+    words=[]
+    for j in content:
+        cache=j.split(' ')
+        for k in cache:
+            words.append(k)
+
+    for j in words:
+        try:
+            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
+                                pid=pid,word=j)
+        except:
+            pass
+
 def get_user_name(user_id):
     name=db.execute("SELECT username FROM users WHERE id = :user_id",user_id=user_id)
 
@@ -1542,6 +1566,7 @@ def create_problem():
     write_file('metadata/problems/' + problem_id + '/description.html', description_html)
     write_file('metadata/problems/' + problem_id + '/hints.md', hints_md)
     write_file('metadata/problems/' + problem_id + '/hints.html', hints_html)
+    add_problem_into_pdatabase(problem_id)
     open('metadata/problems/' + problem_id + '/editorial.md', 'w').close()
     logger.info((f"User #{session['user_id']} ({session['username']}) created "
                  f"problem {problem_id}"), extra={"section": "problem"})
