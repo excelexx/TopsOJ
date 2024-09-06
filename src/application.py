@@ -5,7 +5,7 @@ import requests
 import shutil
 import sys
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from io import BytesIO
 import random
 import pytz
@@ -947,16 +947,19 @@ def submit_time():
         
         if len(current_time)!=0:
             score=int((time_taken+current_time[0]['score']*2)/3)
+        else:
+            score=time_taken
         
         play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
-        if datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=3):
-            db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
-            
+        if len(play_time)==0 or datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=4):
+            if len(play_time)==0:
+                db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'mentalmath')", session["user_id"])
+            else:
+                db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
             if len(current_time)!=0:
                 if score < current_time[0]['score']:
                     db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'", score=score, uid=session["user_id"])
             else:
-                db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'mentalmath')", session["user_id"])
                 db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", session["user_id"], score)
 
         return "", 200
@@ -968,7 +971,7 @@ def submit_time():
 @login_required
 def mental_math():
     play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
-    if datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=4):
+    if len(play_time)==0 or datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S")) >= timedelta(hours=4):
         return render_template("gym/mentalmath.html",ranked=True)
     else:
         return render_template("gym/mentalmath.html",ranked=False, mins=int(4*60-(datetime.now(UTC) - pytz.utc.localize(datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"))).total_seconds()/60))
