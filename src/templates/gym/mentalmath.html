@@ -91,7 +91,7 @@
 
         function calculateTimeTaken() {
             var timeDiff = endTime - startTime;
-            var seconds = Math.floor(timeDiff / 1000);
+            var seconds = timeDiff / 1000;
             return seconds;
         }
 
@@ -308,8 +308,9 @@
 
             stopTimer();
             var timeTaken = calculateTimeTaken();
+            console.log(timeTaken);
             submitted = true;
-            alert("Time taken: " + timeTaken + " seconds.");
+            alert("Time taken: " + Math.floor(timeTaken) + " seconds.");
 
             time_div = document.getElementById("elapsed-time");
             var userAnswers = [];
@@ -343,7 +344,7 @@
                         // Wrong answer
                         answerLabel.style.backgroundColor = "#e8617b";
                         addSymbol(questionRow, "wrong");
-                        timeTaken+=200;
+                        timeTaken+=30;
                         wrong++;
                     }
                 }
