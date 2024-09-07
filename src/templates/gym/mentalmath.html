@@ -331,7 +331,7 @@
                     // User did not answer or invalid input
                     answerLabel.style.backgroundColor = "#ffb582";
                     addSymbol(questionRow, "blank");
-                    timeTaken+=1000;
+                    timeTaken+=500;
                     blank++;
                 } else {
                     if (userAnswer === correctAnswer) {
@@ -343,7 +343,7 @@
                         // Wrong answer
                         answerLabel.style.backgroundColor = "#e8617b";
                         addSymbol(questionRow, "wrong");
-                        timeTaken+=1000;
+                        timeTaken+=200;
                         wrong++;
                     }
                 }
