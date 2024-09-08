@@ -4,7 +4,7 @@ import logging
 import os
 
 from helpers import *  # noqa
-from db import db
+from db import *
 
 from werkzeug.security import check_password_hash, generate_password_hash
 from re import match
@@ -12,6 +12,30 @@ from re import match
 api = Blueprint("organization", __name__)
 
 logger = logging.getLogger("TOPSOJ")
+
+def add_problem_into_pdatabase(pid):
+    try:
+        with open("metadata/problems/"+pid+"/description.md") as file:
+            content=file.readlines()
+            file.close()
+    except:
+        print("problem markdown file missing:",pid)
+        print("please delete problemdatabase.db, restore the old version of database.db and rerun this program")
+        raise RuntimeError("problem markdown file missing")
+        #continue
+
+    words=[]
+    for j in content:
+        cache=j.split(' ')
+        for k in cache:
+            words.append(k)
+
+    for j in words:
+        try:
+            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
+                                pid=pid,word=j)
+        except:
+            pass
 
 @api.route("/<org_id>")
 def organization(org_id):
@@ -298,6 +322,8 @@ def createproblem(org_id):
     write_file('metadata/problems/' + problem_id + '/hints.html', hints_html)
     open('metadata/problems/' + problem_id + '/editorial.md', 'w').close()
 
+    add_problem_into_pdatabase(problem_id)
+
     flash('Problem successfully created', 'success')
     logger.info((f"User #{session['user_id']} ({session['username']}) created "
                  f"a private problem (id: {problem_id}, title: {name}) problem in organization {org_data[0]['name']} ({org_id})"), extra={"section": "organization"})
@@ -349,6 +375,10 @@ def createcontest(org_id):
     description_html = request.form.get("description_html").replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     standard = bool(request.form.get("standard"))
+    if standard:
+        standard="standard"
+    else:
+        standard='guts'
     use_window_timer = bool(request.form.get("use_window_timer"))
     window_time = -1
     submission_limit = int(request.form.get("submission_limit"))
@@ -363,7 +393,7 @@ def createcontest(org_id):
         flash('Submission limit must be -1 or a positive integer', 'danger')
         return render_template("contest/create.html"), 400
 
-    if not standard and submission_limit != 1:
+    if standard =='guts' and submission_limit != 1:
         flash('This is a guts contest, so the submission limit MUST be 1', 'danger')
         return render_template("contest/create.html"), 400
 
@@ -371,7 +401,7 @@ def createcontest(org_id):
         flash('Description cannot be empty', 'danger')
         return render_template("contest/create.html"), 400
 
-    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, standard, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category, private, private_org) "
+    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest,show_verdict, export_category, private, private_org) "
          " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
         contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, standard, submission_limit, use_window_timer, window_time, show_verdict, team, export_category, True, org_id)
 
