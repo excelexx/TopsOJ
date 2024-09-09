@@ -981,8 +981,7 @@ def submit_time():
             else:
                 db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
             if len(current_time)!=0:
-                if score < current_time[0]['score']:
-                    db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'", score=score, uid=session["user_id"])
+                db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'", score=score, uid=session["user_id"])
             else:
                 db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", session["user_id"], score)
 

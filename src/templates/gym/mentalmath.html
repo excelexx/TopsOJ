@@ -91,11 +91,12 @@
 
         function calculateTimeTaken() {
             var timeDiff = endTime - startTime;
-            var seconds = Math.floor(timeDiff / 1000);
+            var seconds = timeDiff / 1000;
             return seconds;
         }
 
-        function random() {
+        function random(multiply=false) {
+            if(multiply) return (Math.floor(Math.random() * 13 + 1)).toString();
             return (Math.floor(Math.random() * (maxNum - minNum + 1) + minNum)).toString();
         }
 
@@ -166,7 +167,7 @@
             for (var i = 0; i < num; i++) {
                 var res, ans;
                 while (1) {
-                    raw = generateDrillsUtil();
+                    raw = generateDrillsUtil(send_time);
                     res = raw[0];
                     latex = raw[1];
                     ans = evaluateExpression(res);
@@ -215,7 +216,7 @@
         }
 
         // Generation
-        function generateDrillsUtil() {
+        function generateDrillsUtil(send_time=false) {
             var st = random();
             var raw = (" " + st).slice(1);
             var tokens = [(" " + st).slice(1)];
@@ -244,7 +245,7 @@
                     raw += op;
                 }
 
-                var rnd = random();
+                var rnd = random((op=='*' || send_time));
                 raw += rnd;
                 st += rnd;
                 tokens.push(rnd);
@@ -308,8 +309,9 @@
 
             stopTimer();
             var timeTaken = calculateTimeTaken();
+            console.log(timeTaken);
             submitted = true;
-            alert("Time taken: " + timeTaken + " seconds.");
+            alert("Time taken: " + Math.floor(timeTaken) + " seconds.");
 
             time_div = document.getElementById("elapsed-time");
             var userAnswers = [];
@@ -331,7 +333,7 @@
                     // User did not answer or invalid input
                     answerLabel.style.backgroundColor = "#ffb582";
                     addSymbol(questionRow, "blank");
-                    timeTaken+=1000;
+                    timeTaken+=500;
                     blank++;
                 } else {
                     if (userAnswer === correctAnswer) {
@@ -343,7 +345,7 @@
                         // Wrong answer
                         answerLabel.style.backgroundColor = "#e8617b";
                         addSymbol(questionRow, "wrong");
-                        timeTaken+=1000;
+                        timeTaken+=30;
                         wrong++;
                     }
                 }

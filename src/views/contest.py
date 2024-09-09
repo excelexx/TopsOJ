@@ -965,7 +965,15 @@ def contest_add_problem(contest_id):
     answer = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
-    submission_limit = int(request.form.get("submission_limit"))
+    submission_limit = request.form.get("submission_limit")
+
+    if submission_limit == '':
+        limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
+                        "WHERE id=:cid"),
+                        cid=contest_id)[0]["sub_lim"]
+        submission_limit=limit
+    else:
+        submission_limit=int(submission_limit)
 
     if not flag_hint:
         flag_hint = ""
