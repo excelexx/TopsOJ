@@ -1088,6 +1088,11 @@ def rate_contest(contest_id):
     if not contest_info['rated']:
         flash("This contest is not rated.", "danger")
         return redirect(f"/contest/{contest_id}")
+    
+    rating_update = db.execute("SELECT * FROM rating_updates WHERE contest_id=:cid", cid=contest_id)
+    if len(rating_update) != 0:
+        flash("This contest has already been rated.", "danger")
+        return redirect(f"/contest/{contest_id}")
 
     def prob(ra, rb):
         return 1 / (1 + 10**((rb - ra) / 400))

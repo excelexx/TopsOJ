@@ -48,7 +48,7 @@ function createOverlay() {
     rule2.style.marginBottom = "10px";
 
     var rule3 = document.createElement("p");
-    rule3.textContent = "3. Your score will be calculated based on the time taken and the distance from the correct center. Accuracy is weighed higher than speed, the formula is (2*time + 3*accuracy)/5.";
+    rule3.textContent = "3. Your score will be calculated based on the time taken and the distance from the correct center. Accuracy is weighed higher than speed, the formula is (2*time + 3*distance)/5.";
     rule3.style.fontFamily = "Arial, sans-serif";
     rule3.style.fontSize = "16px";
     rule3.style.textAlign = "left";

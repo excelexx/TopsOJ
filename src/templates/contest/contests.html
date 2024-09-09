@@ -219,8 +219,10 @@
             contest_element.innerHTML = b["data"][id+"_html"];
             contest_element.classList.remove("hidden");
        	}
-        renderLatex();
-        seeMore();
+        setTimeout(() => {
+            renderLatex();
+            seeMore();
+        }, 1000);
     });
     for (let node of document.getElementsByClassName("btn-delete")) {
         node.addEventListener("click", function() {

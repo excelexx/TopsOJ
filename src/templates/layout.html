@@ -232,7 +232,7 @@
         dropdownRelease.addEventListener('click', function() {
             dropdownContent.style.display = 'block';
         });
-
+	dropdownContent.style.zIndes='99999';
         document.addEventListener('click', function(event) {
             var target = event.target;
             if (target !== dropdownRelease && !dropdownContent.contains(target)) {
