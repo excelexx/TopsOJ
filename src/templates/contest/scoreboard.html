@@ -17,19 +17,21 @@
 {% endif %}
 <div style="display: flex; align-items: center;">
     <h1><a href="{{ request.path[:-11] }}">{{ title }}</a></h1>
-    <div class="dropdown" id="contest-dropdown" style="display: inline-block; margin-left: 15px;">
-        <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
-        <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">
-                <li><a class="dropdown-item" href="{{ request.path[:-11] }}">Back to Contest</a></li>
-            {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                <li><div class="dropdown-divider" style="margin-bottom: 10px;"><div></li>
-                <li><a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:-11] }}">Submissions [ADMIN]</a></li>
-                <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/addproblem">Add Problem</a></li>
-                <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/drafts">View Draft Problems</a></li>
-                <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/notify">Notify Participants</a></li>
-            {% endif %}
-        </ul>
-    </div>
+    {% if in_contest %}
+        <div class="dropdown" id="contest-dropdown" style="display: inline-block; margin-left: 15px;">
+            <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
+            <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">
+                    <li><a class="dropdown-item" href="{{ request.path[:-11] }}">Back to Contest</a></li>
+                {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                    <li><div class="dropdown-divider" style="margin-bottom: 10px;"><div></li>
+                    <li><a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:-11] }}">Submissions [ADMIN]</a></li>
+                    <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/addproblem">Add Problem</a></li>
+                    <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/drafts">View Draft Problems</a></li>
+                    <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/notify">Notify Participants</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
 </div>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
     <div id="confirm" class="hidden">
