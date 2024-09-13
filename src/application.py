@@ -200,7 +200,21 @@ def index():
         template_type = int(template[20])
         return render_template(f"homepage.html")
     else:
-        return render_template("index.html", data=data, length=-(-length // 10), points_all_time=points_all_time, points_last_week=points_last_week, recent_contests=recent_contests, is_ongoing_contest=is_ongoing_contest, contests_happening_soon=contests_happening_soon)
+        user_points_last_week = db.execute("""WITH RankedPoints AS (
+                            SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
+                                   RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
+                            FROM users u
+                            JOIN (SELECT DISTINCT problem_id, user_id
+                                  FROM submissions
+                                  WHERE correct = 1
+                                  AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
+                            JOIN problems p ON s.problem_id = p.id
+                            GROUP BY u.id, u.username, u.rating, u.admin
+                        )
+                        SELECT username, rating, admin, total_points, rank
+                        FROM RankedPoints
+                        WHERE id = :user_id""", user_id=session.get('user_id'))
+        return render_template("index.html", yes_user=len(user_points_last_week)>0, user_points_last_week=user_points_last_week, data=data, length=-(-length // 10), points_all_time=points_all_time, points_last_week=points_last_week, recent_contests=recent_contests, is_ongoing_contest=is_ongoing_contest, contests_happening_soon=contests_happening_soon)
 
 
 @app.route("/privacy")

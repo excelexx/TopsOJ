@@ -92,10 +92,25 @@
                     {% for i in range(points_last_week | length) %}
                         <tr>
                             <td>{{ i + 1 }}</td>
-                            <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
+                            <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]['username'] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
                             <td>{{ points_last_week[i]["total_points"] }}</td>
                         </tr>
                     {% endfor %}
+
+                    {% if yes_user %}
+                    <tr>
+                        <td>--</td>
+                        <td>--</a></td>
+                        <td>--</td>
+                    </tr>
+
+                    <tr>
+                        <td>{{ user_points_last_week[0]['rank']}}</td>
+                        <td class="username" data-rating="{{ user_points_last_week[0]["rating"] }}" data-admin="{{ user_points_last_week[0]["admin"] }}"><a href="/users/{{ user_points_last_week[0]['username'] }}/profile">{{ user_points_last_week[0]["username"] }}</a></td>
+                        <td>{{ user_points_last_week[0]["total_points"] }}</td>
+                    </tr>
+
+                    {% endif %}
                 </tbody>
             </table>
         </div>
