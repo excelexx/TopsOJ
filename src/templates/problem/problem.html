@@ -152,6 +152,7 @@
     document.getElementById("togglehint").addEventListener("click", function() {
         hints.classList.toggle("hidden");
     });
+    document.getElementById("answer").focus();
 
     {% if timed_mode %}
         // Select necessary elements

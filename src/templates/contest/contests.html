@@ -92,7 +92,10 @@
             <p style="margin-bottom: 0; font-size: 20px; color: gray!important;"><b>Unrated</b></p>
         {% endif %}
         <p style="margin-bottom: 0; font-size: 20px;"><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
-        <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET)</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p><br>
+        <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p>
+        {% if contest['use_window_timer'] %}
+            <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
+        {% endif %}<br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
             <a href="/contest/{{ contest['id'] }}/edit"
@@ -133,7 +136,10 @@
             <p style="margin-bottom: 0; font-size: 20px; color: gray!important;"><b>Unrated</b></p>
         {% endif %}
         <p style="margin-bottom: 0; font-size: 20px;"><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
-        <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET)</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p><br>
+        <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET)</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p>
+        {% if contest['use_window_timer'] %}
+            <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
+        {% endif %}<br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
             <a href="/contest/{{ contest['id'] }}/edit"
@@ -175,7 +181,10 @@
             <p style="margin-bottom: 0; font-size: 20px; color: gray!important;"><b>Unrated</b></p>
         {% endif %}
         <p style="margin-bottom: 0; font-size: 20px;"><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
-        <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET)</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p><br>
+        <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET)</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p>
+        {% if contest['use_window_timer'] %}
+            <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
+        {% endif %}<br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
             <a href="/contest/{{ contest['id'] }}/edit"

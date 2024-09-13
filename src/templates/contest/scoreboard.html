@@ -17,7 +17,7 @@
 {% endif %}
 <div style="display: flex; align-items: center;">
     <h1><a href="{{ request.path[:-11] }}">{{ title }}</a></h1>
-    {% if in_contest %}
+    {% if in_contest or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
         <div class="dropdown" id="contest-dropdown" style="display: inline-block; margin-left: 15px;">
             <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
             <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">

@@ -654,7 +654,6 @@ def reset_password_user(token):
 def contests():
     past = db.execute(
         "SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC")
-    print(past[0]['style'])
     current = db.execute(
         ("SELECT * FROM contests WHERE end > datetime('now') AND "
          "start <= datetime('now') ORDER BY end DESC"))
@@ -738,7 +737,7 @@ def create_contest():
     show_verdict = bool(request.form.get("show_verdicts"))
     team = bool(request.form.get("team"))
     export_category = request.form.get("export_category")
-    weight = float(request.form.get("weight"))
+    weight = float(request.form.get("weight")) if rated else 0
     
     if use_window_timer:
         window_time = request.form.get("window_time")
