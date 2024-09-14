@@ -22,14 +22,27 @@ def admin_console():
 @api.route("/problemtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def problem_todo():
+    modifier = ""
+    args = []
+    
     keywords=request.args.get("keywords",default="")
-    if keywords!="":
-        problems=db.execute("SELECT * FROM problem_todo WHERE LOWER(id) LIKE ? OR LOWER(name) LIKE ?",
-                            '%'+keywords.lower()+'%','%'+keywords.lower()+'%')
-    else:
-        problems=db.execute("SELECT * FROM problem_todo")
+    if keywords != "":
+        modifier = "WHERE LOWER(id) LIKE ? OR LOWER(name) LIKE ?"
+        args = [f'%{keywords}%', f'%{keywords}%']
 
-    return render_template("admin/todo.html", problems=problems, length=len(problems),default=keywords)
+    page = request.args.get("page")
+    if not page:
+        page = "1"
+    page = (int(page) - 1) * 50
+
+    problems = db.execute(f"SELECT * FROM problem_todo {modifier} ORDER BY id ASC LIMIT 50 OFFSET ?", *args, page)
+    length = len(db.execute(f"SELECT * FROM problem_todo {modifier}", *args))
+    
+    if len(problems) == 0:
+        flash('No such problems exist.', 'warning')
+        return redirect(url_for("admin.problem_todo"))
+
+    return render_template("admin/todo.html", problems=problems, length=length,default=keywords)
 
 @api.route("/addtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])

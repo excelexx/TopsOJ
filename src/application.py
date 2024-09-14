@@ -169,13 +169,13 @@ def index():
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
     points_all_time = db.execute("SELECT username, rating, total_points FROM users ORDER BY total_points DESC LIMIT 3")
-    points_last_week = db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
-                         FROM users u
+    points_last_week = db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
                              WHERE correct = 1
                              AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
                          JOIN problems p ON s.problem_id = p.id
+                         WHERE u.banned = 0
                          GROUP BY u.username
                          ORDER BY total_points DESC
                          LIMIT 3;
@@ -209,6 +209,7 @@ def index():
                                   WHERE correct = 1
                                   AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
                             JOIN problems p ON s.problem_id = p.id
+                            WHERE u.banned = 0
                             GROUP BY u.id, u.username, u.rating, u.admin
                         )
                         SELECT username, rating, admin, total_points, rank
@@ -900,7 +901,7 @@ def problem_rankings(problem_id):
 @app.route("/mathgym/mentalmathrankings")
 def mental_math_rankings():
     rank_data = db.execute("""
-        SELECT gl.user_id, gl.score, u.username, u.rating
+        SELECT gl.user_id, gl.score, u.username, u.rating, u.admin
         FROM game_leaderboard AS gl
         JOIN users AS u ON gl.user_id = u.id
         WHERE gl.game_type = 'mentalmath'
@@ -1480,13 +1481,12 @@ def problems():
     
     # Get top 5 problems by most recent submissions in the past 7 days
     top_5_problems = db.execute("""
-        SELECT p.*, COUNT(*) AS cnt, COUNT(DISTINCT problem_solved.user_id) AS sols
-        FROM submissions s
-        JOIN problems p ON s.problem_id = p.id
-        LEFT JOIN problem_solved ON p.id=problem_solved.problem_id
-        WHERE s.date >= datetime('now', '-7 days')
-        GROUP BY s.problem_id
-        ORDER BY cnt DESC
+        SELECT p.*, COUNT(*) AS cnt 
+        FROM submissions s 
+        JOIN problems p ON s.problem_id = p.id 
+        WHERE s.date >= datetime('now', '-7 days') 
+        GROUP BY p.id 
+        ORDER BY cnt DESC 
         LIMIT 5
     """)
     
@@ -1749,6 +1749,7 @@ def rankings():
                              WHERE correct = 1
                              AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
                          JOIN problems p ON s.problem_id = p.id
+                         WHERE u.banned = 0
                          GROUP BY u.username
                          ORDER BY total_points DESC
                          LIMIT 3;
