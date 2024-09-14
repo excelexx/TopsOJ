@@ -1978,6 +1978,8 @@ def errorhandler(e):
     if e.code == 404:
         return render_template("error/404.html"), 404
     if e.code == 500:
+        if not check_perm(['ADMIN','SUPERADMIN','SITE_TESTER','CONTENT_MANAGER']):
+            a=''
         return render_template("error/500.html",a=a), 500
     return render_template("error/generic.html", e=e), e.code
 
