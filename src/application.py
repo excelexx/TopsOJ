@@ -1141,6 +1141,7 @@ def mockgenerator():
                 file_names = [f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png" for year, tp, problem in zip(years, types, problems)]
                 pids = [f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}" for year, tp, problem in zip(years, types, problems)]
                 problems = [os.path.join(base_path, f"{year}/{tp}/{fname}") for year, tp, fname in zip(years, types, file_names)]
+                problem_type = ['mc' for i in range(problem_cnt_map[contest_type])] #mc for multiple choice
             
             elif contest_type == "amc8":
                 for group in ranges_2:
@@ -1151,6 +1152,7 @@ def mockgenerator():
                 file_names = [f"{str(year)[-2:]}_{contest_type}_p{problem}.png" for year, problem in zip(years, problems)]
                 pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
                 problems = [os.path.join(base_path, f"{year}/{fname}") for year, fname in zip(years, file_names)]
+                problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
             
             elif contest_type == "aime":
                 for group in ranges_1:
@@ -1161,11 +1163,17 @@ def mockgenerator():
                 file_names = [f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png" for year, tp, problem in zip(years, types, problems)]
                 pids = [f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}" for year, tp, problem in zip(years, types, problems)]
                 problems = [os.path.join(base_path, f"{tp[1:]}/{year}/{fname}" if year >= 2000 else f"pre_2000/{year}/{fname}") for year, tp, fname in zip(years, types, file_names)]
+                problem_type = ['fb' for i in range(problem_cnt_map[contest_type])] #fb for fill in the blank
             
             elif contest_type in ["pascal", "cayley", "fermat"]:
                 for group in ranges_2:
                     random.shuffle(group)
                 problems = [problem for group in ranges_2 for problem in group]
+                for i in range(problem_cnt_map[contest_type]):
+                    if year[i]>=2022 and problems[i]>=21:
+                        problem_type.append('fb')
+                    else:
+                        problem_type.append('mc')
                 base_path = f"static/{contest_type}/"
                 file_names = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}.png" for year, problem in zip(years, problems)]
                 pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
@@ -1187,16 +1195,18 @@ def mockgenerator():
                     raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
                 problems = [p.replace("_p0", "_p") for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])]
                 pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
+                problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
 
             elif contest_type == "aime":
                 raw_pnames = []
-                base_directory = f"static/AIME/{+type if int(year_type) >= 2000 else 'pre_2000'}/{year_type}"
+                base_directory = f"static/AIME/{type if int(year_type) >= 2000 else 'pre_2000'}/{year_type}"
                 for f in os.listdir(base_directory):
                     parts = f.split('_')
                     num = parts[-1][1:-4].zfill(2)
                     raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
                 problems = [p.replace("_p0", "_p") for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])]
                 pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
+                problem_type = ['fb' for i in range(problem_cnt_map[contest_type])]
                 
             elif contest_type in ["pascal", "cayley", "fermat"]:
                 raw_pnames = []
@@ -1207,6 +1217,12 @@ def mockgenerator():
                     raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
                 problems = [p for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])]
                 pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
+                if int(year_type)>=2022:
+                    problem_type = ['mc' for i in range(20)]
+                    for i in range(5):
+                        problem_type.append('fb')
+                else:
+                    problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
             
             answers_raw = db.execute("SELECT flag FROM problems WHERE id IN (?)", pids)
             answers = [a['flag'] for a in answers_raw]
@@ -1230,7 +1246,8 @@ def mockgenerator():
                 title += " "
             title += f"{type} ({year_type})"
         flash("Here are your problems! The timer has started.", "success")
-        return render_template("gym/mock_generator.html", problems=problems, answers=answers, generate=True, time=time, contest_type=formatted_contest_type, mock_type=mock_type, year_type=year_type, max_score=mx_score, type=type, title=title, pids=pids)
+        print(problems)
+        return render_template("gym/mock_generator.html", problem_type=problem_type, problems=problems, answers=answers, generate=True, time=time, contest_type=formatted_contest_type, mock_type=mock_type, year_type=year_type, max_score=mx_score, type=type, title=title, pids=pids)
 
     score = request.form.get("score")
     time = request.form.get("time")

@@ -232,7 +232,7 @@
                 {% endif %}
                 <div id="dropdowns" style="height: 500px; overflow-y: scroll;">
                     {% for problem in problems %}
-                        {% if contest_type == "AIME" %}
+                        {% if problem_type[loop.index0]=='fb'%}
                             <div class="flex-desktop">
                                 <span style="flex: 0.75; font-size: 20px;"><b>{{ loop.index }}: </b></span>
                                 <input type="text" class="form-control answer-choice" aria-label="Choices For problems {{ loop.index }}" id="answer-choice-{{ loop.index }}" style="border: 1px solid gray; margin-bottom: 2px; flex: 3;" maxlength="3">
