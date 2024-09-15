@@ -8,6 +8,9 @@ from math import sqrt, pow
 from re import match, search
 from io import BytesIO
 
+from h11 import Data
+from scipy import datasets
+
 from helpers import *  # noqa
 from db import db
 from datetime import datetime, timedelta
@@ -39,6 +42,12 @@ def contest(contest_id):
     if not started and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
+    
+    from_contest_page = request.args.get("fcp", default=False, type=bool)
+    if not from_contest_page:
+        in_contest = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session["user_id"])
+        if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and len(in_contest) == 0:
+            return redirect(f"/contest/{contest_id}/contestpage")
 
     org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
     organizations = set([row["org_id"] for row in org_data])
@@ -172,6 +181,22 @@ def contest(contest_id):
         end_time = ""
         
     return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, style=style, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "", problem_cnt=db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt'], contest_id=contest_id, rated=contest_info[0]['rated'], scoreboard_visible=contest_info[0]['scoreboard_visible'])
+
+@api.route('/<contest_id>/contestpage')
+def contestpage(contest_id):
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    if len(contest_info) != 1:
+        return render_template("contest/contest_noexist.html"), 404
+    
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set([row["org_id"] for row in org_data])
+    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/contests")
+    
+    in_contest = len(db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session["user_id"])) == 1
+    logged_in = session.get("user_id") is not None
+    
+    return render_template("contest/contestpage.html", contest_info=contest_info[0], in_contest=in_contest, logged_in=logged_in)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
@@ -813,7 +838,6 @@ def contest_scoreboard(contest_id):
         if contest_info[0]["use_window_timer"]:
             end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
             current_time = datetime.now(pytz.UTC)
-            duration_seconds = contest_info[0]['window_time_seconds']
             time_remaining = (end_time-current_time).total_seconds()
             hours = int(time_remaining // 3600)
             minutes = int((time_remaining % 3600) // 60)
@@ -831,8 +855,9 @@ def contest_scoreboard(contest_id):
     else:
         time_left = 0
         end_time = "00:00:00"
+    in_contest = len(user_data) == 1
     return render_template("contest/scoreboard.html",
-                           title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended, time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"], scoreboard=True)
+                           title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended, time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"], scoreboard=True, in_contest=in_contest)
 
 
 @api.route("/<contest_id>/scoreboard/ban", methods=["POST"])

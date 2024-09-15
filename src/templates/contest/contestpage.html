@@ -1,0 +1,72 @@
+{% extends "contest/layout.html" %}
+
+{% block title %}Contest Page{% endblock %}
+{% block active %}Contests{% endblock %}
+
+{% block main %}
+<h1>Contest Page For "{{ contest_info['name'] }}"</h1>
+<div class="btn-group d-flex">
+    {% if logged_in %}
+        <a href="/contest/{{ contest_info['id'] }}?fcp=True" id="join" class="btn btn-lg btn-primary flex-fill">Join Contest</a>
+    {% endif %}
+    <a href="/contest/{{ contest_info['id'] }}/scoreboard" class="btn btn-lg btn-secondary flex-fill">View Scoreboard</a>
+</div>
+<div class="card post-card" style="max-height: 600px;{% if contest_info['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
+    <div class="see-more-wrapper">
+        <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
+    </div>
+    {% if contest_info['rated'] %}
+        <p style="margin-bottom: 0; font-size: 20px; background: linear-gradient(90deg, #00bcd4, #8e44ad); -webkit-background-clip: text; color: transparent!important;"><b>Rated</b></p>
+    {% else %}
+        <p style="margin-bottom: 0; font-size: 20px; color: gray!important;"><b>Unrated</b></p>
+    {% endif %}
+    <p style="margin-bottom: 0; font-size: 20px;"><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest_info["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest_info["start"].split(' ')[0]+'T'+contest_info["start"].split(' ')[1] }}">{{ contest_info["start"] }} Eastern</a></p>
+    <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest_info["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest_info["end"].split(' ')[0]+'T'+contest_info["end"].split(' ')[1] }}">{{ contest_info["end"] }} Eastern</a></p>
+    {% if contest_info['use_window_timer'] %}
+        <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest_info['window_time_seconds'] }}</p>
+    {% endif %}<br>
+    <div id="contest-desc" class="hidden smarkdown"></div>
+    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+        <a href="/contest/{{ contest_info['id'] }}/edit"
+        style="position: absolute; top: 12px; right: 36px;">
+            <img src="/assets/images/pencil.svg"
+                onerror="this.src='/assets/images/pencil.png'"
+                alt="Edit contest"
+                class="icon svg-brand growable">
+        </a>
+        <a href="/contest/{{ contest_info['id'] }}/delete"
+        style="position: absolute; top: 12px; right: 16px;">
+            <img src="/assets/images/trash.svg"
+                onerror="this.src='/assets/images/trash.png'"
+                alt="Delete contest"
+                class="icon svg-brand growable">
+        </a>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    fetch("/api/contests?id={{ contest_info['id'] }}").then(b => b.text())
+            .then(b => JSON.parse(b)).then(b => {
+        if (b["status"] !== "success") {
+            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            return;
+        }
+	    contest_element = document.querySelector("#contest-desc");
+        contest_element.innerHTML = b["data"]["{{ contest_info['id'] }}_html"];
+        contest_element.classList.remove("hidden");
+        setTimeout(() => {
+            renderLatex();
+            seeMore();
+        }, 1000);
+    });
+
+    document.querySelector("#join").addEventListener("click", () => {
+        if (!confirm("Are you sure you want to join this contest?")) {
+            event.preventDefault();
+            return;
+        }
+    });
+</script>
+{% endblock %}
