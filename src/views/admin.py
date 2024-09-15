@@ -31,18 +31,20 @@ def problem_todo():
         args = [f'%{keywords}%', f'%{keywords}%']
 
     page = request.args.get("page")
+    print(page)
     if not page:
+        print('yes')
         page = "1"
     page = (int(page) - 1) * 50
 
     problems = db.execute(f"SELECT * FROM problem_todo {modifier} ORDER BY id ASC LIMIT 50 OFFSET ?", *args, page)
-    length = len(db.execute(f"SELECT * FROM problem_todo {modifier}", *args))
+    length = int(len(db.execute(f"SELECT * FROM problem_todo {modifier}", *args))/50)
     
     if len(problems) == 0:
         flash('No such problems exist.', 'warning')
         return redirect(url_for("admin.problem_todo"))
 
-    return render_template("admin/todo.html", problems=problems, length=length,default=keywords)
+    return render_template("admin/todo.html", problems=problems, length=length, default=keywords)
 
 @api.route("/addtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
