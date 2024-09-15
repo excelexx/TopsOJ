@@ -8,9 +8,6 @@ from math import sqrt, pow
 from re import match, search
 from io import BytesIO
 
-from h11 import Data
-from scipy import datasets
-
 from helpers import *  # noqa
 from db import db
 from datetime import datetime, timedelta
