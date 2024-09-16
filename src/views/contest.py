@@ -1,3 +1,4 @@
+from click import group
 from flask import (Blueprint, flash, redirect, render_template, request,
                    send_file, session, current_app as app)
 import logging
@@ -39,6 +40,12 @@ def contest(contest_id):
     if not started and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
+    
+    group_id = db.execute("SELECT * FROM contest_users WHERE contest_id IN (SELECT id FROM contests WHERE group_id=:gid) AND user_id=:uid", gid=contest_info[0]["group_id"], uid=session["user_id"])
+    if len(group_id) != 0 and contest_info[0]["group_id"]  and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
+        if group_id[0]['contest_id'] != contest_id:
+            flash(f"You are already participating in the contest with id {group_id[0]['contest_id']}, so you are not allowed to participate in this contest.", "danger")
+            return redirect("/contests")
     
     from_contest_page = request.args.get("fcp", default=False, type=bool)
     if not from_contest_page:
@@ -106,7 +113,7 @@ def contest(contest_id):
     if style == 'guts':
         problems_per_set = db.execute("SELECT COUNT(category) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
         viewable_categories = sorted([val['category'] for val in data if val['submitted'] and val['viewable']])
-        set_numbers = [int(search(r"^Set (\d+)$", val).group(1)) for val in viewable_categories if 'Set' in val]
+        set_numbers = [int(search(r"^Set (\d+)$", val).group_id(1)) for val in viewable_categories if 'Set' in val]
         highest_set = max((num for num in set_numbers if set_numbers.count(num) >= problems_per_set), default=None)
         if highest_set:
             highest_set += 1
@@ -165,7 +172,9 @@ def contest(contest_id):
         return redirect("/contests")
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     if (not ended and started) or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER","SITE_TESTER"]):
-        end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
+        end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id']) if contest_info[0]["use_window_timer"] else None
+        if end_time:
+            end_time = end_time[0]['end_time']
         if time_left:
             hours = int(time_left // 3600)
             minutes = int((time_left % 3600) // 60)
@@ -190,10 +199,12 @@ def contestpage(contest_id):
     if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/contests")
     
-    in_contest = len(db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session["user_id"])) == 1
+    in_contest = len(db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session["user_id"])) == 1 if session.get("user_id") else False
     logged_in = session.get("user_id") is not None
     
-    return render_template("contest/contestpage.html", contest_info=contest_info[0], in_contest=in_contest, logged_in=logged_in)
+    group_contests = db.execute("SELECT * FROM contests WHERE group_id=:gid AND id!=:cid", gid=contest_info[0]["group_id"], cid=contest_id)
+    
+    return render_template("contest/contestpage.html", contest_info=contest_info[0], in_contest=in_contest, logged_in=logged_in, group_contests=group_contests)
 
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])

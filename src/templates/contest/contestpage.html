@@ -8,9 +8,21 @@
 <div class="btn-group d-flex">
     {% if logged_in %}
         <a href="/contest/{{ contest_info['id'] }}?fcp=True" id="join" class="btn btn-lg btn-primary flex-fill">Join Contest</a>
+    {% else %}
+        <a id="join" class="btn btn-lg btn-danger flex-fill" disabled>Log in to Participate!</a>
     {% endif %}
     <a href="/contest/{{ contest_info['id'] }}/scoreboard" class="btn btn-lg btn-secondary flex-fill">View Scoreboard</a>
 </div>
+<div class="fs-3 mt-2">
+    Contest Style: <span class="badge bg-primary">{{ contest_info['style']|upper }}</span><br>
+    Contest Group ID: <span class="badge bg-primary">{{ contest_info['group_id'] }}</span><hr>
+    <span class="fs-5">If you participate in this contest, you will <b>NOT</b> be able to participate in the following contest(s):</span>
+    <ul style="max-height: 600px; overflow: auto;">
+        {% for contest in group_contests %}
+            <li><a href="/contest/{{ contest['id'] }}/contestpage">{{ contest['name'] }}</a></li>
+        {% endfor %}
+    </ul>
+</div><hr>
 <div class="card post-card" style="max-height: 600px;{% if contest_info['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
     <div class="see-more-wrapper">
         <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
@@ -62,11 +74,13 @@
         }, 1000);
     });
 
+    {% if logged_in %}
     document.querySelector("#join").addEventListener("click", () => {
         if (!confirm("Are you sure you want to join this contest?")) {
             event.preventDefault();
             return;
         }
     });
+    {% endif %}
 </script>
 {% endblock %}

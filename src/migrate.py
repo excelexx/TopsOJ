@@ -26,16 +26,7 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-contests = db.execute("SELECT * FROM contests")
-
-data = db.execute("SELECT * FROM rating_updates WHERE contest_id='sprint5'")
-users = [row['user_id'] for row in data]
-db.execute("DELETE FROM rating_updates WHERE contest_id='sprint5'")
-
-for id in users:
-    last_rating = db.execute("SELECT rating FROM rating_updates WHERE user_id=:uid ORDER BY date DESC", uid=id)[0]['rating']
-    db.execute("UPDATE users SET rating=:rating WHERE id=:uid", rating=last_rating, uid=id)
-            
+db.execute("ALTER TABLE contests ADD COLUMN group_id varchar(32)")
 
 db.execute("COMMIT")
 

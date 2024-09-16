@@ -194,6 +194,7 @@
     </form>
 </div>
 {% endif %}
+Your progress is saved even if you leave the page.
 <div id="problems" class="hidden">
     <hr>
     {% for i in range(problem_cnt) %}
@@ -260,7 +261,7 @@
         }
     }
 
-    {% if rated %}
+    {% if rated and ended %}
         document.querySelector("#update-ratings").addEventListener("click", function() {
             document.getElementById("confirm-rate").style.display = "block";
         });
@@ -306,6 +307,9 @@
         if (!confirm("Are you sure you want to submit your answers? You cannot change your answer choices nor can you return to the problems.")) {
             event.preventDefault();
             return;
+        }
+        for (let i = 1; i <= {{ problem_cnt }}; i++) {
+            localStorage.removeItem(`p${i}`);
         }
     });
     {% endif %}

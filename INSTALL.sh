@@ -165,7 +165,8 @@ CREATE TABLE 'contests'
     'private_org' integer,
     'private' boolean NOT NULL DEFAULT(0),
     'rated' boolean NOT NULL DEFAULT(0),
-    'weight' real NOT NULL DEFAULT(0)
+    'weight' real NOT NULL DEFAULT(0),
+    'group_id' varchar(64)
 );
 CREATE TABLE 'announcements' (
     'id' integer PRIMARY KEY NOT NULL,

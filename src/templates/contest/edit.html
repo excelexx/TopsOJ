@@ -62,6 +62,16 @@
         <label for="scoreboard_visible">Scoreboard Visible?</label>
     </div>
 
+    A user can only participate in one active contest of the same group at a time. Leave this option blank if you do not want restrictions.
+    <div class="form-floating">
+        <input class="form-control mb-3"
+            name="group"
+            id="group"
+            placeholder="Contest Group"
+            {% if data['group'] %}value="{{ data['group'] }}"{% endif %}>
+        <label for="group">Contest Group</label>
+    </div> <hr>
+
     <div class="mb-2 mt-3">
         <input type="checkbox" id="rated" name="rated" {% if data['rated'] %}checked{% endif %}>
         <label for="rated">Rated?</label>
