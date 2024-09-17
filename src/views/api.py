@@ -144,6 +144,11 @@ def private_contest_problem():
         return json_fail("Contest not found", 404)
     if not contest[0]['private']:
         return json_fail("Contest is public, please use /contestpublic/problem path", 403)
+    data = db.execute(("SELECT * FROM contest_problems WHERE "
+                       "contest_id=:cid AND problem_id=:pid"),
+                      cid=contest_id, pid=problem_id)
+    if len(data) == 0 or (data[0]["draft"] and not has_perm):
+        return json_fail("Problem not found", 404)
     if not check_perm(["ADMIN", "SUPERADMIN"]) and not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=data[0]["private_org"], uid=session["user_id"]):
         return json_fail("You do not have permission to view this contest", 403)
 
@@ -151,11 +156,6 @@ def private_contest_problem():
     has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"])
     if datetime.now(pytz.UTC) < start and not has_perm:
         return json_fail("The contest has not started", 403)
-    data = db.execute(("SELECT * FROM contest_problems WHERE "
-                       "contest_id=:cid AND problem_id=:pid"),
-                      cid=contest_id, pid=problem_id)
-    if len(data) == 0 or (data[0]["draft"] and not has_perm):
-        return json_fail("Problem not found", 404)
 
     description_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.md")
     description_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.html")
