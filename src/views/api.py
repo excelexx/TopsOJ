@@ -139,6 +139,8 @@ def private_contest_problem():
     contest_id = request.args["cid"]
     problem_id = request.args["pid"]
 
+	has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"])
+
     contest = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
     if len(contest) != 1:
         return json_fail("Contest not found", 404)
@@ -153,7 +155,6 @@ def private_contest_problem():
         return json_fail("You do not have permission to view this contest", 403)
 
     start = pytz.utc.localize(datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S"))
-    has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"])
     if datetime.now(pytz.UTC) < start and not has_perm:
         return json_fail("The contest has not started", 403)
 
