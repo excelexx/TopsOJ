@@ -1701,9 +1701,11 @@ def editprofile(username):
 def rankings():
     query = request.args.get("q")
     modifier = "WHERE verified=1 AND banned=0"
+    a_modifier = "WHERE u.verified=1 AND u.banned=0"
     args = []
     if query:
         modifier += " AND username LIKE ?"
+        a_modifier += "AND u.username LIKE ?"
         args = ['%' + query + '%']
     page = request.args.get("page")
     if not page:
@@ -1717,6 +1719,21 @@ def rankings():
     # Leaderboard ordered by rating
     leaderboard_rating = db.execute(
         f"SELECT * FROM users {modifier} ORDER BY rating DESC LIMIT 50 OFFSET ?", *args, page)
+
+    # Leaderboard ordered by past 7 days
+    points_last_week = db.execute(f"""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
+                         RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
+                         FROM users u
+                         LEFT JOIN (SELECT DISTINCT problem_id, user_id
+                             FROM submissions
+                             WHERE correct = 1
+                             AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
+                         LEFT JOIN problems p ON s.problem_id = p.id
+                         {a_modifier}
+                         GROUP BY u.username
+                         ORDER BY total_points DESC
+                         LIMIT 50 OFFSET ?
+                         """, *args, page)
     
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
@@ -1756,32 +1773,36 @@ def rankings():
         leaderboard_rating[3]["title"] = "This user is fourth place."
         leaderboard_rating[4]["title"] = "This user is fifth place."
 
+    images=["","","","",""]
+    title=["","","","",""]
+
+    images[0]="../assets/images/gold.png"
+    images[1]="../assets/images/silver.png"
+    images[2]="../assets/images/bronze.png"
+    images[3]="../assets/images/star.png"
+    images[4]="../assets/images/star.png"
+
+    title[0]="This user is first place."
+    title[1]="This user is second place."
+    title[2]="This user is third place."
+    title[3]="This user is fourth place."
+    title[4]="This user is fifth place."
+
     if length == 0:
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
-
-    points_last_week = db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
-                         FROM users u
-                         JOIN (SELECT DISTINCT problem_id, user_id
-                             FROM submissions
-                             WHERE correct = 1
-                             AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                         JOIN problems p ON s.problem_id = p.id
-                         WHERE u.banned = 0
-                         GROUP BY u.username
-                         ORDER BY total_points DESC
-                         LIMIT 3;
-                         """)
         
     return render_template("rankings.html", 
                            leaderboard_points=leaderboard_points, 
                            leaderboard_rating=leaderboard_rating,
+                           points_last_week=points_last_week,
+                           images=images,
+                           title=title,
                            is_ongoing_contest=is_ongoing_contest, 
                            banned_users=banned_users, 
                            length=-(-length // 50), 
                            page=page, 
-                           client_username=session['username'] if session.get("username") else None, 
-                           points_last_week=points_last_week)
+                           client_username=session['username'] if session.get("username") else None)
 
 @app.route("/organizations")
 def organizations():
