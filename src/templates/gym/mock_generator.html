@@ -450,6 +450,9 @@
             }
             problemIds.push(problemId);
         {% endfor %}
+        
+        var blank_cnt=0;
+
         for (var i = 1; i <= {{ problems|length }}; i++) {
             var select = document.getElementById('answer-choice-' + i);
             select.disabled = true; // Disable answer form choice dropdown
@@ -465,6 +468,7 @@
             anchorElement.target = "_blank";
             problem_div.appendChild(document.createElement("br"));
             problem_div.appendChild(anchorElement);
+
             {% if contest_type == "AMC 10" or contest_type == "AMC 12" %}
                 if (select.value == "no-answer") {
                     blank.push(problemIds[i-1]);
@@ -472,6 +476,26 @@
                 } else if (select.value == answer_key[i - 1]) {
                     correct.push(problemIds[i-1]);
                     score += 6;
+                } else {
+                    wrong.push(problemIds[i-1]);
+                }
+            {% elif contest_type == "Pascal" or contest_type == "Cayley" or contest_type == "Fermat" %}
+                if (select.value == "no-answer") {
+                    blank.push(problemIds[i-1]);
+                    if (blank_cnt<10){
+                        score += 2;
+                        blank_cnt += 1;
+                    }
+                } else if (select.value == answer_key[i - 1]) {
+                    correct.push(problemIds[i-1]);
+                    if (i<=10){
+                        score += 5;
+                    } else if (i<=20){
+                        score+= 6;
+                    } else{
+                        score += 8;
+                    }
+
                 } else {
                     wrong.push(problemIds[i-1]);
                 }
