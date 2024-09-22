@@ -1708,15 +1708,15 @@ def rankings():
     page = request.args.get("page")
     if not page:
         page = "1"
-    page = (int(page) - 1) * 50
+    page = (int(page) - 1) * 30
 
     # Leaderboard ordered by total points
     leaderboard_points = db.execute(
-        f"SELECT * FROM users {modifier} ORDER BY total_points DESC LIMIT 50 OFFSET ?", *args, page)
+        f"SELECT * FROM users {modifier} ORDER BY total_points DESC LIMIT 30 OFFSET ?", *args, page)
     
     # Leaderboard ordered by rating
     leaderboard_rating = db.execute(
-        f"SELECT * FROM users {modifier} ORDER BY rating DESC LIMIT 50 OFFSET ?", *args, page)
+        f"SELECT * FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?", *args, page)
     
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
@@ -1772,13 +1772,34 @@ def rankings():
                          ORDER BY total_points DESC
                          LIMIT 3;
                          """)
+
+    if session.get('username'):
+        user_points_last_week = db.execute("""WITH RankedPoints AS (
+                            SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
+                                   RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
+                            FROM users u
+                            JOIN (SELECT DISTINCT problem_id, user_id
+                                  FROM submissions
+                                  WHERE correct = 1
+                                  AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
+                            JOIN problems p ON s.problem_id = p.id
+                            WHERE u.banned = 0
+                            GROUP BY u.id, u.username, u.rating, u.admin
+                        )
+                        SELECT username, rating, admin, total_points, rank
+                        FROM RankedPoints
+                        WHERE id = :user_id""", user_id=session.get('user_id'))
+    else:
+        user_points_last_week=[]
         
     return render_template("rankings.html", 
-                           leaderboard_points=leaderboard_points, 
+                           leaderboard_points=leaderboard_points,
+                           yes_login=session.get('username'),
+                           user_points_last_week=user_points_last_week,
                            leaderboard_rating=leaderboard_rating,
                            is_ongoing_contest=is_ongoing_contest, 
                            banned_users=banned_users, 
-                           length=-(-length // 50), 
+                           length=-(-length // 30), 
                            page=page, 
                            client_username=session['username'] if session.get("username") else None, 
                            points_last_week=points_last_week)
