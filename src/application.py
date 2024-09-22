@@ -1762,11 +1762,11 @@ def rankings():
 
     points_last_week = db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
                          FROM users u
-                         JOIN (SELECT DISTINCT problem_id, user_id
+                         LEFT JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
                              WHERE correct = 1
                              AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                         JOIN problems p ON s.problem_id = p.id
+                         LEFT JOIN problems p ON s.problem_id = p.id
                          WHERE u.banned = 0
                          GROUP BY u.username
                          ORDER BY total_points DESC
@@ -1778,11 +1778,11 @@ def rankings():
                             SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
                                    RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
                             FROM users u
-                            JOIN (SELECT DISTINCT problem_id, user_id
+                            LEFT JOIN (SELECT DISTINCT problem_id, user_id
                                   FROM submissions
                                   WHERE correct = 1
                                   AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                            JOIN problems p ON s.problem_id = p.id
+                            LEFT JOIN problems p ON s.problem_id = p.id
                             WHERE u.banned = 0
                             GROUP BY u.id, u.username, u.rating, u.admin
                         )
