@@ -62,6 +62,13 @@
                                      alt="Transfer ownership"
                                      title="Transfer ownership">
                             </a>
+                            <a href="#" data-id="{{ user_data[i]['id'] }}" data-username="{{ user_data[i]['username'] }}">
+                                <img src="/assets/images/star.png"
+                                     class="icon set-admin"
+                                     data-toggle="tooltip"
+                                     alt="Set admin"
+                                     title="Set admin">
+                            </a>
                         </td>
                     {% endif %}
                 </tr>
@@ -96,6 +103,18 @@
                                            " This action is irreversible. Click here to confirm.");
             confirmDiv.querySelector("input[name=user_id]").setAttribute("value", userId);
             confirmDiv.querySelector("form").setAttribute("action", path + "/transfer");
+        });
+    }
+    for (let node of document.getElementsByClassName("set-admin")) {
+        node.parentElement.addEventListener("click", function() {
+            var username = this.getAttribute("data-username");
+            var userId = this.getAttribute("data-id");
+            confirmDiv.style.display = "block";
+            confirmDiv.querySelector(".btn")
+                    .setAttribute("value", `Are you sure you want to change ${username}'s admin status? (if he is not an admin, then will set him as admin and vice versa)` +
+                                           " Click here to confirm.");
+            confirmDiv.querySelector("input[name=user_id]").setAttribute("value", userId);
+            confirmDiv.querySelector("form").setAttribute("action", path + "/setadmin");
         });
     }
 </script>

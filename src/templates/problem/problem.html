@@ -125,22 +125,18 @@
 </div>
 {% endblock %}
 {% block script %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
 <script>
     const problemId = "{{ request.path.split('/')[2] }}";
-    document.addEventListener('DOMContentLoaded', function() {
-        let problemId = "{{ request.path.split('/')[2] }}";
-
-        let rankingLink = document.getElementById('rankinglink');
-
-        rankingLink.href = `/problemranking/${problemId}`;
-    });
     const hints = document.getElementById("hint");
     fetch("/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id=" + problemId).then(b => b.text())
             .then(b => JSON.parse(b)).then(b => {
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;
-        } document.getElementById("problem-description").innerHTML = b["data"]["description_html"];
+        } 
+        b["data"]["description_html"]=DOMPurify.sanitize(b["data"]["description_html"]);
+        document.getElementById("problem-description").innerHTML = b["data"]["description_html"];
         renderLatex();
         if (b["data"]["hints_html"] != "") {
             document.getElementById("hint-container").style.display = "block";

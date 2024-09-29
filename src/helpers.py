@@ -291,7 +291,6 @@ def update_dyn_score(contest_id, problem_id, update_curr_user=True):
         db.execute(("UPDATE contest_users SET lastAC=datetime('now'), "
                     "points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
                    cid=contest_id, points=old_points, uid=session["user_id"])
-
     # Update points of all users who previously solved the problem
     db.execute(("UPDATE contest_users SET points=points+:point_change "
                 "WHERE contest_id=:cid AND user_id IN "
@@ -321,6 +320,13 @@ def has_org_perms(org_id):
     Checks if the current user has admin perms in an organization (owner or admin)
     """
     is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+    cache = db.execute("SELECT admin FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=org_id, uid=session["user_id"]) if session.get("user_id") else []
+    if len(cache)==0:
+        ans=False
+    else:
+        ans=cache[0]['admin']
+
+    is_owner=is_owner or ans
     return is_owner or check_perm(["ADMIN", "SUPERADMIN"])
 
 def login_chk(rows):

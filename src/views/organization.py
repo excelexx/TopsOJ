@@ -69,8 +69,12 @@ def org_members(org_id):
         return render_template("organization/org_noexist.html"), 404
 
     org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    user_data = db.execute("SELECT users.* FROM users INNER JOIN organization_members ON users.id=organization_members.user_id WHERE organization_members.org_id=? ORDER BY total_points DESC", org_id)
+    user_data = db.execute("""SELECT users.id, users.username, users.total_points, users.contests_completed, users.problems_solved, users.rating, users.banned,  (users.admin OR organization_members.admin) AS admin
+                              FROM users INNER JOIN organization_members ON users.id=organization_members.user_id WHERE organization_members.org_id=? ORDER BY total_points DESC"""
+                           , org_id)
     is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+
+    print(user_data)
 
     return render_template("organization/members.html", org_data=org_data[0], user_data=user_data, is_owner=is_owner)
 
@@ -96,6 +100,35 @@ def remove_user(org_id):
     db.execute("DELETE FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id)
 
     flash("User successfully removed from organization.", "success")
+    logger.info((f'User #{user_id} removed from organization {org_data[0]["name"]} ({org_data[0]["id"]}) by '
+                 f'user #{session["user_id"]} ({session["username"]})'),
+                extra={"section": "contest"})
+    return redirect("/organization/" + org_id + "/members")
+
+@api.route("/<org_id>/members/setadmin", methods=["POST"])
+@org_admin_required
+def set_admin(org_id):
+    if not org_exists(org_id):
+        return render_template("organization/org_noexist.html"), 404
+
+    org_data = db.execute("SELECT name, id FROM organizations WHERE id=:oid", oid = org_id)
+    user_id = request.form.get("user_id")
+    if not user_id:
+        flash("No user ID specified, please try again.", "danger")
+        return redirect("/organization/" + org_id + "/members")
+        
+    if not db.execute("SELECT * FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id):
+        flash("User is not in this organization.", "danger")
+        return redirect("/organization/" + org_id + "/members")
+    if int(user_id) == session["user_id"]:
+        flash("You can not change your own admin status.", "danger")
+        return redirect("/organization/" + org_id + "/members")
+
+    original_status=db.execute("SELECT admin FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id)[0]['admin']
+
+    db.execute("UPDATE organization_members SET admin=? WHERE org_id=? AND user_id=?", not original_status, org_id, user_id)
+
+    flash("Successfully changed admin status.", "success")
     logger.info((f'User #{user_id} removed from organization {org_data[0]["name"]} ({org_data[0]["id"]}) by '
                  f'user #{session["user_id"]} ({session["username"]})'),
                 extra={"section": "contest"})
@@ -215,7 +248,7 @@ def leave_org(org_id):
     return redirect("/organization/" + org_id)
 
 @api.route("/<org_id>/edit", methods=["GET", "POST"])
-@org_admin_required
+@admin_required
 def editorganization(org_id):
     if not org_exists(org_id):
         flash('That organization does not exist', 'danger')
@@ -250,7 +283,7 @@ def editorganization(org_id):
     return redirect("/organization/" + org_id)
 
 @api.route("/<org_id>/createproblem", methods=["GET", "POST"])
-@admin_required
+@org_admin_required
 def createproblem(org_id):
     if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
