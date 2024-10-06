@@ -29,33 +29,29 @@
             </div>
         </div>
     </div>
-    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-        <div class="col-sm-6 admin-card">
-            <div class="card bg-ld-red">
-                <div class="card-body">
-                    <h5 class="card-title"><b>Data Management</b></h5>
-                    <p class="card-text">Manage the organization data, including problems, contests, and content.</p>
-                    {% if data['private'] %}
-                        <div class="btn-group btn-group-sm d-flex" role="group" aria-label="Contests &amp; Problems">
-                            <a class="btn btn-outline-primary flex-fill" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
-                            <a class="btn btn-outline-primary flex-fill" href="/contests" role="button">View Private Contests</a>
-                        </div>
-                        <div class="btn-group btn-group-sm d-flex mt-2" role="group" aria-label="Contests &amp; Problems">
-                            <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createproblem" role="button">Create Private Problem</a>
-                            <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createcontest" role="button">Create Private Contest</a>
-                        </div>
-                    {% endif %}
-                    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                        <a class="btn btn-danger org-resetpass mt-2" href="#" role="button">Reset Password</a>
-                        <hr>
-                        <span><b style="color: red!important;">WARNING:</b> Deleting an organization is <b>irreversible</b>.</span>
-                        <br>
-                        <a class="btn btn-outline-danger mt-1" href="/organization/{{ data['id'] }}/delete" role="button">Delete</a>
-                    {% endif %}
-                </div>
+    <div class="col-sm-6 admin-card">
+        <div class="card bg-ld-red">
+            <div class="card-body">
+                <h5 class="card-title"><b>Data Management</b></h5>
+                <p class="card-text">Manage the organization data, including problems, contests, and content.</p>
+                {% if data['private'] %}
+                    <div class="btn-group btn-group-sm d-flex" role="group" aria-label="Contests &amp; Problems">
+                        <a class="btn btn-outline-primary flex-fill" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
+                        <a class="btn btn-outline-primary flex-fill" href="/contests" role="button">View Private Contests</a>
+                    </div>
+                    <div class="btn-group btn-group-sm d-flex mt-2" role="group" aria-label="Contests &amp; Problems">
+                        <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createproblem" role="button">Create Private Problem</a>
+                        {% if check_perm(["ADMIN", "SUPERADMIN"]) %} <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createcontest" role="button">Create Private Contest</a> {% endif %}
+                    </div>
+                {% endif %}
+                <a class="btn btn-danger org-resetpass mt-2" href="#" role="button">Reset Password</a>
+                <hr>
+                <span><b style="color: red!important;">WARNING:</b> Deleting an organization is <b>irreversible</b>.</span>
+                <br>
+                <a class="btn btn-outline-danger mt-1" href="/organization/{{ data['id'] }}/delete" role="button">Delete</a>
             </div>
         </div>
-    {% endif %}
+    </div>
 </div>
 {% endblock %}
 {% block script %}
