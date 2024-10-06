@@ -363,7 +363,7 @@ def createproblem(org_id):
     return redirect("/problem/" + problem_id)
 
 @api.route("/<org_id>/createcontest", methods=["GET", "POST"])
-@admin_required
+@org_admin_required
 def createcontest(org_id):
     if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404

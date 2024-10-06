@@ -45,10 +45,12 @@
                     </div>
                 {% endif %}
                 <a class="btn btn-danger org-resetpass mt-2" href="#" role="button">Reset Password</a>
+                {% if check_perm(['ADMIN','SUPERADMIN']) %}
                 <hr>
                 <span><b style="color: red!important;">WARNING:</b> Deleting an organization is <b>irreversible</b>.</span>
                 <br>
                 <a class="btn btn-outline-danger mt-1" href="/organization/{{ data['id'] }}/delete" role="button">Delete</a>
+                {% endif %}
             </div>
         </div>
     </div>
