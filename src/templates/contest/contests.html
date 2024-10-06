@@ -154,6 +154,7 @@
 {% endblock %}
 
 {% block script %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
 <script>
     const idList = []
     {% for contest in future %}
@@ -172,7 +173,8 @@
             return;
         }
         for (let id of idList) {
-	    contest_element = document.querySelector("#contest-" + id)
+	        contest_element = document.querySelector("#contest-" + id);
+            b["data"][id+"_html"]=DOMPurify.sanitize(b["data"][id+"_html"]);
             contest_element.innerHTML = b["data"][id+"_html"];
             contest_element.classList.remove("hidden");
        	}

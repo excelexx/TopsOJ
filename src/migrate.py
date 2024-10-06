@@ -26,7 +26,7 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-db.execute("ALTER TABLE contests ADD COLUMN group_id varchar(32)")
+db.execute("ALTER TABLE contests ADD COLUMN weight real")
 
 db.execute("COMMIT")
 
