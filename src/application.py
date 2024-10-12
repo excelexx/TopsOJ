@@ -910,7 +910,7 @@ def mental_math_rankings():
     """)
     return render_template("gym/mentalmath_rankings.html", rank_data=rank_data)
 
-@app.route("/add",methods=['POST'])
+@app.route("/add",methods=['POST'])#add problem todo
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def add_t():
     try:

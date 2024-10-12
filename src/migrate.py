@@ -26,7 +26,14 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-db.execute("ALTER TABLE contests ADD COLUMN weight real")
+db.execute("""CREATE TABLE problem_list(
+               id INTEGER PRIMARY KEY AUTOINCREMENT,
+               org_id INTEGER DEFAULT 0,
+               name VARCHAR(256))""")
+
+db.execute("""CREATE TABLE problem_in_list(
+                pid VARCHAR(64),
+                list_id INTEGER DEFAULT 0)""")
 
 db.execute("COMMIT")
 

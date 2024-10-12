@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ list['name'] }}{% endblock %}
+{% block active %}Organization{% endblock %}
+
+{% block main %}
+<h1>Problem List: {{ list['name'] }}</h1>
+
+{% if is_admin %}
+<button onclick="window.location.href='/organization/addproblemtolist/{{list['id']}}'" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Add problem</button>
+{% endif %}
+
+<div class="flex-desktop">
+    <div style="flex: 3.1; overflow-x: auto;">
+        <table class="table table-hover table-full-width">
+            <thead class="table-dark" style="position: sticky; top: 0;">
+                <tr>
+                    <th scope="col" style="width: 9%;">Status</th>
+                    <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
+                </tr>
+            </thead>
+            <tbody class="lead">
+                {% for problem in problems %}
+                <tr>
+                    <td>
+                        {% if problem["correct"] %}
+                            <img class="icon growable"
+                                src="/assets/images/checkmark.png"
+                                data-toggle="tooltip"
+                                alt="Solved"
+                                title="You have solved this problem."
+                                style="width: 24px; height: 24px;"
+                                onerror="this.src='/assets/images/check.png'">
+                        {% else %}
+                            <img class="icon growable"
+                                src="/assets/images/wrong.png"
+                                data-toggle="tooltip"
+                                alt="Did not attempt"
+                                title="You have not attempted this problem."
+                                style="width: 24px; height: 24px;"
+                                onerror="this.src='/assets/images/times.png'">
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="/problem/{{ problem["pid"] }}">{{ problem["name"] }}</a>
+                        {% if problem["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}Add Problem to List{% endblock %}
+
+{% block main %}
+<h1>Add Problem to {{list_name}}</h1>
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+</form>
+
+<button onclick="window.location.href='/organization/{{ org_id }}'" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Back to Organization</button>
+
+
+<label for="ListName">Problem ID</label>
+<input class="form-control mb-3" type="text" id="ListName" placeholder="Problem ID">
+
+<button onclick="add_todo()" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Add problem to list</button>
+
+<script>
+    function getCSRFToken() {
+        return document.querySelector('input[name="csrf_token"]').value;
+    }
+    function sendTimeToServer(id) {
+        fetch('/organization/problemtolist/{{list_id}}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCSRFToken()
+            },
+            body: JSON.stringify({ id:id })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log(1);
+            window.location.reload();
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+
+    function add_todo(){
+        var name = document.getElementById("ListName").value;
+
+        console.log(name);
+
+        sendTimeToServer(name);
+    }
+</script>
+{% endblock %}
