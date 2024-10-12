@@ -253,11 +253,12 @@ def view_problemlist(list_id):
     lists = lists[0]
     org_id=lists['org_id']
     uid=session.get('user_id')
+    org=db.execute("SELECT * FROM organizations WHERE id=:orgid",orgid=org_id)[0]
 
     in_org=db.execute("SELECT * FROM organization_members WHERE org_id=:org_id AND user_id=:uid", org_id=org_id, uid=uid)
-    if len(in_org)==0:
-        flash(f"you need to be in the org {org_id} to view this list", "danger")
-        return redirect(f'organization/{org_id}')
+    if org['private'] and len(in_org)==0:
+        flash(f"you need to be in the private org {org_id} to view this list", "danger")
+        return redirect(f'/organization/{org_id}')
 
     problems=db.execute("""
             WITH subs AS (
@@ -623,7 +624,7 @@ def delete_org(org_id):
     lists=db.execute("SELECT * FROM problem_list WHERE org_id=:oid",oid=org_id)
     db.execute("DELETE FROM problem_list WHERE org_id=:oid",oid=org_id)
     for i in lists:
-        db.execute("DELETE FROM problem_in_list WHERE list_id-:lid",lid=i['id'])
+        db.execute("DELETE FROM problem_in_list WHERE list_id=:lid",lid=i['id'])
     db.execute("UPDATE problems SET private=0 WHERE private_org=:oid AND private=1", oid=org_id)
     db.execute("UPDATE problems SET private_org=0 WHERE private_org=:oid", oid=org_id)
     db.execute("COMMIT")
