@@ -184,6 +184,19 @@
     </table>
 </div>
 {% elif style == "amc" %}
+<style>
+    .dark .contest-problem p {
+        color: black !important;
+    }
+
+    .dark .contest-problem span {
+        color: black !important;
+    }
+
+    .dark .contest-problem div {
+        color: black !important;
+    }
+</style>
 {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
 <div id="confirm" class="hidden">
     <form method="post" style="margin-bottom: 1rem;" id="form-problem-delete">
