@@ -24,10 +24,12 @@
             <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
         </div>
         <h3 id="{{ contest['id'] }}">
-            <a href="/contest/{{ contest['id'] }}" id="contest-{{ contest['id'] }}-link">{{ contest["name"] }}</a>
+            <a href="/contest/{{ contest['id'] }}/contestpage" id="contest-{{ contest['id'] }}-link">{{ contest["name"] }}</a>
             <span data-toggle="tooltip" title="This is a(n) {{ contest['style'] }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ contest['style']|upper }}</span>
             <span data-toggle="tooltip" title="{% if contest['first_time'] %}You have not joined this contest yet{% else %}{% if contest['window_ended'] %}Your window has ended for this contest. You can view it after the contest ends.{% else %}You are currently participating in this contest.{% endif %}{% endif %}" class="badge bg-{% if contest['first_time'] %}secondary{% else %}{% if contest['window_ended'] %}danger{% else %}success{% endif %}{% endif %} rounded-pill growable ml-2">{% if contest['first_time'] %}Not Participating{% else %}{% if contest['window_ended'] %}<s style="color: #666; font-weight: normal;">Participating</s>{% else %}Participating{% endif %}{% endif %}</span>
             {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}
+            <br>
+            <a class="badge bg-secondary" href="/contest/{{ contest['id'] }}/contestpage">More Details!</a>
             {% if contest['scoreboard_visible'] %}
                 <br>
                 <a class="badge bg-secondary" href="/contest/{{ contest['id'] }}/scoreboard">View Scoreboard</a>

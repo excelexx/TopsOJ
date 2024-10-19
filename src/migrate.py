@@ -26,14 +26,16 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-db.execute("""CREATE TABLE problem_list(
-               id INTEGER PRIMARY KEY AUTOINCREMENT,
-               org_id INTEGER DEFAULT 0,
-               name VARCHAR(256))""")
-
-db.execute("""CREATE TABLE problem_in_list(
-                pid VARCHAR(64),
-                list_id INTEGER DEFAULT 0)""")
+contest_users = db.execute("SELECT * FROM contest_users WHERE contest_id='2024_mock_amc12'")
+for row in contest_users:
+    submissions = db.execute(f"SELECT * FROM submissions WHERE user_id='{row['user_id']}' AND contest_id='{row['contest_id']}'")
+    new_score = 0.0
+    for sub in submissions:
+        if sub['correct'] == 1:
+            new_score += 6.0
+        elif sub['submitted'] == 'blank':
+            new_score += 1.5
+    db.execute(f"UPDATE contest_users SET points={new_score} WHERE contest_id='2024_mock_amc12' AND user_id={row['user_id']}")
 
 db.execute("COMMIT")
 

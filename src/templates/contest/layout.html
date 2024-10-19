@@ -73,9 +73,13 @@
         var contest_end_time = formatDate("{{ end_time_contest }}");
         if (timeDiff <= 0 || currentTime == contest_end_time) {
             clearInterval(timerInterval);
-            {% if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not scoreboard %}
+            {% if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                 alert("Time is up!");
-                window.location.href = '/contests';
+                {% if style == "amc" %}
+                    document.querySelector("#user-responses").submit();
+                {% else %}
+                    window.location.href = '/contests';
+                {% endif %}
             {% endif %}
         } else {
             hours = Math.floor(timeDiff / 3600);
