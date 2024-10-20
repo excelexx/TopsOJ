@@ -185,8 +185,21 @@ def contest(contest_id):
     else:
         time_left = ""
         end_time = ""
+
+    has_perm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    if bool(contest_info[0]['private']):
+        orgid=contest_info[0]['private_org']
+        has_perm=has_perm or has_org_perm(orgid)
         
-    return render_template("contest/contest.html", title=title, scoreboard_key=scoreboard_key, data=data, ended=ended, username=session['username'], scoreboard=scoreboard, style=style, default_limit=limit, id_to_names=id_to_names, submitted=submitted, show_verdict=show_verdict, time_left=time_left, end_time=end_time, first_time=first_time, end_time_contest=end_time_contest, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "", problem_cnt=db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt'], contest_id=contest_id, rated=contest_info[0]['rated'], scoreboard_visible=contest_info[0]['scoreboard_visible'])
+    return render_template("contest/contest.html",
+                           title=title, scoreboard_key=scoreboard_key, data=data, ended=ended,
+                           username=session['username'], scoreboard=scoreboard, style=style,
+                           default_limit=limit, id_to_names=id_to_names, submitted=submitted,
+                           show_verdict=show_verdict, time_left=time_left, end_time=end_time,
+                           first_time=first_time, end_time_contest=end_time_contest,
+                           private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "",
+                           problem_cnt=db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt'],
+                           contest_id=contest_id, rated=contest_info[0]['rated'], scoreboard_visible=contest_info[0]['scoreboard_visible'], has_perm=has_perm)
 
 @api.route('/<contest_id>/contestpage')
 def contestpage(contest_id):
@@ -963,13 +976,24 @@ def contest_reset(contest_id):
     return redirect("/contest/" + contest_id + "/scoreboard")
 
 @api.route("/<contest_id>/addproblem", methods=["GET", "POST"])
-@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+@login_required
 def contest_add_problem(contest_id):
     # Ensure contest exists
     contest_info = db.execute(
         "SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
+
+    if not bool(contest_info[0]['private']):
+        if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+            flash("you do not have permission to add problem","danger")
+            return redirect('/contest/'+ contest_id)
+    else:
+        orgid=contest_info[0]['private_org']
+        hasperm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_org_perm(orgid)
+        if not hasperm:
+            flash("you do not have permission to add problem","danger")
+            return redirect('/contest/'+ contest_id)
 
     # Ensure contest hasn't ended
     if contest_ended(contest_info):

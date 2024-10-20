@@ -55,7 +55,7 @@
                 {% if scoreboard %}
                     <a class="dropdown-item" href="{{ request.path }}/scoreboard">View Scoreboard</a>
                 {% endif %}
-                {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+                {% if has_perm %}
                     <div class="dropdown-divider" style="margin-bottom: 10px;"></div>
                     <a class="dropdown-item" href="{{ request.path }}/addproblem">Add Problem</a>
                     <a class="dropdown-item" href="{{ request.path }}/exportall">Export All</a>
