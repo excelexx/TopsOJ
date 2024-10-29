@@ -990,7 +990,7 @@ def contest_add_problem(contest_id):
             return redirect('/contest/'+ contest_id)
     else:
         orgid=contest_info[0]['private_org']
-        hasperm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_org_perm(orgid)
+        hasperm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_org_perms(orgid)
         if not hasperm:
             flash("you do not have permission to add problem","danger")
             return redirect('/contest/'+ contest_id)
