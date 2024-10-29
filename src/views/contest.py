@@ -189,7 +189,7 @@ def contest(contest_id):
     has_perm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     if bool(contest_info[0]['private']):
         orgid=contest_info[0]['private_org']
-        has_perm=has_perm or has_org_perm(orgid)
+        has_perm=has_perm or has_org_perms(orgid)
         
     return render_template("contest/contest.html",
                            title=title, scoreboard_key=scoreboard_key, data=data, ended=ended,
