@@ -257,7 +257,7 @@ def view_problemlist(list_id):
 
     in_org=db.execute("SELECT * FROM organization_members WHERE org_id=:org_id AND user_id=:uid", org_id=org_id, uid=uid)
     if org['private'] and len(in_org)==0:
-        flash(f"you need to be in the private org {org_id} to view this list", "danger")
+        flash(f"you need to be in the private org {org['name']} to view this list", "danger")
         return redirect(f'/organization/{org_id}')
 
     problems=db.execute("""
@@ -267,8 +267,50 @@ def view_problemlist(list_id):
                 SELECT name, id, private FROM problems)
             SELECT l.*, subs.correct, pb.name, pb.private FROM problem_in_list AS l LEFT JOIN subs ON l.pid=subs.problem_id LEFT JOIN pb ON pb.id=l.pid WHERE l.list_id=:lid""", lid=lists['id'], uid=session.get('user_id'))
 
-    return render_template("organization/viewproblemlist.html", is_admin=has_org_perms(org_id), problems=problems, list=lists)
+    return render_template("organization/viewproblemlist.html", is_admin=has_org_perms(org_id), problems=problems, list=lists, org=org)
 
+@api.route("/problemlist/<list_id>/leaderboard")
+@login_required
+def plistleaderboard(list_id):
+    try:
+        list_id=int(list_id)
+    except:
+        flash("Invalid problem list id", "danger")
+        redirect('/')
+    lists = db.execute("SELECT * FROM problem_list WHERE id=:lid", lid=list_id)
+
+    if len(lists)==0:
+        flash("Problem list not exists", "danger")
+        return redirect("/")
+
+    lists=lists[0]
+    org_id=lists['org_id']
+    uid=session.get('user_id')
+    org=db.execute("SELECT * FROM organizations WHERE id=:orgid",orgid=org_id)[0]
+
+    in_org=db.execute("SELECT * FROM organization_members WHERE org_id=:org_id AND user_id=:uid", org_id=org_id, uid=uid)
+    if org['private'] and len(in_org)==0:
+        flash(f"you need to be in the private org {org['name']} to view this list", "danger")
+        return redirect(f'/organization/{org_id}')
+
+    leaderboard = db.execute("""
+        WITH subs AS (
+            SELECT DISTINCT correct, problem_id, user_id FROM submissions WHERE correct=1),
+        pb AS (
+            SELECT name, id FROM problems),
+        list_pb AS (
+            SELECT pid FROM problem_in_list WHERE list_id=:list_id),
+        members AS (
+            SELECT user_id FROM organization_members WHERE org_id=:org_id),
+        members_sub AS (
+            SELECT members.user_id AS user_id, subs.problem_id AS pid, pb.name AS problem_name, users.username AS username, users.rating AS rating FROM subs RIGHT JOIN members ON members.user_id=subs.user_id RIGHT JOIN list_pb ON list_pb.pid=subs.problem_id JOIN pb ON pb.id=subs.problem_id join users ON users.id=members.user_id)
+        
+        SELECT user_id, username, rating, COUNT(*) AS cnt FROM members_sub GROUP BY user_id ORDER BY cnt DESC""", list_id=list_id, org_id=org_id)
+
+    cnt_questions=len(db.execute("SELECT * FROM problem_in_list WHERE list_id=:list_id", list_id=list_id))
+
+    return render_template("organization/plistleaderboard.html", lists=lists, org=org, leaderboard=leaderboard, cnt_prob=cnt_questions)
+        
 @api.route("/<org_id>/addplist", methods=["POST"])
 @org_admin_required
 def addproblemlist(org_id):

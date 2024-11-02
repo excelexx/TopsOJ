@@ -52,5 +52,4 @@ if __name__ == "__main__":
     print(cdb('database.db'))
 
     #print(db.execute("SELECT id FROM users WHERE username=:username",username="Jerrychenjikai"))
-    print(db.execute("SELECT * FROM users WHERE username=:username",username="navyblue1"))
     #prnt()

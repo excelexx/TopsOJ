@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}{{lists['name']}} leaderboard{% endblock %}
+{% block active %}Organization{% endblock %}
+
+{% block main %}
+<h1>{{lists['name']}} leaderboard</h1>
+
+<a href="/organization/problemlist/{{lists['id']}}" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Go to Problem List</a>
+<a href="/organization/{{org['id']}}" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Back to Organization</a><br>
+<div id="point-info" style="border: 2px transparent; border-radius: 10px; display: block; padding: 10px; overflow-x: auto; background: linear-gradient(135deg, #a7e9ff, #91a9fa);">
+    Join the organization and answer one question to join the leaderboard
+</div>
+<div style="overflow-x: auto; margin-top: 15px;">
+    <table class="table table-hover table-full-width">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col" style="width: 10%;">Rank</th>
+                <th scope="col" style="width: 35%;">Username</th>
+                <th scope="col" style="width: 25%;">Problem solved/total problems</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in range(leaderboard | length) %}
+            <tr>
+                <td>{{ i + 1 }}</td>
+                <td class="username" data-rating="{{ leaderboard[i]["rating"] }}"><a href="/users/{{ leaderboard[i]["username"] }}/profile">{{ leaderboard[i]["username"] }}</a></td>
+                <td>{{ leaderboard[i]["cnt"] }}/{{cnt_prob}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+{% endblock %}

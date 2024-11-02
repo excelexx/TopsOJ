@@ -7,8 +7,10 @@
 <h1>Problem List: {{ list['name'] }}</h1>
 
 {% if is_admin %}
-<button onclick="window.location.href='/organization/addproblemtolist/{{list['id']}}'" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Add problem</button>
+<a href="/organization/addproblemtolist/{{list['id']}}" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Add Problem</a><br>
 {% endif %}
+<a href="/organization/problemlist/{{list['id']}}/leaderboard" class="badge bg-info rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Go to Leaderboard</a>
+<a href="/organization/{{org['id']}}" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Back to Organization</a><br>
 
 <div class="flex-desktop">
     <div style="flex: 3.1; overflow-x: auto;">
