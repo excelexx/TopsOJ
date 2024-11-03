@@ -303,7 +303,10 @@ def plistleaderboard(list_id):
         members AS (
             SELECT user_id FROM organization_members WHERE org_id=:org_id),
         members_sub AS (
-            SELECT members.user_id AS user_id, subs.problem_id AS pid, pb.name AS problem_name, users.username AS username, users.rating AS rating FROM subs RIGHT JOIN members ON members.user_id=subs.user_id RIGHT JOIN list_pb ON list_pb.pid=subs.problem_id JOIN pb ON pb.id=subs.problem_id join users ON users.id=members.user_id)
+            SELECT members.user_id AS user_id, subs.problem_id AS pid, pb.name AS problem_name, users.username AS username, users.rating AS rating FROM subs
+            RIGHT JOIN members ON members.user_id=subs.user_id
+            RIGHT JOIN list_pb ON list_pb.pid=subs.problem_id
+            JOIN pb ON pb.id=subs.problem_id join users ON users.id=members.user_id)
         
         SELECT user_id, username, rating, COUNT(*) AS cnt FROM members_sub GROUP BY user_id ORDER BY cnt DESC""", list_id=list_id, org_id=org_id)
 
