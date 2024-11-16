@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}Edit Tournament{% endblock %}
+
+{% block main %}
+<h1>Edit Tournament: {{tournament_name}}</h1>
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+</form>
+
+<button onclick="window.location.href='/admin/console'" class="btn btn-outline-info" id="add-todo" type="button" style="margin-bottom: 20px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Back to Admin Console</button>
+<div></div>
+<h2>Change Tournament Name</h2>
+<input class="form-control mb-3" type="text" id="NewName" placeholder="New Tournament Name">
+
+<button onclick="change_name()" class="btn btn-outline-info" id="change-name" type="button" style="margin-bottom: 20px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Change Name</button>
+
+<script>
+    function getCSRFToken() {
+        return document.querySelector('input[name="csrf_token"]').value;
+    }
+    function sendNewName(name) {
+        fetch('/tournament/edit/name', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCSRFToken()
+            },
+            body: JSON.stringify({ 'name':name })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.error) {
+            // 如果后端返回错误信息，跳转到管理控制台
+            console.error('Error:', data.error);
+            window.location.href = '/admin/console';
+            } else if (data.status === 'success') {
+                // 如果后端返回成功状态，刷新当前页面
+                window.location.reload();
+            } else {
+                console.warn('Unhandled response:', data);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+
+    function change_name(){
+        var name = document.getElementById("NewName").value;
+
+        console.log(name);
+
+        sendNewName(name);
+    }
+</script>
+{% endblock %}

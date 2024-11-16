@@ -253,7 +253,7 @@ CREATE TABLE 'problem_todo' (
     'name' varchar(256) NOT NULL
 );
 CREATE TABLE 'problem_list' (
-    'id' integer PRIMARY KEY NOT NULL
+    'id' INTEGER PRIMARY KEY NOT NULL
     'org_id' integer DEFAULT(0)
     'name' varchar(256)
 );
@@ -262,17 +262,17 @@ CREATE TABLE 'problem_in_list'(
     'list_id' integer DEFAULT(0)
 );
 CREATE TABLE tournaments (
-           id INT PRIMARY KEY
+           id INTEGER PRIMARY KEY
            name VARCHAR(256)
            status INT
 );
 CREATE TABLE tournament_teams (
-           id INT PRIMARY KEY
+           id INTEGER PRIMARY KEY
            team_user_id INT
            tournament_id INT
 )
 CREATE TABLE tournament_contests (
-           id INT PRIMARY KEY
+           id INTEGER PRIMARY KEY
            contest_id varchar(32)
            tournament_id INT
            score_multiplier REAL
