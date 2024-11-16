@@ -26,7 +26,20 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-print("NO MIGRTATE TO DO")
+
+db.execute("""CREATE TABLE tournaments (
+           id INT PRIMARY KEY,
+           name VARCHAR(256),
+           status INT)""")
+db.execute("""CREATE TABLE tournament_teams (
+           id INT PRIMARY KEY,
+           team_user_id INT,
+           tournament_id INT)""")
+db.execute("""CREATE TABLE tournament_contests (
+           id INT PRIMARY KEY,
+           contest_id varchar(32),
+           tournament_id INT,
+           score_multiplier REAL)""")
 
 db.execute("COMMIT")
 

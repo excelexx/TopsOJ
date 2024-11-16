@@ -16,7 +16,19 @@ logger = logging.getLogger("TOPSOJ")
 @api.route("/console")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def admin_console():
-    return render_template("admin/console.html", ver="v24.1.1",
+    tournaments_not_started=db.execute("""SELECT * FROM tournaments WHERE status=0""")
+    tournaments_started=db.execute("SELECT * FROM tournaments WHERE status=1")
+    tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=2")
+
+    if len(tournaments_started)==1:
+        button="End Tournament"
+    else:
+        if len(tournaments_not_started)==0:
+            button="Create Tournament"
+        else:
+            button="Edit Tournament"
+    
+    return render_template("admin/console.html", ver="v24.1.1",button=button,
                            maintenance_mode=os.path.exists('maintenance_mode'))
 
 @api.route("/problemtodo")
