@@ -61,20 +61,57 @@ def change_name():
         flash("No tournament to be changed","danger")
         return jsonify({'error': 'back to admin console'}),400
 
-    print(tournaments_not_started[0])
     tournament=tournaments_not_started[0]
 
     NewName=request.get_json()['name']
-    print(NewName)
     if not NewName:
         flash("No name specified, please try again","danger")
         return jsonify({'status': 'success'}),200
 
-    print(type(tournament['id']))
     db.execute("UPDATE tournaments SET name=? WHERE id=?", NewName, tournament['id'])
 
-    print("success")
     flash('Tournament name changed','success')
+    return jsonify({'status': 'success'}),200
+
+@api.route("/edit/add_team", methods=["POST"])
+@perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
+def add_team():
+    tournaments_not_started=db.execute("""SELECT * FROM tournaments WHERE status=0""")
+    tournaments_started=db.execute("SELECT * FROM tournaments WHERE status=1")
+    tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=2")
+
+    if len(tournaments_started)==1:
+        flash("Tournament has started, cannot add team","danger")
+        return jsonify({'error': 'back to admin console'}),400
+    elif len(tournaments_not_started)==0:
+        flash("No tournament to be changed","danger")
+        return jsonify({'error': 'back to admin console'}),400
+
+    tournament=tournaments_not_started[0]
+
+    NewTeam=request.get_json()['teamid']
+    if not NewTeam:
+        flash("No team specified, please try again","danger")
+        return jsonify({'status': 'success'}),200
+    try:
+        NewTeam=int(NewTeam)
+    except:
+        flash("Bad team id. Should be an integer","danger")
+        return jsonify({'status': 'success'}),200
+
+    team=db.execute("SELECT * FROM users WHERE id=:id AND team_account=1",id=NewTeam)
+    if len(team)!=1:
+        flash("Id provided is not a team account. Please try again","danger")
+        return jsonify({'status': 'success'}),200
+
+    cache=db.execute("SELECT * FROM tournament_teams WHERE team_user_id=:tid AND tournament_id=:toid",tid=NewTeam,toid=tournament['id'])
+    if len(cache)!=0:
+        flash("Team already exists in tournament","danger")
+        return jsonify({'status': 'success'}),200
+    
+    db.execute("INSERT INTO tournament_teams (team_user_id,tournament_id) VALUES (:tid,:toid)", tid=NewTeam, toid=tournament['id'])
+
+    flash(f'Team {team[0]["username"]} Added','success')
     return jsonify({'status': 'success'}),200
 
     
