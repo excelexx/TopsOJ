@@ -327,22 +327,26 @@ def editproblem(problem_id):
         dpv=new_points - data[0]["point_value"], pid=problem_id
     )
 
-    tags_raw = db.execute("SELECT name FROM tags")
-    old_tags = [val["tag_id"] for val in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)]
-    available_tags = [] if not tags_raw else set([val['name'] for val in tags_raw])
-    for tag in old_tags:
-        name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tag)[0]['name']
-        if name not in new_taglist:
-            db.execute("DELETE FROM problem_tags WHERE tag_id=:tid and problem_id=:pid", tid=tag, pid=problem_id)
-    already_there_raw = db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)
-    already_there = set([val["tag_id"] for val in already_there_raw])
+    # update tags
+    tags_raw = db.execute("SELECT id, name FROM tags")
+    tag_name_to_id = {tag['name']: tag['id'] for tag in tags_raw}
+    tag_id_to_name = {tag['id']: tag['name'] for tag in tags_raw}
+    old_tags = {val["tag_id"] for val in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)}
+    available_tags = set(tag_name_to_id.keys())
+    to_delete = [tag for tag in old_tags if tag_id_to_name[tag] not in new_taglist]
+    if to_delete:
+        db.execute("DELETE FROM problem_tags WHERE tag_id IN (:tids) AND problem_id=:pid", tids=to_delete, pid=problem_id)
+    already_there = {val["tag_id"] for val in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)}
     for tag in new_taglist:
         if tag not in available_tags:
             db.execute("INSERT INTO tags (name) VALUES (:name)", name=tag)
-        tid = db.execute("SELECT id FROM tags WHERE name=:name", name=tag)[0]['id']
-        if tid not in already_there:
-            db.execute(("INSERT INTO problem_tags (tag_id, problem_id) "
-                        "VALUES (:tid, :pid)"), tid=tid, pid=problem_id)
+            tag_id = db.execute("SELECT id FROM tags WHERE name=:name", name=tag)[0]['id']
+            tag_name_to_id[tag] = tag_id
+        else:
+            tag_id = tag_name_to_id[tag]
+        if tag_id not in already_there:
+            db.execute("INSERT INTO problem_tags (tag_id, problem_id) VALUES (:tid, :pid)", tid=tag_id, pid=problem_id)
+
 
     write_file('metadata/problems/' + problem_id + '/description.md', new_description_md)
     write_file('metadata/problems/' + problem_id + '/hints.md', new_hint_md)

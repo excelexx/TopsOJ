@@ -189,16 +189,17 @@
         <script src="/assets/js/auto-render.min.js"></script>
         <script src="/assets/js/renderKatex.js"></script>
         <script src="/assets/js/convertMD.js"></script>
-        {% block script %}{% endblock %}
         <script src="/assets/js/seeMore.js"></script>
         <script src="/assets/js/newPagination.js"></script>
         <script src="/assets/js/dateConvert.js"></script>
         <script src="/assets/js/grow.js"></script>
         <script src="/assets/js/bootstrap.bundle.min.js"></script>
+        <script src="/assets/js/listformhandler.js"></script>
         <script src="/assets/js/jquery.min.js"></script>
         <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/showdown/dist/showdown.min.js"></script>
+        {% block script %}{% endblock %}
     </body>
     <script>
         $(function () {
@@ -232,7 +233,7 @@
         dropdownRelease.addEventListener('click', function() {
             dropdownContent.style.display = 'block';
         });
-	dropdownContent.style.zIndes='99999';
+	dropdownContent.style.zIndex='99999';
         document.addEventListener('click', function(event) {
             var target = event.target;
             if (target !== dropdownRelease && !dropdownContent.contains(target)) {

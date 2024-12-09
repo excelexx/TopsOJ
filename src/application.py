@@ -82,12 +82,14 @@ from views.course import api as view_course # noqa
 from views.problem import api as view_problem  # noqa
 from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa
+from views.tournament import api as view_tournament
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
 app.register_blueprint(view_course, url_prefix="/course")
 app.register_blueprint(view_problem, url_prefix="/problem")
 app.register_blueprint(view_admin, url_prefix="/admin")
 app.register_blueprint(view_organization, url_prefix="/organization")
+app.register_blueprint(view_tournament, url_prefix="/tournament")
 
 # Validate settings
 if not app.config['TESTING']:
@@ -674,6 +676,7 @@ def contests():
          "start <= datetime('now') ORDER BY end DESC"))
     future = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') ORDER BY start ASC")
+    running_tournaments = db.execute("SELECT * FROM tournaments WHERE status=0")
 
     organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
     if not check_perm(["ADMIN", "SUPERADMIN"]):
@@ -703,7 +706,7 @@ def contests():
             if contest['use_window_timer']:
                 contest['window_ended'] = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(user_info[0]['end_time'], "%Y-%m-%d %H:%M:%S"))
     return render_template("contest/contests.html",
-                           past=past, current=current, future=future)
+                           past=past, current=current, future=future, running_tournaments=running_tournaments)
 
 
 @app.route("/contests/create", methods=["GET", "POST"])

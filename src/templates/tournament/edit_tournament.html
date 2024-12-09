@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block title %}Edit Tournament{% endblock %}
+{% block active %}Admin Console{% endblock %}
+
+{% block main %}
+<h1>Edit Tournament: {{ data['name'] }}</h1>
+<form autocomplete="off" method="post">
+    <div class="form-floating">
+        <input class="form-control mb-3"
+               name="name"
+               id="name"
+               value="{{ data['name'] }}"
+               placeholder="Name"
+               required>
+        <label for="name">Tournament Name</label>
+    </div>
+
+    <div class="form-floating">
+        <select class="form-select mb-3" name="status" id="status" required>
+            <option value="0" {% if data['status'] == 0 %}selected{% endif %}>0 - Ongoing</option>
+            <option value="1" {% if data['status'] == 1 %}selected{% endif %}>1 - Ended</option>
+            <option value="2" {% if data['status'] == 2 %}selected{% endif %}>2 - Not Started Yet</option>
+        </select>
+        <label for="status">Status</label>
+    </div>
+
+    <h2>Link Contests (Put contest IDs)</h2>
+    <b>IMPORTANT: </b>Make sure you input the contest ID correctly.
+
+    <div class="form-floating" id="cid-form">
+        <div class="input-group mb-3">
+            <input id="userinput-cid" type="text" class="form-control" placeholder="Add a contest ID...">
+            <div class="input-group-append">
+                <button class="btn btn-outline-info" id="enter-cid" type="button" style="margin-top: 0px;">Add</button>
+            </div>
+        </div>
+        <ul id="cidlist" class="list-group">
+            {% for cid in linked_contest_ids %}
+                <li class="list-group-item d-flex justify-content-between align-items-center cid-list-item" id="cid-{{ loop.index }}">
+                    {{ cid }}
+                    <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand" id="cid-{{ loop.index }}-del">
+                </li>
+            {% endfor %}
+        </ul> <br>
+    </div>
+
+    <a href="/tournament/edit/multipliers" class="btn btn-outline-primary mb-3">Edit Contest Multipliers</a>
+
+    <h2>Link Teams (Put user/team IDs)</h2>
+    <b>IMPORTANT: </b>Make sure you input the user ID correctly.
+
+    <div class="form-floating" id="tid-form">
+        <div class="input-group mb-3">
+            <input id="userinput-tid" type="text" class="form-control" placeholder="Add a team/user ID...">
+            <div class="input-group-append">
+                <button class="btn btn-outline-info" id="enter-tid" type="button" style="margin-top: 0px;">Add</button>
+            </div>
+        </div>
+        <ul id="tidlist" class="list-group">
+            {% for tid in linked_team_ids %}
+                <li class="list-group-item d-flex justify-content-between align-items-center tid-list-item" id="tid-{{ loop.index }}">
+                    {{ tid }}
+                    <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand" id="tid-{{ loop.index }}-del">
+                </li>
+            {% endfor %}
+        </ul> <br>
+    </div>
+
+    <a href="/tournament/edit/teamusers" class="btn btn-outline-primary">Edit Team Users</a>
+    <br>
+
+    <input class="btn btn-primary fw-bold mt-2" type="submit" id="submit" name="submit" value="Submit">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+</form>
+{% endblock %}
+{% block script %}
+<script>
+    initializeListHandlers({
+        formId: "cid-form",
+        listId: "cidlist",
+        inputName: "cidlist",
+        buttonId: "enter-cid",
+        inputId: "userinput-cid"
+    });
+
+    initializeListHandlers({
+        formId: "tid-form",
+        listId: "tidlist",
+        inputName: "tidlist",
+        buttonId: "enter-tid",
+        inputId: "userinput-tid"
+    });
+</script>
+{% endblock %}

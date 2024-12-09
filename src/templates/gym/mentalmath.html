@@ -42,9 +42,9 @@
 <a>{% if not ranked %}Play Ranked Game in {{mins}} Minutes {% endif %}</a>
 <a href="/mathgym" class="btn btn-secondary btn-lg m-2">Back to Math Gym</a>
 <!--<a href="/mathgym/mentalmathrankings" class="btn btn-secondary btn-lg m-2">Rankings</a>-->
-
-    <!-- Your custom scripts -->
-    <script>
+{% endblock %}
+{% block script %}
+<script>
         if (localStorage.getItem("mentalmath_num")) {
             document.querySelector("#numDrills").value = localStorage.getItem("mentalmath_num");
             document.querySelector("#numOps").value = localStorage.getItem("mentalmath_numOps");
