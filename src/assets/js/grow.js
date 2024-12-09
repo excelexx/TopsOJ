@@ -2,7 +2,7 @@
 
 document.querySelectorAll('.growable').forEach(function(badge) {
     badge.addEventListener('mouseover', function() {
-        this.style.transform = 'scale(1.1)';
+        this.style.transform = 'scale(1.05)';
     });
 
     badge.addEventListener('mouseout', function() {

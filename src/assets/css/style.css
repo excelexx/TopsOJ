@@ -27,7 +27,6 @@
 
 /* Change color of dropdown links on hover */
 .dropdown-content a:hover {
-    background-color: #d8d1be;
     font-weight: 525;
     text-align: center;
 }
@@ -798,19 +797,51 @@ input:-webkit-autofill:active{
     background-color: #ffffff;
 }
 
-.nav-link{
+.nav-link {
     text-align: center;
-    color: rgba(255, 255, 255, 0.55)!important;
+    color: rgba(255, 255, 255, 0.55) !important;
+    position: relative;
+    transition: color 0.3s ease;
 }
 
 .navbar-nav .nav-link.active {
     font-weight: bold;
-    color: white!important;
-    background-color: #d8d1be;
-    border-radius: 8px;
+    color: white !important;
+}
+
+.nav-link:not(.dropdown-toggle)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 0.15em;
+    border-radius: 0.15em;
+    background-color: white;
+    transition: width 0.3s ease, left 0.3s ease;
+    bottom: 10%;
+}
+
+.navbar-nav .nav-link.active:not(.dropdown-toggle)::after {
+    width: 88%;
+    left: 6%;
+}
+
+.navbar-nav .nav-link:hover:not(.dropdown-toggle)::after {
+    width: 88%;
+    left: 6%;
 }
 
 .navbar-nav .nav-link:hover {
+    color: white !important;
+}
+
+.nav-link.dropdown-toggle {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55)!important;
+}
+
+.nav-link.dropdown-toggle:hover {
     color: white!important;
 }
 

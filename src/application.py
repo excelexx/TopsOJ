@@ -1952,7 +1952,7 @@ def user_submissions():
     args.append(page)
     submissions = db.execute(("SELECT submissions.*, users.username, users.rating, users.admin FROM submissions "
                               f"LEFT JOIN users ON user_id=users.id {modifier}"
-                              " LIMIT 50 OFFSET ?"), *args)
+                              " ORDER BY submissions.date ASC LIMIT 50 OFFSET ?"), *args)
 
     return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
 
