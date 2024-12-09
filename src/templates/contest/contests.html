@@ -18,6 +18,11 @@
     </button>
 </div>
 {% endif %}
+{% if running_tournaments %}
+The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a href="/tournament/{{ running_tournaments[0]['id'] }}">View it Here</a>.
+{% endif %}
+{% if running_contests %}
+{% endif %}
 {% for contest in current %}
     <div class="card post-card" style="max-height: 600px;{% if contest['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
         <div class="see-more-wrapper">

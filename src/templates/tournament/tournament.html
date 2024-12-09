@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block title %}Tournament {{ data['name'] }}{% endblock %}
+{% block active %}Contests{% endblock %}
+
+{% block main %}
+<h1>Tournament: <b>{{ data['name'] }}</b></h1>
+<div style="overflow-x: auto;">
+    <table class="table table-hover table-full-width">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col" style="width: 10%;">Rank</th>
+                <th scope="col" style="width: 30%;">Team</th>
+                <th scope="col" style="width: 20%;">Avg Individuals Score</th>
+                <th scope="col" style="width: 15%;">Team Score</th>
+                <th scope="col" style="width: 15%;">Guts Score</th>
+                <th scope="col" style="width: 15%;">Final Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in range(scoreboard | length) %}
+            <tr>
+                <td>{{ i+1 }}</td>
+                <td>{{ scoreboard[i]['team_name'] }}</td>
+                <td>{{ scoreboard[i]['indiv_score'] }}</td>
+                <td>{{ scoreboard[i]['team_score'] }}</td>
+                <td>{{ scoreboard[i]['guts_score'] }}</td>
+                <td><b>{{ scoreboard[i]['total_score'] }}</b></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

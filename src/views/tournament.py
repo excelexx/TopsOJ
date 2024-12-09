@@ -12,14 +12,51 @@ from flask import (Blueprint, flash, redirect, render_template, request, session
                    current_app as app, url_for)
 import logging
 import os
+import json
 
 api = Blueprint("tournament", __name__)
 
 logger = logging.getLogger("TOPSOJ")
 
+# There's only 1 tournament running at a time
+# Status 0 - Running
+# Status 1 - Ended
+# Status 2 - Not started
+
+@api.route("/<tournament_id>")
+def tournament(tournament_id):
+    data = db.execute("SELECT * FROM tournaments WHERE id=?", tournament_id)
+    linked_contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", tournament_id)
+    linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)
+    linked_team_ids = [row['team_user_id'] for row in linked_teams]
+    scoreboard = []
+    for team_id in linked_team_ids:
+        row = {}
+        team = db.execute("SELECT username FROM users WHERE id=?", team_id)
+        team_name = team[0]['username']
+        row['team_name'] = team_name
+        linked_users_raw = db.execute("SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?", team_id, tournament_id)
+        linked_users = [row['user_id'] for row in linked_users_raw]
+        row['total_score'] = 0
+        for contest in linked_contests:
+            contest_id = contest['contest_id']
+            if "indiv" in contest_id:
+                avg_indiv_score = db.execute("SELECT AVG(points) AS ap FROM contest_users WHERE contest_id=? AND user_id IN (?)", contest_id, linked_users)[0]['ap']
+                row['indiv_score'] = avg_indiv_score
+                row['total_score'] += avg_indiv_score * contest['score_multiplier']
+            elif "team" in contest_id:
+                row['team_score'] = db.execute("SELECT points FROM contest_users WHERE contest_id=? AND user_id=?", contest_id, team_id)[0]['points']
+                row['total_score'] += row[f'team_score'] * contest['score_multiplier']
+            else:
+                row['guts_score'] = db.execute("SELECT points FROM contest_users WHERE contest_id=? AND user_id=?", contest_id, team_id)[0]['points']
+                row['total_score'] += row[f'guts_score'] * contest['score_multiplier']
+        scoreboard.append(row)
+    scoreboard.sort(key=lambda x: x['total_score'], reverse=True)
+    return render_template("/tournament/tournament.html", data=data[0], scoreboard=scoreboard)
+
 @api.route("/create")
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
-def tournament():
+def create_tournament():
     tournaments_not_started=db.execute("""SELECT * FROM tournaments WHERE status=0""")
     tournaments_started=db.execute("SELECT * FROM tournaments WHERE status=1")
     tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=2")
@@ -36,45 +73,122 @@ def tournament():
             #when clicked into, display a page that shows different editing options
             #like rename, add team, add contest, start tournament and so on
             #for each editing option create a separate form /tournament/edit/option
-            return edit_tournament(tournaments_not_started[0])
+            return redirect("/tournament/edit")
 
 def create_tournament():
     db.execute("INSERT INTO tournaments (name, status) VALUES ('', 0)")
     flash("Tournament successfully created!", "success")
     return redirect("/admin/console")
 
-def edit_tournament(tournament):
-    print(tournament['name'])
-    return render_template("/tournament/edit_tournament.html", tournament_name=tournament['name'])
-
-@api.route("/edit/name", methods=["POST"])
+@api.route("/edit", methods=["GET", "POST"])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
-def change_name():
-    tournaments_not_started=db.execute("""SELECT * FROM tournaments WHERE status=0""")
-    tournaments_started=db.execute("SELECT * FROM tournaments WHERE status=1")
-    tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=2")
-
-    if len(tournaments_started)==1:
-        flash("Tournament has started, cannot change name","danger")
-        return jsonify({'error': 'back to admin console'}),400
-    elif len(tournaments_not_started)==0:
-        flash("No tournament to be changed","danger")
-        return jsonify({'error': 'back to admin console'}),400
-
-    print(tournaments_not_started[0])
-    tournament=tournaments_not_started[0]
-
-    NewName=request.get_json()['name']
-    print(NewName)
-    if not NewName:
-        flash("No name specified, please try again","danger")
-        return jsonify({'status': 'success'}),200
-
-    print(type(tournament['id']))
-    db.execute("UPDATE tournaments SET name=? WHERE id=?", NewName, tournament['id'])
-
-    print("success")
-    flash('Tournament name changed','success')
-    return jsonify({'status': 'success'}),200
-
+def edit_tournament():
+    data = db.execute("SELECT * FROM tournaments WHERE status=0")
+    linked_contests = db.execute("SELECT contest_id FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
+    linked_contest_ids = [row['contest_id'] for row in linked_contests]
+    linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
+    linked_team_ids = [row['team_user_id'] for row in linked_teams]
     
+    if request.method == "GET":
+        return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_team_ids=linked_team_ids)
+    
+    new_name = request.form.get("name")
+    new_contests_raw = request.form.getlist("cidlist[]")
+    new_contests = set(json.loads(new_contests_raw[0])) if new_contests_raw else []
+    new_teams_raw = request.form.getlist("tidlist[]")
+    new_teams = set(json.loads(new_teams_raw[0])) if new_teams_raw else []
+    new_status = request.form.get("status")
+    
+    if not new_name:
+        flash("Name cannot be empty", "danger")
+        return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_team_ids=linked_team_ids)
+
+    db.execute("UPDATE tournaments SET name=?, status=? WHERE id=?", new_name, new_status, data[0]['id'])
+
+    # Update linked contests
+    tournament_id = data[0]['id']
+    old_contests = {val["contest_id"] for val in db.execute("SELECT contest_id FROM tournament_contests WHERE tournament_id=?", tournament_id)}
+    available_contests = {val['id'] for val in db.execute("SELECT id FROM contests")}
+    to_delete = old_contests - set(new_contests)
+    if to_delete:
+        db.execute("DELETE FROM tournament_contests WHERE contest_id IN (?) AND tournament_id=?", list(to_delete), tournament_id)
+    already_linked_contests = {val["contest_id"] for val in db.execute("SELECT contest_id FROM tournament_contests WHERE tournament_id=?", tournament_id)}
+    for contest_id in new_contests:
+        if contest_id not in available_contests:
+            flash(f"Contest ID {contest_id} does not exist.", "danger")
+            return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_team_ids=linked_team_ids)
+        if contest_id not in already_linked_contests:
+            db.execute("INSERT INTO tournament_contests (contest_id, tournament_id) VALUES (?, ?)", contest_id, tournament_id)
+    
+    # Update linked teams
+    old_teams = {val["team_user_id"] for val in db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)}
+    available_teams = {val['id'] for val in db.execute("SELECT id FROM users WHERE team_account=1")}
+    to_delete = old_teams - set(new_teams)
+    if to_delete:
+        db.execute("DELETE FROM tournament_teams WHERE team_user_id IN (?) AND tournament_id=?", list(to_delete), tournament_id)
+    already_linked_teams = {val["team_user_id"] for val in db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)}
+    for team_id in new_teams:
+        if int(team_id) not in available_teams:
+            flash(f"Team ID {team_id} does not exist.", "danger")
+            return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=list(already_linked_contests))
+        if team_id not in already_linked_teams:
+            db.execute("INSERT INTO tournament_teams (team_user_id, tournament_id) VALUES (?, ?)", team_id, tournament_id)
+    
+    flash("Tournament successfully updated!", "success")
+    return redirect("/admin/console")
+    
+@api.route("/edit/teamusers", methods=["GET", "POST"])
+@perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
+def edit_teamusers():
+    data = db.execute("SELECT * FROM tournaments WHERE status=0")
+    teams = db.execute("SELECT * FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
+    team_ids_raw = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
+    team_ids = [team['team_user_id'] for team in team_ids_raw]
+    for team in teams:
+        # add new key called users that links to a list of user ids and username map
+        team_users = db.execute("SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?", team['team_user_id'], data[0]['id'])
+        team['name'] = db.execute("SELECT username FROM users WHERE id=?", team['team_user_id'])[0]['username']
+        team['users'] = [{"id": user['user_id'], "username": db.execute("SELECT username FROM users WHERE id=?", user['user_id'])[0]['username']} for user in team_users]
+    
+    if request.method == "GET":
+        return render_template("/tournament/edit_teamusers.html", data=data[0], teams=teams, team_ids=team_ids)
+    
+    for team_id in team_ids:
+        new_users_raw = request.form.getlist(f"userinput-{team_id}[]")
+        new_users_list = json.loads(new_users_raw[0]) if new_users_raw else []
+        new_users = {
+            int(user) if user.isdigit() else int(re.search(r'\((\d+)\)', user).group(1))
+            for user in new_users_list
+            if user.isdigit() or re.search(r'\((\d+)\)', user)
+        }
+        old_users = {str(val["user_id"]) for val in db.execute("SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?", team_id, data[0]['id'])}
+        to_delete = old_users - new_users
+        if to_delete:
+            db.execute("DELETE FROM tournament_team_users WHERE user_id IN (?) AND team_user_id=? AND tournament_id=?", list(to_delete), team_id, data[0]['id'])
+        already_linked_users = {val["user_id"] for val in db.execute("SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?", team_id, data[0]['id'])}
+        for user_id in new_users:
+            if user_id not in already_linked_users:
+                pass
+                db.execute("INSERT INTO tournament_team_users (user_id, team_user_id, tournament_id) VALUES (?, ?, ?)", user_id, team_id, data[0]['id'])
+    
+    flash("Team users successfully updated!", "success")
+    return redirect("/admin/console")
+
+@api.route("/edit/multipliers", methods=["GET", "POST"])
+@perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
+def edit_multipliers():
+    data = db.execute("SELECT * FROM tournaments WHERE status=0")
+    contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
+
+    if request.method == "GET":
+        return render_template("/tournament/edit_multipliers.html", data=data[0], contests=contests)
+    
+    for contest in contests:
+        new_multiplier = request.form.get(f"multiplier-{contest['contest_id']}")
+        if not new_multiplier:
+            flash(f"Multiplier for contest {contest['contest_id']} cannot be empty.", "danger")
+            return render_template("/tournament/edit_multipliers.html", data=data[0], contests=contests)
+        db.execute("UPDATE tournament_contests SET score_multiplier=? WHERE contest_id=? AND tournament_id=?", new_multiplier, contest['contest_id'], data[0]['id'])
+    
+    flash("Multipliers successfully updated!", "success")
+    return redirect("/admin/console")
