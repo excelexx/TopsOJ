@@ -46,6 +46,11 @@ db.execute("""CREATE TABLE IF NOT EXISTS tournament_team_users (
            team_user_id INT,
            user_id INT,
            tournament_id INT)""")
+'''
+db.execute("""DELETE FROM tournaments""")
+db.execute("""DELETE FROM tournament_contests""")
+db.execute("""DELETE FROM tournament_teams""")
+db.execute("""DELETE FROM tournament_team_users""")'''
 
 
 # insert a dummy tournament for testing purposes, DO NOT RUN THIS ON THE REAL SERVER

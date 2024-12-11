@@ -57,13 +57,15 @@ def tournament(tournament_id):
 @api.route("/create")
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def create_tournament():
-    tournaments_not_started=db.execute("""SELECT * FROM tournaments WHERE status=0""")
-    tournaments_started=db.execute("SELECT * FROM tournaments WHERE status=1")
-    tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=2")
+    tournaments_not_started=db.execute("""SELECT * FROM tournaments WHERE status=2""")
+    tournaments_started=db.execute("SELECT * FROM tournaments WHERE status=0")
+    tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=1")
 
-    if len(tournaments_started)==1:
+    if len(tournaments_started)!=0:
         #End Tournament
-        pass
+        db.execute("UPDATE tournaments SET status=1 WHERE id=?",tournaments_started[0]['id'])
+        flash("Tournament successfully ended","success")
+        return redirect("/admin/console")
     else:
         if len(tournaments_not_started)==0:
             #Create Tournament
@@ -76,14 +78,14 @@ def create_tournament():
             return redirect("/tournament/edit")
 
 def create_tournament():
-    db.execute("INSERT INTO tournaments (name, status) VALUES ('', 0)")
+    db.execute("INSERT INTO tournaments (name, status) VALUES ('', 2)")
     flash("Tournament successfully created!", "success")
     return redirect("/admin/console")
 
 @api.route("/edit", methods=["GET", "POST"])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def edit_tournament():
-    data = db.execute("SELECT * FROM tournaments WHERE status=0")
+    data = db.execute("SELECT * FROM tournaments WHERE status=2")
     linked_contests = db.execute("SELECT contest_id FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
     linked_contest_ids = [row['contest_id'] for row in linked_contests]
     linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
@@ -140,7 +142,7 @@ def edit_tournament():
 @api.route("/edit/teamusers", methods=["GET", "POST"])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def edit_teamusers():
-    data = db.execute("SELECT * FROM tournaments WHERE status=0")
+    data = db.execute("SELECT * FROM tournaments WHERE status=2")
     teams = db.execute("SELECT * FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
     team_ids_raw = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
     team_ids = [team['team_user_id'] for team in team_ids_raw]
@@ -177,7 +179,7 @@ def edit_teamusers():
 @api.route("/edit/multipliers", methods=["GET", "POST"])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def edit_multipliers():
-    data = db.execute("SELECT * FROM tournaments WHERE status=0")
+    data = db.execute("SELECT * FROM tournaments WHERE status=2")
     contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
 
     if request.method == "GET":
