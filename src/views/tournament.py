@@ -23,6 +23,14 @@ logger = logging.getLogger("TOPSOJ")
 # Status 1 - Ended
 # Status 2 - Not started
 
+# Expected procedure (in this specific order):
+# 1. create tournament in admin console page
+# 2. edit tournament
+# 3. start the tournament in the edit page by changing the status
+# 4. tournament cannot be set to not started once started (i'm working on this)
+# 5. end tournament
+# 6. repeat above process
+
 @api.route("/<tournament_id>")
 def tournament(tournament_id):
     data = db.execute("SELECT * FROM tournaments WHERE id=?", tournament_id)
