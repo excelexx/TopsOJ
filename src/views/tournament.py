@@ -34,6 +34,9 @@ logger = logging.getLogger("TOPSOJ")
 @api.route("/<tournament_id>")
 def tournament(tournament_id):
     data = db.execute("SELECT * FROM tournaments WHERE id=?", tournament_id)
+    if len(data)==0:
+        flash("Tournament not exists","danger")
+        return redirect("/")
     linked_contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", tournament_id)
     linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)
     linked_team_ids = [row['team_user_id'] for row in linked_teams]
@@ -71,9 +74,7 @@ def create_tournament():
 
     if len(tournaments_started)!=0:
         #End Tournament
-        db.execute("UPDATE tournaments SET status=1 WHERE id=?",tournaments_started[0]['id'])
-        flash("Tournament successfully ended","success")
-        return redirect("/admin/console")
+        return redirect("/tournament/edit")
     else:
         if len(tournaments_not_started)==0:
             #Create Tournament
@@ -93,7 +94,7 @@ def create_tournament():
 @api.route("/edit", methods=["GET", "POST"])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def edit_tournament():
-    data = db.execute("SELECT * FROM tournaments WHERE status=2")
+    data = db.execute("SELECT * FROM tournaments WHERE status=2 OR status=0")
     linked_contests = db.execute("SELECT contest_id FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
     linked_contest_ids = [row['contest_id'] for row in linked_contests]
     linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
@@ -145,12 +146,18 @@ def edit_tournament():
             db.execute("INSERT INTO tournament_teams (team_user_id, tournament_id) VALUES (?, ?)", team_id, tournament_id)
     
     flash("Tournament successfully updated!", "success")
+    if new_status==0:
+        flash("Tournament successfully started","success")
+    if new_status==1:
+        flash("Tournament successfully ended","success")
+    if new_status==2:
+        flash("Tournament successfully unstarted","success")
     return redirect("/admin/console")
     
 @api.route("/edit/teamusers", methods=["GET", "POST"])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def edit_teamusers():
-    data = db.execute("SELECT * FROM tournaments WHERE status=2")
+    data = db.execute("SELECT * FROM tournaments WHERE status=2 OR status=0")
     teams = db.execute("SELECT * FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
     team_ids_raw = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
     team_ids = [team['team_user_id'] for team in team_ids_raw]
@@ -187,7 +194,7 @@ def edit_teamusers():
 @api.route("/edit/multipliers", methods=["GET", "POST"])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def edit_multipliers():
-    data = db.execute("SELECT * FROM tournaments WHERE status=2")
+    data = db.execute("SELECT * FROM tournaments WHERE status=2 OR status=0")
     contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
 
     if request.method == "GET":

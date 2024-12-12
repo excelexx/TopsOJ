@@ -4,7 +4,7 @@
 {% block active %}Admin Console{% endblock %}
 
 {% block main %}
-<h1>Edit Tournament: {{ data['name'] }}</h1>
+<h1>Edit Tournament: {{ data['name'] }} (id: {{data['id']}})</h1>
 <form autocomplete="off" method="post">
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -16,7 +16,7 @@
         <label for="name">Tournament Name</label>
     </div>
 
-    <b>IMPORTANT: </b>You will not be able to change the tournament after it has started/ended
+    <b>IMPORTANT: </b>You will not be able to edit the tournament anymore if you end it
     <div class="form-floating">
         <select class="form-select mb-3" name="status" id="status" required>
             <option value="0" {% if data['status'] == 0 %}selected{% endif %}>0 - Ongoing</option>
@@ -30,15 +30,15 @@
     <b>IMPORTANT: </b>Make sure you input the contest ID correctly.
 
     <div class="form-floating" id="cid-form">
-        <div class="input-group mb-3">
-            <input id="userinput-cid" type="text" class="form-control" placeholder="Add a contest ID...">
+        <div class="input-group mb-3" autocapitalize="none">
+            <input id="userinput-cid" type="text" class="form-control" placeholder="Add a contest ID..." autocorrect="off" autocapitalize="none">
             <div class="input-group-append">
                 <button class="btn btn-outline-info" id="enter-cid" type="button" style="margin-top: 0px;">Add</button>
             </div>
         </div>
         <ul id="cidlist" class="list-group">
             {% for cid in linked_contest_ids %}
-                <li class="list-group-item d-flex justify-content-between align-items-center cid-list-item" id="cid-{{ loop.index }}">
+                <li class="list-group-item d-flex align-items-center cid-list-item" id="cid-{{ loop.index }}">
                     {{ cid }}
                     <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand" id="cid-{{ loop.index }}-del">
                 </li>
@@ -53,7 +53,7 @@
 
     <div class="form-floating" id="tid-form">
         <div class="input-group mb-3">
-            <input id="userinput-tid" type="text" class="form-control" placeholder="Add a team/user ID...">
+            <input id="userinput-tid" type="text" class="form-control" placeholder="Add a team/user ID..." autocorrect="off" autocapitalize="none">
             <div class="input-group-append">
                 <button class="btn btn-outline-info" id="enter-tid" type="button" style="margin-top: 0px;">Add</button>
             </div>

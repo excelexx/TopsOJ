@@ -21,7 +21,7 @@ def admin_console():
     tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=1")
 
     if len(tournaments_started)==1:
-        button="End Tournament"
+        button="Edit Tournament"
     else:
         if len(tournaments_not_started)==0:
             button="Create Tournament"
