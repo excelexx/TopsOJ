@@ -30,15 +30,15 @@
     <b>IMPORTANT: </b>Make sure you input the contest ID correctly.
 
     <div class="form-floating" id="cid-form">
-        <div class="input-group mb-3" autocapitalize="none">
-            <input id="userinput-cid" type="text" class="form-control" placeholder="Add a contest ID..." autocorrect="off" autocapitalize="none">
+        <div class="input-group mb-3">
+            <input id="userinput-cid" type="text" class="form-control" placeholder="Add a contest ID..." autocorrect="off" autocapitalize="none" spellcheck="false">
             <div class="input-group-append">
                 <button class="btn btn-outline-info" id="enter-cid" type="button" style="margin-top: 0px;">Add</button>
             </div>
         </div>
         <ul id="cidlist" class="list-group">
             {% for cid in linked_contest_ids %}
-                <li class="list-group-item d-flex align-items-center cid-list-item" id="cid-{{ loop.index }}">
+                <li class="list-group-item d-flex justify-content-between align-items-center cid-list-item" id="cid-{{ loop.index }}">
                     {{ cid }}
                     <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand" id="cid-{{ loop.index }}-del">
                 </li>
@@ -83,7 +83,7 @@
         inputName: "cidlist",
         buttonId: "enter-cid",
         inputId: "userinput-cid"
-    });
+    }, capitalize=false);
 
     initializeListHandlers({
         formId: "tid-form",
@@ -91,6 +91,6 @@
         inputName: "tidlist",
         buttonId: "enter-tid",
         inputId: "userinput-tid"
-    });
+    }, capitalize=false);
 </script>
 {% endblock %}

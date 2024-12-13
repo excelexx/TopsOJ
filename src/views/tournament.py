@@ -37,6 +37,9 @@ def tournament(tournament_id):
     if len(data)==0:
         flash("Tournament not exists","danger")
         return redirect("/")
+    if data[0]['status']!=1 and not check_perm(["ADMIN", "SUPERADMIN","CONTENT_MANAGER", "SITE_TESTER"]):
+        flash("Tournament has not ended, you do not have permission to view","danger")
+        return redirect("/")
     linked_contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", tournament_id)
     linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)
     linked_team_ids = [row['team_user_id'] for row in linked_teams]
