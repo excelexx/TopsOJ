@@ -91,7 +91,7 @@
                    placeholder="Answer"
                    style="margin-bottom: 0.5rem;"
                    required>
-            <input {% if not team_account %}class="btn btn-primary problem-submit-button growable" type="submit" id="submit" value="Submit"{% endif %} {% if team_account %}class="btn btn-primary" type="button" style="cursor: not-allowed;" title="You cannot submit as you are using a team account" data-toggle="tooltip" value="Cannot Submit"{% endif %}>
+            <input {% if not team_account %}class="btn btn-primary problem-submit-button growable" type="submit" id="submit" value="Submit"{% endif %} {% if team_account %}class="btn btn-primary problem-submit-button growable" type="button" style="cursor: not-allowed;" title="You cannot submit as you are using a team account" data-toggle="tooltip" value="Cannot Submit"{% endif %}>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
 
