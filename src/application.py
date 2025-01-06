@@ -1251,7 +1251,6 @@ def mockgenerator():
                 title += " "
             title += f"{type} ({year_type})"
         flash("Here are your problems! The timer has started.", "success")
-        print(problems)
         return render_template("gym/mock_generator.html", problem_type=problem_type, problems=problems, answers=answers, generate=True, time=time, contest_type=formatted_contest_type, mock_type=mock_type, year_type=year_type, max_score=mx_score, type=type, title=title, pids=pids)
 
     score = request.form.get("score")
