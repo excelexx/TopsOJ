@@ -181,7 +181,12 @@ def problem(problem_id):
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
 
-    return render_template('problem/problem.html', data=data[0], username=session['username'], can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, streak_broken=streak_broken, streak_added=streak_added, first_streak=first_streak, new_streak=new_streak, timed_mode=timed_mode, streak_bonus=streak_bonus, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+    return render_template('problem/problem.html', data=data[0], username=session['username'],
+                           can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
+                           streak_broken=streak_broken, streak_added=streak_added,
+                           first_streak=first_streak, new_streak=new_streak,
+                           timed_mode=timed_mode, streak_bonus=streak_bonus,
+                           private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
 
 @api.route('<problem_id>/publish', methods=["POST"])
