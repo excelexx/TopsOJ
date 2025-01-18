@@ -49,16 +49,7 @@
         var name = document.getElementById("ListName").value;
 
         console.log(name);
-
-        if(name.trim()==""){
-            alert("Name cannot be empty")
-        }
-        else{
-            var result=confirm("Are you sure you want to create a problem list named "+name);
-            if(result){
-                sendTimeToServer(name);
-            }
-        }
+        sendTimeToServer(name);
     }
 </script>
 {% endblock %}
