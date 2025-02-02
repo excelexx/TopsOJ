@@ -44,17 +44,6 @@ def add_problem_into_pdatabase(pid):
 
 @api.route('<problem_id>', methods=["GET", "POST"])
 def problem(problem_id):
-    #check if the user has already solved the problem
-    # solved=db.execute("SELECT * FROM problem_solved WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
-    #    if len(solved)==0:
-    #         #if it has not already solved the problem, check if it has seen the problem before
-    #         now=datetime.now().isoformat()
-    #         solving=db.execute("SELECT * FROM unfinished_problems WHERE problem_id = :problem_id AND user_id = :user_id",problem_id=problem_id,user_id=session['user_id'])
-    #         if len(solving)==0:
-    #             #record the time the user first saw the problem
-    #             print(1)
-    #             db.execute("INSERT INTO unfinished_problems (problem_id,user_id,start_time) VALUES (:problem_id,:user_id,:start_time)",
-    #                        problem_id=problem_id,user_id=session['user_id'],start_time=now)1
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
     team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
@@ -63,12 +52,54 @@ def problem(problem_id):
     # Ensure problem exists
     if len(data) != 1 or (data[0]["draft"] == 1 and not check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER"])):
         return render_template("problem/problem_noexist.html"), 404
-    
+
     # Ensure user has perms to view the problem (if private)
     org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
     organizations = set([row["org_id"] for row in org_data])
     if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/problems")
+
+    #determine next problem in chosen problem list
+    
+    plist=request.args.get("plist",default=-1)
+    
+    plist_can_prev=False
+    plist_can_next=False
+    plist_prev=None
+    plist_next=None
+
+    if plist!=-1:
+        plist_data=db.execute("SELECT * FROM problem_list WHERE id=:id",id=plist)
+        if len(plist_data)==0:
+            plist=-1
+        else:
+            plist_data=plist_data[0]
+            org_data=db.execute("SELECT * FROM organizations WHERE id=:id",id=plist_data['org_id'])
+            #see if user is in the org
+            in_org=db.execute("SELECT * FROM organization_members WHERE user_id=:uid AND org_id=:org_id",uid=session["user_id"],org_id=plist_data['org_id']) if session.get('user_id') else []
+            #see if problem is in the plist
+            in_plist=db.execute("SELECT * FROM problem_in_list WHERE list_id=:lid AND pid=:pid",lid=plist,pid=problem_id)
+            if len(in_org)==0 and org_data['private'] and not check_perm(["ADMIN","SUPERADMIN"]):
+                plist=-1
+            elif len(in_plist)==0:
+                plist=-1
+            else:
+                problems=db.execute("""
+                    SELECT problems.name, list.* FROM problem_in_list AS list LEFT JOIN problems ON list.pid=problems.id WHERE list.list_id=:lid ORDER BY problems.name ASC""",lid=plist)
+                print(problems)
+
+                current=-1
+
+                for i in range(len(problems)):
+                    if problems[i]['pid']==problem_id:
+                        current=i
+                        break
+                if current!=len(problems)-1 and current!=-1:
+                    plist_can_next=True
+                    plist_next=problems[current+1]['pid']
+                if current!=0 and current!=-1:
+                    plist_can_prev=True
+                    plist_prev=problems[current-1]['pid']
 
     data[0]["editorial"] = read_file(f"metadata/problems/{problem_id}/editorial.md")
     data[0]["solved"] = len(
@@ -98,7 +129,12 @@ def problem(problem_id):
             nxt = "/problem/"+increment(data[0]['id'])
 
     if request.method == "GET":
-        return render_template('problem/problem.html', data=data[0], username=session['username'] if session.get("user_id") else "" , tags=sorted(tags), can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+        return render_template('problem/problem.html',
+                               data=data[0], username=session['username'] if session.get("user_id") else "" , tags=sorted(tags),
+                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account,
+                               timed_mode=timed_mode,
+                               plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
+                               private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
     
     if team_account:
         flash("You are using a team account, so you aren't allowed to submit to problems!", "danger")
@@ -157,21 +193,8 @@ def problem(problem_id):
         # bonus is logarithm function
         streak_bonus = floor(log(max(1, new_streak)))
 
-        #calculate time taken
-        # solved=db.execute("SELECT * FROM unfinished_problems WHERE user_id=:user_id AND problem_id=:problem_id",user_id=session['user_id'],problem_id=problem_id)
-        # start_time=solved[0]['start_time']
-        # start_time=datetime.fromisoformat(start_time)
-
-            # delta=datetime.now()-datetime.strptime(start_time,"%Y-%m-%d %H:%M:%S")
-            # delta=delta.total_seconds()
-        # else:
-        #     delta=-1
-
         db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
                    uid=session["user_id"], pid=problem_id)
-
-        # if len(solved)!=0:
-            # db.execute("DELETE FROM unfinished_problems WHERE problem_id=:problem_id AND user_id=:user_id",problem_id=problem_id,user_id=session['user_id'])
 
         # Update total points and problems solved
         db.execute(("UPDATE users SET total_points=total_points+:pv, "
@@ -186,6 +209,7 @@ def problem(problem_id):
                            streak_broken=streak_broken, streak_added=streak_added,
                            first_streak=first_streak, new_streak=new_streak,
                            timed_mode=timed_mode, streak_bonus=streak_bonus,
+                           plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
                            private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
 

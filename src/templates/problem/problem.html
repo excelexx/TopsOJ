@@ -82,6 +82,17 @@
             <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem (SHIFT + Right Arrow)</a>
         {% endif %}
 
+        {% if plist_can_prev and plist!=-1 %}
+            <br>
+            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="/problem/{{ plist_prev }}?plist={{plist}}">Go to previous problem list problem</a>
+        {% endif %}
+        {% if plist_can_next and plist!=-1 %}
+            {% if not plist_can_prev and plist!=-1 %}
+                <br>
+            {% endif %}
+            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="/problem/{{ plist_next }}?plist={{plist}}">Go to next problem list problem</a>
+        {% endif %}
+
     </div>
     <div style="flex: 1; padding: 4px;">
         <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">
@@ -127,6 +138,7 @@
 {% block script %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
 <script>
+    console.log("{{plist}}");
     const problemId = "{{ request.path.split('/')[2] }}";
     const hints = document.getElementById("hint");
     fetch("/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id=" + problemId).then(b => b.text())
