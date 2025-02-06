@@ -27,25 +27,32 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-db.execute("""CREATE TABLE IF NOT EXISTS tournaments (
-           id INTEGER PRIMARY KEY,
-           name VARCHAR(256),
-           status INT,
-           score REAL)""")
-db.execute("""CREATE TABLE IF NOT EXISTS tournament_teams (
-           id INTEGER PRIMARY KEY,
-           team_user_id INT,
-           tournament_id INT)""")
-db.execute("""CREATE TABLE IF NOT EXISTS tournament_contests (
-           id INTEGER PRIMARY KEY,
-           contest_id varchar(32),
-           tournament_id INT,
-           score_multiplier REAL NOT NULL DEFAULT(1.0))""")
-db.execute("""CREATE TABLE IF NOT EXISTS tournament_team_users (
-           id INTEGER PRIMARY KEY,
-           team_user_id INT,
-           user_id INT,
-           tournament_id INT)""")
+#db.execute("""CREATE TABLE IF NOT EXISTS tournaments (
+#           id INTEGER PRIMARY KEY,
+#           name VARCHAR(256),
+#           status INT,
+#           score REAL)""")
+#db.execute("""CREATE TABLE IF NOT EXISTS tournament_teams (
+#           id INTEGER PRIMARY KEY,
+#           team_user_id INT,
+#           tournament_id INT)""")
+#db.execute("""CREATE TABLE IF NOT EXISTS tournament_contests (
+#           id INTEGER PRIMARY KEY,
+#           contest_id varchar(32),
+#           tournament_id INT,
+#           score_multiplier REAL NOT NULL DEFAULT(1.0))""")
+#db.execute("""CREATE TABLE IF NOT EXISTS tournament_team_users (
+#           id INTEGER PRIMARY KEY,
+#           team_user_id INT,
+#           user_id INT,
+#           tournament_id INT)""")
+
+cid = "christmas2_team"
+users = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid", cid=cid)
+for user in users:
+    correct = db.execute("SELECT COUNT(*) as cnt FROM submissions WHERE contest_id=:cid AND user_id=:uid AND correct=1", cid=cid, uid=user['user_id'])[0]['cnt']
+    db.execute("UPDATE contest_users SET points=:pts WHERE contest_id=:cid AND user_id=:uid", pts=correct, cid=cid, uid=user['user_id'])
+    
 
 
 # insert a dummy tournament for testing purposes, DO NOT RUN THIS ON THE REAL SERVER

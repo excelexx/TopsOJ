@@ -20,6 +20,15 @@
 
     </head>
     <body class="d-flex flex-column h-100">
+        <style>
+            .sponsor-img {
+                transition: 0.3s transform ease-in-out!important;
+            }
+
+            .sponsor-img:hover {
+                transform: scale(1.03)!important;
+            }
+        </style>
         <main class="flex-shrink-0">
             <!-- Header-->
             <header style="background-color: #292121; height: 80vh;">
@@ -98,7 +107,56 @@
             <section class="py-5 border-bottom">
                 <div class="container px-5 my-5">
                     <div class="text-center mb-5">
-                        <h1 class="fw-bolder text-bg-primary bg-primary py-2 text-white rounded-pill">Testimonials</h1>
+                        <h1 class="fw-bolder py-2 px-4 d-inline-block" 
+                            style="color: #741f22;">
+                            <b>Our Sponsors / Partners</b>
+                        </h1>
+                        <h3 class="text-muted mt-3">We are deeply grateful for their invaluable support and collaboration.</h3>
+                    </div>
+                    
+                    <div class="row gx-5 justify-content-center">
+                        <div class="col-lg mb-4">
+                            <div class="card shadow-lg border-0" style="border-radius: 15px;">
+                                <div class="card-body text-center p-4">
+                                    <a class="sponsor-img" target="_blank" href="https://www.leadingaces.com/"><img src="/static/laa.png" alt="Sponsor Logo" class="img-fluid mb-2" style="max-height: 200px;"></a>
+                                    <h5 class="fw-bold">Leading Aces Academy</h5>
+                                    <p class="text-muted fs-6">Leading Aces prefers to let experience and past results speak for itself. Having trained some of the recent Canadian IMO and most of the Canadian EGMO teams, LAA's head coach, Eddy Liu, knows how to bring out the full mathematical potential of every student. Whether you're aiming to make the IMO team or simply to get ahead in day school, LAA has got a class for you. Visit their website, <a href="https://www.leadingaces.com/">leadingaces.com</a>, to learn more!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row gx-5 justify-content-center">
+                        <div class="col-lg mb-4">
+                            <div class="card shadow-lg border-0" style="border-radius: 15px;">
+                                <div class="card-body text-center p-4">
+                                    <a class="sponsor-img" target="_blank" href="https://www.3blue1brown.com/"><img src="https://yt3.googleusercontent.com/ytc/AIdro_nFzZFPLxPZRHcE3SSwzdrbuWqfoWYwLAu0_2iO6blQYAU=s900-c-k-c0x00ffffff-no-rj" alt="Sponsor Logo" class="img-fluid mb-2" style="max-height: 200px;"></a>
+                                    <h5 class="fw-bold">3Blue1Brown</h5>
+                                    <p class="text-muted fs-6"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg mb-4">
+                            <div class="card shadow-lg border-0" style="border-radius: 15px;">
+                                <div class="card-body text-center p-4">
+                                    <a class="sponsor-img" target="_blank" href="https://www.ontariocmc.ca/"><img src="https://media.licdn.com/dms/image/v2/D4E0BAQFLJz4ktxFNBw/company-logo_200_200/company-logo_200_200/0/1705205818570/ontario_competitive_mathematics_committee_logo?e=2147483647&v=beta&t=s0ptYNZAAa2zn_yVNkYfGgnmhc7EvbKff995JSTg13A" alt="Sponsor Logo" class="img-fluid mb-2" style="max-height: 200px;"></a>
+                                    <h5 class="fw-bold">Ontario Competitive Mathematics Committee</h5>
+                                    <p class="text-muted fs-6"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Testimonial section-->
+            <section class="py-5 border-bottom">
+                <div class="container px-5 my-5">
+                    <div class="text-center mb-5">
+                        <h1 class="fw-bolder py-2 px-4 d-inline-block" 
+                            style="color: #741f22;">
+                            <b>Testimonials</b>
+                        </h1>
+                        <h3 class="text-muted mt-3">Our reputation speaks for itself.</h3>
                     </div>
                     <div class="row gx-5 justify-content-center">
                         <div class="col-lg-6">
@@ -112,7 +170,7 @@
                                             <div class="fw-bold fs-6">
                                                 &mdash; Ming Yang
                                                 <span class="fw-bold text-primary mx-1">/</span>
-                                                IMO Silver Medalist
+                                                2x IMO Silver Medalist
                                             </div>
                                         </div>
                                     </div>
@@ -154,18 +212,16 @@
                     </div>
                 </div>
             </section>
-            
 
             <!-- Blog preview section-->
             <section class="py-5">
                 <div class="container px-5 my-5">
-                    <div class="row gx-5 justify-content-center">
-                        <div class="col-lg-8 col-xl-6">
-                            <div class="text-center">
-                                <h2 class="fw-bolder">Latest Contests</h2>
-                                <p class="lead fw-normal text-muted mb-5">Join our exciting global contests! Tackle unique, high-quality problems and win amazing prizes.</p>
-                            </div>
-                        </div>
+                    <div class="text-center mb-5">
+                        <h1 class="fw-bolder py-2 px-4 d-inline-block" 
+                            style="color: #741f22;">
+                            <b>Latest Contests</b>
+                        </h1>
+                        <h3 class="text-muted mt-3">Join our exciting global contests! Tackle unique, high-quality problems and win amazing prizes.</h3>
                     </div>
                     <div class="row gx-5">
                         <div class="col-lg-4 mb-5">
@@ -279,7 +335,7 @@
                         <span class="text-white mx-1">&middot;</span>
                         <a class="link-light small" href="/terms">Terms</a>
                         <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="mailto: topsonlinejudge@gmail.com">Contact</a>
+                        <a class="link-light small" href="mailto: general@topsoj.com">Contact</a>
                     </div>
                 </div>
             </div>

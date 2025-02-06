@@ -5,7 +5,7 @@ import os
 import shutil
 import zipfile
 from io import BytesIO
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from math import floor, log
 
 UTC = timezone.utc
@@ -120,7 +120,7 @@ def problem(problem_id):
         return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
 
     check = data[0]["flag"] == ans
-    most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 AND contest_id IS NULL ORDER BY date DESC LIMIT 1", uid=session["user_id"])
+    most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 ORDER BY date DESC LIMIT 1", uid=session["user_id"])
     db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
                 "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
                user_id=session["user_id"], problem_id=problem_id, check=check, flag=ans)
@@ -141,17 +141,17 @@ def problem(problem_id):
         previous_AC_submissions = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1", uid=session["user_id"])
         if len(most_recent_sub_date) > 0:
             most_recent_sub_date = most_recent_sub_date[0]['date']
-            diff = (datetime.now(pytz.UTC).date()-pytz.utc.localize(datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S")).date()).days
+            diff = timedelta(seconds=(datetime.now(pytz.UTC) - pytz.utc.localize(datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S"))).total_seconds()).total_seconds()
             # write_file("test2.txt", f"{previous_AC_submissions}\n{most_recent_sub_date}\n{diff}\n{datetime.now(pytz.UTC)}\n{pytz.utc.localize(datetime.strptime(most_recent_sub_date, '%Y-%m-%d %H:%M:%S'))}")
-            if diff == 1 or current_streak == 0:
-                streak_added = True
+            if diff <= 86400:
+                #streak_added = True
                 db.execute("UPDATE users SET streak=streak+1 WHERE id=:uid", uid=session["user_id"])
-            elif diff > 1:
-                streak_broken = True
+            elif diff > 86400:
+                #streak_broken = True
                 db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=session["user_id"])
         elif len(previous_AC_submissions) == 1:
             db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=session["user_id"])
-            first_streak = True
+            #first_streak = True
         new_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=session["user_id"])[0]['streak']
 
         # bonus is logarithm function

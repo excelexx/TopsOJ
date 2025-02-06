@@ -18,7 +18,7 @@
     </button>
 </div>
 {% endif %}
-{% if running_tournaments %}
+{% if running_tournaments and check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
 The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a href="/tournament/{{ running_tournaments[0]['id'] }}">View it Here</a>.
 {% endif %}
 {% if running_contests %}

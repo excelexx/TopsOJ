@@ -54,6 +54,7 @@ def public_problem():
         "editorial_md": editorial_md,
         "editorial_html": editorial_html,
         "flag_hint": data[0]["flag_hint"],
+        "point_value": data[0]["point_value"]
     }
     return json_success(returns)
 

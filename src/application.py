@@ -1124,7 +1124,7 @@ def mockgenerator():
             "fermat" : 25
         }
 
-        problems, answers, pids = [], [], []
+        problems, answers, pids, problem_type = [], [], [], []
         if not contest_type or not mock_type or not year_type:
             return render_template("gym/mock_generator.html", generate=False, year_map=year_map, time_map=time_map)
         
@@ -1174,7 +1174,7 @@ def mockgenerator():
                     random.shuffle(group)
                 problems = [problem for group in ranges_2 for problem in group]
                 for i in range(problem_cnt_map[contest_type]):
-                    if year[i]>=2022 and problems[i]>=21:
+                    if years[i]>=2022 and problems[i]>=21:
                         problem_type.append('fb')
                     else:
                         problem_type.append('mc')

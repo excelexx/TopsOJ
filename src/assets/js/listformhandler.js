@@ -1,10 +1,10 @@
-function initializeListHandlers({ formId, listId, inputName, buttonId, inputId }) {
+function initializeListHandlers({ formId, listId, inputName, buttonId, inputId, capitalizeFirstChar = true }) {
     const [form, list, input, button] = [formId, listId, inputId, buttonId].map(id => document.getElementById(id));
     const updateHiddenInput = () => form.appendChild(Object.assign(form.querySelector(`input[name="${inputName}[]"]`) || document.createElement('input'), {
         type: 'hidden', name: `${inputName}[]`, value: JSON.stringify([...list.children].map(li => li.textContent.trim()))
     }));
     const addListItem = text => {
-        const formatted = text.trim().replace(/^./, c => c.toUpperCase());
+        const formatted = text.trim().replace(/^./, c => capitalizeFirstChar ? c.toUpperCase() : c);
         if (!formatted || [...list.children].some(li => li.textContent.trim() === formatted)) return alert(`Value already added or cannot be empty!`);
         const li = Object.assign(document.createElement('li'), {
             className: 'list-group-item d-flex justify-content-between align-items-center', textContent: formatted

@@ -4,7 +4,11 @@
 {% block active %}Server Uptime{% endblock %}
 
 {% block main %}
-<h1>TopsOJ Server Uptime</h1><br>
+<div class="mb-3">
+    <h1>TopsOJ Server Uptime</h1>
+    <a class="lead fs-4" href="uptime.topsoj.com">View External Uptime Page</a>
+</div>
+
 <script type="text/javascript" src="https://static.hetrix.io/iframeResizer/iframeResizer.min.js"></script>
 <iframe class="htframe" src="https://wl.hetrixtools.com/report/uptime/e575014d7aa861c4b98b9e6819caf51a/" width="100%" scrolling="no" style="border:none;" sandbox="allow-scripts allow-same-origin allow-popups" onload="iFrameResize([{log:false}],'.htframe')"></iframe>
 {% endblock %}

@@ -113,7 +113,7 @@ def contest(contest_id):
     if style == 'guts':
         problems_per_set = db.execute("SELECT COUNT(category) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
         viewable_categories = sorted([val['category'] for val in data if val['submitted'] and val['viewable']])
-        set_numbers = [int(search(r"^Set (\d+)$", val).group_id(1)) for val in viewable_categories if 'Set' in val]
+        set_numbers = [int(search(r"^Set (\d+)$", val).group(1)) for val in viewable_categories if 'Set' in val]
         highest_set = max((num for num in set_numbers if set_numbers.count(num) >= problems_per_set), default=None)
         if highest_set:
             highest_set += 1
