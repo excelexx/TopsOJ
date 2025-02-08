@@ -68,6 +68,11 @@ def tournament(tournament_id):
     scoreboard.sort(key=lambda x: x['total_score'], reverse=True)
     return render_template("/tournament/tournament.html", data=data[0], scoreboard=scoreboard)
 
+def actually_create_tournament():
+    db.execute("INSERT INTO tournaments (name, status) VALUES ('', 2)")
+    flash("Tournament successfully created!", "success")
+    return redirect("/admin/console")
+
 @api.route("/create")
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def create_tournament():
@@ -81,18 +86,13 @@ def create_tournament():
     else:
         if len(tournaments_not_started)==0:
             #Create Tournament
-            return create_tournament()
+            return actually_create_tournament()
         else:
             #Edit Tournament
             #when clicked into, display a page that shows different editing options
             #like rename, add team, add contest, start tournament and so on
             #for each editing option create a separate form /tournament/edit/option
             return redirect("/tournament/edit")
-
-def create_tournament():
-    db.execute("INSERT INTO tournaments (name, status) VALUES ('', 2)")
-    flash("Tournament successfully created!", "success")
-    return redirect("/admin/console")
 
 @api.route("/edit", methods=["GET", "POST"])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
