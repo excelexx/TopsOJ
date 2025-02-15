@@ -107,13 +107,26 @@
             <table class="table table-hover table-full-width">
                 <thead class="table-dark">
                     <tr>
-                        <th scope="col" style="width: 40%;">Problem List Name</th>
+                        <th scope="col" style="width: 70%;">Problem List Name</th>
+                        {% if check_perm(["ADMIN", "SUPERADMIN"]) or owned %}
+                            <th scope="col" style="width: 30%;">Actions</th>
+                        {%endif%}
                     </tr>
                 </thead>
                 <tbody>
                     {% for item in problem_lists %}
                         <tr>
                             <td><a href="/organization/problemlist/{{ item['id'] }}">{{ item['name'] }}</a></td>
+                            {% if check_perm(["ADMIN", "SUPERADMIN"]) or owned %}
+                                <td><a href="/organization/problemlist/delete/{{ item['id'] }}/{{data['id']}}"
+                                        onclick="return confirm('Are you sure you want to delete this problem list?')">
+                                    <img src="/assets/images/trash.png"
+                                    class="icon transfer-ownership"
+                                    data-toggle="tooltip"
+                                    alt="Delete problem list"
+                                    title="Delete problem list">
+                                </a></td>
+                            {%endif%}
                         </tr>
                     {% endfor %}
                 </tbody>

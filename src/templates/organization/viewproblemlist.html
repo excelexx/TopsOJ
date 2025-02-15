@@ -44,7 +44,7 @@
                         {% endif %}
                     </td>
                     <td>
-                        <a href="/problem/{{ problem["pid"] }}">{{ problem["name"] }}</a>
+                        <a href="/problem/{{ problem["pid"] }}?plist={{list['id']}}">{{ problem["name"] }}</a>
                         {% if problem["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
                     </td>
                 </tr>

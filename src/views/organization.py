@@ -63,7 +63,10 @@ def organization(org_id):
 
     problem_lists = db.execute("SELECT * FROM problem_list WHERE org_id=:org_id", org_id=org_id)
     
-    return render_template("organization/organization.html", org_id=org_id, problem_lists=problem_lists, data=data[0], owner=owner, member_count=member_count,inside_organization=inside_organization, owned=owned, all_time_points=all_time_points, upcoming_contests=upcoming_contests, current_contests=current_contests, past_contests=past_contests)
+    return render_template("organization/organization.html", org_id=org_id, problem_lists=problem_lists, data=data[0],
+                           owner=owner, member_count=member_count,inside_organization=inside_organization, owned=owned,
+                           all_time_points=all_time_points, upcoming_contests=upcoming_contests,
+                           current_contests=current_contests, past_contests=past_contests)
 
 @api.route("/<org_id>/members")
 def org_members(org_id):
@@ -180,6 +183,24 @@ def org_dashboard(org_id):
     data = db.execute("SELECT * FROM organizations WHERE id=?", org_id)
     return render_template("organization/dashboard.html", data=data[0])
 
+@api.route("/problemlist/delete/<plist_id>/<org_id>")
+@org_admin_required
+def del_plist(plist_id,org_id):
+    plists=db.execute("SELECT * FROM problem_list WHERE id=:id",id=plist_id)
+    if len(plists)==0:
+        flash("list not exists","danger")
+        return redirect('/')
+    if plists[0]['org_id']!=int(org_id):
+        flash("This list does not belong to your organization","danger")
+        return redirect('/')
+
+    db.execute("DELETE FROM problem_list WHERE id=:id",id=plist_id)
+    db.execute("DELETE FROM problem_in_list WHERE list_id=:id",id=plist_id)
+
+    flash("list successfully deleted","success")
+    return redirect('/organization/'+str(plists[0]['org_id']))
+    
+
 @api.route("/<org_id>/createproblemlist")
 @org_admin_required
 def create_plist(org_id):
@@ -265,7 +286,7 @@ def view_problemlist(list_id):
                 SELECT DISTINCT correct, problem_id FROM submissions WHERE correct=1 AND user_id=:uid),
             pb AS (
                 SELECT name, id, private FROM problems)
-            SELECT l.*, subs.correct, pb.name, pb.private FROM problem_in_list AS l LEFT JOIN subs ON l.pid=subs.problem_id LEFT JOIN pb ON pb.id=l.pid WHERE l.list_id=:lid""", lid=lists['id'], uid=session.get('user_id'))
+            SELECT l.*, subs.correct, pb.name, pb.private FROM problem_in_list AS l LEFT JOIN subs ON l.pid=subs.problem_id LEFT JOIN pb ON pb.id=l.pid WHERE l.list_id=:lid ORDER BY pb.name ASC""", lid=lists['id'], uid=session.get('user_id'))
 
     return render_template("organization/viewproblemlist.html", is_admin=has_org_perms(org_id), problems=problems, list=lists, org=org)
 
