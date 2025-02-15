@@ -45,6 +45,11 @@ def add_problem_into_pdatabase(pid):
 
 @api.route('<problem_id>', methods=["GET", "POST"])
 def problem(problem_id):
+    data=db.execute("SELECT * FROM bookmarks WHERE pid=:pid AND uid=:uid", pid=problem_id, uid=session["user_id"]) if session.get("user_id") else []
+    bookmarked=True
+    if len(data)==0:
+        bookmarked=False
+    
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
     team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
@@ -134,7 +139,7 @@ def problem(problem_id):
         return render_template('problem/problem.html',
                                data=data[0], username=session['username'] if session.get("user_id") else "" , tags=sorted(tags),
                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account,
-                               timed_mode=timed_mode,
+                               timed_mode=timed_mode, bookmarked=bookmarked,
                                plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
                                private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
     
@@ -165,7 +170,9 @@ def problem(problem_id):
 
     if not check:
         flash('The answer you submitted was incorrect', 'danger')
-        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+        return render_template('problem/problem.html', data=data[0],
+                               timed_mode=timed_mode, bookmarked=bookmarked,
+                               private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
     # Check if user already solved this problem
     check = db.execute(
@@ -210,7 +217,7 @@ def problem(problem_id):
                            can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
                            streak_broken=streak_broken, streak_added=streak_added,
                            first_streak=first_streak, new_streak=new_streak,
-                           timed_mode=timed_mode, streak_bonus=streak_bonus,
+                           timed_mode=timed_mode, streak_bonus=streak_bonus, bookmarked=bookmarked,
                            plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
                            private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
@@ -242,6 +249,26 @@ def publish_problem(problem_id):
     add_problem_into_pdatabase(problem_id)
     
     return redirect("/problem/" + problem_id)
+
+@api.route('<problem_id>/bookmark')
+@login_required
+def bookmark_problem(problem_id):
+    data = db.execute("SELECT * FROM problems WHERE id=:problem_id", problem_id=problem_id)
+
+    if len(data)==0:
+        flash("Problem not exists","danger")
+        return redirect("/")
+
+    data = db.execute("SELECT * FROM bookmarks WHERE pid=:problem_id AND uid=:uid",problem_id=problem_id,uid=session['user_id'])
+
+    if len(data)==0:
+        db.execute("INSERT INTO bookmarks (uid, pid) VALUES (:uid, :pid)", uid=session['user_id'], pid=problem_id)
+        flash("Problem successfully bookmarked","success")
+        return redirect("/problem/"+problem_id)
+    else:
+        db.execute("DELETE FROM bookmarks WHERE uid=:uid AND pid=:pid", uid=session['user_id'],pid=problem_id)
+        flash("Problem successfully unbookmarked","success")
+        return redirect("/problem/"+problem_id)
 
 
 @api.route('<problem_id>/editorial')

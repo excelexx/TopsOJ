@@ -170,6 +170,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="zero-solves">Problems with Zero Solves</button>
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="client-hide-solves">Problems I Haven't Solved</button>
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="silly">Problems I Sillied</button>
+            <button class="btn btn-outline-info w-100 fs-5 mb-1" id="bookmark">Problems I bookmarked</button>
             <button class="btn btn-outline-info w-100 fs-5" id="get-random-item">Get Random Problem</button>
             <hr>
             <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
@@ -349,6 +350,23 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 url.search += '&silly=true';
             } else {
                 url.search = '?silly=true';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    document.querySelector("#bookmark").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('bookmarked')) {
+            url.searchParams.set('bookmarked', 'true');
+        } else {
+            if (url.search) {
+                url.search += '&bookmarked=true';
+            } else {
+                url.search = '?bookmarked=true';
             }
         } if (url.searchParams.has('page')) {
             url.searchParams.delete('page')

@@ -1299,6 +1299,16 @@ def problems():
     else:
         silly=False
 
+    bookmarked=request.args.get("bookmarked",default="false")
+    if bookmarked=='true':
+        bookmarked=True
+    else:
+        bookmarked=False
+
+    if bookmarked or silly and not session.get('user_id'):
+        flash("You need to log in to use bookmarked or silly filter","danger")
+        return redirect("/problems")
+
     keywords=request.args.get("keywords",default="")
     original=keywords
     
@@ -1362,18 +1372,18 @@ def problems():
     
     # create query
     args = []
-    modifier = " WHERE (draft=0"
     if not silly:
         query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
         count_query = "SELECT COUNT(*) AS cnt FROM problems p"
+        modifier = " WHERE (draft=0"
     else:
-        query = """WITH wrong AS (
+        query = ("WITH " if not bookmarked else "") + """wrong AS (
                 SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
                 FROM submissions
                 GROUP BY user_id, problem_id)
                 SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id
                 LEFT JOIN wrong ON p.id=wrong.problem_id"""
-        count_query = """WITH wrong AS (
+        count_query = ("WITH " if not bookmarked else "") + """wrong AS (
                 SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
                 FROM submissions
                 GROUP BY user_id, problem_id)
@@ -1381,6 +1391,19 @@ def problems():
                 LEFT JOIN wrong ON p.id=wrong.problem_id"""
         args.append(session['user_id'])
         modifier = " WHERE wrong.correct=0 AND wrong.user_id=? AND (draft=0"
+
+    if bookmarked:
+        query="""WITH bm AS (
+                SELECT pid FROM bookmarks WHERE uid=?)"""+("," if silly else "") +query+"""
+                INNER JOIN bm ON bm.pid=p.id"""
+        count_query="""WITH bm AS (
+                SELECT pid FROM bookmarks WHERE uid=?)"""+("," if silly else "") +count_query+"""
+                INNER JOIN bm ON bm.pid=p.id"""
+        args.insert(0,session['user_id'])
+
+        print(query)
+        print()
+        print(count_query)
 
     if keywords!="":
         original=keywords

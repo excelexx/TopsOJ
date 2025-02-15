@@ -27,63 +27,9 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-db.execute("""CREATE TABLE IF NOT EXISTS tournaments (
-           id INTEGER PRIMARY KEY,
-           name VARCHAR(256),
-           status INT,
-           score REAL)""")
-db.execute("""CREATE TABLE IF NOT EXISTS tournament_teams (
-           id INTEGER PRIMARY KEY,
-           team_user_id INT,
-           tournament_id INT)""")
-db.execute("""CREATE TABLE IF NOT EXISTS tournament_contests (
-           id INTEGER PRIMARY KEY,
-           contest_id varchar(32),
-           tournament_id INT,
-           score_multiplier REAL NOT NULL DEFAULT(1.0))""")
-db.execute("""CREATE TABLE IF NOT EXISTS tournament_team_users (
-           id INTEGER PRIMARY KEY,
-           team_user_id INT,
-           user_id INT,
-           tournament_id INT)""")
-'''
-db.execute("""DELETE FROM tournaments""")
-db.execute("""DELETE FROM tournament_contests""")
-db.execute("""DELETE FROM tournament_teams""")
-db.execute("""DELETE FROM tournament_team_users""")'''
-
-
-# insert a dummy tournament for testing purposes, DO NOT RUN THIS ON THE REAL SERVER
-
-"""db.execute(("INSERT INTO tournament_contests(contest_id, tournament_id, score_multiplier) "
-           "VALUES(?, 1, ?)"), "test-team-1", 7)
-db.execute(("INSERT INTO tournament_contests(contest_id, tournament_id, score_multiplier) "
-           "VALUES(?, 1, ?)"), "test-indiv-1", 10)
-db.execute(("INSERT INTO tournament_contests(contest_id, tournament_id, score_multiplier) "
-           "VALUES(?, 1, ?)"), "test-guts-1", 1)
-
-for i in tqdm(range(1, 21)):
-    team_name = f"t-{i}"
-    db.execute(("INSERT INTO users(username, password, email, join_date, verified, team_account) "
-                "VALUES(?, ?, ?, datetime('now'), 1, 1)"),
-               team_name, "1", f"{team_name}@gmail.com")
-    team_id = db.execute("SELECT * FROM users WHERE username=?", team_name)[0]['id']
-    db.execute(("INSERT INTO tournament_teams(team_user_id, tournament_id) "
-               "VALUES(?, 1)"), team_id)
-    db.execute(("INSERT INTO contest_users(contest_id, user_id, points, lastAC) "
-                "VALUES(?, ?, ?, ?)"), "test-team-1", team_id, randint(1, 20), datetime.now(pytz.UTC)-timedelta(randint(1, 100000)))
-    db.execute(("INSERT INTO contest_users(contest_id, user_id, points, lastAC) "
-                "VALUES(?, ?, ?, ?)"), "test-guts-1", team_id, randint(1, 140), datetime.now(pytz.UTC)-timedelta(randint(1, 100000)))
-    for j in range(1, 5):
-        user_name = f"{team_name}-user-{j}"
-        db.execute(("INSERT INTO users(username, password, email, join_date, verified) "
-                    "VALUES(?, ?, ?, datetime('now'), 1)"),
-                user_name, "1", f"{user_name}@gmail.com")
-        user_id = db.execute("SELECT * FROM users WHERE username=?", user_name)[0]['id']
-        db.execute(("INSERT INTO tournament_team_users(team_user_id, user_id, tournament_id) "
-                    "VALUES(?, ?, 1)"), team_id, user_id)
-        db.execute(("INSERT INTO contest_users(contest_id, user_id, points, lastAC) "
-                    "VALUES(?, ?, ?, ?)"), "test-indiv-1", user_id, randint(1, 14), datetime.now(pytz.UTC)-timedelta(randint(1, 100000)))"""
+db.execute("""CREATE TABLE IF NOT EXISTS bookmarks (
+           uid INTEGER,
+           pid VARCHAR(64))""")
     
 
 db.execute("COMMIT")

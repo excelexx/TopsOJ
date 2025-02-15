@@ -13,6 +13,11 @@
         <img class="svg-green icon" src="/assets/images/check.svg"
              alt="Solved" onerror="this.src='/assets/images/check.png'">
     {% endif %}
+    <a  href="/problem/{{data['id']}}/bookmark">
+        <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.png"
+        class="icon transfer-ownership"
+        data-toggle="tooltip">
+    </a>
     {{ data["name"] }}
     {% if data["private"] %}<a href="/organization/{{ data["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This problem is private to the organization "{{ private_org_name }}".' data-toggle="tooltip">Private</a>{% endif %}
 </h1>
