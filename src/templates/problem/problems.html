@@ -98,6 +98,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
         <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
             <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
+            <button class="btn btn-outline-info w-100 fs-5 mb-1" id="save-filter">Save Filter</button>
             <div class="dropdown mb-2">
                 <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
                 <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
@@ -218,10 +219,11 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         document.querySelector('#filter-cate').insertAdjacentElement('Beforebegin',button);
     }
 
-    if(window.location.search){
+    document.querySelector("#save-filter").addEventListener("click", function () {
         const url = new URL(document.location.href);
         localStorage.setItem('problems_link',url.toString());
-    }
+        location.reload(false);
+    });
 
     function search_problems(){
         var inputText = document.getElementById("searchProblem").value;
