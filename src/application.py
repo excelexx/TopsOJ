@@ -1305,7 +1305,7 @@ def problems():
     else:
         bookmarked=False
 
-    if bookmarked or silly and not session.get('user_id'):
+    if (bookmarked or silly) and not session.get('user_id'):
         flash("You need to log in to use bookmarked or silly filter","danger")
         return redirect("/problems")
 
