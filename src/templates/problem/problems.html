@@ -216,7 +216,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             window.location.href = prev_url;
         });
 
-        document.querySelector('#filter-cate').insertAdjacentElement('Beforebegin',button);
+        document.querySelector('#save-filter').insertAdjacentElement('Afterend',button);
     }
 
     document.querySelector("#save-filter").addEventListener("click", function () {
