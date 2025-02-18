@@ -99,7 +99,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
             <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
             <div class="dropdown mb-2">
-                <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
+                <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
                 <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
                     <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
                     <li><div class="dropdown-divider mb-3" style="margin-left: 2px;"><div></li>
@@ -200,6 +200,28 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     let sliderTrack = document.querySelector(".slider-track");
     let sliderMaxValue = 10; // Update the maximum value here
 
+    const prev_url = localStorage.getItem('problems_link');
+    if(prev_url!=null){
+        const button = document.createElement('button');
+
+        button.innerText = 'Previous Filter';
+        button.id = "prev-filter";
+        button.className = "btn btn-outline-info w-100 fs-5 mb-1";
+
+        console.log(prev_url);
+
+        button.addEventListener('click', function() {
+            window.location.href = prev_url;
+        });
+
+        document.querySelector('#filter-cate').insertAdjacentElement('Beforebegin',button);
+    }
+
+    if(window.location.search){
+        const url = new URL(document.location.href);
+        localStorage.setItem('problems_link',url.toString());
+    }
+
     function search_problems(){
         var inputText = document.getElementById("searchProblem").value;
 
@@ -215,7 +237,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         } if (url.searchParams.has('page')) {
             url.searchParams.delete('page')
         }
-    
+
         window.location.href = url.toString();
 
         window.location.href = link;
@@ -297,7 +319,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         } if (url.searchParams.has('page')) {
             url.searchParams.delete('page')
         }
-    
+
         window.location.href = url.toString();
     });
 

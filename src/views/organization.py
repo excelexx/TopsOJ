@@ -4,6 +4,7 @@ import logging
 import os
 
 from helpers import *  # noqa
+import quicksort
 from db import *
 
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -287,6 +288,7 @@ def view_problemlist(list_id):
             pb AS (
                 SELECT name, id, private FROM problems)
             SELECT l.*, subs.correct, pb.name, pb.private FROM problem_in_list AS l LEFT JOIN subs ON l.pid=subs.problem_id LEFT JOIN pb ON pb.id=l.pid WHERE l.list_id=:lid ORDER BY pb.name ASC""", lid=lists['id'], uid=session.get('user_id'))
+    quicksort.quicksort(problems,0,len(problems)-1,'name')
 
     return render_template("organization/viewproblemlist.html", is_admin=has_org_perms(org_id), problems=problems, list=lists, org=org)
 

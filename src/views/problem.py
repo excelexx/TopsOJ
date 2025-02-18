@@ -7,6 +7,7 @@ import zipfile
 from io import BytesIO
 from datetime import datetime, timezone
 from math import floor, log
+import quicksort
 
 UTC = timezone.utc
 
@@ -86,7 +87,8 @@ def problem(problem_id):
             else:
                 problems=db.execute("""
                     SELECT problems.name, list.* FROM problem_in_list AS list LEFT JOIN problems ON list.pid=problems.id WHERE list.list_id=:lid ORDER BY problems.name ASC""",lid=plist)
-                print(problems)
+                quicksort.quicksort(problems,0,len(problems)-1,'name')
+                #print(problems)
 
                 current=-1
 

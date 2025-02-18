@@ -9,6 +9,7 @@ from datetime import datetime, timezone, timedelta
 from io import BytesIO
 import random
 import pytz
+import quicksort
 
 UTC = timezone.utc
 
@@ -1250,7 +1251,6 @@ def mockgenerator():
                 title += " "
             title += f"{type} ({year_type})"
         flash("Here are your problems! The timer has started.", "success")
-        print(problems)
         return render_template("gym/mock_generator.html", problem_type=problem_type, problems=problems, answers=answers, generate=True, time=time, contest_type=formatted_contest_type, mock_type=mock_type, year_type=year_type, max_score=mx_score, type=type, title=title, pids=pids)
 
     score = request.form.get("score")
@@ -1431,21 +1431,29 @@ def problems():
     query += modifier+')'
     count_query += modifier+')'
     query += " GROUP BY p.id"
+
     if order_type:
         reverse = order_type[0] == '-'
         if reverse:
             order_type = order_type[1:]
         if order_type == "name":
             query += " ORDER BY p.name"
+            index="name"
         elif order_type == "category":
             query += " ORDER BY category"
+            index="category"
         elif order_type == "points":
             query += " ORDER BY p.point_value"
+            index="point_value"
         elif order_type == "solves":
             query += " ORDER BY sols"
+            index="sols"
         query += " DESC" if reverse else " ASC"
     else:
+        reverse=False
         query += " ORDER BY p.id ASC"
+        index="id"
+        
     data = db.execute(query, *args)
     selectable_problems=[]
 
@@ -1460,6 +1468,10 @@ def problems():
     if (length == 0):
         flash('No such problems exist.', 'warning')
         return redirect("/problems")
+
+    quicksort.quicksort(data,0,len(data)-1,index)
+    if reverse:
+        data.reverse()
     
     for row in data:
         tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]

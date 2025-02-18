@@ -4,7 +4,7 @@
 {% block active %}Admin Console{% endblock %}
 
 {% block main %}
-<h1>Edit Tournament: {{ data['name'] }}</h1>
+<h1>Edit Tournament: {{ data['name'] }} (id: {{data['id']}})</h1>
 <form autocomplete="off" method="post">
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -16,6 +16,7 @@
         <label for="name">Tournament Name</label>
     </div>
 
+    <b>IMPORTANT: </b>You will not be able to edit the tournament anymore if you end it
     <div class="form-floating">
         <select class="form-select mb-3" name="status" id="status" required>
             <option value="0" {% if data['status'] == 0 %}selected{% endif %}>0 - Ongoing</option>
@@ -30,7 +31,7 @@
 
     <div class="form-floating" id="cid-form">
         <div class="input-group mb-3">
-            <input id="userinput-cid" type="text" class="form-control" placeholder="Add a contest ID...">
+            <input id="userinput-cid" type="text" class="form-control" placeholder="Add a contest ID..." autocorrect="off" autocapitalize="none" spellcheck="false">
             <div class="input-group-append">
                 <button class="btn btn-outline-info" id="enter-cid" type="button" style="margin-top: 0px;">Add</button>
             </div>
@@ -52,7 +53,7 @@
 
     <div class="form-floating" id="tid-form">
         <div class="input-group mb-3">
-            <input id="userinput-tid" type="text" class="form-control" placeholder="Add a team/user ID...">
+            <input id="userinput-tid" type="text" class="form-control" placeholder="Add a team/user ID..." autocorrect="off" autocapitalize="none">
             <div class="input-group-append">
                 <button class="btn btn-outline-info" id="enter-tid" type="button" style="margin-top: 0px;">Add</button>
             </div>
@@ -81,17 +82,27 @@
         listId: "cidlist",
         inputName: "cidlist",
         buttonId: "enter-cid",
+<<<<<<< HEAD
         inputId: "userinput-cid",
         capitalizeFirstChar: false
     });
+=======
+        inputId: "userinput-cid"
+    }, capitalize=false);
+>>>>>>> a21a3450bbeb072b78b5f8e82b46a340fea5242a
 
     initializeListHandlers({
         formId: "tid-form",
         listId: "tidlist",
         inputName: "tidlist",
         buttonId: "enter-tid",
+<<<<<<< HEAD
         inputId: "userinput-tid",
         capitalizeFirstChar: false
     });
+=======
+        inputId: "userinput-tid"
+    }, capitalize=false);
+>>>>>>> a21a3450bbeb072b78b5f8e82b46a340fea5242a
 </script>
 {% endblock %}
