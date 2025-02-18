@@ -98,6 +98,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
         <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
             <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
+            <button class="btn btn-outline-info w-100 fs-5 mb-1" id="save-filter">Save Filter</button>
             <div class="dropdown mb-2">
                 <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
                 <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
@@ -170,6 +171,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="zero-solves">Problems with Zero Solves</button>
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="client-hide-solves">Problems I Haven't Solved</button>
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="silly">Problems I Sillied</button>
+            <button class="btn btn-outline-info w-100 fs-5 mb-1" id="bookmark">Problems I bookmarked</button>
             <button class="btn btn-outline-info w-100 fs-5" id="get-random-item">Get Random Problem</button>
             <hr>
             <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
@@ -217,10 +219,11 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         document.querySelector('#filter-cate').insertAdjacentElement('Beforebegin',button);
     }
 
-    if(window.location.search){
+    document.querySelector("#save-filter").addEventListener("click", function () {
         const url = new URL(document.location.href);
         localStorage.setItem('problems_link',url.toString());
-    }
+        location.reload(false);
+    });
 
     function search_problems(){
         var inputText = document.getElementById("searchProblem").value;
@@ -349,6 +352,23 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 url.search += '&silly=true';
             } else {
                 url.search = '?silly=true';
+            }
+        } if (url.searchParams.has('page')) {
+            url.searchParams.delete('page')
+        }
+    
+        window.location.href = url.toString();
+    });
+
+    document.querySelector("#bookmark").addEventListener("click", function () {    
+        const url = new URL(document.location.href);
+        if (url.searchParams.has('bookmarked')) {
+            url.searchParams.set('bookmarked', 'true');
+        } else {
+            if (url.search) {
+                url.search += '&bookmarked=true';
+            } else {
+                url.search = '?bookmarked=true';
             }
         } if (url.searchParams.has('page')) {
             url.searchParams.delete('page')
