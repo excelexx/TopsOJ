@@ -752,7 +752,7 @@ def create_contest():
     use_window_timer = bool(request.form.get("use_window_timer"))
     rated = bool(request.form.get("rated"))
     window_time = -1
-    submission_limit = int(request.form.get("submission_limit")) if style not in ["amc", "aime", "euclid"] else 1
+    submission_limit = int(request.form.get("submission_limit")) if style not in ["amc", "aime", "euclid", 'standard'] else 1
     show_verdict = bool(request.form.get("show_verdicts"))
     team = bool(request.form.get("team"))
     export_category = request.form.get("export_category")
