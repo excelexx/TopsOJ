@@ -483,7 +483,13 @@ def contest_problem(contest_id, problem_id):
         end_time = ""
     last_sub = db.execute("SELECT submitted AS ans FROM submissions WHERE user_id=:uid AND contest_id=:cid AND problem_id=:pid ORDER BY date DESC LIMIT 1", uid=uid, cid=contest_id, pid=problem_id) 
     if request.method == "GET":
-        return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+        return render_template("contest/contest_problem.html",
+                               data=check[0], ended=ended, username=session['username'], sub_lim=limit,
+                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict,
+                               can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
+                               time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                               private_org=contest_info[0]['private_org'],
+                               org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
 
     # Reached via POST
     # Check if user is disqualified and in the contest
@@ -492,86 +498,119 @@ def contest_problem(contest_id, problem_id):
         uid=uid, cid=contest_id)
     if len(user) > 0 and user[0]["points"] == -999999:
         flash('You are disqualified from this contest', 'danger')
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set,
+                               nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                               private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
     if len(user) == 0 and not ended:
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=uid)
-    
 
-    ans = request.form.get("answer")
-    if not ans or not verify_flag(ans):
-        flash('Invalid answer', 'danger')
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else ""), 400
+    if contests[0]['style']!='euclid':
+        ans = request.form.get("answer")
+        if not ans or not verify_flag(ans):
+            flash('Invalid answer', 'danger')
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt,
+                                   prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
+                                   end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                                   private_org=contest_info[0]['private_org'],
+                                   org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else ""), 400
 
-    # Ensure contest hasn't ended
-    if ended:
+        # Ensure contest hasn't ended
+        if ended:
+            if ans != check[0]["flag"]:
+                flash('Your answer is incorrect', 'danger')
+                return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
+                                       show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
+                                       end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                                       private_org=contest_info[0]['private_org'],
+                                       org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+            flash('Congratulations! You have solved this problem!', 'success')
+
+            check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
+                             "AND user_id=:uid AND problem_id=:pid"),
+                            cid=contest_id, uid=uid, pid=problem_id)
+            if len(check1) == 0:
+                db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
+                            "VALUES(:cid, :uid, :pid)"),
+                           cid=contest_id, pid=problem_id, uid=uid)
+
+
+            check[0]["solved"] = True
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended, can_next=can_next,
+                                   can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
+                                   time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                                   private_org=contest_info[0]['private_org'],
+                                   org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else ""), 400
+
+        sub_cnt = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
+                              "AND contest_id=:cid AND problem_id=:pid AND date > :start"),
+                              uid=uid, cid=contest_id, pid=problem_id, start=start)[0]["cnt"]+1
+
+        # if user is not admin or limit is infinite
+        if (sub_cnt > limit and limit != -1 and started) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+            flash(f'You have reached your submission limit of {limit} for this question. You may no longer submit.', 'warning')
+            return render_template("contest/contest_problem.html", data=check[0],
+                                   sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set,
+                                   nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                                   private_org=contest_info[0]['private_org'],
+                                   org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+
+        db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
+             "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
+            uid=uid, pid=problem_id, cid=contest_id,
+            correct=(ans == check[0]["flag"]), flag=ans)
+
+        # Check if answer is correct
         if ans != check[0]["flag"]:
-            flash('Your answer is incorrect', 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
-        flash('Congratulations! You have solved this problem!', 'success')
+            left = str(limit-sub_cnt)
+            if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit == -1:
+                left = '\u221e' # infinity symbol
+            if (show_verdict or not started) or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+                flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
+            else:
+                flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
+            return render_template("contest/contest_problem.html", data=check[0],
+                                   sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
+                                   can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
+                                   end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                                   private_org=contest_info[0]['private_org'],
+                                   org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
 
+        # Check if user has already found this flag
         check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
-                         "AND user_id=:uid AND problem_id=:pid"),
-                        cid=contest_id, uid=uid, pid=problem_id)
+                             "AND user_id=:uid AND problem_id=:pid"),
+                            cid=contest_id, uid=uid, pid=problem_id)
         if len(check1) == 0:
-            db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
-                        "VALUES(:cid, :uid, :pid)"),
-                       cid=contest_id, pid=problem_id, uid=uid)
-
+            if check[0]["score_users"] != -1:  # Dynamic scoring
+                update_dyn_score(contest_id, problem_id)
+            else:  # Static scoring
+                db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
+                            "VALUES(:cid, :uid, :pid)"),
+                        cid=contest_id, pid=problem_id, uid=uid)
+                points = check[0]["point_value"]
+                db.execute(("UPDATE contest_users SET lastAC=datetime('now'), "
+                            "points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
+                           cid=contest_id, points=points, uid=uid)
 
         check[0]["solved"] = True
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else ""), 400
-
-    sub_cnt = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
-                          "AND contest_id=:cid AND problem_id=:pid AND date > :start"),
-                          uid=uid, cid=contest_id, pid=problem_id, start=start)[0]["cnt"]+1
-
-    # if user is not admin or limit is infinite
-    if (sub_cnt > limit and limit != -1 and started) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
-        flash(f'You have reached your submission limit of {limit} for this question. You may no longer submit.', 'warning')
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
-
-    db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
-         "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
-        uid=uid, pid=problem_id, cid=contest_id,
-        correct=(ans == check[0]["flag"]), flag=ans)
-
-    # Check if answer is correct
-    if ans != check[0]["flag"]:
         left = str(limit-sub_cnt)
         if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit == -1:
-            left = '\u221e' # infinity symbol
+            left = '\u221e'
         if (show_verdict or not started) or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
-            flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
+            flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
         else:
             flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
-
-    # Check if user has already found this flag
-    check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
-                         "AND user_id=:uid AND problem_id=:pid"),
-                        cid=contest_id, uid=uid, pid=problem_id)
-    if len(check1) == 0:
-        if check[0]["score_users"] != -1:  # Dynamic scoring
-            update_dyn_score(contest_id, problem_id)
-        else:  # Static scoring
-            db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
-                        "VALUES(:cid, :uid, :pid)"),
-                    cid=contest_id, pid=problem_id, uid=uid)
-            points = check[0]["point_value"]
-            db.execute(("UPDATE contest_users SET lastAC=datetime('now'), "
-                        "points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
-                       cid=contest_id, points=points, uid=uid)
-
-    check[0]["solved"] = True
-    left = str(limit-sub_cnt)
-    if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit == -1:
-        left = '\u221e'
-    if (show_verdict or not started) or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
-        flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
+        return render_template("contest/contest_problem.html", data=check[0], ended=ended,
+                               username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict,
+                               sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
+                               show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                               private_org=contest_info[0]['private_org'],
+                               org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
     else:
-        flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-    return render_template("contest/contest_problem.html", data=check[0], ended=ended, username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict, sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+        #different logic if required submitting files
+        flash("submitting files are being developed","danger")
+        return redirect("/")
 
 @api.route('/<contest_id>/submit', methods=["POST"])
 @login_required

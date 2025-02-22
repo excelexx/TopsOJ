@@ -752,7 +752,7 @@ def create_contest():
     use_window_timer = bool(request.form.get("use_window_timer"))
     rated = bool(request.form.get("rated"))
     window_time = -1
-    submission_limit = int(request.form.get("submission_limit")) if style not in ["amc", "aime"] else 1
+    submission_limit = int(request.form.get("submission_limit")) if style not in ["amc", "aime", "euclid"] else 1
     show_verdict = bool(request.form.get("show_verdicts"))
     team = bool(request.form.get("team"))
     export_category = request.form.get("export_category")
@@ -766,9 +766,12 @@ def create_contest():
         flash('Submission limit must be -1 or a positive integer', 'danger')
         return render_template("contest/create.html"), 400
 
-    if style not in ["standard", "guts", "amc", "aime"]:
+    if style not in ["standard", "guts", "amc", "aime","euclid"]:
         flash('Invalid contest style', 'danger')
         return render_template("contest/create.html"), 400
+
+    if style=='euclid':
+        show_verdict=False
 
     if style == "guts" and submission_limit != 1:
         submission_limit = 1
