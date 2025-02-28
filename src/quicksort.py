@@ -7,8 +7,8 @@ def split_string_with_conversion(s):
        return [int(x) if x.isdigit() else x for x in re.findall(r'\d+|\D+', s)]
 
 def natural_sort(a,b,index): #input string
-       a=a[index]
-       b=b[index]
+       a=str(a[index])
+       b=str(b[index])
        a_decompose=split_string_with_conversion(a)
 
        b_decompose=split_string_with_conversion(b)
