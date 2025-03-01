@@ -1308,10 +1308,6 @@ def problems():
     else:
         bookmarked=False
 
-    if (bookmarked or silly) and not session.get('user_id'):
-        flash("You need to log in to use bookmarked or silly filter","danger")
-        return redirect("/problems")
-
     keywords=request.args.get("keywords",default="")
     original=keywords
     
@@ -1359,6 +1355,10 @@ def problems():
         clienthidesolves = None
     else:
         clienthidesolves = bool(clienthidesolves)
+
+    if (bookmarked or silly or clienthidesolves) and not session.get('user_id'):
+        flash("You need to log in to use bookmarked or silly or not solved filter","danger")
+        return redirect("/problems")
     
     order_type = request.args.get("order")
     if not order_type:
@@ -1375,38 +1375,27 @@ def problems():
     
     # create query
     args = []
-    if not silly:
-        query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
-        count_query = "SELECT COUNT(*) AS cnt FROM problems p"
-        modifier = " WHERE (draft=0"
-    else:
-        query = ("WITH " if not bookmarked else "") + """wrong AS (
+    query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+    count_query = "SELECT COUNT(*) AS cnt FROM problems p"
+    CTE=[]
+    modifier = " WHERE (draft=0"
+
+    if silly:
+        CTE.insert(0,"""wrong AS (
                 SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
                 FROM submissions
-                GROUP BY user_id, problem_id)
-                SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id
-                LEFT JOIN wrong ON p.id=wrong.problem_id"""
-        count_query = ("WITH " if not bookmarked else "") + """wrong AS (
-                SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
-                FROM submissions
-                GROUP BY user_id, problem_id)
-                SELECT COUNT(*) AS cnt FROM problems p
-                LEFT JOIN wrong ON p.id=wrong.problem_id"""
+                GROUP BY user_id, problem_id)""")
+        query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
+        count_query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
         args.append(session['user_id'])
-        modifier = " WHERE wrong.correct=0 AND wrong.user_id=? AND (draft=0"
+        modifier += " AND wrong.correct=0 AND wrong.user_id=?"
 
     if bookmarked:
-        query="""WITH bm AS (
-                SELECT pid FROM bookmarks WHERE uid=?)"""+("," if silly else "") +query+"""
-                INNER JOIN bm ON bm.pid=p.id"""
-        count_query="""WITH bm AS (
-                SELECT pid FROM bookmarks WHERE uid=?)"""+("," if silly else "") +count_query+"""
-                INNER JOIN bm ON bm.pid=p.id"""
+        CTE.insert(0,"""bm AS (
+                SELECT pid FROM bookmarks WHERE uid=?)""")
+        query+=" INNER JOIN bm ON bm.pid=p.id"
+        count_query+=" INNER JOIN bm ON bm.pid=p.id"
         args.insert(0,session['user_id'])
-
-        print(query)
-        print()
-        print(count_query)
 
     if keywords!="":
         original=keywords
@@ -1443,9 +1432,13 @@ def problems():
         count_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
         modifier += " AND problem_solved.problem_id IS NULL"
     if clienthidesolves is not None and clienthidesolves:
-        modifier += " AND p.id NOT IN (?)"
-        args.append(list(solved))
-    
+        CTE.insert(0,"""user_solved AS (
+                        SELECT * FROM problem_solved WHERE user_id=?)""")
+        args.insert(0,session['user_id'])
+        count_query+=" LEFT JOIN user_solved ON user_solved.problem_id=p.id"
+        query+=" LEFT JOIN user_solved ON user_solved.problem_id=p.id"
+        modifier += " AND user_solved.problem_id IS NULL"
+            
     if not check_perm(["ADMIN", "SUPERADMIN"]):
         modifier += " AND (p.private=0"
         if organizations:
@@ -1457,6 +1450,19 @@ def problems():
     query += modifier+')'
     count_query += modifier+')'
     query += " GROUP BY p.id"
+    string_CTE="WITH"
+
+    if len(CTE)>0:
+        for i in CTE:
+            string_CTE+=' '+i
+            if i!=CTE[-1]:
+                string_CTE+=','
+            string_CTE+=' '
+        count_query=string_CTE+count_query
+        query=string_CTE+query
+
+    print(query)
+    print(count_query)
 
     if order_type:
         reverse = order_type[0] == '-'
