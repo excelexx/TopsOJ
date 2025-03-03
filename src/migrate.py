@@ -27,10 +27,7 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-db.execute("""CREATE TABLE IF NOT EXISTS bookmarks (
-           uid INTEGER,
-           pid VARCHAR(64))""")
-    
+db.execute("ALTER TABLE contest_problems ADD COLUMN 'file_submit' boolean NOT NULL DEFAULT(0);")
 
 db.execute("COMMIT")
 

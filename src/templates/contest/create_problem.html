@@ -105,8 +105,6 @@
         <label for="answer">Answer</label>
     </div>
 
-
-
     <div class="form-floating">
         <input class="form-control mb-3"
                type="number"
@@ -133,10 +131,16 @@
     </div>
 {% endif %}
     <input class="form-control mb-3" type="file" id="file" name="file" accept=".zip">
-    <div class="form-control mb-3" style="border: 0;">
+    <div class="form-control mb-2" style="border: 0;">
         <input type="checkbox" id="draft" name="draft">
         <label for="draft">Draft?</label>
     </div>
+    {% if style == "euclid" %}
+        <div class="form-control mb-2" style="border: 0;">
+            <input type="checkbox" id="filesubmission" name="filesubmission">
+            <label for="filesubmission">File Submission?</label>
+        </div>
+    {% endif %}
     <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>

@@ -1060,6 +1060,9 @@ def contest_add_problem(contest_id):
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
     submission_limit = request.form.get("submission_limit")
+    filesubmission = False
+    if (style == "euclid"):
+        filesubmission = request.form.get("filesubmission")
 
     if submission_limit == '':
         limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
@@ -1122,10 +1125,10 @@ def contest_add_problem(contest_id):
 
         # Modify problems table
         db.execute(("INSERT INTO contest_problems VALUES(:cid, :pid, :name, :pv, "
-                    ":category, :flag, :draft, :min, :max, :users, :fhint, :inst, :sub_lim)"),
+                    ":category, :flag, :draft, :min, :max, :users, :fhint, :inst, :sub_lim, :filesub)"),
                    cid=contest_id, pid=problem_id, name=name, pv=max_points,
                    category=category, flag=answer, draft=draft, min=min_points,
-                   max=max_points, users=users_decay, fhint=flag_hint, inst=instanced, sub_lim=submission_limit)
+                   max=max_points, users=users_decay, fhint=flag_hint, inst=instanced, sub_lim=submission_limit, filesub=filesubmission)
     else:  # assume static
         point_value = request.form.get("point_value")
         if not point_value:
@@ -1136,10 +1139,10 @@ def contest_add_problem(contest_id):
         db.execute(("INSERT INTO contest_problems(contest_id, problem_id, name, "
                     "point_value, category, flag, draft, flag_hint, instanced, submission_limit) "
                     "VALUES(:cid, :pid, :name, :pv, :category, :flag, :draft, "
-                    ":fhint, :inst, :sub_lim)"),
+                    ":fhint, :inst, :sub_lim, :filesub)"),
                    cid=contest_id, pid=problem_id, name=name, pv=point_value,
                    category=category, flag=answer, draft=draft, fhint=flag_hint,
-                   inst=instanced, sub_lim=submission_limit)
+                   inst=instanced, sub_lim=submission_limit, filesub=filesubmission)
     
     # if this problem is in a guts contest, add the requirements to contest_lock
     if style == "guts":
