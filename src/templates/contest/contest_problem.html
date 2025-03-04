@@ -91,18 +91,19 @@
 
     </div>
     <div style="flex: 1; padding: 4px;">
-        <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">
-            {% if style != "euclid" %}
+        <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;" enctype="multipart/form-data">
+            {% if data['file_submit'] %}
+                <label for="file" class="form-label">Upload a <b>PDF</b>, <b>PNG</b>, or <b>JPEG</b> file (Note that we will only grade your most recent submission):</label>
+                <input class="form-control mb-3" type="file" id="file" name="file" accept=".pdf,.png,.jpeg">
+            {% else %}
                 <input class="form-control"
                     name="answer"
                     id="answer"
                     placeholder="Answer"
                     style="margin-bottom: 0.5rem;"
                     required>
-            {% else %}
-            <!-- different submittion code for euclid contests-->
-            <br>Submit file here<br>
             {% endif %}
+            
             <input class="btn btn-primary problem-submit-button growable" type="submit" id="submit" value="Submit">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>

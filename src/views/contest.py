@@ -506,7 +506,31 @@ def contest_problem(contest_id, problem_id):
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=uid)
 
-    if contests[0]['style']!='euclid':
+    if check[0]['file_submit']:
+        # Check if file exists & upload if it does
+        file = request.files["file"]
+        file_extension = str(file.filename).rsplit('.', 1)[-1]
+        if file.filename:
+            timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+            filepath = f"dl/{contest_id}/{uid}/{problem_id}"
+            if not os.path.exists(filepath):
+                os.makedirs(filepath)
+            filename = f"/{timestamp}.{file_extension}"
+            file.save(filepath + filename)
+            flash('File uploaded successfully', 'success')
+            return render_template("contest/contest_problem.html", data=check[0], ended=ended,
+                                username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict,
+                                sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
+                                show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                                private_org=contest_info[0]['private_org'],
+                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+        else:
+            flash('No file selected', 'danger')
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                                private_org=contest_info[0]['private_org'],
+                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+            
+    else:
         ans = request.form.get("answer")
         if not ans or not verify_flag(ans):
             flash('Invalid answer', 'danger')
@@ -607,10 +631,6 @@ def contest_problem(contest_id, problem_id):
                                show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                private_org=contest_info[0]['private_org'],
                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
-    else:
-        #different logic if required submitting files
-        flash("submitting files are being developed","danger")
-        return redirect("/")
 
 @api.route('/<contest_id>/submit', methods=["POST"])
 @login_required
@@ -1137,7 +1157,7 @@ def contest_add_problem(contest_id):
 
         # Modify problems table
         db.execute(("INSERT INTO contest_problems(contest_id, problem_id, name, "
-                    "point_value, category, flag, draft, flag_hint, instanced, submission_limit) "
+                    "point_value, category, flag, draft, flag_hint, instanced, submission_limit, file_submit) "
                     "VALUES(:cid, :pid, :name, :pv, :category, :flag, :draft, "
                     ":fhint, :inst, :sub_lim, :filesub)"),
                    cid=contest_id, pid=problem_id, name=name, pv=point_value,
