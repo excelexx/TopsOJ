@@ -5,6 +5,8 @@ import logging
 import os
 import shutil
 import zipfile
+import quicksort
+import base64
 from math import sqrt, pow
 from re import match, search
 from io import BytesIO
@@ -631,6 +633,51 @@ def contest_problem(contest_id, problem_id):
                                show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                private_org=contest_info[0]['private_org'],
                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+
+@api.route('/<contest_id>/viewsub/<problem_id>')
+@login_required
+def viewsub(contest_id, problem_id):
+    # Ensure contest and problem exist
+    if not contest_exists(contest_id):
+        return render_template("contest/contest_noexist.html"), 404
+    
+    uid = session["user_id"]
+    
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set([row["org_id"] for row in org_data])
+    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return redirect("/contests")
+
+    check = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
+                        "problem_id=:pid"),
+                        cid=contest_id, pid=problem_id)
+    if len(check) != 1 or (check[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
+        return render_template("contest/contest_problem_noexist.html"), 404
+
+    #construct folder name
+    filepath = f"dl/{contest_id}/{uid}/{problem_id}"
+
+    if not os.path.exists(filepath):
+        flash("You haven't submitted yet","danger")
+        return redirect(f'/contest/{contest_id}')
+
+    files=os.listdir(filepath)
+    quicksort.quicksort(files,0,len(files)-1)
+
+    if len(os.listdir(filepath))>=1 and os.path.isfile(os.path.join(filepath,os.listdir(filepath)[-1])):
+        filepath=os.path.join(filepath,os.listdir(filepath)[-1])
+
+        with open(filepath, "rb") as file:
+            encoded_string = base64.b64encode(file.read()).decode("utf-8")
+
+        ext = os.path.splitext(filepath)[1].lower()
+        mime_type = "application/pdf" if ext == ".pdf" else f"image/{ext[1:]}"
+
+        return render_template("contest/viewsub.html",encoded=encoded_string, ext=ext, problem_info=check[0], contest_info=contest_info[0], mime_type=mime_type)
+    else:
+        flash("You haven't submitted yet","danger")
+        return redirect(f'/contest/{contest_id}')
 
 @api.route('/<contest_id>/submit', methods=["POST"])
 @login_required
