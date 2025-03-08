@@ -29,6 +29,9 @@ db.execute("BEGIN")
 
 db.execute("ALTER TABLE contest_problems ADD COLUMN 'file_submit' boolean NOT NULL DEFAULT(0);")
 
+db.execute("ALTER TABLE submissions ADD COLUMN 'point_gained' INTEGER NOT NULL DEFAULT(0);")
+db.execute("ALTER TABLE submissions ADD COLUMN 'graded' boolean NOT NULL DEFAULT(0);")
+
 db.execute("COMMIT")
 
 print('Migration completed.')

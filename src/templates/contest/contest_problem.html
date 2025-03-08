@@ -94,6 +94,9 @@
         <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;" enctype="multipart/form-data">
             {% if data['file_submit'] %}
                 <a href="/contest/{{data['contest_id']}}/viewsub/{{data['problem_id']}}">View your most recent submission</a>
+                {% if check_perm(['ADMIN','SUPERADMIN','CONTENT_MANAGER','PROBLEM_MANAGER']) %}
+                    <br><a href="/contest/{{data['contest_id']}}/gradepage/{{data['problem_id']}}">Grade this problem</a>
+                {%endif%}
                 <label for="file" class="form-label">Upload a <b>PDF</b>, <b>PNG</b>, or <b>JPEG</b> file (Note that we will only grade your most recent submission):</label>
                 <input class="form-control mb-3" type="file" id="file" name="file" accept=".pdf,.png,.jpeg">
             {% else %}

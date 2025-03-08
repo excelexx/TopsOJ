@@ -266,6 +266,46 @@ def dl_file(problem_id):
         return abort(404)
     return send_from_directory("dl/", f"{problem_id}.zip", as_attachment=True)
 
+@app.route("/subfile/<contest_id>/<problem_id>/<uid>")
+@login_required
+def sub_file(problem_id, contest_id,uid):
+    # Ensure contest and problem exist
+    if not contest_exists(contest_id):
+        return render_template("contest/contest_noexist.html"), 404
+    
+    if uid!=session["user_id"] and not check_perm(["ADMIN","SUPERADMIN","PROBLEM_MANAGER","CONTENT_MANAGER","SITE_TESTER"]):
+        return abort(404)
+    
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set([row["org_id"] for row in org_data])
+    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+        return abort(404)
+
+    check = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
+                        "problem_id=:pid"),
+                        cid=contest_id, pid=problem_id)
+    if len(check) != 1 or (check[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
+        return abort(404)
+
+    #construct folder name
+    filepath = f"dl/{contest_id}/{uid}/{problem_id}"
+
+    BASE_DIR = os.path.abspath("dl")
+    if not os.path.commonpath([BASE_DIR, os.path.abspath(filepath)]) == BASE_DIR:
+        return abort(403)#no files outside "dl"
+
+    if not os.path.exists(filepath):
+        return abort(404)
+
+    files=os.listdir(filepath)
+    quicksort.quicksort(files,0,len(files)-1)
+
+    if len(os.listdir(filepath))>=1 and os.path.isfile(os.path.join(filepath,os.listdir(filepath)[-1])):
+        return send_from_directory(filepath, files[-1])
+    else:
+        return abort(404)
+
 
 @app.route("/dl/<contest_id>/<problem_id>.zip")
 @login_required

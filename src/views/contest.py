@@ -347,6 +347,42 @@ def contest_drafts(contest_id):
     return render_template("contest/draft_problems.html",
                            title=contest_info[0]["name"], data=data)
 
+@api.route("/<contest_id>/gradepage/<problem_id>")
+@perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER","PROBLEM_MANAGER"])
+def gradepage(contest_id, problem_id):
+    # Ensure contest exists
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    if len(contest_info) != 1:
+        return render_template("contest/contest_noexist.html"), 404
+
+    end = pytz.utc.localize(datetime.strptime(contest_info[0]["end"], "%Y-%m-%d %H:%M:%S"))
+    ended = datetime.now(pytz.UTC) > end
+
+    if not ended:
+        flash("You must grade this contest after it has ended","danger")
+        return redirect('/contests')
+    if contest_info[0]['style']!='euclid':
+        flash("You can only grade a Euclid style contest","danger")
+        return redirect("/contests")
+
+    #ensure problem exists
+    problem_info = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
+                        "problem_id=:pid"),
+                        cid=contest_id, pid=problem_id)
+    if len(problem_info) != 1:
+        flash("Problem no exists","danger")
+        return redirect("/contests")
+        
+    ungraded_sub=db.execute("SELECT * FROM submissions WHERE contest_id=? AND problem_id=? AND graded=0",contest_id,problem_id)
+    graded_sub=db.execute("SELECT * FROM submissions WHERE contest_id=? AND problem_id=? AND graded=1",contest_id,problem_id)
+
+    return render_template("/contest/gradepage.html",ungraded_sub=ungraded_sub, graded_sub=graded_sub, contest_info=contest_info[0], problem_info=problem_info[0])
+    
+@api.route("/<contest_id>/grade/<problem_id>/<user_id>")
+@perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER","PROBLEM_MANAGER"])
+def grading(contest_id, problem_id, user_id):
+    flash("Coming soon","success")
+    return redirect('/')
 
 @api.route("/<contest_id>/problem/<problem_id>", methods=["GET", "POST"])
 @login_required
@@ -383,8 +419,7 @@ def contest_problem(contest_id, problem_id):
             return redirect(f"/contest/{contest_id}")
 
     # Ensure contest started or user is admin
-    check = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
-    start = pytz.utc.localize(datetime.strptime(check[0]["start"], "%Y-%m-%d %H:%M:%S"))
+    start = pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
     started = datetime.now(pytz.UTC) > start
 
     if datetime.now(pytz.UTC) < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
@@ -509,6 +544,14 @@ def contest_problem(contest_id, problem_id):
                    cid=contest_id, uid=uid)
 
     if check[0]['file_submit']:
+        #check if the user has submitted this problem before
+        #always make sure there is only one submission history of the user under this question
+        submissions = db.execute("SELECT * FROM submissions WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",pid=problem_id, cid=contest_id, uid=uid)
+        if len(submissions)==0:
+            db.execute(("INSERT INTO submissions(user_id, problem_id, contest_id, correct) VALUES(:uid, :pid, :cid, 1)"),
+                uid=uid, pid=problem_id, cid=contest_id)
+        db.execute("UPDATE submissions SET date=datetime('now') WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",pid=problem_id, cid=contest_id, uid=uid)
+        
         # Check if file exists & upload if it does
         file = request.files["file"]
         file_extension = str(file.filename).rsplit('.', 1)[-1]
@@ -668,13 +711,12 @@ def viewsub(contest_id, problem_id):
     if len(os.listdir(filepath))>=1 and os.path.isfile(os.path.join(filepath,os.listdir(filepath)[-1])):
         filepath=os.path.join(filepath,os.listdir(filepath)[-1])
 
-        with open(filepath, "rb") as file:
-            encoded_string = base64.b64encode(file.read()).decode("utf-8")
+        encoded_string=f"/subfile/{contest_id}/{problem_id}/{uid}"
 
         ext = os.path.splitext(filepath)[1].lower()
-        mime_type = "application/pdf" if ext == ".pdf" else f"image/{ext[1:]}"
 
-        return render_template("contest/viewsub.html",encoded=encoded_string, ext=ext, problem_info=check[0], contest_info=contest_info[0], mime_type=mime_type)
+        print("returned")
+        return render_template("contest/viewsub.html",encoded=encoded_string, ext=ext, problem_info=check[0], contest_info=contest_info[0])
     else:
         flash("You haven't submitted yet","danger")
         return redirect(f'/contest/{contest_id}')
@@ -1130,6 +1172,8 @@ def contest_add_problem(contest_id):
     filesubmission = False
     if (style == "euclid"):
         filesubmission = request.form.get("filesubmission")
+        if filesubmission==None:
+            filesubmission=False
 
     if submission_limit == '':
         limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "

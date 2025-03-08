@@ -1,0 +1,52 @@
+{% extends "contest/layout.html" %}
+
+{% block title %}{{contest_info['name']}} {{problem_info['name']}} grading page{% endblock %}
+{% block active %}Contests{% endblock %}
+
+{% block main %}
+<h1>{{contest_info['name']}} {{problem_info['name']}} grading page</h1>
+
+<a href="/contest/{{contest_info['id']}}/problem/{{problem_info['problem_id']}}" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Back to Problem</a>
+<a href="/contest/{{contest_info['id']}}" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Back to Contest</a><br>
+<br>
+<h2>Ungraded Submissions</h2>
+<div style="overflow-x: auto; margin-top: 15px;">
+    <table class="table table-hover table-full-width">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col" style="width: 100%;">User ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in range(ungraded_sub | length) %}
+            <tr>
+                <td><a href="/contest/{{contest_info['id']}}/grade/{{problem_info['problem_id']}}/{{ungraded_sub[i]['user_id']}}">{{ungraded_sub[i]['user_id']}}</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2>Graded Submissions</h2>
+<div style="overflow-x: auto; margin-top: 15px;">
+    <table class="table table-hover table-full-width">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col" style="width: 70%;">User ID</th>
+                <th scope="col" style="width: 30%;">Point gained/total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in range(graded_sub | length) %}
+            <tr>
+                <td><a href="/contest/{{contest_info['id']}}/grade/{{problem_info['problem_id']}}/{{graded_sub[i]['user_id']}}">{{graded_sub[i]['user_id']}}</a></td>
+                <td>{{graded_sub[i]['point_gained']}}/{{problem_info['point_value']}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+{% endblock %}

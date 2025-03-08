@@ -6,10 +6,10 @@
 {% block main %}
 <h1>View your most recent submission on {{contest_info['name']}} problem {{problem_info['name']}}</h1>
 
-{% if mime_type.startswith("image") %}
-    <img src="data:{{ mime_type }};base64,{{ encoded }}" width="100%">
+{% if ext=='.pdf' %}
+    <iframe src="{{encoded}}" width="100%" height="600px"></iframe>
 {% else %}
-    <iframe src="data:{{ mime_type }};base64,{{ encoded }}" width="100%" height="600px"></iframe>
+    <img src="{{ encoded }}" width="100%">
 {% endif %}
 
 {% endblock %}
