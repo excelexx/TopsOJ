@@ -1,0 +1,38 @@
+{% extends "contest/layout.html" %}
+
+{% block title %}{{contest_info['name']}} {{problem_info['name']}} by {{user_id}}{% endblock %}
+{% block active %}Contests{% endblock %}
+
+{% block main %}
+<h1>{{contest_info['name']}} {{problem_info['name']}} submission by {{user_id}}</h1>
+
+<a href="/contest/{{contest_info['id']}}/gradepage/{{problem_info['problem_id']}}" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Back to Grade Page</a>
+<a href="/contest/{{contest_info['id']}}" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Back to Contest</a><br>
+<br>
+<div class="flex">
+    <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
+        {% if ext=='.pdf' %}
+            <iframe src="{{encoded}}" width="100%" height="600px"></iframe>
+        {% else %}
+            <img src="{{ encoded }}" width="100%">
+        {% endif %}
+    </div>
+
+    <div style="flex: 1; padding: 4px;">
+        <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">
+            <input class="form-control"
+                name="point"
+                id="point"
+                placeholder="Point (integer)"
+                style="margin-bottom: 0.5rem;"
+                required>
+            <input class="btn btn-primary problem-submit-button growable" type="submit" id="submit" value="Submit">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        </form>
+    </div>
+
+</div>
+
+
+
+{% endblock %}

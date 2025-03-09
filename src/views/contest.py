@@ -378,11 +378,83 @@ def gradepage(contest_id, problem_id):
 
     return render_template("/contest/gradepage.html",ungraded_sub=ungraded_sub, graded_sub=graded_sub, contest_info=contest_info[0], problem_info=problem_info[0])
     
-@api.route("/<contest_id>/grade/<problem_id>/<user_id>")
+@api.route("/<contest_id>/grade/<problem_id>/<user_id>", methods=['GET', 'POST'])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER","PROBLEM_MANAGER"])
 def grading(contest_id, problem_id, user_id):
-    flash("Coming soon","success")
-    return redirect('/')
+    # Ensure contest exists
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    if len(contest_info) != 1:
+        return render_template("contest/contest_noexist.html"), 404
+
+    end = pytz.utc.localize(datetime.strptime(contest_info[0]["end"], "%Y-%m-%d %H:%M:%S"))
+    ended = datetime.now(pytz.UTC) > end
+
+    if not ended:
+        flash("You must grade this contest after it has ended","danger")
+        return redirect('/contests')
+    if contest_info[0]['style']!='euclid':
+        flash("You can only grade a Euclid style contest","danger")
+        return redirect("/contests")
+
+    #ensure problem exists
+    problem_info = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
+                        "problem_id=:pid"),
+                        cid=contest_id, pid=problem_id)
+    if len(problem_info) != 1:
+        flash("Problem no exists","danger")
+        return redirect(f'/contest/{contest_id}')
+
+    if str(session.get('user_id'))==user_id:
+        flash("You cannot grade your own submission","danger")
+        return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
+
+    #Ensure submission exists
+    submissions=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid",
+                           cid=contest_id, pid=problem_id, uid=user_id)
+    if len(submissions)==0:
+        flash("This submission doesn't exist","danger")
+        return redirect(f'/contest/{contest_id}')
+
+    if request.method=="GET":
+        #construct folder name
+        filepath = f"dl/{contest_id}/{user_id}/{problem_id}"
+
+        if not os.path.exists(filepath):
+            flash("User haven't submitted yet","danger")
+            return redirect(f'/contest/{contest_id}')
+
+        files=os.listdir(filepath)
+        quicksort.quicksort(files,0,len(files)-1)
+
+        if len(os.listdir(filepath))>=1 and os.path.isfile(os.path.join(filepath,os.listdir(filepath)[-1])):
+            filepath=os.path.join(filepath,os.listdir(filepath)[-1])
+
+            encoded_string=f"/subfile/{contest_id}/{problem_id}/{user_id}"
+
+            ext = os.path.splitext(filepath)[1].lower()
+
+            return render_template("/contest/grading.html",contest_info=contest_info[0], problem_info=problem_info[0], user_id=user_id,
+                               encoded=encoded_string, ext=ext)
+        else:
+            flash("User haven't submitted yet","danger")
+            return redirect(f'/contest/{contest_id}')
+
+    #reached via post
+    point=request.form.get('point')
+
+    if not point.isdigit():
+        flash("Bad point value","danger")
+        return redirect(f'/contest/{contest_id}/grade/{problem_id}/{user_id}')
+    point=int(point)
+    if point<0 or point>problem_info[0]['point_value']:
+        flash("Bad point value","danger")
+        return redirect(f'/contest/{contest_id}/grade/{problem_id}/{user_id}')
+
+    db.execute("UPDATE submissions SET graded=1, point_gained=:point WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid",
+               cid=contest_id, pid=problem_id, uid=user_id, point=point)
+    
+    flash("Graded","success")
+    return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
 @api.route("/<contest_id>/problem/<problem_id>", methods=["GET", "POST"])
 @login_required
@@ -1026,7 +1098,8 @@ def contest_scoreboard(contest_id):
         end_time = "00:00:00"
     in_contest = len(user_data) == 1
     return render_template("contest/scoreboard.html",
-                           title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended, time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"], scoreboard=True, in_contest=in_contest)
+                           title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended,
+                           time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"], scoreboard=True, in_contest=in_contest)
 
 
 @api.route("/<contest_id>/scoreboard/ban", methods=["POST"])

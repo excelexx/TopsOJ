@@ -275,6 +275,11 @@ def sub_file(problem_id, contest_id,uid):
     
     if uid!=session["user_id"] and not check_perm(["ADMIN","SUPERADMIN","PROBLEM_MANAGER","CONTENT_MANAGER","SITE_TESTER"]):
         return abort(404)
+
+    #Ensure user exists
+    check=db.execute("SELECT * FROM users WHERE id=:uid",uid=uid)
+    if len(check)==0:
+        return abort(404)
     
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
