@@ -857,14 +857,6 @@ input:-webkit-autofill:active{
     padding: 50px;
 }
 
-.container {
-    margin-top: 15px;
-    padding: 20px;
-    background: rgb(255, 255, 255);
-    box-shadow: 0px 0px 35px rgba(0, 0, 0, 0.2);
-    border-radius: 35px;
-}
-
 .card {
     background: rgb(230, 230, 230);
     border-radius: 15px;

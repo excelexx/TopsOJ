@@ -774,8 +774,8 @@ def viewsub(contest_id, problem_id):
     filepath = f"dl/{contest_id}/{uid}/{problem_id}"
 
     if not os.path.exists(filepath):
-        flash("You haven't submitted yet","danger")
-        return redirect(f'/contest/{contest_id}')
+        flash("You haven't submitted to this problem yet.","danger")
+        return redirect(f'/contest/{contest_id}/problem/{problem_id}')
 
     files=os.listdir(filepath)
     quicksort.quicksort(files,0,len(files)-1)

@@ -268,19 +268,20 @@ def dl_file(problem_id):
 
 @app.route("/subfile/<contest_id>/<problem_id>/<uid>")
 @login_required
-def sub_file(problem_id, contest_id,uid):
+def sub_file(problem_id, contest_id, uid):
     # Ensure contest and problem exist
     if not contest_exists(contest_id):
         return render_template("contest/contest_noexist.html"), 404
     
-    if uid!=session["user_id"] and not check_perm(["ADMIN","SUPERADMIN","PROBLEM_MANAGER","CONTENT_MANAGER","SITE_TESTER"]):
+    
+    if str(uid) != str(session["user_id"]) and not check_perm(["ADMIN","SUPERADMIN","PROBLEM_MANAGER","CONTENT_MANAGER","SITE_TESTER"]):
         return abort(404)
-
+    
     #Ensure user exists
     check=db.execute("SELECT * FROM users WHERE id=:uid",uid=uid)
     if len(check)==0:
         return abort(404)
-    
+        
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
     organizations = set([row["org_id"] for row in org_data])
@@ -306,7 +307,7 @@ def sub_file(problem_id, contest_id,uid):
     files=os.listdir(filepath)
     quicksort.quicksort(files,0,len(files)-1)
 
-    if len(os.listdir(filepath))>=1 and os.path.isfile(os.path.join(filepath,os.listdir(filepath)[-1])):
+    if len(os.listdir(filepath)) >= 1 and os.path.isfile(os.path.join(filepath,os.listdir(filepath)[-1])):
         return send_from_directory(filepath, files[-1])
     else:
         return abort(404)

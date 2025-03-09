@@ -32,7 +32,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     <th scope="col" id="solved-col" style="width: 8%; cursor: pointer;">Users</th>
                 </tr>
             </thead>
-            <tbody class="lead">
+            <tbody class="fs-6">
                 {% for row in data %}
                 <tr>
                     <td>
@@ -70,7 +70,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                         {% if show_tags %}
                             {% if row["tags"] %}
                                 {% for tag in row["tags"] %}
-                                    <span class="badge bg-primary rounded-pill" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</span>
+                                    <a href='/problems?tags=["{{ tag }}"]' class="badge bg-primary rounded-pill growable" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</a>
                                 {% endfor %}
                             {% else %}
                                 <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
