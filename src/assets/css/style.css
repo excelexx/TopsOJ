@@ -1254,7 +1254,6 @@ input {
 }
 
 .dark .gym-card-practice {
-    background-color: #414141!important;
     border-image-slice: 1!important;
     border-image: rgb(65,65,65);
     border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(173,216,230,1) 50%, rgba(65,65,65,1) 100%);
@@ -1263,7 +1262,6 @@ input {
 }
 
 .dark .gym-card-potd {
-    background-color: #414141!important;
     border-image-slice: 1!important;
     border-image: rgb(65,65,65);
     border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,192,203,1) 50%, rgba(65,65,65,1) 100%);
@@ -1272,7 +1270,6 @@ input {
 }
 
 .dark .gym-card-mentalmath {
-    background-color: #414141!important;
     border-image-slice: 1!important;
     border-image: rgb(65,65,65);
     border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,0,45,1) 50%, rgba(65,65,65,1) 100%);
@@ -1281,19 +1278,16 @@ input {
 }
 
 .dark .gym-card-blitz {
-    background-color: #414141!important;
     border-image-slice: 1!important;
     border-image: linear-gradient(to right, #414141, yellow, #414141);
 }
 
 .dark .gym-card-sprint {
-    background-color: #414141!important;
     border-image-slice: 1!important;
     border-image: linear-gradient(to right, #414141, cyan, #414141);
 }
 
 .dark .gym-card-zen {
-    background-color: #414141!important;
     border-image-slice: 1!important;
     border-image: rgb(65,65,65);
     border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,0,255,1) 50%, rgba(65,65,65,1) 100%);
@@ -1302,7 +1296,6 @@ input {
 }
 
 .dark .gym-card-mock {
-    background-color: #414141!important;
     border-image-slice: 1!important;
     border-image: rgb(65,65,65);
     border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(0,128,0,1) 50%, rgba(65,65,65,1) 100%);
@@ -1311,7 +1304,6 @@ input {
 }
 
 .dark .gym-card-resources {
-    background-color: #414141!important;
     border-image-slice: 1!important;
     border-image: rgb(65,65,65);
     border-image: -moz-linear-gradient(90deg, rgba(65,65,65,1) 0%, rgba(255,165,0,1) 50%, rgba(65,65,65,1) 100%);
