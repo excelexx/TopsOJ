@@ -1249,10 +1249,6 @@ input {
     border-color: #D8D1BE!important;
 }
 
-.dark .container {
-    background: rgb(65, 65, 65);
-}
-
 .dark .svg-brand {
     filter: invert(98%) sepia(4%) saturate(6487%) hue-rotate(164deg) brightness(94%) contrast(114%);
 }
