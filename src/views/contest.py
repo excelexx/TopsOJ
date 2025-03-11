@@ -14,6 +14,8 @@ from io import BytesIO
 from helpers import *  # noqa
 from db import db
 from datetime import datetime, timedelta
+from werkzeug.utils import secure_filename
+
 import pytz
 import random, json
 
@@ -630,37 +632,92 @@ def contest_problem(contest_id, problem_id):
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=uid)
 
+    ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
+    MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 1}
+
+    def allowed_file(filename):
+        return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+    def get_file_size(file):
+        file.seek(0, os.SEEK_END)
+        size = file.tell()
+        file.seek(0)
+        return size
+
     if check[0]['file_submit']:
-        #check if the user has submitted this problem before
-        #always make sure there is only one submission history of the user under this question
-        submissions = db.execute("SELECT * FROM submissions WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",pid=problem_id, cid=contest_id, uid=uid)
-        if len(submissions)==0:
-            db.execute(("INSERT INTO submissions(user_id, problem_id, contest_id, correct) VALUES(:uid, :pid, :cid, 1)"),
-                uid=uid, pid=problem_id, cid=contest_id)
-        db.execute("UPDATE submissions SET date=datetime('now') WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",pid=problem_id, cid=contest_id, uid=uid)
-        
-        # Check if file exists & upload if it does
-        file = request.files["file"]
-        file_extension = str(file.filename).rsplit('.', 1)[-1]
-        if file.filename:
-            timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-            filepath = f"dl/{contest_id}/{uid}/{problem_id}"
-            if not os.path.exists(filepath):
-                os.makedirs(filepath)
-            filename = f"/{timestamp}.{file_extension}"
-            file.save(filepath + filename)
-            flash('File uploaded successfully', 'success')
-            return render_template("contest/contest_problem.html", data=check[0], ended=ended,
-                                username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict,
-                                sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
-                                show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                                private_org=contest_info[0]['private_org'],
-                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
-        else:
+        # Ensure a single submission record per user per problem.
+        submissions = db.execute(
+            "SELECT * FROM submissions WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
+            pid=problem_id, cid=contest_id, uid=uid
+        )
+        if len(submissions) == 0:
+            db.execute(
+                "INSERT INTO submissions(user_id, problem_id, contest_id, correct) VALUES(:uid, :pid, :cid, 1)",
+                uid=uid, pid=problem_id, cid=contest_id
+            )
+        db.execute(
+            "UPDATE submissions SET date=datetime('now') WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
+            pid=problem_id, cid=contest_id, uid=uid
+        )
+
+        # Handle file upload.
+        file = request.files.get("file")
+        if not file or file.filename == '':
             flash('No file selected', 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                                private_org=contest_info[0]['private_org'],
-                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
+                                can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
+                                end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
+                                style=contest_info[0]['style'], private_org=contest_info[0]['private_org'],
+                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
+                                                    id=contest_info[0]["private_org"])[0]["name"]
+                                if bool(contest_info[0]['private']) else "")
+
+        filename = secure_filename(str(file.filename))
+        if not allowed_file(filename):
+            flash("Invalid file type. Only PNG, JPEG, and PDF files are allowed.", 'danger')
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
+                                can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
+                                end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
+                                style=contest_info[0]['style'], private_org=contest_info[0]['private_org'],
+                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
+                                                    id=contest_info[0]["private_org"])[0]["name"]
+                                if bool(contest_info[0]['private']) else "")
+
+        file_extension = filename.rsplit('.', 1)[1].lower()
+        file_size = get_file_size(file)
+        max_size = MAX_SIZE_MB[file_extension] * 1024 * 1024
+        if file_size > max_size:
+            flash(f"File is too large. Maximum size for {file_extension.upper()} files is {MAX_SIZE_MB[file_extension]} MB.", 'danger')
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
+                                can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
+                                end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
+                                style=contest_info[0]['style'], private_org=contest_info[0]['private_org'],
+                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
+                                                    id=contest_info[0]["private_org"])[0]["name"]
+                                if bool(contest_info[0]['private']) else "")
+
+        timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        upload_dir = os.path.join("dl", str(contest_id), str(uid), str(problem_id))
+        os.makedirs(upload_dir, exist_ok=True)
+        new_filename = f"{timestamp}.{file_extension}"
+        file_path = os.path.join(upload_dir, new_filename)
+        file.save(file_path)
+
+        flash('File uploaded successfully', 'success')
+        return render_template("contest/contest_problem.html", data=check[0], ended=ended,
+                            username=session['username'],
+                            verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict,
+                            sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
+                            can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
+                            show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub,
+                            private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                            private_org=contest_info[0]['private_org'],
+                            org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
+                                                id=contest_info[0]["private_org"])[0]["name"]
+                            if bool(contest_info[0]['private']) else "")
             
     else:
         ans = request.form.get("answer")
