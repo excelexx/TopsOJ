@@ -4,10 +4,10 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-<h1>{{contest_info['name']}} {{problem_info['name']}} submission by {{user_id}}</h1>
+<h1>{{contest_info['name']}} {{problem_info['name']}} submission by {{ username }} ({{ user_id}})</h1>
 
-<a href="/contest/{{contest_info['id']}}/gradepage/{{problem_info['problem_id']}}" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Back to Grade Page</a>
-<a href="/contest/{{contest_info['id']}}" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Back to Contest</a><br>
+<a href="/contest/{{contest_info['id']}}/gradepage/{{problem_info['problem_id']}}" class="badge bg-info rounded-pill growable" style="font-size: 20px; padding: 10px;">Back to Grade Page</a>
+<a href="/contest/{{contest_info['id']}}" class="badge bg-secondary rounded-pill growable" style="font-size: 20px; padding: 10px; margin-left: 8px;">Back to Contest</a><br>
 <br>
 <div class="flex">
     <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
@@ -18,15 +18,16 @@
         {% endif %}
     </div>
 
-    <div style="flex: 1; padding: 4px;">
-        <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">
+    <div style="flex: 1; padding: 6px;">
+        Assign an integer point value from <b>0</b> to <b>{{ problem_info['point_value'] }}</b> for this submission.
+        <form autocomplete="off" method="post" style="margin-bottom: 0.5rem; margin-top: 0.5rem;">
             <input class="form-control"
                 name="point"
                 id="point"
                 placeholder="Point (integer)"
                 style="margin-bottom: 0.5rem;"
                 required>
-            <input class="btn btn-primary problem-submit-button growable" type="submit" id="submit" value="Submit">
+            <input class="btn btn-primary problem-submit-button" type="submit" id="submit" value="Submit">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
     </div>

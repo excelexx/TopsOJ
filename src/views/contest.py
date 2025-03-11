@@ -115,7 +115,7 @@ def contest(contest_id):
     if style == 'guts':
         problems_per_set = db.execute("SELECT COUNT(category) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
         viewable_categories = sorted([val['category'] for val in data if val['submitted'] and val['viewable']])
-        set_numbers = [int(search(r"^Set (\d+)$", val).group(1)) for val in viewable_categories if 'Set' in val]
+        set_numbers = [int(m.group(1)) for val in viewable_categories if 'Set' in val and (m := search(r"^Set (\d+)$", val))]
         highest_set = max((num for num in set_numbers if set_numbers.count(num) >= problems_per_set), default=None)
         if highest_set:
             highest_set += 1
@@ -236,16 +236,16 @@ def editcontest(contest_id):
 
     # Reached via POST
     new_name = request.form.get("name")
-    new_description_md = request.form.get("description_md").replace('\r', '')
-    new_description_html = request.form.get("description_html").replace('\r', '')
-    start = request.form.get("start")
-    end = request.form.get("end")
+    new_description_md = str(request.form.get("description_md")).replace('\r', '')
+    new_description_html = str(request.form.get("description_html")).replace('\r', '')
+    start = str(request.form.get("start"))
+    end = str(request.form.get("end"))
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     show_verdict = bool(request.form.get("show_verdict"))
     team = bool(request.form.get("team"))
     new_rated = bool(request.form.get("rated"))
     new_export_category = request.form.get("export_category")
-    new_weight = float(request.form.get("weight"))
+    new_weight = float(str(request.form.get("weight")))
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -355,12 +355,6 @@ def gradepage(contest_id, problem_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
-    end = pytz.utc.localize(datetime.strptime(contest_info[0]["end"], "%Y-%m-%d %H:%M:%S"))
-    ended = datetime.now(pytz.UTC) > end
-
-    if not ended:
-        flash("You must grade this contest after it has ended","danger")
-        return redirect('/contests')
     if contest_info[0]['style']!='euclid':
         flash("You can only grade a Euclid style contest","danger")
         return redirect("/contests")
@@ -373,8 +367,14 @@ def gradepage(contest_id, problem_id):
         flash("Problem no exists","danger")
         return redirect("/contests")
         
-    ungraded_sub=db.execute("SELECT * FROM submissions WHERE contest_id=? AND problem_id=? AND graded=0",contest_id,problem_id)
-    graded_sub=db.execute("SELECT * FROM submissions WHERE contest_id=? AND problem_id=? AND graded=1",contest_id,problem_id)
+    ungraded_sub = db.execute("SELECT submissions.*, users.username AS username FROM submissions JOIN users ON submissions.user_id = users.id WHERE contest_id=? AND problem_id=? AND graded=0", contest_id, problem_id)
+    graded_sub = db.execute("SELECT submissions.*, users.username AS username FROM submissions JOIN users ON submissions.user_id = users.id WHERE contest_id=? AND problem_id=? AND graded=1", contest_id, problem_id)
+
+    eastern = pytz.timezone('US/Eastern')
+    for sub in ungraded_sub:
+        sub['date'] = pytz.utc.localize(datetime.strptime(sub['date'], "%Y-%m-%d %H:%M:%S")).astimezone(eastern)
+    for sub in graded_sub:
+        sub['date'] = pytz.utc.localize(datetime.strptime(sub['date'], "%Y-%m-%d %H:%M:%S")).astimezone(eastern)
 
     return render_template("/contest/gradepage.html",ungraded_sub=ungraded_sub, graded_sub=graded_sub, contest_info=contest_info[0], problem_info=problem_info[0])
     
@@ -386,13 +386,13 @@ def grading(contest_id, problem_id, user_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
-    end = pytz.utc.localize(datetime.strptime(contest_info[0]["end"], "%Y-%m-%d %H:%M:%S"))
-    ended = datetime.now(pytz.UTC) > end
+    user_end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=user_id)[0]['end_time']
+    window_ended = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(user_end_time, "%Y-%m-%d %H:%M:%S"))
 
-    if not ended:
-        flash("You must grade this contest after it has ended","danger")
-        return redirect('/contests')
-    if contest_info[0]['style']!='euclid':
+    if not window_ended:
+        flash("You can only grade this user if their window has ended.","danger")
+        return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
+    if contest_info[0]['style'] != 'euclid':
         flash("You can only grade a Euclid style contest","danger")
         return redirect("/contests")
 
@@ -401,16 +401,16 @@ def grading(contest_id, problem_id, user_id):
                         "problem_id=:pid"),
                         cid=contest_id, pid=problem_id)
     if len(problem_info) != 1:
-        flash("Problem no exists","danger")
+        flash("Problem does not exist.","danger")
         return redirect(f'/contest/{contest_id}')
 
-    if str(session.get('user_id'))==user_id:
+    if str(session.get('user_id')) == user_id:
         flash("You cannot grade your own submission","danger")
         return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
     #Ensure submission exists
-    submissions=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid",
-                           cid=contest_id, pid=problem_id, uid=user_id)
+    submissions=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=user_id)
+
     if len(submissions)==0:
         flash("This submission doesn't exist","danger")
         return redirect(f'/contest/{contest_id}')
@@ -432,28 +432,43 @@ def grading(contest_id, problem_id, user_id):
             encoded_string=f"/subfile/{contest_id}/{problem_id}/{user_id}"
 
             ext = os.path.splitext(filepath)[1].lower()
+            username = db.execute("SELECT username FROM users WHERE id=:uid", uid=user_id)[0]['username']
 
             return render_template("/contest/grading.html",contest_info=contest_info[0], problem_info=problem_info[0], user_id=user_id,
-                               encoded=encoded_string, ext=ext)
+                               encoded=encoded_string, ext=ext, username=username)
         else:
             flash("User haven't submitted yet","danger")
             return redirect(f'/contest/{contest_id}')
 
     #reached via post
-    point=request.form.get('point')
+    point = str(request.form.get('point'))
 
     if not point.isdigit():
         flash("Bad point value","danger")
         return redirect(f'/contest/{contest_id}/grade/{problem_id}/{user_id}')
-    point=int(point)
-    if point<0 or point>problem_info[0]['point_value']:
+    point = int(point)
+    if point < 0 or point > problem_info[0]['point_value']:
         flash("Bad point value","danger")
         return redirect(f'/contest/{contest_id}/grade/{problem_id}/{user_id}')
-
-    db.execute("UPDATE submissions SET graded=1, point_gained=:point WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid",
-               cid=contest_id, pid=problem_id, uid=user_id, point=point)
     
-    flash("Graded","success")
+    already_graded = db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid AND graded=1", cid=contest_id, pid=problem_id, uid=user_id)
+    
+    if len(already_graded) != 0:
+        prev_points_gained = db.execute("SELECT point_gained FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=user_id)[0]['point_gained']
+        db.execute("UPDATE contest_users SET points=points-:point WHERE contest_id=:cid AND user_id=:uid",
+                   cid=contest_id, uid=user_id, point=prev_points_gained)
+    
+    db.execute("UPDATE contest_users SET points=points+:point WHERE contest_id=:cid AND user_id=:uid",
+               cid=contest_id, uid=user_id, point=point)
+    
+    db.execute("UPDATE submissions SET graded=1, point_gained=:point WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid",
+                cid=contest_id, pid=problem_id, uid=user_id, point=point)
+    
+    submission_time = db.execute("SELECT date FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=user_id)[0]['date']
+    db.execute("UPDATE contest_users SET lastAC=:time WHERE contest_id=:cid AND user_id=:uid",
+                time=submission_time, cid=contest_id, uid=user_id)
+    
+    flash("Successfully graded this submission.","success")
     return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
 @api.route("/<contest_id>/problem/<problem_id>", methods=["GET", "POST"])
@@ -931,12 +946,12 @@ def edit_contest_problem(contest_id, problem_id):
     # Reached via POST
 
     new_name = request.form.get("name")
-    new_description_md = request.form.get("description_md")
-    new_description_html = request.form.get("description_html")
+    new_description_md = str(request.form.get("description_md"))
+    new_description_html = str(request.form.get("description_html"))
     new_hint_md = request.form.get("hints_md")
     new_hint_html = request.form.get("hints_html")
     new_category = request.form.get("category")
-    new_points = request.form.get("point_value")
+    new_points = str(request.form.get("point_value"))
     new_flag = request.form.get("answer")
     new_instanced = bool(request.form.get("instanced"))
 
@@ -1056,7 +1071,6 @@ def contest_scoreboard(contest_id):
             row['window_ended'] = user_end_time < datetime.now(pytz.UTC) or ended
             row['start_time'] = user_end_time - timedelta(seconds=contest_info[0]['window_time_seconds'])
         data.sort(key=custom_sort)
-        debug(data)
     if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         hidden = db.execute(
             ("SELECT user_id, points, lastAC, username FROM contest_users "
@@ -1241,7 +1255,7 @@ def contest_add_problem(contest_id):
     answer = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
-    submission_limit = request.form.get("submission_limit")
+    submission_limit = str(request.form.get("submission_limit"))
     filesubmission = False
     if (style == "euclid"):
         filesubmission = request.form.get("filesubmission")
