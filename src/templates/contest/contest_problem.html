@@ -98,8 +98,8 @@
                     <br><a href="/contest/{{data['contest_id']}}/gradepage/{{data['problem_id']}}"><b>[ADM]</b> Grade this Problem</a>
                 {%endif%}
                 <br>
-                <label for="file" class="form-label">Upload a <b>PDF</b>, <b>PNG</b>, or <b>JPEG</b> file (Note that we will only grade your most recent submission).<br>Maximum file size is <b>10 MB</b> for images and <b>1 MB</b> for PDFs.</label>
-                <input class="form-control mb-3" type="file" id="file" name="file" accept=".pdf,.png,.jpeg">
+                <label for="file" class="form-label">Upload a <b>PDF</b>, <b>PNG</b>, or <b>JPEG</b> file (Note that we will only grade your most recent submission).<br>Maximum file size is <b>10 MB</b> for all file types.</label>
+                <input class="form-control mb-3" type="file" id="file" name="file" accept=".pdf,.png,.jpeg,.jpg">
             {% else %}
                 <input class="form-control"
                     name="answer"

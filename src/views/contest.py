@@ -406,7 +406,7 @@ def grading(contest_id, problem_id, user_id):
         flash("Problem does not exist.","danger")
         return redirect(f'/contest/{contest_id}')
 
-    if str(session.get('user_id')) == user_id:
+    if str(session.get('user_id')) == str(user_id) and False:
         flash("You cannot grade your own submission","danger")
         return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
@@ -633,7 +633,7 @@ def contest_problem(contest_id, problem_id):
                    cid=contest_id, uid=uid)
 
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
-    MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 1}
+    MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 10}
 
     def allowed_file(filename):
         return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -673,9 +673,11 @@ def contest_problem(contest_id, problem_id):
                                                     id=contest_info[0]["private_org"])[0]["name"]
                                 if bool(contest_info[0]['private']) else "")
 
+        print(file.filename)
         filename = secure_filename(str(file.filename))
+        print(filename)
         if not allowed_file(filename):
-            flash("Invalid file type. Only PNG, JPEG, and PDF files are allowed.", 'danger')
+            flash("Invalid file type/name. Only PNG, JPEG, and PDF files are allowed. Please name your file using English characters only", 'danger')
             return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
                                 can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
