@@ -406,7 +406,7 @@ def grading(contest_id, problem_id, user_id):
         flash("Problem does not exist.","danger")
         return redirect(f'/contest/{contest_id}')
 
-    if str(session.get('user_id')) == str(user_id) and False:
+    if str(session.get('user_id')) == str(user_id):
         flash("You cannot grade your own submission","danger")
         return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
