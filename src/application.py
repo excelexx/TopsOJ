@@ -1767,7 +1767,7 @@ def userinfo(username):
 
     one_year_ago = datetime.now() - timedelta(days=365)
     one_year_ago = one_year_ago.strftime('%Y-%m-%d %H:%M:%S')
-    contributions = db.execute("SELECT strftime('%s', date) AS date, COUNT() AS count FROM submissions WHERE date>=? GROUP BY DATE(date)", one_year_ago)
+    contributions = db.execute("SELECT strftime('%s', date) AS date, COUNT() AS count FROM submissions WHERE date>=? AND user_id=? GROUP BY DATE(date)", one_year_ago, uid)
     #print(contributions)
     contributions = {a['date']:a['count'] for a in contributions}
     #print(contributions)
