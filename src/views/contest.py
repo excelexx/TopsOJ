@@ -762,7 +762,7 @@ def contest_problem(contest_id, problem_id):
         if ended:
             if ans != check[0]["flag"]:
                 flash('Your answer is incorrect', 'danger')
-                return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, ended=ended,
+                return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
                                        show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                        end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                        private_org=contest_info[0]['private_org'],
@@ -795,7 +795,7 @@ def contest_problem(contest_id, problem_id):
             return render_template("contest/contest_problem.html", data=check[0],
                                    sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set,
                                    nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                                   private_org=contest_info[0]['private_org'],
+                                   private_org=contest_info[0]['private_org'], ended=ended,
                                    org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
 
         db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
