@@ -170,20 +170,25 @@
         document.getElementById("hint").classList.toggle("hidden");
     });
 
-    const answerInput = document.getElementById("answer");
     const submitButton = document.getElementById("submit");
 
-    answerInput.addEventListener("input", function() {
-        if (answerInput.value.trim() === "") {
-            submitButton.style.transition = "background-color 0.5s";
-            submitButton.style.backgroundColor = "";
-        } else {
-            submitButton.style.transition = "background-color 0.5s";
-            submitButton.style.backgroundColor = "#741F22";
-        }
-    });
+    {% if not data['file_submit'] %}
 
-    document.getElementById("answer").focus();
+        const answerInput = document.getElementById("answer");
+
+        answerInput.addEventListener("input", function() {
+            if (answerInput.value.trim() === "") {
+                submitButton.style.transition = "background-color 0.5s";
+                submitButton.style.backgroundColor = "";
+            } else {
+                submitButton.style.transition = "background-color 0.5s";
+                submitButton.style.backgroundColor = "#741F22";
+            }
+        });
+
+        document.getElementById("answer").focus();
+    
+    {%endif%}
 
     document.addEventListener('keydown', function(event) {
         {% if can_next %}
