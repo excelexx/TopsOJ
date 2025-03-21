@@ -544,6 +544,25 @@ def contest_problem(contest_id, problem_id):
         if problem_id == "basic":
             can_next = True
             nxt = "p01"
+        elif problem_id == "euclid":            
+            pid = problem_id
+            can_next = (pid != "p10c")
+            can_prev = (pid != "p01a")
+            part = pid[-1]
+            problem_number = int(pid[1:-1])
+            if problem_number in [1, 2, 3, 9, 10]:
+                if part == 'a':
+                    nxt = f"p{str(problem_number).zfill(2)}b"
+                elif part == 'b':
+                    nxt = f"p{str(problem_number).zfill(2)}c"
+                else:
+                    nxt = f"p{str(problem_number + 1).zfill(2)}a"
+            else:
+                if part == 'a':
+                    nxt = f"p{str(problem_number).zfill(2)}b"
+                else:
+                    nxt = f"p{str(problem_number + 1).zfill(2)}a"
+                
         else:
             problem_number = int(problem_id[1:])
             can_next = problem_number < total_problems
