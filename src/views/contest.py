@@ -406,7 +406,7 @@ def grading(contest_id, problem_id, user_id):
         flash("Problem does not exist.","danger")
         return redirect(f'/contest/{contest_id}')
 
-    if str(session.get('user_id')) == str(user_id):
+    if str(session.get('user_id')) == user_id:
         flash("You cannot grade your own submission","danger")
         return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
@@ -540,7 +540,7 @@ def contest_problem(contest_id, problem_id):
     nxt_set, prev_set = "", ""
     can_next, can_prev = False, False
     can_next_set, can_prev_set = False, False
-    if style != 'guts':
+    if style not in ['guts', 'euclid']:
         if problem_id == "basic":
             can_next = True
             nxt = "p01"
@@ -552,6 +552,35 @@ def contest_problem(contest_id, problem_id):
                 nxt = "p"+str(problem_number+1).zfill(2)
             if can_prev:
                 prev = "p"+str(problem_number-1).zfill(2)
+    elif style == "euclid":
+        pid = problem_id
+        can_next = (pid != "p10c")
+        can_prev = (pid != "p01a")
+        part = pid[-1]
+        problem_number = int(pid[1:-1])
+        if problem_number in [1, 2, 3, 9, 10]:
+            if part == 'a':
+                nxt = f"p{str(problem_number).zfill(2)}b"
+                if problem_number != 1 and problem_number != 9:
+                    prev = f"p{str(problem_number - 1).zfill(2)}c"
+                elif problem_number == 9:
+                    prev = "p08b"
+            elif part == 'b':
+                nxt = f"p{str(problem_number).zfill(2)}c"
+                prev = f"p{str(problem_number).zfill(2)}a"
+            else:
+                nxt = f"p{str(problem_number + 1).zfill(2)}a"
+                prev = f"p{str(problem_number).zfill(2)}b"
+        else:
+            if part == 'a':
+                nxt = f"p{str(problem_number).zfill(2)}b"
+                if problem_number != 4:
+                    prev = f"p{str(problem_number - 1).zfill(2)}b"
+                else:
+                    prev = "p03c"
+            else:
+                nxt = f"p{str(problem_number + 1).zfill(2)}a"
+                prev = f"p{str(problem_number).zfill(2)}b"
     else:
         if problem_id == "basic":
             can_next_set = True
@@ -633,7 +662,7 @@ def contest_problem(contest_id, problem_id):
                    cid=contest_id, uid=uid)
 
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
-    MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 10}
+    MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 1}
 
     def allowed_file(filename):
         return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -673,11 +702,9 @@ def contest_problem(contest_id, problem_id):
                                                     id=contest_info[0]["private_org"])[0]["name"]
                                 if bool(contest_info[0]['private']) else "")
 
-        print(file.filename)
         filename = secure_filename(str(file.filename))
-        print(filename)
         if not allowed_file(filename):
-            flash("Invalid file type/name. Only PNG, JPEG, and PDF files are allowed. Please name your file using English characters only", 'danger')
+            flash("Invalid file type. Only PNG, JPEG, and PDF files are allowed.", 'danger')
             return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
                                 can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
