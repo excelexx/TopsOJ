@@ -693,7 +693,7 @@ def contest_problem(contest_id, problem_id):
         file = request.files.get("file")
         if not file or file.filename == '':
             flash('No file selected', 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
                                 can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                 end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
@@ -705,7 +705,7 @@ def contest_problem(contest_id, problem_id):
         filename = secure_filename(str(file.filename))
         if not allowed_file(filename):
             flash("Invalid file type. Only PNG, JPEG, and PDF files are allowed.", 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
                                 can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                 end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
@@ -720,7 +720,7 @@ def contest_problem(contest_id, problem_id):
         if file_size > max_size:
             flash(f"File is too large. Maximum size for {file_extension.upper()} files is {MAX_SIZE_MB[file_extension]} MB.", 'danger')
             return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
-                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
+                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, ended=ended,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                 end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
                                 style=contest_info[0]['style'], private_org=contest_info[0]['private_org'],
@@ -753,7 +753,7 @@ def contest_problem(contest_id, problem_id):
         if not ans or not verify_flag(ans):
             flash('Invalid answer', 'danger')
             return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt,
-                                   prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
+                                   prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, ended=ended,
                                    end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                    private_org=contest_info[0]['private_org'],
                                    org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else ""), 400
@@ -762,7 +762,7 @@ def contest_problem(contest_id, problem_id):
         if ended:
             if ans != check[0]["flag"]:
                 flash('Your answer is incorrect', 'danger')
-                return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
+                return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, ended=ended,
                                        show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                        end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                        private_org=contest_info[0]['private_org'],
@@ -812,7 +812,7 @@ def contest_problem(contest_id, problem_id):
                 flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
             else:
                 flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-            return render_template("contest/contest_problem.html", data=check[0],
+            return render_template("contest/contest_problem.html", data=check[0], ended=ended,
                                    sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
                                    can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                    end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
