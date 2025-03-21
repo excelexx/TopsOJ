@@ -552,7 +552,7 @@ def contest_problem(contest_id, problem_id):
                 nxt = "p"+str(problem_number+1).zfill(2)
             if can_prev:
                 prev = "p"+str(problem_number-1).zfill(2)
-    elif style == "eucld":
+    elif style == "euclid":
         pid = problem_id
         can_next = (pid != "p10c")
         can_prev = (pid != "p01a")
