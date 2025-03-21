@@ -561,15 +561,26 @@ def contest_problem(contest_id, problem_id):
         if problem_number in [1, 2, 3, 9, 10]:
             if part == 'a':
                 nxt = f"p{str(problem_number).zfill(2)}b"
+                if problem_number != 1 and problem_number != 9:
+                    prev = f"p{str(problem_number - 1).zfill(2)}c"
+                elif problem_number == 9:
+                    prev = "p08b"
             elif part == 'b':
                 nxt = f"p{str(problem_number).zfill(2)}c"
+                prev = f"p{str(problem_number).zfill(2)}a"
             else:
                 nxt = f"p{str(problem_number + 1).zfill(2)}a"
+                prev = f"p{str(problem_number).zfill(2)}b"
         else:
             if part == 'a':
                 nxt = f"p{str(problem_number).zfill(2)}b"
+                if problem_number != 4:
+                    prev = f"p{str(problem_number - 1).zfill(2)}b"
+                else:
+                    prev = "p03c"
             else:
                 nxt = f"p{str(problem_number + 1).zfill(2)}a"
+                prev = f"p{str(problem_number).zfill(2)}b"
     else:
         if problem_id == "basic":
             can_next_set = True
