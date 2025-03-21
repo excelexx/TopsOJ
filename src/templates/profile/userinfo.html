@@ -146,15 +146,14 @@
     var contributions = {{ contributions|safe }};
     console.log(contributions); 
 
-    // 将 contributions 转换为符合 CalHeatmap 的格式
     var formattedData = Object.keys(contributions).map(function(timestamp) {
         return {
-            date: new Date(parseInt(timestamp) * 1000), // 将 Unix 时间戳转换为 Date
+            date: new Date(parseInt(timestamp) * 1000),
             value: contributions[timestamp]
         };
     });
 
-    console.log(formattedData);  // 输出转换后的数据
+    console.log(formattedData);
         
     const cal = new CalHeatmap();
     cal.paint(
@@ -171,8 +170,8 @@
         scale: {
         color: {
             type: 'linear',
-            range: ['#e0e0e0', '#5F202B'], // 你可以调整颜色的渐变范围
-            domain: [0, Math.max(...formattedData.map(d => d.value))], // 使用贡献值的最小值和最大值作为范围
+            range: ['#e0e0e0', '#5F202B'],
+            domain: [0, Math.max(...formattedData.map(d => d.value))],
         },
         },
         domain: {
