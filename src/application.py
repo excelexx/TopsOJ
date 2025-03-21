@@ -1763,8 +1763,20 @@ def userinfo(username):
 
     organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
     rating_updates = db.execute("SELECT * FROM rating_updates WHERE user_id=:uid ORDER BY date DESC", uid=user_info[0]["id"])
+
+
+    one_year_ago = datetime.now() - timedelta(days=365)
+    one_year_ago = one_year_ago.strftime('%Y-%m-%d %H:%M:%S')
+    contributions = db.execute("SELECT strftime('%s', date) AS date, COUNT() AS count FROM submissions WHERE date>=? GROUP BY DATE(date)", one_year_ago)
+    #print(contributions)
+    contributions = {a['date']:a['count'] for a in contributions}
+    #print(contributions)
     
-    return render_template("profile/userinfo.html", user_data=user_info[0], submissions=int(submissions), rank_by_points=better_points_users, rank_by_solved=better_solves_users, points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved, percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved, organizations=organizations, rating_updates=rating_updates)
+    return render_template("profile/userinfo.html", user_data=user_info[0],
+                           submissions=int(submissions), rank_by_points=better_points_users, rank_by_solved=better_solves_users,
+                           points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved,
+                           percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved, organizations=organizations,
+                           rating_updates=rating_updates, contributions=contributions)
 
 @app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
 @login_required

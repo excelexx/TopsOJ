@@ -6,6 +6,11 @@
 
 {% block main %}
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://unpkg.com/cal-heatmap/dist/cal-heatmap.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/cal-heatmap/dist/cal-heatmap.css">
+
 <div class="profileDiv">
     <h1>User Info - <span class="username" data-rating="{{ user_data["rating"] }}" data-admin="{{ user_data["admin"] }}"><a href="#">{{ user_data["username"] }}</a></span></h1>
     <hr>
@@ -127,11 +132,62 @@
     <hr>
     <h3 class="fw-bold">Rating Graph</h3>
     <div id="rating_graph" style="width: 80; height: 500px; background-color: #f8f9fa; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); border-radius: 10px; padding: 20px;"></div>
+    <hr>
+    <h3 class="fw-bold">Submission Heatmap</h3>
+    <div id="cal-heatmap"></div>
 
 </div>
 {% endblock %}
 {% block script %}
 <script>
+    const oneYearAgo = new Date();
+    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+
+    var contributions = {{ contributions|safe }};
+    console.log(contributions); 
+
+    // 将 contributions 转换为符合 CalHeatmap 的格式
+    var formattedData = Object.keys(contributions).map(function(timestamp) {
+        return {
+            date: new Date(parseInt(timestamp) * 1000), // 将 Unix 时间戳转换为 Date
+            value: contributions[timestamp]
+        };
+    });
+
+    console.log(formattedData);  // 输出转换后的数据
+        
+    const cal = new CalHeatmap();
+    cal.paint(
+    {
+        data: {
+        source: formattedData,
+        type: 'json',
+        x: 'date',
+        y: 'value',
+        groupY: 'max',
+        },
+        date: { start: oneYearAgo },
+        range: 12,
+        scale: {
+        color: {
+            type: 'linear',
+            range: ['#e0e0e0', '#5F202B'], // 你可以调整颜色的渐变范围
+            domain: [0, Math.max(...formattedData.map(d => d.value))], // 使用贡献值的最小值和最大值作为范围
+        },
+        },
+        domain: {
+        type: 'month',
+        gutter: 4,
+        label: { text: 'MMM', textAlign: 'start', position: 'top' },
+        },
+        subDomain: { type: 'ghDay', radius: 2, width: 11, height: 11, gutter: 4 },
+        itemSelector: '#cal-heatmap',
+        emptyColor: '#e0e0e0',
+    }
+    );
+
+
+
     var progressElements = document.querySelectorAll(".progress");
     var animationTriggered = {};
     progressElements.forEach(function(progressElement) {
