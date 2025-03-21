@@ -540,7 +540,7 @@ def contest_problem(contest_id, problem_id):
     nxt_set, prev_set = "", ""
     can_next, can_prev = False, False
     can_next_set, can_prev_set = False, False
-    if style != 'guts':
+    if style not in ['guts', 'euclid']:
         if problem_id == "basic":
             can_next = True
             nxt = "p01"
