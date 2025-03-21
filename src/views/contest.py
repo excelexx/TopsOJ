@@ -580,7 +580,7 @@ def contest_problem(contest_id, problem_id):
                     prev = "p03c"
             else:
                 nxt = f"p{str(problem_number + 1).zfill(2)}a"
-                prev = f"p{str(problem_number).zfill(2)}b"
+                prev = f"p{str(problem_number).zfill(2)}a"
     else:
         if problem_id == "basic":
             can_next_set = True
