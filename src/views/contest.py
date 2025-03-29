@@ -908,6 +908,10 @@ def viewsub(contest_id, problem_id):
 
         submission_info=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
 
+        if not os.path.exists(filepath+"feedback.txt"):
+            with open(filepath+"feedback.txt","w") as fo:
+                fo.write("NO FEEDBACK GIVEN")
+                fo.close()
         with open(filepath+"feedback.txt","r") as fo:
             feedback=fo.read()
             fo.close()
