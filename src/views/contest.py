@@ -706,6 +706,10 @@ def contest_problem(contest_id, problem_id):
             "UPDATE submissions SET date=datetime('now') WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
             pid=problem_id, cid=contest_id, uid=uid
         )
+        db.execute(
+            "UPDATE submissions SET graded=0 WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
+            pid=problem_id, cid=contest_id, uid=uid
+        )
 
         # Handle file upload.
         file = request.files.get("file")

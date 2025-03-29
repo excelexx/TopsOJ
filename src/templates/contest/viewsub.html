@@ -20,13 +20,17 @@
         {% endif %}
     </div>
     <div>
-        <h2 class="mb-4">
-            Points Gained/Total: {{sub_info['point_gained']}}/{{problem_info['point_value']}}
-        </h2>
-        <h2 class="mb-4">
-            Feedback:
-        </h2>
-        {{feedback}}
+        {% if sub_info['graded'] %}
+            <h2 class="mb-4">
+                Points Gained/Total: {{sub_info['point_gained']}}/{{problem_info['point_value']}}
+            </h2>
+            <h2 class="mb-4">
+                Feedback:
+            </h2>
+            {{feedback}}
+        {% else %}
+            <h2 class="mb-4">Not Graded Yet</h2>
+        {% endif %}
     </div>
 {% endblock %}
 
