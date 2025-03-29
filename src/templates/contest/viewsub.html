@@ -19,6 +19,15 @@
             <img src="{{ encoded }}" class="img-fluid rounded shadow w-100" alt="Submission Image">
         {% endif %}
     </div>
+    <div>
+        <h2 class="mb-4">
+            Points Gained/Total: {{sub_info['point_gained']}}/{{problem_info['point_value']}}
+        </h2>
+        <h2 class="mb-4">
+            Feedback:
+        </h2>
+        {{feedback}}
+    </div>
 {% endblock %}
 
 {% block script %}{% endblock %}

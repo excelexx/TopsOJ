@@ -422,7 +422,7 @@ def grading(contest_id, problem_id, user_id):
         filepath = f"dl/{contest_id}/{user_id}/{problem_id}"
 
         if not os.path.exists(filepath):
-            flash("User haven't submitted yet","danger")
+            flash("This submission has no file attached. This is abnormal. Please report to development team","danger")
             return redirect(f'/contest/{contest_id}')
 
         files=os.listdir(filepath)
@@ -444,6 +444,24 @@ def grading(contest_id, problem_id, user_id):
 
     #reached via post
     point = str(request.form.get('point'))
+    feedback = str(request.form.get('feedback'))
+    print(feedback)
+
+    #construct folder name
+    filepath = f"dl/{contest_id}/{session.get('user_id')}/{problem_id}"
+
+    BASE_DIR = os.path.abspath("dl")
+    if not os.path.commonpath([BASE_DIR, os.path.abspath(filepath)]) == BASE_DIR:
+        flash("Bad file location")
+        return redirect('/')#no files outside "dl"
+
+    if not os.path.exists(filepath):
+        flash("This submission has no file attached. This is abnormal. Please report to development team")
+        return redirect('/')
+    
+    with open(filepath+"feedback.txt","w") as fo:
+        fo.write(feedback)
+        fo.close()
 
     if not point.isdigit():
         flash("Bad point value","danger")
@@ -882,14 +900,20 @@ def viewsub(contest_id, problem_id):
     quicksort.quicksort(files,0,len(files)-1)
 
     if len(os.listdir(filepath))>=1 and os.path.isfile(os.path.join(filepath,os.listdir(filepath)[-1])):
-        filepath=os.path.join(filepath,os.listdir(filepath)[-1])
+        file_path=os.path.join(filepath,os.listdir(filepath)[-1])
 
         encoded_string=f"/subfile/{contest_id}/{problem_id}/{uid}"
 
-        ext = os.path.splitext(filepath)[1].lower()
+        ext = os.path.splitext(file_path)[1].lower()
 
-        print("returned")
-        return render_template("contest/viewsub.html",encoded=encoded_string, ext=ext, problem_info=check[0], contest_info=contest_info[0])
+        submission_info=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
+
+        with open(filepath+"feedback.txt","r") as fo:
+            feedback=fo.read()
+            fo.close()
+
+        return render_template("contest/viewsub.html",encoded=encoded_string, ext=ext, problem_info=check[0], contest_info=contest_info[0], 
+                               sub_info=submission_info[0], feedback=feedback)
     else:
         flash("You haven't submitted yet","danger")
         return redirect(f'/contest/{contest_id}')

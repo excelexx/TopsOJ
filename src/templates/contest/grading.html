@@ -27,6 +27,12 @@
                 placeholder="Point (integer)"
                 style="margin-bottom: 0.5rem;"
                 required>
+            <textarea class="form-control"
+                name="feedback"
+                id="feedback"
+                placeholder="Feedback"
+                style="margin-bottom: 0.5rem; height: 120px; resize: vertical;"
+                required></textarea>
             <input class="btn btn-primary problem-submit-button" type="submit" id="submit" value="Submit">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
