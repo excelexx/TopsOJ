@@ -425,7 +425,7 @@ def grading(contest_id, problem_id, user_id):
 
         if not os.path.exists(filepath):
             flash("This submission has no file attached. This is abnormal. Please report to development team","danger")
-            return redirect(f'/contest/{contest_id}/grade/{problem_id}/{user_id}')
+            return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
         files=os.listdir(filepath)
         quicksort.quicksort(files,0,len(files)-1)
