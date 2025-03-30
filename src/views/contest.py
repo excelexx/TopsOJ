@@ -702,25 +702,6 @@ def contest_problem(contest_id, problem_id):
         return size
 
     if check[0]['file_submit']:
-        # Ensure a single submission record per user per problem.
-        submissions = db.execute(
-            "SELECT * FROM submissions WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
-            pid=problem_id, cid=contest_id, uid=uid
-        )
-        if len(submissions) == 0:
-            db.execute(
-                "INSERT INTO submissions(user_id, problem_id, contest_id, correct) VALUES(:uid, :pid, :cid, 1)",
-                uid=uid, pid=problem_id, cid=contest_id
-            )
-        db.execute(
-            "UPDATE submissions SET date=datetime('now') WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
-            pid=problem_id, cid=contest_id, uid=uid
-        )
-        db.execute(
-            "UPDATE submissions SET graded=0 WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
-            pid=problem_id, cid=contest_id, uid=uid
-        )
-
         # Handle file upload.
         file = request.files.get("file")
         if not file or file.filename == '':
@@ -759,6 +740,25 @@ def contest_problem(contest_id, problem_id):
                                 org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
                                                     id=contest_info[0]["private_org"])[0]["name"]
                                 if bool(contest_info[0]['private']) else "")
+        
+        # Ensure a single submission record per user per problem.
+        submissions = db.execute(
+            "SELECT * FROM submissions WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
+            pid=problem_id, cid=contest_id, uid=uid
+        )
+        if len(submissions) == 0:
+            db.execute(
+                "INSERT INTO submissions(user_id, problem_id, contest_id, correct) VALUES(:uid, :pid, :cid, 1)",
+                uid=uid, pid=problem_id, cid=contest_id
+            )
+        db.execute(
+            "UPDATE submissions SET date=datetime('now') WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
+            pid=problem_id, cid=contest_id, uid=uid
+        )
+        db.execute(
+            "UPDATE submissions SET graded=0 WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
+            pid=problem_id, cid=contest_id, uid=uid
+        )
 
         timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         upload_dir = os.path.join("dl", str(contest_id), str(uid), str(problem_id))
