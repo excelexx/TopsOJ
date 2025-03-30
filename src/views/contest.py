@@ -680,7 +680,7 @@ def contest_problem(contest_id, problem_id):
                    cid=contest_id, uid=uid)
 
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
-    MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 1}
+    MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 10}
 
     def allowed_file(filename):
         return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
