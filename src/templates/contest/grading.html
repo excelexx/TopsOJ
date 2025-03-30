@@ -26,13 +26,14 @@
                 id="point"
                 placeholder="Point (integer)"
                 style="margin-bottom: 0.5rem;"
+                {% if curr_points != -1 %} value="{{ curr_points }}" {% endif %}
                 required>
             <textarea class="form-control"
                 name="feedback"
                 id="feedback"
                 placeholder="Feedback"
                 style="margin-bottom: 0.5rem; height: 120px; resize: vertical;"
-                required></textarea>
+                required>{% if feedback != "" %}{{ feedback }} {% endif %}</textarea>
             <input class="btn btn-primary problem-submit-button" type="submit" id="submit" value="Submit">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>

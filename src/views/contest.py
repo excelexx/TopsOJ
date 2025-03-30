@@ -416,6 +416,8 @@ def grading(contest_id, problem_id, user_id):
     if len(submissions)==0:
         flash("This submission doesn't exist","danger")
         return redirect(f'/contest/{contest_id}')
+    
+    already_graded = db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid AND graded=1", cid=contest_id, pid=problem_id, uid=user_id)
 
     if request.method=="GET":
         #construct folder name
@@ -423,7 +425,7 @@ def grading(contest_id, problem_id, user_id):
 
         if not os.path.exists(filepath):
             flash("This submission has no file attached. This is abnormal. Please report to development team","danger")
-            return redirect(f'/contest/{contest_id}')
+            return redirect(f'/contest/{contest_id}/grade/{problem_id}/{user_id}')
 
         files=os.listdir(filepath)
         quicksort.quicksort(files,0,len(files)-1)
@@ -435,11 +437,21 @@ def grading(contest_id, problem_id, user_id):
 
             ext = os.path.splitext(filepath)[1].lower()
             username = db.execute("SELECT username FROM users WHERE id=:uid", uid=user_id)[0]['username']
+            
+            curr_points = -1 if len(already_graded) == 0 else db.execute("SELECT point_gained FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=user_id)[0]['point_gained']
+            
+            feedback = ""
+            if os.path.exists(f"dl/{contest_id}/{user_id}/{problem_id}feedback.txt"):
+                with open(f"dl/{contest_id}/{user_id}/{problem_id}feedback.txt","r") as fo:
+                    feedback=fo.read()
+                    fo.close()
+            
+            #debug(str(feedback)+"\n"+str(os.path.exists(f"dl/{contest_id}/{user_id}/{problem_id}feedback.txt"))+"\n"+f"dl/{contest_id}/{user_id}/{problem_id}feedback.txt")
 
             return render_template("/contest/grading.html",contest_info=contest_info[0], problem_info=problem_info[0], user_id=user_id,
-                               encoded=encoded_string, ext=ext, username=username)
+                               encoded=encoded_string, ext=ext, username=username, curr_points=curr_points, feedback=feedback)
         else:
-            flash("User haven't submitted yet","danger")
+            flash("User hasen't submitted yet","danger")
             return redirect(f'/contest/{contest_id}')
 
     #reached via post
@@ -448,7 +460,7 @@ def grading(contest_id, problem_id, user_id):
     print(feedback)
 
     #construct folder name
-    filepath = f"dl/{contest_id}/{session.get('user_id')}/{problem_id}"
+    filepath = f"dl/{contest_id}/{user_id}/{problem_id}"
 
     BASE_DIR = os.path.abspath("dl")
     if not os.path.commonpath([BASE_DIR, os.path.abspath(filepath)]) == BASE_DIR:
@@ -470,8 +482,6 @@ def grading(contest_id, problem_id, user_id):
     if point < 0 or point > problem_info[0]['point_value']:
         flash("Bad point value","danger")
         return redirect(f'/contest/{contest_id}/grade/{problem_id}/{user_id}')
-    
-    already_graded = db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid AND graded=1", cid=contest_id, pid=problem_id, uid=user_id)
     
     if len(already_graded) != 0:
         prev_points_gained = db.execute("SELECT point_gained FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=user_id)[0]['point_gained']
