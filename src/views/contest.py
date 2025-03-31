@@ -920,7 +920,7 @@ def viewsub(contest_id, problem_id):
 
         ext = os.path.splitext(file_path)[1].lower()
 
-        submission_info=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
+        submission_info=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=uid)
 
         if not os.path.exists(filepath+"feedback.txt"):
             with open(filepath+"feedback.txt","w") as fo:
