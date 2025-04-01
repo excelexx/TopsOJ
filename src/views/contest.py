@@ -451,8 +451,8 @@ def grading(contest_id, problem_id, user_id):
             return render_template("/contest/grading.html",contest_info=contest_info[0], problem_info=problem_info[0], user_id=user_id,
                                encoded=encoded_string, ext=ext, username=username, curr_points=curr_points, feedback=feedback)
         else:
-            flash("User hasen't submitted yet","danger")
-            return redirect(f'/contest/{contest_id}')
+            flash("This submission has no file attached. This is abnormal. Please report to development team","danger")
+            return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
     #reached via post
     point = str(request.form.get('point'))
@@ -1389,6 +1389,7 @@ def contest_add_problem(contest_id):
     filesubmission = False
     if (style == "euclid"):
         filesubmission = request.form.get("filesubmission")
+        print(filesubmission)
         if filesubmission==None:
             filesubmission=False
 
