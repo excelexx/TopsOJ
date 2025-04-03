@@ -569,6 +569,7 @@ input[type="range"]:active::-webkit-slider-thumb{
 }
 
 /****************** OTHER PAGES ******************************/
+
 .profileDiv {
     border-style: solid;
     border-width: 1px;
@@ -576,6 +577,36 @@ input[type="range"]:active::-webkit-slider-thumb{
     border-radius: 5px;
     border-color: lightgray;
     overflow-wrap: break-word;
+}
+
+.cardProfileDiv {
+    border-style: solid;
+    border-width: 1px;
+    padding: 30px;
+    border-radius: 5px;
+    border-color: lightgray;
+    overflow-wrap: break-word;
+
+    display: flex;
+    gap: 20px; 
+    justify-content: left;
+    flex-wrap: wrap; 
+}
+
+.card-profile {
+    width: 45%;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+    background: rgb(255, 255, 255);
+}
+
+.full-card-profie {
+    width: 100%;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+    background: rgb(255, 255, 255);
 }
 
 .check-container {
