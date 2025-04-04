@@ -597,15 +597,15 @@ input[type="range"]:active::-webkit-slider-thumb{
     width: 45%;
     padding: 20px;
     border-radius: 15px;
-    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
     background: transparent;
+    box-shadow: 5px 5px 15px var(--card-shadow); /* 默认浅色模式下的阴影 */
 }
 
 .full-card-profie {
     width: 100%;
     padding: 20px;
     border-radius: 15px;
-    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 5px 5px 15px var(--card-shadow);
     background: transparent;
 }
 
@@ -1152,10 +1152,16 @@ input {
 }
 
 /****************** DARK MODE ********************************/
+:root {
+    --card-shadow: rgba(0, 0, 0, 0.2);
+}
+
 .dark {
     background: #2f2f2f;
     background-color: #2f2f2f;
     color: #fff;
+      
+    --card-shadow: rgba(255, 255, 255, 0.2);
 }
 
 .dark .form-control, .dark .form-control:focus, .dark tr {
