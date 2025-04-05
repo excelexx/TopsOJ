@@ -440,7 +440,7 @@ def debug(obj):
 class bit_array:
     def __init__(self):
         self.a=0
-        self.max_size=32
+        self.max_size=20
     
     def __getitem__(self,index):
         if index<0 or index>self.max_size:
