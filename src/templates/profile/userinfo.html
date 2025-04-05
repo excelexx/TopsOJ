@@ -181,6 +181,7 @@
 
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[4] %}
         <div class="full-card-profie">
+            <h3 class="fw-bold">
             {% if session.username == user_data['username'] %}
                 <a  href="/users/{{user_data["username"]}}/profile/customize/4">
                     <img src="/assets/images/{% if customization[4] %}hide{% else %}show{% endif %}.svg"
@@ -189,13 +190,14 @@
                     title="click to {% if customization[4] %}hide{% else %}show{% endif %}">
                 </a>
             {% endif %}
-            <h3 class="fw-bold">Rating Graph</h3>
+            Rating Graph</h3>
             <div id="rating_graph"></div>
         </div>
     {% endif %}
 
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[5] %}
         <div class="full-card-profie">
+            <h3 class="fw-bold">
             {% if session.username == user_data['username'] %}
                 <a  href="/users/{{user_data["username"]}}/profile/customize/5">
                     <img src="/assets/images/{% if customization[5] %}hide{% else %}show{% endif %}.svg"
@@ -204,7 +206,7 @@
                     title="click to {% if customization[5] %}hide{% else %}show{% endif %}">
                 </a>
             {% endif %}
-            <h3 class="fw-bold">Submission Heatmap</h3>
+            Submission Heatmap</h3>
             <div id="cal-heatmap"></div>
         </div>
     {% endif %}
