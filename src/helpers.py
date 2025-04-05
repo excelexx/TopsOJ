@@ -438,8 +438,8 @@ def debug(obj):
     write_file("test.txt", str(obj))
 
 class bit_array:
-    def __init__(self):
-        self.a=0
+    def __init__(self,a=0):
+        self.a=int(a)
         self.max_size=20
     
     def __getitem__(self,index):

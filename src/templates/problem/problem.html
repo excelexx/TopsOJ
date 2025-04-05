@@ -15,8 +15,9 @@
     {% endif %}
     <a  href="/problem/{{data['id']}}/bookmark">
         <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.svg"
-        class="icon transfer-ownership svg-brand"
-        data-toggle="tooltip">
+        class="icon svg-brand"
+        data-toggle="tooltip"
+        title="click to {% if bookmarked %}un{% endif %}bookmark">
     </a>
     {{ data["name"] }}
     {% if data["private"] %}<a href="/organization/{{ data["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This problem is private to the organization "{{ private_org_name }}".' data-toggle="tooltip">Private</a>{% endif %}

@@ -28,122 +28,186 @@
         </div>
     {% endif %}
     
-    <div class="card-profile">
-        <b>Basic Statistics</b><br><br>
-        ⌚ <span data-toggle="tooltip" title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
-        <br>
-        🎯 <span data-toggle="tooltip" title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
-        <br>
-        💪 <span title="The rating of {{ user_data["username"] }}.">Contest Rating: <span class="username" data-rating="{{ user_data["rating"] }}"><a>{{ user_data["rating"] }}</a></span></span>
-        <br>
-        💯 <span data-toggle="tooltip" title="The amount of problems {{ user_data["username"] }} has solved, and the corresponding percentage.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
-        <br>
-        📅 <span title="The current streak of {{ user_data["username"] }}.">Current streak: <b>{{ user_data["streak"] }}</b> {{ 'day' if user_data["streak"] == 1 else 'days' }}</span>
-    </div>
-
-    <div class="card-profile">
-        <b>Advanced Statistics</b><br><br>
-        📜 <span data-toggle="tooltip" title="How many submissions {{ user_data["username"] }} has.">Has <b>{{ submissions }}</b> submissions</span>
-        <br>
-        💎 <span data-toggle="tooltip" title="How many submissions {{ user_data["username"] }} has per problem">Has <b>{{ "%.2f"|format(submissions/user_data["problems_solved"]) if user_data["problems_solved"] != 0 else "0.00" }}</b> submissions per problem</span>
-        <br>
-        🏆 <span data-toggle="tooltip" title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'contest' if user_data["contests_completed"] == 1 else 'contests' }}</span>
-        <br>
-    </div>
-
-    <div class="card-profile">
-        <div id="rank-by-points">
-            <span data-toggle="tooltip" title="The rank of the user by their points. Lower is better." style="font-weight: bold; font-size: 20px;{% if points_gradient %} background: {{ points_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Points: <span>{{ rank_by_points }}</span></span>
-            {% if rank_by_points == 1 %}
-                <img src="../../../assets/images/gold.png"
-                class="icon growable"
-                style="width: 24px; display: inline; margin-bottom: 5px;">
-            {% elif rank_by_points == 2 %}
-                <img src="../../../assets/images/silver.png"
-                class="icon growable"
-                style="width: 24px; display: inline; margin-bottom: 5px;">
-            {% elif rank_by_points == 3 %}
-                <img src="../../../assets/images/bronze.png"
-                class="icon growable"
-                style="width: 24px; display: inline; margin-bottom: 5px;">
-            {% elif rank_by_points == 4 %}
-                <img src="../../../assets/images/star.png"
-                class="icon growable"
-                style="width: 24px; display: inline; margin-bottom: 5px;">
-            {% elif rank_by_points == 5 %}
-                <img src="../../../assets/images/star.png"
-                class="icon growable"
-                style="width: 24px;  display: inline; margin-bottom: 5px;">
+    {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) or customization[0] %}
+        <div class="card-profile">
+            {% if session.username == user_data['username'] %}
+                <a  href="/users/{{user_data["username"]}}/profile/customize/0">
+                    <img src="/assets/images/{% if customization[0] %}hide{% else %}show{% endif %}.svg"
+                    class="icon svg-brand"
+                    data-toggle="tooltip"
+                    title="click to {% if customization[0] %}hide{% else %}show{% endif %}">
+                </a>
             {% endif %}
+            <b>Basic Statistics</b><br><br>
+            ⌚ <span data-toggle="tooltip" title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
+            <br>
+            🎯 <span data-toggle="tooltip" title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
+            <br>
+            💪 <span title="The rating of {{ user_data["username"] }}.">Contest Rating: <span class="username" data-rating="{{ user_data["rating"] }}"><a>{{ user_data["rating"] }}</a></span></span>
+            <br>
+            💯 <span data-toggle="tooltip" title="The amount of problems {{ user_data["username"] }} has solved, and the corresponding percentage.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
+            <br>
+            📅 <span title="The current streak of {{ user_data["username"] }}.">Current streak: <b>{{ user_data["streak"] }}</b> {{ 'day' if user_data["streak"] == 1 else 'days' }}</span>
         </div>
-        <br>
-        <div id="rank-by-solved">
-            <span data-toggle="tooltip" title="The rank of the user by their problems solved. Lower is better." style="font-weight: bold; font-size: 20px; {% if solved_gradient %} background: {{ solved_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Problems Solved: <span>{{ rank_by_solved }}</span></span>
-            {% if rank_by_solved == 1 %}
-                <img src="../../../assets/images/gold.png"
-                class="icon growable"
-                style="width: 24px; display: inline; margin-bottom: 5px;">
-            {% elif rank_by_solved == 2 %}
-                <img src="../../../assets/images/silver.png"
-                class="icon growable"
-                style="width: 24px; display: inline; margin-bottom: 5px;">
-            {% elif rank_by_solved == 3 %}
-                <img src="../../../assets/images/bronze.png"
-                class="icon growable"
-                style="width: 24px; display: inline; margin-bottom: 5px;">
-            {% elif rank_by_solved == 4 %}
-                <img src="../../../assets/images/star.png"
-                class="icon growable"
-                style="width: 24px; display: inline; margin-bottom: 5px;">
-            {% elif rank_by_solved == 5 %}
-                <img src="../../../assets/images/star.png"
-                class="icon growable"
-                style="width: 24px; display: inline; margin-bottom: 5px;">
+    {% endif %}
+
+    {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) or customization[1] %}
+        <div class="card-profile">
+            {% if session.username == user_data['username'] %}
+                <a  href="/users/{{user_data["username"]}}/profile/customize/1">
+                    <img src="/assets/images/{% if customization[1] %}hide{% else %}show{% endif %}.svg"
+                    class="icon svg-brand"
+                    data-toggle="tooltip"
+                    title="click to {% if customization[1] %}hide{% else %}show{% endif %}">
+                </a>
             {% endif %}
+            <b>Advanced Statistics</b><br><br>
+            📜 <span data-toggle="tooltip" title="How many submissions {{ user_data["username"] }} has.">Has <b>{{ submissions }}</b> submissions</span>
+            <br>
+            💎 <span data-toggle="tooltip" title="How many submissions {{ user_data["username"] }} has per problem">Has <b>{{ "%.2f"|format(submissions/user_data["problems_solved"]) if user_data["problems_solved"] != 0 else "0.00" }}</b> submissions per problem</span>
+            <br>
+            🏆 <span data-toggle="tooltip" title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'contest' if user_data["contests_completed"] == 1 else 'contests' }}</span>
+            <br>
         </div>
-    </div>
-    <hr>
-    <div class="card-profile">
-        <h3 class="fw-bold">Percentiles</h3><br>
-        <div class="row">
-            <div class="progress" style="align-items: center;" data-value='{{ percentage_solved }}'>
-                <span class="progress-left">
-                            <span class="progress-bar border-primary"></span>
-                </span>
-                <span class="progress-right">
-                            <span class="progress-bar border-primary"></span>
-                </span>
-                <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Solved</span><br><span class="h2" style="font-weight: bold;">{{ percentage_solved }}</span><sup class="h4">%</sup><br><span>of all problems</span></div>
+    {% endif %}
+
+    {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[2] %}
+        <div class="card-profile">
+            <h3 class="fw-bold">
+            {% if session.username == user_data['username'] %}
+                <a  href="/users/{{user_data["username"]}}/profile/customize/2">
+                    <img src="/assets/images/{% if customization[2] %}hide{% else %}show{% endif %}.svg"
+                    class="icon svg-brand"
+                    data-toggle="tooltip"
+                    title="click to {% if customization[2] %}hide{% else %}show{% endif %}">
+                </a>
+            {% endif %}
+            Rankings</h3>
+            <div id="rank-by-points">
+                <span data-toggle="tooltip" title="The rank of the user by their points. Lower is better." style="font-weight: bold; font-size: 20px;{% if points_gradient %} background: {{ points_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Points: <span>{{ rank_by_points }}</span></span>
+                {% if rank_by_points == 1 %}
+                    <img src="../../../assets/images/gold.png"
+                    class="icon growable"
+                    style="width: 24px; display: inline; margin-bottom: 5px;">
+                {% elif rank_by_points == 2 %}
+                    <img src="../../../assets/images/silver.png"
+                    class="icon growable"
+                    style="width: 24px; display: inline; margin-bottom: 5px;">
+                {% elif rank_by_points == 3 %}
+                    <img src="../../../assets/images/bronze.png"
+                    class="icon growable"
+                    style="width: 24px; display: inline; margin-bottom: 5px;">
+                {% elif rank_by_points == 4 %}
+                    <img src="../../../assets/images/star.png"
+                    class="icon growable"
+                    style="width: 24px; display: inline; margin-bottom: 5px;">
+                {% elif rank_by_points == 5 %}
+                    <img src="../../../assets/images/star.png"
+                    class="icon growable"
+                    style="width: 24px;  display: inline; margin-bottom: 5px;">
+                {% endif %}
             </div>
-            <div class="progress" style="align-items: center; margin-left: 10px;" data-value='{{ percentage_by_points }}'>
-                <span class="progress-left">
-                            <span class="progress-bar border-primary"></span>
-                </span>
-                <span class="progress-right">
-                            <span class="progress-bar border-primary"></span>
-                </span>
-                <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Better than</span><br><span class="h2" style="font-weight: bold;">{{ percentage_by_points }}</span><sup class="h4">%</sup><br><span>of all users<br>(by points)</span></div>
-            </div>
-            <div class="progress" style="align-items: center; margin-left: 10px;" data-value='{{ percentage_by_solved }}'>
-                <span class="progress-left">
-                            <span class="progress-bar border-primary"></span>
-                </span>
-                <span class="progress-right">
-                            <span class="progress-bar border-primary"></span>
-                </span>
-                <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Better than</span><br><span class="h2" style="font-weight: bold;">{{ percentage_by_solved }}</span><sup class="h4">%</sup><br><span>of all users<br>(by solved)</span></div>
+            <br>
+            <div id="rank-by-solved">
+                <span data-toggle="tooltip" title="The rank of the user by their problems solved. Lower is better." style="font-weight: bold; font-size: 20px; {% if solved_gradient %} background: {{ solved_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Problems Solved: <span>{{ rank_by_solved }}</span></span>
+                {% if rank_by_solved == 1 %}
+                    <img src="../../../assets/images/gold.png"
+                    class="icon growable"
+                    style="width: 24px; display: inline; margin-bottom: 5px;">
+                {% elif rank_by_solved == 2 %}
+                    <img src="../../../assets/images/silver.png"
+                    class="icon growable"
+                    style="width: 24px; display: inline; margin-bottom: 5px;">
+                {% elif rank_by_solved == 3 %}
+                    <img src="../../../assets/images/bronze.png"
+                    class="icon growable"
+                    style="width: 24px; display: inline; margin-bottom: 5px;">
+                {% elif rank_by_solved == 4 %}
+                    <img src="../../../assets/images/star.png"
+                    class="icon growable"
+                    style="width: 24px; display: inline; margin-bottom: 5px;">
+                {% elif rank_by_solved == 5 %}
+                    <img src="../../../assets/images/star.png"
+                    class="icon growable"
+                    style="width: 24px; display: inline; margin-bottom: 5px;">
+                {% endif %}
             </div>
         </div>
-    </div>
-    <hr>
-    <div class="full-card-profie">
-        <h3 class="fw-bold">Rating Graph</h3>
-        <div id="rating_graph"></div>
-    </div>
-    <div class="full-card-profie">
-        <h3 class="fw-bold">Submission Heatmap</h3>
-        <div id="cal-heatmap"></div>
-    </div>
+    {% endif %}
+
+    {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[3] %}
+        <div class="card-profile">
+            <h3 class="fw-bold">
+            {% if session.username == user_data['username'] %}
+                <a  href="/users/{{user_data["username"]}}/profile/customize/3">
+                    <img src="/assets/images/{% if customization[3] %}hide{% else %}show{% endif %}.svg"
+                    class="icon svg-brand"
+                    data-toggle="tooltip"
+                    title="click to {% if customization[3] %}hide{% else %}show{% endif %}">
+                </a>
+            {% endif %}
+            Percentiles</h3><br>
+            <div class="row">
+                <div class="progress" style="align-items: center;" data-value='{{ percentage_solved }}'>
+                    <span class="progress-left">
+                                <span class="progress-bar border-primary"></span>
+                    </span>
+                    <span class="progress-right">
+                                <span class="progress-bar border-primary"></span>
+                    </span>
+                    <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Solved</span><br><span class="h2" style="font-weight: bold;">{{ percentage_solved }}</span><sup class="h4">%</sup><br><span>of all problems</span></div>
+                </div>
+                <div class="progress" style="align-items: center; margin-left: 10px;" data-value='{{ percentage_by_points }}'>
+                    <span class="progress-left">
+                                <span class="progress-bar border-primary"></span>
+                    </span>
+                    <span class="progress-right">
+                                <span class="progress-bar border-primary"></span>
+                    </span>
+                    <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Better than</span><br><span class="h2" style="font-weight: bold;">{{ percentage_by_points }}</span><sup class="h4">%</sup><br><span>of all users<br>(by points)</span></div>
+                </div>
+                <div class="progress" style="align-items: center; margin-left: 10px;" data-value='{{ percentage_by_solved }}'>
+                    <span class="progress-left">
+                                <span class="progress-bar border-primary"></span>
+                    </span>
+                    <span class="progress-right">
+                                <span class="progress-bar border-primary"></span>
+                    </span>
+                    <div style="left: 20%; position: absolute; text-align: center;"><span style="font-size: 15px;">Better than</span><br><span class="h2" style="font-weight: bold;">{{ percentage_by_solved }}</span><sup class="h4">%</sup><br><span>of all users<br>(by solved)</span></div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[4] %}
+        <div class="full-card-profie">
+            {% if session.username == user_data['username'] %}
+                <a  href="/users/{{user_data["username"]}}/profile/customize/4">
+                    <img src="/assets/images/{% if customization[4] %}hide{% else %}show{% endif %}.svg"
+                    class="icon svg-brand"
+                    data-toggle="tooltip"
+                    title="click to {% if customization[4] %}hide{% else %}show{% endif %}">
+                </a>
+            {% endif %}
+            <h3 class="fw-bold">Rating Graph</h3>
+            <div id="rating_graph"></div>
+        </div>
+    {% endif %}
+
+    {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[5] %}
+        <div class="full-card-profie">
+            {% if session.username == user_data['username'] %}
+                <a  href="/users/{{user_data["username"]}}/profile/customize/5">
+                    <img src="/assets/images/{% if customization[5] %}hide{% else %}show{% endif %}.svg"
+                    class="icon svg-brand"
+                    data-toggle="tooltip"
+                    title="click to {% if customization[5] %}hide{% else %}show{% endif %}">
+                </a>
+            {% endif %}
+            <h3 class="fw-bold">Submission Heatmap</h3>
+            <div id="cal-heatmap"></div>
+        </div>
+    {% endif %}
 
 </div>
 {% endblock %}

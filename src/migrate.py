@@ -42,6 +42,11 @@ for i in submissions:
         db.execute("DELETE FROM submissions WHERE contest_id=? AND problem_id=? AND user_id=?",i['contest_id'],i['problem_id'],i['user_id'])
 
 
+#add a integer value in user to record their customization of homepage
+default=(2**20)-1
+db.execute("""ALTER TABLE users ADD profile_customize INTEGER DEFAULT ?""", default)
+
+
 db.execute("COMMIT")
 
 print('Migration completed.')
