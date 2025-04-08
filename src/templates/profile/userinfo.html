@@ -32,7 +32,7 @@
         <div class="card-profile">
             {% if session.username == user_data['username'] %}
                 <a  href="/users/{{user_data["username"]}}/profile/customize/0">
-                    <img src="/assets/images/{% if customization[0] %}hide{% else %}show{% endif %}.svg"
+                    <img src="/assets/images/{% if not customization[0] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[0] %}hide from{% else %}show to{% endif %} public">
@@ -55,7 +55,7 @@
         <div class="card-profile">
             {% if session.username == user_data['username'] %}
                 <a  href="/users/{{user_data["username"]}}/profile/customize/1">
-                    <img src="/assets/images/{% if customization[1] %}hide{% else %}show{% endif %}.svg"
+                    <img src="/assets/images/{% if not customization[1] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[1] %}hide from{% else %}show to{% endif %} public">
@@ -76,7 +76,7 @@
             <h3 class="fw-bold">
             {% if session.username == user_data['username'] %}
                 <a  href="/users/{{user_data["username"]}}/profile/customize/2">
-                    <img src="/assets/images/{% if customization[2] %}hide{% else %}show{% endif %}.svg"
+                    <img src="/assets/images/{% if not customization[2] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[2] %}hide from{% else %}show to{% endif %} public">
@@ -140,7 +140,7 @@
             <h3 class="fw-bold">
             {% if session.username == user_data['username'] %}
                 <a  href="/users/{{user_data["username"]}}/profile/customize/3">
-                    <img src="/assets/images/{% if customization[3] %}hide{% else %}show{% endif %}.svg"
+                    <img src="/assets/images/{% if not customization[3] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[3] %}hide from{% else %}show to{% endif %} public">
@@ -184,7 +184,7 @@
             <h3 class="fw-bold">
             {% if session.username == user_data['username'] %}
                 <a  href="/users/{{user_data["username"]}}/profile/customize/4">
-                    <img src="/assets/images/{% if customization[4] %}hide{% else %}show{% endif %}.svg"
+                    <img src="/assets/images/{% if not customization[4] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[4] %}hide from{% else %}show to{% endif %} public">
@@ -200,7 +200,7 @@
             <h3 class="fw-bold">
             {% if session.username == user_data['username'] %}
                 <a  href="/users/{{user_data["username"]}}/profile/customize/5">
-                    <img src="/assets/images/{% if customization[5] %}hide{% else %}show{% endif %}.svg"
+                    <img src="/assets/images/{% if not customization[5] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[5] %}hide from{% else %}show to{% endif %} public">
