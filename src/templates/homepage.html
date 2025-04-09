@@ -11,6 +11,7 @@
         <!-- Bootstrap icons-->
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="assets/css/homepage_styles.css" rel="stylesheet" />
+        <link href="assets/css/bubbles.css" rel="stylesheet" />
         <link href="assets/css/roboto.css" rel="stylesheet">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,9 +32,33 @@
         </style>
         <main class="flex-shrink-0">
             <!-- Header-->
-            <header style="background-color: #292121; height: 80vh;">
+
+            <div style="background-color: #292121; width: 100%; height: 100%; position: absolute; z-index: -1;"></div>
+
+            <div class="gradient-bg">
+                <svg xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <filter id="goo">
+                            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
+                                result="goo" />
+                            <feBlend in="SourceGraphic" in2="goo" />
+                        </filter>
+                    </defs>
+                </svg>
+                <div class="gradients-container">
+                    <div class="g1"></div>
+                    <div class="g2"></div>
+                    <div class="g3"></div>
+                    <div class="g4"></div>
+                    <div class="g5"></div>
+                    <div class="interactive"></div>
+                </div>
+            </div>
+
+            <header style="height: 100vh;">
                 <div class="container">
-                    <div class="row gx-5 align-items-center justify-content-center">
+                    <div class="row gx-5 align-items-center justify-content-center" style="margin-bottom: -2em;">
                         <div class="col-lg-8 col-xl-7 col-xxl-6 mt-3">
                             <div class="my-5 text-center text-xl-start">
                                 <h1 class="display-3 fw-bolder text-white mb-2"><b>Tops Online Judge</h1></b>
@@ -52,11 +77,12 @@
                         <br>
                         <div class="col-xl-4 d-none d-xl-block text-center"><img class="img-fluid my-5" src="assets/images/favicon.png" alt="TopsOJ Logo"/></div>
                     </div>
+                    <center>
+                         <a id="learnMore" style="position: absolute; left: 0; right: 0; margin-left: auto; margin-right: auto;" href="#features">Learn More <pre><img src="assets/images/down.svg" width="56" height="56" class="icon" style="margin-top: -10px;"></pre></a>
+                    </center>
                 </div>
+
             </header>
-            <div style="background: -webkit-linear-gradient(270deg, #292121, rgb(77, 12, 12)); height: 20vh; text-align: center;">
-                    <a id="learnMore" style="position: absolute; left: 0; right: 0; margin-left: auto; margin-right: auto;" href="#features">Learn More <pre><img src="assets/images/down.svg" width="56" height="56" class="icon" style="margin-top: -10px;"></pre></a>
-            </div>
 
             <!-- Features section-->
             <section class="py-5" id="features">
@@ -344,5 +370,6 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
         <script src="assets/js/homepage_scripts.js"></script>
+        <script src="assets/js/bubbles.js"></script>
     </body>
 </html>
