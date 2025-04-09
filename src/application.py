@@ -1767,16 +1767,37 @@ def userinfo(username):
 
     one_year_ago = datetime.now() - timedelta(days=365)
     one_year_ago = one_year_ago.strftime('%Y-%m-%d %H:%M:%S')
-    contributions = db.execute("SELECT strftime('%s', date) AS date, COUNT() AS count FROM submissions WHERE date>=? GROUP BY DATE(date)", one_year_ago)
-    #print(contributions)
+    contributions = db.execute("SELECT strftime('%s', date) AS date, COUNT() AS count FROM submissions WHERE date>=? AND user_id=? GROUP BY DATE(date)", one_year_ago, uid)
     contributions = {a['date']:a['count'] for a in contributions}
-    #print(contributions)
+    customization = db.execute("SELECT profile_customize FROM users WHERE id=?", uid)[0]
+    customization = bit_array(int(customization['profile_customize']))
     
     return render_template("profile/userinfo.html", user_data=user_info[0],
                            submissions=int(submissions), rank_by_points=better_points_users, rank_by_solved=better_solves_users,
                            points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved,
                            percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved, organizations=organizations,
-                           rating_updates=rating_updates, contributions=contributions)
+                           rating_updates=rating_updates, contributions=contributions, customization = customization)
+
+@app.route("/users/<username>/profile/customize/<num>")
+@login_required
+def customize_profile(username,num):
+    num=int(num)
+    user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
+    if len(user_info) == 0:
+        return render_template("error/404.html"), 404
+    
+    if(session.get('user_id')!=user_info[0]['id']):
+        flash("You cannot customize other people's profile page","danger")
+        return redirect('/')
+    
+    customize=bit_array(int(user_info[0]['profile_customize']))
+    customize[num]=1-customize[num]
+
+    db.execute("UPDATE users SET profile_customize=? WHERE id=?", customize.a, user_info[0]['id'])
+
+    flash("Successfully changed visibility","success")
+    return redirect(f"/users/{username}/profile/userinfo")
+
 
 @app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
 @login_required

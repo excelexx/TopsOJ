@@ -85,7 +85,8 @@ CREATE TABLE 'users' (
     'timed_mode' boolean NOT NULL DEFAULT(0),
     'streak' integer NOT NULL DEFAULT(0),
     'rating' integer,
-    'admin' boolean NOT NULL DEFAULT(0)
+    'admin' boolean NOT NULL DEFAULT(0),
+    'profile_customize' integer DEFAULT(1048575)
 );
 CREATE TABLE 'organizations' (
     'id' integer PRIMARY KEY NOT NULL,

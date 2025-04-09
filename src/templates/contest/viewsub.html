@@ -4,17 +4,33 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-        <h1 class="mb-4">
-            Your Most Recent Submission for "{{ contest_info['name'] }}" - {{ problem_info['name'] }}
-        </h1>
+    <h1 class="mb-4">
+        Your Most Recent Submission for "{{ contest_info['name'] }}" - {{ problem_info['name'] }}
+    </h1>
 
-        <div class="submission-preview">
-            {% if ext == '.pdf' %}
-                <iframe src="{{ encoded }}" class="w-100" style="height: 600px; border: none;"></iframe>
-            {% else %}
-                <img src="{{ encoded }}" class="img-fluid rounded shadow w-100" alt="Submission Image">
-            {% endif %}
-        </div>
+    <a href="/contest/{{contest_info['id']}}/problem/{{problem_info['problem_id']}}" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Back to Problem</a>
+    <a href="/contest/{{contest_info['id']}}" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 5px;">Back to Contest</a><br>
+
+    <div>
+        {% if sub_info['graded'] %}
+            <h2 class="mb-4">
+                Points Gained/Total: {{sub_info['point_gained']}}/{{problem_info['point_value']}}
+            </h2>
+            <h2 class="mb-4">
+                Feedback:
+            </h2>
+            {{feedback}}
+        {% else %}
+            <h2 class="mb-4">Not Graded Yet</h2>
+        {% endif %}
+    </div>
+    <div class="submission-preview">
+        {% if ext == '.pdf' %}
+            <iframe src="{{ encoded }}" class="w-100" style="height: 600px; border: none;"></iframe>
+        {% else %}
+            <img src="{{ encoded }}" class="img-fluid rounded shadow w-100" alt="Submission Image">
+        {% endif %}
+    </div>
 {% endblock %}
 
 {% block script %}{% endblock %}

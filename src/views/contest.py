@@ -416,14 +416,16 @@ def grading(contest_id, problem_id, user_id):
     if len(submissions)==0:
         flash("This submission doesn't exist","danger")
         return redirect(f'/contest/{contest_id}')
+    
+    already_graded = db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid AND graded=1", cid=contest_id, pid=problem_id, uid=user_id)
 
     if request.method=="GET":
         #construct folder name
         filepath = f"dl/{contest_id}/{user_id}/{problem_id}"
 
         if not os.path.exists(filepath):
-            flash("User haven't submitted yet","danger")
-            return redirect(f'/contest/{contest_id}')
+            flash("This submission has no file attached. This is abnormal. Please report to development team","danger")
+            return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
         files=os.listdir(filepath)
         quicksort.quicksort(files,0,len(files)-1)
@@ -435,15 +437,43 @@ def grading(contest_id, problem_id, user_id):
 
             ext = os.path.splitext(filepath)[1].lower()
             username = db.execute("SELECT username FROM users WHERE id=:uid", uid=user_id)[0]['username']
+            
+            curr_points = -1 if len(already_graded) == 0 else db.execute("SELECT point_gained FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=user_id)[0]['point_gained']
+            
+            feedback = ""
+            if os.path.exists(f"dl/{contest_id}/{user_id}/{problem_id}feedback.txt"):
+                with open(f"dl/{contest_id}/{user_id}/{problem_id}feedback.txt","r") as fo:
+                    feedback=fo.read()
+                    fo.close()
+            
+            #debug(str(feedback)+"\n"+str(os.path.exists(f"dl/{contest_id}/{user_id}/{problem_id}feedback.txt"))+"\n"+f"dl/{contest_id}/{user_id}/{problem_id}feedback.txt")
 
             return render_template("/contest/grading.html",contest_info=contest_info[0], problem_info=problem_info[0], user_id=user_id,
-                               encoded=encoded_string, ext=ext, username=username)
+                               encoded=encoded_string, ext=ext, username=username, curr_points=curr_points, feedback=feedback)
         else:
-            flash("User haven't submitted yet","danger")
-            return redirect(f'/contest/{contest_id}')
+            flash("This submission has no file attached. This is abnormal. Please report to development team","danger")
+            return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
 
     #reached via post
     point = str(request.form.get('point'))
+    feedback = str(request.form.get('feedback'))
+    print(feedback)
+
+    #construct folder name
+    filepath = f"dl/{contest_id}/{user_id}/{problem_id}"
+
+    BASE_DIR = os.path.abspath("dl")
+    if not os.path.commonpath([BASE_DIR, os.path.abspath(filepath)]) == BASE_DIR:
+        flash("Bad file location")
+        return redirect('/')#no files outside "dl"
+
+    if not os.path.exists(filepath):
+        flash("This submission has no file attached. This is abnormal. Please report to development team")
+        return redirect('/')
+    
+    with open(filepath+"feedback.txt","w") as fo:
+        fo.write(feedback)
+        fo.close()
 
     if not point.isdigit():
         flash("Bad point value","danger")
@@ -452,8 +482,6 @@ def grading(contest_id, problem_id, user_id):
     if point < 0 or point > problem_info[0]['point_value']:
         flash("Bad point value","danger")
         return redirect(f'/contest/{contest_id}/grade/{problem_id}/{user_id}')
-    
-    already_graded = db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid AND graded=1", cid=contest_id, pid=problem_id, uid=user_id)
     
     if len(already_graded) != 0:
         prev_points_gained = db.execute("SELECT point_gained FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=user_id)[0]['point_gained']
@@ -662,7 +690,7 @@ def contest_problem(contest_id, problem_id):
                    cid=contest_id, uid=uid)
 
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
-    MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 1}
+    MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 10}
 
     def allowed_file(filename):
         return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -674,26 +702,11 @@ def contest_problem(contest_id, problem_id):
         return size
 
     if check[0]['file_submit']:
-        # Ensure a single submission record per user per problem.
-        submissions = db.execute(
-            "SELECT * FROM submissions WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
-            pid=problem_id, cid=contest_id, uid=uid
-        )
-        if len(submissions) == 0:
-            db.execute(
-                "INSERT INTO submissions(user_id, problem_id, contest_id, correct) VALUES(:uid, :pid, :cid, 1)",
-                uid=uid, pid=problem_id, cid=contest_id
-            )
-        db.execute(
-            "UPDATE submissions SET date=datetime('now') WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
-            pid=problem_id, cid=contest_id, uid=uid
-        )
-
         # Handle file upload.
         file = request.files.get("file")
         if not file or file.filename == '':
             flash('No file selected', 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
                                 can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                 end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
@@ -705,7 +718,7 @@ def contest_problem(contest_id, problem_id):
         filename = secure_filename(str(file.filename))
         if not allowed_file(filename):
             flash("Invalid file type. Only PNG, JPEG, and PDF files are allowed.", 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
                                 can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                 end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
@@ -720,13 +733,32 @@ def contest_problem(contest_id, problem_id):
         if file_size > max_size:
             flash(f"File is too large. Maximum size for {file_extension.upper()} files is {MAX_SIZE_MB[file_extension]} MB.", 'danger')
             return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
-                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
+                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, ended=ended,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                 end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
                                 style=contest_info[0]['style'], private_org=contest_info[0]['private_org'],
                                 org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
                                                     id=contest_info[0]["private_org"])[0]["name"]
                                 if bool(contest_info[0]['private']) else "")
+        
+        # Ensure a single submission record per user per problem.
+        submissions = db.execute(
+            "SELECT * FROM submissions WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
+            pid=problem_id, cid=contest_id, uid=uid
+        )
+        if len(submissions) == 0:
+            db.execute(
+                "INSERT INTO submissions(user_id, problem_id, contest_id, correct) VALUES(:uid, :pid, :cid, 1)",
+                uid=uid, pid=problem_id, cid=contest_id
+            )
+        db.execute(
+            "UPDATE submissions SET date=datetime('now') WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
+            pid=problem_id, cid=contest_id, uid=uid
+        )
+        db.execute(
+            "UPDATE submissions SET graded=0 WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
+            pid=problem_id, cid=contest_id, uid=uid
+        )
 
         timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         upload_dir = os.path.join("dl", str(contest_id), str(uid), str(problem_id))
@@ -753,7 +785,7 @@ def contest_problem(contest_id, problem_id):
         if not ans or not verify_flag(ans):
             flash('Invalid answer', 'danger')
             return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt,
-                                   prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
+                                   prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, ended=ended,
                                    end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                    private_org=contest_info[0]['private_org'],
                                    org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else ""), 400
@@ -795,7 +827,7 @@ def contest_problem(contest_id, problem_id):
             return render_template("contest/contest_problem.html", data=check[0],
                                    sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set,
                                    nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                                   private_org=contest_info[0]['private_org'],
+                                   private_org=contest_info[0]['private_org'], ended=ended,
                                    org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
 
         db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
@@ -812,7 +844,7 @@ def contest_problem(contest_id, problem_id):
                 flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
             else:
                 flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-            return render_template("contest/contest_problem.html", data=check[0],
+            return render_template("contest/contest_problem.html", data=check[0], ended=ended,
                                    sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
                                    can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                    end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
@@ -882,14 +914,26 @@ def viewsub(contest_id, problem_id):
     quicksort.quicksort(files,0,len(files)-1)
 
     if len(os.listdir(filepath))>=1 and os.path.isfile(os.path.join(filepath,os.listdir(filepath)[-1])):
-        filepath=os.path.join(filepath,os.listdir(filepath)[-1])
+        file_path=os.path.join(filepath,os.listdir(filepath)[-1])
 
         encoded_string=f"/subfile/{contest_id}/{problem_id}/{uid}"
 
-        ext = os.path.splitext(filepath)[1].lower()
+        ext = os.path.splitext(file_path)[1].lower()
 
-        print("returned")
-        return render_template("contest/viewsub.html",encoded=encoded_string, ext=ext, problem_info=check[0], contest_info=contest_info[0])
+        submission_info=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=uid)
+
+        print(submission_info)
+
+        if not os.path.exists(filepath+"feedback.txt"):
+            with open(filepath+"feedback.txt","w") as fo:
+                fo.write("NO FEEDBACK GIVEN")
+                fo.close()
+        with open(filepath+"feedback.txt","r") as fo:
+            feedback=fo.read()
+            fo.close()
+
+        return render_template("contest/viewsub.html",encoded=encoded_string, ext=ext, problem_info=check[0], contest_info=contest_info[0], 
+                               sub_info=submission_info[0], feedback=feedback)
     else:
         flash("You haven't submitted yet","danger")
         return redirect(f'/contest/{contest_id}')
@@ -1345,6 +1389,7 @@ def contest_add_problem(contest_id):
     filesubmission = False
     if (style == "euclid"):
         filesubmission = request.form.get("filesubmission")
+        print(filesubmission)
         if filesubmission==None:
             filesubmission=False
 

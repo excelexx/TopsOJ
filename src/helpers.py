@@ -436,3 +436,27 @@ def debug(obj):
     Debugging function to print out objects
     """
     write_file("test.txt", str(obj))
+
+class bit_array:
+    def __init__(self,a=0):
+        self.a=int(a)
+        self.max_size=20
+    
+    def __getitem__(self,index):
+        if index<0 or index>self.max_size:
+            raise IndexError("Bit Index Out of Range")
+        return (self.a >> index) & 1
+    
+    def __setitem__(self,index,value):
+        if index<0 or index>self.max_size:
+            raise IndexError("Bit Index Out of Range")
+        if value:
+            self.a |= (1<<index)
+        else:
+            self.a &= ~(1<<index)
+    
+    def zero(self):
+        self.a=0
+    
+    def one(self):
+        self.a=(2**self.max_size)-1
