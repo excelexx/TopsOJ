@@ -185,6 +185,7 @@ CREATE TABLE 'contest_users' (
     'end_time' datetime,
     'submitted' boolean NOT NULL DEFAULT(0),
     'rating' integer,
+    'admin' boolean NOT NULL DEFAULT(0),
     UNIQUE(contest_id, user_id) ON CONFLICT ABORT
 );
 CREATE TABLE 'contest_solved' (

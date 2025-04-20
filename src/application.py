@@ -273,7 +273,7 @@ def sub_file(problem_id, contest_id, uid):
     if not contest_exists(contest_id):
         return render_template("contest/contest_noexist.html"), 404
 
-    if str(uid) != str(session["user_id"]) and not check_perm(["ADMIN","SUPERADMIN","PROBLEM_MANAGER","CONTENT_MANAGER","SITE_TESTER"]):
+    if str(uid) != str(session["user_id"]) and not check_perm(["ADMIN","SUPERADMIN","PROBLEM_MANAGER","CONTENT_MANAGER","SITE_TESTER"]) and not has_contest_perms(contest_id):
         return abort(404)
     
     #Ensure user exists

@@ -57,7 +57,7 @@
         </form>
     </div>
 {% endif %}
-{% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+{% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])%}
     <div id="confirm" class="hidden">
         <form method="post" style="margin-bottom: 1rem;" action="{{ request.path }}/publish">
             <input class="btn btn-danger"
@@ -94,7 +94,7 @@
         <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;" enctype="multipart/form-data">
             {% if data['file_submit'] %}
                 <a href="/contest/{{data['contest_id']}}/viewsub/{{data['problem_id']}}">View Your Most Recent Submission</a>
-                {% if check_perm(['ADMIN','SUPERADMIN','CONTENT_MANAGER','PROBLEM_MANAGER']) %}
+                {% if check_perm(['ADMIN','SUPERADMIN','CONTENT_MANAGER','PROBLEM_MANAGER']) or has_contest_perms(request.path.split('/')[2])%}
                     <br><a href="/contest/{{data['contest_id']}}/gradepage/{{data['problem_id']}}"><b>[ADM]</b> Grade this Problem</a>
                 {%endif%}
                 <br>

@@ -27,7 +27,7 @@
                     <li><a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:-11] }}">Submissions [ADMIN]</a></li>
                     <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/addproblem">Add Problem</a></li>
                     <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/drafts">View Draft Problems</a></li>
-                    <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/notify">Notify Participants</a></li>
+                    {% if check_perm(["ADMIN", "SUPERADMIN"]) %}<li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/notify">Notify Participants</a></li>{% endif %}
                 {% endif %}
             </ul>
         </div>
@@ -67,7 +67,9 @@
             {% for i in range(data | length) %}
             <tr>
                 <td>{{ i + 1 }}</td>
-                <td class="username" data-rating="{{ data[i]["rating"] }}" {% if window_time and started and check_perm(["ADMIN", "SUPERADMIN"]) %}title="Started window at {{ data[i]['start_time'] }}, {% if started and data[i]["window_ended"] and check_perm(["ADMIN", "SUPERADMIN"]) %} (window ended){% endif %}" data-toggle="tooltip"{% endif %}><a href="/users/{{ data[i]["username"] }}/profile">{{ data[i]["username"] }}</a></td>
+                <td class="username" data-rating="{{ data[i]["rating"] }}" data-admin="{{data[i]['admin']}}" {% if window_time and started and check_perm(["ADMIN", "SUPERADMIN"]) %}title="Started window at {{ data[i]['start_time'] }}, {% if started and data[i]["window_ended"] and check_perm(["ADMIN", "SUPERADMIN"]) %} (window ended){% endif %}" data-toggle="tooltip"{% endif %}>
+                    <a href="/users/{{ data[i]["username"] }}/profile">{{ data[i]["username"] }}</a>
+                </td>
                 <td>{% if style == "amc" %}<b>{{ data[i]["points"] }}</b>/150{% else %}{{ data[i]["points"] }}{% endif %}</td>
                 {% if data[i]["lastAC"] %}
                     {% if window_time %}
@@ -101,6 +103,13 @@
                                  data-toggle="tooltip"
                                  alt="Reset user time"
                                  title="Reset user time">
+                        </a>
+                        <a href="/contest/{{contest_id}}/toggle_admin/{{ data[i]['user_id'] }}">
+                            <img src="/assets/images/pencil.svg"
+                                 class="icon"
+                                 data-toggle="tooltip"
+                                 alt="Change admin status"
+                                 title="Change admin status">
                         </a>
                     </td>
                 {% endif %}

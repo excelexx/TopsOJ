@@ -189,6 +189,21 @@ def perm_required(perms):
         return decorated_function
     return decorator
 
+def cadmin_perm_required(perms):
+    """
+    Decorate routes to require admin login or contest admin
+    """
+    def decorator(f):
+        @wraps(f)
+        def decorated_function(*args, **kwargs):
+            if session.get("user_id") is None:
+                return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+            if not check_perm(perms) and not has_contest_perms(request.view_args["contest_id"]):
+                return redirect("/")
+            return f(*args, **kwargs)
+        return decorated_function
+    return decorator
+
 
 def generate_password():
     """
@@ -328,6 +343,16 @@ def has_org_perms(org_id):
 
     is_owner=is_owner or ans
     return is_owner or check_perm(["ADMIN", "SUPERADMIN"])
+
+def has_contest_perms(contest_id) -> bool:
+    from application import db
+    
+    #checks if the user has admin perms in a contest
+
+    is_owner = db.execute("SELECT * FROM contest_users WHERE contest_id=? AND user_id=?", contest_id, session['user_id'])
+    if len(is_owner)==0:
+        return False
+    return int(is_owner[0]['admin'])
 
 def login_chk(rows):
     """

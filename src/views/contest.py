@@ -130,7 +130,7 @@ def contest(contest_id):
     end_time_contest = db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id)
     ended = contest_ended(end_time_contest)
     end_time_contest = end_time_contest[0]['end']
-    scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_contest_perms(contest_id)
     limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
                         "WHERE id=:cid"),
                         cid=contest_id)[0]["sub_lim"]
@@ -190,12 +190,12 @@ def contest(contest_id):
         time_left = ""
         end_time = ""
 
-    has_perm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    has_perm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_contest_perms(contest_id)
     if bool(contest_info[0]['private']):
         orgid=contest_info[0]['private_org']
         has_perm=has_perm or has_org_perms(orgid)
         
-    return render_template("contest/contest.html",
+    return render_template("contest/contest.html", 
                            title=title, scoreboard_key=scoreboard_key, data=data, ended=ended,
                            username=session['username'], scoreboard=scoreboard, style=style,
                            default_limit=limit, id_to_names=id_to_names, submitted=submitted,
@@ -350,7 +350,7 @@ def contest_drafts(contest_id):
                            title=contest_info[0]["name"], data=data)
 
 @api.route("/<contest_id>/gradepage/<problem_id>")
-@perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER","PROBLEM_MANAGER"])
+@cadmin_perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER","PROBLEM_MANAGER"])
 def gradepage(contest_id, problem_id):
     # Ensure contest exists
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
@@ -381,7 +381,7 @@ def gradepage(contest_id, problem_id):
     return render_template("/contest/gradepage.html",ungraded_sub=ungraded_sub, graded_sub=graded_sub, contest_info=contest_info[0], problem_info=problem_info[0])
     
 @api.route("/<contest_id>/grade/<problem_id>/<user_id>", methods=['GET', 'POST'])
-@perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER","PROBLEM_MANAGER"])
+@cadmin_perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER","PROBLEM_MANAGER"])
 def grading(contest_id, problem_id, user_id):
     # Ensure contest exists
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
@@ -666,7 +666,7 @@ def contest_problem(contest_id, problem_id):
         end_time = ""
     last_sub = db.execute("SELECT submitted AS ans FROM submissions WHERE user_id=:uid AND contest_id=:cid AND problem_id=:pid ORDER BY date DESC LIMIT 1", uid=uid, cid=contest_id, pid=problem_id) 
     if request.method == "GET":
-        return render_template("contest/contest_problem.html",
+        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms,
                                data=check[0], ended=ended, username=session['username'], sub_lim=limit,
                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict,
                                can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
@@ -681,7 +681,7 @@ def contest_problem(contest_id, problem_id):
         uid=uid, cid=contest_id)
     if len(user) > 0 and user[0]["points"] == -999999:
         flash('You are disqualified from this contest', 'danger')
-        return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict,
                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set,
                                nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
@@ -706,7 +706,7 @@ def contest_problem(contest_id, problem_id):
         file = request.files.get("file")
         if not file or file.filename == '':
             flash('No file selected', 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
+            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
                                 can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                 end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
@@ -718,7 +718,7 @@ def contest_problem(contest_id, problem_id):
         filename = secure_filename(str(file.filename))
         if not allowed_file(filename):
             flash("Invalid file type. Only PNG, JPEG, and PDF files are allowed.", 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
+            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
                                 can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                 end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
@@ -732,7 +732,7 @@ def contest_problem(contest_id, problem_id):
         max_size = MAX_SIZE_MB[file_extension] * 1024 * 1024
         if file_size > max_size:
             flash(f"File is too large. Maximum size for {file_extension.upper()} files is {MAX_SIZE_MB[file_extension]} MB.", 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict,
+            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict,
                                 can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, ended=ended,
                                 can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                 end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
@@ -768,7 +768,7 @@ def contest_problem(contest_id, problem_id):
         file.save(file_path)
 
         flash('File uploaded successfully', 'success')
-        return render_template("contest/contest_problem.html", data=check[0], ended=ended,
+        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], ended=ended,
                             username=session['username'],
                             verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict,
                             sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
@@ -784,7 +784,7 @@ def contest_problem(contest_id, problem_id):
         ans = request.form.get("answer")
         if not ans or not verify_flag(ans):
             flash('Invalid answer', 'danger')
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt,
+            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt,
                                    prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, ended=ended,
                                    end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                    private_org=contest_info[0]['private_org'],
@@ -794,7 +794,7 @@ def contest_problem(contest_id, problem_id):
         if ended:
             if ans != check[0]["flag"]:
                 flash('Your answer is incorrect', 'danger')
-                return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
+                return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
                                        show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                        end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                        private_org=contest_info[0]['private_org'],
@@ -811,7 +811,7 @@ def contest_problem(contest_id, problem_id):
 
 
             check[0]["solved"] = True
-            return render_template("contest/contest_problem.html", data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended, can_next=can_next,
+            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended, can_next=can_next,
                                    can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
                                    time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                    private_org=contest_info[0]['private_org'],
@@ -824,7 +824,7 @@ def contest_problem(contest_id, problem_id):
         # if user is not admin or limit is infinite
         if (sub_cnt > limit and limit != -1 and started) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
             flash(f'You have reached your submission limit of {limit} for this question. You may no longer submit.', 'warning')
-            return render_template("contest/contest_problem.html", data=check[0],
+            return render_template("contest/contest_problem.html", data=check[0], has_contest_perms=has_contest_perms,
                                    sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set,
                                    nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                    private_org=contest_info[0]['private_org'], ended=ended,
@@ -844,7 +844,7 @@ def contest_problem(contest_id, problem_id):
                 flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
             else:
                 flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-            return render_template("contest/contest_problem.html", data=check[0], ended=ended,
+            return render_template("contest/contest_problem.html", data=check[0], ended=ended, has_contest_perms=has_contest_perms,
                                    sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
                                    can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
                                    end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
@@ -875,7 +875,7 @@ def contest_problem(contest_id, problem_id):
             flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
         else:
             flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-        return render_template("contest/contest_problem.html", data=check[0], ended=ended,
+        return render_template("contest/contest_problem.html", data=check[0], ended=ended, has_contest_perms=has_contest_perms,
                                username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict,
                                sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
                                show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
@@ -1171,7 +1171,9 @@ def contest_scoreboard(contest_id):
         return redirect("/contests")
 
     data = db.execute(
-        ("SELECT contest_users.user_id, contest_users.points, contest_users.lastAC, users.username, users.rating FROM contest_users "
+        ("SELECT contest_users.user_id, contest_users.points, contest_users.lastAC, users.username, users.rating, "
+        "(contest_users.admin OR users.admin) AS admin "
+        "FROM contest_users "
         "JOIN users ON contest_users.user_id = users.id "
         "WHERE contest_users.contest_id = :cid AND contest_users.hidden = 0 "
         "ORDER BY contest_users.points DESC, contest_users.lastAC ASC"),
@@ -1241,9 +1243,24 @@ def contest_scoreboard(contest_id):
         time_left = 0
         end_time = "00:00:00"
     in_contest = len(user_data) == 1
-    return render_template("contest/scoreboard.html",
+    return render_template("contest/scoreboard.html", contest_id=contest_id,
                            title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended,
                            time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"], scoreboard=True, in_contest=in_contest)
+
+@api.route("/<contest_id>/toggle_admin/<user_id>")
+@perm_required(["ADMIN", "SUPERADMIN"])
+def toggle_contest_admin(contest_id, user_id):
+    user_info = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=user_id)
+    if len(user_info)==0:
+        flash("Contest or User not exists","danger")
+        return redirect(f"/{contest_id}/scoreboard")
+    if str(user_info[0]['user_id'])==str(session['user_id']):
+        flash("You cannot change your own status","danger")
+        return redirect(f"/{contest_id}/scoreboard")
+    
+    db.execute("UPDATE contest_users SET admin=? WHERE contest_id=? AND user_id=?", 1-int(user_info[0]['admin']), contest_id, user_id)
+    flash("Successfully changed user admin status","success")
+    return redirect(f"/contest/{contest_id}/scoreboard")
 
 
 @api.route("/<contest_id>/scoreboard/ban", methods=["POST"])
@@ -1350,12 +1367,12 @@ def contest_add_problem(contest_id):
         return render_template("contest/contest_noexist.html"), 404
 
     if not bool(contest_info[0]['private']):
-        if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+        if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not has_contest_perms(contest_id):
             flash("you do not have permission to add problem","danger")
             return redirect('/contest/'+ contest_id)
     else:
         orgid=contest_info[0]['private_org']
-        hasperm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_org_perms(orgid)
+        hasperm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_org_perms(orgid) or has_contest_perms(contest_id)
         if not hasperm:
             flash("you do not have permission to add problem","danger")
             return redirect('/contest/'+ contest_id)
