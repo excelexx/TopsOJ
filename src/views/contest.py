@@ -190,7 +190,7 @@ def contest(contest_id):
         time_left = ""
         end_time = ""
 
-    has_perm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_contest_perms(contest_id)
+    has_perm=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     if bool(contest_info[0]['private']):
         orgid=contest_info[0]['private_org']
         has_perm=has_perm or has_org_perms(orgid)
@@ -1161,7 +1161,7 @@ def contest_scoreboard(contest_id):
     started = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
 
     # Ensure proper permissions
-    if not (contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
+    if not (contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_contest_perms(contest_id)):
         flash('You are not allowed to view the scoreboard!', 'danger')
         return redirect(request.referrer)
 
