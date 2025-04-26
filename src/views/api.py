@@ -15,6 +15,23 @@ logger = logging.getLogger("TOPSOJ")
 def api_documentation():
     return redirect("https://github.com/jdabtieu/TOPSOJ/wiki/TOPSOJ-API")
 
+def get_key():
+    # get key from header
+    auth_header = request.headers.get("Authorization")
+    if auth_header and auth_header.startswith("Bearer "):
+        return auth_header[7:]
+    
+    # get key from both args and form
+    if request.method == "GET" and "key" in request.args:
+        key = request.args["key"]
+    elif request.method == "POST" and "key" in request.form:
+        key = request.form["key"]
+    if key:
+        return key
+
+    # return None if no key found
+    return None
+
 
 @api.route("/getkey", methods=["POST"])
 @login_required
@@ -28,8 +45,9 @@ def get_api_key():
 @api.route("/confirmlogin")
 @api_login_required
 def confirm_login():
-    key=get_api_key()
-    return json_success({"key": key})
+    key=get_key()
+    username = db.execute("SELECT * FROM users WHERE api=?",key)[0]['id']
+    return json_success({"key": key, "id": username})
 
 @api.route("/weeklylb")
 def weekly_leaderboard():
