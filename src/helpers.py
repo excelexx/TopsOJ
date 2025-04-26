@@ -62,12 +62,6 @@ def json_success(data: dict) -> str:
     return resp
 
 def get_api_key():
-    print("method:", request.method)
-    print("args key:", request.args.get("key"))
-    print("form key:", request.form.get("key"))
-    print("Authorization header:", request.headers.get("Authorization"))
-    from db import db
-    print("my key: ", type(db.execute("SELECT * FROM users WHERE id=276")[0]['api']))
     
     # get key from header
     auth_header = request.headers.get("Authorization")
@@ -79,7 +73,6 @@ def get_api_key():
         key = request.args["key"]
     elif request.method == "POST" and "key" in request.form:
         key = request.form["key"]
-    print("!!!!!",key)
     if key:
         return key
 
@@ -96,13 +89,12 @@ def api_logged_in() -> bool:
 
     # Get API key
     key = get_api_key()
-    print(1,key)
     if key is None:
         return False
 
     # Check API key
     from application import db
-    user = db.execute("SELECT * FROM users WHERE api=?", key)
+    user = db.execute("SELECT * FROM users WHERE api=?", sha256sum(key))
     return len(user) == 1
 
 def api_perm(perms) -> bool:
@@ -118,10 +110,8 @@ def api_login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if api_logged_in():
-            print(1)
             return f(*args, **kwargs)
         else:
-            print(2)
             return json_fail("Unauthorized", 401)
     return decorated_function
 

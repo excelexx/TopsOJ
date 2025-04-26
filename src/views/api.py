@@ -39,14 +39,14 @@ def get_api_key():
     logger.info((f"User #{session['user_id']} ({session['username']}) "
                  "generated a new API key"), extra={"section": "api"})
     new_key = str(uuid.uuid4())
-    db.execute("UPDATE users SET api=? WHERE id=?", new_key, session["user_id"])
+    db.execute("UPDATE users SET api=? WHERE id=?", sha256sum(new_key), session["user_id"])
     return new_key
 
 @api.route("/confirmlogin")
 @api_login_required
 def confirm_login():
     key=get_key()
-    username = db.execute("SELECT * FROM users WHERE api=?",key)[0]['id']
+    username = db.execute("SELECT * FROM users WHERE api=?",sha256sum(key))[0]['id']
     return json_success({"key": key, "id": username})
 
 @api.route("/weeklylb")
