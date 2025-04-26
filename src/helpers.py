@@ -61,6 +61,14 @@ def json_success(data: dict) -> str:
     resp.headers['Content-Type'] = 'application/json; charset=utf-8'
     return resp
 
+def get_api_key():
+    # get key from header
+    auth_header = request.headers.get("Authorization")
+    if auth_header and auth_header.startswith("Bearer "):
+        return auth_header[7:]
+
+    # get key from both args and form
+    return request.values.get("key")
 
 def api_logged_in() -> bool:
     """
@@ -72,10 +80,7 @@ def api_logged_in() -> bool:
 
     # Get API key
     key = None
-    if request.method == "GET" and "key" in request.args:
-        key = request.args["key"]
-    elif request.method == "POST" and "key" in request.form:
-        key = request.form["key"]
+    key = get_api_key()
     if key is None:
         return False
 
@@ -111,11 +116,7 @@ def api_get_perms() -> set:
         return session["perms"]
 
     # Get API key
-    key = None
-    if request.method == "GET" and "key" in request.args:
-        key = request.args["key"]
-    if request.method == "POST" and "key" in request.form:
-        key = request.form["key"]
+    key = get_api_key()
     if key is None:
         return set()
 
