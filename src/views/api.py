@@ -25,6 +25,12 @@ def get_api_key():
     db.execute("UPDATE users SET api=? WHERE id=?", new_key, session["user_id"])
     return new_key
 
+@api.route("/confirmlogin")
+@api_login_required
+def confirm_login():
+    key=get_api_key()
+    return json_success({"key": key})
+
 @api.route("/weeklylb")
 def weekly_leaderboard():
     points_last_week = db.execute("""SELECT u.username, SUM(p.point_value) AS total_points
