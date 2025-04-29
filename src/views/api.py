@@ -29,8 +29,8 @@ def new_api_key():
 @api_login_required
 def confirm_login():
     key=get_api_key()
-    username = db.execute("SELECT * FROM users WHERE api=?",sha256sum(key))[0]['id']
-    return json_success({"key": key, "id": username})
+    username = db.execute("SELECT * FROM users WHERE api=?",sha256sum(key))[0]['username']
+    return json_success({"key": key, "username": username})
 
 @api.route("/weeklylb")
 def weekly_leaderboard():
