@@ -75,14 +75,8 @@ def api_submit_problem():
     if data[0]['private']:
         return json_fail("Cannot submit to private problem", 404)
 
-    can_next, can_prev, nxt, prev = get_nxt_prev(data, problem_id)
-
     check, returned = record_problem_submission(data, user_id, problem_id, ans)
     returned['check']=check
-    returned['can_next']=can_next
-    returned['can_prev']=can_prev
-    returned['nxt']=nxt
-    returned['prev']=prev
 
     return json_success(returned)
 
