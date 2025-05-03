@@ -26,6 +26,76 @@ USER_PERM = {
 }
 
 
+def record_problem_submission(data, user_id, problem_id, ans): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
+    from application import db
+    from math import floor, log
+    check = data[0]["flag"] == ans
+    most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 AND contest_id IS NULL ORDER BY date DESC LIMIT 1", uid=user_id)
+    db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
+                "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
+               user_id=user_id, problem_id=problem_id, check=check, flag=ans)
+
+    if not check:
+        return False,{} #wrong answer
+
+    # Check if user already solved this problem
+    check = db.execute(
+        "SELECT * FROM problem_solved WHERE user_id=:uid AND problem_id=:pid",
+        uid=user_id, pid=problem_id)
+    streak_broken, streak_added, first_streak = False, False, False
+    streak_bonus, new_streak = 0, 0
+    if len(check) == 0:
+        # Get difference in days between the most recent submission and the current submission
+        current_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=user_id)[0]['streak']
+        previous_AC_submissions = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1", uid=user_id)
+        if len(most_recent_sub_date) > 0:
+            most_recent_sub_date = most_recent_sub_date[0]['date']
+            diff = (datetime.now(pytz.UTC).date()-pytz.utc.localize(datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S")).date()).days
+            # write_file("test2.txt", f"{previous_AC_submissions}\n{most_recent_sub_date}\n{diff}\n{datetime.now(pytz.UTC)}\n{pytz.utc.localize(datetime.strptime(most_recent_sub_date, '%Y-%m-%d %H:%M:%S'))}")
+            if diff == 1 or current_streak == 0:
+                streak_added = True
+                db.execute("UPDATE users SET streak=streak+1 WHERE id=:uid", uid=user_id)
+            elif diff > 1:
+                streak_broken = True
+                db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=user_id)
+        elif len(previous_AC_submissions) == 1:
+            db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=user_id)
+            first_streak = True
+        new_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=user_id)[0]['streak']
+
+        # bonus is logarithm function
+        streak_bonus = floor(log(max(1, new_streak)))
+
+        db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
+                   uid=user_id, pid=problem_id)
+
+        # Update total points and problems solved
+        db.execute(("UPDATE users SET total_points=total_points+:pv, "
+                    "problems_solved=problems_solved+1 WHERE id=:uid"),
+                   pv=int(data[0]["point_value"])+streak_bonus, uid=user_id)
+
+    return True, {'streak_broken':streak_broken, 'streak_added':streak_added,
+                           'first_streak':first_streak, 'new_streak':new_streak, 'streak_bonus':streak_bonus} #correct answer
+
+def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
+    from application import db
+    can_next, can_prev = False, False
+    nxt, prev = "", ""
+    contest_problem = bool(db.execute("SELECT contest_problem AS cp FROM problems WHERE id=:pid", pid=problem_id)[0]['cp'])
+
+    if (contest_problem):
+        p_number = int(data[0]['name'].split()[-1])
+        increment = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) + 1).zfill(2), s)
+        decrement = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) - 1).zfill(2), s)
+        if p_number > 1:
+            can_prev = True
+            prev = "/problem/"+decrement(data[0]['id'])
+        if p_number < int(db.execute("SELECT contest_problem_num AS cpn FROM problems WHERE id=:pid", pid=problem_id)[0]['cpn']):
+            can_next = True
+            nxt = "/problem/"+increment(data[0]['id'])
+
+    return can_next, can_prev, nxt, prev
+
 def sha256sum(string):
     return hashlib.sha256(string.encode("utf-8")).hexdigest()
 

@@ -46,9 +46,7 @@ def add_problem_into_pdatabase(pid):
 @api.route('<problem_id>', methods=["GET", "POST"])
 def problem(problem_id):
     data=db.execute("SELECT * FROM bookmarks WHERE pid=:pid AND uid=:uid", pid=problem_id, uid=session["user_id"]) if session.get("user_id") else []
-    bookmarked=True
-    if len(data)==0:
-        bookmarked=False
+    bookmarked=(len(data)!=0)
     
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
@@ -120,20 +118,7 @@ def problem(problem_id):
        tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
        tags.append(tag_name)
 
-    can_next, can_prev = False, False
-    nxt, prev = "", ""
-    contest_problem = bool(db.execute("SELECT contest_problem AS cp FROM problems WHERE id=:pid", pid=problem_id)[0]['cp'])
-
-    if (contest_problem):
-        p_number = int(data[0]['name'].split()[-1])
-        increment = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) + 1).zfill(2), s)
-        decrement = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) - 1).zfill(2), s)
-        if p_number > 1:
-            can_prev = True
-            prev = "/problem/"+decrement(data[0]['id'])
-        if p_number < int(db.execute("SELECT contest_problem_num AS cpn FROM problems WHERE id=:pid", pid=problem_id)[0]['cpn']):
-            can_next = True
-            nxt = "/problem/"+increment(data[0]['id'])
+    can_next, can_prev, nxt, prev = get_nxt_prev(data, problem_id) #this function is defined in helpers.py
 
     if request.method == "GET":
         return render_template('problem/problem.html',
@@ -162,11 +147,7 @@ def problem(problem_id):
         flash('Invalid answer', 'danger')
         return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
 
-    check = data[0]["flag"] == ans
-    most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 AND contest_id IS NULL ORDER BY date DESC LIMIT 1", uid=session["user_id"])
-    db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
-                "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
-               user_id=session["user_id"], problem_id=problem_id, check=check, flag=ans)
+    check, returned = record_problem_submission(data, session['user_id'], problem_id, ans)#this function is defined in helpers.py
 
     if not check:
         flash('The answer you submitted was incorrect', 'danger')
@@ -174,51 +155,21 @@ def problem(problem_id):
                                timed_mode=timed_mode, bookmarked=bookmarked,
                                private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
-    # Check if user already solved this problem
-    check = db.execute(
-        "SELECT * FROM problem_solved WHERE user_id=:uid AND problem_id=:pid",
-        uid=session["user_id"], pid=problem_id)
-    streak_broken, streak_added, first_streak = False, False, False
-    streak_bonus, new_streak = 0, 0
-    if len(check) == 0:
-        # Get difference in days between the most recent submission and the current submission
-        current_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=session["user_id"])[0]['streak']
-        previous_AC_submissions = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1", uid=session["user_id"])
-        if len(most_recent_sub_date) > 0:
-            most_recent_sub_date = most_recent_sub_date[0]['date']
-            diff = (datetime.now(pytz.UTC).date()-pytz.utc.localize(datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S")).date()).days
-            # write_file("test2.txt", f"{previous_AC_submissions}\n{most_recent_sub_date}\n{diff}\n{datetime.now(pytz.UTC)}\n{pytz.utc.localize(datetime.strptime(most_recent_sub_date, '%Y-%m-%d %H:%M:%S'))}")
-            if diff == 1 or current_streak == 0:
-                streak_added = True
-                db.execute("UPDATE users SET streak=streak+1 WHERE id=:uid", uid=session["user_id"])
-            elif diff > 1:
-                streak_broken = True
-                db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=session["user_id"])
-        elif len(previous_AC_submissions) == 1:
-            db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=session["user_id"])
-            first_streak = True
-        new_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=session["user_id"])[0]['streak']
-
-        # bonus is logarithm function
-        streak_bonus = floor(log(max(1, new_streak)))
-
-        db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
-                   uid=session["user_id"], pid=problem_id)
-
-        # Update total points and problems solved
-        db.execute(("UPDATE users SET total_points=total_points+:pv, "
-                    "problems_solved=problems_solved+1 WHERE id=:uid"),
-                   pv=int(data[0]["point_value"])+streak_bonus, uid=session["user_id"])
-
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
 
     return render_template('problem/problem.html', data=data[0], username=session['username'],
+                           
                            can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
-                           streak_broken=streak_broken, streak_added=streak_added,
-                           first_streak=first_streak, new_streak=new_streak,
-                           timed_mode=timed_mode, streak_bonus=streak_bonus, bookmarked=bookmarked,
+                           
+                           **returned,
+
+                           bookmarked=bookmarked,
+                           
+                           timed_mode=timed_mode,
+                           
                            plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
+                           
                            private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
 

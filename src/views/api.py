@@ -21,7 +21,7 @@ def api_documentation():
 def new_api_key():
     logger.info((f"User #{session['user_id']} ({session['username']}) "
                  "generated a new API key"), extra={"section": "api"})
-    new_key = str(uuid.uuid4())
+    new_key = str(uuid.uuid4())+str(uuid.uuid4())
     db.execute("UPDATE users SET api=? WHERE id=?", sha256sum(new_key), session["user_id"])
     return new_key
 
@@ -54,6 +54,38 @@ def weekly_leaderboard():
         })
     return json_success({"leaderboard": leaderboard})
 
+@api.route("/submitproblem",methods=["POST"])
+@api_login_required
+def api_submit_problem():
+    user_id=get_api_key()
+    user_data=db.execute("SELECT * FROM users WHERE api=?",sha256sum(user_id))[0]
+    user_id=user_data['id']
+
+    problem_id=request.form.get("problem_id")
+    if not problem_id:
+        return json_fail("Invalid problem id", 404)
+    data = db.execute("SELECT * FROM problems WHERE id=:problem_id", problem_id=problem_id)
+    if len(data)==0:
+        return json_fail("Problem not exists", 404)
+
+    ans = request.form.get("answer")
+    if not ans or not verify_flag(ans):
+        return json_fail("Invalid answer", 404)
+
+    if data[0]['private']:
+        return json_fail("Cannot submit to private problem", 404)
+
+    can_next, can_prev, nxt, prev = get_nxt_prev(data, problem_id)
+
+    check, returned = record_problem_submission(data, user_id, problem_id, ans)
+    returned['check']=check
+    returned['can_next']=can_next
+    returned['can_prev']=can_prev
+    returned['nxt']=nxt
+    returned['prev']=prev
+
+    return json_success(returned)
+
 
 @api.route("/publicproblem")
 def public_problem():
@@ -75,6 +107,8 @@ def public_problem():
     description_md = read_file(f"metadata/problems/{problem_id}/description.md")
     description_html = read_file(f"metadata/problems/{problem_id}/description.html")
 
+    can_next, can_prev, nxt, prev = get_nxt_prev(data, problem_id)
+
     returns = {
         "description_md": description_md,
         "description_html": description_html,
@@ -83,7 +117,12 @@ def public_problem():
         "editorial_md": editorial_md,
         "editorial_html": editorial_html,
         "flag_hint": data[0]["flag_hint"],
-        "point_value": data[0]["point_value"]
+        "point_value": data[0]["point_value"],
+        "problem_name": data[0]['name'],
+        'can_next': can_next,
+        'can_prev': can_prev,
+        'nxt': nxt,
+        'prev': prev
     }
     return json_success(returns)
 
