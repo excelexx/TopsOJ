@@ -2,7 +2,7 @@ from flask import Blueprint, redirect, current_app as app
 from os.path import exists
 import uuid
 import logging
-from flask_wtf.csrf import csrf_exempt
+from application import csrf
 
 from helpers import *  # noqa
 from db import db
@@ -57,7 +57,7 @@ def weekly_leaderboard():
 
 @api.route("/submitproblem",methods=["POST"])
 @api_login_required
-@csrf_exempt
+@csrf.exempt
 def api_submit_problem():
     user_id=get_api_key()
     user_data=db.execute("SELECT * FROM users WHERE api=?",sha256sum(user_id))[0]
