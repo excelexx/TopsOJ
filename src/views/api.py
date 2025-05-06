@@ -41,9 +41,9 @@ def problemsolved():
 	if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
     problem_id = request.args["id"]
-
-	data = db.execute("SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?", uid, problem_id)
-	return json_success({"solved": len(data)==1})
+    
+    data = db.execute("SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?", uid, problem_id)
+    return json_success({"solved": len(data)==1})
 
 @api.route("/weeklylb")
 def weekly_leaderboard():
