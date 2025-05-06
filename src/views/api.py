@@ -33,6 +33,18 @@ def confirm_login():
     username = db.execute("SELECT * FROM users WHERE api=?",sha256sum(key))[0]['username']
     return json_success({"key": key, "username": username})
 
+@api.route("/problemsolved")
+@api_login_required
+def problemsolved():
+	key=get_api_key()
+	uid = db.execute("SELECT * FROM users WHERE api=?",sha256sum(key))[0]['id']
+	if "id" not in request.args:
+        return json_fail("Must provide problem ID", 400)
+    problem_id = request.args["id"]
+
+	data = db.execute("SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?", uid, problem_id)
+	return json_success({"solved": len(data)==1})
+
 @api.route("/weeklylb")
 def weekly_leaderboard():
     points_last_week = db.execute("""SELECT u.username, SUM(p.point_value) AS total_points
