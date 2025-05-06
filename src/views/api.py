@@ -36,9 +36,9 @@ def confirm_login():
 @api.route("/problemsolved")
 @api_login_required
 def problemsolved():
-	key=get_api_key()
-	uid = db.execute("SELECT * FROM users WHERE api=?",sha256sum(key))[0]['id']
-	if "id" not in request.args:
+    key=get_api_key()
+    uid = db.execute("SELECT * FROM users WHERE api=?",sha256sum(key))[0]['id']
+    if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
     problem_id = request.args["id"]
     
