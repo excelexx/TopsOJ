@@ -86,7 +86,8 @@ CREATE TABLE 'users' (
     'streak' integer NOT NULL DEFAULT(0),
     'rating' integer,
     'admin' boolean NOT NULL DEFAULT(0),
-    'profile_customize' integer DEFAULT(1048575)
+    'profile_customize' integer DEFAULT(1048575),
+    'api_key_create_date' datetime NOT NULL DEFAULT('1970-01-01 00:00:00')
 );
 CREATE TABLE 'organizations' (
     'id' integer PRIMARY KEY NOT NULL,
