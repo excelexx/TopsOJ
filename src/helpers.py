@@ -165,7 +165,15 @@ def api_logged_in() -> bool:
     # Check API key
     from application import db
     user = db.execute("SELECT * FROM users WHERE api=?", sha256sum(key))
-    return len(user) == 1
+    now = datetime.now()
+
+    date_str = user[0]['api_key_create_date']
+    if isinstance(date_str, str):
+        api_created_at = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
+    else:
+        api_created_at = date_str
+    
+    return len(user) == 1 and now - api_created_at < timedelta(days=14)
 
 def api_perm(perms) -> bool:
     """

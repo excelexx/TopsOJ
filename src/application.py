@@ -22,6 +22,8 @@ from flask import (abort, Flask, flash, redirect, render_template, request,
 from flask_mail import Mail
 from flask_session import Session
 from flask_wtf.csrf import CSRFProtect
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from werkzeug.exceptions import HTTPException, InternalServerError, default_exceptions
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -35,6 +37,8 @@ from database_structure_indicator import *
 #from fuzzywuzzy import fuzz
 
 app = Flask(__name__)
+
+limiter = Limiter(get_remote_address, app = app, default_limits=["10/second"])
 
 try:
     app.config.from_object('settings')
@@ -332,6 +336,7 @@ def dl_contest(contest_id, problem_id):
 
 
 @app.route("/login", methods=["GET", "POST"])
+@limiter.limit("5 per minute;40 per hour", methods=["POST"])
 def login():
     # Forget user id
     session.clear()

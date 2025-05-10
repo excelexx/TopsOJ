@@ -28,7 +28,7 @@ db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
 
-db.execute("ALTER TABLE contest_users ADD COLUMN admin BOOLEAN NOT NULL DEFAULT 0")
+db.execute("ALTER TABLE users ADD COLUMN api_key_create_date DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00'")
 
 
 db.execute("COMMIT")
