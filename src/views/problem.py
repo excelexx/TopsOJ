@@ -8,6 +8,7 @@ from io import BytesIO
 from datetime import datetime, timezone
 from math import floor, log
 import quicksort
+from application import limiter
 
 UTC = timezone.utc
 

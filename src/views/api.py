@@ -74,6 +74,7 @@ def weekly_leaderboard():
 @api.route("/submitproblem",methods=["POST"])
 @api_login_required
 @csrf.exempt
+@limiter.limit("5 per minute", methods=["POST"])
 def api_submit_problem():
     user_id=get_api_key()
     user_data=db.execute("SELECT * FROM users WHERE api=?",sha256sum(user_id))[0]
