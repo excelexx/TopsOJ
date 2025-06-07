@@ -99,6 +99,45 @@ def api_submit_problem():
 
     return json_success(returned)
 
+@api.route("/problems",methods=["POST"])
+@api_login_required
+@csrf.exempt
+@limiter.limit("5 per minute", methods=["POST"])
+def get_problems():
+    user_id=get_api_key()
+    user_data=db.execute("SELECT * FROM users WHERE api=?",sha256sum(user_id))[0]
+    user_id=user_data['id']
+
+    title=request.form.get("title")
+    page=request.form.get("page")
+    try:
+        page=int(page)
+        page=max(1,page)
+    except:
+        page=1
+    page=(page-1)*10
+
+    count_query="SELECT COUNT(*) AS cnt FROM problems p"
+    query="SELECT id, name FROM problems p"
+    modifier = " WHERE (draft=0 AND private=0"
+    args=[]
+
+    if title:
+        modifier += " AND (LOWER(p.name) LIKE ? OR LOWER(p.id) LIKE ?)"
+        processed = '%' + title.lower() + '%'
+        args += [processed, processed]
+
+    query+=modifier+')'
+    count_query+=modifier+')'
+    query+=" LIMIT 10 OFFSET ?"
+    args.append(page)
+
+    length = db.execute(count_query, *(args[:-1]))
+    problems = db.execute(query, *args)
+
+    returned = {'problems':problems, 'length':length}
+
+    return json_success(returned)
 
 @api.route("/publicproblem")
 def public_problem():
