@@ -1,5 +1,10 @@
 /****************** HOME PAGE LAYOUT *************************/
 
+:root {
+    --topsoj-accent: #741f22;
+    --topsoj-light: var(--bs-light);
+    --topsoj-dark: var(--bs-dark);
+}
 
 #problem-description {
     font-size: 1.25em!important;
@@ -202,7 +207,7 @@
 }
 
 blockquote {
-    color: #741f22;
+    color: var(--topsoj-accent);
     font-style: italic;
     margin-left: 10px;
     font-weight: 600;
@@ -212,9 +217,9 @@ blockquote {
     position: fixed;
     bottom: 20px;
     right: 30px;
-    background-image: linear-gradient(45deg, black, #741f22);
-    background-image: -webkit-linear-gradient(45deg, black, #741f22);
-    background-image: -moz-linear-gradient(45deg, black, #741f22);
+    background-image: linear-gradient(45deg, black, var(--topsoj-accent));
+    background-image: -webkit-linear-gradient(45deg, black, var(--topsoj-accent));
+    background-image: -moz-linear-gradient(45deg, black, var(--topsoj-accent));
     color: #fff;
     border-radius: 5px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.75);
@@ -735,65 +740,54 @@ input:-webkit-autofill:active{
 }
 
 .dropdown-menu {
-    background-color: #741f22;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    border-radius: 15px;
+    background-color: var(--topsoj-dark);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+    border-radius: 0.5rem;
     right: 0;
 }
 
 .dropdown-item {
-    color: #ffffff!important;
+    color: var(--bs-light)!important;
     text-align: center;
     transition: background-color 0.25s ease-in-out;
 }
 
 .dropdown-item:hover {
     font-weight: 525;
-    background-color: #d8d1be;
-    color: white;
+    background-color: var(--bs-secondary);
+    color: #fff;
 }
 
 .dropdown-item.active {
-    color: white;
+    color: #fff;
     font-weight: bold;
-    background-color: #d8d1be;
-    border-radius: 7px;
+    background-color: var(--bs-secondary);
+    border-radius: 0.375rem;
     text-align: center;
-    width: 90%;
-    height: 90%;
-    margin-left: 5%;
 }
 
 .dropdown-item.active:hover {
-    color: white;
-    font-weight: bold;
-    background-color: #bfbaaa;
-    border-radius: 7px;
-    text-align: center;
-    width: 90%;
-    height: 90%;
+    background-color: var(--bs-secondary);
+    color: #fff;
 }
 
 .dropdown-item.logout {
-    color: white;
+    color: #fff;
     font-weight: 550;
-    border-radius: 7px;
+    border-radius: 0.375rem;
     text-align: center;
-    background-color: #ff0000;
-    width: 80%;
-    height: 80%;
-    margin-left: 10%;
+    background-color: var(--bs-danger);
 }
 
 .dropdown-item.logout:hover {
-    background-color: #000000;
+    background-color: var(--bs-danger);
     font-weight: bold;
 }
 
 .dropdown-divider {
     width: 85%;
     transform: translate(7.5%, 0);
-    background-color: #ffffff;
+    background-color: var(--bs-light);
 }
 
 .nav-link {
@@ -845,10 +839,10 @@ input:-webkit-autofill:active{
 }
 
 .default-info-container {
-    background-color: rgb(230, 230, 230);
-    color: black;
-    padding: 40px;
-    border-radius: 20px;
+    background-color: var(--topsoj-light);
+    color: var(--bs-body-color);
+    padding: 2rem;
+    border-radius: 1rem;
     margin-top: 30px;
 }
 
@@ -857,21 +851,14 @@ input:-webkit-autofill:active{
 }
 
 .card {
-    background: rgb(230, 230, 230);
-    border-radius: 15px;
+    background: var(--topsoj-light);
+    border-radius: 0.5rem;
 }
 
 table {
     margin-top: 20px;
 }
 
-button {
-    background-color: #741F22;
-    color: #D8D1BE;
-    border: none;
-    padding: 10px;
-    margin-top: 10px;
-}
 
 input {
     margin-bottom: 10px;
