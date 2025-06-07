@@ -731,113 +731,6 @@ input:-webkit-autofill:active{
     -webkit-background-clip: text;
 }
 
-.dropdown:hover>.dropdown-menu {
-    display: block;
-}
-  
-.dropdown>.dropdown-toggle:active {
-    pointer-events: none;
-}
-
-.dropdown-menu {
-    background-color: var(--topsoj-dark);
-    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
-    border-radius: 0.5rem;
-    right: 0;
-}
-
-.dropdown-item {
-    color: var(--bs-light)!important;
-    text-align: center;
-    transition: background-color 0.25s ease-in-out;
-}
-
-.dropdown-item:hover {
-    font-weight: 525;
-    background-color: var(--bs-secondary);
-    color: #fff;
-}
-
-.dropdown-item.active {
-    color: #fff;
-    font-weight: bold;
-    background-color: var(--bs-secondary);
-    border-radius: 0.375rem;
-    text-align: center;
-}
-
-.dropdown-item.active:hover {
-    background-color: var(--bs-secondary);
-    color: #fff;
-}
-
-.dropdown-item.logout {
-    color: #fff;
-    font-weight: 550;
-    border-radius: 0.375rem;
-    text-align: center;
-    background-color: var(--bs-danger);
-}
-
-.dropdown-item.logout:hover {
-    background-color: var(--bs-danger);
-    font-weight: bold;
-}
-
-.dropdown-divider {
-    width: 85%;
-    transform: translate(7.5%, 0);
-    background-color: var(--bs-light);
-}
-
-.nav-link {
-    text-align: center;
-    color: rgba(255, 255, 255, 0.55) !important;
-    position: relative;
-    top: 7%;
-    transition: color 0.3s ease;
-}
-
-.navbar-nav .nav-link.active {
-    font-weight: bold;
-    color: white !important;
-}
-
-.nav-link:not(.dropdown-toggle)::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 0;
-    height: 0.15em;
-    border-radius: 0.15em;
-    background-color: white;
-    transition: width 0.3s ease, left 0.3s ease;
-    bottom: 10%;
-}
-
-.navbar-nav .nav-link.active:not(.dropdown-toggle)::after {
-    width: 88%;
-    left: 6%;
-}
-
-.navbar-nav .nav-link:hover:not(.dropdown-toggle)::after {
-    width: 88%;
-    left: 6%;
-}
-
-.navbar-nav .nav-link:hover {
-    color: white !important;
-}
-
-.nav-link.dropdown-toggle {
-    text-align: center;
-    color: rgba(255, 255, 255, 0.55)!important;
-}
-
-.nav-link.dropdown-toggle:hover {
-    color: white!important;
-}
 
 .default-info-container {
     background-color: var(--topsoj-light);
@@ -1191,9 +1084,6 @@ input {
     color: white;
 }
 
-.dark .nav-link {
-    color: rgba(255, 255, 255, 0.55)!important;
-}
 
 .dark h1, .dark h2, .dark h3, .dark h4, .dark h5 {
     color: white!important;
@@ -1203,9 +1093,6 @@ input {
     color: white!important;
 }
 
-.dark .dropdown-item:hover, .dark .dropdown-item.active, .dark .dropdown-item.active:hover, .dark .dropdown-item.logout, .dark .dropdown-item.logout:hover {
-    color: white!important;
-}
 
 .dark input:focus + label {
     color: black!important;

@@ -9,6 +9,7 @@ This document splits the high level design strategies into smaller tasks. Each s
 - Remove redundant styles from `src/assets/css/style.css`.
 
 ## 2. Streamline and Modularize CSS
+- Initial step: moved navigation styles into `src/assets/css/modules/navbar.css` and removed inline attributes
 - Move inline styles in templates to class based CSS.
 - Break `src/assets/css/style.css` into logical modules (layout, components, utilities).
 - Optionally introduce Sass/Less to generate the final bundle.
