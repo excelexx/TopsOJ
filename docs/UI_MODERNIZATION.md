@@ -4,7 +4,7 @@ This document splits the high level design strategies into smaller tasks. Each s
 
 ## 1. Adopt a Design System
 - Evaluate design frameworks (e.g. Material Design, Bootstrap 5, Tailwind).
-- Choose a system and document color palettes, spacing, and typography.
+- **Bootstrap 5 has been selected**. See `docs/DESIGN_SYSTEM.md` for palette and typography guidelines.
 - Refactor templates to use components from the chosen system.
 - Remove redundant styles from `src/assets/css/style.css`.
 

@@ -1,35 +1,5 @@
 /****************** HOME PAGE LAYOUT *************************/
 
-/* The container <div> - needed to position the dropdown content */
-.dropdown {
-    position: relative;
-    display: inline-block;
-}
-
-/* Dropdown Content (Hidden by Default) */
-.dropdown-content {
-    display: none;
-    position: absolute;
-    background-color: #741f22;
-    min-width: 160px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    z-index: 1;
-}
-
-/* Links inside the dropdown */
-.dropdown-content a {
-    color: white;
-    padding: 12px 16px;
-    text-decoration: none;
-    display: block;
-    text-align: center;
-}
-
-/* Change color of dropdown links on hover */
-.dropdown-content a:hover {
-    font-weight: 525;
-    text-align: center;
-}
 
 #problem-description {
     font-size: 1.25em!important;
@@ -39,8 +9,6 @@
     font-size: 1.25em!important;
 }
 
-/* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
-.show {display:block;}
 
 .post-card {
     margin: 16px 0 16px 0;

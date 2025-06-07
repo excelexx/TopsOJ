@@ -51,16 +51,16 @@
                             {% block contest_leaderboard %}{% endblock %}
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li"><a class="nav-link" href="/organizations/public">Organizations</a></li>
-                            <li class="nav-li">
-                                <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
-                                <div id="help-dropdown" class="dropdown-content">
-                                    <a class="nav-link" href="/about">About</a>
-                                    <a class="nav-link" href="/team">Our Team</a>
-                                    <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
-                                    <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
-                                    <a class="nav-link" href="/changelog">Changelog</a>
-                                    <a class="nav-link" href="/uptime" target="_blank">Server Uptime</a>
-                                </div>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" id="infoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" href="#">Info</a>
+                                <ul class="dropdown-menu" aria-labelledby="infoDropdown">
+                                    <li><a class="dropdown-item" href="/about">About</a></li>
+                                    <li><a class="dropdown-item" href="/team">Our Team</a></li>
+                                    <li><a class="dropdown-item" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a></li>
+                                    <li><a class="dropdown-item" href="/discordserver" target="_blank">Discord Server</a></li>
+                                    <li><a class="dropdown-item" href="/changelog">Changelog</a></li>
+                                    <li><a class="dropdown-item" href="/uptime" target="_blank">Server Uptime</a></li>
+                                </ul>
                             </li>
                         </ul>
                         <ul class="navbar-nav">
@@ -91,15 +91,15 @@
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li"><a class="nav-link" href="/organizations/public">Organizations</a></li>
-                            <li class="nav-li">
-                            <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
-                                <div id="help-dropdown" class="dropdown-content" style="z-index: 9999;">
-                                    <a class="nav-link" href="/team">Our Team</a>
-                                    <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
-                                    <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
-                                    <a class="nav-link" href="/changelog">Changelog</a>
-                                    <a class="nav-link" href="/uptime" target="_blank">Server Uptime</a>
-                                </div>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" id="infoDropdownUnauth" role="button" data-bs-toggle="dropdown" aria-expanded="false" href="#">Info</a>
+                                <ul class="dropdown-menu" aria-labelledby="infoDropdownUnauth">
+                                    <li><a class="dropdown-item" href="/team">Our Team</a></li>
+                                    <li><a class="dropdown-item" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a></li>
+                                    <li><a class="dropdown-item" href="/discordserver" target="_blank">Discord Server</a></li>
+                                    <li><a class="dropdown-item" href="/changelog">Changelog</a></li>
+                                    <li><a class="dropdown-item" href="/uptime" target="_blank">Server Uptime</a></li>
+                                </ul>
                             </li>
                         </ul>
                         <ul class="navbar-nav ms-auto">
@@ -213,33 +213,6 @@
             document.getElementById('copyright-year').textContent = "2023 - "+currentYear;
         });
 
-        var dropdownContent = document.querySelector('.dropdown-content');
-        var dropdownRelease = document.querySelector('.dropdown-toggle');
-
-        // Show/hide dropdown on anchor click
-        dropdownRelease.addEventListener('click', function() {
-            if (dropdownContent.style.display === 'none') {
-                dropdownContent.style.display = 'block';
-            } else {
-                dropdownContent.style.display = 'none';
-            }
-        });
-
-        // Hide dropdown when clicking anywhere outside of it
-        function hideDropdown() {
-            dropdownContent.style.display = 'none';
-        }
-
-        dropdownRelease.addEventListener('click', function() {
-            dropdownContent.style.display = 'block';
-        });
-	dropdownContent.style.zIndex='99999';
-        document.addEventListener('click', function(event) {
-            var target = event.target;
-            if (target !== dropdownRelease && !dropdownContent.contains(target)) {
-                hideDropdown();
-            }
-        });
 
         // Color usernames if they are rated
         var usernames = document.querySelectorAll('.username');
