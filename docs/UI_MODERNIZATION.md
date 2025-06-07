@@ -11,6 +11,7 @@ This document splits the high level design strategies into smaller tasks. Each s
 ## 2. Streamline and Modularize CSS
 - Initial step: moved navigation styles into `src/assets/css/modules/navbar.css` and removed inline attributes
 - Extracted footer typography rules into `src/assets/css/modules/footer.css`
+- Extracted tournament styles into `src/assets/css/modules/tournament.css`
 - Move inline styles in templates to class based CSS.
 - Break `src/assets/css/style.css` into logical modules (layout, components, utilities).
 - Optionally introduce Sass/Less to generate the final bundle.

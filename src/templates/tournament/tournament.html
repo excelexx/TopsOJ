@@ -5,16 +5,16 @@
 
 {% block main %}
 <h1>Tournament: <b>{{ data['name'] }}</b></h1>
-<div style="overflow-x: auto;">
-    <table class="table table-hover table-full-width">
+<div class="tournament-table-wrapper">
+    <table class="table table-hover table-full-width tournament-score-table">
         <thead class="table-dark">
             <tr>
-                <th scope="col" style="width: 10%;">Rank</th>
-                <th scope="col" style="width: 30%;">Team</th>
-                <th scope="col" style="width: 20%;">Avg Individuals Score</th>
-                <th scope="col" style="width: 15%;">Team Score</th>
-                <th scope="col" style="width: 15%;">Guts Score</th>
-                <th scope="col" style="width: 15%;">Final Score</th>
+                <th scope="col" class="col-rank">Rank</th>
+                <th scope="col" class="col-team">Team</th>
+                <th scope="col" class="col-indiv">Avg Individuals Score</th>
+                <th scope="col" class="col-team-score">Team Score</th>
+                <th scope="col" class="col-guts">Guts Score</th>
+                <th scope="col" class="col-final">Final Score</th>
             </tr>
         </thead>
         <tbody>

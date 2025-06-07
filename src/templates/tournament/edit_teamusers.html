@@ -6,17 +6,6 @@
 {% block main %}
 <h1>Edit Tournament: {{ data['name'] }} - Team-User Associations</h1>
 
-<style>
-    .team-card {
-        opacity: 0.35;
-        transition: opacity 0.3s ease, transform 0.3s ease-in;
-    }
-
-    .team-card:hover {
-        opacity: 1;
-        transform: scale(1.015);
-    }
-</style>
 
 <!-- Form for managing team-user linkages -->
 <form autocomplete="off" method="post">
@@ -24,13 +13,13 @@
     <div class="row mt-3">
             {% for team in teams %}
             <div class="form-floating col-md-4" id="{{ team.team_user_id }}-form">
-                <div class="card mb-3 team-card" id="team-{{ team.team_user_id }}" style="border: 2px solid #ddd;">
+                <div class="card mb-3 team-card team-card-bordered" id="team-{{ team.team_user_id }}">
                     <div class="card-header">
                         <h5 class="card-title">Members of Team <b class="badge bg-secondary">{{ team.name }}</b></h5>
                         <div class="input-group">
                             <input id="userinput-{{ team.team_user_id }}" type="text" class="form-control" placeholder="Add a user ID...">
                             <div class="input-group-append">
-                                <button class="btn btn-outline-success" id="enter-{{ team.team_user_id }}" type="button" style="margin-top: 0px;">Add User</button>
+                                <button class="btn btn-outline-success mt-0" id="enter-{{ team.team_user_id }}" type="button">Add User</button>
                             </div>
                         </div>
                     </div>
@@ -38,7 +27,7 @@
                         {% for user in team.users %}
                             <li class="list-group-item d-flex justify-content-between align-items-center" id="users-{{ team.team_user_id }}">
                                 {{ user.username }} ({{ user.id }})
-                                <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand remove-user" id="{{ team.team_user_id }}-del">
+                                <img src="../../assets/images/trash.svg" class="svg-brand remove-user remove-user-icon" alt="Remove" id="{{ team.team_user_id }}-del">
                             </li>
                         {% endfor %}
                     </ul>

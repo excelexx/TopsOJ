@@ -1,0 +1,23 @@
+/* Tournament component styles */
+
+.tournament-table-wrapper {
+    overflow-x: auto;
+}
+
+.tournament-score-table th.col-rank { width: 10%; }
+.tournament-score-table th.col-team { width: 30%; }
+.tournament-score-table th.col-indiv { width: 20%; }
+.tournament-score-table th.col-team-score { width: 15%; }
+.tournament-score-table th.col-guts { width: 15%; }
+.tournament-score-table th.col-final { width: 15%; }
+
+.team-card {
+    opacity: 0.35;
+    transition: opacity 0.3s ease, transform 0.3s ease-in;
+}
+.team-card:hover {
+    opacity: 1;
+    transform: scale(1.015);
+}
+.team-card-bordered { border: 2px solid #ddd; }
+.remove-user-icon { height: 16px; width: 16px; cursor: pointer; }
