@@ -19,6 +19,7 @@ This document splits the high level design strategies into smaller tasks. Each s
 - Organize JavaScript into ES modules under `src/assets/js`.
 - Use a bundler (Webpack/Vite) to compile and minify assets.
 - Remove inline scripts from HTML and load bundled modules instead.
+- jQuery has been removed from `layout.html` in favor of vanilla JavaScript and Bootstrap APIs.
 
 ## 4. Responsive, Mobile‑First Layout
 - Use CSS Grid and Flexbox to create layouts that work on phones and desktops.

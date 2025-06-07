@@ -23,12 +23,18 @@ function getCookie(name) {
 
 if (getCookie("darkMode") == 1) {
     document.body.classList.add("dark");
+    document.body.setAttribute("data-bs-theme", "dark");
     document.querySelector(".dark-toggle").setAttribute("checked", "");
     setCookie("darkMode", 1, 30);
 }
 
 document.querySelector(".dark-toggle").addEventListener("click", function() {
     document.body.classList.toggle("dark");
+    if (document.body.getAttribute("data-bs-theme") === "dark") {
+        document.body.removeAttribute("data-bs-theme");
+    } else {
+        document.body.setAttribute("data-bs-theme", "dark");
+    }
     setCookie("darkMode", getCookie("darkMode") == 1 ? 0 : 1, 30);
     if (getCookie("darkMode") == 1) {
         for (let el of document.querySelectorAll(".smarkdown")) {

@@ -794,6 +794,7 @@ input:-webkit-autofill:active{
     text-align: center;
     color: rgba(255, 255, 255, 0.55) !important;
     position: relative;
+    top: 7%;
     transition: color 0.3s ease;
 }
 
@@ -1378,4 +1379,8 @@ input {
 
 .dark u {
     color: white!important;
+}
+
+.footer-text {
+    font-family: 'Montserrat', sans-serif;
 }
