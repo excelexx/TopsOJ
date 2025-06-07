@@ -1,10 +1,45 @@
 {% extends "layout.html" %}
 {% block title %}Welcome{% endblock %}
+
 {% block main %}
-<div class="text-center my-5">
+<section class="hero glass-container my-5">
     <img src="/static/favicon.png" width="96" height="96" class="mb-4" alt="TopsOJ logo">
     <h1 class="display-4 fw-bold">Tops Online Judge</h1>
-    <p class="lead mb-4">A modern platform for math practice and contests.</p>
+    <p class="lead mb-4">Practice thousands of contest math problems and track your progress.</p>
     <a href="/login" class="btn btn-primary btn-lg">Get Started</a>
-</div>
+</section>
+
+<section class="features">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="glass-card h-100 text-center">
+                <img src="/assets/images/problems.svg" class="feature-icon mb-3" alt="Problems">
+                <h3 class="h5">Extensive Problem Bank</h3>
+                <p>Over 8000 carefully curated problems from AMC to AIME and beyond.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card h-100 text-center">
+                <img src="/assets/images/contests.svg" class="feature-icon mb-3" alt="Contests">
+                <h3 class="h5">Live Contests</h3>
+                <p>Compete in regular contests and challenge yourself on our global leaderboard.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card h-100 text-center">
+                <img src="/assets/images/triangulate.svg" class="feature-icon mb-3" alt="Games">
+                <h3 class="h5">Interactive Games</h3>
+                <p>Learn geometry with Triangulate and other math-focused games.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="text-center my-5">
+    <div class="glass-card mx-auto" style="max-width: 600px;">
+        <h3 class="mb-3">Join TopsOJ Today</h3>
+        <p class="mb-4">Sign up for a free account and rise through the ranks as you master new skills.</p>
+        <a href="/register" class="btn btn-primary btn-lg">Create Account</a>
+    </div>
+</section>
 {% endblock %}
