@@ -4,14 +4,14 @@
 {% block active %}Log In{% endblock %}
 
 {% block main %}
-<h1 class="text-center">Log In</h1>
-You can still view most of our features without logging in!
-<br><br>
-<form method="post">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-    <div class="form-floating">
+<div class="auth-card glass-card">
+    <h1 class="text-center mb-3">Log In</h1>
+    <p class="text-center">You can still view most of our features without logging in!</p>
+    <form method="post" class="mt-3">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <div class="form-floating">
         <input autofocus
-               class="form-control mb-3"
+               class="form-control input-glass mb-3"
                name="username"
                id="username"
                placeholder="Username"
@@ -19,7 +19,7 @@ You can still view most of our features without logging in!
         <label for="username">Username</label>
     </div>
     <div class="form-floating">
-        <input class="form-control mb-3"
+        <input class="form-control input-glass mb-3"
                name="password"
                id="password"
                placeholder="Password"
@@ -27,18 +27,19 @@ You can still view most of our features without logging in!
                required>
         <label for="password">Password</label>
     </div>
-    <button class="btn btn-primary" type="submit" id="log-in-button" style="margin-top: 0px;">Log In</button>
-    <a href="/forgotpassword" class="btn btn-secondary white">Forgot Password</a>
-    <a href="/register" class="btn btn-info white">Register</a>
-    {% if USE_CAPTCHA %}
-        <script src="https://hcaptcha.com/1/api.js" async defer></script>
-        <hr>
-        <div class="h-captcha" data-sitekey= {{ site_key }} ></div>
-    {% endif %}
-    {% if request.args.get('next') %}
-        <input type="hidden" name="next" value="{{ request.args.get('next') }}">
-    {% endif %}
-</form>
+    <button class="btn btn-primary glass-btn" type="submit" id="log-in-button">Log In</button>
+    <a href="/forgotpassword" class="btn btn-secondary glass-btn white">Forgot Password</a>
+    <a href="/register" class="btn btn-info glass-btn white">Register</a>
+        {% if USE_CAPTCHA %}
+            <script src="https://hcaptcha.com/1/api.js" async defer></script>
+            <hr>
+            <div class="h-captcha" data-sitekey= {{ site_key }} ></div>
+        {% endif %}
+        {% if request.args.get('next') %}
+            <input type="hidden" name="next" value="{{ request.args.get('next') }}">
+        {% endif %}
+    </form>
+</div>
 {% endblock %}
 {% block script %}
 <script>
