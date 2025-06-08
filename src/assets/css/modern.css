@@ -145,3 +145,21 @@ footer {
     background: rgba(33,33,33,0.4);
     color: #eee;
 }
+.hero {
+    padding: 6rem 1rem;
+    text-align: center;
+}
+
+.features {
+    padding: 3rem 0;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.dark .hero {
+    background: rgba(33,33,33,0.4);
+    color: #eee;
+}
