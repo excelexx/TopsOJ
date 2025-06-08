@@ -167,6 +167,20 @@ footer {
 .dark .cta-section {
     background: rgba(33, 33, 33, 0.4);
 }
+
+/* dashboard styles */
+.announcement-card {
+    overflow: hidden;
+}
+
+.leaderboard-card {
+    overflow-x: auto;
+}
+
+.leaderboard-card table th,
+.leaderboard-card table td {
+    white-space: nowrap;
+}
 .hero {
     padding: 6rem 1rem;
     text-align: center;
