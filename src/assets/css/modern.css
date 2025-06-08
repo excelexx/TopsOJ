@@ -145,6 +145,28 @@ footer {
     background: rgba(33,33,33,0.4);
     color: #eee;
 }
+
+/* additional homepage styles */
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.showcase img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 32px rgba(0, 0, 0, 0.15);
+}
+
+.cta-section {
+    padding: 4rem 1rem;
+}
+
+.dark .cta-section {
+    background: rgba(33, 33, 33, 0.4);
+}
 .hero {
     padding: 6rem 1rem;
     text-align: center;
