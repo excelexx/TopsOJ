@@ -181,6 +181,39 @@ footer {
 .leaderboard-card table td {
     white-space: nowrap;
 }
+
+/* contests styles */
+.contest-card {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.contest-card.rated {
+    border: 2px solid #00bcd4;
+    box-shadow: 0 0 6px rgba(0, 188, 212, 0.5);
+}
+
+.see-more-wrapper {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.25rem 0.5rem;
+    text-align: right;
+}
+
+.dark .see-more-wrapper {
+    background: rgba(40, 40, 40, 0.6);
+}
+
+.see-more {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
 .hero {
     padding: 6rem 1rem;
     text-align: center;
