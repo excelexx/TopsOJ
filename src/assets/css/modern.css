@@ -154,6 +154,22 @@ footer {
     height: 48px;
 }
 
+/* generic section heading used on info pages */
+.section-heading {
+    margin-top: 2rem;
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+}
+
+.highlight {
+    color: var(--brand-primary);
+    font-weight: 600;
+}
+
+.dark .highlight {
+    color: #5795ff !important;
+}
+
 .dark .hero {
     background: rgba(33,33,33,0.4);
     color: #eee;
