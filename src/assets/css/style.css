@@ -665,9 +665,6 @@ input[type="range"]:active::-webkit-slider-thumb{
     font-size: 14px;
 }
 
-.table-full-width {
-    min-width: 450px;
-}
 
 .white-anchor {
     color: white!important;

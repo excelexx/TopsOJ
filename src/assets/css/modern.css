@@ -253,6 +253,9 @@ footer {
 }
 .filter-panel {
     max-height: 57vh;
+    overflow-y: auto;
+    position: sticky;
+    top: 5rem;
 }
 
 /* scoreboard styles */
@@ -266,6 +269,18 @@ footer {
 
 .scoreboard-table tbody tr:hover {
     background: rgba(var(--brand-primary-rgb), 0.05);
+}
+
+.table-full-width {
+    width: 100%;
+    min-width: 600px;
+}
+
+@media (max-width: 576px) {
+    .table-full-width {
+        min-width: 100%;
+        font-size: 0.875rem;
+    }
 }
 
 .current-user {
