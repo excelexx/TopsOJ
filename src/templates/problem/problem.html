@@ -10,133 +10,106 @@
 {% block main %}
 <h1>
     {% if data["solved"] %}
-        <img class="svg-green icon" src="/assets/images/check.svg"
-             alt="Solved" onerror="this.src='/assets/images/check.png'">
+        <img class="svg-green icon" src="/assets/images/check.svg" alt="Solved" onerror="this.src='/assets/images/check.png'">
     {% endif %}
-    <a  href="/problem/{{data['id']}}/bookmark">
-        <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.svg"
-        class="icon svg-brand"
-        data-toggle="tooltip"
-        title="click to {% if bookmarked %}un{% endif %}bookmark">
+    <a href="/problem/{{ data['id'] }}/bookmark">
+        <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.svg" class="icon svg-brand" data-toggle="tooltip" title="click to {% if bookmarked %}un{% endif %}bookmark">
     </a>
     {{ data["name"] }}
     {% if data["private"] %}<a href="/organization/{{ data["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This problem is private to the organization "{{ private_org_name }}".' data-toggle="tooltip">Private</a>{% endif %}
 </h1>
 {% if timed_mode %}
-    <div id="time-taken">
-        <input id="start" name="controls" type="radio" class="hidden">
-        <input id="stop" name="controls" type="radio" class="hidden">
-        <input id="reset" name="controls" type="radio" class="hidden">
-        
-            <div class="problem-timer">
-                <span>Time Passed: <b style="font-family: monospace;">00:00:00.00</b></span>
-            </div>
-        
-        <div class="problem-timer-controls">
-            <label for="start">
-                <i class="fa fa-play"></i>
-            </label>
-            <label for="stop">
-                <i class="fa fa-pause"></i>
-            </label>
-            <label for="reset">
-                <i class="fa fa-refresh"></i>
-            </label>
-        </div>
+<div id="time-taken" class="mb-3">
+    <input id="start" name="controls" type="radio" class="d-none">
+    <input id="stop" name="controls" type="radio" class="d-none">
+    <input id="reset" name="controls" type="radio" class="d-none">
+    <div class="problem-timer mb-2">
+        <span>Time Passed: <b style="font-family: monospace;">00:00:00.00</b></span>
     </div>
+    <div class="problem-timer-controls">
+        <label for="start"><i class="fa fa-play"></i></label>
+        <label for="stop"><i class="fa fa-pause"></i></label>
+        <label for="reset"><i class="fa fa-refresh"></i></label>
+    </div>
+</div>
 {% endif %}
-<hr>
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
-    <div id="confirm" style="display: none;">
-        <form method="post" style="margin-bottom: 1rem;" action="">
-            <input class="btn btn-danger" type="submit" value="">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-        </form>
-    </div>
+<div id="confirm" class="d-none">
+    <form method="post" class="mb-3" action="">
+        <input class="btn btn-danger" type="submit" value="">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    </form>
+</div>
 {% endif %}
-<div class="flex">
-    <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
-        <div id="problem-description"></div>
-        <div id="hint-container">
-            <btn class="btn btn-secondary fw-bold" id="togglehint">
-                Show/Hide Hints
-            </btn>
-            <div id="hint" class="card hidden"></div>
-        </div> <br>
-        <details>
-            <summary class="btn btn-secondary fw-bold" style="padding: 8px; font-size: 15px;">Show/Hide Problem Tags</summary> <br><br>
-            <span><b>Problem Tags:</b></span>
-            {% if tags %}
-                {% for tag in tags %}
-                    <span class="badge bg-primary rounded-pill" style="padding: 6px; text-align: center; margin-left: 3px; margin-bottom: 5px;">{{ tag }}</span>
-                {% endfor %}
-            {% else %}
-                <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center; margin-left: 3px; margin-bottom: 5px;">No tags</span>
-            {% endif %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="glass-card" id="problem-description"></div>
+        <div id="hint-container" class="mt-4" style="display:none;">
+            <button class="btn btn-secondary glass-btn mb-2" id="togglehint">Show/Hide Hints</button>
+            <div id="hint" class="glass-card hidden"></div>
+        </div>
+        <details class="mt-4">
+            <summary class="btn btn-secondary glass-btn">Show/Hide Problem Tags</summary>
+            <div class="mt-3">
+                <span class="fw-bold">Problem Tags:</span>
+                {% if tags %}
+                    {% for tag in tags %}
+                        <span class="badge bg-primary rounded-pill mx-1 my-1">{{ tag }}</span>
+                    {% endfor %}
+                {% else %}
+                    <span class="badge bg-secondary rounded-pill mx-1 my-1">No tags</span>
+                {% endif %}
+            </div>
         </details>
         <hr>
-        Want to contribute problems and receive full credit? Click <a href="https://forms.gle/c1BXUn197i4wtrCy9"><b>here</b></a> to add your problem!
-        <br> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f">Discord server</a></b>
+        <p>Want to contribute problems and receive full credit? Click <a href="https://forms.gle/c1BXUn197i4wtrCy9"><b>here</b></a> to add your problem!</p>
+        <p class="text-danger">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f">Discord server</a></p>
         {% if can_prev %}
-            <br>
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem (SHIFT + Left Arrow)</a>
+        <a class="btn btn-outline-primary glass-btn my-1" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." href="{{ prev }}">Go to previous contest problem (SHIFT + Left Arrow)</a>
         {% endif %}
         {% if can_next %}
-            {% if not can_prev %}
-                <br>
-            {% endif %}
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem (SHIFT + Right Arrow)</a>
+        <a class="btn btn-outline-primary glass-btn my-1" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." href="{{ nxt }}">Go to next contest problem (SHIFT + Right Arrow)</a>
         {% endif %}
-
         {% if plist_can_prev and plist!=-1 %}
-            <br>
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="/problem/{{ plist_prev }}?plist={{plist}}">Go to previous problem list problem</a>
+        <a class="btn btn-outline-primary glass-btn my-1" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the previous corresponding problem." href="/problem/{{ plist_prev }}?plist={{plist}}">Go to previous problem list problem</a>
         {% endif %}
         {% if plist_can_next and plist!=-1 %}
-            {% if not plist_can_prev and plist!=-1 %}
-                <br>
-            {% endif %}
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="/problem/{{ plist_next }}?plist={{plist}}">Go to next problem list problem</a>
+        <a class="btn btn-outline-primary glass-btn my-1" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the next corresponding problem." href="/problem/{{ plist_next }}?plist={{plist}}">Go to next problem list problem</a>
         {% endif %}
-
     </div>
-    <div style="flex: 1; padding: 4px;">
-        <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">
-            <input class="form-control"
-                   name="answer"
-                   id="answer"
-                   placeholder="Answer"
-                   style="margin-bottom: 0.5rem;"
-                   required>
-            <input {% if not team_account %}class="btn btn-primary problem-submit-button growable" type="submit" id="submit" value="Submit"{% endif %} {% if team_account %}class="btn btn-primary problem-submit-button growable" type="button" style="cursor: not-allowed;" title="You cannot submit as you are using a team account" data-toggle="tooltip" value="Cannot Submit"{% endif %}>
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-        </form>
-
-        <div>
-            <b>Category:</b> <a href="/problems?category={{ data["category"] }}">{{ data["category"] }}</a><br>
-            <b>Points:</b> {{ data["point_value"] }}<br>
-            <b><a href="/problems">Back to practice</a></b>
-            {% if session.user_id %}
-                {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-                    <br><a href="/admin/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
-                    <br><a href="/admin/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
-                {% else %}
-                    <br><a href="/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
-                    <br><a href="/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
-                {% endif %}
-                {% if data["editorial"] %}
-                    <br><a href="{{ request.path }}/editorial">View editorial</a>
-                {% endif %}
-                {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
-                    <br><a href="{{ request.path }}/editeditorial">Create/edit editorial</a>
-                    <br><a href="{{ request.path }}/edit">Edit problem</a>
-                    <br><a href="{{ request.path }}/download">Download problem</a>
-                    <br><a href="#" class="btn-delete fw-bold text-danger">Delete problem</a>
-                    {% if data["draft"] %}
-                        <br><a href="#" class="btn-publish fw-bold">Publish draft</a>
+    <div class="col-lg-4">
+        <div class="glass-card">
+            <form autocomplete="off" method="post" class="mb-3">
+                <input class="form-control input-glass mb-3" name="answer" id="answer" placeholder="Answer" required>
+                <input {% if not team_account %}class="btn btn-primary glass-btn w-100" type="submit" id="submit" value="Submit"{% endif %} {% if team_account %}class="btn btn-primary glass-btn w-100" type="button" style="cursor: not-allowed;" title="You cannot submit as you are using a team account" data-toggle="tooltip" value="Cannot Submit"{% endif %}>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            </form>
+            <div>
+                <b>Category:</b> <a href="/problems?category={{ data['category'] }}">{{ data['category'] }}</a><br>
+                <b>Points:</b> {{ data['point_value'] }}<br>
+                <b><a href="/problems">Back to practice</a></b>
+                {% if session.user_id %}
+                    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+                        <br><a href="/admin/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
+                        <br><a href="/admin/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
+                    {% else %}
+                        <br><a href="/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
+                        <br><a href="/submissions?username={{ username }}&problem_id={{ request.path.split('/')[2] }}">My submissions</a>
+                    {% endif %}
+                    {% if data['editorial'] %}
+                        <br><a href="{{ request.path }}/editorial">View editorial</a>
+                    {% endif %}
+                    {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
+                        <br><a href="{{ request.path }}/editeditorial">Create/edit editorial</a>
+                        <br><a href="{{ request.path }}/edit">Edit problem</a>
+                        <br><a href="{{ request.path }}/download">Download problem</a>
+                        <br><a href="#" class="btn-delete fw-bold text-danger">Delete problem</a>
+                        {% if data['draft'] %}
+                            <br><a href="#" class="btn-publish fw-bold">Publish draft</a>
+                        {% endif %}
                     {% endif %}
                 {% endif %}
-            {% endif %}
+            </div>
         </div>
     </div>
 </div>

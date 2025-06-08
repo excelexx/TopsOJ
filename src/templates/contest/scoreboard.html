@@ -15,15 +15,15 @@
     </button>
 </div>
 {% endif %}
-<div style="display: flex; align-items: center;">
+<div class="d-flex align-items-center mb-3">
     <h1><a href="{{ request.path[:-11] }}">{{ title }}</a></h1>
     {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-        <div class="dropdown" id="contest-dropdown" style="display: inline-block; margin-left: 15px;">
+        <div class="dropdown d-inline-block ms-3" id="contest-dropdown">
             <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
-            <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">
+            <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu">
                     <li><a class="dropdown-item" href="{{ request.path[:-11] }}">Back to Contest</a></li>
                 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                    <li><div class="dropdown-divider" style="margin-bottom: 10px;"><div></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:-11] }}">Submissions [ADMIN]</a></li>
                     <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/addproblem">Add Problem</a></li>
                     <li><a class="dropdown-item" href="{{ '/'.join(request.path.split('/')[:-1]) }}/drafts">View Draft Problems</a></li>
@@ -32,9 +32,9 @@
             </ul>
         </div>
     {% elif ended or in_contest %}
-        <div class="dropdown" id="contest-dropdown" style="display: inline-block; margin-left: 15px;">
+        <div class="dropdown d-inline-block ms-3" id="contest-dropdown">
             <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
-            <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">
+            <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu">
                 <li><a class="dropdown-item" href="{{ request.path[:-11] }}">Back to Contest</a></li>
             </ul>
         </div>
@@ -42,30 +42,30 @@
 </div>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
     <div id="confirm" class="hidden">
-        <form method="post" style="margin-bottom: 1rem;">
+        <form method="post" class="mb-3">
             <input type="hidden" name="user_id">
-            <input class="btn btn-danger" style="display: block;" type="submit">
+            <input class="btn btn-danger d-block" type="submit">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
     </div>
 {% endif %}
 
-<div style="overflow-x: auto;">
-    <table class="table table-hover table-full-width">
-        <thead class="table-dark">
+<div class="leaderboard-card glass-card mb-4">
+    <table class="table table-hover table-full-width scoreboard-table">
+        <thead>
             <tr>
-                <th scope="col" style="width: 12%;">Rank</th>
-                <th scope="col" style="width: 45%;">Username</th>
-                <th scope="col" style="width: 18%;">Points</th>
-                <th scope="col" style="width: 25%;">{% if window_time %}Time Taken (HH:MM:SS){% else %}Latest AC{% endif %}</th>
+                <th scope="col">Rank</th>
+                <th scope="col">Username</th>
+                <th scope="col">Points</th>
+                <th scope="col">{% if window_time %}Time Taken (HH:MM:SS){% else %}Latest AC{% endif %}</th>
                 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                    <th scope="col" style="width: 10%">Actions</th>
+                    <th scope="col">Actions</th>
                 {% endif %}
             </tr>
         </thead>
         <tbody>
             {% for i in range(data | length) %}
-            <tr>
+            <tr class="{% if session.user_id and session.user_id == data[i]['user_id'] %}current-user{% endif %}">
                 <td>{{ i + 1 }}</td>
                 <td class="username" data-rating="{{ data[i]["rating"] }}" data-admin="{{data[i]['admin']}}" {% if window_time and started and check_perm(["ADMIN", "SUPERADMIN"]) %}title="Started window at {{ data[i]['start_time'] }}, {% if started and data[i]["window_ended"] and check_perm(["ADMIN", "SUPERADMIN"]) %} (window ended){% endif %}" data-toggle="tooltip"{% endif %}>
                     <a href="/users/{{ data[i]["username"] }}/profile">{{ data[i]["username"] }}</a>
@@ -120,22 +120,22 @@
 </div>
 {% if hidden %}
     <h1>Hidden Users</h1>
-    <div style="overflow-x: auto;">
-        <table class="table table-hover table-full-width">
-            <thead class="table-dark">
+    <div class="leaderboard-card glass-card">
+        <table class="table table-hover table-full-width scoreboard-table">
+            <thead>
                 <tr>
-                    <th scope="col" style="width: 12%;">Rank</th>
-                    <th scope="col" style="width: 40%;">Username</th>
-                    <th scope="col" style="width: 18%;">Points</th>
-                    <th scope="col" style="width: 30%;">{% if window_time %}Time Taken HH:MM:SS{% else %}Latest AC{% endif %}</th>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Username</th>
+                    <th scope="col">Points</th>
+                    <th scope="col">{% if window_time %}Time Taken HH:MM:SS{% else %}Latest AC{% endif %}</th>
                     {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                        <th scope="col" style="width: 10%">Actions</th>
+                        <th scope="col">Actions</th>
                     {% endif %}
                 </tr>
             </thead>
             <tbody>
                 {% for i in range(hidden | length) %}
-                <tr>
+                <tr class="{% if session.user_id and session.user_id == hidden[i]['user_id'] %}current-user{% endif %}">
                     <td>{{ i + 1 }}</td>
                     <td class="username">{{ hidden[i]["username"] }}</td>
                     <td>{{ hidden[i]["points"] }}</td>

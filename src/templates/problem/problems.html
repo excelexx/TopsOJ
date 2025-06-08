@@ -4,7 +4,7 @@
 {% block active %}Practice{% endblock %}
 
 {% block main %}
-<h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
+<h1 class="mb-4">{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         <span>There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.</span><br>
@@ -15,17 +15,18 @@
                 aria-label="Close"></button>
 </div>
 {% endif %}
-There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_problems }}</b> problems, while <b style="color: #741f22;">{{ empty_problems }}</b> problems wait for one solve!
-<br><br>
-<div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div><br>
+<p>There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_problems }}</b> problems, while <b class="text-danger">{{ empty_problems }}</b> problems wait for one solve!</p>
+<div id="pagination" class="mb-3" data-pages="{{ length }}"></div>
 <span class="lead">Click on a column title to sort by that column.</span>
-<div class="flex-desktop">
-    <div style="flex: 3.1; overflow-x: auto;">
-        <table class="table table-hover table-full-width">
-            <thead class="table-dark" style="position: sticky; top: 0;">
-                <tr>
-                    <th scope="col" style="width: 9%;">Status</th>
-                    <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="glass-card table-responsive">
+            <table class="table table-hover table-full-width problem-table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 9%;">Status</th>
+                        <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
                     <th scope="col" style="width: 29%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
                     <th scope="col" id="cat-col" style="width: 16%; cursor: pointer;">Category</th>
                     <th scope="col" id="points-col" style="width: 8%; cursor: pointer;">Value</th>
@@ -92,11 +93,12 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     {% endif %}
                 </tr>
                 {% endfor %}
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
     </div>
-    <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
-        <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
+    <div class="col-lg-4">
+        <div class="filter-panel glass-card sticky" style="overflow-y: scroll; height: 57vh;">
             <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="save-filter">Save Filter</button>
             <div class="dropdown mb-2">
