@@ -102,7 +102,7 @@ def api_submit_problem():
 @api.route("/problems",methods=["POST"])
 @api_login_required
 @csrf.exempt
-@limiter.limit("5 per minute", methods=["POST"])
+@limiter.limit("20 per minute", methods=["POST"])
 def get_problems():
     user_id=get_api_key()
     user_data=db.execute("SELECT * FROM users WHERE api=?",sha256sum(user_id))[0]
