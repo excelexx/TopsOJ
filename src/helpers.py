@@ -165,6 +165,8 @@ def api_logged_in() -> bool:
     # Check API key
     from application import db
     user = db.execute("SELECT * FROM users WHERE api=?", sha256sum(key))
+    if len(user)==0:
+        return False
     now = datetime.now()
 
     date_str = user[0]['api_key_create_date']

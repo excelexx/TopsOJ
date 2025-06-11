@@ -4,6 +4,7 @@ import uuid
 import logging
 from application import csrf
 from application import limiter
+from flask_limiter.util import get_remote_address
 
 from helpers import *  # noqa
 from db import db
@@ -99,11 +100,19 @@ def api_submit_problem():
 
     return json_success(returned)
 
+def not_count_limit():
+    print(0)
+    if api_logged_in():
+        print(1)
+        return None
+    return get_remote_address()
+
 @api.route("/problems",methods=["POST"])
+@limiter.limit("20 per minute", methods=["POST"], key_func= not_count_limit)
 @api_login_required
 @csrf.exempt
-@limiter.limit("20 per minute", methods=["POST"])
 def get_problems():
+    print(1)
     user_id=get_api_key()
     user_data=db.execute("SELECT * FROM users WHERE api=?",sha256sum(user_id))[0]
     user_id=user_data['id']

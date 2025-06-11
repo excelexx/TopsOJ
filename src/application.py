@@ -38,7 +38,9 @@ from database_structure_indicator import *
 
 app = Flask(__name__)
 
-limiter = Limiter(get_remote_address, app = app, default_limits=["10/second"])
+limiter = Limiter(get_remote_address,
+                  app = app,
+                  default_limits=["10/second"])
 
 try:
     app.config.from_object('settings')
