@@ -834,6 +834,7 @@ input:-webkit-autofill:active{
     color: rgba(255, 255, 255, 0.55) !important;
     position: relative;
     transition: color 0.3s ease;
+    top: 7% !important;
 }
 
 .navbar-nav .nav-link.active {
@@ -1427,9 +1428,6 @@ input {
 }
 
 /* ===== Added from inline styles ===== */
-.nav-link {
-    top: 7% !important;
-}
 
 .btn-inline-wide {
     margin-top: 0;
@@ -1539,4 +1537,48 @@ h2 {
 
 .ml-5px {
     margin-left: 5px;
+}
+
+/* Width utility classes */
+
+.w-20 {
+    width: 20%;
+}
+
+.w-25 {
+    width: 25%;
+}
+
+.w-30 {
+    width: 30%;
+}
+
+.w-35 {
+    width: 35%;
+}
+
+.w-40 {
+    width: 40%;
+}
+
+/* Font size utility */
+.fs-15 {
+    font-size: 15px;
+}
+
+/* Misc utilities */
+.overflow-x-auto {
+    overflow-x: auto;
+}
+
+.edit-icon {
+    position: absolute;
+    top: 12px;
+    right: 36px;
+}
+
+.delete-icon {
+    position: absolute;
+    top: 12px;
+    right: 16px;
 }

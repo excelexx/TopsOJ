@@ -26,27 +26,23 @@
 </div>
 {% endif %}
 <div class="flex-desktop">
-    <div style="flex: 3.5; overflow-x: auto">
+    <div class="flex-3-5 overflow-x-auto">
         {% for announcement in data %}
             <div class="card post-card">
                 <div class="see-more-wrapper">
                     <a href="#" class="see-more">See More</a>
                 </div>
                 <h3>{{ announcement["name"] }}</h3>
-                <p style="margin: 0;" class="text-muted mb-2"><i>Posted <span class="dt">{{ announcement["date"] }}</span>.</i></p>
+                <p class="m-0 text-muted mb-2"><i>Posted <span class="dt">{{ announcement["date"] }}</span>.</i></p>
                 <div id="announcement-{{ announcement['id'] }}" class="hidden smarkdown"></div>
                 {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-                    <a href="/admin/editannouncement/{{ announcement['id'] }}"
-                    style="position: absolute; top: 12px; right: 36px;">
+                    <a href="/admin/editannouncement/{{ announcement['id'] }}" class="edit-icon">
                         <img src="/assets/images/pencil.svg"
                             onerror="this.src='/assets/images/pencil.png'"
                             alt="Edit announcement"
                             class="icon svg-brand growable">
                     </a>
-                    <a data-id="{{ announcement['id'] }}"
-                    href="#"
-                    class="btn-delete"
-                    style="position: absolute; top: 12px; right: 16px;">
+                    <a data-id="{{ announcement['id'] }}" href="#" class="btn-delete delete-icon">
                         <img src="/assets/images/trash.svg"
                             onerror="this.src='/assets/images/trash.png'"
                             alt="Delete announcement"
@@ -56,15 +52,15 @@
             </div>
         {% endfor %}
     </div>
-    <div style="flex: 1;" class="mx-2">
+    <div class="flex-1 mx-2">
         <div class="card sticky sticky-table" id="all-time-lb">
             <h3>Most Points (All Time)</h3>
             <table class="table table-hover table-full-width">
                 <thead class="table-dark">
                     <tr>
-                        <th scope="col" style="width: 30%; font-size: 15px;">Rank</th>
-                        <th scope="col" style="width: 40%; font-size: 15px;">Username</th>
-                        <th scope="col" style="width: 30%; font-size: 15px;">Points</th>
+                        <th scope="col" class="w-30 fs-15">Rank</th>
+                        <th scope="col" class="w-40 fs-15">Username</th>
+                        <th scope="col" class="w-30 fs-15">Points</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -83,9 +79,9 @@
             <table class="table table-hover table-full-width">
                 <thead class="table-dark">
                     <tr>
-                        <th scope="col" style="width: 30%; font-size: 15px;">Rank</th>
-                        <th scope="col" style="width: 40%; font-size: 15px;">Username</th>
-                        <th scope="col" style="width: 30%; font-size: 15px;">Points</th>
+                        <th scope="col" class="w-30 fs-15">Rank</th>
+                        <th scope="col" class="w-40 fs-15">Username</th>
+                        <th scope="col" class="w-30 fs-15">Points</th>
                     </tr>
                 </thead>
                 <tbody>

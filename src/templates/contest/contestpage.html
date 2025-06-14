@@ -45,15 +45,13 @@
     {% endif %}<br>
     <div id="contest-desc" class="hidden smarkdown"></div>
     {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-        <a href="/contest/{{ contest_info['id'] }}/edit"
-        style="position: absolute; top: 12px; right: 36px;">
+        <a href="/contest/{{ contest_info['id'] }}/edit" class="edit-icon">
             <img src="/assets/images/pencil.svg"
                 onerror="this.src='/assets/images/pencil.png'"
                 alt="Edit contest"
                 class="icon svg-brand growable">
         </a>
-        <a href="/contest/{{ contest_info['id'] }}/delete"
-        style="position: absolute; top: 12px; right: 16px;">
+        <a href="/contest/{{ contest_info['id'] }}/delete" class="delete-icon">
             <img src="/assets/images/trash.svg"
                 onerror="this.src='/assets/images/trash.png'"
                 alt="Delete contest"

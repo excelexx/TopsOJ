@@ -52,15 +52,13 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
         {% endif %}<br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-            <a href="/contest/{{ contest['id'] }}/edit"
-            style="position: absolute; top: 12px; right: 36px;">
+            <a href="/contest/{{ contest['id'] }}/edit" class="edit-icon">
                 <img src="/assets/images/pencil.svg"
                     onerror="this.src='/assets/images/pencil.png'"
                     alt="Edit contest"
                     class="icon svg-brand growable">
             </a>
-            <a href="/contest/{{ contest['id'] }}/delete"
-            style="position: absolute; top: 12px; right: 16px;">
+            <a href="/contest/{{ contest['id'] }}/delete" class="delete-icon">
                 <img src="/assets/images/trash.svg"
                     onerror="this.src='/assets/images/trash.png'"
                     alt="Delete contest"
@@ -96,15 +94,13 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
         {% endif %}<br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-            <a href="/contest/{{ contest['id'] }}/edit"
-            style="position: absolute; top: 12px; right: 36px;">
+            <a href="/contest/{{ contest['id'] }}/edit" class="edit-icon">
                 <img src="/assets/images/pencil.svg"
                     onerror="this.src='/assets/images/pencil.png'"
                     alt="Edit contest"
                     class="icon svg-brand growable">
             </a>
-            <a href="/contest/{{ contest['id'] }}/delete"
-            style="position: absolute; top: 12px; right: 16px;">
+            <a href="/contest/{{ contest['id'] }}/delete" class="delete-icon">
                 <img src="/assets/images/trash.svg"
                     onerror="this.src='/assets/images/trash.png'"
                     alt="Delete contest"
@@ -141,15 +137,13 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
         {% endif %}<br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-            <a href="/contest/{{ contest['id'] }}/edit"
-            style="position: absolute; top: 12px; right: 36px;">
+            <a href="/contest/{{ contest['id'] }}/edit" class="edit-icon">
                 <img src="/assets/images/pencil.svg"
                     onerror="this.src='/assets/images/pencil.png'"
                     alt="Edit contest"
                     class="icon svg-brand growable">
             </a>
-            <a href="/contest/{{ contest['id'] }}/delete"
-            style="position: absolute; top: 12px; right: 16px;">
+            <a href="/contest/{{ contest['id'] }}/delete" class="delete-icon">
                 <img src="/assets/images/trash.svg"
                     onerror="this.src='/assets/images/trash.png'"
                     alt="Delete contest"
