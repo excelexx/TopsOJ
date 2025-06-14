@@ -46,6 +46,7 @@
     margin: 16px 0 16px 0;
     position: relative;
     overflow-y: hidden;
+    border-radius: 15px;
     max-height: 600px;
 }
 
@@ -1423,4 +1424,119 @@ input {
 
 .dark u {
     color: white!important;
+}
+
+/* ===== Added from inline styles ===== */
+.nav-link {
+    top: 7% !important;
+}
+
+.btn-inline-wide {
+    margin-top: 0;
+    padding: 7px;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 5px;
+    width: 100%;
+    height: 80%;
+}
+
+.sticky-table {
+    max-height: 275px;
+    top: 1em !important;
+}
+
+.sticky-table-large {
+    top: 300px;
+    max-height: 300px;
+    overflow: auto;
+}
+
+.centered-favicon {
+    max-width: 64px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Organization page tabs */
+.nav-tab {
+    margin-left: auto;
+    justify-content: flex-end;
+}
+
+.active-tab {
+    background-color: #f6f6f6 !important;
+    border: solid #741f22 2px !important;
+}
+
+.tab {
+    color: black !important;
+}
+
+.dark .active-tab {
+    background-color: #2f2f2f !important;
+    border: solid lightgray 2px !important;
+}
+
+.dark .tab {
+    color: white !important;
+}
+
+.team-card {
+    opacity: 0.35;
+    transition: opacity 0.3s ease, transform 0.3s ease-in;
+}
+
+.team-card:hover {
+    opacity: 1;
+    transform: scale(1.015);
+}
+
+.highlight {
+    color: #741f22;
+    font-weight: bold;
+}
+
+.dark .highlight {
+    color: #5795ff !important;
+}
+
+.section-heading {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.rating-table th,
+.rating-table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+p,
+li.not(.nav-li),
+h2 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.username a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.see-more {
+    margin-left: 8px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.flex-3-5 {
+    flex: 3.5;
+}
+
+.ml-5px {
+    margin-left: 5px;
 }

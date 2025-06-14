@@ -28,9 +28,9 @@
 <div class="flex-desktop">
     <div style="flex: 3.5; overflow-x: auto">
         {% for announcement in data %}
-            <div class="card post-card" style="border-radius: 15px;">
+            <div class="card post-card">
                 <div class="see-more-wrapper">
-                    <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
+                    <a href="#" class="see-more">See More</a>
                 </div>
                 <h3>{{ announcement["name"] }}</h3>
                 <p style="margin: 0;" class="text-muted mb-2"><i>Posted <span class="dt">{{ announcement["date"] }}</span>.</i></p>
@@ -57,7 +57,7 @@
         {% endfor %}
     </div>
     <div style="flex: 1;" class="mx-2">
-        <div class="card sticky" style="max-height: 275px; top: 1em!important;" id="all-time-lb">
+        <div class="card sticky sticky-table" id="all-time-lb">
             <h3>Most Points (All Time)</h3>
             <table class="table table-hover table-full-width">
                 <thead class="table-dark">
@@ -78,7 +78,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="card sticky mt-2" style="top: 300px; max-height: 300px; overflow: auto;" id="last-week-lb">
+        <div class="card sticky mt-2 sticky-table-large" id="last-week-lb">
             <h3>Most Points (Last 7 Days)</h3>
             <table class="table table-hover table-full-width">
                 <thead class="table-dark">

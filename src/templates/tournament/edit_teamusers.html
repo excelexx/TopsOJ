@@ -6,17 +6,7 @@
 {% block main %}
 <h1>Edit Tournament: {{ data['name'] }} - Team-User Associations</h1>
 
-<style>
-    .team-card {
-        opacity: 0.35;
-        transition: opacity 0.3s ease, transform 0.3s ease-in;
-    }
 
-    .team-card:hover {
-        opacity: 1;
-        transform: scale(1.015);
-    }
-</style>
 
 <!-- Form for managing team-user linkages -->
 <form autocomplete="off" method="post">

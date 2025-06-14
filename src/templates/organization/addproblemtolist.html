@@ -8,13 +8,13 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
 
-<button onclick="window.location.href='/organization/{{ org_id }}'" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Back to Organization</button>
+<button onclick="window.location.href='/organization/{{ org_id }}'" class="btn btn-outline-info btn-inline-wide" id="add-todo" type="button">Back to Organization</button>
 
 
 <label for="ListName">Problem ID</label>
 <input class="form-control mb-3" type="text" id="ListName" placeholder="Problem ID">
 
-<button onclick="add_todo()" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Add problem to list</button>
+<button onclick="add_todo()" class="btn btn-outline-info btn-inline-wide" id="add-todo" type="button">Add problem to list</button>
 {% endblock %}
 {% block script %}
 <script>

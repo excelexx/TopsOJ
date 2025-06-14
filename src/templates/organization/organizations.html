@@ -4,36 +4,13 @@
 {% block active %}Organizations{% endblock %}
 
 {% block main %}
-<style>
-    .nav-tab {
-        margin-left: auto;
-        justify-content: flex-end;
-    }
 
-    .active-tab {
-        background-color: #f6f6f6!important;
-        border: solid #741f22 2px!important;
-    }
-
-    .tab {
-        color: black!important;
-    }
-
-    .dark .active-tab {
-        background-color: #2f2f2f!important;
-        border: solid lightgray 2px!important;
-    }
-
-    .dark .tab {
-        color: white!important;
-    }
-</style>
 
 <div class="flex-desktop">
-    <h1 style="flex: 3.5">Organizations</h1>
-    <ul class="nav nav-tabs" style="flex: 1">
+    <h1 class="flex-3-5">Organizations</h1>
+    <ul class="nav nav-tabs flex-1 nav-tab">
         <li class="nav-item"><a class="tab nav-link {% if not private %}active-tab{% endif %}" aria-current="page" href="/organizations/public">Public</a></li>
-        <li class="nav-item"><a class="tab nav-link {% if private %}active-tab{% endif %}" aria-current="page" href="/organizations/private" style="margin-left: 5px;">Private</a></li>
+        <li class="nav-item"><a class="tab nav-link ml-5px {% if private %}active-tab{% endif %}" aria-current="page" href="/organizations/private">Private</a></li>
 
     </ul>
 </div>
