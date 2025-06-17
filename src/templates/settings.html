@@ -11,17 +11,7 @@
     </div>
     <div class="col-md-6">
         <a class="btn btn-lg btn-danger fw-bold w-100 white-anchor" href="/settings/toggle2fa" role="button">Toggle 2FA</a>
-    </div>
-    <div class="col-md-6">
-        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" href="#" id="btnApi" role="button">Generate New API Key</a>
-        <div class="col-12 mt-3 hidden" id="apiKeyInfo">
-            <p>Valid for 14 days</p><h4><b>Do not share it with anyone!</b></h4><p>If you think your API key has been compromised, generate a new one. This will automatically invalidate the previous one.</p>
-            <details>
-                <summary>Click to reveal API key</summary>
-                <textarea disabled class="apikey font-mono" cols="36" rows="3"></textarea>
-            </details>
-        </div>
-    </div>
+    </div> 
     <div class="col-md-6">
         <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" {% if highlight_tags %} style="box-shadow: 0 0 7px 7px lightblue;"{% endif %} href="/settings/toggletags" id="btnApi" role="button">
             Toggle Tag Showing <span class="badge bg-dark">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
@@ -41,18 +31,4 @@
 </div>
 {% endblock %}
 {% block script %}
-<script>
-    document.querySelector("#btnApi").addEventListener("click", () => {
-        const formData = new FormData();
-        formData.append("csrf_token", "{{ csrf_token() }}");
-        fetch("/api/getkey", {
-            method: "POST",
-            body: formData
-        }).then(b => b.text()).then(b => {
-            const outputDiv = document.querySelector(".apikey");
-            outputDiv.value = b;
-            outputDiv.parentElement.parentElement.classList.remove("hidden");
-        });
-    });
-</script>
 {% endblock %}
