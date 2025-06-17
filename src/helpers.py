@@ -169,7 +169,7 @@ def api_logged_in() -> bool:
         return False
     now = datetime.now()
 
-    date_str = user[0]['apikeycreatedate']
+    date_str = user[0]['apikeycreationdate']
     if isinstance(date_str, str):
         api_created_at = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
     else:

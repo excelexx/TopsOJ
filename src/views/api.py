@@ -22,6 +22,7 @@ def api_documentation():
 
 @api.route("/login", methods=["POST"])
 @limiter.limit("5 per minute")
+@csrf.exempt
 #must include in form:
 #1. username
 #2. password
@@ -41,12 +42,12 @@ def login():
     if code != 0:
         return json_fail(msg, code)
     
-    logger.info((f"User #{rows['id']} ({rows['username']}) "
+    logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) "
                  "logged in on {request.form.get('platform')}"), extra={"section": "api"})
     new_key = str(uuid.uuid4())+str(uuid.uuid4())
     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    db.execute("INSERT INTO api_keys (apikey, apikeycreationdate, id, platform) VALUES (?,?,?,?)", sha256sum(new_key), now, rows['id'], request.form.get('platform'))
-    return json_success({'key':new_key, "username":rows['username']})
+    db.execute("INSERT INTO api_keys (apikey, apikeycreationdate, id, platform) VALUES (?,?,?,?)", sha256sum(new_key), now, rows[0]['id'], request.form.get('platform'))
+    return json_success({'key':new_key, "username":rows[0]['username']})
 
 #TODO:
 #1. change front end login code (nirvanify & mobile)
@@ -67,7 +68,7 @@ def confirm_login():
 @api_login_required
 def problemsolved():
     key=get_api_key()
-    uid = db.execute("SELECT * FROM users WHERE api=?",sha256sum(key))[0]['id']
+    uid = db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
     if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
     problem_id = request.args["id"]
@@ -103,8 +104,8 @@ def weekly_leaderboard():
 @limiter.limit("5 per minute", methods=["POST"])
 def api_submit_problem():
     user_id=get_api_key()
-    user_data=db.execute("SELECT * FROM users WHERE api=?",sha256sum(user_id))[0]
-    user_id=user_data['id']
+    user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
+    user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
 
     problem_id=request.form.get("problem_id")
     if not problem_id:
@@ -139,8 +140,8 @@ def not_count_limit():
 def get_problems():
     print(1)
     user_id=get_api_key()
-    user_data=db.execute("SELECT * FROM users WHERE api=?",sha256sum(user_id))[0]
-    user_id=user_data['id']
+    user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
+    user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
 
     title=request.form.get("title")
     page=request.form.get("page")
