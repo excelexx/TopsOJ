@@ -20,6 +20,7 @@ Please note that migration is a one-way operation. Once it is completed, you wil
 Are you sure you wish to migrate? [y/n] """
 
 confirm = input(msg)
+
 if confirm != 'y':
     print('Aborting...')
     sys.exit()
@@ -28,8 +29,16 @@ db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
 
-db.execute("ALTER TABLE users ADD COLUMN api_key_create_date DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00'")
+db.execute("""
+CREATE TABLE IF NOT EXISTS api_keys (
+    apikey VARCHAR(256) NOT NULL,
+    apikeycreationdate DATETIME NOT NULL DEFAULT '1977-01-01',
+    id INTEGER NOT NULL,
+    platform VARCHAR(256) NOT NULL
+)
+""")
 
+#not important: should delete columns api and api_creation_date from users
 
 db.execute("COMMIT")
 

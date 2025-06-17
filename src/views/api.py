@@ -20,22 +20,47 @@ def api_documentation():
     return redirect("https://github.com/jdabtieu/TOPSOJ/wiki/TOPSOJ-API")
 
 
-@api.route("/getkey", methods=["POST"])
-@login_required
-def new_api_key():
-    logger.info((f"User #{session['user_id']} ({session['username']}) "
-                 "generated a new API key"), extra={"section": "api"})
+@api.route("/login", methods=["POST"])
+@limiter.limit("5 per minute")
+#must include in form:
+#1. username
+#2. password
+#3. platform
+def login():
+    if not request.form.get("username") or not request.form.get("password") or not request.form.get("platform"):
+        return json_fail("Bad request: please fill in username & password & platform", 400)
+
+    valid_platforms = ['Mobile','Extension']
+    if request.form.get('platform') not in valid_platforms:
+        return json_fail("Bad request: invalid platform", 400)
+    
+    # Ensure user is allowed to log in
+    rows = db.execute("SELECT * FROM users WHERE username=:username",
+                      username=request.form.get("username"))
+    msg, code = api_login_chk(rows)
+    if code != 0:
+        return json_fail(msg, code)
+    
+    logger.info((f"User #{rows['id']} ({rows['username']}) "
+                 "logged in on {request.form.get('platform')}"), extra={"section": "api"})
     new_key = str(uuid.uuid4())+str(uuid.uuid4())
     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    db.execute("UPDATE users SET api=?, api_key_create_date=? WHERE id=?", sha256sum(new_key), now, session["user_id"])
-    return new_key
+    db.execute("INSERT INTO api_keys (apikey, apikeycreationdate, id, platform) VALUES (?,?,?,?)", sha256sum(new_key), now, rows['id'], request.form.get('platform'))
+    return json_success({'key':new_key, "username":rows['username']})
+
+#TODO:
+#1. change front end login code (nirvanify & mobile)
+#2. add custom expiry date
+#3. add revoke
+#4. remove generate api key button on website
 
 @api.route("/confirmlogin")
-@api_login_required
 @limiter.limit("5 per minute")
+@api_login_required
 def confirm_login():
     key=get_api_key()
-    username = db.execute("SELECT * FROM users WHERE api=?",sha256sum(key))[0]['username']
+    userid = db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
+    username = db.execute("SELECT * FROM users WHERE id=?", userid)
     return json_success({"key": key, "username": username})
 
 @api.route("/problemsolved")

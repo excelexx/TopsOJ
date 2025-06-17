@@ -164,12 +164,12 @@ def api_logged_in() -> bool:
 
     # Check API key
     from application import db
-    user = db.execute("SELECT * FROM users WHERE api=?", sha256sum(key))
+    user = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))
     if len(user)==0:
         return False
     now = datetime.now()
 
-    date_str = user[0]['api_key_create_date']
+    date_str = user[0]['apikeycreatedate']
     if isinstance(date_str, str):
         api_created_at = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
     else:
@@ -473,6 +473,39 @@ def login_chk(rows):
         return 403
 
     return 0
+
+def api_login_chk(rows):
+    """
+    Determines if the user is allowed to login
+    Used in api.py
+    rows is a result of a db query for the user
+    """
+    logger = logging.getLogger("CTFOJ")
+    # Check if username and password match db entry
+    if len(rows) != 1:
+        #simulate the time required for password check
+        check_password_hash("dummy_hash", "dummy_password")
+        return "Incorrect username/password", 401
+
+    if not check_password_hash(rows[0]["password"],
+                                                 request.form.get("password")):
+        logger.info(f"Incorrect login attempt from IP {request.remote_addr}",
+                    extra={"section": "auth"})
+        return "Incorrect username/password", 401
+
+    # Check if user is banned
+    if rows[0]["banned"]:
+        logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
+                     "but is banned"), extra={"section": "auth"})
+        return "You are banned! Please message an admin to appeal the ban", 403
+
+    # Check if user's account is confirmed
+    if not rows[0]["verified"]:
+        logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
+                     "but has not comfirmed their account"), extra={"section": "auth"})
+        return "You have not confirmed your account yet. Please check your email", 403
+
+    return "login success", 0
 
 def register_chk(username, password, confirmation, email):
     """

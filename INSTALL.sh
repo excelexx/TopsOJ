@@ -290,6 +290,13 @@ CREATE TABLE tournament_team_users (
     user_id INT,
     tournament_id INT
 );
+CREATE TABLE api_keys (
+    apikey varchar(256) NOT NULL,
+    apikeycreationdate datetime NOT NULL DEFAULT('1970-01-01 00:00:00'),
+    id integer NOT NULL,
+    platform varchar(256) NOT NULL
+);
+    
 INSERT INTO 'users' VALUES(1, 'admin', 'pbkdf2:sha256:150000\$XoLKRd3I\$2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', datetime('now'), 0, 1, 0, NULL, 0, 0, 0);
 INSERT INTO 'user_perms' VALUES(1, 0); -- helpers.py: SUPERADMIN
 EOF
