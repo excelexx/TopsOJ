@@ -29,6 +29,7 @@ def api_documentation():
 #3. platform
 def login():
     if not request.form.get("username") or not request.form.get("password") or not request.form.get("platform"):
+        print(request.form.get("username"), request.form.get("password"), request.form.get("platform"))     
         return json_fail("Bad request: please fill in username & password & platform", 400)
 
     valid_platforms = ['Mobile','Extension']
