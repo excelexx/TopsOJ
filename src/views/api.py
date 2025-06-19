@@ -51,10 +51,8 @@ def login():
     return json_success({'key':new_key, "username":rows[0]['username']})
 
 #TODO:
-#1. change front end login code (nirvanify & mobile)
 #2. add custom expiry date
 #3. add revoke
-#4. remove generate api key button on website
 
 @api.route("/confirmlogin")
 @limiter.limit("5 per minute")
@@ -100,9 +98,9 @@ def weekly_leaderboard():
     return json_success({"leaderboard": leaderboard})
 
 @api.route("/submitproblem",methods=["POST"])
+@limiter.limit("5 per minute", methods=["POST"])
 @api_login_required
 @csrf.exempt
-@limiter.limit("5 per minute", methods=["POST"])
 def api_submit_problem():
     user_id=get_api_key()
     user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
@@ -128,9 +126,7 @@ def api_submit_problem():
     return json_success(returned)
 
 def not_count_limit():
-    print(0)
     if api_logged_in():
-        print(1)
         return None
     return get_remote_address()
 
@@ -139,7 +135,6 @@ def not_count_limit():
 @api_login_required
 @csrf.exempt
 def get_problems():
-    print(1)
     user_id=get_api_key()
     user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
     user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
