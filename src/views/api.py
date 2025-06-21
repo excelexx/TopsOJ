@@ -59,7 +59,7 @@ def login():
 @api_login_required
 def confirm_login():
     key=get_api_key()
-    userid = db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
+    userid = db.execute("SELECT id,apikey FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
     username = db.execute("SELECT * FROM users WHERE id=?", userid)
     return json_success({"key": key, "username": username})
 
@@ -67,7 +67,7 @@ def confirm_login():
 @api_login_required
 def problemsolved():
     key=get_api_key()
-    uid = db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
+    uid = db.execute("SELECT id,apikey FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
     if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
     problem_id = request.args["id"]
@@ -103,7 +103,7 @@ def weekly_leaderboard():
 @csrf.exempt
 def api_submit_problem():
     user_id=get_api_key()
-    user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
+    user_id=db.execute("SELECT id, apikey FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
     user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
 
     problem_id=request.form.get("problem_id")
