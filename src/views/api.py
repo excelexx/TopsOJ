@@ -14,6 +14,11 @@ api = Blueprint("api", __name__)
 
 logger = logging.getLogger("TOPSOJ")
 
+def not_count_limit():
+    if api_logged_in():
+        return None
+    return get_remote_address()
+
 
 @api.route("/")
 def api_documentation():
@@ -21,7 +26,7 @@ def api_documentation():
 
 
 @api.route("/login", methods=["POST"])
-@limiter.limit("5 per minute")
+@limiter.limit("5 per 10 minutes")
 @csrf.exempt
 #must include in form:
 #1. username
@@ -29,7 +34,6 @@ def api_documentation():
 #3. platform
 def login():
     if not request.form.get("username") or not request.form.get("password") or not request.form.get("platform"):
-        print(request.form.get("username"), request.form.get("password"), request.form.get("platform"))     
         return json_fail("Bad request: please fill in username & password & platform", 400)
 
     valid_platforms = ['Mobile','Extension']
@@ -55,7 +59,7 @@ def login():
 #3. add revoke
 
 @api.route("/confirmlogin")
-@limiter.limit("5 per minute")
+@limiter.limit("5 per minute", key_func = not_count_limit)
 @api_login_required
 def confirm_login():
     key=get_api_key()
@@ -98,7 +102,7 @@ def weekly_leaderboard():
     return json_success({"leaderboard": leaderboard})
 
 @api.route("/submitproblem",methods=["POST"])
-@limiter.limit("5 per minute", methods=["POST"])
+@limiter.limit("5 per minute", methods=["POST"], key_func = not_count_limit)
 @api_login_required
 @csrf.exempt
 def api_submit_problem():
@@ -125,15 +129,14 @@ def api_submit_problem():
 
     return json_success(returned)
 
-def not_count_limit():
-    if api_logged_in():
-        return None
-    return get_remote_address()
-
 @api.route("/problems",methods=["POST"])
-@limiter.limit("20 per minute", methods=["POST"], key_func= not_count_limit)
+@limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
 @api_login_required
 @csrf.exempt
+#How to implement problem correct label:
+#create a set of solved problem
+#interate through all selected problems
+#mark each problem as solved/unsolved.
 def get_problems():
     user_id=get_api_key()
     user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
@@ -148,10 +151,30 @@ def get_problems():
         page=1
     page=(page-1)*10
 
+    solved=request.form.get("solved")
+    #none -> no limit, true -> only solved, false -> only unsolved
+    if solved=="true":
+        solved = True
+    elif solved=="false":
+        solved = False
+    else:
+        solved = None
+
     count_query="SELECT COUNT(*) AS cnt FROM problems p"
     query="SELECT id, name FROM problems p"
     modifier = " WHERE (draft=0 AND private=0"
     args=[]
+
+    if solved is not None:
+        if solved:
+            count_query+=" INNER JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
+            query+=" INNER JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
+            args.append(user_id)
+        else:
+            count_query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
+            query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
+            args.append(user_id)
+            modifier+=" AND ps.problem_id IS NULL"
 
     if title:
         modifier += " AND (LOWER(p.name) LIKE ? OR LOWER(p.id) LIKE ?)"
