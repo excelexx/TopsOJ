@@ -13,7 +13,7 @@
         <a class="btn btn-lg btn-danger fw-bold w-100 white-anchor" href="/settings/toggle2fa" role="button">Toggle 2FA</a>
     </div> 
     <div class="col-md-6">
-        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" {% if highlight_tags %} style="box-shadow: 0 0 7px 7px lightblue;"{% endif %} href="/settings/toggletags" id="btnApi" role="button">
+        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" {% if highlight_tags %} style="box-shadow: 0 0 7px 7px lightblue;"{% endif %} href="/settings/toggletags" role="button">
             Toggle Tag Showing <span class="badge bg-dark">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
         </a>
     </div>
@@ -21,6 +21,15 @@
         <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" href="/settings/toggletimed" id="timedmodetoggle" role="button">
             Toggle Timed Mode <span class="badge bg-dark">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
         </a>
+    </div>
+    <div class="col-md-6">
+        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" id="btnApi" role="button" onclick="fetch_apikeys()">Show All API Keys</a>
+        <div class="col-12 mt-3 hidden" id="apiKeyInfo">
+            <p>Here are all of your API keys. One can access your account through API with one of these keys.<br>You can delete the keys that you don't recognize</p>
+            <details>
+                <summary>Click to reveal the API keys</summary>
+            </details>
+        </div>
     </div>
     <div class="col-12">
         <details class="mt-3">
@@ -35,4 +44,85 @@
 </div>
 {% endblock %}
 {% block script %}
+<script>
+    function handleclick(apikey){
+        fetch(`/settings/delapikey/${apikey}`).then(response => {
+            if(!response.ok){
+                throw new Error("Network Error");
+            }
+            return response.json();
+        }).then(data => {
+            console.log(data);
+            if(data["status"]!="success"){
+                alert(`fetch failed ${data['message']}`);
+            }
+            return;
+        });
+
+        fetch_apikeys();
+        event.preventDefault();
+        return false;
+    }
+
+    function construct_table(apikeys){
+        const container = document.getElementById("apiKeyInfo");
+        const details = container.querySelector("details");
+        let table = details.querySelector("table");
+        
+        if (table) table.remove();
+        
+        table = document.createElement("table");
+        table.className = "table table-hover";
+        table.style.border = "1px solid #dfe2e6";
+        
+        const thead = document.createElement("thead");
+        thead.className = "table-dark";
+        thead.innerHTML = `
+            <tr>
+                <th scope="col" style="width: 30%;">Platform</th>
+                <th scope="col" style="width: 50%;">Creation date</th>
+                <th scope="col" style="width: 20%;">Actions</th>
+            </tr>
+        `;
+        
+        const tbody = document.createElement("tbody");
+        apikeys.forEach((key, index) => {
+            const row = document.createElement("tr");
+            
+            row.innerHTML = `
+                <td>${key.platform || 'N/A'}</td>
+                <td>${new Date(key.apikeycreationdate).toLocaleDateString()}</td>
+                <td><a href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
+            `;
+            
+            tbody.appendChild(row);
+        });
+        
+        table.appendChild(thead);
+        table.appendChild(tbody);
+        details.appendChild(table);
+        
+        container.classList.remove("hidden");
+    }
+    const btn = document.getElementById("btnApi");
+
+    async function fetch_apikeys () {
+        var apikeys;
+        await fetch("/settings/apikeys", {
+            method: "GET"
+        }).then(b => {
+            if(!b.ok){
+                throw new Error("Network error");
+            }
+            return b.json();
+        }).then(data => {
+            apikeys = data['data'];
+            console.log(apikeys);
+        }).catch(error =>{
+            console.log("fetch error: ", error);
+        });
+        construct_table(apikeys);
+    };
+
+</script>
 {% endblock %}

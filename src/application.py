@@ -39,8 +39,7 @@ from database_structure_indicator import *
 app = Flask(__name__)
 
 limiter = Limiter(get_remote_address,
-                  app = app,
-                  default_limits=["10/second"])
+                  app = app)
 
 try:
     app.config.from_object('settings')
@@ -565,6 +564,30 @@ def settings():
     timed_mode = db.execute("SELECT timed_mode FROM users WHERE id=:uid", uid=session["user_id"])[0]['timed_mode']
     return render_template("settings.html", show_tags=show_tags, highlight_tags=highlight_tags, timed_mode=timed_mode)
 
+@app.route("/settings/apikeys")
+@login_required
+def getapikeys():
+    user_id = session['user_id']
+
+    now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    apikeys = db.execute("""SELECT
+                                apikeycreationdate,
+                                platform,
+                                apikey,
+                                julianday(?)-julianday(apikeycreationdate) > 14 AS is_expired
+                            FROM api_keys WHERE id=?
+                            ORDER BY apikeycreationdate DESC""",now, user_id)
+
+    return json_success(apikeys)
+    
+@app.route("/settings/delapikey/<apikey>")
+@login_required
+def delapikey(apikey):
+    user_id = session['user_id']
+
+    db.execute("""DELETE FROM api_keys WHERE id=? AND apikey=?""", user_id, apikey)
+
+    return json_success("Successfully deleted")
 
 @app.route("/settings/changepassword", methods=["GET", "POST"])
 @login_required
