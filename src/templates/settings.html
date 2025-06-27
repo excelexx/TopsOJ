@@ -89,11 +89,20 @@
         apikeys.forEach((key, index) => {
             const row = document.createElement("tr");
             
-            row.innerHTML = `
-                <td>${key.platform || 'N/A'}</td>
-                <td>${new Date(key.apikeycreationdate).toLocaleDateString()}</td>
-                <td><a href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
-            `;
+            if(key.is_expired){
+                row.innerHTML = `
+                    <td><a class="badge bg-primary rounded-pill growable mx-1" title='expired' data-toggle="tooltip">${key.platform || 'N/A'}</a></td>
+                    <td>${new Date(key.apikeycreationdate).toLocaleDateString()}</td>
+                    <td><a class="btn btn-outline-primary" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
+                `;
+            }
+            else{
+                row.innerHTML = `
+                    <td><a class="badge bg-secondary rounded-pill growable mx-1">${key.platform || 'N/A'}</a></td>
+                    <td>${new Date(key.apikeycreationdate).toLocaleDateString()}</td>
+                    <td><a class="btn btn-outline-primary" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
+                `;
+            }
             
             tbody.appendChild(row);
         });
