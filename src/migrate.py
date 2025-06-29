@@ -29,14 +29,7 @@ db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
 
-db.execute("""
-CREATE TABLE IF NOT EXISTS api_keys (
-    apikey VARCHAR(256) NOT NULL,
-    apikeycreationdate DATETIME NOT NULL DEFAULT '1977-01-01',
-    id INTEGER NOT NULL,
-    platform VARCHAR(256) NOT NULL
-)
-""")
+db.execute("ALTER TABLE submissions ADD COLUMN mobile BOOLEAN DEFAULT 0")
 
 #not important: should delete columns api and api_creation_date from users
 

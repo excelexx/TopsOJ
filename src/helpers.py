@@ -26,14 +26,14 @@ USER_PERM = {
 }
 
 
-def record_problem_submission(data, user_id, problem_id, ans): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
+def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
     from application import db
     from math import floor, log
     check = data[0]["flag"] == ans
     most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 AND contest_id IS NULL ORDER BY date DESC LIMIT 1", uid=user_id)
-    db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
-                "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
-               user_id=user_id, problem_id=problem_id, check=check, flag=ans)
+    db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile) "
+                "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile)"),
+               user_id=user_id, problem_id=problem_id, check=check, flag=ans, mobile=mobile)
 
     if not check:
         return False,{} #wrong answer

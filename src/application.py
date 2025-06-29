@@ -1536,9 +1536,6 @@ def problems():
         count_query=string_CTE+count_query
         query=string_CTE+query
 
-    print(query)
-    print(count_query)
-
     if order_type:
         reverse = order_type[0] == '-'
         if reverse:
@@ -1629,9 +1626,13 @@ def problems():
         ORDER BY cnt DESC 
         LIMIT 5
     """)
+
+    mobile_submit_count = db.execute("""
+        SELECT COUNT(*) AS cnt FROM submissions
+        WHERE submissions.mobile=1""")[0]['cnt']
     
     return render_template('problem/problems.html',
-                           data=data, solved=solved, length=-(-length // 50),
+                           data=data, solved=solved, length=-(-length // 50), mobile_submit_count=mobile_submit_count,
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
                            total_problems=total_problems, submitted_problems=submitted_problems,
                            submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags, top_5_problems=top_5_problems,

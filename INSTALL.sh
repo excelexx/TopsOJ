@@ -129,7 +129,8 @@ CREATE TABLE 'submissions' (
     'correct' boolean NOT NULL,
     'submitted' text NOT NULL DEFAULT(''),
     'point_gained' integer NOT NULL DEFAULT(0),
-    'graded' boolean NOT NULL DEFAULT(0)
+    'graded' boolean NOT NULL DEFAULT(0),
+    'mobile' boolean DEFAULT(0)
 );
 CREATE TABLE 'problems' (
     'id' varchar(64) NOT NULL UNIQUE,
