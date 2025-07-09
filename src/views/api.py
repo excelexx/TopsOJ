@@ -142,6 +142,11 @@ def get_problems():
     user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
     user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
 
+    #currently supported parameters:
+    #1. title: string, could be null
+    #2. page: int, could be null
+    #3. solved: true/false, could be null
+
     title=request.form.get("title")
     page=request.form.get("page")
     try:
@@ -161,19 +166,18 @@ def get_problems():
         solved = None
 
     count_query="SELECT COUNT(*) AS cnt FROM problems p"
-    query="SELECT id, name FROM problems p"
+    query="SELECT id, name, (ps.problem_id IS NOT NULL) AS solved FROM problems p"
     modifier = " WHERE (draft=0 AND private=0"
     args=[]
 
+    count_query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
+    query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
+    args.append(user_id)
+
     if solved is not None:
         if solved:
-            count_query+=" INNER JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-            query+=" INNER JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-            args.append(user_id)
+            modifier+=" AND ps.problem_id IS NOT NULL"
         else:
-            count_query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-            query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-            args.append(user_id)
             modifier+=" AND ps.problem_id IS NULL"
 
     if title:
