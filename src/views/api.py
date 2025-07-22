@@ -65,6 +65,7 @@ def confirm_login():
     key=get_api_key()
     userid = db.execute("SELECT id,apikey FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
     username = db.execute("SELECT * FROM users WHERE id=?", userid)
+    username[0]['password']=None
     return json_success({"key": key, "username": username})
 
 @api.route("/problemsolved")
