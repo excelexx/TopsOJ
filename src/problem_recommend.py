@@ -1,0 +1,129 @@
+from db import db
+import numpy
+import math
+import sys
+
+#Future optimization:
+#1. resolve the double for loop when calculating user similarity
+#2. the interest matrix is sparce (a lot of 0s)
+
+def fetch_user_interest(uid):#this is the function that we actually use to recommend problems
+    k=10
+
+    #predict k problems the user could get wrong
+    ans = db.execute("WITH sub AS ("
+                        "SELECT problem_id, user_id, correct FROM submissions "
+                        "WHERE user_id=:uid "
+                        "GROUP BY problem_id)"
+                    "SELECT i.pid FROM interest AS i "
+                    "LEFT JOIN sub AS s ON s.user_id=i.uid AND s.problem_id=i.pid "
+                    "WHERE i.uid=:uid AND s.correct IS NULL AND i.interest!=0 "
+                    "ORDER BY i.interest DESC LIMIT :k", uid=uid,k=k)
+    return ans
+
+def cosine_similarity(a,b):#where a b are one-dimensional numpy vectors with same length
+    cache=numpy.dot(a,b)/(numpy.linalg.norm(a)*numpy.linalg.norm(b))
+    
+    return 0 if math.isnan(cache) else cache
+
+def get_users_pids(): #get # of users and list of pids and pids to their integer id
+    users = db.execute("SELECT MAX(users.id) AS cnt FROM users")
+    users = users[0]['cnt'] #userids are already consecutive integers starting from 1
+
+    problems = db.execute("SELECT id FROM problems")
+    problems = [i['id'] for i in problems] #input number, return problemid
+
+    pid_to_num = {} #input problemid, return number
+
+    for i in range(len(problems)):
+        pid_to_num[problems[i]]=i
+
+    return users, problems, pid_to_num
+
+def get_users_wrongs(users, problems, pid_to_num):#return a users*problems matrix, indicating # of attempts one has on a problem
+    #find the number of attemps before AC for every user and problem
+    wrongs = db.execute(
+    #1. find the earliest AC submission for a question (if there doesn't exist then let it be a time infinitely far from now)
+    "WITH ac_time AS ("
+    "   SELECT p.id AS problem_id, s.user_id, COALESCE(MIN(CASE WHEN s.correct THEN s.date END), '9999-12-31') AS date FROM problems AS p "
+    "   INNER JOIN submissions AS s ON p.id=s.problem_id"
+    "   WHERE s.contest_id IS NULL GROUP BY s.user_id, p.id)"
+    #2. find the # of submissions before and including that
+    "SELECT ac_time.problem_id, ac_time.user_id, COUNT(*) AS cnt FROM ac_time "
+    "LEFT JOIN submissions AS s ON ac_time.problem_id = s.problem_id AND ac_time.user_id = s.user_id "
+    "WHERE s.date<=ac_time.date AND s.contest_id IS NULL GROUP BY s.user_id, s.problem_id")
+
+    #turn the result to a user*problem array
+    users_wrongs = numpy.zeros((users+1,len(problems)),dtype=int)
+
+    for i in wrongs:
+        users_wrongs[i['user_id']][pid_to_num[i['problem_id']]]=i['cnt']
+
+    return users_wrongs
+
+def write(interest, problems):
+    print("delete all previous interest ...")
+    db.execute("DELETE FROM interest")
+
+    print("start writing new interest ...")
+    data_to_insert = []
+    for i in range(len(interest)):
+        for j in range(len(interest[i])):
+            if(interest[i][j]!=0):
+                data_to_insert.append((i, problems[j], interest[i][j]))
+
+    db.execute("BEGIN TRANSACTION")
+
+    batch_size = 200  # 200 lines at a time
+    for i in range(0, len(data_to_insert), batch_size):
+        batch = data_to_insert[i:i + batch_size]
+        placeholders = ','.join(['(?,?,?)'] * len(batch))
+        flattened_values = [item for sublist in batch for item in sublist]
+        db.execute(f"INSERT INTO interest (uid, pid, interest) VALUES {placeholders}", *flattened_values)
+    db.execute("COMMIT")
+    print("done writing")
+
+
+def update_interest():
+    print("START UPDATING USER INTEREST")
+    users, problems, pid_to_num = get_users_pids()
+    users_wrongs = get_users_wrongs(users, problems, pid_to_num)
+    print("RAM used: ",sys.getsizeof(users_wrongs)/1024/1024,"MB")
+
+
+    #calc the similarity between each user
+    users_similarity = numpy.zeros((users+1, users+1), dtype = float)
+
+    for i in range(1,users+1):
+        for j in range(i+1,users+1):
+            cache=cosine_similarity(users_wrongs[i],users_wrongs[j])
+            users_similarity[i][j]=users_similarity[j][i]=cache
+
+
+    #this indicates a user's interest to a problem
+    interest = numpy.zeros((users+1,len(problems)),dtype=float)
+    k=10
+    #find the k most similar users for all users
+    similar_users = numpy.argpartition(users_similarity, -k, axis=1)[:, -k:]
+
+    for i in range(1,users+1):
+        interest[i] = (users_wrongs[similar_users[i]] * users_similarity[i, similar_users[i]][:, None]).sum(axis=0)
+
+    #write interest into database
+    write(interest, problems)
+    print("DONE UPDATING")
+
+if __name__=="__main__":
+    db.execute("DELETE FROM interest")
+    print(fetch_user_interest(276))#should output []
+    update_interest()
+    print(fetch_user_interest(276))
+
+
+'''
+#predict 10 problems the user could get wrong (just for testing
+users_tried = (users_wrongs!=0).astype(int)
+
+for i in numpy.array(problems)[numpy.argpartition((interest*(1-users_tried))[276], -10)[-10:]]:
+    print(i)
+'''
