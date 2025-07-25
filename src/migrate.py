@@ -28,8 +28,13 @@ if confirm != 'y':
 db=cs50.SQL("sqlite:///database.db")
 db.execute("BEGIN")
 
-
-db.execute("ALTER TABLE submissions ADD COLUMN mobile BOOLEAN DEFAULT 0")
+db.execute("""
+    CREATE TABLE IF NOT EXISTS interest (
+        uid INTEGER NOT NULL,
+        pid VARCHAR(64) NOT NULL,
+        interest FLOAT,
+        PRIMARY KEY (uid, pid)
+    )""")
 
 #not important: should delete columns api and api_creation_date from users
 
