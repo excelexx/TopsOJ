@@ -211,7 +211,7 @@ def api_get_perms() -> set:
 
     # Check API key
     from application import db
-    user = db.execute("SELECT * FROM users WHERE api=?", sha256sum(request.args["key"]))
+    user = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(request.args["key"]))
     if len(user) == 0:
         return set()
     perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user[0]["id"])
