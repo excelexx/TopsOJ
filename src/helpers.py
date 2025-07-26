@@ -140,6 +140,7 @@ def get_api_key():
         return auth_header[7:]
     
     # get key from both args and form
+    key=None
     if request.method == "GET" and "key" in request.args:
         key = request.args["key"]
     elif request.method == "POST" and "key" in request.form:
@@ -148,6 +149,16 @@ def get_api_key():
         return key
 
     # return None if no key found
+    return None
+
+def get_user_id():#to be used in both session and api login
+    key=get_api_key()
+    if key:
+        from application import db
+        user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
+        return user_id
+    if session and "user_id" in session and session["user_id"] > 0:
+        return session['user_id']
     return None
 
 def api_logged_in() -> bool:

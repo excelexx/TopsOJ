@@ -33,6 +33,8 @@ from middlewares import ProxyFix
 import re
 from datetime import datetime, timedelta
 from database_structure_indicator import *
+import problem_recommend
+import threading
 
 #from fuzzywuzzy import fuzz
 
@@ -80,6 +82,9 @@ mail = Mail(app)
 # Configure flask-WTF
 csrf = CSRFProtect(app)
 csrf.init_app(app)
+
+# record problem recommend status
+problem_recommend_status = False #false means not running
 
 # Load API
 from views.api import api as view_api  # noqa
@@ -251,6 +256,28 @@ def get_asset(filename):
     resp = send_from_directory("assets/", filename)
     resp.headers['Cache-Control'] = 'max-age=604800, must-revalidate'
     return resp
+
+def update_pr_calc():
+    global problem_recommend_status
+    problem_recommend_status=True
+    problem_recommend.update_interest()
+    problem_recommend_status=False
+
+@app.route("/updateproblemrecommend")
+@admin_required
+def update_pr():
+    global problem_recommend_status
+    if problem_recommend_status:
+        flash("Already running","danger")
+        return redirect('/admin/console')
+    
+    thread = threading.Thread(target=update_pr_calc)
+    thread.daemon = True
+    thread.start()
+
+    flash("Successfully started","success")
+    
+    return redirect("/admin/console")
 
 @app.route("/database")
 def dbase():
@@ -2199,5 +2226,5 @@ def security_policies(response):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(threaded = True, debug=True, port=5000)
     

@@ -9,6 +9,7 @@ from flask_limiter.util import get_remote_address
 from helpers import *  # noqa
 from db import db
 from datetime import datetime, timedelta
+import problem_recommend
 
 api = Blueprint("api", __name__)
 
@@ -71,8 +72,7 @@ def confirm_login():
 @api.route("/problemsolved")
 @api_login_required
 def problemsolved():
-    key=get_api_key()
-    uid = db.execute("SELECT id,apikey FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
+    uid = get_user_id
     if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
     problem_id = request.args["id"]
@@ -107,8 +107,7 @@ def weekly_leaderboard():
 @api_login_required
 @csrf.exempt
 def api_submit_problem():
-    user_id=get_api_key()
-    user_id=db.execute("SELECT id, apikey FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
+    user_id=get_user_id
     user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
 
     problem_id=request.form.get("problem_id")
@@ -130,6 +129,17 @@ def api_submit_problem():
 
     return json_success(returned)
 
+@api.route("/problemrecommend",methods=["GET"])
+@limiter.limit("5 per minute")
+@api_login_required
+@csrf.exempt
+def get_recommend_problems():
+    uid = get_user_id()
+    ans = problem_recommend.fetch_user_interest(uid)
+    ans = [i['pid'] for i in ans]
+    return json_success(ans)
+
+
 @api.route("/problems",methods=["POST"])
 @limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
 @api_login_required
@@ -139,8 +149,7 @@ def api_submit_problem():
 #interate through all selected problems
 #mark each problem as solved/unsolved.
 def get_problems():
-    user_id=get_api_key()
-    user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(user_id))[0]['id']
+    user_id=get_user_id()
     user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
 
     #currently supported parameters:

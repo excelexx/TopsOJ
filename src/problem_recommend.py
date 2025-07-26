@@ -1,3 +1,4 @@
+from cs50 import SQL
 from db import db
 import numpy
 import math
@@ -22,7 +23,10 @@ def fetch_user_interest(uid):#this is the function that we actually use to recom
     return ans
 
 def cosine_similarity(a,b):#where a b are one-dimensional numpy vectors with same length
-    cache=numpy.dot(a,b)/(numpy.linalg.norm(a)*numpy.linalg.norm(b))
+    try:
+        cache=numpy.dot(a,b)/(numpy.linalg.norm(a)*numpy.linalg.norm(b))
+    except RuntimeWarning:
+        cache=0
     
     return 0 if math.isnan(cache) else cache
 
@@ -62,27 +66,39 @@ def get_users_wrongs(users, problems, pid_to_num):#return a users*problems matri
     return users_wrongs
 
 def write(interest, problems):
-    print("delete all previous interest ...")
-    db.execute("DELETE FROM interest")
-
-    print("start writing new interest ...")
-    data_to_insert = []
-    for i in range(len(interest)):
-        for j in range(len(interest[i])):
-            if(interest[i][j]!=0):
-                data_to_insert.append((i, problems[j], interest[i][j]))
-
-    db.execute("BEGIN TRANSACTION")
-
-    batch_size = 200  # 200 lines at a time
-    for i in range(0, len(data_to_insert), batch_size):
-        batch = data_to_insert[i:i + batch_size]
-        placeholders = ','.join(['(?,?,?)'] * len(batch))
-        flattened_values = [item for sublist in batch for item in sublist]
-        db.execute(f"INSERT INTO interest (uid, pid, interest) VALUES {placeholders}", *flattened_values)
-    db.execute("COMMIT")
-    print("done writing")
-
+    local_db = SQL("sqlite:///database.db")
+    try:
+        print("Creating temporary table...")
+        local_db.execute("CREATE TEMP TABLE new_interest (uid INTEGER, pid VARCHAR(64), interest REAL)")
+        
+        print("Inserting into temp table...")
+        # insert information into temp table (does not affect main table)
+        data_to_insert = []
+        for i in range(len(interest)):
+            for j in range(len(interest[i])):
+                if(interest[i][j]!=0):
+                    data_to_insert.append((i, problems[j], interest[i][j]))
+        
+        batch_size = 1000
+        for i in range(0, len(data_to_insert), batch_size):
+            batch = data_to_insert[i:i+batch_size]
+            placeholders = ','.join(['(?,?,?)'] * len(batch))
+            params = [item for sublist in batch for item in sublist]
+            local_db.execute(f"INSERT INTO new_interest VALUES {placeholders}", *params)
+        
+        print("Atomic table swap...")
+    
+        local_db.execute("BEGIN IMMEDIATE TRANSACTION")
+        local_db.execute("DELETE FROM interest")
+        local_db.execute("INSERT INTO interest SELECT * FROM new_interest")
+        local_db.execute("COMMIT")
+    except Exception as e:
+        print(f"Error occurred: {e}")
+        local_db.execute("ROLLBACK")
+        raise  # 重新抛出异常以便外部处理
+    finally:
+        local_db.execute("DROP TABLE new_interest")
+        print("done writing")
 
 def update_interest():
     print("START UPDATING USER INTEREST")
