@@ -16,8 +16,9 @@ def fetch_user_interest(uid):#this is the function that we actually use to recom
                         "SELECT problem_id, user_id, correct FROM submissions "
                         "WHERE user_id=:uid "
                         "GROUP BY problem_id)"
-                    "SELECT i.pid FROM interest AS i "
+                    "SELECT i.pid, p.name FROM interest AS i "
                     "LEFT JOIN sub AS s ON s.user_id=i.uid AND s.problem_id=i.pid "
+                    "JOIN problems AS p ON p.id=i.pid "
                     "WHERE i.uid=:uid AND s.correct IS NULL AND i.interest!=0 "
                     "ORDER BY i.interest DESC LIMIT :k", uid=uid,k=k)
     return ans

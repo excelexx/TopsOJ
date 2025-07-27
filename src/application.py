@@ -1658,7 +1658,11 @@ def problems():
         SELECT COUNT(*) AS cnt FROM submissions
         WHERE submissions.mobile=1""")[0]['cnt']
     
-    return render_template('problem/problems.html',
+    recommended_problems=[]
+    if session.get('user_id'):
+        recommended_problems = problem_recommend.fetch_user_interest(session.get('user_id'))
+    
+    return render_template('problem/problems.html', recommended_problems = recommended_problems, 
                            data=data, solved=solved, length=-(-length // 50), mobile_submit_count=mobile_submit_count,
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
                            total_problems=total_problems, submitted_problems=submitted_problems,

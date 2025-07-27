@@ -136,7 +136,6 @@ def api_submit_problem():
 def get_recommend_problems():
     uid = get_user_id()
     ans = problem_recommend.fetch_user_interest(uid)
-    ans = [i['pid'] for i in ans]
     return json_success(ans)
 
 

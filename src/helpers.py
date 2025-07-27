@@ -152,13 +152,13 @@ def get_api_key():
     return None
 
 def get_user_id():#to be used in both session and api login
+    if session and "user_id" in session and session["user_id"] > 0:
+        return session['user_id']
     key=get_api_key()
     if key:
         from application import db
         user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
         return user_id
-    if session and "user_id" in session and session["user_id"] > 0:
-        return session['user_id']
     return None
 
 def api_logged_in() -> bool:
