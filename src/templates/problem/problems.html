@@ -195,7 +195,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     <h5 class="card-title mb-0">{{ problem['name'] }}</h5>
                 </div>
                 <p class="card-text text-secondary">{{ problem['pid'] }}</p>
-                <a href="/problem/{{ problem }}" class="btn btn-sm btn-outline-primary">View Problem</a>
+                <a href="/problem/{{ problem['pid'] }}" class="btn btn-sm btn-outline-primary">View Problem</a>
                 <hr>
             {% endfor %}
             <p>Log in and start doing problems to make this recommendation more accurate</p>
