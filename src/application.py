@@ -266,6 +266,10 @@ def update_pr_calc():
 @app.route("/updateproblemrecommend")
 @admin_required
 def update_pr():
+    flash("Not available right now","danger")
+    return redirect('/admin/console')
+
+    
     global problem_recommend_status
     if problem_recommend_status:
         flash("Already running","danger")
