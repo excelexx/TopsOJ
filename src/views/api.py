@@ -72,7 +72,7 @@ def confirm_login():
 @api.route("/problemsolved")
 @api_login_required
 def problemsolved():
-    uid = get_user_id
+    uid = get_user_id()
     if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
     problem_id = request.args["id"]
@@ -107,7 +107,7 @@ def weekly_leaderboard():
 @api_login_required
 @csrf.exempt
 def api_submit_problem():
-    user_id=get_user_id
+    user_id=get_user_id()
     user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
 
     problem_id=request.form.get("problem_id")
@@ -143,10 +143,6 @@ def get_recommend_problems():
 @limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
 @api_login_required
 @csrf.exempt
-#How to implement problem correct label:
-#create a set of solved problem
-#interate through all selected problems
-#mark each problem as solved/unsolved.
 def get_problems():
     user_id=get_user_id()
     user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
