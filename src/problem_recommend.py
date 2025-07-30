@@ -47,16 +47,33 @@ def get_users_pids(): #get # of users and list of pids and pids to their integer
 
 def get_users_wrongs(users, problems, pid_to_num):#return a users*problems matrix, indicating # of attempts one has on a problem
     #find the number of attemps before AC for every user and problem
-    wrongs = db.execute(
-    #1. find the earliest AC submission for a question (if there doesn't exist then let it be a time infinitely far from now)
-    "WITH ac_time AS ("
-    "   SELECT p.id AS problem_id, s.user_id, COALESCE(MIN(CASE WHEN s.correct THEN s.date END), '9999-12-31') AS date FROM problems AS p "
-    "   INNER JOIN submissions AS s ON p.id=s.problem_id"
-    "   WHERE s.contest_id IS NULL GROUP BY s.user_id, p.id)"
-    #2. find the # of submissions before and including that
-    "SELECT ac_time.problem_id, ac_time.user_id, COUNT(*) AS cnt FROM ac_time "
-    "LEFT JOIN submissions AS s ON ac_time.problem_id = s.problem_id AND ac_time.user_id = s.user_id "
-    "WHERE s.date<=ac_time.date AND s.contest_id IS NULL GROUP BY s.user_id, s.problem_id")
+    wrongs = db.execute("""
+    --1. find the earliest AC submission for a question (if there doesn't exist then let it be a time infinitely far from now)
+    WITH ac_time AS (
+       SELECT p.id AS problem_id, s.user_id, COALESCE(MIN(CASE WHEN s.correct THEN s.date END), '9999-12-31') AS date 
+       FROM problems AS p 
+       INNER JOIN submissions AS s ON p.id=s.problem_id
+       WHERE s.contest_id IS NULL GROUP BY s.user_id, p.id
+    ),
+    --2. find top 10% submissions of a user
+    subs AS (
+       SELECT user_id, problem_id, date, correct, contest_id 
+          FROM (
+              SELECT 
+                  *,
+                  COUNT(*) OVER (PARTITION BY user_id) AS total,  -- 计算每个用户的提交总数
+                  ROW_NUMBER() OVER (
+                      PARTITION BY user_id 
+                      ORDER BY date DESC, problem_id DESC           -- 按日期降序（最近优先）和 pid 降序排序以处理日期相同的情况
+                  ) AS rn                                   -- 为每个用户的提交分配行号（rn=1 表示最近）
+              FROM submissions WHERE submissions.contest_id IS NULL 
+          ) AS ranked 
+          WHERE rn <= (total + 9) / 10 
+    ) 
+    --3. find the # of submissions before and including that
+    SELECT ac_time.problem_id, ac_time.user_id, COUNT(*) AS cnt FROM ac_time 
+    LEFT JOIN subs AS s ON ac_time.problem_id = s.problem_id AND ac_time.user_id = s.user_id 
+    WHERE s.date<=ac_time.date AND s.contest_id IS NULL GROUP BY s.user_id, s.problem_id""")
 
     #turn the result to a user*problem array
     users_wrongs = numpy.zeros((users+1,len(problems)),dtype=int)
