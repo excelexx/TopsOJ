@@ -83,9 +83,6 @@ mail = Mail(app)
 csrf = CSRFProtect(app)
 csrf.init_app(app)
 
-# record problem recommend status
-problem_recommend_status = False #false means not running
-
 # Load API
 from views.api import api as view_api  # noqa
 from views.contest import api as view_contest  # noqa
@@ -258,23 +255,12 @@ def get_asset(filename):
     return resp
 
 def update_pr_calc():
-    global problem_recommend_status
-    problem_recommend_status=True
+    #put simultaneous running restrictions here
     problem_recommend.update_interest()
-    problem_recommend_status=False
 
 @app.route("/updateproblemrecommend")
 @admin_required
-def update_pr():
-    flash("Not available right now","danger")
-    return redirect('/admin/console')
-
-    
-    global problem_recommend_status
-    if problem_recommend_status:
-        flash("Already running","danger")
-        return redirect('/admin/console')
-    
+def update_pr():    
     thread = threading.Thread(target=update_pr_calc)
     thread.daemon = True
     thread.start()
