@@ -260,6 +260,7 @@ def update_pr_calc():
 
 @app.route("/updateproblemrecommend")
 @admin_required
+@limiter.limit("1 per day", key_func=lambda:"global")
 def update_pr():    
     thread = threading.Thread(target=update_pr_calc)
     thread.daemon = True
