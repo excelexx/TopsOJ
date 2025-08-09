@@ -82,23 +82,34 @@ def problemsolved():
 
 @api.route("/weeklylb")
 def weekly_leaderboard():
-    points_last_week = db.execute("""SELECT u.username, SUM(p.point_value) AS total_points
-                            FROM users u
-                            LEFT JOIN (SELECT DISTINCT problem_id, user_id
-                                FROM submissions
-                                WHERE correct = 1
-                                AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                            LEFT JOIN problems p ON s.problem_id = p.id
-                            WHERE u.banned = 0
-                            GROUP BY u.username
-                            ORDER BY total_points DESC
-                            LIMIT 3;
-                            """)
+    uid=-1
+    limit = 3
+    if api_logged_in():
+        uid = get_user_id()
+        limit = 4
+    points_last_week = db.execute("""
+                            SELECT * FROM (
+                                SELECT u.username, u.id, SUM(p.point_value) AS total_points,
+                                    RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS ranks 
+                                FROM users u
+                                LEFT JOIN (SELECT DISTINCT problem_id, user_id
+                                    FROM submissions
+                                    WHERE correct = 1
+                                    AND date >= datetime('now', '-20 days')) s ON u.id = s.user_id
+                                LEFT JOIN problems p ON s.problem_id = p.id
+                                WHERE u.banned = 0 
+                                GROUP BY u.username
+                            ) AS user_rank
+                            WHERE (user_rank.ranks<=3 OR user_rank.id==:uid) 
+                            ORDER BY user_rank.ranks ASC
+                            LIMIT :limit
+                            """, uid=uid, limit=limit)
     leaderboard = []
     for row in points_last_week:
         leaderboard.append({
             "username": row["username"],
-            "total_points": row["total_points"]
+            "total_points": row["total_points"],
+            "rank": row['ranks']
         })
     return json_success({"leaderboard": leaderboard})
 
