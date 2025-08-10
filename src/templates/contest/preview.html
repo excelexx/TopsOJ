@@ -1,0 +1,35 @@
+{% extends "contest/layout.html" %}
+
+{% block title %}Preview Answers{% endblock %}
+{% block active %}Contests{% endblock %}
+
+{% block main %}
+<h1>Preview Answers</h1>
+<form method="post">
+    {% for pid in problems %}
+        <div class="mb-3">
+            <div id="problem-{{ pid }}" class="mb-2"></div>
+            <input class="form-control" type="text" name="{{ pid }}" value="{{ answers.get(pid, '') }}" placeholder="Answer for {{ pid }}">
+        </div>
+        <hr>
+    {% endfor %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <button class="btn btn-secondary" type="submit" name="save">Save Changes</button>
+    <button class="btn btn-primary" type="submit" name="finalize" value="1">Submit All</button>
+</form>
+{% endblock %}
+
+{% block script %}
+<script>
+    const contestId = "{{ contest_id }}";
+    const problems = {{ problems|tojson }};
+    const isPrivate = {{ 'true' if private else 'false' }};
+    problems.forEach(pid => {
+        fetch(`/api/contest${isPrivate ? 'private' : 'public'}/problem?cid=${contestId}&pid=${pid}`).then(b=>b.text()).then(t=>JSON.parse(t)).then(b=>{
+            if (b["status"] !== "success") { console.log("API fail"); return; }
+            document.getElementById(`problem-${pid}`).innerHTML = b["data"]["description_html"];
+            renderLatex();
+        });
+    });
+</script>
+{% endblock %}

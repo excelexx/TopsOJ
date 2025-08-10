@@ -41,6 +41,9 @@
     <h1 style="display: inline;">{{ title }}</h1>
         <span data-toggle="tooltip" title="This is a(n) {{ style }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ style|upper }}</span>
         {% if private %}<a href="/organization/{{ private_org }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ org_name }}"' data-toggle="tooltip">Private</a>{% endif %}
+        {% if style == 'standard' %}
+            <a class="btn btn-secondary ms-3" href="{{ request.path }}/preview">Preview/Submit Answers</a>
+        {% endif %}
 
         <span class="dropdown" id="contest-dropdown" style="display: inline-flex; margin-left: 15px;">
        	    <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>

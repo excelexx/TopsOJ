@@ -664,17 +664,8 @@ def contest_problem(contest_id, problem_id):
     else:
         time_left = ""
         end_time = ""
-    last_sub = db.execute("SELECT submitted AS ans FROM submissions WHERE user_id=:uid AND contest_id=:cid AND problem_id=:pid ORDER BY date DESC LIMIT 1", uid=uid, cid=contest_id, pid=problem_id) 
-    if request.method == "GET":
-        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms,
-                               data=check[0], ended=ended, username=session['username'], sub_lim=limit,
-                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict,
-                               can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
-                               time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                               private_org=contest_info[0]['private_org'],
-                               org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+    last_sub = db.execute("SELECT submitted AS ans FROM submissions WHERE user_id=:uid AND contest_id=:cid AND problem_id=:pid ORDER BY date DESC LIMIT 1", uid=uid, cid=contest_id, pid=problem_id)
 
-    # Reached via POST
     # Check if user is disqualified and in the contest
     user = db.execute(
         "SELECT * FROM contest_users WHERE user_id=:uid AND contest_id=:cid",
@@ -688,6 +679,34 @@ def contest_problem(contest_id, problem_id):
     if len(user) == 0 and not ended:
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=uid)
+
+    saved_answer = session.get('drafts', {}).get(contest_id, {}).get(problem_id, "")
+    if contest_info[0]['style'] == 'standard' and not check[0]['file_submit']:
+        if request.method == "POST":
+            ans = request.form.get("answer")
+            if not ans or not verify_flag(ans):
+                flash('Invalid answer', 'danger')
+            else:
+                session.setdefault('drafts', {}).setdefault(contest_id, {})[problem_id] = ans
+                saved_answer = ans
+                flash('Answer saved for preview. Use the preview page to submit all answers.', 'success')
+        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms,
+                               data=check[0], ended=ended, username=session['username'], sub_lim=limit,
+                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict,
+                               can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
+                               time_left=time_left, end_time=end_time, last_sub=last_sub, saved_answer=saved_answer,
+                               private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                               private_org=contest_info[0]['private_org'],
+                               org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+
+    if request.method == "GET":
+        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms,
+                               data=check[0], ended=ended, username=session['username'], sub_lim=limit,
+                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict,
+                               can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
+                               time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                               private_org=contest_info[0]['private_org'],
+                               org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
 
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
     MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 10}
@@ -881,6 +900,60 @@ def contest_problem(contest_id, problem_id):
                                show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
                                private_org=contest_info[0]['private_org'],
                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+
+
+@api.route('/<contest_id>/preview', methods=["GET", "POST"])
+@login_required
+def contest_preview(contest_id):
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    if len(contest_info) != 1:
+        return render_template("contest/contest_noexist.html"), 404
+
+    if contest_info[0]['style'] != 'standard':
+        return redirect(f"/contest/{contest_id}")
+
+    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    organizations = set([row["org_id"] for row in org_data])
+    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
+        return redirect("/contests")
+
+    problems = db.execute("SELECT problem_id FROM contest_problems WHERE contest_id=:cid AND draft=0 ORDER BY problem_id ASC", cid=contest_id)
+    problem_ids = [row['problem_id'] for row in problems]
+    answers = session.get('drafts', {}).get(contest_id, {})
+
+    if request.method == "POST":
+        session.setdefault('drafts', {}).setdefault(contest_id, {})
+        for pid in problem_ids:
+            session['drafts'][contest_id][pid] = request.form.get(pid, "").strip()
+        if request.form.get('finalize'):
+            uid = session["user_id"]
+            for pid in problem_ids:
+                ans = session['drafts'][contest_id].get(pid, "")
+                if not ans or not verify_flag(ans):
+                    continue
+                flag_row = db.execute("SELECT flag, point_value FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=pid)[0]
+                correct = (ans == flag_row['flag'])
+                db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, submitted) "
+                            "VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
+                           uid=uid, pid=pid, cid=contest_id, correct=correct, flag=ans)
+                if correct:
+                    check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid AND user_id=:uid AND problem_id=:pid"),
+                                        cid=contest_id, uid=uid, pid=pid)
+                    if len(check1) == 0:
+                        db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) VALUES(:cid, :uid, :pid)"),
+                                   cid=contest_id, uid=uid, pid=pid)
+                        db.execute(("UPDATE contest_users SET lastAC=datetime('now'), points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
+                                   cid=contest_id, points=flag_row['point_value'], uid=uid)
+            db.execute("UPDATE contest_users SET submitted=1 WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=uid)
+            session['drafts'].pop(contest_id, None)
+            flash('All answers submitted.', 'success')
+            return redirect(f"/contest/{contest_id}")
+        else:
+            flash('Answers updated.', 'success')
+            return redirect(f"/contest/{contest_id}/preview")
+
+    return render_template("contest/preview.html", contest_id=contest_id, problems=problem_ids, answers=answers,
+                           private=bool(contest_info[0]['private']), style=contest_info[0]['style'])
 
 @api.route('/<contest_id>/viewsub/<problem_id>')
 @login_required
