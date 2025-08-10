@@ -92,3 +92,18 @@ Then, update INSTANCER_HOST with the http(s) hostname of the instancer server
 """
 INSTANCER_TOKEN = ""
 INSTANCER_HOST = "http://ctfoj.instancer:8080"
+
+# Default settings for user interventions. These can be overridden at runtime
+# to provide a more customized experience for different intervention types.
+INTERVENTION_DEFAULTS = {
+    # Default length of an intervention session (minutes)
+    "duration": 10,
+    # Whether reminder notifications should be shown
+    "reminders": True,
+    # Intensity level can be low/medium/high
+    "intensity": "medium",
+    # Optional notes displayed with the intervention
+    "notes": "",
+    # Theme controls visual styling; sites may customize available themes
+    "theme": "default",
+}
