@@ -1,7 +1,21 @@
 from pathlib import Path
 import pytest
+import os
+import sys
+
+# Ensure application modules can be imported when tests are executed
+# from the ``src/tests`` directory, which is not automatically on the
+# Python module search path.  By prepending the parent directory
+# (``src``) to ``sys.path`` we make modules such as ``application``
+# available during test collection.
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from cs50 import SQL
+
+# Some modules expect a default SQLite database file named ``database.db``
+# to exist at import time. Create an empty placeholder so that importing the
+# application during tests does not raise ``RuntimeError``.
+Path("database.db").touch()
 
 
 Path("logs").mkdir(parents=True, exist_ok=True)

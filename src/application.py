@@ -1360,8 +1360,12 @@ def mockgenerator():
     correct = (correct[0].split(',') if correct[0] else []) if correct else []
     wrong = (wrong[0].split(',') if wrong[0] else []) if wrong else []
     blank = (blank[0].split(',') if blank[0] else []) if blank else []
-    user_answers = user_answers[0].split(',') if user_answers[0] else []
-    pid_list = pid_list[0].split(',') if pid_list[0] else []
+    # When a mock is submitted without any answers the corresponding form
+    # fields are omitted, resulting in an empty list.  Accessing index 0 in
+    # such cases raises ``IndexError`` leading to a 500 error.  Guard against
+    # empty lists before splitting the comma‑separated values.
+    user_answers = user_answers[0].split(',') if user_answers and user_answers[0] else []
+    pid_list = pid_list[0].split(',') if pid_list and pid_list[0] else []
     pid_to_user_answers = {pid_list[i]: user_answers[i] for i in range(len(pid_list))}
 
     for problem in correct:
