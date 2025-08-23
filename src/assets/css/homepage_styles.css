@@ -10673,9 +10673,11 @@ html {
 #learnMore {
   color: white;
   animation: move-y 2s ease-in-out infinite;
-  font-size: 1.75em;
-  display: inline-block;
+  font-size: 1.5rem;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 #learnMore:hover {
