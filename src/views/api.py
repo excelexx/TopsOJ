@@ -288,7 +288,6 @@ def private_problem():
     return json_success(returns)
 
 @api.route("/problemanswer")
-@api_login_required
 def problem_answer():
     if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
