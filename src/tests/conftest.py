@@ -82,4 +82,8 @@ def database():
     db.execute(
         ("CREATE TABLE user_perms ('id' integer PRIMARY KEY NOT NULL, "
          "'user_id' integer NOT NULL, 'perm_id' integer NOT NULL)"))
+    db.execute(
+        ("CREATE TABLE 'api_keys' ('apikey' varchar(64) NOT NULL, "
+         "'apikeycreationdate' datetime NOT NULL, 'id' integer NOT NULL, "
+         "'platform' varchar(32) NOT NULL)"))
     return db
