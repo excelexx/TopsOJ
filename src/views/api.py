@@ -287,6 +287,21 @@ def private_problem():
     }
     return json_success(returns)
 
+@api.route("/problemanswer")
+def problem_answer():
+    key = get_api_key()
+    if not key or not api_admin():
+        return json_fail("Unauthorized", 401)
+    if "id" not in request.args:
+        return json_fail("Must provide problem ID", 400)
+    problem_id = request.args["id"]
+
+    data = db.execute("SELECT flag FROM problems WHERE id=:pid", pid=problem_id)
+    if len(data) == 0:
+        return json_fail("Problem not found", 404)
+
+    return json_success({"answer": data[0]["flag"]})
+
 @api.route("/contestpublic/problem")
 @api_login_required
 def public_contest_problem():
