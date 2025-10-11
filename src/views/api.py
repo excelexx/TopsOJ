@@ -95,7 +95,7 @@ def weekly_leaderboard():
                                 LEFT JOIN (SELECT DISTINCT problem_id, user_id
                                     FROM submissions
                                     WHERE correct = 1
-                                    AND date >= datetime('now', '-20 days')) s ON u.id = s.user_id
+                                    AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
                                 LEFT JOIN problems p ON s.problem_id = p.id
                                 WHERE u.banned = 0 
                                 GROUP BY u.username
