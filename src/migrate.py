@@ -38,6 +38,11 @@ db.execute("""
 
 #not important: should delete columns api and api_creation_date from users
 
+db.execute("""
+    UPDATE contests
+    SET style = 'full_solution'
+    WHERE style = 'euclid'""")
+
 db.execute("COMMIT")
 
 print('Migration completed.')
