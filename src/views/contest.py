@@ -65,6 +65,11 @@ def contest(contest_id):
     title = contest_info[0]["name"]
     scoreboard_key = contest_info[0]["scoreboard_key"]
     style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
+    if style == 'euclid':
+        style = 'full_solution'
+    if style == 'euclid':
+        style = 'full_solution'
+        contest_info[0]['style'] = 'full_solution'
     
     solved_info = db.execute(
         "SELECT problem_id FROM contest_solved WHERE contest_id=:cid AND user_id=:uid",
@@ -357,8 +362,18 @@ def gradepage(contest_id, problem_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
-    if contest_info[0]['style']!='euclid':
-        flash("You can only grade a Euclid style contest","danger")
+    style = contest_info[0]['style']
+    if style == 'euclid':
+        style = 'full_solution'
+        contest_info[0]['style'] = 'full_solution'
+    if style == 'euclid':
+        style = 'full_solution'
+        contest_info[0]['style'] = 'full_solution'
+    if style == 'euclid':
+        style = 'full_solution'
+        contest_info[0]['style'] = 'full_solution'
+    if style != 'full_solution':
+        flash("You can only grade a Full Solution style contest","danger")
         return redirect("/contests")
 
     #ensure problem exists
@@ -394,8 +409,12 @@ def grading(contest_id, problem_id, user_id):
     if not window_ended:
         flash("You can only grade this user if their window has ended.","danger")
         return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
-    if contest_info[0]['style'] != 'euclid':
-        flash("You can only grade a Euclid style contest","danger")
+    style = contest_info[0]['style']
+    if style == 'euclid':
+        style = 'full_solution'
+        contest_info[0]['style'] = 'full_solution'
+    if style != 'full_solution':
+        flash("You can only grade a Full Solution style contest","danger")
         return redirect("/contests")
 
     #ensure problem exists
@@ -513,6 +532,8 @@ def contest_problem(contest_id, problem_id):
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
     organizations = set([row["org_id"] for row in org_data])
+    if contest_info[0]["style"] == 'euclid':
+        contest_info[0]["style"] = 'full_solution'
     if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/contests")
     
@@ -521,6 +542,9 @@ def contest_problem(contest_id, problem_id):
 
     # check if problem is viewable if it is a guts contest
     style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
+    if style == 'euclid':
+        style = 'full_solution'
+        contest_info[0]['style'] = 'full_solution'
     if style == 'guts':
         raw = db.execute(("SELECT DISTINCT required_id FROM contest_lock "
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
@@ -564,57 +588,52 @@ def contest_problem(contest_id, problem_id):
         limit = db.execute("SELECT default_submission_limit AS sub_lim FROM contests WHERE id=:cid", cid=contest_id)[0]["sub_lim"]
 
     total_problems = db.execute("SELECT COUNT(problem_id) AS cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]["cnt"]
-    nxt, prev = "", ""
-    nxt_set, prev_set = "", ""
+    nxt_id = prev_id = nxt_set_id = prev_set_id = None
     can_next, can_prev = False, False
     can_next_set, can_prev_set = False, False
-    if style not in ['guts', 'euclid']:
+    if style not in ['guts', 'full_solution']:
         if problem_id == "basic":
             can_next = True
-            nxt = "p01"
+            nxt_id = "p01"
         else:
             problem_number = int(problem_id[1:])
             can_next = problem_number < total_problems
             can_prev = problem_number > 1
             if can_next:
-                nxt = "p"+str(problem_number+1).zfill(2)
+                nxt_id = "p" + str(problem_number + 1).zfill(2)
             if can_prev:
-                prev = "p"+str(problem_number-1).zfill(2)
-    elif style == "euclid":
-        pid = problem_id
-        can_next = (pid != "p10c")
-        can_prev = (pid != "p01a")
-        part = pid[-1]
-        problem_number = int(pid[1:-1])
-        if problem_number in [1, 2, 3, 9, 10]:
-            if part == 'a':
-                nxt = f"p{str(problem_number).zfill(2)}b"
-                if problem_number != 1 and problem_number != 9:
-                    prev = f"p{str(problem_number - 1).zfill(2)}c"
-                elif problem_number == 9:
-                    prev = "p08b"
-            elif part == 'b':
-                nxt = f"p{str(problem_number).zfill(2)}c"
-                prev = f"p{str(problem_number).zfill(2)}a"
-            else:
-                nxt = f"p{str(problem_number + 1).zfill(2)}a"
-                prev = f"p{str(problem_number).zfill(2)}b"
-        else:
-            if part == 'a':
-                nxt = f"p{str(problem_number).zfill(2)}b"
-                if problem_number != 4:
-                    prev = f"p{str(problem_number - 1).zfill(2)}b"
-                else:
-                    prev = "p03c"
-            else:
-                nxt = f"p{str(problem_number + 1).zfill(2)}a"
-                prev = f"p{str(problem_number).zfill(2)}a"
+                prev_id = "p" + str(problem_number - 1).zfill(2)
+    elif style == "full_solution":
+        problem_rows = db.execute(
+            "SELECT problem_id FROM contest_problems WHERE contest_id=:cid",
+            cid=contest_id,
+        )
+
+        def sort_key(raw_id):
+            pid = raw_id if isinstance(raw_id, str) else str(raw_id)
+            try:
+                return (0, int(pid))
+            except (TypeError, ValueError):
+                return (1, pid)
+
+        problem_ids = sorted(
+            (str(row["problem_id"]) for row in problem_rows if row["problem_id"] is not None),
+            key=sort_key,
+        )
+        if problem_id in problem_ids:
+            current_index = problem_ids.index(problem_id)
+            if current_index < len(problem_ids) - 1:
+                can_next = True
+                nxt_id = problem_ids[current_index + 1]
+            if current_index > 0:
+                can_prev = True
+                prev_id = problem_ids[current_index - 1]
     else:
         if problem_id == "basic":
             can_next_set = True
             can_next = False
             can_prev = False
-            nxt_set = "s1p1"
+            nxt_set_id = "s1p1"
         elif problem_id != "set_bonus":
             problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1' AND contest_id=:cid", cid=contest_id)[0]['cnt']
             categories = db.execute("SELECT category FROM contest_problems WHERE category LIKE 'Set%'")
@@ -622,16 +641,24 @@ def contest_problem(contest_id, problem_id):
             set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
             if set_number < total_sets:
                 can_next_set = True
-                nxt_set = f"s{set_number + 1}p1"
+                nxt_set_id = f"s{set_number + 1}p1"
             if set_number > 1:
                 can_prev_set = True
-                prev_set = f"s{set_number - 1}p3"
+                prev_set_id = f"s{set_number - 1}p3"
             if problem_number < problems_per_set:
                 can_next = True
-                nxt = f"s{set_number}p{problem_number + 1}"
+                nxt_id = f"s{set_number}p{problem_number + 1}"
             if problem_number > 1:
                 can_prev = True
-                prev = f"s{set_number}p{problem_number - 1}"
+                prev_id = f"s{set_number}p{problem_number - 1}"
+
+    def build_problem_url(pid):
+        return f"/contest/{contest_id}/problem/{pid}" if pid else ""
+
+    nxt = build_problem_url(nxt_id)
+    prev = build_problem_url(prev_id)
+    nxt_set = build_problem_url(nxt_set_id)
+    prev_set = build_problem_url(prev_set_id)
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     started = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
     if not ended and started:
@@ -1064,6 +1091,8 @@ def edit_contest_problem(contest_id, problem_id):
         return render_template("contest/contest_problem_noexist.html"), 404
 
     style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
+    if style == 'euclid':
+        style = 'full_solution'
     names = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
     ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
@@ -1383,6 +1412,9 @@ def contest_add_problem(contest_id):
         return redirect('/contest/' + contest_id)
     
     style = contest_info[0]['style']
+    if style == 'euclid':
+        style = 'full_solution'
+        contest_info[0]['style'] = 'full_solution'
     names = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
     ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
@@ -1404,7 +1436,7 @@ def contest_add_problem(contest_id):
     flag_hint = request.form.get("flag_hint")
     submission_limit = str(request.form.get("submission_limit"))
     filesubmission = False
-    if (style == "euclid"):
+    if style == "full_solution":
         filesubmission = request.form.get("filesubmission")
         print(filesubmission)
         if filesubmission==None:
