@@ -5,138 +5,402 @@
 
 {% block main %}
 <style>
-    .card {
-        background-color: white!important;
-        transition: transform 0.3s ease;
+    .gym-page {
+        position: relative;
+        z-index: 1;
     }
 
-    .card:hover {
-        background: linear-gradient(to right, white, lightyellow, white);!important;
-        transform: scale(1.03);
+    .gym-hero {
+        background: radial-gradient(circle at top left, rgba(255, 248, 220, 0.75), rgba(116, 31, 34, 0.12)),
+                    linear-gradient(135deg, #741F22, #B87A1F);
+        border: 0;
+        border-radius: 1.5rem;
+        color: #fff;
+        overflow: hidden;
+        position: relative;
     }
 
-    .dark .card:hover {
-        background: linear-gradient(to right, #2f2f2f, #5F5E37, #2f2f2f);!important;
+    .gym-hero::after {
+        content: "";
+        position: absolute;
+        top: -40%;
+        right: -20%;
+        width: 60%;
+        height: 160%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+        transform: rotate(12deg);
+    }
+
+    .gym-hero .card-body {
+        position: relative;
+        z-index: 2;
+    }
+
+    .gym-cta .btn {
+        border-radius: 999px;
+        padding: 0.9rem 1.8rem;
+        font-weight: 600;
+        box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gym-cta .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 1.2rem 2.5rem rgba(0, 0, 0, 0.25);
+    }
+
+    .gym-stats {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .gym-stat {
+        background: rgba(255, 255, 255, 0.13);
+        border-radius: 1.2rem;
+        padding: 1rem 1.2rem;
+        backdrop-filter: blur(12px);
+    }
+
+    .gym-stat-value {
+        font-size: 2.25rem;
+        font-weight: 700;
+        display: block;
+        line-height: 1;
+    }
+
+    .gym-grid .gym-card {
+        border-radius: 1.25rem;
+        border: 0;
+        box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.08);
+        height: 100%;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .gym-grid .gym-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(116, 31, 34, 0.05));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    .gym-grid .gym-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 1.8rem 3.5rem rgba(0, 0, 0, 0.12);
+    }
+
+    .gym-grid .gym-card:hover::after {
+        opacity: 1;
+    }
+
+    .gym-card-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        margin-right: 1rem;
+    }
+
+    .gym-chip-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .gym-chip {
+        border-radius: 999px;
+        padding: 0.45rem 0.9rem;
+        font-weight: 500;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gym-chip:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.15);
+    }
+
+    .gym-accordion .accordion-item {
+        border: 0;
+        border-radius: 1rem !important;
+        overflow: hidden;
+        background: rgba(116, 31, 34, 0.05);
+    }
+
+    .gym-accordion .accordion-button {
+        font-weight: 600;
+        background: transparent;
+        box-shadow: none;
+        padding: 0.9rem 1.1rem;
+    }
+
+    .gym-accordion .accordion-button:not(.collapsed) {
+        color: #741F22;
+        background: rgba(116, 31, 34, 0.08);
+    }
+
+    .gym-accordion .accordion-body {
+        padding-top: 0.5rem;
+        padding-bottom: 1rem;
+    }
+
+    .gym-card-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .gym-card-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .gym-card-list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .gym-card-list .badge {
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .dark .gym-hero {
+        background: radial-gradient(circle at top left, rgba(116, 31, 34, 0.9), rgba(10, 10, 10, 0.9));
+    }
+
+    .dark .gym-accordion .accordion-item {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .dark .gym-grid .gym-card::after {
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(255, 255, 255, 0.04));
+    }
+
+    @media (max-width: 992px) {
+        .gym-stat-value {
+            font-size: 1.85rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .gym-hero {
+            border-radius: 1.2rem;
+        }
+
+        .gym-cta {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .gym-cta .btn {
+            width: 100%;
+        }
     }
 </style>
 
-<h1>Math Gym</h1>
-{% if is_ongoing_contest %}
-<div class="alert alert-info alert-dismissible fade show" role="alert">
-        <span>There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.</span><br>
-        <span>This gym is for practice and is <b>unrelated to the contest</b>.</span>
-        <button type="button"
-                class="btn-close"
-                data-bs-dismiss="alert"
-                aria-label="Close"></button>
-</div>
-{% endif %}
-<div class="row">
-    <div class="col-sm-6" style="margin-bottom: 30px; margin-top: 20px;">
-        <div class="card gym-card-practice">
-            <div class="card-body">
-                <h4 class="card-title"><b>Practice Problems</b></h5>
-                <p class="card-text">Explore thousands of practice problems in all the big contests.</p>
-                <a class="badge bg-info rounded-pill growable fs-6 mb-4 p-2" href="/problems"><b>All Problems</b></a>
-                <a class="badge bg-primary rounded-pill growable fs-6 mb-4 p-2 mx-2" href="/rankings" role="button"><b>Global Rankings</b></a><br>
-                <details><summary class="mb-2 fs-4" style="color: #741f22;" href="#maa_cat" aria-expanded="false" aria-controls="maa_cat" data-bs-toggle="collapse" role="button"><u><b>MAA Categories</b></u></summary></details>
-                <div class="collapse mb-2" id="maa_cat">
-                    <div class="mb-2">
-                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 8: </span>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="problems?category=AMC%208" role="button">AMC 8</a>
-                    </div>
-                    <div class="mb-2">
-                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 10: </span>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/problems?category=AMC%2010A" role="button" style="margin-right: 10px;">AMC 10A</a>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px" href="/problems?category=AMC%2010B" role="button">AMC 10B</a>
-                    </div>
-                    <div class="mb-2">
-                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AMC 12: </span>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/problems?category=AMC%2012A" role="button" style="margin-right: 10px;">AMC 12A</a>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/problems?category=AMC%2012B" role="button">AMC 12B</a>
-                    </div>
-                    <div id="aime-grouping">
-                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">AIME: </span>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px; margin-right: 10px;" href="/problems?category=AIME%20I" role="button" style="margin-right: 10px;">AIME I</a>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/problems?category=AIME%20II" role="button">AIME II</a>
+<div class="gym-page">
+    <header class="card gym-hero shadow-lg mb-5">
+        <div class="card-body p-4 p-lg-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <p class="text-uppercase fw-semibold mb-2 text-white-50">Welcome to</p>
+                    <h1 class="display-5 fw-bold">Math Gym</h1>
+                    <p class="lead mb-4">Sharpen your contest skills, discover fresh challenges, and track your growth all in one vibrant training arena.</p>
+                    <div class="gym-cta d-flex flex-wrap gap-3">
+                        <a class="btn btn-light text-primary" href="/problems"><span class="me-2">📚</span>Browse Problems</a>
+                        <a class="btn btn-outline-light" href="/mathgym/mockgenerator"><span class="me-2">⏱️</span>Build a Mock</a>
+                        <a class="btn btn-outline-light" href="/mathgym/potdrankings"><span class="me-2">🏆</span>POTD Rankings</a>
                     </div>
                 </div>
-                <details><summary class="mb-2 fs-4" style="color: #741f22;" href="#cemc_cat" aria-expanded="false" aria-controls="cemc_cat" data-bs-toggle="collapse" role="button"><u><b>CEMC Categories</b></u></summary></details>
-                <div class="collapse mb-2" id="cemc_cat">
-                    <div class="mb-2">
-                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">Pascal: </span>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="problems?category=Pascal" role="button">Pascal</a>
-                    </div>
-                    <div class="mb-2">
-                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">Cayley: </span>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px" href="/problems?category=Cayley" role="button">Cayley</a>
-                    </div>
-                    <div class="mb-2">
-                        <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">Fermat: </span>
-                        <a class="badge bg-secondary rounded-pill growable" style="padding: 6px;" href="/problems?category=Fermat" role="button">Fermat</a>
+                <div class="col-lg-5">
+                    <div class="gym-stats">
+                        <div class="gym-stat">
+                            <span class="gym-stat-value">{{ potd_count }}</span>
+                            <span class="fw-semibold">Problems of the Day available</span>
+                        </div>
+                        <div class="gym-stat">
+                            <span class="gym-stat-value">#{{ most_recent_potd }}</span>
+                            <span class="fw-semibold">Latest featured challenge</span>
+                        </div>
+                        <div class="gym-stat">
+                            <span class="gym-stat-value">∞</span>
+                            <span class="fw-semibold">Opportunities to level up</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    </header>
+
+    {% if is_ongoing_contest %}
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <span>There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.</span><br>
+            <span>This gym is for practice and is <b>unrelated to the contest</b>.</span>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
     </div>
-    <div class="col-sm-6" style="margin-bottom: 30px; margin-top: 20px;">
-        <div class="card gym-card-potd">
-            <div class="card-body">
-                <h4 class="card-title"><b>Problem of the Day</b></h5>
-                <p class="card-text">Solve daily problems and build up your streak!</p>
-                <a class="badge bg-info rounded-pill growable" href="/problems?category=Problem%20of%20the%20Day" role="button" style="margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>All POTD's</b></a>
-                <a class="badge bg-info rounded-pill growable" href="/problem/{{ most_recent_potd }}" role="button" style="margin-bottom: 10px; padding: 8px;"><b>Most Recent POTD</b></a> <br>
-                <a class="badge bg-primary rounded-pill growable" href="/mathgym/potdrankings" role="button" style="margin-bottom: 10px; padding: 8px; font-size: 15px;"><b>POTD Rankings</b></a>
-                <p class="card-text">Join our <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a> for early access to POTD's! POTD's were split into normal and challenge mode after POTD #21.</p>
-                <p class="card-text">There are currently <b style="color: #741F22">{{ potd_count }}</b> POTD's on TopsOJ.</p>
+    {% endif %}
+
+    <div class="row gym-grid g-4">
+        <div class="col-lg-6">
+            <div class="card gym-card">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="gym-card-icon bg-primary-subtle text-primary">🎯</span>
+                        <h2 class="h4 mb-0 fw-bold">Practice Problems</h2>
+                    </div>
+                    <p class="text-muted">Explore thousands of curated problems from major contests and filter by your favourite difficulty or category.</p>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <a class="btn btn-sm btn-outline-primary rounded-pill px-3" href="/problems"><b>All Problems</b></a>
+                        <a class="btn btn-sm btn-outline-secondary rounded-pill px-3" href="/rankings"><b>Global Rankings</b></a>
+                    </div>
+                    <div class="gym-accordion accordion" id="practiceCategories">
+                        <div class="accordion-item mb-3">
+                            <h2 class="accordion-header" id="headingMAA">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#maaCategories" aria-expanded="false" aria-controls="maaCategories">
+                                    MAA Categories
+                                </button>
+                            </h2>
+                            <div id="maaCategories" class="accordion-collapse collapse" aria-labelledby="headingMAA" data-bs-parent="#practiceCategories">
+                                <div class="accordion-body">
+                                    <div class="gym-chip-group">
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=AMC%208" role="button">AMC 8</a>
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=AMC%2010A" role="button">AMC 10A</a>
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=AMC%2010B" role="button">AMC 10B</a>
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=AMC%2012A" role="button">AMC 12A</a>
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=AMC%2012B" role="button">AMC 12B</a>
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=AIME%20I" role="button">AIME I</a>
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=AIME%20II" role="button">AIME II</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingCEMC">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cemcCategories" aria-expanded="false" aria-controls="cemcCategories">
+                                    CEMC Categories
+                                </button>
+                            </h2>
+                            <div id="cemcCategories" class="accordion-collapse collapse" aria-labelledby="headingCEMC" data-bs-parent="#practiceCategories">
+                                <div class="accordion-body">
+                                    <div class="gym-chip-group">
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=Pascal" role="button">Pascal</a>
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=Cayley" role="button">Cayley</a>
+                                        <a class="btn btn-outline-secondary gym-chip" href="/problems?category=Fermat" role="button">Fermat</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card gym-card-mentalmath">
-            <div class="card-body">
-                <h4 class="card-title"><b>Math Games</b></h5>
-                <p class="card-text">Math games for practice and fun!</p>
-                <a class="badge bg-primary rounded-pill growable fs-5 mb-2 p=2" href="/mathgym/mentalmath" role="button" style="margin-right: 10px; margin-bottom: 10px;" title="Train your brain with customized mental math drills!" data-toggle="tooltip"><b>Mental Math</b></a><br>
-                <a class="badge bg-primary rounded-pill growable fs-5 mb-2 p=2" href="/mathgym/triangulate" role="button" style="margin-right: 10px; margin-bottom: 10px;" title="A game involving speed, accuracy, and triangulating triangle centers!" data-toggle="tooltip"><b>Triangulate</b></a><br>
-                <a class="badge bg-primary rounded-pill growable fs-5 mb-2 p=2" href="/mathgym/beperfect" role="button" style=" margin-bottom: 10px;" title="Practice fast perfect square memorization!" data-toggle="tooltip"><b>Be Perfect</b></a><br>
-                <hr>
-                <a class="badge bg-primary rounded-pill growable fs-5 mb-2 p=2" href="/mathgym/triangulate/leaderboard" role="button" style="margin-right: 10px; margin-bottom: 10px;" title="Ranking based on your triangulate score" data-toggle="tooltip"><b>Triangulate Ranking</b></a><br>
-                <a class="badge bg-primary rounded-pill growable fs-5 mb-2 p=2" href="/mathgym/mentalmathrankings" role="button" style="margin-right: 10px; margin-bottom: 10px;" title="Ranking based on your mental math speed" data-toggle="tooltip"><b>Mental Math Ranking</b></a><br>
+        <div class="col-lg-6">
+            <div class="card gym-card">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="gym-card-icon bg-danger-subtle text-danger">📆</span>
+                        <h2 class="h4 mb-0 fw-bold">Problem of the Day</h2>
+                    </div>
+                    <p class="text-muted">Build momentum with daily challenges, keep your streak alive, and compare your progress with friends.</p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <a class="btn btn-sm btn-outline-primary rounded-pill px-3" href="/problems?category=Problem%20of%20the%20Day"><b>All POTDs</b></a>
+                        <a class="btn btn-sm btn-outline-primary rounded-pill px-3" href="/problem/{{ most_recent_potd }}"><b>Most Recent POTD</b></a>
+                        <a class="btn btn-sm btn-outline-secondary rounded-pill px-3" href="https://discord.gg/zUdmCWPT3f"><b>Join Discord</b></a>
+                    </div>
+                    <p class="text-muted">POTDs were split into normal and challenge modes after POTD #21. Early access is available in our Discord community.</p>
+                    <p class="fw-semibold mb-0">There are currently <span class="text-primary">{{ potd_count }}</span> POTDs on TopsOJ.</p>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card gym-card-resources">
-            <div class="card-body">
-                <h4 class="card-title"><b>Resources</b></h5>
-                <p class="card-text">Detailed resources for all aspects of math!</p>
-                <a class="badge bg-primary rounded-pill growable" href="/mathgym/resources" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>Go to Resources</b></a>
+        <div class="col-lg-6">
+            <div class="card gym-card">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="gym-card-icon bg-success-subtle text-success">🎮</span>
+                        <h2 class="h4 mb-0 fw-bold">Math Games</h2>
+                    </div>
+                    <p class="text-muted">Level up your instincts with interactive games focused on speed, precision, and mental agility.</p>
+                    <ul class="gym-card-list mb-4">
+                        <li>
+                            <span class="badge bg-success-subtle text-success">Mental Math</span>
+                            <span>Train your brain with custom drills.</span>
+                        </li>
+                        <li>
+                            <span class="badge bg-success-subtle text-success">Triangulate</span>
+                            <span>Race to locate triangle centers.</span>
+                        </li>
+                        <li>
+                            <span class="badge bg-success-subtle text-success">Be Perfect</span>
+                            <span>Master perfect squares lightning fast.</span>
+                        </li>
+                    </ul>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <a class="btn btn-sm btn-outline-success rounded-pill px-3" href="/mathgym/mentalmath" title="Train your brain with customized mental math drills!">Mental Math</a>
+                        <a class="btn btn-sm btn-outline-success rounded-pill px-3" href="/mathgym/triangulate" title="A game involving speed, accuracy, and triangulating triangle centers!">Triangulate</a>
+                        <a class="btn btn-sm btn-outline-success rounded-pill px-3" href="/mathgym/beperfect" title="Practice fast perfect square memorization!">Be Perfect</a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-sm btn-outline-secondary rounded-pill px-3" href="/mathgym/triangulate/leaderboard" title="Ranking based on your triangulate score">Triangulate Rankings</a>
+                        <a class="btn btn-sm btn-outline-secondary rounded-pill px-3" href="/mathgym/mentalmathrankings" title="Ranking based on your mental math speed">Mental Math Rankings</a>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card gym-card-mock">
-            <div class="card-body">
-                <h4 class="card-title"><b>Mock Generator</b></h5>
-                    <p class="card-text">Generate a timed, unique, and high quality mock in a few clicks!</p>
-                    <a class="badge bg-primary rounded-pill growable" href="/mathgym/mockgenerator" role="button" style="font-size: 15px; margin-bottom: 10px; padding: 8px; margin-right: 10px;"><b>Mock Generator</b></a><br>
-                    <span style="font-size: 17px; font-weight: bold; margin-right: 10px;">Supported mocks: </span>
-                    <span class="badge bg-secondary" style="font-size: 15px; padding: 7px; margin-right: 3px; margin-top: 5px;">AMC 8</span>
-                    <span class="badge bg-secondary" style="font-size: 15px; padding: 7px; margin-right: 3px; margin-top: 5px;">AMC 10</span>
-                    <span class="badge bg-secondary" style="font-size: 15px; padding: 7px; margin-right: 3px; margin-top: 5px;">AMC 12</span>
-                    <span class="badge bg-secondary" style="font-size: 15px; padding: 7px; margin-right: 3px; margin-top: 5px;">AIME</span>
-                    <span class="badge bg-secondary" style="font-size: 15px; padding: 7px; margin-right: 3px; margin-top: 5px;">Pascal</span>
-                    <span class="badge bg-secondary" style="font-size: 15px; padding: 7px; margin-right: 3px; margin-top: 5px;">Cayley</span>
-                    <span class="badge bg-secondary" style="font-size: 15px; padding: 7px; margin-right: 3px; margin-top: 5px;">Fermat</span>
+        <div class="col-lg-6">
+            <div class="card gym-card">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="gym-card-icon bg-warning-subtle text-warning">📚</span>
+                        <h2 class="h4 mb-0 fw-bold">Resources Library</h2>
+                    </div>
+                    <p class="text-muted">Dive into curated notes, walkthroughs, and strategies for every major contest topic.</p>
+                    <a class="btn btn-sm btn-outline-warning rounded-pill px-3" href="/mathgym/resources"><b>Go to Resources</b></a>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="col-sm-6" style="margin-bottom: 30px;">
-        <div class="card gym-card-zen">
-            <div class="card-body">
-                <h4 class="card-title"><b>Zen</b></h5>
-                <p class="card-text">Coming Soon!</p>
+        <div class="col-lg-6">
+            <div class="card gym-card">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="gym-card-icon bg-info-subtle text-info">🧠</span>
+                        <h2 class="h4 mb-0 fw-bold">Mock Generator</h2>
+                    </div>
+                    <p class="text-muted">Create a timed, unique mock contest in just a few clicks and simulate a real competition experience.</p>
+                    <a class="btn btn-sm btn-outline-info rounded-pill px-3 mb-3" href="/mathgym/mockgenerator"><b>Launch Mock Generator</b></a>
+                    <p class="fw-semibold mb-2">Supported mock contests:</p>
+                    <div class="gym-chip-group">
+                        <span class="badge text-bg-light border">AMC 8</span>
+                        <span class="badge text-bg-light border">AMC 10</span>
+                        <span class="badge text-bg-light border">AMC 12</span>
+                        <span class="badge text-bg-light border">AIME</span>
+                        <span class="badge text-bg-light border">Pascal</span>
+                        <span class="badge text-bg-light border">Cayley</span>
+                        <span class="badge text-bg-light border">Fermat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card gym-card">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="gym-card-icon bg-secondary-subtle text-secondary">🧘</span>
+                        <h2 class="h4 mb-0 fw-bold">Zen Mode</h2>
+                    </div>
+                    <p class="text-muted">A calming practice experience is on the horizon. Stay tuned for mindful problem solving sessions.</p>
+                    <span class="badge rounded-pill text-bg-secondary">Coming soon</span>
+                </div>
             </div>
         </div>
     </div>
