@@ -38,7 +38,142 @@
 
     .dark label {
         color: black!important;
-    
+
+    }
+
+    .mock-hero {
+        background: linear-gradient(135deg, #f8fbff 0%, #e8f4ff 100%);
+        border-radius: 18px;
+    }
+
+    .mock-hero__title {
+        font-weight: 700;
+        font-size: 2rem;
+    }
+
+    .mock-hero__subtitle {
+        font-size: 1.1rem;
+        color: #325480;
+        margin-bottom: 1rem;
+    }
+
+    .mock-hero__highlights {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.25rem 0;
+        display: grid;
+        gap: 0.6rem;
+    }
+
+    .mock-hero__highlights li::before {
+        content: "✔";
+        color: #1976d2;
+        margin-right: 0.45rem;
+    }
+
+    .mock-hero__alert {
+        margin-bottom: 0;
+        border: none;
+        background-color: rgba(255, 193, 7, 0.16);
+        color: #7a5400;
+    }
+
+    .mock-steps {
+        margin-top: 2rem;
+    }
+
+    .mock-step {
+        border: none;
+        border-radius: 16px;
+    }
+
+    .mock-step__counter {
+        font-weight: 600;
+        color: #1976d2!important;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.75rem;
+    }
+
+    .mock-step__title {
+        font-weight: 600;
+        margin-top: 0.5rem;
+    }
+
+    .mock-step__description {
+        color: #5f6a7a;
+        margin-bottom: 0;
+    }
+
+    .mock-panel {
+        border: none;
+        border-radius: 16px;
+        height: 100%;
+    }
+
+    .mock-panel__title {
+        font-weight: 600;
+    }
+
+    .mock-panel__hint {
+        color: #6c7a89;
+        margin-bottom: 1.25rem;
+    }
+
+    .mock-panel__label {
+        display: block;
+        margin-bottom: 0.35rem;
+    }
+
+    .mock-form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .mock-selection {
+        margin-top: 2rem;
+    }
+
+    #submit-mock-btn button {
+        width: 100%;
+        margin-top: 10px;
+        padding: 0.75rem 1rem;
+        font-weight: 600;
+    }
+
+    .dark .mock-hero {
+        background: linear-gradient(135deg, #1f2a3a 0%, #15202b 100%);
+        color: #e5f0ff;
+    }
+
+    .dark .mock-hero__subtitle {
+        color: #c9d8ef;
+    }
+
+    .dark .mock-hero__alert {
+        background-color: rgba(255, 193, 7, 0.2);
+        color: #ffe08a;
+    }
+
+    .dark .mock-step {
+        background: #1f1f1f;
+        color: #f0f3ff;
+    }
+
+    .dark .mock-step__counter {
+        color: #7bb4ff!important;
+    }
+
+    .dark .mock-step__description {
+        color: #c5c5c5;
+    }
+
+    .dark .mock-panel {
+        background: #1f1f1f;
+        color: #f0f3ff;
+    }
+
+    .dark .mock-panel__hint {
+        color: #c5c5c5;
     }
 </style>
 
@@ -48,38 +183,103 @@
 </h4>
 
 {% if not generate %}
-<p>Welcome to the Mock Generator! Each generated mock is guaranteed to be unique. If there are any issues with the mock please tell us in our discord server.<br><b>Note that the timer automatically starts upon generation</b>.</p><br>
-<span><b>Select a contest to mock:</b></span><br>
-<div id="contest-container">
-    <form id="contest-form" action="" method="GET">
-        <select class="form-select answer-choice" aria-label="Contest" id="contest-type" name="contest-type" style="border: 1px solid gray; margin-bottom: 2px;">
-            <option value="" selected>------</option>
-            <option value="amc8">AMC 8</option>
-            <option value="amc10">AMC 10</option>
-            <option value="amc12">AMC 12</option>
-            <option value="aime">AIME</option>
-            <option value="pascal">Pascal</option>
-            <option value="cayley">Cayley</option>
-            <option value="fermat">Fermat</option>
-        </select>
-    </form><br>
+<div class="mock-hero card shadow-sm border-0 overflow-hidden">
+    <div class="card-body">
+        <h2 class="mock-hero__title">Build the perfect practice mock</h2>
+        <p class="mock-hero__subtitle">Follow the guided steps below to tailor a contest that matches your goals. Every mock you
+            generate is one-of-a-kind and instantly ready to take.</p>
+        <ul class="mock-hero__highlights">
+            <li>Choose from AMC, AIME, and CEMC contest libraries.</li>
+            <li>Mix unique or past-year problems based on your preference.</li>
+            <li>Save your configuration for future training sessions.</li>
+        </ul>
+        <div class="alert alert-warning mock-hero__alert" role="alert">
+            <strong>Heads up!</strong> The contest timer starts as soon as you generate your mock.
+        </div>
+    </div>
 </div>
-<div id="mock-container" class="hidden">
-    <span><b>Select a mock type:</b></span><br>
-    <form id="mock-type-form" action="" method="GET">
-    </form>
+
+<div class="mock-steps row row-cols-1 row-cols-lg-3 g-3 g-lg-4">
+    <div class="col">
+        <div class="mock-step card shadow-sm h-100">
+            <div class="card-body">
+                <span class="mock-step__counter">Step 1</span>
+                <h3 class="mock-step__title">Pick your contest</h3>
+                <p class="mock-step__description">Start by selecting the competition you’d like to practice.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="mock-step card shadow-sm h-100">
+            <div class="card-body">
+                <span class="mock-step__counter">Step 2</span>
+                <h3 class="mock-step__title">Choose the format</h3>
+                <p class="mock-step__description">Decide between a unique generated mock or a past year.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="mock-step card shadow-sm h-100">
+            <div class="card-body">
+                <span class="mock-step__counter">Step 3</span>
+                <h3 class="mock-step__title">Fine-tune details</h3>
+                <p class="mock-step__description">Lock in the year or version, then generate when you’re ready.</p>
+            </div>
+        </div>
+    </div>
 </div>
-<div id="year-container" class="hidden">
-    <span><b>Select a year:</b></span><br>
-    <form id="year-type-form" action="" method="GET">
-    </form>
+
+<div class="mock-selection mt-4">
+    <div class="row g-4">
+        <div class="col-12 col-lg-6">
+            <div class="mock-panel card shadow-sm">
+                <div class="card-body">
+                    <h4 class="mock-panel__title">Select a contest to mock</h4>
+                    <p class="mock-panel__hint">We’ll tailor the remaining options to the contest you pick.</p>
+                    <div id="contest-container" class="mock-form-group">
+                        <form id="contest-form" action="" method="GET">
+                            <select class="form-select answer-choice" aria-label="Contest" id="contest-type" name="contest-type"
+                                style="border: 1px solid gray; margin-bottom: 2px;">
+                                <option value="" selected>------</option>
+                                <option value="amc8">AMC 8</option>
+                                <option value="amc10">AMC 10</option>
+                                <option value="amc12">AMC 12</option>
+                                <option value="aime">AIME</option>
+                                <option value="pascal">Pascal</option>
+                                <option value="cayley">Cayley</option>
+                                <option value="fermat">Fermat</option>
+                            </select>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="mock-panel card shadow-sm h-100">
+                <div class="card-body">
+                    <h4 class="mock-panel__title">Configure your mock</h4>
+                    <p class="mock-panel__hint">These options will unlock after selecting a contest.</p>
+                    <div id="mock-container" class="hidden mock-form-group">
+                        <label class="mock-panel__label" for="mock-type"><b>Select a mock type</b></label>
+                        <form id="mock-type-form" action="" method="GET">
+                        </form>
+                    </div>
+                    <div id="year-container" class="hidden mock-form-group">
+                        <label class="mock-panel__label" for="year-type"><b>Select a year</b></label>
+                        <form id="year-type-form" action="" method="GET">
+                        </form>
+                    </div>
+                    <div id="type-container" class="hidden mock-form-group">
+                        <label class="mock-panel__label" for="type-form"><b>Select a contest type</b></label>
+                        <form id="type-form-exterior" action="" method="GET">
+                        </form>
+                    </div>
+                    <div id="submit-mock-btn" class="hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<div id="type-container" class="hidden">
-    <span><b>Select a contest type:</b></span><br>
-    <form id="type-form-exterior" action="" method="GET">
-    </form>
-</div>
-<div id="submit-mock-btn" class="hidden"></div>
 <script>
     document.querySelector('#contest-form').addEventListener("change", function () {
         var contest_type = document.querySelector('#contest-type').value;
