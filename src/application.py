@@ -11,6 +11,7 @@ import random
 import math
 import pytz
 import quicksort
+from urllib.parse import urlencode
 
 UTC = timezone.utc
 
@@ -804,6 +805,85 @@ def contests():
         contests_base_query +
         "WHERE start > datetime('now') ORDER BY start ASC")
 
+    contest_rows = past_all + current_all + future_all
+
+    def table_exists(name):
+        return bool(db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name=:name", name=name))
+
+    contest_tags_map = {}
+    available_tags = []
+    if table_exists('contest_tags') and table_exists('tags') and contest_rows:
+        tag_rows = db.execute(
+            "SELECT ct.contest_id, t.name FROM contest_tags ct "
+            "JOIN tags t ON ct.tag_id = t.id")
+        for row in tag_rows:
+            tag_name = row['name']
+            contest_id = row['contest_id']
+            if not tag_name:
+                continue
+            contest_tags_map.setdefault(contest_id, set()).add(tag_name)
+        available_tags = sorted({tag for tags in contest_tags_map.values() for tag in tags})
+
+    for contest in contest_rows:
+        contest['tags'] = sorted(contest_tags_map.get(contest['id'], set()))
+
+    search_term = request.args.get('search', '').strip()
+    selected_tags = request.args.getlist('tags')
+    start_from = request.args.get('start_from', '').strip()
+    start_to = request.args.get('start_to', '').strip()
+    end_from = request.args.get('end_from', '').strip()
+    end_to = request.args.get('end_to', '').strip()
+
+    def parse_date(value):
+        if not value:
+            return None
+        try:
+            return datetime.strptime(value, "%Y-%m-%d").date()
+        except (TypeError, ValueError):
+            return None
+
+    start_from_date = parse_date(start_from)
+    start_to_date = parse_date(start_to)
+    end_from_date = parse_date(end_from)
+    end_to_date = parse_date(end_to)
+
+    def parse_timestamp(value):
+        if not value:
+            return None
+        try:
+            return datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
+        except (TypeError, ValueError):
+            return None
+
+    def matches_filters(contest):
+        contest_name = contest.get('name', '')
+        contest_tags = set(contest.get('tags', []))
+        contest_start = parse_timestamp(contest.get('start'))
+        contest_end = parse_timestamp(contest.get('end'))
+
+        if search_term and search_term.lower() not in contest_name.lower():
+            return False
+
+        if selected_tags:
+            if not contest_tags:
+                return False
+            if not set(selected_tags).issubset(contest_tags):
+                return False
+
+        if start_from_date and (not contest_start or contest_start.date() < start_from_date):
+            return False
+
+        if start_to_date and (not contest_start or contest_start.date() > start_to_date):
+            return False
+
+        if end_from_date and (not contest_end or contest_end.date() < end_from_date):
+            return False
+
+        if end_to_date and (not contest_end or contest_end.date() > end_to_date):
+            return False
+
+        return True
+
     organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
     is_admin = check_perm(["ADMIN", "SUPERADMIN"])
 
@@ -812,9 +892,9 @@ def contests():
             return data
         return [contest for contest in data if not (contest['private'] and contest['private_org'] not in organizations)]
 
-    past_filtered = filter_contests(past_all)
-    current_filtered = filter_contests(current_all)
-    future_filtered = filter_contests(future_all)
+    past_filtered = [contest for contest in filter_contests(past_all) if matches_filters(contest)]
+    current_filtered = [contest for contest in filter_contests(current_all) if matches_filters(contest)]
+    future_filtered = [contest for contest in filter_contests(future_all) if matches_filters(contest)]
 
     past, past_total_pages, past_total_items, past_page = paginate_list(past_filtered, past_page)
     current, current_total_pages, current_total_items, current_page = paginate_list(current_filtered, current_page)
@@ -829,6 +909,45 @@ def contests():
             contest['window_ended'] = None
             if contest['use_window_timer']:
                 contest['window_ended'] = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(user_info[0]['end_time'], "%Y-%m-%d %H:%M:%S"))
+
+    filter_query_params = {}
+    for key in request.args:
+        if key in {'current_page', 'future_page', 'past_page'}:
+            continue
+        values = request.args.getlist(key)
+        if not values:
+            continue
+        if len(values) == 1:
+            filter_query_params[key] = values[0]
+        else:
+            filter_query_params[key] = values
+
+    def build_link(section, target_page, anchor):
+        params = dict(filter_query_params)
+        params['current_page'] = current_page if section != 'current' else target_page
+        params['future_page'] = future_page if section != 'future' else target_page
+        params['past_page'] = past_page if section != 'past' else target_page
+        query = urlencode(params, doseq=True)
+        base_url = url_for('contests')
+        if query:
+            base_url = f"{base_url}?{query}"
+        return f"{base_url}{anchor}"
+
+    def pagination_links(section, page_value, total_pages, anchor):
+        if total_pages <= 1:
+            return {'previous': None, 'next': None}
+        links = {'previous': None, 'next': None}
+        if page_value > 1:
+            prev_page = page_value - 1
+            links['previous'] = build_link(section, prev_page, anchor)
+        if page_value < total_pages:
+            next_page = page_value + 1
+            links['next'] = build_link(section, next_page, anchor)
+        return links
+
+    current_links = pagination_links('current', current_page, current_total_pages, '#ongoing-contests')
+    future_links = pagination_links('future', future_page, future_total_pages, '#future-contests')
+    past_links = pagination_links('past', past_page, past_total_pages, '#past-contests')
 
     return render_template(
         "contest/contests.html",
@@ -846,6 +965,16 @@ def contests():
         past_total_pages=past_total_pages,
         past_total_items=past_total_items,
         per_page=per_page,
+        search_term=search_term,
+        available_tags=available_tags,
+        selected_tags=selected_tags,
+        start_from=start_from,
+        start_to=start_to,
+        end_from=end_from,
+        end_to=end_to,
+        current_links=current_links,
+        future_links=future_links,
+        past_links=past_links,
     )
 
 

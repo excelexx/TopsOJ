@@ -5,6 +5,54 @@
 
 {% block main %}
 <span>Join our <a href="https://discord.gg/zUdmCWPT3f">discord server</a> if you want to host a free public contest!</span>
+<div class="card card-body mt-3 mb-4">
+    <form method="get" class="row g-3" id="contest-filter-form">
+        <div class="col-12 col-md-6 col-lg-4">
+            <label for="search" class="form-label mb-1">Search by title</label>
+            <input type="search"
+                   class="form-control"
+                   id="search"
+                   name="search"
+                   value="{{ search_term }}"
+                   placeholder="Search contests">
+        </div>
+        {% if available_tags %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <label for="tags" class="form-label mb-1">Contest tags</label>
+            <select id="tags"
+                    name="tags"
+                    class="form-select"
+                    multiple
+                    size="{{ [available_tags|length, 6]|min }}">
+                {% for tag in available_tags %}
+                    <option value="{{ tag }}" {% if tag in selected_tags %}selected{% endif %}>{{ tag }}</option>
+                {% endfor %}
+            </select>
+            <div class="form-text">Hold Ctrl (Cmd on Mac) to select multiple tags.</div>
+        </div>
+        {% endif %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <label class="form-label mb-1" for="start_from">Start date (from)</label>
+            <input type="date" class="form-control" id="start_from" name="start_from" value="{{ start_from }}">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+            <label class="form-label mb-1" for="start_to">Start date (to)</label>
+            <input type="date" class="form-control" id="start_to" name="start_to" value="{{ start_to }}">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+            <label class="form-label mb-1" for="end_from">End date (from)</label>
+            <input type="date" class="form-control" id="end_from" name="end_from" value="{{ end_from }}">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+            <label class="form-label mb-1" for="end_to">End date (to)</label>
+            <input type="date" class="form-control" id="end_to" name="end_to" value="{{ end_to }}">
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Apply filters</button>
+            <a href="{{ url_for('contests') }}" class="btn btn-outline-secondary">Clear filters</a>
+        </div>
+    </form>
+</div>
 <h1 id="ongoing-contests">Ongoing Contests</h1>
 {% if current | length == 0 %}
     <p><em>There are no ongoing contests.</em></p>
@@ -51,6 +99,13 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
             <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
         {% endif %}<br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
+        {% if contest['tags'] %}
+            <div class="mt-2">
+                {% for tag in contest['tags'] %}
+                    <span class="badge bg-info text-dark me-1">{{ tag }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
             <a href="/contest/{{ contest['id'] }}/edit"
             style="position: absolute; top: 12px; right: 36px;">
@@ -73,10 +128,10 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3">
     <span class="text-muted">Page {{ current_page }} of {{ current_total_pages }}{% if current_total_items %} • Showing {{ (current_page - 1) * per_page + 1 }}-{{ (current_page - 1) * per_page + current|length }} of {{ current_total_items }} ongoing contests{% endif %}</span>
     <div class="btn-group" role="group" aria-label="Ongoing contests pagination">
-        <a class="btn btn-outline-secondary{% if current_page == 1 %} disabled{% endif %}"
-           href="{{ url_for('contests', current_page=current_page - 1 if current_page > 1 else 1, future_page=future_page, past_page=past_page) }}#ongoing-contests">Previous</a>
-        <a class="btn btn-outline-secondary{% if current_page == current_total_pages %} disabled{% endif %}"
-           href="{{ url_for('contests', current_page=current_page + 1 if current_page < current_total_pages else current_total_pages, future_page=future_page, past_page=past_page) }}#ongoing-contests">Next</a>
+        <a class="btn btn-outline-secondary{% if not current_links.previous %} disabled{% endif %}"
+           href="{{ current_links.previous if current_links.previous else '#' }}">Previous</a>
+        <a class="btn btn-outline-secondary{% if not current_links.next %} disabled{% endif %}"
+           href="{{ current_links.next if current_links.next else '#' }}">Next</a>
     </div>
 </div>
 {% endif %}
@@ -106,6 +161,13 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
             <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
         {% endif %}<br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
+        {% if contest['tags'] %}
+            <div class="mt-2">
+                {% for tag in contest['tags'] %}
+                    <span class="badge bg-info text-dark me-1">{{ tag }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
             <a href="/contest/{{ contest['id'] }}/edit"
             style="position: absolute; top: 12px; right: 36px;">
@@ -128,10 +190,10 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3">
     <span class="text-muted">Page {{ future_page }} of {{ future_total_pages }}{% if future_total_items %} • Showing {{ (future_page - 1) * per_page + 1 }}-{{ (future_page - 1) * per_page + future|length }} of {{ future_total_items }} future contests{% endif %}</span>
     <div class="btn-group" role="group" aria-label="Future contests pagination">
-        <a class="btn btn-outline-secondary{% if future_page == 1 %} disabled{% endif %}"
-           href="{{ url_for('contests', current_page=current_page, future_page=future_page - 1 if future_page > 1 else 1, past_page=past_page) }}#future-contests">Previous</a>
-        <a class="btn btn-outline-secondary{% if future_page == future_total_pages %} disabled{% endif %}"
-           href="{{ url_for('contests', current_page=current_page, future_page=future_page + 1 if future_page < future_total_pages else future_total_pages, past_page=past_page) }}#future-contests">Next</a>
+        <a class="btn btn-outline-secondary{% if not future_links.previous %} disabled{% endif %}"
+           href="{{ future_links.previous if future_links.previous else '#' }}">Previous</a>
+        <a class="btn btn-outline-secondary{% if not future_links.next %} disabled{% endif %}"
+           href="{{ future_links.next if future_links.next else '#' }}">Next</a>
     </div>
 </div>
 {% endif %}
@@ -162,6 +224,13 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
             <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
         {% endif %}<br>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
+        {% if contest['tags'] %}
+            <div class="mt-2">
+                {% for tag in contest['tags'] %}
+                    <span class="badge bg-info text-dark me-1">{{ tag }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
             <a href="/contest/{{ contest['id'] }}/edit"
             style="position: absolute; top: 12px; right: 36px;">
@@ -184,10 +253,10 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3">
     <span class="text-muted">Page {{ past_page }} of {{ past_total_pages }}{% if past_total_items %} • Showing {{ (past_page - 1) * per_page + 1 }}-{{ (past_page - 1) * per_page + past|length }} of {{ past_total_items }} past contests{% endif %}</span>
     <div class="btn-group" role="group" aria-label="Past contests pagination">
-        <a class="btn btn-outline-secondary{% if past_page == 1 %} disabled{% endif %}"
-           href="{{ url_for('contests', current_page=current_page, future_page=future_page, past_page=past_page - 1 if past_page > 1 else 1) }}#past-contests">Previous</a>
-        <a class="btn btn-outline-secondary{% if past_page == past_total_pages %} disabled{% endif %}"
-           href="{{ url_for('contests', current_page=current_page, future_page=future_page, past_page=past_page + 1 if past_page < past_total_pages else past_total_pages) }}#past-contests">Next</a>
+        <a class="btn btn-outline-secondary{% if not past_links.previous %} disabled{% endif %}"
+           href="{{ past_links.previous if past_links.previous else '#' }}">Previous</a>
+        <a class="btn btn-outline-secondary{% if not past_links.next %} disabled{% endif %}"
+           href="{{ past_links.next if past_links.next else '#' }}">Next</a>
     </div>
 </div>
 {% endif %}
