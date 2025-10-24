@@ -115,34 +115,32 @@
                 transform: scale(1.03)!important;
             }
         </style>
-        <main class="flex-shrink-0">
+        <main class="flex-shrink-0 homepage-main">
             <!-- Header-->
 
-            <div style="background-color: #292121; width: 100%; height: calc(100vh + 6rem); position: absolute; top: 0; left: 0; z-index: -1;"></div>
-
-            <div class="gradient-bg">
-                <svg xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <filter id="goo">
-                            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-                            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
-                                result="goo" />
-                            <feBlend in="SourceGraphic" in2="goo" />
-                        </filter>
-                    </defs>
-                </svg>
-                <div class="gradients-container">
-                    <div class="g1"></div>
-                    <div class="g2"></div>
-                    <div class="g3"></div>
-                    <div class="g4"></div>
-                    <div class="g5"></div>
-                    <div class="interactive"></div>
+            <header class="hero-header">
+                <div class="hero-header__base" aria-hidden="true"></div>
+                <div class="gradient-bg" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <filter id="goo">
+                                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
+                                    result="goo" />
+                                <feBlend in="SourceGraphic" in2="goo" />
+                            </filter>
+                        </defs>
+                    </svg>
+                    <div class="gradients-container">
+                        <div class="g1"></div>
+                        <div class="g2"></div>
+                        <div class="g3"></div>
+                        <div class="g4"></div>
+                        <div class="g5"></div>
+                        <div class="interactive"></div>
+                    </div>
                 </div>
-            </div>
-
-            <header style="height: calc(100vh + 6rem);">
-                <div class="container">
+                <div class="container position-relative">
                     <div class="row gx-5 align-items-center justify-content-center" style="margin-bottom: -2em;">
                         <div class="col-lg-8 col-xl-7 col-xxl-6 mt-3">
                             <div class="my-5 text-center text-xl-start">
@@ -154,12 +152,12 @@
                                     <br><br>
                                 </div>
                                 
-                                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
-                                    <a class="btn btn-primary btn-lg fs-2 my-2 fw-bold" href="/register">Register</a>
-                                    <a class="btn btn-outline-light btn-lg fs-2 my-2 fw-bold" href="/login">Log In</a>
-                                    <a id="learnMore" class="btn btn-link link-light fs-2 my-2 fw-bold d-inline-flex align-items-center gap-2" href="#features">
-                                        Learn More
-                                        <img src="assets/images/down.svg" width="32" height="32" class="icon" alt=""/>
+                                <div class="hero-cta">
+                                    <a class="btn btn-primary btn-lg fw-bold hero-cta__btn" href="/register">Register</a>
+                                    <a class="btn btn-outline-light btn-lg fw-bold hero-cta__btn" href="/login">Log In</a>
+                                    <a id="learnMore" class="btn btn-ghost-light btn-lg fw-bold hero-cta__btn" href="#features">
+                                        <span>Learn More</span>
+                                        <img src="assets/images/down.svg" class="hero-cta__icon" alt=""/>
                                     </a>
                                 </div>
                             </div>
