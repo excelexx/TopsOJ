@@ -58,14 +58,14 @@
 
 .gradient-bg {
     width: 100%;
-    height: calc(100vh + 6rem);
     position: absolute;
-    top: 0;
+    inset: 0;
+    min-height: 100%;
     overflow: hidden;
     opacity: 0.5;
     z-index: -1;
     background: radial-gradient(circle at bottom right, var(--color-bg1), var(--color-bg2));
-    left: 0;
+    pointer-events: none;
 }
 
 .gradient-bg svg {
@@ -79,7 +79,8 @@
 .gradient-bg .gradients-container {
     filter: url(#goo) blur(40px);
     width: 100%;
-    height: calc(100vh + 6rem);
+    height: 100%;
+    min-height: 100vh;
 }
 
 .gradient-bg .g1 {
