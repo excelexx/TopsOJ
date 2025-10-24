@@ -9,10 +9,11 @@ basic markdown/HTML content so that editors can fill them in later.
 from __future__ import annotations
 
 import re
+import shutil
 import sys
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Tuple
 
 import cs50
 from tqdm import tqdm
@@ -20,56 +21,51 @@ from tqdm import tqdm
 START_DATE = date(2024, 11, 4)
 END_DATE = date(2025, 10, 23)
 
-DATE_PATTERN = re.compile(r"(\d{4})([-_/]?)(\d{2})([-_/]?)(\d{2})")
-MONTH_PATTERN = re.compile(
-    r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}",
-    re.IGNORECASE,
-)
-ISO_PATTERN = re.compile(r"\d{4}[-/]\d{2}[-/]\d{2}")
+ID_PATTERN = re.compile(r"^(?P<prefix>.*?)(?P<number>\d+)(?P<suffix>.*)$")
+NUMBER_PATTERN = re.compile(r"(#\s*)(\d+)")
 
 
 class PotdIdBuilder:
-    """Reproduce the existing POTD identifier format for new dates."""
+    """Reproduce the existing POTD identifier format for new sequential POTDs."""
 
     def __init__(self, template_id: Optional[str]) -> None:
-        sample = template_id or "potd00000000"
-        match = DATE_PATTERN.search(sample)
+        sample = template_id or "potd_0000"
+        match = ID_PATTERN.match(sample)
         if not match:
-            sample = "potd00000000"
-            match = DATE_PATTERN.search(sample)
-            if not match:
-                raise RuntimeError("Unable to infer POTD identifier format.")
+            raise RuntimeError("Unable to infer POTD identifier format.")
 
-        self._prefix = sample[: match.start()]
-        self._suffix = sample[match.end() :]
-        self._sep1 = match.group(2)
-        self._sep2 = match.group(4)
+        self._prefix = match.group("prefix")
+        self._suffix = match.group("suffix")
+        self._width = len(match.group("number"))
+        self._current = int(match.group("number"))
 
-    def build(self, target: date) -> str:
-        segment = f"{target:%Y}{self._sep1}{target:%m}{self._sep2}{target:%d}"
-        return f"{self._prefix}{segment}{self._suffix}"
+    def next(self) -> Tuple[str, int]:
+        self._current += 1
+        number = self._current
+        identifier = f"{self._prefix}{number:0{self._width}d}{self._suffix}"
+        return identifier, number
 
 
 def humanize(target: date) -> str:
     return f"{target.strftime('%B')} {target.day}, {target.year}"
 
 
-def build_problem_name(template_name: Optional[str], target: date) -> str:
+def build_problem_name(template_name: Optional[str], number: int) -> str:
     """Reuse the previous POTD naming style when possible."""
 
-    label = humanize(target)
     if template_name:
-        if "{date}" in template_name:
-            return template_name.format(date=label)
-        if MONTH_PATTERN.search(template_name):
-            return MONTH_PATTERN.sub(label, template_name, count=1)
-        iso_match = ISO_PATTERN.search(template_name)
-        if iso_match:
-            sep = "-" if "-" in iso_match.group(0) else "/"
-            replacement = f"{target:%Y}{sep}{target:%m}{sep}{target:%d}"
-            return ISO_PATTERN.sub(replacement, template_name, count=1)
+        if "{number}" in template_name:
+            return template_name.format(number=number)
+        match = NUMBER_PATTERN.search(template_name)
+        if match:
+            prefix = match.group(1)
+            return NUMBER_PATTERN.sub(f"{prefix}{number}", template_name, count=1)
+        digits = re.search(r"\d+", template_name)
+        if digits:
+            start, end = digits.span()
+            return f"{template_name[:start]}{number}{template_name[end:]}"
 
-    return f"Problem of the Day — {label}"
+    return f"Problem of the Day #{number}"
 
 
 def ensure_metadata_directory() -> Path:
@@ -78,14 +74,18 @@ def ensure_metadata_directory() -> Path:
     return metadata_root
 
 
-def write_metadata(problem_id: str, target: date, base_dir: Path) -> str:
+def write_metadata(problem_id: str, number: int, target: date, base_dir: Path) -> str:
     label = humanize(target)
+    title = f"Problem of the Day #{number}"
     directory = base_dir / problem_id
     directory.mkdir(parents=True, exist_ok=True)
 
-    description_md = f"# Problem of the Day — {label}\n\n_Content coming soon._\n"
+    description_md = (
+        f"# {title}\n\n_POTD {label}_\n\n_Content coming soon._\n"
+    )
     description_html = (
-        f"<h1>Problem of the Day — {label}</h1>\n"
+        f"<h1>{title}</h1>\n"
+        f"<p><em>POTD {label}</em></p>\n"
         "<p><em>Content coming soon.</em></p>\n"
     )
     hints_md = "_Hint coming soon._\n"
@@ -133,7 +133,12 @@ def insert_problem(
     )
 
 
-def add_keywords(problem_db: Optional[cs50.SQL], problem_id: str, description_md: str) -> None:
+def add_keywords(
+    problem_db: Optional[cs50.SQL],
+    problem_id: str,
+    description_md: str,
+    previous_id: Optional[str] = None,
+) -> None:
     if problem_db is None:
         return
 
@@ -141,6 +146,19 @@ def add_keywords(problem_db: Optional[cs50.SQL], problem_id: str, description_md
         "CREATE TABLE IF NOT EXISTS problems (problem_id TEXT NOT NULL, keyword TEXT NOT NULL,"
         " UNIQUE(problem_id, keyword) ON CONFLICT IGNORE)"
     )
+
+    if previous_id and previous_id != problem_id:
+        problem_db.execute(
+            "UPDATE problems SET problem_id = :new_id WHERE problem_id = :old_id",
+            new_id=problem_id,
+            old_id=previous_id,
+        )
+
+    problem_db.execute(
+        "DELETE FROM problems WHERE problem_id = :pid",
+        pid=problem_id,
+    )
+
     words = set(word.strip().lower() for word in description_md.split())
     words.discard("")
     for word in words:
@@ -185,19 +203,57 @@ def main() -> None:
         current += timedelta(days=1)
 
     for target in tqdm(targets, desc="Creating filler POTDs"):
-        problem_id = builder.build(target)
-        existing = db.execute("SELECT 1 FROM problems WHERE id = :pid", pid=problem_id)
+        problem_id, number = builder.next()
+        name = build_problem_name(name_template, number)
+
+        existing = db.execute("SELECT id FROM problems WHERE id = :pid", pid=problem_id)
+        legacy_id = f"potd{target:%Y}{target:%m}{target:%d}"
+        legacy_record = db.execute("SELECT id FROM problems WHERE id = :legacy", legacy=legacy_id)
+
+        previous_id: Optional[str] = None
+
         if existing:
+            db.execute(
+                "UPDATE problems SET name = :name WHERE id = :pid",
+                name=name,
+                pid=problem_id,
+            )
             skipped.append(problem_id)
-            continue
+        elif legacy_record:
+            previous_id = legacy_id
+            placeholder_flag = f"POTD_PLACEHOLDER_{problem_id.upper()}"
+            db.execute(
+                (
+                    "UPDATE problems SET id = :new_id, name = :name, flag = :flag "
+                    "WHERE id = :old_id"
+                ),
+                new_id=problem_id,
+                name=name,
+                flag=placeholder_flag,
+                old_id=legacy_id,
+            )
+            created.append(problem_id)
+        else:
+            insert_problem(db, problem_id, name, point_value, category, flag_hint, instanced)
+            created.append(problem_id)
 
-        name = build_problem_name(name_template, target)
-        insert_problem(db, problem_id, name, point_value, category, flag_hint, instanced)
-        description_md = write_metadata(problem_id, target, metadata_root)
-        add_keywords(problem_db, problem_id, description_md)
-        created.append(problem_id)
+        old_dir = metadata_root / legacy_id
+        new_dir = metadata_root / problem_id
+        if previous_id and old_dir.exists():
+            if new_dir.exists():
+                shutil.rmtree(new_dir)
+            old_dir.rename(new_dir)
+        elif old_dir.exists() and old_dir != new_dir:
+            shutil.rmtree(old_dir)
 
-    print(f"Created {len(created)} POTD placeholders.")
+        description_md = write_metadata(problem_id, number, target, metadata_root)
+        add_keywords(problem_db, problem_id, description_md, previous_id=previous_id)
+
+    print(
+        "Processed {total} POTD placeholders. Created/updated: {created}; already correct: {skipped}.".format(
+            total=len(targets), created=len(created), skipped=len(skipped)
+        )
+    )
     if skipped:
         print(f"Skipped {len(skipped)} existing POTDs (already present).")
 
