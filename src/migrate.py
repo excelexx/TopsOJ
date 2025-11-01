@@ -1,261 +1,352 @@
-"""Create placeholder POTD problems through October 23, 2025.
+"""Utility script for one-off maintenance tasks.
 
-This migration inspects the existing POTD naming conventions and
-automatically seeds empty placeholder problems (and their metadata files)
-from November 4, 2024 through October 23, 2025. Each placeholder contains
-basic markdown/HTML content so that editors can fill them in later.
+This migration performs two corrective actions:
+
+1. Recalculate the final scores for the active 2025 Mock AMC 10 and
+   2025 Mock AMC 12 contests so that every participant receives the
+   official AMC scoring (6 points for a correct answer, 1.5 points for a
+   blank, and 0 points for an incorrect answer).  The migration inspects
+   every submission in the affected contests, recomputes the per-user
+   totals, updates the `contest_users` leaderboard table, and synchronises
+   the `contest_solved` records so they reflect the recomputed results.
+2. Tidy up the rotated application logs by correcting common
+   misspellings of "tokenization" that were accidentally introduced while
+   logging errors.
+
+Run this script from the project root once to apply the fixes::
+
+    python -m migrate --yes
+
+Use ``--database`` and ``--logs-dir`` to override the default locations
+when necessary.
 """
 
 from __future__ import annotations
 
-import re
-import shutil
-import sys
-from datetime import date, timedelta
+import argparse
+import sqlite3
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional, Tuple
-
-import cs50
-from tqdm import tqdm
-
-START_DATE = date(2024, 11, 4)
-END_DATE = date(2025, 10, 23)
-
-ID_PATTERN = re.compile(r"^(?P<prefix>.*?)(?P<number>\d+)(?P<suffix>.*)$")
-NUMBER_PATTERN = re.compile(r"(#\s*)(\d+)")
+from typing import Dict, List, Optional, Sequence, Tuple
 
 
-class PotdIdBuilder:
-    """Reproduce the existing POTD identifier format for new sequential POTDs."""
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
 
-    def __init__(self, template_id: Optional[str]) -> None:
-        sample = template_id or "potd_0000"
-        match = ID_PATTERN.match(sample)
-        if not match:
-            raise RuntimeError("Unable to infer POTD identifier format.")
+AMC_SCORING = {
+    "correct": 6.0,
+    "blank": 1.5,
+    "wrong": 0.0,
+}
 
-        self._prefix = match.group("prefix")
-        self._suffix = match.group("suffix")
-        self._width = len(match.group("number"))
-        self._current = int(match.group("number"))
+CONTEST_MATCHERS: Tuple[Tuple[str, ...], ...] = (
+    ("2025", "amc", "10"),
+    ("2025", "amc", "12"),
+)
 
-    def next(self) -> Tuple[str, int]:
-        self._current += 1
-        number = self._current
-        identifier = f"{self._prefix}{number:0{self._width}d}{self._suffix}"
-        return identifier, number
-
-
-def humanize(target: date) -> str:
-    return f"{target.strftime('%B')} {target.day}, {target.year}"
-
-
-def build_problem_name(template_name: Optional[str], number: int) -> str:
-    """Reuse the previous POTD naming style when possible."""
-
-    if template_name:
-        if "{number}" in template_name:
-            return template_name.format(number=number)
-        match = NUMBER_PATTERN.search(template_name)
-        if match:
-            prefix = match.group(1)
-            return NUMBER_PATTERN.sub(f"{prefix}{number}", template_name, count=1)
-        digits = re.search(r"\d+", template_name)
-        if digits:
-            start, end = digits.span()
-            return f"{template_name[:start]}{number}{template_name[end:]}"
-
-    return f"Problem of the Day #{number}"
+TOKENIZATION_MISSPELLINGS = {
+    "tokeniztion": "tokenization",
+    "tokenizaiton": "tokenization",
+    "tokenizaitions": "tokenizations",
+    "tokanization": "tokenization",
+    "Tokeniztion": "Tokenization",
+    "Tokenizaiton": "Tokenization",
+    "Tokanization": "Tokenization",
+}
 
 
-def ensure_metadata_directory() -> Path:
-    metadata_root = Path("metadata/problems")
-    metadata_root.mkdir(parents=True, exist_ok=True)
-    return metadata_root
+# ---------------------------------------------------------------------------
+# Data containers
+# ---------------------------------------------------------------------------
 
 
-def write_metadata(problem_id: str, number: int, target: date, base_dir: Path) -> str:
-    label = humanize(target)
-    title = f"Problem of the Day #{number}"
-    directory = base_dir / problem_id
-    directory.mkdir(parents=True, exist_ok=True)
+@dataclass
+class Contest:
+    contest_id: str
+    name: str
 
-    description_md = (
-        f"# {title}\n\n_POTD {label}_\n\n_Content coming soon._\n"
+
+@dataclass
+class Submission:
+    problem_id: str
+    submitted: Optional[str]
+    correct: Optional[int]
+    timestamp: Optional[str]
+    row_id: Optional[int] = None
+
+
+# ---------------------------------------------------------------------------
+# SQLite helpers
+# ---------------------------------------------------------------------------
+
+
+def connect(database: Path) -> sqlite3.Connection:
+    connection = sqlite3.connect(str(database))
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+def fetch_contests(conn: sqlite3.Connection) -> List[Contest]:
+    contests = []
+    query = "SELECT id, name FROM contests"
+    for row in conn.execute(query):
+        name = row["name"]
+        lower_name = name.lower()
+        for matcher in CONTEST_MATCHERS:
+            if all(token in lower_name for token in matcher):
+                contests.append(Contest(contest_id=row["id"], name=name))
+                break
+    return contests
+
+
+def fetch_answer_key(conn: sqlite3.Connection, contest_id: str) -> Dict[str, str]:
+    query = "SELECT problem_id, flag FROM contest_problems WHERE contest_id = ?"
+    key: Dict[str, str] = {}
+    for row in conn.execute(query, (contest_id,)):
+        key[row["problem_id"].strip()] = (row["flag"] or "").strip()
+    return key
+
+
+def fetch_participants(conn: sqlite3.Connection, contest_id: str) -> Dict[int, bool]:
+    query = "SELECT user_id, COALESCE(submitted, 0) AS submitted FROM contest_users WHERE contest_id = ?"
+    return {row["user_id"]: bool(row["submitted"]) for row in conn.execute(query, (contest_id,))}
+
+
+def fetch_submissions(
+    conn: sqlite3.Connection, contest_id: str, user_id: int
+) -> Dict[str, Submission]:
+    query = (
+        "SELECT problem_id, submitted, correct, date, ROWID as row_id FROM submissions "
+        "WHERE contest_id = ? AND user_id = ?"
     )
-    description_html = (
-        f"<h1>{title}</h1>\n"
-        f"<p><em>POTD {label}</em></p>\n"
-        "<p><em>Content coming soon.</em></p>\n"
+    latest: Dict[str, Submission] = {}
+    for row in conn.execute(query, (contest_id, user_id)):
+        problem_id = row["problem_id"].strip()
+        timestamp = row["date"]
+        submitted = row["submitted"]
+        record = Submission(problem_id, submitted, row["correct"], timestamp, row["row_id"])
+        previous = latest.get(problem_id)
+        if previous is None:
+            latest[problem_id] = record
+            continue
+
+        prev_key = ((previous.timestamp or ""), previous.row_id or -1)
+        current_key = ((timestamp or ""), row["row_id"])
+        if current_key > prev_key:
+            latest[problem_id] = record
+    return latest
+
+
+def fetch_existing_solves(
+    conn: sqlite3.Connection, contest_id: str, user_id: int
+) -> set:
+    query = (
+        "SELECT problem_id FROM contest_solved WHERE contest_id = ? AND user_id = ?"
     )
-    hints_md = "_Hint coming soon._\n"
-    hints_html = "<p><em>Hint coming soon.</em></p>\n"
-    editorial_md = "_Editorial coming soon._\n"
-    editorial_html = "<p><em>Editorial coming soon.</em></p>\n"
-
-    (directory / "description.md").write_text(description_md, encoding="utf-8")
-    (directory / "description.html").write_text(description_html, encoding="utf-8")
-    (directory / "hints.md").write_text(hints_md, encoding="utf-8")
-    (directory / "hints.html").write_text(hints_html, encoding="utf-8")
-    (directory / "editorial.md").write_text(editorial_md, encoding="utf-8")
-    (directory / "editorial.html").write_text(editorial_html, encoding="utf-8")
-
-    return description_md
+    return {row["problem_id"].strip() for row in conn.execute(query, (contest_id, user_id))}
 
 
-def load_problem_template(db: cs50.SQL) -> Optional[dict]:
-    rows = db.execute("SELECT * FROM problems WHERE id LIKE 'potd%' ORDER BY id DESC LIMIT 1")
-    return rows[0] if rows else None
-
-
-def insert_problem(
-    db: cs50.SQL,
-    problem_id: str,
-    name: str,
-    point_value: int,
-    category: str,
-    flag_hint: str,
-    instanced: int,
+def upsert_contest_solved(
+    conn: sqlite3.Connection,
+    contest_id: str,
+    user_id: int,
+    solved: set,
 ) -> None:
-    placeholder_flag = f"POTD_PLACEHOLDER_{problem_id.upper()}"
-    db.execute(
-        (
-            "INSERT INTO problems (id, name, point_value, category, flag, draft, flag_hint, instanced) "
-            "VALUES (:id, :name, :point_value, :category, :flag, 0, :flag_hint, :instanced)"
-        ),
-        id=problem_id,
-        name=name,
-        point_value=point_value,
-        category=category,
-        flag=placeholder_flag,
-        flag_hint=flag_hint or "",
-        instanced=int(bool(instanced)),
-    )
-
-
-def add_keywords(
-    problem_db: Optional[cs50.SQL],
-    problem_id: str,
-    description_md: str,
-    previous_id: Optional[str] = None,
-) -> None:
-    if problem_db is None:
-        return
-
-    problem_db.execute(
-        "CREATE TABLE IF NOT EXISTS problems (problem_id TEXT NOT NULL, keyword TEXT NOT NULL,"
-        " UNIQUE(problem_id, keyword) ON CONFLICT IGNORE)"
-    )
-
-    if previous_id and previous_id != problem_id:
-        problem_db.execute(
-            "UPDATE problems SET problem_id = :new_id WHERE problem_id = :old_id",
-            new_id=problem_id,
-            old_id=previous_id,
+    existing = fetch_existing_solves(conn, contest_id, user_id)
+    to_add = solved - existing
+    to_remove = existing - solved
+    if to_add:
+        conn.executemany(
+            "INSERT INTO contest_solved (contest_id, user_id, problem_id) VALUES (?, ?, ?)",
+            [(contest_id, user_id, pid) for pid in sorted(to_add)],
         )
-
-    problem_db.execute(
-        "DELETE FROM problems WHERE problem_id = :pid",
-        pid=problem_id,
-    )
-
-    words = set(word.strip().lower() for word in description_md.split())
-    words.discard("")
-    for word in words:
-        problem_db.execute(
-            "INSERT INTO problems (problem_id, keyword) VALUES (:pid, :word)",
-            pid=problem_id,
-            word=word,
+    if to_remove:
+        conn.executemany(
+            "DELETE FROM contest_solved WHERE contest_id = ? AND user_id = ? AND problem_id = ?",
+            [(contest_id, user_id, pid) for pid in sorted(to_remove)],
         )
 
 
-def main() -> None:
-    response = input(
-        "This migration will create placeholder POTDs from 2024-11-04 to 2025-10-23. Continue? [y/N] "
-    ).strip().lower()
-    if response != "y":
-        print("Aborting…")
-        sys.exit(0)
+def update_contest_points(
+    conn: sqlite3.Connection, contest_id: str, user_id: int, score: float
+) -> bool:
+    cursor = conn.execute(
+        "UPDATE contest_users SET points = ? WHERE contest_id = ? AND user_id = ?",
+        (score, contest_id, user_id),
+    )
+    return cursor.rowcount > 0
 
-    db = cs50.SQL("sqlite:///database.db")
-    try:
-        problem_db = cs50.SQL("sqlite:///problemdatabase.db")
-    except RuntimeError:
-        problem_db = None
 
-    template = load_problem_template(db)
-    builder = PotdIdBuilder(template["id"] if template else None)
-    name_template = template.get("name") if template else None
-    point_value = template.get("point_value", 1) if template else 1
-    category = template.get("category", "Problem of the Day") if template else "Problem of the Day"
-    flag_hint = template.get("flag_hint", "") if template else ""
-    instanced = template.get("instanced", 0) if template else 0
+# ---------------------------------------------------------------------------
+# Scoring logic
+# ---------------------------------------------------------------------------
 
-    metadata_root = ensure_metadata_directory()
 
-    created = []
-    skipped = []
+def normalise_submission(value: Optional[str]) -> str:
+    if value is None:
+        return ""
+    return value.strip().lower()
 
-    current = START_DATE
-    targets = []
-    while current <= END_DATE:
-        targets.append(current)
-        current += timedelta(days=1)
 
-    for target in tqdm(targets, desc="Creating filler POTDs"):
-        problem_id, number = builder.next()
-        name = build_problem_name(name_template, number)
+def grade_problem(choice: str, answer: str) -> Tuple[float, bool, bool]:
+    """Return (points, is_correct, is_blank)."""
 
-        existing = db.execute("SELECT id FROM problems WHERE id = :pid", pid=problem_id)
-        legacy_id = f"potd{target:%Y}{target:%m}{target:%d}"
-        legacy_record = db.execute("SELECT id FROM problems WHERE id = :legacy", legacy=legacy_id)
+    normalised_choice = normalise_submission(choice)
+    if not normalised_choice or normalised_choice in {"blank", "no-answer", "na", "n/a"}:
+        return AMC_SCORING["blank"], False, True
+    if answer and normalised_choice == answer.strip().lower():
+        return AMC_SCORING["correct"], True, False
+    return AMC_SCORING["wrong"], False, False
 
-        previous_id: Optional[str] = None
 
-        if existing:
-            db.execute(
-                "UPDATE problems SET name = :name WHERE id = :pid",
-                name=name,
-                pid=problem_id,
-            )
-            skipped.append(problem_id)
-        elif legacy_record:
-            previous_id = legacy_id
-            placeholder_flag = f"POTD_PLACEHOLDER_{problem_id.upper()}"
-            db.execute(
-                (
-                    "UPDATE problems SET id = :new_id, name = :name, flag = :flag "
-                    "WHERE id = :old_id"
-                ),
-                new_id=problem_id,
-                name=name,
-                flag=placeholder_flag,
-                old_id=legacy_id,
-            )
-            created.append(problem_id)
+def grade_user(
+    submissions: Dict[str, Submission],
+    answer_key: Dict[str, str],
+) -> Tuple[float, set]:
+    total = 0.0
+    solved: set = set()
+    for problem_id, answer in answer_key.items():
+        submission = submissions.get(problem_id)
+        choice = submission.submitted if submission else None
+        points, is_correct, _ = grade_problem(choice or "", answer)
+        total += points
+        if is_correct:
+            solved.add(problem_id)
+    return total, solved
+
+
+def regrade_contest(conn: sqlite3.Connection, contest: Contest) -> Tuple[int, Dict[int, float]]:
+    answer_key = fetch_answer_key(conn, contest.contest_id)
+    participants = fetch_participants(conn, contest.contest_id)
+    recorded_users = {
+        row["user_id"]
+        for row in conn.execute(
+            "SELECT DISTINCT user_id FROM submissions WHERE contest_id = ?",
+            (contest.contest_id,),
+        )
+    }
+
+    updated_scores: Dict[int, float] = {}
+    processed_count = 0
+
+    for user_id in sorted(participants.keys()):
+        has_submitted = participants[user_id]
+        submissions = fetch_submissions(conn, contest.contest_id, user_id)
+
+        if not has_submitted and not submissions:
+            continue
+
+        if not submissions:
+            total = len(answer_key) * AMC_SCORING["blank"]
+            solved: set = set()
         else:
-            insert_problem(db, problem_id, name, point_value, category, flag_hint, instanced)
-            created.append(problem_id)
+            total, solved = grade_user(submissions, answer_key)
 
-        old_dir = metadata_root / legacy_id
-        new_dir = metadata_root / problem_id
-        if previous_id and old_dir.exists():
-            if new_dir.exists():
-                shutil.rmtree(new_dir)
-            old_dir.rename(new_dir)
-        elif old_dir.exists() and old_dir != new_dir:
-            shutil.rmtree(old_dir)
+        if update_contest_points(conn, contest.contest_id, user_id, total):
+            upsert_contest_solved(conn, contest.contest_id, user_id, solved)
+            updated_scores[user_id] = total
+            processed_count += 1
 
-        description_md = write_metadata(problem_id, number, target, metadata_root)
-        add_keywords(problem_db, problem_id, description_md, previous_id=previous_id)
+    # Handle users with recorded submissions but missing contest_users rows.
+    missing_users = recorded_users - participants.keys()
+    for user_id in sorted(missing_users):
+        submissions = fetch_submissions(conn, contest.contest_id, user_id)
+        if not submissions:
+            continue
+        total, solved = grade_user(submissions, answer_key)
+        if update_contest_points(conn, contest.contest_id, user_id, total):
+            upsert_contest_solved(conn, contest.contest_id, user_id, solved)
+            updated_scores[user_id] = total
+            processed_count += 1
 
-    print(
-        "Processed {total} POTD placeholders. Created/updated: {created}; already correct: {skipped}.".format(
-            total=len(targets), created=len(created), skipped=len(skipped)
-        )
+    return processed_count, updated_scores
+
+
+# ---------------------------------------------------------------------------
+# Log clean-up
+# ---------------------------------------------------------------------------
+
+
+def fix_tokenization_issues(logs_dir: Path) -> List[Path]:
+    if not logs_dir.exists():
+        return []
+
+    changed_files: List[Path] = []
+    for log_file in sorted(logs_dir.glob("**/application.log")):
+        original = log_file.read_text(encoding="utf-8", errors="ignore")
+        fixed = original
+        for typo, replacement in TOKENIZATION_MISSPELLINGS.items():
+            fixed = fixed.replace(typo, replacement)
+        if fixed != original:
+            log_file.write_text(fixed, encoding="utf-8")
+            changed_files.append(log_file)
+    return changed_files
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+
+def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Regrade AMC contests and fix log typos.")
+    parser.add_argument(
+        "--database",
+        type=Path,
+        default=Path("database.db"),
+        help="Path to the SQLite database (default: database.db)",
     )
-    if skipped:
-        print(f"Skipped {len(skipped)} existing POTDs (already present).")
+    parser.add_argument(
+        "--logs-dir",
+        type=Path,
+        default=Path("logs"),
+        help="Directory that contains application.log files (default: logs)",
+    )
+    parser.add_argument(
+        "--yes",
+        action="store_true",
+        help="Skip the confirmation prompt.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: Optional[Sequence[str]] = None) -> None:
+    args = parse_args(argv)
+
+    if not args.database.exists():
+        raise SystemExit(f"Database not found: {args.database}")
+
+    if not args.yes:
+        response = input(
+            "This migration will recalculate AMC contest standings and modify log files. Continue? [y/N] "
+        ).strip().lower()
+        if response != "y":
+            print("Aborting…")
+            return
+
+    with connect(args.database) as conn:
+        contests = fetch_contests(conn)
+        if not contests:
+            print("No matching AMC contests found. Nothing to do.")
+        else:
+            for contest in contests:
+                participant_count, scores = regrade_contest(conn, contest)
+                conn.commit()
+                print(
+                    f"Regraded contest {contest.name} ({contest.contest_id}) — "
+                    f"updated {participant_count} participant(s)."
+                )
+                for user_id, score in sorted(scores.items()):
+                    print(f"  user {user_id}: {score:.1f} points")
+
+    changed_logs = fix_tokenization_issues(args.logs_dir)
+    if changed_logs:
+        print("Corrected tokenization spelling in:")
+        for path in changed_logs:
+            print(f"  {path}")
+    else:
+        print("No tokenization typos found in application logs.")
 
 
 if __name__ == "__main__":
