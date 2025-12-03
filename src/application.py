@@ -585,7 +585,7 @@ def settings():
     return render_template("settings.html", show_tags=show_tags, highlight_tags=highlight_tags, timed_mode=timed_mode)
 
 @app.route("/settings/apikeys")
-@login_required
+@api_login_required
 def getapikeys():
     user_id = session['user_id']
 
@@ -601,7 +601,7 @@ def getapikeys():
     return json_success(apikeys)
     
 @app.route("/settings/delapikey/<apikey>")
-@login_required
+@api_login_required
 def delapikey(apikey):
     user_id = session['user_id']
 
