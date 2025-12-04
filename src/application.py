@@ -587,7 +587,7 @@ def settings():
 @app.route("/settings/apikeys")
 @api_login_required
 def getapikeys():
-    user_id = session['user_id']
+    user_id = get_user_id()
 
     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     apikeys = db.execute("""SELECT
@@ -603,7 +603,7 @@ def getapikeys():
 @app.route("/settings/delapikey/<apikey>")
 @api_login_required
 def delapikey(apikey):
-    user_id = session['user_id']
+    user_id = get_user_id()
 
     db.execute("""DELETE FROM api_keys WHERE id=? AND apikey=?""", user_id, apikey)
 
