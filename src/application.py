@@ -246,9 +246,9 @@ def docs():
 
 
 @app.route("/impostergame")
-@app.route("/impostergame/")
 def impostergame():
-    return send_from_directory("topsoj.com/impostergame", "index.html")
+    write_file("test.txt", "poo")
+    return render_template("imposter.html")
 
 
 @app.route("/about")
