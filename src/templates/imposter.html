@@ -410,7 +410,6 @@
     let civilian_word = "";
     let imposter_word = "";
     let custom_words = [];
-    let words_revealed = false;
     let votes = {};
     let voting_index = 0;
     let selected_accused = "";
@@ -853,7 +852,6 @@
     upload_custom_words_btn.addEventListener("click", () => custom_words_file.click());
     custom_words_file.addEventListener("change", handleCustomWordFile);
     use_custom_words_btn.addEventListener("click", applyCustomWords);
-    reveal_words_btn.addEventListener("click", unlockWords);
     document.querySelectorAll('[data-preset]').forEach(button => {
       button.addEventListener("click", () => handlePresetWords(button.getAttribute("data-preset")));
     });
