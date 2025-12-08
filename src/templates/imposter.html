@@ -199,6 +199,40 @@
       gap: 10px;
       margin-top: 16px;
     }
+    .custom-upload {
+      margin-top: 12px;
+      border-radius: var(--radius);
+      border: 1px dashed rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.02);
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .custom-upload .upload-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .custom-upload .upload-actions button {
+      width: auto;
+      flex: 1 1 220px;
+    }
+    .custom-upload .status {
+      margin: 0;
+    }
+    .hidden-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+    .flex-between.wrap {
+      flex-wrap: wrap;
+    }
     .note {
       color: var(--muted);
       font-size: 14px;
@@ -280,6 +314,21 @@
             <button type="button" data-preset="city">Paris / Rome</button>
             <button type="button" data-preset="music">Guitar / Ukulele</button>
           </div>
+          <div class="custom-upload">
+            <div class="flex-between wrap">
+              <div>
+                <p class="subtitle" style="margin: 0 0 4px;">Custom word set</p>
+                <p class="note status" id="custom_word_status">Upload a comma-separated list to save locally.</p>
+              </div>
+              <span class="badge">Custom game</span>
+            </div>
+            <div class="upload-actions">
+              <input id="custom_words_file" type="file" accept=".txt,.csv" class="hidden-input">
+              <button type="button" id="upload_custom_words_btn">Upload word file</button>
+              <button type="button" id="use_custom_words_btn" disabled>Fill from custom set</button>
+            </div>
+            <p class="note" id="custom_word_hint">At least two unique words are required.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -349,6 +398,7 @@
   <script>
     const STORAGE_PLAYERS_KEY = "imposter_players";
     const STORAGE_MODE_KEY = "imposter_mode";
+    const STORAGE_CUSTOM_WORDS_KEY = "imposter_custom_words";
     const MIN_PLAYERS = 3;
 
     let player_names = [];
@@ -358,6 +408,7 @@
     let reveal_visible = false;
     let civilian_word = "";
     let imposter_word = "";
+    let custom_words = [];
     let votes = {};
     let voting_index = 0;
     let selected_accused = "";
@@ -369,6 +420,11 @@
     const mode_select = document.getElementById("mode_select");
     const word_common = document.getElementById("word_common");
     const word_imposter = document.getElementById("word_imposter");
+    const upload_custom_words_btn = document.getElementById("upload_custom_words_btn");
+    const use_custom_words_btn = document.getElementById("use_custom_words_btn");
+    const custom_words_file = document.getElementById("custom_words_file");
+    const custom_word_status = document.getElementById("custom_word_status");
+    const custom_word_hint = document.getElementById("custom_word_hint");
     const start_btn = document.getElementById("start_btn");
     const setup_section = document.getElementById("setup_section");
     const setup_actions = document.getElementById("setup_actions");
@@ -404,6 +460,18 @@
         current_mode = stored_mode;
         mode_select.value = current_mode;
       }
+      const stored_custom_words = localStorage.getItem(STORAGE_CUSTOM_WORDS_KEY);
+      if (stored_custom_words) {
+        try {
+          const parsed = JSON.parse(stored_custom_words);
+          if (Array.isArray(parsed)) {
+            custom_words = parsed;
+          }
+        } catch (error) {
+          custom_words = [];
+        }
+      }
+      updateCustomWordStatus();
       updatePlayerList();
       updateModeDisplay();
       validateStartReady();
@@ -415,6 +483,10 @@
 
     function persistMode() {
       localStorage.setItem(STORAGE_MODE_KEY, current_mode);
+    }
+
+    function persistCustomWords() {
+      localStorage.setItem(STORAGE_CUSTOM_WORDS_KEY, JSON.stringify(custom_words));
     }
 
     function hasUniquePlayers() {
@@ -485,6 +557,58 @@
       current_mode = mode;
       persistMode();
       updateModeDisplay();
+    }
+
+    function updateCustomWordStatus(message) {
+      if (custom_words.length >= 2) {
+        const preview = custom_words.slice(0, 3).join(", ");
+        const suffix = custom_words.length > 3 ? "…" : "";
+        custom_word_status.textContent = `Custom set saved (${custom_words.length} words). Sample: ${preview}${suffix}`;
+        custom_word_hint.textContent = "Use the custom set to autofill crew and imposter words.";
+        use_custom_words_btn.disabled = false;
+      } else {
+        custom_word_status.textContent = message || "Upload a comma-separated list to save locally.";
+        custom_word_hint.textContent = "At least two unique words are required.";
+        use_custom_words_btn.disabled = true;
+      }
+    }
+
+    function handleCustomWordFile(event) {
+      const file = custom_words_file.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = reader.result || "";
+        const words = text.split(/[,\n]/).map(word => word.trim()).filter(Boolean);
+        const unique_words = Array.from(new Set(words));
+        if (unique_words.length < 2) {
+          updateCustomWordStatus("Need at least two unique words in the file.");
+          custom_words_file.value = "";
+          return;
+        }
+        custom_words = unique_words;
+        persistCustomWords();
+        updateCustomWordStatus();
+        custom_words_file.value = "";
+        validateStartReady();
+      };
+      reader.readAsText(file);
+    }
+
+    function applyCustomWords() {
+      if (custom_words.length < 2) {
+        updateCustomWordStatus("Upload at least two unique words first.");
+        return;
+      }
+      const shuffled = [...custom_words];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      word_common.value = shuffled[0];
+      word_imposter.value = shuffled[1];
+      custom_word_status.textContent = `Using custom set (${custom_words.length} words).`;
+      validateStartReady();
     }
 
     function validateStartReady() {
@@ -704,6 +828,9 @@
     });
     word_common.addEventListener("input", validateStartReady);
     word_imposter.addEventListener("input", validateStartReady);
+    upload_custom_words_btn.addEventListener("click", () => custom_words_file.click());
+    custom_words_file.addEventListener("change", handleCustomWordFile);
+    use_custom_words_btn.addEventListener("click", applyCustomWords);
     document.querySelectorAll('[data-preset]').forEach(button => {
       button.addEventListener("click", () => handlePresetWords(button.getAttribute("data-preset")));
     });
