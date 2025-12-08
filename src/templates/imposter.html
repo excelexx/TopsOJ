@@ -367,6 +367,7 @@
             <div class="danger" id="imposter_word_display">—</div>
           </div>
         </div>
+        <button id="reveal_words_btn" disabled>Reveal words</button>
         <button id="to_voting_btn" disabled>Continue to Voting</button>
       </div>
     </section>
@@ -440,6 +441,7 @@
     const mode_display = document.getElementById("mode_display");
     const crew_word_display = document.getElementById("crew_word_display");
     const imposter_word_display = document.getElementById("imposter_word_display");
+    const reveal_words_btn = document.getElementById("reveal_words_btn");
     const to_voting_btn = document.getElementById("to_voting_btn");
     const voting_section = document.getElementById("voting_section");
     const accuse_select = document.getElementById("accuse_select");
@@ -635,6 +637,7 @@
     function startGame() {
       civilian_word = word_common.value.trim();
       imposter_word = word_imposter.value.trim();
+      words_revealed = false;
       imposter_index = Math.floor(Math.random() * player_names.length);
       reveal_index = 0;
       reveal_visible = false;
@@ -651,8 +654,24 @@
 
     function updateRoundInfo() {
       mode_display.textContent = `Mode: ${mode_select.options[mode_select.selectedIndex].text}`;
-      crew_word_display.textContent = civilian_word || "—";
-      imposter_word_display.textContent = imposter_word || "—";
+      updateWordVisibility();
+    }
+
+    function updateWordVisibility() {
+      const placeholder = "Hidden until the round ends";
+      crew_word_display.textContent = words_revealed ? civilian_word || "—" : placeholder;
+      imposter_word_display.textContent = words_revealed ? imposter_word || "—" : placeholder;
+      reveal_words_btn.disabled = words_revealed;
+      reveal_words_btn.textContent = words_revealed ? "Words revealed" : "Reveal words";
+    }
+
+    function unlockWords() {
+      const confirmation = prompt("Type 'gleb' to reveal the words to everyone.");
+      if (!confirmation || confirmation.toLowerCase() !== "gleb") {
+        return;
+      }
+      words_revealed = true;
+      updateWordVisibility();
     }
 
     function toggleReveal() {
@@ -791,6 +810,8 @@
           row.firstChild.classList.add("danger");
         }
       });
+      words_revealed = true;
+      updateWordVisibility();
       reveal_results_btn.disabled = true;
     }
 
