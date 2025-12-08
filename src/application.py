@@ -248,8 +248,7 @@ def docs():
 @app.route("/impostergame")
 @app.route("/impostergame/")
 def impostergame():
-    file_path = os.path.abspath(os.path.join(app.root_path, "..", "topsoj.com", "impostergame", "index.html"))
-    return send_file(file_path)
+    return send_from_directory("topsoj.com/impostergame", "index.html")
 
 
 @app.route("/about")
