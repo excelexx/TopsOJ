@@ -245,6 +245,12 @@ def docs():
     return redirect(app.config['DOCS_URL'])
 
 
+@app.route("/impostergame")
+@app.route("/impostergame/")
+def impostergame():
+    return send_from_directory("topsoj.com/impostergame", "index.html")
+
+
 @app.route("/about")
 def about():
     return render_template("about.html")

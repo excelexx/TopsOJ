@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imposter Game</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #111420;
+      --accent: #7ad8ff;
+      --text: #e8ecf5;
+      --muted: #a4afc3;
+      --danger: #ff7b7b;
+      --radius: 16px;
+      --transition: 0.25s ease;
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(122,216,255,0.08), transparent 30%),
+                  radial-gradient(circle at 80% 10%, rgba(255,123,123,0.06), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: min(1100px, 100%);
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      border: 1px solid rgba(122,216,255,0.1);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: 0.4px;
+    }
+    p.subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+    .panel {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 16px;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .panel:hover {
+      border-color: rgba(122,216,255,0.25);
+      transform: translateY(-2px);
+      background: rgba(122,216,255,0.03);
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      font-size: 14px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: 15px;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(122,216,255,0.15);
+    }
+    button {
+      background: linear-gradient(135deg, var(--accent), #5ab8ff);
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(90,184,255,0.25);
+    }
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .inline {
+      display: flex;
+      gap: 12px;
+    }
+    .inline input { flex: 1; }
+    .player-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+    }
+    .pill span { font-weight: 600; }
+    .pill button {
+      width: auto;
+      padding: 8px 10px;
+      background: rgba(255,123,123,0.15);
+      color: #ffc8c8;
+      border: 1px solid rgba(255,123,123,0.3);
+      box-shadow: none;
+    }
+    .pill button:hover { transform: translateY(-1px); }
+    .preset-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .preset-buttons button {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: none;
+    }
+    .preset-buttons button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .card {
+      text-align: center;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px dashed rgba(255,255,255,0.14);
+      min-height: 180px;
+      display: grid;
+      gap: 12px;
+      align-items: center;
+      justify-items: center;
+    }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--accent);
+      letter-spacing: 0.4px;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .chip.active {
+      border-color: var(--accent);
+      background: rgba(122,216,255,0.08);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .controls {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .votes {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vote-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+    }
+    .highlight { color: var(--accent); }
+    .danger { color: var(--danger); }
+    .hidden { display: none; }
+    @media (min-width: 820px) {
+      .grid.two {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Imposter Game</h1>
+    <p class="subtitle">Standalone party game hosted on topsoj.com: create players, pick your mode, and pass the device to reveal roles before the voting showdown.</p>
+    <section id="setup_section" class="grid two">
+      <div class="panel">
+        <div class="section-title">
+          <h2>Players</h2>
+          <span class="badge" id="player_count_badge">0 ready</span>
+        </div>
+        <div class="inline">
+          <input id="player_input" type="text" placeholder="Add player name" autocomplete="off">
+          <button id="add_player_btn">Add</button>
+        </div>
+        <div class="player-list" id="player_list"></div>
+      </div>
+      <div class="grid" style="height:100%">
+        <div class="panel">
+          <div class="section-title">
+            <h2>Mode</h2>
+            <span class="badge">Saved locally</span>
+          </div>
+          <select id="mode_select">
+            <option value="classic">Classic</option>
+            <option value="chaos">Chaos</option>
+            <option value="stealth">Stealth</option>
+          </select>
+          <div class="preset-buttons">
+            <button type="button" data-mode="classic">Classic</button>
+            <button type="button" data-mode="chaos">Chaos</button>
+            <button type="button" data-mode="stealth">Stealth</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="section-title">
+            <h2>Words</h2>
+            <span class="badge">Pick a duo</span>
+          </div>
+          <label for="word_common">Word for crew</label>
+          <input id="word_common" type="text" placeholder="e.g., Lighthouse">
+          <label for="word_imposter">Word for imposter</label>
+          <input id="word_imposter" type="text" placeholder="e.g., Flashlight">
+          <div class="preset-buttons">
+            <button type="button" data-preset="space">Galaxy / Solar System</button>
+            <button type="button" data-preset="food">Pasta / Noodles</button>
+            <button type="button" data-preset="city">Paris / Rome</button>
+            <button type="button" data-preset="music">Guitar / Ukulele</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls" id="setup_actions">
+      <button id="start_btn" disabled>Start Game</button>
+      <p class="note" id="setup_feedback">Add at least three unique players and both words to begin.</p>
+    </div>
+    <section id="reveal_section" class="grid two hidden" aria-live="polite">
+      <div class="panel">
+        <div class="section-title">
+          <h2 id="reveal_heading">Reveal</h2>
+          <span class="badge" id="reveal_progress">Player 1 of 1</span>
+        </div>
+        <div class="card" id="reveal_card">
+          <div class="badge" id="reveal_status">Ready</div>
+          <h3 id="reveal_player">Pass to Player</h3>
+          <p id="reveal_text" class="subtitle">Tap reveal to view your role. Hide it before handing over.</p>
+          <div class="inline" style="width:100%">
+            <button id="reveal_toggle_btn">Reveal</button>
+            <button id="next_player_btn" disabled>Next</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="section-title">
+          <h2>Round Info</h2>
+          <span class="badge" id="mode_display">Mode: Classic</span>
+        </div>
+        <div class="card" style="min-height:140px">
+          <div>
+            <p class="subtitle">Crew word</p>
+            <div class="highlight" id="crew_word_display">—</div>
+          </div>
+          <div>
+            <p class="subtitle">Imposter word</p>
+            <div class="danger" id="imposter_word_display">—</div>
+          </div>
+        </div>
+        <button id="to_voting_btn" disabled>Continue to Voting</button>
+      </div>
+    </section>
+    <section id="voting_section" class="grid two hidden">
+      <div class="panel">
+        <div class="section-title">
+          <h2 id="voter_heading">Voting</h2>
+          <span class="badge" id="voting_progress">Vote 1 of 1</span>
+        </div>
+        <div class="grid">
+          <label for="accuse_select">Select who you accuse</label>
+          <select id="accuse_select"></select>
+          <button id="cast_vote_btn" disabled>Cast Vote</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="section-title">
+          <h2>Results</h2>
+          <span class="badge">Reveal after everyone votes</span>
+        </div>
+        <div class="votes" id="votes_list"></div>
+        <div class="inline">
+          <button id="reveal_results_btn" disabled>Reveal Results</button>
+          <button id="play_again_btn">Play Again</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const STORAGE_PLAYERS_KEY = "imposter_players";
+    const STORAGE_MODE_KEY = "imposter_mode";
+    const MIN_PLAYERS = 3;
+
+    let player_names = [];
+    let current_mode = "classic";
+    let imposter_index = -1;
+    let reveal_index = 0;
+    let reveal_visible = false;
+    let civilian_word = "";
+    let imposter_word = "";
+    let votes = {};
+    let voting_index = 0;
+    let selected_accused = "";
+
+    const player_input = document.getElementById("player_input");
+    const add_player_btn = document.getElementById("add_player_btn");
+    const player_list = document.getElementById("player_list");
+    const player_count_badge = document.getElementById("player_count_badge");
+    const mode_select = document.getElementById("mode_select");
+    const word_common = document.getElementById("word_common");
+    const word_imposter = document.getElementById("word_imposter");
+    const start_btn = document.getElementById("start_btn");
+    const setup_section = document.getElementById("setup_section");
+    const setup_actions = document.getElementById("setup_actions");
+    const setup_feedback = document.getElementById("setup_feedback");
+    const reveal_section = document.getElementById("reveal_section");
+    const reveal_heading = document.getElementById("reveal_heading");
+    const reveal_progress = document.getElementById("reveal_progress");
+    const reveal_status = document.getElementById("reveal_status");
+    const reveal_player = document.getElementById("reveal_player");
+    const reveal_text = document.getElementById("reveal_text");
+    const reveal_toggle_btn = document.getElementById("reveal_toggle_btn");
+    const next_player_btn = document.getElementById("next_player_btn");
+    const mode_display = document.getElementById("mode_display");
+    const crew_word_display = document.getElementById("crew_word_display");
+    const imposter_word_display = document.getElementById("imposter_word_display");
+    const to_voting_btn = document.getElementById("to_voting_btn");
+    const voting_section = document.getElementById("voting_section");
+    const accuse_select = document.getElementById("accuse_select");
+    const cast_vote_btn = document.getElementById("cast_vote_btn");
+    const reveal_results_btn = document.getElementById("reveal_results_btn");
+    const play_again_btn = document.getElementById("play_again_btn");
+    const votes_list = document.getElementById("votes_list");
+    const voter_heading = document.getElementById("voter_heading");
+    const voting_progress = document.getElementById("voting_progress");
+
+    function initApp() {
+      const stored_players = localStorage.getItem(STORAGE_PLAYERS_KEY);
+      if (stored_players) {
+        player_names = JSON.parse(stored_players);
+      }
+      const stored_mode = localStorage.getItem(STORAGE_MODE_KEY);
+      if (stored_mode) {
+        current_mode = stored_mode;
+        mode_select.value = current_mode;
+      }
+      updatePlayerList();
+      updateModeDisplay();
+      validateStartReady();
+    }
+
+    function persistPlayers() {
+      localStorage.setItem(STORAGE_PLAYERS_KEY, JSON.stringify(player_names));
+    }
+
+    function persistMode() {
+      localStorage.setItem(STORAGE_MODE_KEY, current_mode);
+    }
+
+    function hasUniquePlayers() {
+      return new Set(player_names.map(name => name.toLowerCase())).size === player_names.length;
+    }
+
+    function addPlayer() {
+      const name = player_input.value.trim();
+      if (!name) return;
+      const duplicate = player_names.some(existing => existing.toLowerCase() === name.toLowerCase());
+      if (duplicate) {
+        setup_feedback.textContent = "Player names must be unique.";
+        return;
+      }
+      player_names.push(name);
+      player_input.value = "";
+      persistPlayers();
+      updatePlayerList();
+      validateStartReady();
+    }
+
+    function removePlayer(index) {
+      player_names.splice(index, 1);
+      persistPlayers();
+      updatePlayerList();
+      validateStartReady();
+    }
+
+    function updatePlayerList() {
+      player_list.innerHTML = "";
+      player_names.forEach((name, index) => {
+        const item = document.createElement("div");
+        item.className = "pill";
+        const text = document.createElement("span");
+        text.textContent = name;
+        const remove_btn = document.createElement("button");
+        remove_btn.textContent = "Remove";
+        remove_btn.addEventListener("click", () => removePlayer(index));
+        item.appendChild(text);
+        item.appendChild(remove_btn);
+        player_list.appendChild(item);
+      });
+      player_count_badge.textContent = `${player_names.length} ready`;
+    }
+
+    function handlePresetWords(key) {
+      if (key === "space") {
+        word_common.value = "Galaxy";
+        word_imposter.value = "Solar System";
+      }
+      if (key === "food") {
+        word_common.value = "Pasta";
+        word_imposter.value = "Noodles";
+      }
+      if (key === "city") {
+        word_common.value = "Paris";
+        word_imposter.value = "Rome";
+      }
+      if (key === "music") {
+        word_common.value = "Guitar";
+        word_imposter.value = "Ukulele";
+      }
+      validateStartReady();
+    }
+
+    function handlePresetMode(mode) {
+      mode_select.value = mode;
+      current_mode = mode;
+      persistMode();
+      updateModeDisplay();
+    }
+
+    function validateStartReady() {
+      const common_word = word_common.value.trim();
+      const imposter_word_value = word_imposter.value.trim();
+      const words_ready = common_word.length > 0 && imposter_word_value.length > 0;
+      const words_distinct = common_word.toLowerCase() !== imposter_word_value.toLowerCase();
+      const enough_players = player_names.length >= MIN_PLAYERS;
+      const unique_players = hasUniquePlayers();
+      let feedback = "Ready to start.";
+      if (!enough_players) {
+        feedback = "Add at least three players to continue.";
+      } else if (!unique_players) {
+        feedback = "Player names must be unique.";
+      } else if (!words_ready) {
+        feedback = "Enter both crew and imposter words.";
+      } else if (!words_distinct) {
+        feedback = "Crew and imposter words must differ.";
+      }
+      start_btn.disabled = !(words_ready && words_distinct && enough_players && unique_players);
+      setup_feedback.textContent = feedback;
+    }
+
+    function startGame() {
+      civilian_word = word_common.value.trim();
+      imposter_word = word_imposter.value.trim();
+      imposter_index = Math.floor(Math.random() * player_names.length);
+      reveal_index = 0;
+      reveal_visible = false;
+      reveal_section.classList.remove("hidden");
+      setup_section.classList.add("hidden");
+      setup_actions.classList.add("hidden");
+      voting_section.classList.add("hidden");
+      to_voting_btn.disabled = true;
+      next_player_btn.disabled = true;
+      updateReveal();
+      updateRoundInfo();
+      resetVotes();
+    }
+
+    function updateRoundInfo() {
+      mode_display.textContent = `Mode: ${mode_select.options[mode_select.selectedIndex].text}`;
+      crew_word_display.textContent = civilian_word || "—";
+      imposter_word_display.textContent = imposter_word || "—";
+    }
+
+    function toggleReveal() {
+      reveal_visible = !reveal_visible;
+      if (reveal_visible) {
+        const is_imposter = reveal_index === imposter_index;
+        reveal_status.textContent = is_imposter ? "You are the Imposter" : "You are Crew";
+        reveal_status.className = "badge" + (is_imposter ? " danger" : " highlight");
+        reveal_text.textContent = is_imposter ? "Blend in. Listen carefully." : civilian_word;
+        reveal_text.className = is_imposter ? "danger" : "highlight";
+        reveal_toggle_btn.textContent = "Hide";
+        next_player_btn.disabled = false;
+      } else {
+        reveal_status.textContent = "Ready";
+        reveal_status.className = "badge";
+        reveal_text.textContent = "Tap reveal to view your role. Hide it before handing over.";
+        reveal_text.className = "subtitle";
+        reveal_toggle_btn.textContent = "Reveal";
+        next_player_btn.disabled = true;
+      }
+    }
+
+    function updateReveal() {
+      reveal_heading.textContent = `Reveal for ${player_names[reveal_index] || ""}`;
+      reveal_player.textContent = player_names[reveal_index] || "";
+      reveal_progress.textContent = `Player ${reveal_index + 1} of ${player_names.length}`;
+      if (reveal_visible) {
+        reveal_visible = false;
+        toggleReveal();
+      } else {
+        reveal_status.textContent = "Ready";
+        reveal_status.className = "badge";
+        reveal_text.textContent = "Tap reveal to view your role. Hide it before handing over.";
+        reveal_text.className = "subtitle";
+        reveal_toggle_btn.textContent = "Reveal";
+        next_player_btn.disabled = true;
+      }
+      if (reveal_index === player_names.length - 1) {
+        to_voting_btn.disabled = false;
+      }
+    }
+
+    function nextPlayer() {
+      if (reveal_index < player_names.length - 1) {
+        reveal_index += 1;
+        reveal_visible = false;
+        updateReveal();
+      }
+    }
+
+    function openVoting() {
+      reveal_section.classList.add("hidden");
+      voting_section.classList.remove("hidden");
+      voting_index = 0;
+      selected_accused = "";
+      cast_vote_btn.disabled = true;
+      reveal_results_btn.disabled = true;
+      populateAccuseSelect();
+      updateVotingProgress();
+      renderVotes();
+    }
+
+    function populateAccuseSelect() {
+      accuse_select.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Choose a player";
+      accuse_select.appendChild(placeholder);
+      player_names.forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        accuse_select.appendChild(option);
+      });
+      accuse_select.value = "";
+    }
+
+    function handleAccuseChange() {
+      selected_accused = accuse_select.value;
+      cast_vote_btn.disabled = selected_accused === "";
+    }
+
+    function castVote() {
+      if (!selected_accused) return;
+      if (!votes[selected_accused]) {
+        votes[selected_accused] = 0;
+      }
+      votes[selected_accused] += 1;
+      voting_index += 1;
+      renderVotes();
+      accuse_select.value = "";
+      selected_accused = "";
+      cast_vote_btn.disabled = true;
+      if (voting_index >= player_names.length) {
+        accuse_select.disabled = true;
+        cast_vote_btn.disabled = true;
+        reveal_results_btn.disabled = false;
+        voting_progress.textContent = "All votes in";
+        voter_heading.textContent = "Voting complete";
+      } else {
+        updateVotingProgress();
+      }
+    }
+
+    function renderVotes() {
+      votes_list.innerHTML = "";
+      player_names.forEach(name => {
+        const row = document.createElement("div");
+        row.className = "vote-row";
+        const label = document.createElement("span");
+        label.textContent = name;
+        const count = document.createElement("strong");
+        count.textContent = votes[name] ? votes[name] : 0;
+        row.appendChild(label);
+        row.appendChild(count);
+        votes_list.appendChild(row);
+      });
+    }
+
+    function updateVotingProgress() {
+      voter_heading.textContent = `Vote ${voting_index + 1}: ${player_names[voting_index] || ""}`;
+      voting_progress.textContent = `Vote ${voting_index + 1} of ${player_names.length}`;
+    }
+
+    function revealResults() {
+      const max_votes = Math.max(...player_names.map(name => votes[name] || 0));
+      const winners = player_names.filter(name => (votes[name] || 0) === max_votes);
+      votes_list.querySelectorAll(".vote-row").forEach(row => {
+        const name = row.firstChild.textContent;
+        const is_imposter = name === player_names[imposter_index];
+        if (winners.includes(name)) {
+          row.style.borderColor = "var(--accent)";
+          row.style.background = "rgba(122,216,255,0.08)";
+        }
+        if (is_imposter) {
+          row.firstChild.classList.add("danger");
+        }
+      });
+      reveal_results_btn.disabled = true;
+    }
+
+    function resetVotes() {
+      votes = {};
+      voting_index = 0;
+      selected_accused = "";
+      accuse_select.disabled = false;
+      cast_vote_btn.disabled = true;
+      reveal_results_btn.disabled = true;
+      renderVotes();
+    }
+
+    function playAgain() {
+      word_common.value = "";
+      word_imposter.value = "";
+      resetVotes();
+      voting_section.classList.add("hidden");
+      reveal_section.classList.add("hidden");
+      setup_section.classList.remove("hidden");
+      setup_actions.classList.remove("hidden");
+      validateStartReady();
+    }
+
+    player_input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        addPlayer();
+      }
+    });
+    add_player_btn.addEventListener("click", addPlayer);
+    mode_select.addEventListener("change", () => {
+      current_mode = mode_select.value;
+      persistMode();
+      updateModeDisplay();
+    });
+    word_common.addEventListener("input", validateStartReady);
+    word_imposter.addEventListener("input", validateStartReady);
+    document.querySelectorAll('[data-preset]').forEach(button => {
+      button.addEventListener("click", () => handlePresetWords(button.getAttribute("data-preset")));
+    });
+    document.querySelectorAll('[data-mode]').forEach(button => {
+      button.addEventListener("click", () => handlePresetMode(button.getAttribute("data-mode")));
+    });
+    start_btn.addEventListener("click", startGame);
+    reveal_toggle_btn.addEventListener("click", toggleReveal);
+    next_player_btn.addEventListener("click", () => {
+      reveal_visible = false;
+      nextPlayer();
+    });
+    to_voting_btn.addEventListener("click", openVoting);
+    accuse_select.addEventListener("change", handleAccuseChange);
+    cast_vote_btn.addEventListener("click", castVote);
+    reveal_results_btn.addEventListener("click", revealResults);
+    play_again_btn.addEventListener("click", playAgain);
+
+    function updateModeDisplay() {
+      mode_display.textContent = `Mode: ${mode_select.options[mode_select.selectedIndex].text}`;
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
