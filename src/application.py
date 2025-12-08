@@ -245,6 +245,13 @@ def docs():
     return redirect(app.config['DOCS_URL'])
 
 
+@app.route("/impostergame")
+@app.route("/impostergame/")
+def impostergame():
+    file_path = os.path.abspath(os.path.join(app.root_path, "..", "topsoj.com", "impostergame", "index.html"))
+    return send_file(file_path)
+
+
 @app.route("/about")
 def about():
     return render_template("about.html")
