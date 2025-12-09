@@ -893,8 +893,8 @@
         reveal_text.textContent = getRevealPrompt();
         reveal_text.className = "subtitle";
         reveal_toggle_btn.textContent = "Reveal";
-        next_player_btn.disabled = reveal_index === player_names.length - 1;
-        next_player_btn.textContent = reveal_index === player_names.length - 1 ? "Finish" : "Next";
+        next_player_btn.disabled = on_last_player;
+        next_player_btn.textContent = on_last_player ? "Finish" : "Next";
       }
     }
 
