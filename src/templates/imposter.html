@@ -737,6 +737,9 @@
               <input id="custom_words_file" type="file" accept=".txt,.csv" class="hidden-input">
               <button type="button" id="upload_custom_words_btn">Upload word file</button>
               <button type="button" id="load_clash_btn">Load Clash Royale set</button>
+              <button type="button" id="load_contest_math_btn">Load contest math set</button>
+              <button type="button" id="load_grade_set_btn">Load class roster</button>
+              <button type="button" id="load_teacher_set_btn">Load teacher roster</button>
               <button type="button" id="use_custom_words_btn" disabled>Fill from custom set</button>
             </div>
             <p class="note" id="custom_word_hint">At least two unique words are required.</p>
@@ -867,6 +870,28 @@
       "Spear Goblins","Spirit Empress","Suspicious Bush","Tesla","The Log","Three Musketeers","Tombstone",
       "Tornado","Valkyrie","Vines","Void","Wall Breakers","Witch","Wizard","X-Bow","Zap","Zappies"
     ];
+    const CONTEST_MATH_SET = [
+      "quadratic formula","imaginary number","incircle","circumcircle","polynomial","totient",
+      "modular arithmetic","quadrilateral","binomial coefficient","determinant","limit","derivative",
+      "integral","asymptote","matrix","logarithm","exponential","factorial","permutation","combination",
+      "bijection","inequality","inflection point","Taylor series","complex plane","unit circle","argument",
+      "magnitude","tangent line","chord","radius","centroid","prime number","composite number","gcd","lcm",
+      "Euclidean algorithm","arithmetic sequence","geometric sequence","expected value","standard deviation",
+      "regression","tree","pigeonhole principle","symmetry","homothety","dilation","rotation","reflection",
+      "similar triangles","arithmetic mean","geometric mean","binomial theorem","roots of unity",
+      "Diophantine equation","continued fraction"
+    ];
+    const GRADE_ROSTER_SET = [
+      "Ansh Agarwal","Fiona Chan","Emma Chen","Jerry Chen","Ziwen Chen","Veronica Davey-Young",
+      "Rameez Farook","Anjali Gupta","Glenn Huang","Victor Jiang","Jerry Li","Linda Lian","Amy Lie",
+      "Eric Ma","Raymond Mi","Bailey Min","Maxim Mohareb","Alvin Pan","Emily Pan","Tom Sharma",
+      "Elizabeth Soutchanski","Bavinesh Thavarajah","Ariana Visram","Susannah Welke","Richard Xiong",
+      "Jerry Yang","Bryan Yao","Alexander Zhang","Emilee Zhang","Michael Zhang","Stanley Zhou"
+    ];
+    const TEACHER_ROSTER_SET = [
+      "Ms Oliver","Mr Patterson","Ms Tam","Ms Elamad","Ms Chan","Ms Lin","Ms Maharaj","Ms Woods",
+      "Ms Balkissoon","Ms Brennan","Ms Lajeunesse","Mr Anthony","Ms Koutroubis","Ms Miller","Mr Hillman"
+    ];
     const MIN_PLAYERS = 3;
 
     let player_names = [];
@@ -908,6 +933,9 @@
     const word_imposter = document.getElementById("word_imposter");
     const upload_custom_words_btn = document.getElementById("upload_custom_words_btn");
     const load_clash_btn = document.getElementById("load_clash_btn");
+    const load_contest_math_btn = document.getElementById("load_contest_math_btn");
+    const load_grade_set_btn = document.getElementById("load_grade_set_btn");
+    const load_teacher_set_btn = document.getElementById("load_teacher_set_btn");
     const use_custom_words_btn = document.getElementById("use_custom_words_btn");
     const custom_words_file = document.getElementById("custom_words_file");
     const custom_word_status = document.getElementById("custom_word_status");
@@ -1182,12 +1210,9 @@
 
     function updateCustomWordStatus(message) {
       if (custom_words.length >= 2) {
-        const using_clash = custom_word_source === "clash";
-        const descriptor = using_clash ? "Clash Royale deck saved" : "Custom set saved";
+        const descriptor = getCustomSourceDescriptor();
         custom_word_status.textContent = `${descriptor} (${custom_words.length} words). Ready to assign.`;
-        custom_word_hint.textContent = using_clash
-          ? "Use Fill from custom set to draw two random cards."
-          : "Use the custom set to assign hidden crew and imposter words.";
+        custom_word_hint.textContent = getCustomSourceHint();
         use_custom_words_btn.disabled = false;
         flashElement(custom_upload_panel);
       } else {
@@ -1232,10 +1257,11 @@
       }
       word_common.value = shuffled[0];
       word_imposter.value = shuffled[1];
-      const from_clash = custom_word_source === "clash";
-      custom_word_status.textContent = `Using ${from_clash ? "Clash Royale" : "custom"} set (${custom_words.length} words).`;
-      updateWordStatus(from_clash ? "Clash Royale cards assigned." : "Custom words assigned.");
-      showToast(from_clash ? "Clash Royale pair assigned and ready!" : "Custom words assigned.", "success");
+      const descriptor = getCustomSourceDescriptor().toLowerCase();
+      custom_word_status.textContent = `Using ${descriptor} (${custom_words.length} words).`;
+      const assigned_message = getCustomAssignedMessage();
+      updateWordStatus(assigned_message);
+      showToast(getCustomAssignedToast(), "success");
       flashElement(status_words_card);
       validateStartReady();
     }
@@ -1245,10 +1271,107 @@
       custom_word_source = "clash";
       persistCustomWords();
       updateCustomWordStatus("Clash Royale set loaded and saved.");
-      custom_word_hint.textContent = "Tap fill to draw two random Clash Royale cards.";
+      custom_word_hint.textContent = getCustomSourceHint();
       showToast("Clash Royale deck loaded successfully.", "success");
       flashElement(status_words_card);
       validateStartReady();
+    }
+
+    function loadContestMathSet() {
+      custom_words = [...CONTEST_MATH_SET];
+      custom_word_source = "contest_math";
+      persistCustomWords();
+      updateCustomWordStatus("Contest math set loaded and saved.");
+      custom_word_hint.textContent = getCustomSourceHint();
+      showToast("Contest math list loaded successfully.", "success");
+      flashElement(status_words_card);
+      validateStartReady();
+    }
+
+    function loadGradeRosterSet() {
+      custom_words = [...GRADE_ROSTER_SET];
+      custom_word_source = "grade";
+      persistCustomWords();
+      updateCustomWordStatus("Class roster loaded and saved.");
+      custom_word_hint.textContent = getCustomSourceHint();
+      showToast("Class roster loaded successfully.", "success");
+      flashElement(status_words_card);
+      validateStartReady();
+    }
+
+    function loadTeacherRosterSet() {
+      custom_words = [...TEACHER_ROSTER_SET];
+      custom_word_source = "teacher";
+      persistCustomWords();
+      updateCustomWordStatus("Teacher roster loaded and saved.");
+      custom_word_hint.textContent = getCustomSourceHint();
+      showToast("Teacher roster loaded successfully.", "success");
+      flashElement(status_words_card);
+      validateStartReady();
+    }
+
+    function getCustomSourceDescriptor() {
+      switch (custom_word_source) {
+        case "clash":
+          return "Clash Royale deck";
+        case "contest_math":
+          return "Contest math set";
+        case "grade":
+          return "Class roster";
+        case "teacher":
+          return "Teacher roster";
+        case "upload":
+          return "Custom set";
+        case "restored":
+          return "Saved set";
+        default:
+          return "Custom set";
+      }
+    }
+
+    function getCustomSourceHint() {
+      switch (custom_word_source) {
+        case "clash":
+          return "Use Fill from custom set to draw two random cards.";
+        case "contest_math":
+          return "Use Fill from custom set to draw two random contest math terms.";
+        case "grade":
+          return "Use Fill from custom set to assign two random classmates.";
+        case "teacher":
+          return "Use Fill from custom set to assign two random teachers.";
+        default:
+          return "Use the custom set to assign hidden crew and imposter words.";
+      }
+    }
+
+    function getCustomAssignedMessage() {
+      switch (custom_word_source) {
+        case "clash":
+          return "Clash Royale cards assigned.";
+        case "contest_math":
+          return "Contest math terms assigned.";
+        case "grade":
+          return "Classmates assigned.";
+        case "teacher":
+          return "Teachers assigned.";
+        default:
+          return "Custom words assigned.";
+      }
+    }
+
+    function getCustomAssignedToast() {
+      switch (custom_word_source) {
+        case "clash":
+          return "Clash Royale pair assigned and ready!";
+        case "contest_math":
+          return "Contest math pair assigned and ready!";
+        case "grade":
+          return "Class roster pair assigned and ready!";
+        case "teacher":
+          return "Teacher roster pair assigned and ready!";
+        default:
+          return "Custom words assigned.";
+      }
     }
 
     function updateWordStatus(customMessage) {
@@ -1607,6 +1730,9 @@
     upload_custom_words_btn.addEventListener("click", () => custom_words_file.click());
     custom_words_file.addEventListener("change", handleCustomWordFile);
     load_clash_btn.addEventListener("click", loadClashRoyaleSet);
+    load_contest_math_btn.addEventListener("click", loadContestMathSet);
+    load_grade_set_btn.addEventListener("click", loadGradeRosterSet);
+    load_teacher_set_btn.addEventListener("click", loadTeacherRosterSet);
     use_custom_words_btn.addEventListener("click", applyCustomWords);
     reveal_words_btn.addEventListener("click", unlockWords);
     document.querySelectorAll('[data-preset]').forEach(button => {
