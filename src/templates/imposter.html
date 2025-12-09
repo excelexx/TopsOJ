@@ -359,15 +359,25 @@
             <h2>Words</h2>
             <span class="badge">Pick a duo</span>
           </div>
-          <label for="word_common">Word for crew</label>
-          <input id="word_common" type="text" placeholder="e.g., Lighthouse">
-          <label for="word_imposter">Word for imposter</label>
-          <input id="word_imposter" type="text" placeholder="e.g., Flashlight">
+          <div class="grid" style="gap: 6px;">
+            <div class="flex-between wrap">
+              <p class="subtitle" style="margin: 0;">Crew word</p>
+              <span class="note" id="crew_word_status">Not set</span>
+            </div>
+            <button type="button" id="set_crew_word_btn">Assign crew word</button>
+            <div class="flex-between wrap">
+              <p class="subtitle" style="margin: 0;">Imposter word</p>
+              <span class="note" id="imposter_word_status">Not set</span>
+            </div>
+            <button type="button" id="set_imposter_word_btn">Assign imposter word</button>
+          </div>
+          <input id="word_common" type="text" class="hidden-input" aria-hidden="true" tabindex="-1">
+          <input id="word_imposter" type="text" class="hidden-input" aria-hidden="true" tabindex="-1">
           <div class="preset-buttons">
-            <button type="button" data-preset="space">Galaxy / Solar System</button>
-            <button type="button" data-preset="food">Pasta / Noodles</button>
-            <button type="button" data-preset="city">Paris / Rome</button>
-            <button type="button" data-preset="music">Guitar / Ukulele</button>
+            <button type="button" data-preset="space">Preset A</button>
+            <button type="button" data-preset="food">Preset B</button>
+            <button type="button" data-preset="city">Preset C</button>
+            <button type="button" data-preset="music">Preset D</button>
           </div>
           <div class="custom-upload">
             <div class="flex-between wrap">
@@ -504,6 +514,10 @@
     const custom_words_file = document.getElementById("custom_words_file");
     const custom_word_status = document.getElementById("custom_word_status");
     const custom_word_hint = document.getElementById("custom_word_hint");
+    const set_crew_word_btn = document.getElementById("set_crew_word_btn");
+    const set_imposter_word_btn = document.getElementById("set_imposter_word_btn");
+    const crew_word_status = document.getElementById("crew_word_status");
+    const imposter_word_status = document.getElementById("imposter_word_status");
     const mystery_toggle = document.getElementById("mystery_toggle");
     const start_btn = document.getElementById("start_btn");
     const setup_section = document.getElementById("setup_section");
@@ -558,6 +572,7 @@
         mystery_toggle.checked = mystery_imposter;
       }
       reveal_text.textContent = mystery_imposter ? "Tap reveal to view your secret word." : "Tap reveal to view your role. Hide it before handing over.";
+      updateWordStatus();
       updateCustomWordStatus();
       updatePlayerList();
       updateModeDisplay();
@@ -640,6 +655,7 @@
         word_common.value = "Guitar";
         word_imposter.value = "Ukulele";
       }
+      updateWordStatus("Preset assigned.");
       validateStartReady();
     }
 
@@ -652,10 +668,8 @@
 
     function updateCustomWordStatus(message) {
       if (custom_words.length >= 2) {
-        const preview = custom_words.slice(0, 3).join(", ");
-        const suffix = custom_words.length > 3 ? "…" : "";
-        custom_word_status.textContent = `Custom set saved (${custom_words.length} words). Sample: ${preview}${suffix}`;
-        custom_word_hint.textContent = "Use the custom set to autofill crew and imposter words.";
+        custom_word_status.textContent = `Custom set saved (${custom_words.length} words). Ready to assign.`;
+        custom_word_hint.textContent = "Use the custom set to assign hidden crew and imposter words.";
         use_custom_words_btn.disabled = false;
       } else {
         custom_word_status.textContent = message || "Upload a comma-separated list to save locally.";
@@ -699,6 +713,7 @@
       word_common.value = shuffled[0];
       word_imposter.value = shuffled[1];
       custom_word_status.textContent = `Using custom set (${custom_words.length} words).`;
+      updateWordStatus("Custom words assigned.");
       validateStartReady();
     }
 
@@ -710,9 +725,31 @@
       validateStartReady();
     }
 
+    function updateWordStatus(customMessage) {
+      const common_ready = word_common.value.trim().length > 0;
+      const imposter_ready = word_imposter.value.trim().length > 0;
+      crew_word_status.textContent = customMessage && common_ready ? customMessage : (common_ready ? "Crew word assigned." : "Not set");
+      imposter_word_status.textContent = customMessage && imposter_ready ? customMessage : (imposter_ready ? "Imposter word assigned." : "Not set");
+    }
+
+    function promptForWord(targetInput, statusLabel, promptText) {
+      const result = prompt(promptText);
+      if (!result) {
+        return;
+      }
+      const trimmed = result.trim();
+      if (trimmed.length === 0) {
+        return;
+      }
+      targetInput.value = trimmed;
+      statusLabel.textContent = "Word assigned.";
+      validateStartReady();
+    }
+
     function validateStartReady() {
       const common_word = word_common.value.trim();
       const imposter_word_value = word_imposter.value.trim();
+      updateWordStatus();
       const words_ready = common_word.length > 0 && imposter_word_value.length > 0;
       const words_distinct = common_word.toLowerCase() !== imposter_word_value.toLowerCase();
       const enough_players = player_names.length >= MIN_PLAYERS;
@@ -956,6 +993,7 @@
       setup_section.classList.remove("hidden");
       setup_actions.classList.remove("hidden");
       updateWordVisibility();
+      updateWordStatus();
       validateStartReady();
     }
 
@@ -977,6 +1015,8 @@
     });
     word_common.addEventListener("input", validateStartReady);
     word_imposter.addEventListener("input", validateStartReady);
+    set_crew_word_btn.addEventListener("click", () => promptForWord(word_common, crew_word_status, "Enter the crew word (for everyone except the imposter)."));
+    set_imposter_word_btn.addEventListener("click", () => promptForWord(word_imposter, imposter_word_status, "Enter the imposter word (for the imposter only)."));
     upload_custom_words_btn.addEventListener("click", () => custom_words_file.click());
     custom_words_file.addEventListener("change", handleCustomWordFile);
     load_clash_btn.addEventListener("click", loadClashRoyaleSet);
