@@ -107,6 +107,24 @@
     }
     .inline input { flex: 1 1 220px; }
     .inline button { flex: 1 1 160px; }
+    .toggle-row {
+      margin: 12px 0 4px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+    }
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .toggle-label input {
+      width: auto;
+      accent-color: var(--accent);
+    }
     .player-list {
       display: grid;
       gap: 8px;
@@ -351,6 +369,13 @@
             <button type="button" data-preset="city">Paris / Rome</button>
             <button type="button" data-preset="music">Guitar / Ukulele</button>
           </div>
+          <div class="toggle-row">
+            <label class="toggle-label" for="mystery_toggle">
+              <input type="checkbox" id="mystery_toggle">
+              Imposter also gets a word (mystery mode)
+            </label>
+            <p class="note" style="margin: 6px 0 0;">Hide roles and hand everyone a word so the imposter won't instantly know.</p>
+          </div>
           <div class="custom-upload">
             <div class="flex-between wrap">
               <div>
@@ -438,6 +463,7 @@
     const STORAGE_PLAYERS_KEY = "imposter_players";
     const STORAGE_MODE_KEY = "imposter_mode";
     const STORAGE_CUSTOM_WORDS_KEY = "imposter_custom_words";
+    const STORAGE_MYSTERY_KEY = "imposter_mystery_imposter";
     const CLASH_ROYALE_SET = [
       "Archer Queen","Archers","Arrows","Baby Dragon","Balloon","Bandit","Barbarian Barrel","Barbarian Hut",
       "Barbarians","Bats","Battle Healer","Battle Ram","Berserker","Bomb Tower","Bomber","Boss Bandit",
@@ -463,10 +489,12 @@
     let imposter_index = -1;
     let reveal_index = 0;
     let reveal_visible = false;
+    let reveal_plan = [];
     let civilian_word = "";
     let imposter_word = "";
     let custom_words = [];
     let words_revealed = false;
+    let mystery_imposter = false;
     let votes = {};
     let voting_index = 0;
     let selected_accused = "";
@@ -484,6 +512,7 @@
     const custom_words_file = document.getElementById("custom_words_file");
     const custom_word_status = document.getElementById("custom_word_status");
     const custom_word_hint = document.getElementById("custom_word_hint");
+    const mystery_toggle = document.getElementById("mystery_toggle");
     const start_btn = document.getElementById("start_btn");
     const setup_section = document.getElementById("setup_section");
     const setup_actions = document.getElementById("setup_actions");
@@ -531,6 +560,12 @@
           custom_words = [];
         }
       }
+      const stored_mystery = localStorage.getItem(STORAGE_MYSTERY_KEY);
+      if (stored_mystery) {
+        mystery_imposter = stored_mystery === "true";
+        mystery_toggle.checked = mystery_imposter;
+      }
+      reveal_text.textContent = mystery_imposter ? "Tap reveal to view your secret word." : "Tap reveal to view your role. Hide it before handing over.";
       updateCustomWordStatus();
       updatePlayerList();
       updateModeDisplay();
@@ -547,6 +582,10 @@
 
     function persistCustomWords() {
       localStorage.setItem(STORAGE_CUSTOM_WORDS_KEY, JSON.stringify(custom_words));
+    }
+
+    function persistMysteryToggle() {
+      localStorage.setItem(STORAGE_MYSTERY_KEY, mystery_imposter.toString());
     }
 
     function hasUniquePlayers() {
@@ -703,8 +742,14 @@
     function startGame() {
       civilian_word = word_common.value.trim();
       imposter_word = word_imposter.value.trim();
+      mystery_imposter = mystery_toggle.checked;
       words_revealed = false;
       imposter_index = Math.floor(Math.random() * player_names.length);
+      reveal_plan = player_names.map((name, index) => ({
+        name,
+        isImposter: index === imposter_index,
+        word: index === imposter_index ? imposter_word : civilian_word
+      }));
       reveal_index = 0;
       reveal_visible = false;
       reveal_section.classList.remove("hidden");
@@ -746,17 +791,27 @@
     function toggleReveal() {
       reveal_visible = !reveal_visible;
       if (reveal_visible) {
-        const is_imposter = reveal_index === imposter_index;
-        reveal_status.textContent = is_imposter ? "You are the Imposter" : "You are Crew";
-        reveal_status.className = "badge" + (is_imposter ? " danger" : " highlight");
-        reveal_text.textContent = is_imposter ? "Blend in. Listen carefully." : civilian_word;
-        reveal_text.className = is_imposter ? "danger" : "highlight";
+        const assignment = reveal_plan[reveal_index];
+        const is_imposter = assignment ? assignment.isImposter : reveal_index === imposter_index;
+        const word_to_show = assignment ? assignment.word : (is_imposter ? imposter_word : civilian_word);
+
+        if (mystery_imposter) {
+          reveal_status.textContent = "Your secret word";
+          reveal_status.className = "badge highlight";
+          reveal_text.textContent = word_to_show || "—";
+          reveal_text.className = "highlight";
+        } else {
+          reveal_status.textContent = is_imposter ? "You are the Imposter" : "You are Crew";
+          reveal_status.className = "badge" + (is_imposter ? " danger" : " highlight");
+          reveal_text.textContent = word_to_show || (is_imposter ? "Blend in. Listen carefully." : civilian_word);
+          reveal_text.className = is_imposter ? "danger" : "highlight";
+        }
         reveal_toggle_btn.textContent = "Hide";
         next_player_btn.disabled = reveal_index === player_names.length - 1;
       } else {
         reveal_status.textContent = "Ready";
         reveal_status.className = "badge";
-        reveal_text.textContent = "Tap reveal to view your role. Hide it before handing over.";
+        reveal_text.textContent = mystery_imposter ? "Tap reveal to view your secret word." : "Tap reveal to view your role. Hide it before handing over.";
         reveal_text.className = "subtitle";
         reveal_toggle_btn.textContent = "Reveal";
         next_player_btn.disabled = true;
@@ -775,7 +830,7 @@
       } else {
         reveal_status.textContent = "Ready";
         reveal_status.className = "badge";
-        reveal_text.textContent = "Tap reveal to view your role. Hide it before handing over.";
+        reveal_text.textContent = mystery_imposter ? "Tap reveal to view your secret word." : "Tap reveal to view your role. Hide it before handing over.";
         reveal_text.className = "subtitle";
         reveal_toggle_btn.textContent = "Reveal";
         next_player_btn.disabled = on_last_player;
@@ -900,6 +955,9 @@
       word_common.value = "";
       word_imposter.value = "";
       words_revealed = false;
+      reveal_plan = [];
+      imposter_index = -1;
+      reveal_index = 0;
       resetVotes();
       voting_section.classList.add("hidden");
       reveal_section.classList.add("hidden");
@@ -919,6 +977,11 @@
       current_mode = mode_select.value;
       persistMode();
       updateModeDisplay();
+    });
+    mystery_toggle.addEventListener("change", () => {
+      mystery_imposter = mystery_toggle.checked;
+      persistMysteryToggle();
+      reveal_text.textContent = mystery_imposter ? "Tap reveal to view your secret word." : "Tap reveal to view your role. Hide it before handing over.";
     });
     word_common.addEventListener("input", validateStartReady);
     word_imposter.addEventListener("input", validateStartReady);
