@@ -650,6 +650,17 @@
         </div>
       </div>
     </section>
+    <section id="game_start_section" class="panel hidden" aria-live="polite">
+      <div class="section-title">
+        <h2>Game has begun!</h2>
+        <span class="badge">Pass the device</span>
+      </div>
+      <p class="subtitle">All players have their words. Hide this card and start discussing before the vote.</p>
+      <div class="inline">
+        <button id="start_voting_btn">Continue to Voting</button>
+        <button id="restart_from_end_btn">Change setup</button>
+      </div>
+    </section>
     <section id="voting_section" class="grid two hidden">
       <div class="panel">
         <div class="section-title">
@@ -756,6 +767,7 @@
     const words_ready_note = document.getElementById("words_ready_note");
     const distinct_ready_note = document.getElementById("distinct_ready_note");
     const reveal_section = document.getElementById("reveal_section");
+    const game_start_section = document.getElementById("game_start_section");
     const reveal_heading = document.getElementById("reveal_heading");
     const reveal_progress = document.getElementById("reveal_progress");
     const reveal_status = document.getElementById("reveal_status");
@@ -768,6 +780,8 @@
     const imposter_word_display = document.getElementById("imposter_word_display");
     const reveal_words_btn = document.getElementById("reveal_words_btn");
     const to_voting_btn = document.getElementById("to_voting_btn");
+    const start_voting_btn = document.getElementById("start_voting_btn");
+    const restart_from_end_btn = document.getElementById("restart_from_end_btn");
     const voting_section = document.getElementById("voting_section");
     const accuse_select = document.getElementById("accuse_select");
     const cast_vote_btn = document.getElementById("cast_vote_btn");
@@ -1087,6 +1101,7 @@
       reveal_index = 0;
       reveal_visible = false;
       reveal_section.classList.remove("hidden");
+      game_start_section.classList.add("hidden");
       setup_section.classList.add("hidden");
       setup_actions.classList.add("hidden");
       voting_section.classList.add("hidden");
@@ -1143,14 +1158,17 @@
           reveal_text.className = is_imposter ? "danger" : "highlight";
         }
         reveal_toggle_btn.textContent = "Hide";
-        next_player_btn.disabled = reveal_index === player_names.length - 1;
+        const on_last_player = reveal_index === player_names.length - 1;
+        next_player_btn.disabled = false;
+        next_player_btn.textContent = on_last_player ? "Finish" : "Next";
       } else {
         reveal_status.textContent = "Ready";
         reveal_status.className = "badge";
         reveal_text.textContent = getRevealPrompt();
         reveal_text.className = "subtitle";
         reveal_toggle_btn.textContent = "Reveal";
-        next_player_btn.disabled = true;
+        next_player_btn.disabled = on_last_player;
+        next_player_btn.textContent = on_last_player ? "Finish" : "Next";
       }
     }
 
@@ -1159,7 +1177,7 @@
       reveal_player.textContent = player_names[reveal_index] || "";
       reveal_progress.textContent = `Player ${reveal_index + 1} of ${player_names.length}`;
       const on_last_player = reveal_index === player_names.length - 1;
-      next_player_btn.textContent = on_last_player ? "Done" : "Next";
+      next_player_btn.textContent = on_last_player ? "Finish" : "Next";
       if (reveal_visible) {
         reveal_visible = false;
         toggleReveal();
@@ -1177,15 +1195,19 @@
     }
 
     function nextPlayer() {
-      if (reveal_index < player_names.length - 1) {
-        reveal_index += 1;
-        reveal_visible = false;
-        updateReveal();
+      const on_last_player = reveal_index === player_names.length - 1;
+      if (on_last_player) {
+        showGameStartCard();
+        return;
       }
+      reveal_index += 1;
+      reveal_visible = false;
+      updateReveal();
     }
 
     function openVoting() {
       reveal_section.classList.add("hidden");
+      game_start_section.classList.add("hidden");
       voting_section.classList.remove("hidden");
       voting_index = 0;
       selected_accused = "";
@@ -1297,11 +1319,17 @@
       resetVotes();
       voting_section.classList.add("hidden");
       reveal_section.classList.add("hidden");
+      game_start_section.classList.add("hidden");
       setup_section.classList.remove("hidden");
       setup_actions.classList.remove("hidden");
       updateWordVisibility();
       updateWordStatus();
       validateStartReady();
+    }
+
+    function showGameStartCard() {
+      reveal_section.classList.add("hidden");
+      game_start_section.classList.remove("hidden");
     }
 
     player_input.addEventListener("keydown", event => {
@@ -1345,6 +1373,8 @@
       nextPlayer();
     });
     to_voting_btn.addEventListener("click", openVoting);
+    start_voting_btn.addEventListener("click", openVoting);
+    restart_from_end_btn.addEventListener("click", playAgain);
     accuse_select.addEventListener("change", handleAccuseChange);
     cast_vote_btn.addEventListener("click", castVote);
     reveal_results_btn.addEventListener("click", revealResults);
