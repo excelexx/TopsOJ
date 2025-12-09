@@ -6,22 +6,25 @@
   <title>Imposter Game</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --panel: #111420;
+      --bg: #05070d;
+      --panel: rgba(16, 20, 33, 0.75);
+      --panel-strong: rgba(22, 27, 43, 0.85);
       --accent: #7ad8ff;
+      --accent-2: #a57bff;
       --text: #e8ecf5;
       --muted: #a4afc3;
       --danger: #ff7b7b;
-      --radius: 16px;
+      --radius: 18px;
       --transition: 0.25s ease;
-      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+      --shadow: 0 25px 80px rgba(0,0,0,0.5);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at 20% 20%, rgba(122,216,255,0.08), transparent 30%),
-                  radial-gradient(circle at 80% 10%, rgba(255,123,123,0.06), transparent 35%),
+      background: radial-gradient(circle at 15% 20%, rgba(122,216,255,0.18), transparent 28%),
+                  radial-gradient(circle at 78% 12%, rgba(165,123,255,0.16), transparent 34%),
+                  radial-gradient(circle at 50% 90%, rgba(255,123,123,0.14), transparent 30%),
                   var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -29,6 +32,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      background-attachment: fixed;
     }
     .container {
       width: min(1100px, 100%);
@@ -36,7 +40,28 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 24px;
-      border: 1px solid rgba(122,216,255,0.1);
+      border: 1px solid rgba(122,216,255,0.16);
+      backdrop-filter: blur(18px) saturate(120%);
+      -webkit-backdrop-filter: blur(18px) saturate(120%);
+      position: relative;
+      overflow: hidden;
+    }
+    .container::before,
+    .container::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .container::before {
+      background: radial-gradient(circle at 20% 10%, rgba(122,216,255,0.12), transparent 28%),
+                  radial-gradient(circle at 85% 0%, rgba(165,123,255,0.12), transparent 32%);
+      filter: blur(4px);
+    }
+    .container::after {
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
     }
     h1 {
       margin: 0 0 8px;
@@ -52,16 +77,29 @@
       gap: 16px;
     }
     .panel {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: var(--radius);
       padding: 16px;
-      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(122,216,255,0.12), rgba(165,123,255,0.08));
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
     }
     .panel:hover {
       border-color: rgba(122,216,255,0.25);
       transform: translateY(-2px);
-      background: rgba(122,216,255,0.03);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
     }
     .callouts {
       display: grid;
@@ -81,6 +119,7 @@
       column-gap: 10px;
     }
     .callout .emoji { font-size: 18px; }
+    .panel:hover::before { opacity: 0.8; }
     label {
       display: block;
       margin-bottom: 6px;
@@ -92,27 +131,30 @@
     input, select, button {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04);
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
       color: var(--text);
       font-size: 15px;
-      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition), background var(--transition);
       outline: none;
-      min-height: 48px;
+      min-height: 50px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     input:focus, select:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 4px rgba(122,216,255,0.15);
     }
     button {
-      background: linear-gradient(135deg, var(--accent), #5ab8ff);
-      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 1px solid rgba(122,216,255,0.25);
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(90,184,255,0.25);
+      box-shadow: 0 12px 32px rgba(90,184,255,0.28);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.25);
     }
-    button:hover { transform: translateY(-1px); }
+    button:hover { transform: translateY(-1px) scale(1.01); }
     button:active { transform: translateY(0); }
     button:disabled {
       opacity: 0.5;
@@ -181,14 +223,16 @@
       margin-top: 10px;
     }
     .preset-buttons button {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      color: var(--text);
     }
     .preset-buttons button:hover {
       border-color: var(--accent);
       color: var(--accent);
       transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(122,216,255,0.15);
     }
     .section-title {
       display: flex;
@@ -204,21 +248,24 @@
       text-align: center;
       padding: 24px;
       border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-      border: 1px dashed rgba(255,255,255,0.14);
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.12);
       min-height: 180px;
       display: grid;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
       justify-items: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
     }
     .badge {
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 13px;
-      border: 1px solid rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
       color: var(--accent);
       letter-spacing: 0.4px;
+      background: linear-gradient(135deg, rgba(122,216,255,0.15), rgba(165,123,255,0.12));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
     }
     .chip-group {
       display: flex;
@@ -247,11 +294,12 @@
     .custom-upload {
       margin-top: 12px;
       border-radius: var(--radius);
-      border: 1px dashed rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.02);
+      border: 1px dashed rgba(255,255,255,0.22);
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
       padding: 12px;
       display: grid;
       gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
     }
     .custom-upload .upload-actions {
       display: flex;
@@ -310,8 +358,10 @@
       background: linear-gradient(180deg, rgba(11,13,18,0.2) 0%, rgba(11,13,18,0.95) 60%);
       padding-top: 12px;
       margin-top: 6px;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(10px) saturate(120%);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
       z-index: 5;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.35);
     }
     .controls button + p { margin-top: 6px; }
     .word-placeholder {
@@ -361,6 +411,27 @@
     .ghost-button:hover {
       border-color: var(--accent);
       color: var(--accent);
+    .stacked-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .glass-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    @media (max-width: 900px) {
+      h1 { font-size: clamp(22px, 5vw, 28px); }
+      .grid.two { grid-template-columns: 1fr; }
+      .panel { padding: 14px; }
+      .card { padding: 18px; }
+      .controls.sticky { bottom: -4px; }
     }
     @media (max-width: 720px) {
       body {
@@ -385,12 +456,14 @@
     }
     @media (max-width: 540px) {
       body { padding: 8px; }
-      .container { padding: 12px; border-radius: 12px; }
+      .container { padding: 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); }
       .section-title { flex-direction: column; align-items: flex-start; gap: 6px; }
       .inline { flex-direction: column; align-items: stretch; }
       .inline input, .inline button { flex: 1 1 100%; }
       .preset-buttons { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
       select, input, button { font-size: 16px; }
+      .panel, .card { border-radius: 16px; }
+      .controls { position: sticky; bottom: 8px; z-index: 10; }
     }
     @media (min-width: 820px) {
       .grid.two {
@@ -571,8 +644,10 @@
             <div class="danger word-placeholder" id="imposter_word_display">Hidden until the round ends</div>
           </div>
         </div>
-        <button id="reveal_words_btn" disabled>Reveal words</button>
-        <button id="to_voting_btn" disabled>Continue to Voting</button>
+        <div class="stacked-actions">
+          <button id="reveal_words_btn" disabled>Reveal words</button>
+          <button id="to_voting_btn" disabled>Continue to Voting</button>
+        </div>
       </div>
     </section>
     <section id="voting_section" class="grid two hidden">
