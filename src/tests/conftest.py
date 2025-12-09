@@ -1,8 +1,14 @@
+import sys
 from pathlib import Path
 import pytest
 
 from cs50 import SQL
 
+
+# Ensure the project root (containing application.py) is on the import path
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 Path("logs").mkdir(parents=True, exist_ok=True)
 Path("dl").mkdir(parents=True, exist_ok=True)
@@ -14,7 +20,7 @@ Path("backups").mkdir(parents=True, exist_ok=True)
 with open("secret_key.txt", "w") as file:
     file.write("testing_secret_key")
 
-from application import app  # noqa
+from application import app, limiter  # noqa
 
 
 @pytest.fixture
@@ -23,6 +29,8 @@ def client():
     app.config['USE_CAPTCHA'] = False
     app.config['WTF_CSRF_ENABLED'] = False
     app.config['SECRET_KEY'] = 'testing_secret_key'
+    app.config['RATELIMIT_ENABLED'] = False
+    limiter.enabled = False
     return app.test_client()
 
 
@@ -38,7 +46,7 @@ def database():
          "'verified' boolean NOT NULL DEFAULT (0), 'twofa' boolean NOT NULL DEFAULT (0), "
          "'api' varchar(36), 'total_points' integer NOT NULL DEFAULT(0), "
          "'contests_completed' integer NOT NULL DEFAULT(0), "
-         "'problems_solved' integer NOT NULL DEFAULT(0))"))
+         "'problems_solved' integer NOT NULL DEFAULT(0), 'team_account' boolean NOT NULL DEFAULT (0))"))
     db.execute(
         ("CREATE TABLE 'submissions' ('sub_id' integer PRIMARY KEY NOT NULL, "
          "'date' datetime NOT NULL, 'user_id' integer NOT NULL, "
