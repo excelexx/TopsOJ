@@ -6,43 +6,46 @@
   <title>Imposter Game</title>
   <style>
     :root {
-      --bg: #05070d;
-      --panel: rgba(16, 20, 33, 0.75);
-      --panel-strong: rgba(22, 27, 43, 0.85);
-      --accent: #7ad8ff;
-      --accent-2: #a57bff;
-      --text: #e8ecf5;
-      --muted: #a4afc3;
-      --danger: #ff7b7b;
+      --bg: #07101f;
+      --bg-secondary: #0b1729;
+      --panel: rgba(13, 22, 36, 0.78);
+      --panel-strong: rgba(18, 30, 48, 0.92);
+      --accent: #74d4ff;
+      --accent-2: #8e88ff;
+      --accent-3: #4de6b6;
+      --text: #ecf2fb;
+      --muted: #97a7c2;
+      --danger: #ff8c8c;
       --radius: 18px;
       --transition: 0.25s ease;
-      --shadow: 0 25px 80px rgba(0,0,0,0.5);
+      --shadow: 0 25px 80px rgba(0,0,0,0.55);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at 15% 20%, rgba(122,216,255,0.18), transparent 28%),
-                  radial-gradient(circle at 78% 12%, rgba(165,123,255,0.16), transparent 34%),
-                  radial-gradient(circle at 50% 90%, rgba(255,123,123,0.14), transparent 30%),
-                  var(--bg);
+      background:
+        radial-gradient(circle at 12% 20%, rgba(116, 212, 255, 0.16), transparent 32%),
+        radial-gradient(circle at 82% 14%, rgba(142, 136, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(77, 230, 182, 0.18), transparent 36%),
+        linear-gradient(160deg, var(--bg-secondary), var(--bg));
       color: var(--text);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
       background-attachment: fixed;
     }
     .container {
-      width: min(1100px, 100%);
+      width: min(1180px, 100%);
       background: var(--panel);
-      border-radius: var(--radius);
+      border-radius: 22px;
       box-shadow: var(--shadow);
-      padding: 24px;
-      border: 1px solid rgba(122,216,255,0.16);
-      backdrop-filter: blur(18px) saturate(120%);
-      -webkit-backdrop-filter: blur(18px) saturate(120%);
+      padding: 26px;
+      border: 1px solid rgba(116,212,255,0.14);
+      backdrop-filter: blur(22px) saturate(120%);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
       position: relative;
       overflow: hidden;
     }
@@ -55,22 +58,111 @@
       border-radius: inherit;
     }
     .container::before {
-      background: radial-gradient(circle at 20% 10%, rgba(122,216,255,0.12), transparent 28%),
-                  radial-gradient(circle at 85% 0%, rgba(165,123,255,0.12), transparent 32%);
-      filter: blur(4px);
+      background: radial-gradient(circle at 18% 10%, rgba(116,212,255,0.12), transparent 30%),
+                  radial-gradient(circle at 90% 8%, rgba(142,136,255,0.12), transparent 32%);
+      filter: blur(6px);
     }
     .container::after {
       border: 1px solid rgba(255,255,255,0.06);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 3vw, 32px);
+      margin: 0 0 6px;
+      font-size: clamp(26px, 3vw, 34px);
       letter-spacing: 0.4px;
     }
     p.subtitle {
       margin: 0 0 24px;
       color: var(--muted);
+      line-height: 1.5;
+    }
+    .page-header {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .header-card {
+      background: linear-gradient(150deg, rgba(116,212,255,0.12), rgba(142,136,255,0.09));
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+      display: grid;
+      gap: 10px;
+    }
+    .header-card p {
+      margin: 0;
+      color: rgba(236,242,251,0.9);
+    }
+    .header-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .pill-outline .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(116,212,255,0.18);
+    }
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .status-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(150deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      display: grid;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .status-card .label {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      font-size: 13px;
+    }
+    .status-card .value {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .status-card .hint {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .status-card.ready {
+      border-color: rgba(116,212,255,0.36);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      color: rgba(236,242,251,0.75);
+      margin: 0 0 10px;
+      font-weight: 700;
     }
     .grid {
       display: grid;
@@ -216,6 +308,37 @@
       box-shadow: none;
     }
     .pill button:hover { transform: translateY(-1px); }
+    .pulse {
+      animation: pulse-highlight 1.2s ease;
+    }
+    @keyframes pulse-highlight {
+      0% { box-shadow: 0 0 0 0 rgba(116,212,255,0.35); }
+      100% { box-shadow: 0 0 0 18px rgba(116,212,255,0); }
+    }
+    .toast-container {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: grid;
+      gap: 10px;
+      z-index: 20;
+    }
+    .toast {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(7,16,31,0.92);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--text);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .toast.success { border-color: rgba(77,230,182,0.5); }
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .preset-buttons {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -428,6 +551,7 @@
     }
     @media (max-width: 900px) {
       h1 { font-size: clamp(22px, 5vw, 28px); }
+      .page-header { grid-template-columns: 1fr; }
       .grid.two { grid-template-columns: 1fr; }
       .panel { padding: 14px; }
       .card { padding: 18px; }
@@ -439,6 +563,9 @@
       }
       .container {
         padding: 16px;
+      }
+      .status-bar {
+        grid-template-columns: 1fr;
       }
       .panel {
         padding: 14px;
@@ -473,9 +600,40 @@
   </style>
 </head>
 <body>
+  <div class="toast-container" id="toast_container" aria-live="polite"></div>
   <div class="container">
-    <h1>Imposter Game</h1>
-    <p class="subtitle">Standalone party game hosted on topsoj.com: create players, pick your mode, and pass the device to reveal roles before the voting showdown.</p>
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">Social deduction night</p>
+        <h1>Imposter Game</h1>
+        <p class="subtitle">Standalone party game hosted on topsoj.com: create players, pick your mode, and pass the device to reveal roles before the voting showdown.</p>
+      </div>
+      <div class="header-card">
+        <p class="subtitle" style="margin:0;">Round snapshot</p>
+        <div class="header-badges">
+          <span class="pill-outline"><span class="dot" aria-hidden="true"></span><span id="header_player_state">0 players</span></span>
+          <span class="pill-outline"><span class="dot" aria-hidden="true"></span><span id="header_mode_state">Classic mode</span></span>
+          <span class="pill-outline"><span class="dot" aria-hidden="true"></span><span id="header_ready_state">Setup pending</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="status-bar" aria-label="Setup status">
+      <div class="status-card" id="status_players_card">
+        <p class="label">Players</p>
+        <p class="value" id="status_players_value">0 ready</p>
+        <p class="hint" id="status_players_hint">Add at least 3 unique names.</p>
+      </div>
+      <div class="status-card" id="status_words_card">
+        <p class="label">Words</p>
+        <p class="value" id="status_words_value">Not set</p>
+        <p class="hint" id="status_words_hint">Crew and imposter words pending.</p>
+      </div>
+      <div class="status-card" id="status_ready_card">
+        <p class="label">Launch check</p>
+        <p class="value" id="status_ready_value">Setup pending</p>
+        <p class="hint" id="status_ready_hint">Complete the checklist to start.</p>
+      </div>
+    </div>
     <div class="callouts" aria-label="Game steps">
       <div class="callout">
         <span class="emoji" aria-hidden="true">🧭</span>
@@ -720,6 +878,7 @@
     let civilian_word = "";
     let imposter_word = "";
     let custom_words = [];
+    let custom_word_source = "";
     let words_revealed = false;
     let mystery_imposter = false;
     let votes = {};
@@ -753,6 +912,20 @@
     const custom_words_file = document.getElementById("custom_words_file");
     const custom_word_status = document.getElementById("custom_word_status");
     const custom_word_hint = document.getElementById("custom_word_hint");
+    const custom_upload_panel = document.querySelector(".custom-upload");
+    const toast_container = document.getElementById("toast_container");
+    const header_player_state = document.getElementById("header_player_state");
+    const header_mode_state = document.getElementById("header_mode_state");
+    const header_ready_state = document.getElementById("header_ready_state");
+    const status_players_card = document.getElementById("status_players_card");
+    const status_words_card = document.getElementById("status_words_card");
+    const status_ready_card = document.getElementById("status_ready_card");
+    const status_players_value = document.getElementById("status_players_value");
+    const status_players_hint = document.getElementById("status_players_hint");
+    const status_words_value = document.getElementById("status_words_value");
+    const status_words_hint = document.getElementById("status_words_hint");
+    const status_ready_value = document.getElementById("status_ready_value");
+    const status_ready_hint = document.getElementById("status_ready_hint");
     const set_crew_word_btn = document.getElementById("set_crew_word_btn");
     const set_imposter_word_btn = document.getElementById("set_imposter_word_btn");
     const crew_word_status = document.getElementById("crew_word_status");
@@ -790,6 +963,40 @@
     const votes_list = document.getElementById("votes_list");
     const voter_heading = document.getElementById("voter_heading");
     const voting_progress = document.getElementById("voting_progress");
+
+    function flashElement(element) {
+      if (!element) return;
+      element.classList.remove("pulse");
+      void element.offsetWidth;
+      element.classList.add("pulse");
+      setTimeout(() => element.classList.remove("pulse"), 900);
+    }
+
+    function showToast(message, type = "info") {
+      if (!toast_container) {
+        alert(message);
+        return;
+      }
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      toast_container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add("visible"));
+      setTimeout(() => {
+        toast.classList.remove("visible");
+        setTimeout(() => toast.remove(), 320);
+      }, 2600);
+    }
+
+    function getStatusContext() {
+      const common_word = word_common.value.trim();
+      const imposter_word_value = word_imposter.value.trim();
+      const words_ready = common_word.length > 0 && imposter_word_value.length > 0;
+      const words_distinct = common_word.toLowerCase() !== imposter_word_value.toLowerCase();
+      const enough_players = player_names.length >= MIN_PLAYERS;
+      const unique_players = hasUniquePlayers();
+      return { common_word, imposter_word_value, words_ready, words_distinct, enough_players, unique_players };
+    }
 
     function getNextDefaultPlayerName() {
       return `Player ${player_names.length + 1}`;
@@ -866,6 +1073,9 @@
           const parsed = JSON.parse(stored_custom_words);
           if (Array.isArray(parsed)) {
             custom_words = parsed;
+            if (parsed.length) {
+              custom_word_source = "restored";
+            }
           }
         } catch (error) {
           custom_words = [];
@@ -972,9 +1182,14 @@
 
     function updateCustomWordStatus(message) {
       if (custom_words.length >= 2) {
-        custom_word_status.textContent = `Custom set saved (${custom_words.length} words). Ready to assign.`;
-        custom_word_hint.textContent = "Use the custom set to assign hidden crew and imposter words.";
+        const using_clash = custom_word_source === "clash";
+        const descriptor = using_clash ? "Clash Royale deck saved" : "Custom set saved";
+        custom_word_status.textContent = `${descriptor} (${custom_words.length} words). Ready to assign.`;
+        custom_word_hint.textContent = using_clash
+          ? "Use Fill from custom set to draw two random cards."
+          : "Use the custom set to assign hidden crew and imposter words.";
         use_custom_words_btn.disabled = false;
+        flashElement(custom_upload_panel);
       } else {
         custom_word_status.textContent = message || "Upload a comma-separated list to save locally.";
         custom_word_hint.textContent = "At least two unique words are required.";
@@ -996,6 +1211,7 @@
           return;
         }
         custom_words = unique_words;
+        custom_word_source = "upload";
         persistCustomWords();
         updateCustomWordStatus();
         custom_words_file.value = "";
@@ -1016,16 +1232,22 @@
       }
       word_common.value = shuffled[0];
       word_imposter.value = shuffled[1];
-      custom_word_status.textContent = `Using custom set (${custom_words.length} words).`;
-      updateWordStatus("Custom words assigned.");
+      const from_clash = custom_word_source === "clash";
+      custom_word_status.textContent = `Using ${from_clash ? "Clash Royale" : "custom"} set (${custom_words.length} words).`;
+      updateWordStatus(from_clash ? "Clash Royale cards assigned." : "Custom words assigned.");
+      showToast(from_clash ? "Clash Royale pair assigned and ready!" : "Custom words assigned.", "success");
+      flashElement(status_words_card);
       validateStartReady();
     }
 
     function loadClashRoyaleSet() {
       custom_words = [...CLASH_ROYALE_SET];
+      custom_word_source = "clash";
       persistCustomWords();
       updateCustomWordStatus("Clash Royale set loaded and saved.");
       custom_word_hint.textContent = "Tap fill to draw two random Clash Royale cards.";
+      showToast("Clash Royale deck loaded successfully.", "success");
+      flashElement(status_words_card);
       validateStartReady();
     }
 
@@ -1060,14 +1282,40 @@
       }
     }
 
+    function updateStatusBar(feedback, context = getStatusContext()) {
+      const { words_ready, words_distinct, enough_players, unique_players } = context;
+      const ready_for_launch = !start_btn.disabled;
+
+      status_players_value.textContent = `${player_names.length} player${player_names.length === 1 ? "" : "s"}`;
+      status_players_hint.textContent = enough_players
+        ? (unique_players ? "Everyone is locked in and unique." : "Names must be unique.")
+        : "Add at least 3 unique names.";
+      status_players_card.classList.toggle("ready", enough_players && unique_players);
+
+      const words_label = words_ready ? (words_distinct ? "Words locked in" : "Words match") : "Words pending";
+      status_words_value.textContent = words_label;
+      status_words_hint.textContent = words_ready
+        ? (words_distinct ? "Crew and imposter words look good." : "Make the words distinct.")
+        : "Set both words to continue.";
+      status_words_card.classList.toggle("ready", words_ready && words_distinct);
+
+      status_ready_value.textContent = ready_for_launch ? "Ready to start" : "Setup pending";
+      status_ready_hint.textContent = feedback || setup_feedback.textContent;
+      status_ready_card.classList.toggle("ready", ready_for_launch);
+
+      const mode_label = mode_select.options[mode_select.selectedIndex].text;
+      const extras = [];
+      if (mystery_imposter) {
+        extras.push("mystery reveal");
+      }
+      header_mode_state.textContent = `${mode_label}${extras.length ? " · " + extras.join(" · ") : ""}`;
+      header_player_state.textContent = `${player_names.length} player${player_names.length === 1 ? "" : "s"}`;
+      header_ready_state.textContent = ready_for_launch ? "Start enabled" : "Waiting on setup";
+    }
+
     function validateStartReady() {
-      const common_word = word_common.value.trim();
-      const imposter_word_value = word_imposter.value.trim();
+      const { common_word, imposter_word_value, words_ready, words_distinct, enough_players, unique_players } = getStatusContext();
       updateWordStatus();
-      const words_ready = common_word.length > 0 && imposter_word_value.length > 0;
-      const words_distinct = common_word.toLowerCase() !== imposter_word_value.toLowerCase();
-      const enough_players = player_names.length >= MIN_PLAYERS;
-      const unique_players = hasUniquePlayers();
       let feedback = "Ready to start.";
       if (!enough_players) {
         feedback = "Add at least three players to continue.";
@@ -1086,6 +1334,7 @@
       markChecklistItem("players", enough_players && unique_players, players_note);
       markChecklistItem("words", words_ready, words_note);
       markChecklistItem("distinct", words_distinct && words_ready, distinct_note);
+      updateStatusBar(feedback, { common_word, imposter_word_value, words_ready, words_distinct, enough_players, unique_players });
     }
 
     function startGame() {
@@ -1388,6 +1637,7 @@
       }
       mode_display.textContent = `Mode: ${mode_label}${extras.length ? " · " + extras.join(" · ") : ""}`;
       updateRevealPrompt();
+      updateStatusBar(setup_feedback.textContent);
     }
 
     function updateRevealPrompt() {
