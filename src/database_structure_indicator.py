@@ -1,7 +1,13 @@
 import sqlite3
+from pathlib import Path
+
 from cs50 import SQL
 
-db=SQL("sqlite:///database.db")
+__all__ = ["print_tree", "cdb", "prnt"]
+
+
+DB_PATH = Path("database.db")
+db = SQL(f"sqlite:///{DB_PATH}") if DB_PATH.exists() else None
 
 def print_tree(cursor, table_name, level=0):
     cache=""
@@ -44,11 +50,15 @@ def cdb(filename):
     return cache
 
 def prnt():
-    ans=db.execute("SELECT problem_id,user_id FROM problem_solved")
+    if db is None:
+        raise RuntimeError("database.db is missing; unable to query problem_solved.")
+    ans = db.execute("SELECT problem_id,user_id FROM problem_solved")
 
     print(ans[0:10])
 
 if __name__ == "__main__":
+    if not DB_PATH.exists():
+        raise SystemExit("database.db not found")
     print(cdb('database.db'))
 
     #print(db.execute("SELECT id FROM users WHERE username=:username",username="Jerrychenjikai"))
