@@ -531,6 +531,16 @@
     const voter_heading = document.getElementById("voter_heading");
     const voting_progress = document.getElementById("voting_progress");
 
+    function getNextDefaultPlayerName() {
+      return `Player ${player_names.length + 1}`;
+    }
+
+    function ensurePlayerInputDefault() {
+      if (!player_input.value.trim()) {
+        player_input.value = getNextDefaultPlayerName();
+      }
+    }
+
     function initApp() {
       const stored_players = localStorage.getItem(STORAGE_PLAYERS_KEY);
       if (stored_players) {
@@ -560,6 +570,7 @@
       reveal_text.textContent = mystery_imposter ? "Tap reveal to view your secret word." : "Tap reveal to view your role. Hide it before handing over.";
       updateCustomWordStatus();
       updatePlayerList();
+      ensurePlayerInputDefault();
       updateModeDisplay();
       validateStartReady();
     }
@@ -593,7 +604,7 @@
         return;
       }
       player_names.push(name);
-      player_input.value = "";
+      player_input.value = getNextDefaultPlayerName();
       persistPlayers();
       updatePlayerList();
       validateStartReady();
@@ -603,6 +614,7 @@
       player_names.splice(index, 1);
       persistPlayers();
       updatePlayerList();
+      ensurePlayerInputDefault();
       validateStartReady();
     }
 
