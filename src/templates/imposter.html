@@ -555,7 +555,12 @@
       }
       const stored_mode = localStorage.getItem(STORAGE_MODE_KEY);
       if (stored_mode) {
-        current_mode = stored_mode === "stealth" ? "stealth" : "classic";
+        if (stored_mode === "stealth" || stored_mode === "classic" || stored_mode === "chaos") {
+          current_mode = stored_mode;
+        } else {
+          console.warn("Unexpected mode value found in localStorage:", stored_mode, "- defaulting to 'classic'.");
+          current_mode = "classic";
+        }
       }
       mode_select.value = current_mode;
       const stored_custom_words = localStorage.getItem(STORAGE_CUSTOM_WORDS_KEY);
