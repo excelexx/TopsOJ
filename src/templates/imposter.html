@@ -63,6 +63,24 @@
       transform: translateY(-2px);
       background: rgba(122,216,255,0.03);
     }
+    .callouts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+    .callout {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      gap: 4px;
+      align-items: center;
+      grid-template-columns: auto 1fr;
+      column-gap: 10px;
+    }
+    .callout .emoji { font-size: 18px; }
     label {
       display: block;
       margin-bottom: 6px;
@@ -130,6 +148,12 @@
       display: grid;
       gap: 8px;
       margin-top: 8px;
+    }
+    .helper-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
     }
     .pill {
       display: flex;
@@ -294,6 +318,50 @@
       font-style: italic;
       color: var(--muted);
     }
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 6px;
+      display: grid;
+      gap: 8px;
+    }
+    .checklist li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+    }
+    .status-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      display: inline-block;
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,0.2);
+    }
+    .checklist li.complete {
+      border-color: rgba(122,216,255,0.3);
+      background: rgba(122,216,255,0.06);
+    }
+    .checklist li.complete .status-dot {
+      background: var(--accent);
+      border-color: rgba(255,255,255,0.6);
+      box-shadow: 0 0 0 4px rgba(122,216,255,0.15);
+    }
+    .ghost-button {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: none;
+    }
+    .ghost-button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     @media (max-width: 720px) {
       body {
         padding: 10px;
@@ -335,6 +403,29 @@
   <div class="container">
     <h1>Imposter Game</h1>
     <p class="subtitle">Standalone party game hosted on topsoj.com: create players, pick your mode, and pass the device to reveal roles before the voting showdown.</p>
+    <div class="callouts" aria-label="Game steps">
+      <div class="callout">
+        <span class="emoji" aria-hidden="true">🧭</span>
+        <div>
+          <strong>1. Setup</strong>
+          <p class="note" style="margin:2px 0 0;">Add players, choose a mode, and pair a matching/odd word.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="emoji" aria-hidden="true">👀</span>
+        <div>
+          <strong>2. Reveal</strong>
+          <p class="note" style="margin:2px 0 0;">Pass the device. Players tap to see their secret without revealing it.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="emoji" aria-hidden="true">🗳️</span>
+        <div>
+          <strong>3. Vote</strong>
+          <p class="note" style="margin:2px 0 0;">Discuss, accuse, and reveal the words once everyone submits votes.</p>
+        </div>
+      </div>
+    </div>
     <section id="setup_section" class="grid two">
       <div class="panel">
         <div class="section-title">
@@ -346,6 +437,11 @@
           <button id="add_player_btn">Add</button>
         </div>
         <div class="player-list" id="player_list"></div>
+        <div class="helper-actions">
+          <button type="button" class="ghost-button" id="demo_players_btn">Add 6 fun names</button>
+          <button type="button" class="ghost-button" id="shuffle_players_btn">Shuffle player order</button>
+          <button type="button" class="ghost-button" id="clear_players_btn">Clear players</button>
+        </div>
       </div>
       <div class="grid" style="height:100%">
         <div class="panel">
@@ -364,6 +460,13 @@
           <div class="preset-buttons">
             <button type="button" data-mode="classic">Classic</button>
             <button type="button" data-mode="stealth">Stealth</button>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle-label" for="mystery_toggle">
+              <input id="mystery_toggle" type="checkbox">
+              Mystery reveal (hide imposter status)
+            </label>
+            <p class="note" style="margin: 6px 0 0;">Players only see their word, keeping roles secret until discussion.</p>
           </div>
         </div>
         <div class="panel">
@@ -386,10 +489,10 @@
           <input id="word_common" type="text" class="hidden-input" aria-hidden="true" tabindex="-1">
           <input id="word_imposter" type="text" class="hidden-input" aria-hidden="true" tabindex="-1">
           <div class="preset-buttons">
-            <button type="button" data-preset="space">Preset A</button>
-            <button type="button" data-preset="food">Preset B</button>
-            <button type="button" data-preset="city">Preset C</button>
-            <button type="button" data-preset="music">Preset D</button>
+            <button type="button" data-preset="space">Space duo</button>
+            <button type="button" data-preset="food">Comfort food duo</button>
+            <button type="button" data-preset="city">City getaway</button>
+            <button type="button" data-preset="music">Jam session</button>
           </div>
           <div class="custom-upload">
             <div class="flex-between wrap">
@@ -409,8 +512,31 @@
           </div>
         </div>
       </div>
-    </section>
-    <div class="controls sticky" id="setup_actions">
+  </section>
+  <div class="controls sticky" id="setup_actions">
+      <ul class="checklist" id="ready_checklist">
+        <li data-check="players">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Players ready</strong>
+            <p class="note" id="players_ready_note" style="margin:2px 0 0;">Add at least 3 unique names.</p>
+          </div>
+        </li>
+        <li data-check="words">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Words assigned</strong>
+            <p class="note" id="words_ready_note" style="margin:2px 0 0;">Set both the crew and imposter words.</p>
+          </div>
+        </li>
+        <li data-check="distinct">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Words differ</strong>
+            <p class="note" id="distinct_ready_note" style="margin:2px 0 0;">Keep the two words distinct.</p>
+          </div>
+        </li>
+      </ul>
       <button id="start_btn" disabled>Start Game</button>
       <p class="note" id="setup_feedback">Add at least three unique players and both words to begin.</p>
     </div>
@@ -478,6 +604,7 @@
     const STORAGE_PLAYERS_KEY = "imposter_players";
     const STORAGE_MODE_KEY = "imposter_mode";
     const STORAGE_CUSTOM_WORDS_KEY = "imposter_custom_words";
+    const STORAGE_MYSTERY_KEY = "imposter_mystery";
     const CLASH_ROYALE_SET = [
       "Archer Queen","Archers","Arrows","Baby Dragon","Balloon","Bandit","Barbarian Barrel","Barbarian Hut",
       "Barbarians","Bats","Battle Healer","Battle Ram","Berserker","Bomb Tower","Bomber","Boss Bandit",
@@ -508,6 +635,7 @@
     let imposter_word = "";
     let custom_words = [];
     let words_revealed = false;
+    let mystery_imposter = false;
     let votes = {};
     let voting_index = 0;
     let selected_accused = "";
@@ -517,11 +645,17 @@
     }
 
     function getRevealPrompt() {
-      return isStealthMode() ? "Tap reveal to view your word." : "Tap reveal to view your role. Hide it before handing over.";
+      if (mystery_imposter || isStealthMode()) {
+        return "Tap reveal to view your word. Keep it secret from the table.";
+      }
+      return "Tap reveal to view your role. Hide it before handing over.";
     }
 
     const player_input = document.getElementById("player_input");
     const add_player_btn = document.getElementById("add_player_btn");
+    const demo_players_btn = document.getElementById("demo_players_btn");
+    const shuffle_players_btn = document.getElementById("shuffle_players_btn");
+    const clear_players_btn = document.getElementById("clear_players_btn");
     const player_list = document.getElementById("player_list");
     const player_count_badge = document.getElementById("player_count_badge");
     const mode_select = document.getElementById("mode_select");
@@ -542,6 +676,10 @@
     const setup_section = document.getElementById("setup_section");
     const setup_actions = document.getElementById("setup_actions");
     const setup_feedback = document.getElementById("setup_feedback");
+    const ready_checklist = document.getElementById("ready_checklist");
+    const players_ready_note = document.getElementById("players_ready_note");
+    const words_ready_note = document.getElementById("words_ready_note");
+    const distinct_ready_note = document.getElementById("distinct_ready_note");
     const reveal_section = document.getElementById("reveal_section");
     const reveal_heading = document.getElementById("reveal_heading");
     const reveal_progress = document.getElementById("reveal_progress");
@@ -574,6 +712,50 @@
       }
     }
 
+    function addDemoPlayers() {
+      const demo_names = ["Nova", "Atlas", "Lumen", "Echo", "Rogue", "Mira", "Jett", "Orion", "Zara", "Kai"];
+      let added = 0;
+      demo_names.forEach(name => {
+        const exists = player_names.some(existing => existing.toLowerCase() === name.toLowerCase());
+        if (!exists && added < 6) {
+          player_names.push(name);
+          added += 1;
+        }
+      });
+      if (added === 0) {
+        setup_feedback.textContent = "All demo names are already in the list.";
+        return;
+      }
+      persistPlayers();
+      ensurePlayerInputDefault();
+      updatePlayerList();
+      validateStartReady();
+      setup_feedback.textContent = `Added ${added} demo player${added > 1 ? "s" : ""}.`;
+    }
+
+    function shufflePlayers() {
+      if (player_names.length < 2) {
+        setup_feedback.textContent = "Add at least two players to shuffle.";
+        return;
+      }
+      for (let i = player_names.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [player_names[i], player_names[j]] = [player_names[j], player_names[i]];
+      }
+      persistPlayers();
+      updatePlayerList();
+      setup_feedback.textContent = "Player order randomized.";
+    }
+
+    function clearPlayers() {
+      player_names = [];
+      persistPlayers();
+      updatePlayerList();
+      ensurePlayerInputDefault();
+      setup_feedback.textContent = "Player list cleared.";
+      validateStartReady();
+    }
+
     function initApp() {
       const stored_players = localStorage.getItem(STORAGE_PLAYERS_KEY);
       if (stored_players) {
@@ -601,11 +783,11 @@
         }
       }
       const stored_mystery = localStorage.getItem(STORAGE_MYSTERY_KEY);
-      if (stored_mystery) {
+      if (stored_mystery !== null) {
         mystery_imposter = stored_mystery === "true";
-        mystery_toggle.checked = mystery_imposter;
       }
-      reveal_text.textContent = mystery_imposter ? "Tap reveal to view your secret word." : "Tap reveal to view your role. Hide it before handing over.";
+      mystery_toggle.checked = mystery_imposter;
+      reveal_text.textContent = getRevealPrompt();
       updateWordStatus();
       updateCustomWordStatus();
       updatePlayerList();
@@ -779,6 +961,16 @@
       validateStartReady();
     }
 
+    function markChecklistItem(key, is_complete, noteText) {
+      const item = ready_checklist ? ready_checklist.querySelector(`[data-check="${key}"]`) : null;
+      if (!item) return;
+      item.classList.toggle("complete", is_complete);
+      const note = item.querySelector(".note");
+      if (note && noteText) {
+        note.textContent = noteText;
+      }
+    }
+
     function validateStartReady() {
       const common_word = word_common.value.trim();
       const imposter_word_value = word_imposter.value.trim();
@@ -799,6 +991,12 @@
       }
       start_btn.disabled = !(words_ready && words_distinct && enough_players && unique_players);
       setup_feedback.textContent = feedback;
+      const players_note = !enough_players ? "Add at least three names." : (!unique_players ? "Remove duplicate names." : "All players locked in.");
+      const words_note = words_ready ? "Crew and imposter words captured." : "Set both the crew and imposter words.";
+      const distinct_note = words_distinct ? "Words are distinct and ready." : "Crew and imposter words must differ.";
+      markChecklistItem("players", enough_players && unique_players, players_note);
+      markChecklistItem("words", words_ready, words_note);
+      markChecklistItem("distinct", words_distinct && words_ready, distinct_note);
     }
 
     function startGame() {
@@ -826,7 +1024,7 @@
     }
 
     function updateRoundInfo() {
-      mode_display.textContent = `Mode: ${mode_select.options[mode_select.selectedIndex].text}`;
+      updateModeDisplay();
       updateWordVisibility();
     }
 
@@ -857,8 +1055,9 @@
         const word_to_show = assignment ? assignment.word : (is_imposter ? imposter_word : civilian_word);
 
         const stealth_mode = isStealthMode();
-        if (stealth_mode) {
-          reveal_status.textContent = "Your word";
+        const secret_reveal = stealth_mode || mystery_imposter;
+        if (secret_reveal) {
+          reveal_status.textContent = mystery_imposter ? "Your secret word" : "Your word";
           reveal_status.className = "badge highlight";
           reveal_text.textContent = word_to_show || "—";
           reveal_text.className = "highlight";
@@ -1036,9 +1235,17 @@
       }
     });
     add_player_btn.addEventListener("click", addPlayer);
+    demo_players_btn.addEventListener("click", addDemoPlayers);
+    shuffle_players_btn.addEventListener("click", shufflePlayers);
+    clear_players_btn.addEventListener("click", clearPlayers);
     mode_select.addEventListener("change", () => {
       current_mode = mode_select.value;
       persistMode();
+      updateModeDisplay();
+    });
+    mystery_toggle.addEventListener("change", () => {
+      mystery_imposter = mystery_toggle.checked;
+      localStorage.setItem(STORAGE_MYSTERY_KEY, mystery_imposter);
       updateModeDisplay();
     });
     word_common.addEventListener("input", validateStartReady);
@@ -1069,7 +1276,12 @@
     play_again_btn.addEventListener("click", playAgain);
 
     function updateModeDisplay() {
-      mode_display.textContent = `Mode: ${mode_select.options[mode_select.selectedIndex].text}`;
+      const mode_label = mode_select.options[mode_select.selectedIndex].text;
+      const extras = [];
+      if (mystery_imposter) {
+        extras.push("mystery reveal");
+      }
+      mode_display.textContent = `Mode: ${mode_label}${extras.length ? " · " + extras.join(" · ") : ""}`;
       updateRevealPrompt();
     }
 
