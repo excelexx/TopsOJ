@@ -54,6 +54,16 @@ app.jinja_env.globals['CLUB_NAME'] = app.config['CLUB_NAME']
 app.jinja_env.globals['USE_CAPTCHA'] = app.config['USE_CAPTCHA']
 app.jinja_env.globals.update(check_perm=check_perm)
 
+
+def parse_expiration(value):
+    """Parse ISO date strings with optional timezone into aware UTC datetimes."""
+    dt = datetime.fromisoformat(value)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=pytz.UTC)
+    else:
+        dt = dt.astimezone(pytz.UTC)
+    return dt
+
 # Add middlewares
 if app.config["USE_X_FORWARDED_FOR"]:
     app.wsgi_app = ProxyFix(app.wsgi_app)
@@ -503,7 +513,7 @@ def confirm_register(token):
     if not token:
         flash("Email verification link invalid", "danger")
         return redirect("/register")
-    if datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f%z") < datetime.now(pytz.UTC):
+    if parse_expiration(token["expiration"]) < datetime.now(pytz.UTC):
         db.execute(
             "DELETE FROM users WHERE verified=0 and email=:email", email=token['email'])
         flash("Email verification link expired. Please register again using the same email.",  # noqa
@@ -563,7 +573,7 @@ def confirm_login(token):
         flash('Invalid login verification link', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 400
-    if datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f%z") < datetime.now(pytz.UTC):
+    if parse_expiration(token["expiration"]) < datetime.now(pytz.UTC):
         flash('Login verification link expired; Please re-login', 'danger')
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), 401
@@ -743,7 +753,7 @@ def reset_password_user(token):
     except Exception as e:
         sys.stderr.write(str(e))
         user_id = 0
-    if not user_id or datetime.strptime(token["expiration"], "%Y-%m-%dT%H:%M:%S.%f%z") < datetime.now(pytz.UTC):
+    if not user_id or parse_expiration(token["expiration"]) < datetime.now(pytz.UTC):
         flash('Password reset link expired/invalid', 'danger')
         return redirect('/forgotpassword')
 
