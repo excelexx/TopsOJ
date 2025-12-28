@@ -9,6 +9,7 @@ from flask_limiter.util import get_remote_address
 from helpers import *  # noqa
 from db import db
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 import problem_recommend
 
 api = Blueprint("api", __name__)
@@ -24,6 +25,108 @@ def not_count_limit():
 @api.route("/")
 def api_documentation():
     return redirect("https://github.com/jdabtieu/TOPSOJ/wiki/TOPSOJ-API")
+
+@api.route("/annualreport/<year>")
+@limiter.limit("10 per 10 minutes")
+@csrf.exempt
+@api_login_required
+#planning doc: https://docs.google.com/document/d/14YFNPEn0U6z3M55noKSUWZAiN8UCFS1_Y9ev_PIbwmM/edit?tab=t.0
+#all time are eastern time
+def annual_report(year):
+    uid = get_user_id()
+    supported_years = ["2025"]
+    if year in supported_years:
+        year = int(year)
+    else:
+        return json_fail("Invalid year", 400)
+
+    #construct time range
+    eastern = ZoneInfo("America/New_York")
+
+    start_eastern = datetime(
+        year, 1, 1, 0, 0, 0,
+        tzinfo=eastern
+    )
+
+    end_eastern = datetime(
+        year, 12, 31, 23, 59, 0,
+        tzinfo=eastern
+    )
+
+    start_date = start_eastern.astimezone(timezone.utc)
+    end_date = end_eastern.astimezone(timezone.utc)
+
+    #count # of user
+    total_user_cnt = len(db.execute("SELECT * FROM users"))
+
+    
+    #final response form
+    #% stands for better than % of user
+    ans = {"problem solved": 0,
+           "problem solved %": 0,
+           "point gained": 0,
+           "point gained %": 0,
+           "days spent": 0,
+           "days spent %": 0,
+           "most active month": 0,#between 1 and 12
+           "most attempted problem id": "",
+           "most attempted problem name": "",
+           "earliest submission": datetime(year, 1, 1, 0, 0, 0,tzinfo=eastern), #convert to eastern
+           "longest streak": 0,
+           "most done category": "",
+           "highest rating": 0,
+           "highest rating ranking": 0,
+           "triangulate attempts": 0,
+           "highest triangulate score": 0,
+           "highest triangulate ranking": 0,
+           "# of contest participated": 0,
+           "highest contest ranking": 0,
+           "highest ranking contest": ""}
+    
+
+    #1. # of problem solved and % ranking
+    a = db.execute("""
+            WITH per_problem AS (
+                SELECT
+                    s.user_id,
+                    s.problem_id,
+                    p.point_value AS point
+                FROM submissions AS s
+                LEFT JOIN problems AS p ON p.id = s.problem_id 
+                WHERE
+                    correct = 1
+                    AND date >= :start_date
+                    AND date <= :end_date
+                GROUP BY user_id, problem_id
+            ),
+            per_user AS (
+                SELECT
+                    user_id,
+                    COUNT(problem_id) AS cnt,
+                    SUM(point) AS point
+                FROM per_problem
+                GROUP BY user_id
+            )
+            SELECT
+                user_id,
+                cnt,
+                point,
+                DENSE_RANK() OVER (ORDER BY cnt DESC)   AS rank_solved,
+                DENSE_RANK() OVER (ORDER BY point DESC) AS rank_point
+            FROM per_user WHERE user_id = :uid
+               """, start_date = start_date, end_date = end_date, uid = uid)
+    ans['problem solved']=a[0]['cnt']
+    ans['problem solved %'] = 1 - a[0]['rank_solved']/total_user_cnt
+    ans['point gained'] = a[0]['point']
+    ans['point gained %'] = 1 - a[0]['rank_point']/total_user_cnt
+
+    
+
+    ans['earliest submission'] = f"{ans['earliest submission'].hour} : {ans['earliest submission'].minute}"
+
+    return json_success(ans)
+
+
 
 
 @api.route("/login", methods=["POST"])
