@@ -580,7 +580,7 @@ def createcontest(org_id):
     # Ensure start and end dates are valid
     check_start = datetime.strptime(start, "%Y-%m-%dT%H:%M:%S.%fZ")
     check_end = datetime.strptime(end, "%Y-%m-%dT%H:%M:%S.%fZ")
-    if pytz.utc.localize(check_end) < pytz.utc.localize(check_start):
+    if check_end.replace(tzinfo=timezone.utc) < check_start.replace(tzinfo=timezone.utc):
         flash('Contest cannot end before it starts!', 'danger')
         return render_template("contest/create.html"), 400
 
