@@ -415,9 +415,9 @@ def public_contest_problem():
     contest = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
     if len(contest) != 1:
         return json_fail("Contest not found", 404)
-    start = pytz.utc.localize(datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S"))
+    start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
     has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"])
-    if datetime.now(pytz.UTC) < start and not has_perm:
+    if datetime.now(timezone.utc) < start and not has_perm:
         return json_fail("The contest has not started", 403)
     data = db.execute(("SELECT * FROM contest_problems WHERE "
                        "contest_id=:cid AND problem_id=:pid"),
@@ -467,8 +467,8 @@ def private_contest_problem():
     if not check_perm(["ADMIN", "SUPERADMIN"]) and not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=find_org_given_contest_id(data[0]["contest_id"]), uid=session["user_id"]):
         return json_fail("You do not have permission to view this contest", 403)
 
-    start = pytz.utc.localize(datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S"))
-    if datetime.now(pytz.UTC) < start and not has_perm:
+    start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    if datetime.now(timezone.utc) < start and not has_perm:
         return json_fail("The contest has not started", 403)
 
     description_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.md")

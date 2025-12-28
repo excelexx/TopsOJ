@@ -13,10 +13,10 @@ from io import BytesIO
 
 from helpers import *  # noqa
 from db import db
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from werkzeug.utils import secure_filename
 
-import pytz
 import random, json
 
 api = Blueprint("contest", __name__)
@@ -40,7 +40,7 @@ def contest(contest_id):
         return redirect("/contests")   
 
     # Ensure contest started or user is admin
-    started = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
+    started = datetime.now(timezone.utc) > datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
     if not started and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
@@ -156,7 +156,7 @@ def contest(contest_id):
             minutes = (duration_seconds % 3600) // 60
             seconds = duration_seconds % 60
             time_left = duration_seconds
-        end_time = datetime.now(pytz.UTC)+timedelta(seconds=duration_seconds) if started else pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))+timedelta(seconds=duration_seconds)
+        end_time = datetime.now(timezone.utc)+timedelta(seconds=duration_seconds) if started else datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)+timedelta(seconds=duration_seconds)
         rating = db.execute("SELECT rating FROM users WHERE id=:uid", uid=session["user_id"])[0]["rating"]
         db.execute("INSERT INTO contest_users (contest_id, user_id, end_time, rating) VALUES(:cid, :uid, :end_time, :rating)",
                 cid=contest_id, uid=session["user_id"], end_time=end_time, rating=rating)
@@ -164,8 +164,8 @@ def contest(contest_id):
                 session["user_id"])
         first_time = True
     elif contest_info[0]["use_window_timer"] and not ended:
-        end_time = pytz.utc.localize(datetime.strptime(user_info[0]["end_time"], "%Y-%m-%d %H:%M:%S"))
-        current_time = datetime.now(pytz.UTC)
+        end_time = datetime.strptime(user_info[0]["end_time"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        current_time = datetime.now(timezone.utc)
         duration_seconds = contest_info[0]['window_time_seconds']
         if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
             flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
@@ -262,8 +262,8 @@ def editcontest(contest_id):
         return render_template('contest/edit.html', data=data[0]), 400
 
     # Ensure start and end dates are valid
-    check_start = pytz.utc.localize(datetime.strptime(start, "%Y-%m-%dT%H:%M:%S.%fZ"))
-    check_end = pytz.utc.localize(datetime.strptime(end, "%Y-%m-%dT%H:%M:%S.%fZ"))
+    check_start = datetime.strptime(start, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
+    check_end = datetime.strptime(end, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
     if check_end < check_start:
         flash('Contest cannot end before it starts!', 'danger')
         return render_template("contest/edit.html", data=data[0]), 400
@@ -387,11 +387,11 @@ def gradepage(contest_id, problem_id):
     ungraded_sub = db.execute("SELECT submissions.*, users.username AS username FROM submissions JOIN users ON submissions.user_id = users.id WHERE contest_id=? AND problem_id=? AND graded=0", contest_id, problem_id)
     graded_sub = db.execute("SELECT submissions.*, users.username AS username FROM submissions JOIN users ON submissions.user_id = users.id WHERE contest_id=? AND problem_id=? AND graded=1", contest_id, problem_id)
 
-    eastern = pytz.timezone('US/Eastern')
+    eastern = ZoneInfo('US/Eastern')
     for sub in ungraded_sub:
-        sub['date'] = pytz.utc.localize(datetime.strptime(sub['date'], "%Y-%m-%d %H:%M:%S")).astimezone(eastern)
+        sub['date'] = datetime.strptime(sub['date'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone(eastern)
     for sub in graded_sub:
-        sub['date'] = pytz.utc.localize(datetime.strptime(sub['date'], "%Y-%m-%d %H:%M:%S")).astimezone(eastern)
+        sub['date'] = datetime.strptime(sub['date'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone(eastern)
 
     return render_template("/contest/gradepage.html",ungraded_sub=ungraded_sub, graded_sub=graded_sub, contest_info=contest_info[0], problem_info=problem_info[0])
     
@@ -404,7 +404,7 @@ def grading(contest_id, problem_id, user_id):
         return render_template("contest/contest_noexist.html"), 404
 
     user_end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=user_id)[0]['end_time']
-    window_ended = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(user_end_time, "%Y-%m-%d %H:%M:%S"))
+    window_ended = datetime.now(timezone.utc) > datetime.strptime(user_end_time, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
 
     if not window_ended:
         flash("You can only grade this user if their window has ended.","danger")
@@ -560,10 +560,10 @@ def contest_problem(contest_id, problem_id):
             return redirect(f"/contest/{contest_id}")
 
     # Ensure contest started or user is admin
-    start = pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
-    started = datetime.now(pytz.UTC) > start
+    start = datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    started = datetime.now(timezone.utc) > start
 
-    if datetime.now(pytz.UTC) < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
+    if datetime.now(timezone.utc) < start and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
         flash('The contest has not started yet!', 'danger')
         return redirect("/contests")
 
@@ -660,15 +660,15 @@ def contest_problem(contest_id, problem_id):
     nxt_set = build_problem_url(nxt_set_id)
     prev_set = build_problem_url(prev_set_id)
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
-    started = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
+    started = datetime.now(timezone.utc) > datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
     if not ended and started:
         end_t = db.execute(
             "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
             cid=contest_id, uid=session["user_id"])[0]['end_time']
         time_left = 0
         if contest_info[0]["use_window_timer"]:
-            end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
-            current_time = datetime.now(pytz.UTC)
+            end_time = datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+            current_time = datetime.now(timezone.utc)
             duration_seconds = contest_info[0]['window_time_seconds']
             if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
                 flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
@@ -1187,7 +1187,7 @@ def contest_scoreboard(contest_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
     
-    started = datetime.now(pytz.UTC) > pytz.utc.localize(datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S"))
+    started = datetime.now(timezone.utc) > datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
 
     # Ensure proper permissions
     if not (contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_contest_perms(contest_id)):
@@ -1216,11 +1216,11 @@ def contest_scoreboard(contest_id):
 
     if contest_info[0]['use_window_timer'] and started:
         end_time = db.execute("SELECT user_id, end_time FROM contest_users WHERE contest_id=:cid", cid=contest_id)
-        end_time = {row['user_id'] : pytz.utc.localize(datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S")) for row in end_time if row['end_time']}
+        end_time = {row['user_id'] : datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) for row in end_time if row['end_time']}
         
         for row in data:
             if row['lastAC']:
-                row['lastAC'] = pytz.utc.localize(datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S"))
+                row['lastAC'] = datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
                 row['time_taken'] = [int(contest_info[0]['window_time_seconds']-(end_time[row['user_id']] - row['lastAC']).total_seconds())]
                 hours = int(row['time_taken'][0] // 3600)
                 minutes = int((row['time_taken'][0] % 3600) // 60)
@@ -1228,8 +1228,8 @@ def contest_scoreboard(contest_id):
                 row['time_taken'].append(f"{hours:02d}:{minutes:02d}:{seconds:02d}")
             else:
                 row['time_taken'] = [0, "00:00:00"]
-            user_end_time = end_time[row['user_id']] if not ended else datetime.now(pytz.UTC)
-            row['window_ended'] = user_end_time < datetime.now(pytz.UTC) or ended
+            user_end_time = end_time[row['user_id']] if not ended else datetime.now(timezone.utc)
+            row['window_ended'] = user_end_time < datetime.now(timezone.utc) or ended
             row['start_time'] = user_end_time - timedelta(seconds=contest_info[0]['window_time_seconds'])
         data.sort(key=custom_sort)
     if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
@@ -1252,8 +1252,8 @@ def contest_scoreboard(contest_id):
             cid=contest_id, uid=session["user_id"])[0]['end_time']
         time_left = 0
         if contest_info[0]["use_window_timer"]:
-            end_time = pytz.utc.localize(datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S"))
-            current_time = datetime.now(pytz.UTC)
+            end_time = datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+            current_time = datetime.now(timezone.utc)
             time_remaining = (end_time-current_time).total_seconds()
             hours = int(time_remaining // 3600)
             minutes = int((time_remaining % 3600) // 60)
@@ -1378,7 +1378,7 @@ def contest_reset(contest_id):
     duration_seconds = db.execute("SELECT window_time_seconds as duration FROM contests WHERE id=:cid", cid=contest_id)[0]['duration']
     db.execute(
         "UPDATE contest_users SET end_time=:end_time WHERE user_id=:uid AND contest_id=:cid",
-        uid=user_id, cid=contest_id, end_time=datetime.now(pytz.UTC) + timedelta(seconds=duration_seconds))
+        uid=user_id, cid=contest_id, end_time=datetime.now(timezone.utc) + timedelta(seconds=duration_seconds))
     flash("Successfully reset user's time window", "success")
 
     logger.info((f"User #{user_id}'s time window has been reset from contest {contest_id} by "
@@ -1599,13 +1599,13 @@ def rate_contest(contest_id):
     
     # Fetch end times
     end_time_data = db.execute("SELECT user_id, end_time FROM contest_users WHERE contest_id=:cid AND hidden=0", cid=contest_id)
-    end_times = {row['user_id']: pytz.utc.localize(datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S")) for row in end_time_data if row['end_time']}
+    end_times = {row['user_id']: datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) for row in end_time_data if row['end_time']}
     
     # Process time taken for each user
     for row in user_data:
         if contest_info['use_window_timer']:
             if row['lastAC']:
-                row['lastAC'] = pytz.utc.localize(datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S"))
+                row['lastAC'] = datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
                 row['time_taken'] = [int(contest_info['window_time_seconds'] - (end_times[row['user_id']] - row['lastAC']).total_seconds())]
             else:
                 row['time_taken'] = [0, "00:00:00"]
@@ -1613,8 +1613,8 @@ def rate_contest(contest_id):
             if not row['lastAC']:
                 row['time_taken'] = [0]
             else:
-                lastAC_time = pytz.utc.localize(datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S"))
-                contest_start = pytz.utc.localize(datetime.strptime(contest_info['start'], "%Y-%m-%d %H:%M:%S"))
+                lastAC_time = datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+                contest_start = datetime.strptime(contest_info['start'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
                 row['time_taken'] = [int((lastAC_time - contest_start).total_seconds())]
 
     # Sort users by points and time_taken
