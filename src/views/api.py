@@ -68,12 +68,13 @@ def annual_report(year):
            "point gained %": 0,
            "days spent": 0,
            "days spent %": 0,
+           "most active date": "",
+           "most active date submission": 0,
+           "most active date point": 0,
            "most active month": 0,#between 1 and 12
            "most attempted problem id": "",
            "most attempted problem name": "",
            "earliest submission": datetime(year, 1, 1, 0, 0, 0,tzinfo=eastern), #convert to eastern
-           "longest streak": 0,
-           "most done category": "",
            "highest rating": 0,
            "highest rating ranking": 0,
            "triangulate attempts": 0,
