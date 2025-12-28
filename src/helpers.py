@@ -7,9 +7,8 @@ import secrets
 import re
 import requests
 import urllib.parse
-import pytz
 from typing import Optional
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from functools import wraps
 
 from flask import redirect, request, session, flash, make_response
@@ -50,8 +49,8 @@ def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #da
         previous_AC_submissions = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1", uid=user_id)
         if len(most_recent_sub_date) > 0:
             most_recent_sub_date = most_recent_sub_date[0]['date']
-            diff = (datetime.now(pytz.UTC).date()-pytz.utc.localize(datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S")).date()).days
-            # write_file("test2.txt", f"{previous_AC_submissions}\n{most_recent_sub_date}\n{diff}\n{datetime.now(pytz.UTC)}\n{pytz.utc.localize(datetime.strptime(most_recent_sub_date, '%Y-%m-%d %H:%M:%S'))}")
+            diff = (datetime.now(timezone.utc).date()-datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).date()).days
+            # write_file("test2.txt", f"{previous_AC_submissions}\n{most_recent_sub_date}\n{diff}\n{datetime.now(timezone.utc)}\n{datetime.strptime(most_recent_sub_date, '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)}")
             if diff == 1 or current_streak == 0:
                 streak_added = True
                 db.execute("UPDATE users SET streak=streak+1 WHERE id=:uid", uid=user_id)
@@ -369,7 +368,7 @@ def create_jwt(data, secret_key, time=1800):
     """
     Creates a JWT token containing data and encrypted using secret_key
     """
-    data['expiration'] = (datetime.now(pytz.UTC) + timedelta(seconds=time)).isoformat()
+    data['expiration'] = (datetime.now(timezone.utc) + timedelta(seconds=time)).isoformat()
     return jwt.encode(data, secret_key, algorithm='HS256')
 
 
@@ -548,8 +547,8 @@ def contest_ended(info):
     Returns whether the contest is over or not
     info should be an array (len 1) of a dict representing the contest data from the db
     """
-    end = pytz.UTC.localize(datetime.strptime(info[0]["end"], "%Y-%m-%d %H:%M:%S"))
-    return datetime.now(pytz.UTC) > end
+    end = datetime.strptime(info[0]["end"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    return datetime.now(timezone.utc) > end
 
 
 def rejudge_contest_problem(contest_id, problem_id, new_flag):
