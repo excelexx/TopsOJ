@@ -33,6 +33,7 @@ def api_documentation():
 #planning doc: https://docs.google.com/document/d/14YFNPEn0U6z3M55noKSUWZAiN8UCFS1_Y9ev_PIbwmM/edit?tab=t.0
 #all time are eastern time
 def annual_report(year):
+    time_zone = "America/New_York"
     uid = get_user_id()
     supported_years = ["2025"]
     if year in supported_years:
@@ -41,7 +42,7 @@ def annual_report(year):
         return json_fail("Invalid year", 400)
 
     #construct time range
-    eastern = ZoneInfo("America/New_York")
+    eastern = ZoneInfo(time_zone)
 
     start_eastern = datetime(
         year, 1, 1, 0, 0, 0,
@@ -62,17 +63,22 @@ def annual_report(year):
     
     #final response form
     #% stands for better than % of user
+    #       Page 1
     ans = {"problem solved": 0,
            "problem solved %": 0,# for example if this value is 0.99 then the user is better than 99% of users in problem solved
            "point gained": 0,
            "point gained %": 0,
            "days spent": 0,
+
+           #Page 2
            "most active date": "",
            "most active date solved": 0,
            "most active date point": 0,
            "most active month": 0,#between 1 and 12
            "most active month solved": 0,
            "most active month point": 0,
+
+           #page 3
            "# of attempts on most attempted problem": 0,# if this value is 0 then this user has no valid submissions this year. The following three data points should be skipped
            "most attempted problem id": "",
            "most attempted problem name": "",
@@ -80,15 +86,21 @@ def annual_report(year):
            "earliest submit problem id": '',
            "earliest submit problem name": "",
 
+           #Page 4
            "highest rating": 0,
            "highest rating ranking": 0,
            "triangulate attempts": 0,
            "highest triangulate score": 0,
            "highest triangulate ranking": 0,
+
+           #Page 5
            "# of contest participated": 0,
            "highest contest ranking": 0,
            "highest ranking contest id": "",
-           "highest ranking contest name": ""}
+           "highest ranking contest name": ""
+           
+           #Page 6: summary: show key data
+           }
     
 
     #1. # of problem solved and % ranking
