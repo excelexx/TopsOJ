@@ -63,18 +63,23 @@ def annual_report(year):
     #final response form
     #% stands for better than % of user
     ans = {"problem solved": 0,
-           "problem solved %": 0,
+           "problem solved %": 0,# for example if this value is 0.99 then the user is better than 99% of users in problem solved
            "point gained": 0,
            "point gained %": 0,
            "days spent": 0,
-           "days spent %": 0,
            "most active date": "",
-           "most active date submission": 0,
+           "most active date solved": 0,
            "most active date point": 0,
            "most active month": 0,#between 1 and 12
+           "most active month solved": 0,
+           "most active month point": 0,
+           "# of attempts on most attempted problem": 0,# if this value is 0 then this user has no valid submissions this year. The following three data points should be skipped
            "most attempted problem id": "",
            "most attempted problem name": "",
-           "earliest submission": datetime(year, 1, 1, 0, 0, 0,tzinfo=eastern), #convert to eastern
+           "earliest submission": None, #if this value is None then this user has no valid submissions this year. The following three data points should be skipped
+           "earliest submit problem id": '',
+           "earliest submit problem name": "",
+
            "highest rating": 0,
            "highest rating ranking": 0,
            "triangulate attempts": 0,
@@ -82,7 +87,8 @@ def annual_report(year):
            "highest triangulate ranking": 0,
            "# of contest participated": 0,
            "highest contest ranking": 0,
-           "highest ranking contest": ""}
+           "highest ranking contest id": "",
+           "highest ranking contest name": ""}
     
 
     #1. # of problem solved and % ranking
@@ -91,7 +97,8 @@ def annual_report(year):
                 SELECT
                     s.user_id,
                     s.problem_id,
-                    p.point_value AS point
+                    p.point_value AS point, 
+                    MIN(s.date) AS date
                 FROM submissions AS s
                 LEFT JOIN problems AS p ON p.id = s.problem_id 
                 WHERE
@@ -121,11 +128,94 @@ def annual_report(year):
     ans['point gained'] = a[0]['point']
     ans['point gained %'] = 1 - a[0]['rank_point']/total_user_cnt
 
-    
+    #2. submission by day & month
 
-    ans['earliest submission'] = f"{ans['earliest submission'].hour} : {ans['earliest submission'].minute}"
+    a = db.execute("""SELECT MIN(s.date) AS date, s.problem_id, p.point_value, p.name, s.contest_id 
+                   FROM submissions AS s 
+                   LEFT JOIN problems AS p ON p.id = s.problem_id 
+                   WHERE date>=? AND date<=? AND user_id=? AND s.correct = 1 
+                   GROUP BY problem_id""", 
+                   start_date, end_date, uid)
+
+    solve_day = {}
+    point_day = {}
+    solve_month = {}
+    point_month = {}
+    utc_tz = ZoneInfo("UTC")
+
+    minn = 24*60*60 #number of seconds
+
+    for row in a:
+        dt_str = row['date']
+        dt_utc = datetime.fromisoformat(dt_str.replace('Z', '+00:00') if 'Z' in dt_str else dt_str)  # Handle possible UTC suffix
+        dt_utc = dt_utc.replace(tzinfo=utc_tz) #set as UTC
+        dt_et = dt_utc.astimezone(eastern) #shift to ET
+        time_et = dt_et.isoformat()
+        time_et = datetime.fromisoformat(time_et).time()#get time
+        tm = f"{time_et.hour} : {time_et.minute}"
+        time_et = time_et.hour*3600+time_et.minute*60+time_et.second
+        if row['contest_id'] is None and minn>time_et:
+            minn = time_et
+            ans["earliest submission"] = tm
+            ans["earliest submit problem id"] = row['problem_id']
+            ans['earliest submit problem name'] = row['name']
+        
+        date_et_str = dt_et.date().isoformat()  # get date
+        dt = datetime.fromisoformat(date_et_str)
+        month_day_key = f"{dt.month}.{dt.day}"
+        
+        if month_day_key in solve_day:
+            solve_day[month_day_key] += 1
+            point_day[month_day_key] += row['point_value'] if row['point_value'] else 0
+        else:
+            solve_day[month_day_key] = 1
+            point_day[month_day_key] = row['point_value'] if row['point_value'] else 0
+
+        if dt.month in solve_month:
+            solve_month[dt.month] += 1
+            point_month[dt.month] += row['point_value'] if row['point_value'] else 0
+        else:
+            solve_month[dt.month] = 1
+            point_month[dt.month] = row['point_value'] if row['point_value'] else 0
+    
+    max_solve_day = max(solve_day, key=solve_day.get) #the day with max solve
+    max_day_solve = solve_day[max_solve_day] # the number of solve on that day
+    max_day_point = point_day[max_solve_day] # point gained on that day
+
+    max_solve_month = max(solve_month, key=solve_month.get)
+    max_month_solve = solve_month[max_solve_month]
+    max_month_point = point_month[max_solve_month]
+    
+    ans["days spent"] = len(solve_day)
+    ans["most active date"] = max_solve_day
+    ans["most active date solved"] = max_day_solve
+    ans["most active date point"] = max_day_point
+    ans["most active month"] = max_solve_month
+    ans["most active month solved"] = max_month_solve
+    ans["most active month point"] = max_month_point
+
+    #3. most attempted problem
+
+    a = db.execute("""
+                    SELECT s.problem_id, p.name, COUNT() AS cnt 
+                    FROM submissions AS s LEFT JOIN problems AS p ON p.id = s.problem_id 
+                    WHERE s.contest_id IS NULL AND s.user_id = :uid AND s.date>=:start_date AND s.date<=:end_date
+                    GROUP BY s.problem_id
+                    ORDER BY cnt DESC
+                    LIMIT 1
+                   """, uid = uid, start_date = start_date, end_date = end_date)
+    if len(a)>0:
+        a=a[0]
+        ans['most attempted problem name'] = a['name']
+        ans['most attempted problem id'] = a['problem_id']
+        ans['# of attempts on most attempted problem'] = a['cnt']
+    else:
+        ans['most attempted problem name'] = None
+        ans['most attempted problem id'] = None
 
     return json_success(ans)
+
+
 
 
 
