@@ -30,7 +30,6 @@ def api_documentation():
 @limiter.limit("10 per 10 minutes")
 @csrf.exempt
 @api_login_required
-#planning doc: https://docs.google.com/document/d/14YFNPEn0U6z3M55noKSUWZAiN8UCFS1_Y9ev_PIbwmM/edit?tab=t.0
 #all time are eastern time
 def annual_report(year):
     time_zone = "America/New_York"
