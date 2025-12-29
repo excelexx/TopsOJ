@@ -87,14 +87,19 @@ def annual_report(year):
            "earliest submit problem name": "",
 
            #Page 4
-           "highest rating": 0,
+           "highest rating": -1, #if this value is -1 then this user is unrated. The following four data points should be skipped
            "highest rating ranking": 0,
-           "triangulate attempts": 0,
+           "highest rating contest id": "",
+           "highest rating contest name": "",
+
+           #since triangulate and mental math only records the best score of the user, the change in score over time could not be shown. 
+           #however this could be on next year's annual report provided that we record score changes from now on
+           "triangulate attempts": [],
            "highest triangulate score": 0,
            "highest triangulate ranking": 0,
 
            #Page 5
-           "# of contest participated": 0,
+           "# of contest participated": 0, # if this value is 0 then user has not participated in any contests. Skip the following four data points
            "highest contest ranking": 0,
            "highest ranking contest id": "",
            "highest ranking contest name": ""
@@ -224,6 +229,73 @@ def annual_report(year):
     else:
         ans['most attempted problem name'] = None
         ans['most attempted problem id'] = None
+
+    #4. rankings
+    #find max rating
+    a = db.execute("""SELECT contest_id, rating, date, id FROM rating_updates 
+                   WHERE date>=:start_date AND date<=:end_date AND user_id = :uid
+                   ORDER BY rating DESC
+                   LIMIT 1""", start_date = start_date, end_date = end_date, uid = uid)
+    if len(a)>0:
+        a=a[0]
+        ans["highest rating"] = a['rating']
+        ans['highest rating contest id'] = a['contest_id']
+        ans['highest rating contest name'] = db.execute("SELECT name FROM contests WHERE id = ?", a['contest_id'])[0]['name']
+        
+        ans['highest rating ranking'] = db.execute("""
+            WITH latest AS (
+                SELECT ru.user_id, ru.rating
+                FROM rating_updates ru
+                JOIN (
+                    SELECT user_id, MAX(date) AS max_date
+                    FROM rating_updates
+                    WHERE date <= :current
+                    GROUP BY user_id
+                ) t
+                ON ru.user_id = t.user_id AND ru.date = t.max_date
+            )
+            SELECT user_id, rating,
+                RANK() OVER (ORDER BY rating DESC) AS rank
+            FROM latest
+            WHERE user_id = :uid
+        """, current = a['date'], uid = uid)[0]['rank']
+    
+    #find max triangulate
+    #could not be found
+    
+    #5. contests
+    a = db.execute("""SELECT user_id, contest_id FROM contest_users 
+                   JOIN contests ON contests.id = contest_users.contest_id
+                   WHERE contests.end>=:start_date AND contests.end<=:end_date AND user_id = :uid AND contest_users.hidden = 0
+                   """, uid=uid, start_date = start_date, end_date = end_date)
+    
+    if len(a)>0:
+        ans['# of contest participated'] = len(a)
+        b = db.execute("""
+            WITH ranked AS (
+                SELECT
+                    user_id,
+                    contest_id,
+                    points,
+                    RANK() OVER (
+                        PARTITION BY contest_id
+                        ORDER BY points DESC
+                    ) AS rank_in_contest
+                FROM contest_users JOIN contests ON contests.id = contest_users.contest_id
+                WHERE hidden = 0 AND contests.end>=:start_date AND contests.end<=:end_date
+            )
+            SELECT
+                contest_id,
+                rank_in_contest
+            FROM ranked
+            WHERE user_id = :user_id
+            ORDER BY rank_in_contest ASC
+            LIMIT 1;
+        """, user_id = uid, start_date = start_date, end_date = end_date)
+        ans['highest contest ranking'] = b[0]['rank_in_contest']
+        ans['highest ranking contest id'] = b[0]['contest_id']
+        ans['highest ranking contest name'] = db.execute("SELECT name FROM contests WHERE id = ?", b[0]['contest_id'])[0]['name']
+    
 
     return json_success(ans)
 
