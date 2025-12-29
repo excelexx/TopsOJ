@@ -63,11 +63,11 @@ def annual_report(year):
     #final response form
     #% stands for better than % of user
     #       Page 1
-    ans = {"problem solved": 0,
+    ans = {"problem solved": 0, #if this value is 0 then reject the user from viewing the report
            "problem solved %": 0,# for example if this value is 0.99 then the user is better than 99% of users in problem solved
            "point gained": 0,
            "point gained %": 0,
-           "days spent": 0,
+           "days spent": 0, #this is # of days with AC
 
            #Page 2
            "most active date": "",
@@ -81,6 +81,10 @@ def annual_report(year):
            "# of attempts on most attempted problem": 0,# if this value is 0 then this user has no valid submissions this year. The following three data points should be skipped
            "most attempted problem id": "",
            "most attempted problem name": "",
+           #the following three data points show the earliest non-contest AC in a day.
+           #for example if the user AC a problem on Jan 1st at 0:10 and another one on Jan 2nd at 0:01
+           #then the latter will be the earliest AC
+           #"earliest submission" gives the time of earliest submission in string format
            "earliest submission": None, #if this value is None then this user has no valid submissions this year. The following three data points should be skipped
            "earliest submit problem id": '',
            "earliest submit problem name": "",
@@ -139,10 +143,14 @@ def annual_report(year):
                 DENSE_RANK() OVER (ORDER BY point DESC) AS rank_point
             FROM per_user WHERE user_id = :uid
                """, start_date = start_date, end_date = end_date, uid = uid)
-    ans['problem solved']=a[0]['cnt']
-    ans['problem solved %'] = 1 - a[0]['rank_solved']/total_user_cnt
-    ans['point gained'] = a[0]['point']
-    ans['point gained %'] = 1 - a[0]['rank_point']/total_user_cnt
+    
+    if len(a)>0:
+        ans['problem solved']=a[0]['cnt']
+        ans['problem solved %'] = 1 - a[0]['rank_solved']/total_user_cnt
+        ans['point gained'] = a[0]['point']
+        ans['point gained %'] = 1 - a[0]['rank_point']/total_user_cnt
+    else:
+        return json_success(ans)
 
     #2. submission by day & month
 
