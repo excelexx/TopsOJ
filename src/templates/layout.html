@@ -129,10 +129,16 @@
             <div class="wrapped-modal" id="wrapped-modal" role="dialog" aria-modal="true" aria-labelledby="wrapped-modal-title">
                 <div class="wrapped-modal__content">
                     <span class="wrapped-modal__orb"></span>
-                    <h2 id="wrapped-modal-title">TopsOJ Wrapped just dropped</h2>
-                    <p>It’s your most electric year yet. Want the full recap?</p>
+                    <div class="wrapped-modal__badge">TopsOJ Wrapped</div>
+                    <h2 id="wrapped-modal-title">Your year just landed.</h2>
+                    <p>We bottled your sharpest streaks, biggest climbs, and contest glow-ups into a premium recap.</p>
+                    <div class="wrapped-modal__highlights">
+                        <span>Glassmorphic highlights</span>
+                        <span>Fun solver persona</span>
+                        <span>Stats + momentum glow</span>
+                    </div>
                     <div class="wrapped-modal__actions">
-                        <a class="btn btn-primary" href="/year-in-review">See my Wrapped</a>
+                        <a class="btn btn-primary" href="/year-in-review">Open Wrapped</a>
                         <button class="btn btn-outline-light" type="button" id="wrapped-modal-dismiss">Maybe later</button>
                     </div>
                 </div>
@@ -265,6 +271,14 @@
 
         const wrappedModal = document.getElementById('wrapped-modal');
         const wrappedDismiss = document.getElementById('wrapped-modal-dismiss');
+        if (wrappedModal) {
+            fetch('/wrapped/prompted', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+        }
         if (wrappedModal && wrappedDismiss) {
             wrappedDismiss.addEventListener('click', function() {
                 wrappedModal.classList.add('wrapped-modal--hidden');

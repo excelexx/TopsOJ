@@ -305,6 +305,14 @@ def wrapped_dismiss():
     return json_success({"dismissed": True})
 
 
+@app.route("/wrapped/prompted", methods=["POST"])
+@login_required
+@csrf.exempt
+def wrapped_prompted():
+    session["wrapped_pending"] = False
+    return json_success({"prompted": True})
+
+
 @app.route("/privacy")
 def privacy():
     return render_template("privacy.html")

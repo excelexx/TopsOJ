@@ -228,8 +228,8 @@
     position: relative;
     padding: 2.4rem;
     border-radius: 28px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.4);
     box-shadow: 0 25px 60px rgba(12, 9, 20, 0.45);
     color: #fff;
     text-align: center;
@@ -242,7 +242,9 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 45%, rgba(255, 255, 255, 0.1));
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.3), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(255, 139, 188, 0.25), transparent 45%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 50%, rgba(255, 255, 255, 0.08));
     opacity: 0.6;
     pointer-events: none;
 }
@@ -260,6 +262,37 @@
     animation: wrappedFloat 5s ease-in-out infinite;
 }
 
+.wrapped-modal__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
+    margin-bottom: 0.75rem;
+}
+
+.wrapped-modal__highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 1.2rem 0 0.5rem;
+}
+
+.wrapped-modal__highlights span {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
 .wrapped-modal__actions {
     display: flex;
     justify-content: center;
@@ -271,6 +304,18 @@
 .wrapped-modal__actions .btn {
     border-radius: 999px;
     padding: 0.6rem 1.4rem;
+    font-weight: 600;
+}
+
+.wrapped-modal__actions .btn-outline-light {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+
+.wrapped-modal__actions .btn-primary {
+    background: linear-gradient(135deg, #e84c78, #f7b3d7);
+    border: none;
+    box-shadow: 0 12px 30px rgba(232, 76, 120, 0.35);
 }
 
 .wrapped-modal--hidden {
