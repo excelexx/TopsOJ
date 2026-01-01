@@ -228,25 +228,36 @@
     position: relative;
     padding: 2.4rem;
     border-radius: 28px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow: 0 25px 60px rgba(12, 9, 20, 0.45);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 25px 70px rgba(12, 9, 20, 0.55), inset 0 0 30px rgba(255, 255, 255, 0.08);
     color: #fff;
     text-align: center;
     max-width: 520px;
     width: min(90vw, 520px);
     overflow: hidden;
+    animation: wrappedCardRise 0.6s ease;
 }
 
 .wrapped-modal__content::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.3), transparent 55%),
-        radial-gradient(circle at 80% 20%, rgba(255, 139, 188, 0.25), transparent 45%),
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(255, 139, 188, 0.3), transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(137, 242, 255, 0.25), transparent 45%),
         linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 50%, rgba(255, 255, 255, 0.08));
     opacity: 0.6;
     pointer-events: none;
+}
+
+.wrapped-modal__content::after {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    background: conic-gradient(from 120deg, transparent 0deg, rgba(255, 255, 255, 0.22) 60deg, transparent 120deg);
+    opacity: 0.35;
+    animation: wrappedSweep 8s linear infinite;
 }
 
 .wrapped-modal__orb {
@@ -271,26 +282,10 @@
     font-size: 0.75rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.35);
     box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
     margin-bottom: 0.75rem;
-}
-
-.wrapped-modal__highlights {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    justify-content: center;
-    margin: 1.2rem 0 0.5rem;
-}
-
-.wrapped-modal__highlights span {
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .wrapped-modal__actions {
@@ -318,6 +313,11 @@
     box-shadow: 0 12px 30px rgba(232, 76, 120, 0.35);
 }
 
+.wrapped-modal__actions .btn-primary:hover {
+    box-shadow: 0 16px 40px rgba(232, 76, 120, 0.45);
+    transform: translateY(-1px);
+}
+
 .wrapped-modal--hidden {
     display: none;
 }
@@ -330,6 +330,16 @@
 @keyframes wrappedFloat {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
+}
+
+@keyframes wrappedSweep {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes wrappedCardRise {
+    0% { transform: translateY(18px) scale(0.98); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
 }
 
 #home-container.home1 {
