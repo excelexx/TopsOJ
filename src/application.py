@@ -6,6 +6,7 @@ import shutil
 import sys
 import zipfile
 from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 from io import BytesIO
 import random
 import math
@@ -62,6 +63,49 @@ def parse_expiration(value):
     else:
         dt = dt.astimezone(timezone.utc)
     return dt
+
+
+def annual_report_release_enabled():
+    release_file = app.config.get("ANNUAL_REPORT_RELEASE_FILE")
+    return bool(release_file and os.path.exists(release_file))
+
+
+def annual_report_window(year):
+    eastern = ZoneInfo("America/New_York")
+    start_eastern = datetime(year, 1, 1, 0, 0, 0, tzinfo=eastern)
+    end_eastern = datetime(year, 12, 31, 23, 59, 0, tzinfo=eastern)
+    return start_eastern.astimezone(timezone.utc), end_eastern.astimezone(timezone.utc)
+
+
+def user_has_annual_report(user_id, year):
+    if not user_id:
+        return False
+    start_date, end_date = annual_report_window(year)
+    rows = db.execute(
+        ("SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions "
+         "WHERE correct = 1 AND user_id = ? AND date >= ? AND date <= ?"),
+        user_id,
+        start_date,
+        end_date
+    )
+    return rows and rows[0]["cnt"] > 0
+
+
+@app.context_processor
+def inject_wrapped_context():
+    release_enabled = annual_report_release_enabled()
+    eligible = False
+    if session.get("user_id") and release_enabled:
+        eligible = session.get("wrapped_eligible")
+        if eligible is None:
+            eligible = user_has_annual_report(session.get("user_id"), app.config.get("ANNUAL_REPORT_YEAR", 2025))
+            session["wrapped_eligible"] = eligible
+    return dict(
+        wrapped_release_enabled=release_enabled,
+        wrapped_available=bool(eligible),
+        wrapped_pending=bool(session.get("wrapped_pending") and eligible and release_enabled),
+        wrapped_seen=bool(session.get("wrapped_seen"))
+    )
 
 # Add middlewares
 if app.config["USE_X_FORWARDED_FOR"]:
@@ -237,6 +281,36 @@ def index():
                         FROM RankedPoints
                         WHERE id = :user_id""", user_id=session.get('user_id'))
         return render_template("index.html", yes_user=len(user_points_last_week)>0, user_points_last_week=user_points_last_week, data=data, length=-(-length // 10), points_all_time=points_all_time, points_last_week=points_last_week, recent_contests=recent_contests, is_ongoing_contest=is_ongoing_contest, contests_happening_soon=contests_happening_soon)
+
+
+@app.route("/year-in-review")
+@login_required
+def year_in_review():
+    year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    preview = request.args.get("preview") == "1"
+    if not preview and not annual_report_release_enabled():
+        return redirect("/")
+    if preview and not check_perm(["SUPERADMIN"]):
+        return abort(403)
+    session["wrapped_pending"] = False
+    session["wrapped_seen"] = True
+    return render_template("annual_report.html", report_year=year, is_preview=preview)
+
+
+@app.route("/wrapped/dismiss", methods=["POST"])
+@login_required
+@csrf.exempt
+def wrapped_dismiss():
+    session["wrapped_pending"] = False
+    return json_success({"dismissed": True})
+
+
+@app.route("/wrapped/prompted", methods=["POST"])
+@login_required
+@csrf.exempt
+def wrapped_prompted():
+    session["wrapped_pending"] = False
+    return json_success({"prompted": True})
 
 
 @app.route("/privacy")
@@ -428,6 +502,10 @@ def login():
     session["user_id"] = rows[0]["id"]
     session["username"] = rows[0]["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    session["wrapped_pending"] = True
+    session["wrapped_seen"] = False
+    if annual_report_release_enabled():
+        session["wrapped_eligible"] = user_has_annual_report(rows[0]["id"], app.config.get("ANNUAL_REPORT_YEAR", 2025))
 
     logger.info((f"User #{session['user_id']} ({session['username']}) logged in "
                  f"on IP {request.remote_addr}"), extra={"section": "auth"})
@@ -531,6 +609,10 @@ def confirm_register(token):
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    session["wrapped_pending"] = True
+    session["wrapped_seen"] = False
+    if annual_report_release_enabled():
+        session["wrapped_eligible"] = user_has_annual_report(user["id"], app.config.get("ANNUAL_REPORT_YEAR", 2025))
 
     os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok = True)
     open('metadata/users/' + str(session["user_id"]) + '/profile.md', 'w').close()
