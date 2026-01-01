@@ -1,0 +1,317 @@
+{% extends "layout.html" %}
+
+{% block title %}TopsOJ Wrapped {{ report_year }}{% endblock %}
+
+{% block preload %}
+<link href="/assets/css/annual_report.css" rel="stylesheet">
+{% endblock %}
+
+{% block main %}
+<div class="year-in-review" data-year="{{ report_year }}" data-preview="{{ 1 if is_preview else 0 }}">
+    <div class="yr-background">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+        <span class="bubble b6"></span>
+        <span class="orb o1"></span>
+        <span class="orb o2"></span>
+    </div>
+
+    <section class="yr-hero glass-panel" aria-live="polite">
+        <div>
+            <div class="eyebrow">TopsOJ Wrapped {{ report_year }}</div>
+            <h1>Welcome back, {{ session.username }}.</h1>
+            <p id="yr-subtitle">We stitched together your boldest wins, toughest battles, and most glittering streaks.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="/" id="yr-enter">Enter TopsOJ</a>
+                <button class="btn btn-outline-light" type="button" id="yr-share">Copy Summary</button>
+            </div>
+            {% if is_preview %}
+            <p class="mt-3 text-warning">Preview mode enabled. Only you can see this right now.</p>
+            {% endif %}
+        </div>
+        <div class="yr-metrics">
+            <div class="metric-card">
+                <div class="metric-label">Problems Solved</div>
+                <div class="metric-value" id="metric-solved">--</div>
+                <div class="metric-sub" id="metric-solved-note">Loading your highlights...</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Glow Graph</div>
+                <div class="metric-sub">Your solved vs points vs active days.</div>
+                <div class="mini-chart" aria-hidden="true">
+                    <div class="bar" id="spark-solved"></div>
+                    <div class="bar" id="spark-points"></div>
+                    <div class="bar" id="spark-days"></div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Points Collected</div>
+                <div class="metric-value" id="metric-points">--</div>
+                <div class="metric-sub" id="metric-points-note">Sharpening the scoreboard.</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Days Activated</div>
+                <div class="metric-value" id="metric-days">--</div>
+                <div class="metric-sub" id="metric-days-note">Tracking your momentum.</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="yr-loading" class="glass-panel yr-loading">
+        <h2>Loading your year in review...</h2>
+        <p>Charging the glassmorphic engines and calculating your glow.</p>
+    </div>
+
+    <div id="yr-inactive" class="glass-panel yr-inactive yr-hidden">
+        <h2>No Wrapped for this year</h2>
+        <p>You were inactive this year, so there isn't a TopsOJ Wrapped to show yet. Jump back in and we'll be ready for the next one!</p>
+        <a class="btn btn-primary mt-3" href="/problems">Start Solving</a>
+    </div>
+
+    <section id="yr-content" class="yr-hidden">
+        <div class="yr-grid">
+            <div class="yr-card">
+                <h3 id="descriptor-title">Your Solver Persona</h3>
+                <p id="descriptor-body">Crunching your vibe...</p>
+                <div class="tag-cloud" id="descriptor-tags"></div>
+            </div>
+            <div class="yr-card">
+                <h3>Top Percentile Power</h3>
+                <p>When it comes to problems solved and points gained, you stood above the crowd.</p>
+                <div class="progress-track">
+                    <div class="progress-bar" id="solved-percent-bar"></div>
+                </div>
+                <p class="mt-2"><strong id="solved-percent">--</strong> of users solved fewer problems than you.</p>
+                <div class="progress-track">
+                    <div class="progress-bar" id="points-percent-bar"></div>
+                </div>
+                <p class="mt-2"><strong id="points-percent">--</strong> of users earned fewer points than you.</p>
+                <div class="glass-divider"></div>
+                <p class="mb-0">You’re building your own era on TopsOJ. Keep stacking highlights.</p>
+            </div>
+            <div class="yr-card">
+                <h3>Momentum Meter</h3>
+                <p>Your most focused bursts of solving power, distilled into a single glow.</p>
+                <div class="radial-meter" id="momentum-meter"><span id="momentum-score">--</span></div>
+                <p class="text-center" id="momentum-label">Charging...</p>
+            </div>
+            <div class="yr-card">
+                <h3>Most Attempted Challenge</h3>
+                <p id="attempted-problem">Loading the challenge that kept calling you back.</p>
+                <p class="mt-3"><strong id="attempts-count">--</strong> attempts on your most attempted problem.</p>
+            </div>
+            <div class="yr-card">
+                <h3>Rating Highs</h3>
+                <p id="rating-line">Tracking your peak rating...</p>
+                <p class="mt-2">Peak contest: <strong id="rating-contest">--</strong></p>
+                <p class="mt-2">Ranking at peak: <strong id="rating-ranking">--</strong></p>
+            </div>
+            <div class="yr-card">
+                <h3>Contest Highlights</h3>
+                <p id="contest-line">Loading contest victories...</p>
+                <p class="mt-2">Best placement: <strong id="contest-ranking">--</strong></p>
+                <p class="mt-2">Top contest: <strong id="contest-name">--</strong></p>
+            </div>
+        </div>
+
+        <div class="yr-timeline">
+            <h3 class="mb-3">Your Most Electric Moments</h3>
+            <div class="timeline-row">
+                <div class="timeline-chip">
+                    <h4>Most active date</h4>
+                    <p><span id="active-date">--</span></p>
+                    <p><strong id="active-date-solved">--</strong> solves, <strong id="active-date-points">--</strong> points</p>
+                </div>
+                <div class="timeline-chip">
+                    <h4>Most active month</h4>
+                    <p><span id="active-month">--</span></p>
+                    <p><strong id="active-month-solved">--</strong> solves, <strong id="active-month-points">--</strong> points</p>
+                </div>
+                <div class="timeline-chip">
+                    <h4>Earliest win</h4>
+                    <p><span id="earliest-submit">--</span></p>
+                    <p id="earliest-problem">--</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="yr-footer">
+            <p id="wrap-summary">Preparing your wrapped summary...</p>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    const reportRoot = document.querySelector(".year-in-review");
+    const year = reportRoot?.dataset.year;
+    const loadingEl = document.getElementById("yr-loading");
+    const contentEl = document.getElementById("yr-content");
+    const inactiveEl = document.getElementById("yr-inactive");
+
+    const descriptorTags = document.getElementById("descriptor-tags");
+
+    const badgeForSolved = (count) => {
+        if (count >= 150) {
+            return { title: "Legendary Problem Conqueror", tags: ["Boss-level consistency", "All-out grind", "Stacked W streak"] };
+        }
+        if (count >= 80) {
+            return { title: "Relentless Solver", tags: ["Heavy volume", "High discipline", "Momentum merchant"] };
+        }
+        if (count >= 50) {
+            return { title: "Precision Pace Setter", tags: ["Smart efficiency", "Tactical streaks", "Problem hunter"] };
+        }
+        if (count >= 20) {
+            return { title: "Rising Strategist", tags: ["Growth arc", "Intentional practice", "Momentum builder"] };
+        }
+        return { title: "Curious Challenger", tags: ["Exploration mode", "First sparks", "Story just starting"] };
+    };
+
+    const momentumLabel = (days, solved) => {
+        const intensity = Math.min(100, Math.round((days * 1.3 + solved) / 2));
+        if (intensity >= 85) return "Galaxy-bright momentum";
+        if (intensity >= 65) return "Steady cosmic drift";
+        if (intensity >= 45) return "Momentum warming up";
+        return "Momentum loading";
+    };
+
+    const formatPercent = (value) => `${Math.round(value * 100)}%`;
+
+    const monthNames = {
+        1: "January", 2: "February", 3: "March", 4: "April",
+        5: "May", 6: "June", 7: "July", 8: "August",
+        9: "September", 10: "October", 11: "November", 12: "December"
+    };
+
+    const applyProgress = (element, value) => {
+        element.style.width = `${Math.max(2, Math.min(100, value))}%`;
+    };
+
+    const updateRadial = (element, value) => {
+        element.style.background = `conic-gradient(var(--wrapped-accent) ${value * 3.6}deg, rgba(255, 255, 255, 0.08) 0deg)`;
+    };
+
+    const setSpark = (element, value) => {
+        const height = Math.max(24, Math.min(90, value));
+        element.style.height = `${height}px`;
+    };
+
+    const copySummary = (text) => {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(text);
+        } else {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+        }
+    };
+
+    document.getElementById("yr-share").addEventListener("click", () => {
+        const summary = document.getElementById("wrap-summary").textContent;
+        copySummary(summary);
+    });
+
+    fetch(`/api/annualreport/${year}`)
+        .then((res) => res.json())
+        .then((payload) => {
+            if (!payload || payload.status !== "success") {
+                throw new Error("Unable to load annual report.");
+            }
+
+            const data = payload.data;
+            if (!data || data["problem solved"] <= 0) {
+                loadingEl.classList.add("yr-hidden");
+                inactiveEl.classList.remove("yr-hidden");
+                return;
+            }
+
+            const solverBadge = badgeForSolved(data["problem solved"]);
+            document.getElementById("descriptor-title").textContent = solverBadge.title;
+            document.getElementById("descriptor-body").textContent = `You solved ${data["problem solved"]} problems and stacked ${data["point gained"]} points. That is a signature run.`;
+            descriptorTags.innerHTML = "";
+            solverBadge.tags.forEach((tag) => {
+                const span = document.createElement("span");
+                span.className = "tag-pill";
+                span.textContent = tag;
+                descriptorTags.appendChild(span);
+            });
+
+            const solvedPercent = Math.max(0, Math.min(1, data["problem solved %"]));
+            const pointsPercent = Math.max(0, Math.min(1, data["point gained %"]));
+
+            document.getElementById("metric-solved").textContent = data["problem solved"].toLocaleString();
+            document.getElementById("metric-solved-note").textContent = `${formatPercent(solvedPercent)} percentile in solving`;
+            document.getElementById("metric-points").textContent = data["point gained"].toLocaleString();
+            document.getElementById("metric-points-note").textContent = `${formatPercent(pointsPercent)} percentile in points`;
+            document.getElementById("metric-days").textContent = data["days spent"].toLocaleString();
+            document.getElementById("metric-days-note").textContent = "Active days with a solve";
+
+            const maxValue = Math.max(data["problem solved"], data["point gained"], data["days spent"], 1);
+            setSpark(document.getElementById("spark-solved"), (data["problem solved"] / maxValue) * 90);
+            setSpark(document.getElementById("spark-points"), (data["point gained"] / maxValue) * 90);
+            setSpark(document.getElementById("spark-days"), (data["days spent"] / maxValue) * 90);
+
+            document.getElementById("solved-percent").textContent = formatPercent(solvedPercent);
+            document.getElementById("points-percent").textContent = formatPercent(pointsPercent);
+            applyProgress(document.getElementById("solved-percent-bar"), solvedPercent * 100);
+            applyProgress(document.getElementById("points-percent-bar"), pointsPercent * 100);
+
+            const momentumScore = Math.min(100, Math.round((data["days spent"] * 1.4 + data["problem solved"]) / 2));
+            document.getElementById("momentum-score").textContent = momentumScore;
+            document.getElementById("momentum-label").textContent = momentumLabel(data["days spent"], data["problem solved"]);
+            updateRadial(document.getElementById("momentum-meter"), momentumScore);
+
+            document.getElementById("attempted-problem").textContent = data["most attempted problem name"]
+                ? `${data["most attempted problem name"]} (ID: ${data["most attempted problem id"]})`
+                : "No non-contest attempts logged this year.";
+            document.getElementById("attempts-count").textContent = data["# of attempts on most attempted problem"] || 0;
+
+            if (data["highest rating"] && data["highest rating"] > 0) {
+                document.getElementById("rating-line").textContent = `Peak rating: ${data["highest rating"]}`;
+                document.getElementById("rating-contest").textContent = data["highest rating contest name"] || "--";
+                document.getElementById("rating-ranking").textContent = `#${data["highest rating ranking"]}`;
+            } else {
+                document.getElementById("rating-line").textContent = "Unrated this year. Next contest, next glow-up.";
+                document.getElementById("rating-contest").textContent = "--";
+                document.getElementById("rating-ranking").textContent = "--";
+            }
+
+            if (data["# of contest participated"] > 0) {
+                document.getElementById("contest-line").textContent = `You jumped into ${data["# of contest participated"]} contests.`;
+                document.getElementById("contest-ranking").textContent = `#${data["highest contest ranking"]}`;
+                document.getElementById("contest-name").textContent = data["highest ranking contest name"] || "--";
+            } else {
+                document.getElementById("contest-line").textContent = "No contest runs this year. The arena awaits.";
+                document.getElementById("contest-ranking").textContent = "--";
+                document.getElementById("contest-name").textContent = "--";
+            }
+
+            document.getElementById("active-date").textContent = data["most active date"] || "--";
+            document.getElementById("active-date-solved").textContent = data["most active date solved"] || 0;
+            document.getElementById("active-date-points").textContent = data["most active date point"] || 0;
+            document.getElementById("active-month").textContent = monthNames[data["most active month"]] || "--";
+            document.getElementById("active-month-solved").textContent = data["most active month solved"] || 0;
+            document.getElementById("active-month-points").textContent = data["most active month point"] || 0;
+            document.getElementById("earliest-submit").textContent = data["earliest submission"] || "--";
+            document.getElementById("earliest-problem").textContent = data["earliest submit problem name"]
+                ? `${data["earliest submit problem name"]} (ID: ${data["earliest submit problem id"]})`
+                : "No early submission highlight logged.";
+
+            const summary = `TopsOJ Wrapped ${year}: ${solverBadge.title}. ${data["problem solved"]} problems solved, ${data["point gained"]} points, ${data["days spent"]} active days. Peak rating ${data["highest rating"] > 0 ? data["highest rating"] : "unrated"}.`;
+            document.getElementById("wrap-summary").textContent = summary;
+            loadingEl.classList.add("yr-hidden");
+            contentEl.classList.remove("yr-hidden");
+        })
+        .catch(() => {
+            loadingEl.querySelector("h2").textContent = "Unable to load your Wrapped right now.";
+            loadingEl.querySelector("p").textContent = "Please refresh or try again later.";
+        });
+</script>
+{% endblock %}
