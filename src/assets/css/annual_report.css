@@ -47,13 +47,13 @@ main.container {
         radial-gradient(circle at 75% 35%, rgba(137, 242, 255, 0.18), transparent 60%),
         radial-gradient(circle at 45% 80%, rgba(255, 204, 122, 0.12), transparent 55%);
     mix-blend-mode: screen;
-    animation: glowPulse 16s ease-in-out infinite;
+    animation: glowPulse 16s ease-in-out infinite, gradientDrift 28s ease-in-out infinite;
 }
 
 .year-in-review .yr-background::after {
     background: linear-gradient(120deg, rgba(255, 255, 255, 0.04), transparent 40%, rgba(255, 255, 255, 0.02));
     opacity: 0.7;
-    animation: shimmer 18s linear infinite;
+    animation: shimmer 18s linear infinite, gradientDrift 36s ease-in-out infinite reverse;
 }
 
 .year-in-review .bubble {
@@ -66,6 +66,7 @@ main.container {
     opacity: 0.35;
     animation: float 18s ease-in-out infinite;
     box-shadow: 0 0 35px rgba(255, 255, 255, 0.15);
+    translate: 0 var(--parallax-y, 0px);
 }
 
 .year-in-review .bubble::after {
@@ -93,6 +94,7 @@ main.container {
     filter: blur(8px);
     opacity: 0.45;
     animation: orbit 24s ease-in-out infinite;
+    translate: 0 var(--parallax-y, 0px);
 }
 
 .year-in-review .orb.o1 { top: 10%; left: 60%; animation-delay: -3s; }
@@ -116,6 +118,23 @@ main.container {
 @keyframes shimmer {
     0% { transform: translateX(-10%); }
     100% { transform: translateX(10%); }
+}
+
+@keyframes gradientDrift {
+    0%, 100% { transform: translate3d(0, 0, 0); filter: hue-rotate(0deg); }
+    50% { transform: translate3d(2%, -2%, 0); filter: hue-rotate(12deg); }
+}
+
+@keyframes barPop {
+    0% { transform: scaleX(0.85); }
+    60% { transform: scaleX(1.02); }
+    100% { transform: scaleX(1); }
+}
+
+@keyframes radialPop {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    60% { transform: scale(1.04); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes floatSoft {
@@ -214,6 +233,12 @@ main.container {
     border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2), inset 0 -3px 6px rgba(0, 0, 0, 0.4);
     animation: floatSoft 5s ease-in-out infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 18px 36px rgba(7, 8, 18, 0.45);
 }
 
 .metric-card .metric-label {
@@ -250,12 +275,18 @@ main.container {
     background: rgba(15, 18, 34, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(16px);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), var(--wrapped-shadow-soft);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), var(--wrapped-shadow-soft), 0 30px 50px rgba(7, 8, 18, 0.45);
     position: relative;
     overflow: hidden;
     animation: slideUp 0.9s ease both;
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
+.yr-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 60px rgba(7, 8, 18, 0.6);
+}
 .yr-card h3 {
     font-size: 1.25rem;
     margin-bottom: 0.75rem;
@@ -281,6 +312,11 @@ main.container {
     border-radius: 999px;
     background: linear-gradient(90deg, var(--wrapped-accent), var(--wrapped-accent-2));
     transition: width 0.8s ease;
+    transform-origin: left center;
+}
+
+.progress-bar.animate-in {
+    animation: barPop 0.9s ease;
 }
 
 .radial-meter {
@@ -293,8 +329,16 @@ main.container {
     margin: 1rem auto;
     position: relative;
     box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.04), var(--wrapped-shadow-soft);
+    transition: transform 0.35s ease;
 }
 
+.radial-meter:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.radial-meter.animate-in {
+    animation: radialPop 0.9s ease;
+}
 .radial-meter::after {
     content: "";
     width: 105px;
@@ -352,6 +396,17 @@ main.container {
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
+.timeline-chip {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.timeline-chip.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .timeline-chip h4 {
     font-size: 1.1rem;
 }
@@ -395,7 +450,14 @@ main.container {
     border-radius: 12px 12px 6px 6px;
     min-height: 20px;
     box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.35);
-    transition: height 0.6s ease;
+    transition: height 0.8s ease;
+    transform: translateY(8px);
+    opacity: 0;
+}
+
+.mini-chart.animate-in .bar {
+    transform: translateY(0);
+    opacity: 1;
 }
 
 .glass-divider {
@@ -411,6 +473,21 @@ main.container {
 
 .yr-hidden {
     display: none !important;
+}
+
+.year-in-review .yr-card,
+.year-in-review .yr-timeline,
+.year-in-review .glass-panel:not(.yr-loading):not(.yr-inactive) {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.year-in-review .yr-card.is-visible,
+.year-in-review .yr-timeline.is-visible,
+.year-in-review .glass-panel.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 @media (max-width: 768px) {

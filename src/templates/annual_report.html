@@ -195,6 +195,38 @@
         element.style.background = `conic-gradient(var(--wrapped-accent) ${value * 3.6}deg, rgba(255, 255, 255, 0.08) 0deg)`;
     };
 
+    const applyParallax = () => {
+        const bubbles = document.querySelectorAll('.year-in-review .bubble, .year-in-review .orb');
+        const scrollY = window.scrollY || 0;
+        bubbles.forEach((bubble, index) => {
+            const depth = (index + 1) * 0.015;
+            bubble.style.setProperty('--parallax-y', `${scrollY * depth}px`);
+        });
+    };
+
+    const observeElements = () => {
+        const targets = document.querySelectorAll('.yr-card, .yr-timeline, .glass-panel, .timeline-chip, .mini-chart, .progress-bar, .radial-meter');
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                entry.target.classList.add('is-visible');
+                if (entry.target.classList.contains('timeline-chip')) {
+                    entry.target.classList.add('animate-in');
+                }
+                if (entry.target.classList.contains('mini-chart')) {
+                    entry.target.classList.add('animate-in');
+                }
+                if (entry.target.classList.contains('progress-bar') || entry.target.classList.contains('radial-meter')) {
+                    entry.target.classList.add('animate-in');
+                }
+                obs.unobserve(entry.target);
+            });
+        }, { threshold: 0.2 });
+        targets.forEach((target) => observer.observe(target));
+    };
+
     const setSpark = (element, value) => {
         const height = Math.max(24, Math.min(90, value));
         element.style.height = `${height}px`;
@@ -308,10 +340,15 @@
             document.getElementById("wrap-summary").textContent = summary;
             loadingEl.classList.add("yr-hidden");
             contentEl.classList.remove("yr-hidden");
+            observeElements();
         })
         .catch(() => {
             loadingEl.querySelector("h2").textContent = "Unable to load your Wrapped right now.";
             loadingEl.querySelector("p").textContent = "Please refresh or try again later.";
         });
+
+    window.addEventListener('scroll', () => {
+        window.requestAnimationFrame(applyParallax);
+    });
 </script>
 {% endblock %}
