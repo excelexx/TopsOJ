@@ -218,23 +218,23 @@
     inset: 0;
     display: grid;
     place-items: center;
-    background: rgba(8, 8, 16, 0.55);
-    backdrop-filter: blur(6px);
+    background: radial-gradient(circle at top, rgba(120, 26, 36, 0.4), rgba(8, 8, 16, 0.75));
+    backdrop-filter: blur(10px);
     z-index: 1055;
     animation: wrappedModalFade 0.35s ease;
 }
 
 .wrapped-modal__content {
     position: relative;
-    padding: 2.4rem;
-    border-radius: 28px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 25px 70px rgba(12, 9, 20, 0.55), inset 0 0 30px rgba(255, 255, 255, 0.08);
+    padding: 2.8rem 2.6rem;
+    border-radius: 32px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 30px 80px rgba(12, 9, 20, 0.6), inset 0 0 35px rgba(255, 255, 255, 0.1);
     color: #fff;
     text-align: center;
-    max-width: 520px;
-    width: min(90vw, 520px);
+    max-width: 560px;
+    width: min(92vw, 560px);
     overflow: hidden;
     animation: wrappedCardRise 0.6s ease;
 }
@@ -262,30 +262,30 @@
 
 .wrapped-modal__orb {
     position: absolute;
-    width: 180px;
-    height: 180px;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
-    top: -60px;
-    right: -50px;
-    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.85), rgba(255, 139, 188, 0.4) 45%, transparent 75%);
+    top: -70px;
+    right: -60px;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(255, 139, 188, 0.45) 45%, transparent 75%);
     filter: blur(4px);
-    opacity: 0.8;
-    animation: wrappedFloat 5s ease-in-out infinite;
+    opacity: 0.9;
+    animation: wrappedFloat 6s ease-in-out infinite;
 }
 
 .wrapped-modal__badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.35rem 0.9rem;
+    padding: 0.4rem 1rem;
     border-radius: 999px;
     font-size: 0.75rem;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
-    background: rgba(255, 255, 255, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
-    margin-bottom: 0.75rem;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.25);
+    margin-bottom: 0.85rem;
 }
 
 .wrapped-modal__actions {
@@ -293,13 +293,14 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1.5rem;
+    margin-top: 1.8rem;
 }
 
 .wrapped-modal__actions .btn {
     border-radius: 999px;
-    padding: 0.6rem 1.4rem;
+    padding: 0.7rem 1.6rem;
     font-weight: 600;
+    letter-spacing: 0.02em;
 }
 
 .wrapped-modal__actions .btn-outline-light {
@@ -308,13 +309,13 @@
 }
 
 .wrapped-modal__actions .btn-primary {
-    background: linear-gradient(135deg, #e84c78, #f7b3d7);
+    background: linear-gradient(135deg, #f0658c, #f7b3d7);
     border: none;
-    box-shadow: 0 12px 30px rgba(232, 76, 120, 0.35);
+    box-shadow: 0 14px 36px rgba(232, 76, 120, 0.4);
 }
 
 .wrapped-modal__actions .btn-primary:hover {
-    box-shadow: 0 16px 40px rgba(232, 76, 120, 0.45);
+    box-shadow: 0 20px 45px rgba(232, 76, 120, 0.5);
     transform: translateY(-1px);
 }
 
@@ -340,6 +341,12 @@
 @keyframes wrappedCardRise {
     0% { transform: translateY(18px) scale(0.98); opacity: 0; }
     100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (max-width: 640px) {
+    .wrapped-modal__content {
+        padding: 2.2rem 1.8rem;
+    }
 }
 
 #home-container.home1 {
