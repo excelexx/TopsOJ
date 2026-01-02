@@ -1917,6 +1917,44 @@ def problems():
         LIMIT 5
     """)
 
+    visibility_filter = ""
+    visibility_args = []
+    if not check_perm(["ADMIN", "SUPERADMIN"]):
+        visibility_filter = " AND (p.private=0"
+        if organizations:
+            visibility_filter += " OR p.private_org IN (?))"
+            visibility_args.append(list(organizations))
+        else:
+            visibility_filter += ")"
+
+    recent_problems_query = (
+        "SELECT p.* FROM problems p WHERE p.draft=0"
+        f"{visibility_filter} ORDER BY p.id DESC LIMIT 5"
+    )
+    recent_problems = db.execute(recent_problems_query, *visibility_args)
+
+    most_sillied_query = f"""
+        WITH first_submissions AS (
+            SELECT MIN(rowid) AS first_rowid, user_id, problem_id
+            FROM submissions
+            GROUP BY user_id, problem_id
+        ),
+        first_attempts AS (
+            SELECT s.problem_id, s.user_id, s.correct
+            FROM submissions s
+            JOIN first_submissions fs ON s.rowid = fs.first_rowid
+        )
+        SELECT p.id, p.name, p.category, p.point_value, COUNT(*) AS cnt
+        FROM first_attempts fa
+        JOIN problems p ON p.id = fa.problem_id
+        WHERE fa.correct = 0 AND p.draft = 0
+        {visibility_filter}
+        GROUP BY p.id
+        ORDER BY cnt DESC
+        LIMIT 5
+    """
+    most_sillied_problems = db.execute(most_sillied_query, *visibility_args)
+
     mobile_submit_count = db.execute("""
         SELECT COUNT(*) AS cnt FROM submissions
         WHERE submissions.mobile=1""")[0]['cnt']
@@ -1930,6 +1968,7 @@ def problems():
                            categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
                            total_problems=total_problems, submitted_problems=submitted_problems,
                            submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags, top_5_problems=top_5_problems,
+                           recent_problems=recent_problems, most_sillied_problems=most_sillied_problems,
                            selectable_problems=selectable_problems, default=original)
 
 
