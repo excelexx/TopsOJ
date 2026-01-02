@@ -81,6 +81,13 @@
                                  alt="toggle admin color"
                                  title="toggle admin color">
                         </a>
+                        <a href="#">
+                            <img src="/assets/images/trash.svg"
+                                 onerror="this.src='/assets/images/trash.png'"
+                                 class="icon svg-red users-delete"
+                                 alt="Delete user"
+                                 title="Delete user">
+                        </a>
                     </td>
                 </tr>
                 {% endfor %}
@@ -135,6 +142,14 @@
             var username = this.parentElement.getAttribute("data-username");
             var msg = `Are you sure you want to toggle admin color to ${username}? Click here to confirm.`;
             createForm(msg, "/admin/toggleadmcolor", this.parentElement.getAttribute("data-id"));
+        });
+    }
+
+    for (let node of document.getElementsByClassName("users-delete")) {
+        node.parentElement.addEventListener("click", function() {
+            var username = this.parentElement.getAttribute("data-username");
+            var msg = `Delete ${username}? This permanently removes their account data. Click here to confirm.`;
+            createForm(msg, "/admin/deleteuser", this.parentElement.getAttribute("data-id"));
         });
     }
 </script>
