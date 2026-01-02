@@ -3,6 +3,7 @@ from flask import (Blueprint, flash, redirect, render_template, request, session
 import logging
 import os
 import re
+from datetime import datetime
 from werkzeug.security import generate_password_hash
 
 from helpers import *  # noqa
@@ -28,8 +29,10 @@ def admin_console():
         else:
             button="Edit Tournament"
     
+    release_enabled = bool(app.config.get("ANNUAL_REPORT_RELEASE_FILE") and os.path.exists(app.config["ANNUAL_REPORT_RELEASE_FILE"]))
     return render_template("admin/console.html", ver="v24.1.1",button=button,
-                           maintenance_mode=os.path.exists('maintenance_mode'))
+                           maintenance_mode=os.path.exists('maintenance_mode'),
+                           release_enabled=release_enabled)
 
 @api.route("/problemtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
@@ -456,6 +459,25 @@ def maintenance():
                  f"user #{session['user_id']} ({session['username']})"),
                 extra={"section": "misc"})
     return redirect('/admin/console')
+
+
+@api.route("/wrapped/release", methods=["POST"])
+@perm_required(["SUPERADMIN"])
+def release_wrapped():
+    release_file = app.config.get("ANNUAL_REPORT_RELEASE_FILE", "metadata/annual_report_release.txt")
+    os.makedirs(os.path.dirname(release_file), exist_ok=True)
+    if os.path.exists(release_file):
+        os.remove(release_file)
+        flash("TopsOJ Wrapped has been hidden from users.", "warning")
+        action = "disabled"
+    else:
+        write_file(release_file, datetime.utcnow().isoformat())
+        flash("TopsOJ Wrapped is now live for users.", "success")
+        action = "enabled"
+
+    logger.info((f"TopsOJ Wrapped {action} by user #{session['user_id']} "
+                 f"({session['username']})"), extra={"section": "admin"})
+    return redirect("/admin/console")
 
 
 @api.route("/edithomepage", methods=["GET", "POST"])

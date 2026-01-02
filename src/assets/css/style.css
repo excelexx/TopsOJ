@@ -159,6 +159,196 @@
     background-color: #F2CFD0;
 }
 
+/* Wrapped navbar orb */
+.wrapped-orb-wrapper {
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
+}
+
+.wrapped-orb {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8), rgba(255, 131, 168, 0.45) 45%, rgba(120, 26, 36, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 18px rgba(255, 139, 188, 0.55), 0 0 45px rgba(255, 139, 188, 0.35);
+    backdrop-filter: blur(12px);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.wrapped-orb::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(from 0deg, rgba(255, 255, 255, 0.4), transparent 40%, rgba(255, 255, 255, 0.25));
+    animation: wrappedPulse 3.5s linear infinite;
+    opacity: 0.7;
+}
+
+.wrapped-orb:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 0 22px rgba(255, 139, 188, 0.65), 0 0 60px rgba(255, 139, 188, 0.4);
+    color: #fff;
+}
+
+.wrapped-orb--gentle {
+    box-shadow: 0 0 10px rgba(255, 139, 188, 0.3), 0 0 28px rgba(255, 139, 188, 0.2);
+}
+
+.wrapped-orb--gentle::after {
+    opacity: 0.35;
+}
+
+@keyframes wrappedPulse {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Wrapped modal */
+.wrapped-modal {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at top, rgba(120, 26, 36, 0.4), rgba(8, 8, 16, 0.75));
+    backdrop-filter: blur(10px);
+    z-index: 1055;
+    animation: wrappedModalFade 0.35s ease;
+}
+
+.wrapped-modal__content {
+    position: relative;
+    padding: 2.8rem 2.6rem;
+    border-radius: 32px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 30px 80px rgba(12, 9, 20, 0.6), inset 0 0 35px rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-align: center;
+    max-width: 560px;
+    width: min(92vw, 560px);
+    overflow: hidden;
+    animation: wrappedCardRise 0.6s ease;
+}
+
+.wrapped-modal__content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(255, 139, 188, 0.3), transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(137, 242, 255, 0.25), transparent 45%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 50%, rgba(255, 255, 255, 0.08));
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.wrapped-modal__content::after {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    background: conic-gradient(from 120deg, transparent 0deg, rgba(255, 255, 255, 0.22) 60deg, transparent 120deg);
+    opacity: 0.35;
+    animation: wrappedSweep 8s linear infinite;
+}
+
+.wrapped-modal__orb {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    top: -70px;
+    right: -60px;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(255, 139, 188, 0.45) 45%, transparent 75%);
+    filter: blur(4px);
+    opacity: 0.9;
+    animation: wrappedFloat 6s ease-in-out infinite;
+}
+
+.wrapped-modal__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.25);
+    margin-bottom: 0.85rem;
+}
+
+.wrapped-modal__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+}
+
+.wrapped-modal__actions .btn {
+    border-radius: 999px;
+    padding: 0.7rem 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.wrapped-modal__actions .btn-outline-light {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+
+.wrapped-modal__actions .btn-primary {
+    background: linear-gradient(135deg, #f0658c, #f7b3d7);
+    border: none;
+    box-shadow: 0 14px 36px rgba(232, 76, 120, 0.4);
+}
+
+.wrapped-modal__actions .btn-primary:hover {
+    box-shadow: 0 20px 45px rgba(232, 76, 120, 0.5);
+    transform: translateY(-1px);
+}
+
+.wrapped-modal--hidden {
+    display: none;
+}
+
+@keyframes wrappedModalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes wrappedFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes wrappedSweep {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes wrappedCardRise {
+    0% { transform: translateY(18px) scale(0.98); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (max-width: 640px) {
+    .wrapped-modal__content {
+        padding: 2.2rem 1.8rem;
+    }
+}
+
 #home-container.home1 {
     min-height: 80vh;
 }
