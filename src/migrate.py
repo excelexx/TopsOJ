@@ -1,6 +1,6 @@
 """Utility script for one-off maintenance tasks.
 
-This migration performs two corrective actions:
+This migration performs three corrective actions:
 
 1. Recalculate the final scores for the active 2025 Mock AMC 10 and
    2025 Mock AMC 12 contests so that every participant receives the
@@ -9,7 +9,9 @@ This migration performs two corrective actions:
    every submission in the affected contests, recomputes the per-user
    totals, updates the `contest_users` leaderboard table, and synchronises
    the `contest_solved` records so they reflect the recomputed results.
-2. Tidy up the rotated application logs by correcting common
+2. Rename a set of team accounts based on their e-mail address when the
+   team account has drifted from its intended username.
+3. Tidy up the rotated application logs by correcting common
    misspellings of "tokenization" that were accidentally introduced while
    logging errors.
 
@@ -54,6 +56,31 @@ TOKENIZATION_MISSPELLINGS = {
     "Tokenizaiton": "Tokenization",
     "Tokanization": "Tokenization",
 }
+
+TEAM_USERNAME_UPDATES: Tuple[Tuple[str, str], ...] = (
+    ("duoduozhaoduoduo@gmail.com", "[TEAM]-Zch10"),
+    ("ryan.shilpsan@gmail.com", "[TEAM]-GammaMath_VORTEX"),
+    ("wamocommittee@gmail.com", "[TEAM]-WAMO"),
+    ("aditajpatil2008@gmail.com", "[TEAM]-Baigani-Dhoomketu"),
+    ("passioneeagle22@gmail.com", "[TEAM]-passionateeaglechaphamions_23"),
+    ("ssnelluri@gmail.com", "[TEAM]-The_Pupils_of_Sensei_Vincent"),
+    ("nuclearampeiffel@gmail.com", "[TEAM]-300mm_Solo_Squad"),
+    ("andrew11securities@gmail.com", "[TEAM]-pleading_face"),
+    ("teamnorzick@gmail.com", "[TEAM]-NORZICK"),
+    ("infinitessimallerintellect@gmail.com", "[TEAM]-Infinitessimaller_Intellect"),
+    ("teamunemployment161@gmail.com", "[TEAM]-Unemployment"),
+    ("chaitrali.ashtekar@gmail.com", "[TEAM]-Panther_Creek_High_School"),
+    ("chenweric2009@gmail.com", "[TEAM]-ricE"),
+    ("lpieleanu@outlook.com", "[TEAM]-goon_platoon"),
+    ("adamfantopsojteam@gmail.com", "[TEAM]-The_best_team_ever_with_Leo_Ji"),
+    ("teamnamecontestuser@gmail.com", "[TEAM]-orang_farmers"),
+    ("zjohnathan314@gmail.com", "[TEAM]-Yankees"),
+    ("riyanrocks1234@outlook.com", "[TEAM]-3brown1yellow"),
+    ("applestarmath@gmail.com", "[TEAM]-ahyeetus_and_friends"),
+    ("vihaan.s.anand@gmail.com", "[TEAM]-infinitelooplabs"),
+    ("mayhapsperbechance@gmail.com", "[TEAM]-mayhapsperbechance"),
+    ("topsojtrolls@gmail.com", "[TEAM]-Aura_Farmer"),
+)
 
 
 # ---------------------------------------------------------------------------
@@ -176,6 +203,74 @@ def update_contest_points(
         (score, contest_id, user_id),
     )
     return cursor.rowcount > 0
+
+
+# ---------------------------------------------------------------------------
+# Team username adjustments
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class TeamRename:
+    user_id: int
+    email: str
+    old_username: str
+    new_username: str
+
+
+@dataclass
+class TeamRenameConflict:
+    user_id: int
+    email: str
+    old_username: str
+    new_username: str
+
+
+def rename_team_usernames(
+    conn: sqlite3.Connection,
+) -> Tuple[List[TeamRename], List[TeamRenameConflict]]:
+    updates: List[TeamRename] = []
+    conflicts: List[TeamRenameConflict] = []
+    for email, new_username in TEAM_USERNAME_UPDATES:
+        rows = list(
+            conn.execute(
+                "SELECT id, username, email FROM users WHERE lower(email) = lower(?) AND team_account = 1",
+                (email,),
+            )
+        )
+        if not rows:
+            continue
+        for row in rows:
+            current_username = row["username"]
+            if current_username == new_username:
+                continue
+            existing = conn.execute(
+                "SELECT id FROM users WHERE username = ? AND id != ?",
+                (new_username, row["id"]),
+            ).fetchone()
+            if existing:
+                conflicts.append(
+                    TeamRenameConflict(
+                        user_id=row["id"],
+                        email=row["email"],
+                        old_username=current_username,
+                        new_username=new_username,
+                    )
+                )
+                continue
+            conn.execute(
+                "UPDATE users SET username = ? WHERE id = ?",
+                (new_username, row["id"]),
+            )
+            updates.append(
+                TeamRename(
+                    user_id=row["id"],
+                    email=row["email"],
+                    old_username=current_username,
+                    new_username=new_username,
+                )
+            )
+    return updates, conflicts
 
 
 # ---------------------------------------------------------------------------
@@ -319,7 +414,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     if not args.yes:
         response = input(
-            "This migration will recalculate AMC contest standings and modify log files. Continue? [y/N] "
+            "This migration will recalculate AMC contest standings, rename some team accounts, "
+            "and modify log files. Continue? [y/N] "
         ).strip().lower()
         if response != "y":
             print("Aborting…")
@@ -339,6 +435,25 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
                 )
                 for user_id, score in sorted(scores.items()):
                     print(f"  user {user_id}: {score:.1f} points")
+
+        renamed, rename_conflicts = rename_team_usernames(conn)
+        if renamed:
+            conn.commit()
+            print("Updated team account usernames:")
+            for update in renamed:
+                print(
+                    f"  user {update.user_id} ({update.email}): "
+                    f"{update.old_username} -> {update.new_username}"
+                )
+        else:
+            print("No team account usernames needed updates.")
+        if rename_conflicts:
+            print("Skipped team account updates due to username conflicts:")
+            for conflict in rename_conflicts:
+                print(
+                    f"  user {conflict.user_id} ({conflict.email}): "
+                    f"{conflict.old_username} -> {conflict.new_username}"
+                )
 
     changed_logs = fix_tokenization_issues(args.logs_dir)
     if changed_logs:
