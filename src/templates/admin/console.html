@@ -76,6 +76,35 @@
         </div>
     </div>
     {% endif %}
+    {% if check_perm(["SUPERADMIN"]) %}
+    <div class="col-sm-6 admin-card">
+        <div class="card bg-ld-purple">
+            <div class="card-body">
+                <h5 class="card-title fw-bold">TopsOJ Wrapped Control Room</h5>
+                <p class="card-text">Release the annual year-in-review experience and preview your own.</p>
+                <p class="card-text mb-3">
+                    Status:
+                    {% if release_enabled %}
+                        <span class="badge bg-success">Live</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Hidden</span>
+                    {% endif %}
+                </p>
+                <div class="btn-group d-flex mb-2" role="group" aria-label="Wrapped controls">
+                    <form action="/admin/wrapped/release" method="POST" class="flex-fill">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        {% if release_enabled %}
+                            <button type="submit" class="btn btn-outline-danger w-100">Hide TopsOJ Wrapped</button>
+                        {% else %}
+                            <button type="submit" class="btn btn-outline-success w-100">Release TopsOJ Wrapped</button>
+                        {% endif %}
+                    </form>
+                </div>
+                <a class="btn btn-primary w-100" href="/year-in-review?preview=1" role="button">Preview My Wrapped</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
 </div>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
 <hr>
