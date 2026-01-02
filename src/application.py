@@ -1917,16 +1917,19 @@ def problems():
         LIMIT 5
     """)
 
-    visibility_filter = ""
-    visibility_args = []
-    if not check_perm(["ADMIN", "SUPERADMIN"]):
-        visibility_filter = " AND (p.private=0"
-        if organizations:
-            visibility_filter += " OR p.private_org IN (?))"
-            visibility_args.append(list(organizations))
-        else:
-            visibility_filter += ")"
+    def _build_visibility_filter(organizations):
+        visibility_filter = ""
+        visibility_args = []
+        if not check_perm(["ADMIN", "SUPERADMIN"]):
+            visibility_filter = " AND (p.private=0"
+            if organizations:
+                visibility_filter += " OR p.private_org IN (?))"
+                visibility_args.append(list(organizations))
+            else:
+                visibility_filter += ")"
+        return visibility_filter, visibility_args
 
+    visibility_filter, visibility_args = _build_visibility_filter(organizations)
     recent_problems_query = (
         "SELECT p.* FROM problems p WHERE p.draft=0"
         f"{visibility_filter} ORDER BY p.id DESC LIMIT 5"
