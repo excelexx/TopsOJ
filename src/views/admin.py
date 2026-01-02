@@ -3,7 +3,9 @@ from flask import (Blueprint, flash, redirect, render_template, request, session
 import logging
 import os
 import re
+import shutil
 from datetime import datetime
+from pathlib import Path
 from werkzeug.security import generate_password_hash
 
 from helpers import *  # noqa
@@ -293,6 +295,105 @@ def toggle_admin_color():
     logger.info((f"User #{user_id} ({user[0]['username']})'s was granted "
                  f"admin colors by user #{session['user_id']} ({session['username']})"),
                 extra={"section": "auth"})
+    return redirect("/admin/users")
+
+
+@api.route("/deleteuser", methods=["POST"])
+@admin_required
+def delete_user():
+    user_id = request.form.get("user_id")
+    if not user_id:
+        flash("Must provide user ID", "danger")
+        return redirect("/admin/users")
+
+    user = db.execute("SELECT * FROM users WHERE id=:id", id=user_id)
+    if len(user) == 0:
+        flash("That user doesn't exist", "danger")
+        return redirect("/admin/users")
+
+    user_id = int(user_id)
+    user = user[0]
+
+    if user_id == session["user_id"]:
+        flash("Cannot delete yourself", "danger")
+        return redirect("/admin/users")
+
+    perm = db.execute("SELECT * FROM user_perms WHERE user_id=?", user_id)
+    perm = set([x["perm_id"] for x in perm])
+    if check_perm(["SUPERADMIN"], perm) and not check_perm(["SUPERADMIN"]):
+        flash("Only the super-admin can delete super-admins", "danger")
+        return redirect("/admin/users")
+
+    tables = {row["name"] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    owned_org_ids = []
+
+    def delete_if_exists(table, clause, **params):
+        if table in tables:
+            db.execute(f"DELETE FROM {table} WHERE {clause}", **params)
+
+    try:
+        db.execute("BEGIN")
+        if "organizations" in tables:
+            owned_orgs = db.execute("SELECT id FROM organizations WHERE owner_id=:uid", uid=user_id)
+            owned_org_ids = [row["id"] for row in owned_orgs]
+            for org_id in owned_org_ids:
+                db.execute("DELETE FROM organizations WHERE id=:oid", oid=org_id)
+                if "organization_members" in tables:
+                    db.execute("DELETE FROM organization_members WHERE org_id=:oid", oid=org_id)
+                if "problem_list" in tables:
+                    lists = db.execute("SELECT id FROM problem_list WHERE org_id=:oid", oid=org_id)
+                    db.execute("DELETE FROM problem_list WHERE org_id=:oid", oid=org_id)
+                    if "problem_in_list" in tables:
+                        for entry in lists:
+                            db.execute("DELETE FROM problem_in_list WHERE list_id=:lid", lid=entry["id"])
+                if "problems" in tables:
+                    db.execute("UPDATE problems SET private=0 WHERE private_org=:oid AND private=1", oid=org_id)
+                    db.execute("UPDATE problems SET private_org=0 WHERE private_org=:oid", oid=org_id)
+                if "contests" in tables:
+                    db.execute("UPDATE contests SET private=0 WHERE private_org=:oid AND private=1", oid=org_id)
+                    db.execute("UPDATE contests SET private_org=0 WHERE private_org=:oid", oid=org_id)
+
+        delete_if_exists("organization_members", "user_id=:uid", uid=user_id)
+        delete_if_exists("submissions", "user_id=:uid", uid=user_id)
+        delete_if_exists("problem_solved", "user_id=:uid", uid=user_id)
+        delete_if_exists("contest_users", "user_id=:uid", uid=user_id)
+        delete_if_exists("contest_solved", "user_id=:uid", uid=user_id)
+        delete_if_exists("user_perms", "user_id=:uid", uid=user_id)
+        delete_if_exists("api_keys", "id=:uid", uid=user_id)
+        delete_if_exists("rating_updates", "user_id=:uid", uid=user_id)
+        delete_if_exists("game_times", "user_id=:uid", uid=user_id)
+        delete_if_exists("game_leaderboard", "user_id=:uid", uid=user_id)
+        delete_if_exists("bookmarks", "uid=:uid", uid=user_id)
+        delete_if_exists("tournament_team_users", "user_id=:uid OR team_user_id=:uid", uid=user_id)
+        delete_if_exists("tournament_teams", "team_user_id=:uid", uid=user_id)
+        delete_if_exists("interest", "uid=:uid", uid=user_id)
+
+        db.execute("DELETE FROM users WHERE id=:uid", uid=user_id)
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        logger.exception("Failed to delete user %s", user_id, extra={"section": "admin"})
+        flash("Failed to delete user. Please check logs for details.", "danger")
+        return redirect("/admin/users")
+
+    user_path = Path("metadata/users") / str(user_id)
+    if user_path.exists():
+        shutil.rmtree(user_path, ignore_errors=True)
+
+    for contest_dir in Path("dl").glob(f"*/{user_id}"):
+        if contest_dir.is_dir():
+            shutil.rmtree(contest_dir, ignore_errors=True)
+
+    for org_id in owned_org_ids:
+        for suffix in ("md", "html"):
+            org_file = Path("metadata/organizations") / f"{org_id}.{suffix}"
+            if org_file.exists():
+                org_file.unlink()
+
+    flash(f"Deleted user {user['username']} and associated data.", "success")
+    logger.info((f"User #{user_id} ({user['username']}) deleted by "
+                 f"user #{session['user_id']} ({session['username']})"),
+                extra={"section": "admin"})
     return redirect("/admin/users")
 
 
