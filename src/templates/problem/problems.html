@@ -4,6 +4,45 @@
 {% block active %}Practice{% endblock %}
 
 {% block main %}
+<style>
+    .smart-suggestions-banner {
+        background: linear-gradient(135deg, rgba(116, 31, 34, 0.12), rgba(13, 110, 253, 0.12));
+        border: 1px solid rgba(116, 31, 34, 0.2);
+        border-radius: 18px;
+        padding: 18px 22px;
+    }
+
+    .smart-suggestions-banner .btn {
+        box-shadow: 0 12px 24px rgba(13, 110, 253, 0.18);
+    }
+
+    .smart-suggestions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+    }
+
+    .smart-widget {
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 16px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .smart-widget .list-group-item {
+        border: none;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .smart-widget__meta {
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+
+    .smart-widget__actions .btn {
+        text-align: left;
+    }
+</style>
 <h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
@@ -17,6 +56,17 @@
 {% endif %}
 There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_problems }}</b> problems, <b>{{mobile_submit_count}}</b> submissions come from mobile platforms, while <b style="color: #741f22;">{{ empty_problems }}</b> problems wait for one solve!
 <br><br>
+<div class="smart-suggestions-banner mb-3">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+            <h4 class="mb-1">Smart Suggestions</h4>
+            <p class="mb-0 text-muted">Personalized picks, trendsetters, and fresh additions for your next session.</p>
+        </div>
+        <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#smartSuggestionsModal">
+            Open Smart Suggestions
+        </button>
+    </div>
+</div>
 <div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div><br>
 <span class="lead">Click on a column title to sort by that column.</span>
 <div class="flex-desktop">
@@ -168,37 +218,116 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     <br>
                 </div>
             </div>
-            <button class="btn btn-outline-info w-100 fs-5 mb-1" id="zero-solves">Problems with Zero Solves</button>
-            <button class="btn btn-outline-info w-100 fs-5 mb-1" id="client-hide-solves">Problems I Haven't Solved</button>
-            <button class="btn btn-outline-info w-100 fs-5 mb-1" id="silly">Problems I Sillied</button>
-            <button class="btn btn-outline-info w-100 fs-5 mb-1" id="bookmark">Problems I bookmarked</button>
             <button class="btn btn-outline-info w-100 fs-5" id="get-random-item">Get Random Problem</button>
             <hr>
             <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
         </div>
-        <div class="card sticky mt-1" style="top: 60vh; height: 39vh; overflow-y: scroll;">
-            <center><h2 style="font-weight: bold;" class="mb-2">Popular Problems</h2></center>
-            {% for problem in top_5_problems %}
-                <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title mb-0">{{ problem['name'] }}</h5>
-                    <small class="text-muted d-flex">{{ problem['sols'] }} solves<br>{{ problem['point_value'] }} points</small>
+    </div>
+</div>
+<div class="modal fade" id="smartSuggestionsModal" tabindex="-1" aria-labelledby="smartSuggestionsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="smartSuggestionsModalLabel">Smart Problem Recommendations</h3>
+                    <p class="text-muted mb-0">Curated widgets to help you discover the right challenge.</p>
                 </div>
-                <p class="card-text text-secondary">{{ problem['category'] }}</p>
-                <a href="/problem/{{ problem['id'] }}" class="btn btn-sm btn-outline-primary">View Problem</a>
-                <hr>
-            {% endfor %}
-        </div>
-        <div class="card sticky mt-1" style="top: 60vh; height: 39vh; overflow-y: scroll;">
-            <center><h2 style="font-weight: bold;" class="mb-2">Problems you might find challenging</h2></center>
-            {% for problem in recommended_problems %}
-                <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title mb-0">{{ problem['name'] }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="smart-suggestions-grid">
+                    <div class="card smart-widget p-3">
+                        <h5 class="mb-2">Quick Filters</h5>
+                        <p class="smart-widget__meta mb-3">Jump straight to the practice set you want.</p>
+                        <div class="smart-widget__actions d-grid gap-2">
+                            <button class="btn btn-outline-primary" id="zero-solves" data-bs-dismiss="modal">Problems with Zero Solves</button>
+                            <button class="btn btn-outline-primary" id="client-hide-solves" data-bs-dismiss="modal">Problems I Haven't Solved</button>
+                            <button class="btn btn-outline-primary" id="silly" data-bs-dismiss="modal">Problems I Sillied</button>
+                            <button class="btn btn-outline-primary" id="bookmark" data-bs-dismiss="modal">Problems I Bookmarked</button>
+                        </div>
+                    </div>
+                    <div class="card smart-widget p-3">
+                        <h5 class="mb-2">Popular Problems</h5>
+                        <p class="smart-widget__meta mb-3">Trending practice picks from the past week.</p>
+                        <ul class="list-group list-group-flush">
+                            {% for problem in top_5_problems %}
+                                <li class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <strong>{{ problem['name'] }}</strong>
+                                            <div class="smart-widget__meta">{{ problem['category'] }}</div>
+                                        </div>
+                                        <span class="badge bg-light text-dark">{{ problem['sols'] }} solves</span>
+                                    </div>
+                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm btn-outline-primary mt-2">View Problem</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="card smart-widget p-3">
+                        <h5 class="mb-2">Problems You Might Find Challenging</h5>
+                        <p class="smart-widget__meta mb-3">Based on your recent activity and difficulty profile.</p>
+                        {% if recommended_problems %}
+                            <ul class="list-group list-group-flush">
+                                {% for problem in recommended_problems %}
+                                    <li class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <strong>{{ problem['name'] }}</strong>
+                                                <div class="smart-widget__meta">Problem {{ problem['pid'] }}</div>
+                                            </div>
+                                        </div>
+                                        <a href="/problem/{{ problem['pid'] }}" class="btn btn-sm btn-outline-primary mt-2">View Problem</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-muted mb-0">Log in and start doing problems to make this recommendation more accurate.</p>
+                        {% endif %}
+                    </div>
+                    <div class="card smart-widget p-3">
+                        <h5 class="mb-2">Recently Added Problems</h5>
+                        <p class="smart-widget__meta mb-3">Fresh additions to explore next.</p>
+                        <ul class="list-group list-group-flush">
+                            {% for problem in recent_problems %}
+                                <li class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <strong>{{ problem['name'] }}</strong>
+                                            <div class="smart-widget__meta">{{ problem['category'] }}</div>
+                                        </div>
+                                    </div>
+                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm btn-outline-primary mt-2">View Problem</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="card smart-widget p-3">
+                        <h5 class="mb-2">Most Sillied Problems</h5>
+                        <p class="smart-widget__meta mb-3">Problems with the most first-try misses.</p>
+                        <ul class="list-group list-group-flush">
+                            {% for problem in most_sillied_problems %}
+                                <li class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <strong>{{ problem['name'] }}</strong>
+                                            <div class="smart-widget__meta">{{ problem['category'] }}</div>
+                                        </div>
+                                        <span class="badge bg-warning text-dark">{{ problem['cnt'] }} first misses</span>
+                                    </div>
+                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm btn-outline-primary mt-2">View Problem</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="card smart-widget p-3">
+                        <h5 class="mb-2">Mock Generator</h5>
+                        <p class="smart-widget__meta mb-3">Build full-length mocks with real contest pacing and curated problems.</p>
+                        <a href="/mathgym/mockgenerator" class="btn btn-primary">Visit the Mock Generator</a>
+                        <p class="text-muted mt-3 mb-0">If you want to write real mocks, this is your professional-grade starting point.</p>
+                    </div>
                 </div>
-                <p class="card-text text-secondary">{{ problem['pid'] }}</p>
-                <a href="/problem/{{ problem['pid'] }}" class="btn btn-sm btn-outline-primary">View Problem</a>
-                <hr>
-            {% endfor %}
-            <p>Log in and start doing problems to make this recommendation more accurate</p>
+            </div>
         </div>
     </div>
 </div>
