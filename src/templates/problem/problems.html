@@ -4,45 +4,7 @@
 {% block active %}Practice{% endblock %}
 
 {% block main %}
-<style>
-    .smart-suggestions-banner {
-        background: linear-gradient(135deg, rgba(116, 31, 34, 0.12), rgba(13, 110, 253, 0.12));
-        border: 1px solid rgba(116, 31, 34, 0.2);
-        border-radius: 18px;
-        padding: 18px 22px;
-    }
-
-    .smart-suggestions-banner .btn {
-        box-shadow: 0 12px 24px rgba(13, 110, 253, 0.18);
-    }
-
-    .smart-suggestions-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 1rem;
-    }
-
-    .smart-widget {
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 16px;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    .smart-widget .list-group-item {
-        border: none;
-        padding-left: 0;
-        padding-right: 0;
-    }
-
-    .smart-widget__meta {
-        font-size: 0.85rem;
-        color: #6c757d;
-    }
-
-    .smart-widget__actions .btn {
-        text-align: left;
-    }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/problems.css') }}">
 <h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
@@ -146,7 +108,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         </table>
     </div>
     <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
-        <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
+        <div class="card sticky" style="overflow-y: auto; max-height: 78vh;">
             <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="save-filter">Save Filter</button>
             <div class="dropdown mb-2">
@@ -224,7 +186,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         </div>
     </div>
 </div>
-<div class="modal fade" id="smartSuggestionsModal" tabindex="-1" aria-labelledby="smartSuggestionsModalLabel" aria-hidden="true">
+<div class="modal fade smart-suggestions-modal" id="smartSuggestionsModal" tabindex="-1" aria-labelledby="smartSuggestionsModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
@@ -243,7 +205,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                             <button class="btn btn-outline-primary" id="zero-solves" data-bs-dismiss="modal">Problems with Zero Solves</button>
                             <button class="btn btn-outline-primary" id="client-hide-solves" data-bs-dismiss="modal">Problems I Haven't Solved</button>
                             <button class="btn btn-outline-primary" id="silly" data-bs-dismiss="modal">Problems I Sillied</button>
-                            <button class="btn btn-outline-primary" id="bookmark" data-bs-dismiss="modal">Problems I Bookmarked</button>
+                            <button class="btn btn-outline-primary" id="bookmark" data-bs-dismiss="modal">Problems I bookmarked</button>
                         </div>
                     </div>
                     <div class="card smart-widget p-3">
