@@ -2,8 +2,8 @@
 
 This migration performs two corrective actions:
 
-1. Rename a set of team accounts based on their e-mail address when the
-   team account has drifted from its intended username.
+1. Reset passwords for a set of team accounts based on their e-mail
+   address and report the new passwords.
 2. Tidy up the rotated application logs by correcting common
    misspellings of "tokenization" that were accidentally introduced while
    logging errors.
@@ -20,10 +20,12 @@ from __future__ import annotations
 
 import argparse
 import sqlite3
-from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
 
+from werkzeug.security import generate_password_hash
+
+from helpers import USER_PERM, generate_password
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -76,71 +78,47 @@ def connect(database: Path) -> sqlite3.Connection:
 
 
 # ---------------------------------------------------------------------------
-# Team username adjustments
+# Team password resets
 # ---------------------------------------------------------------------------
 
 
-@dataclass
-class TeamRename:
-    user_id: int
-    email: str
-    old_username: str
-    new_username: str
+def is_superadmin(conn: sqlite3.Connection, user_id: int) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM user_perms WHERE user_id = ? AND perm_id = ?",
+        (user_id, USER_PERM["SUPERADMIN"]),
+    ).fetchone()
+    return row is not None
 
 
-@dataclass
-class TeamRenameConflict:
-    user_id: int
-    email: str
-    old_username: str
-    new_username: str
-
-
-def rename_team_usernames(
+def reset_team_passwords(
     conn: sqlite3.Connection,
-) -> Tuple[List[TeamRename], List[TeamRenameConflict]]:
-    updates: List[TeamRename] = []
-    conflicts: List[TeamRenameConflict] = []
-    for email, new_username in TEAM_USERNAME_UPDATES:
+) -> Tuple[List[Tuple[int, str, str]], List[Tuple[int, str, str]]]:
+    resets: List[Tuple[int, str, str]] = []
+    bad_team_emails: List[Tuple[int, str, str]] = []
+    for email, _ in TEAM_USERNAME_UPDATES:
         rows = list(
             conn.execute(
-                "SELECT id, username, email FROM users WHERE lower(email) = lower(?) AND team_account = 1",
+                "SELECT id, username, email, team_account FROM users WHERE lower(email) = lower(?)",
                 (email,),
             )
         )
         if not rows:
             continue
         for row in rows:
-            current_username = row["username"]
-            if current_username == new_username:
+            user_id = row["id"]
+            username = row["username"]
+            if not row["team_account"]:
+                bad_team_emails.append((user_id, username, row["email"]))
                 continue
-            existing = conn.execute(
-                "SELECT id FROM users WHERE username = ? AND id != ?",
-                (new_username, row["id"]),
-            ).fetchone()
-            if existing:
-                conflicts.append(
-                    TeamRenameConflict(
-                        user_id=row["id"],
-                        email=row["email"],
-                        old_username=current_username,
-                        new_username=new_username,
-                    )
-                )
+            if is_superadmin(conn, user_id):
                 continue
+            password = generate_password()
             conn.execute(
-                "UPDATE users SET username = ? WHERE id = ?",
-                (new_username, row["id"]),
+                "UPDATE users SET password = ? WHERE id = ?",
+                (generate_password_hash(password), user_id),
             )
-            updates.append(
-                TeamRename(
-                    user_id=row["id"],
-                    email=row["email"],
-                    old_username=current_username,
-                    new_username=new_username,
-                )
-            )
-    return updates, conflicts
+            resets.append((user_id, username, password))
+    return resets, bad_team_emails
 
 
 # ---------------------------------------------------------------------------
@@ -170,7 +148,7 @@ def fix_tokenization_issues(logs_dir: Path) -> List[Path]:
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Rename team accounts and fix log typos.")
+    parser = argparse.ArgumentParser(description="Reset team passwords and fix log typos.")
     parser.add_argument(
         "--database",
         type=Path,
@@ -199,31 +177,25 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     if not args.yes:
         response = input(
-            "This migration will rename some team accounts and modify log files. Continue? [y/N] "
+            "This migration will reset team passwords and modify log files. Continue? [y/N] "
         ).strip().lower()
         if response != "y":
             print("Aborting…")
             return
 
     with connect(args.database) as conn:
-        renamed, rename_conflicts = rename_team_usernames(conn)
-        if renamed:
+        resets, bad_team_emails = reset_team_passwords(conn)
+        if resets:
             conn.commit()
-            print("Updated team account usernames:")
-            for update in renamed:
-                print(
-                    f"  user {update.user_id} ({update.email}): "
-                    f"{update.old_username} -> {update.new_username}"
-                )
+            print("Reset team account passwords:")
+            for user_id, username, password in resets:
+                print(f"  user {user_id} ({username}): {password}")
         else:
-            print("No team account usernames needed updates.")
-        if rename_conflicts:
-            print("Skipped team account updates due to username conflicts:")
-            for conflict in rename_conflicts:
-                print(
-                    f"  user {conflict.user_id} ({conflict.email}): "
-                    f"{conflict.old_username} -> {conflict.new_username}"
-                )
+            print("No team account passwords needed resets.")
+        if bad_team_emails:
+            print("Bad team emails:")
+            for user_id, username, email in bad_team_emails:
+                print(f"  user {user_id} ({username}) -> {email}")
 
     changed_logs = fix_tokenization_issues(args.logs_dir)
     if changed_logs:
