@@ -22,6 +22,31 @@ import random, json
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
 
+
+def ensure_contest_problem_defaults_table():
+    db.execute(
+        ("CREATE TABLE IF NOT EXISTS contest_problem_defaults ("
+         "contest_id varchar(32) NOT NULL PRIMARY KEY, "
+         "score_type varchar(16) NOT NULL DEFAULT('static'), "
+         "point_value integer, "
+         "score_min integer, "
+         "score_max integer, "
+         "score_users integer, "
+         "category varchar(64), "
+         "submission_limit integer, "
+         "draft boolean NOT NULL DEFAULT(0), "
+         "file_submit boolean NOT NULL DEFAULT(0))")
+    )
+
+
+def get_contest_problem_defaults(contest_id):
+    ensure_contest_problem_defaults_table()
+    defaults = db.execute(
+        "SELECT * FROM contest_problem_defaults WHERE contest_id=:cid",
+        cid=contest_id,
+    )
+    return defaults[0] if defaults else None
+
 @api.route("/<contest_id>")
 @login_required
 def contest(contest_id):
@@ -1386,6 +1411,165 @@ def contest_reset(contest_id):
                 extra={"section": "contest"})
     return redirect("/contest/" + contest_id + "/scoreboard")
 
+@api.route("/<contest_id>/problem-defaults", methods=["GET", "POST"])
+@login_required
+def contest_problem_defaults(contest_id):
+    contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
+    if len(contest_info) != 1:
+        return render_template("contest/contest_noexist.html"), 404
+
+    if not bool(contest_info[0]['private']):
+        if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not has_contest_perms(contest_id):
+            flash("you do not have permission to edit problem defaults", "danger")
+            return redirect('/contest/' + contest_id)
+    else:
+        orgid = contest_info[0]['private_org']
+        hasperm = (check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+                   or has_org_perms(orgid)
+                   or has_contest_perms(contest_id))
+        if not hasperm:
+            flash("you do not have permission to edit problem defaults", "danger")
+            return redirect('/contest/' + contest_id)
+
+    if contest_ended(contest_info):
+        flash('This contest has already ended', 'danger')
+        return redirect('/contest/' + contest_id)
+
+    style = contest_info[0]['style']
+    if style == 'euclid':
+        style = 'full_solution'
+        contest_info[0]['style'] = 'full_solution'
+
+    defaults = get_contest_problem_defaults(contest_id)
+
+    if request.method == "GET":
+        return render_template(
+            "contest/problem_defaults.html",
+            contest_info=contest_info[0],
+            style=style,
+            defaults=defaults or {},
+        )
+
+    score_type = request.form.get("score_type")
+    category = request.form.get("category")
+    submission_limit = str(request.form.get("submission_limit"))
+    draft = 1 if request.form.get("draft") else 0
+    file_submit = 1 if (style == "full_solution" and request.form.get("filesubmission")) else 0
+
+    if submission_limit == "":
+        submission_limit = 0
+    else:
+        submission_limit = int(submission_limit)
+
+    if submission_limit < -1:
+        flash('Submission limit must be -1, 0, or a positive integer', 'danger')
+        return render_template(
+            "contest/problem_defaults.html",
+            contest_info=contest_info[0],
+            style=style,
+            defaults=defaults or {},
+        ), 400
+
+    if style == "guts" and submission_limit not in [0, 1]:
+        flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
+        return render_template(
+            "contest/problem_defaults.html",
+            contest_info=contest_info[0],
+            style=style,
+            defaults=defaults or {},
+        ), 400
+
+    if score_type not in ["static", "dynamic"]:
+        flash('Invalid scoring type selected', 'danger')
+        return render_template(
+            "contest/problem_defaults.html",
+            contest_info=contest_info[0],
+            style=style,
+            defaults=defaults or {},
+        ), 400
+
+    if not category:
+        flash('You have not entered all required fields', 'danger')
+        return render_template(
+            "contest/problem_defaults.html",
+            contest_info=contest_info[0],
+            style=style,
+            defaults=defaults or {},
+        ), 400
+
+    if score_type == "dynamic":
+        min_points = request.form.get("min_point_value")
+        max_points = request.form.get("max_point_value")
+        users_decay = request.form.get("users_point_value")
+        if not min_points or not max_points or not users_decay:
+            flash('You have not entered all required fields', 'danger')
+            return render_template(
+                "contest/problem_defaults.html",
+                contest_info=contest_info[0],
+                style=style,
+                defaults=defaults or {},
+            ), 400
+        point_value = int(max_points)
+        score_min = int(min_points)
+        score_max = int(max_points)
+        score_users = int(users_decay)
+    else:
+        point_value = request.form.get("point_value")
+        if not point_value:
+            flash('You have not entered all required fields', 'danger')
+            return render_template(
+                "contest/problem_defaults.html",
+                contest_info=contest_info[0],
+                style=style,
+                defaults=defaults or {},
+            ), 400
+        point_value = int(point_value)
+        score_min = 0
+        score_max = 0
+        score_users = -1
+
+    ensure_contest_problem_defaults_table()
+    db.execute(
+        ("INSERT INTO contest_problem_defaults (contest_id, score_type, point_value, score_min, "
+         "score_max, score_users, category, submission_limit, draft, file_submit) "
+         "VALUES (:cid, :stype, :pv, :smin, :smax, :susers, :category, :sub_lim, :draft, :filesub) "
+         "ON CONFLICT(contest_id) DO UPDATE SET score_type=excluded.score_type, "
+         "point_value=excluded.point_value, score_min=excluded.score_min, "
+         "score_max=excluded.score_max, score_users=excluded.score_users, "
+         "category=excluded.category, submission_limit=excluded.submission_limit, "
+         "draft=excluded.draft, file_submit=excluded.file_submit"),
+        cid=contest_id, stype=score_type, pv=point_value, smin=score_min,
+        smax=score_max, susers=score_users, category=category,
+        sub_lim=submission_limit, draft=draft, filesub=file_submit,
+    )
+
+    if score_type == "dynamic":
+        db.execute(
+            ("UPDATE contest_problems SET score_min=:smin, score_max=:smax, "
+             "score_users=:susers, point_value=:pv WHERE contest_id=:cid"),
+            smin=score_min, smax=score_max, susers=score_users,
+            pv=point_value, cid=contest_id,
+        )
+    else:
+        db.execute(
+            ("UPDATE contest_problems SET score_min=0, score_max=0, "
+             "score_users=-1, point_value=:pv WHERE contest_id=:cid"),
+            pv=point_value, cid=contest_id,
+        )
+
+    db.execute(
+        ("UPDATE contest_problems SET category=:category, submission_limit=:sub_lim, "
+         "draft=:draft, file_submit=:filesub WHERE contest_id=:cid"),
+        category=category, sub_lim=submission_limit, draft=draft,
+        filesub=file_submit, cid=contest_id,
+    )
+
+    flash('Problem defaults successfully updated', 'success')
+    logger.info((f"User #{session['user_id']} ({session['username']}) updated "
+                 f"problem defaults for contest {contest_id}"),
+                extra={"section": "contest"})
+    return redirect("/contest/" + contest_id)
+
 @api.route("/<contest_id>/addproblem", methods=["GET", "POST"])
 @login_required
 def contest_add_problem(contest_id):
@@ -1418,9 +1602,15 @@ def contest_add_problem(contest_id):
     names = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
     ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
+    defaults = get_contest_problem_defaults(contest_id)
     
     if request.method == "GET":
-        return render_template("contest/create_problem.html", style=style, prob_list=prob_list)
+        return render_template(
+            "contest/create_problem.html",
+            style=style,
+            prob_list=prob_list,
+            defaults=defaults or {},
+        )
 
     # Reached via POST
 
