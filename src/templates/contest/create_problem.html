@@ -211,8 +211,38 @@
 
     const problemIdInput = document.getElementById("id");
     const problemNameInput = document.getElementById("name");
-    const defaultTotalProblems = {{ defaults.get('total_problems') or 'null' }};
+    const categoryInput = document.getElementById("category");
     const nextProblemNumber = {{ next_problem_number }};
+    {% if style == "guts" %}
+    const defaultTotalSets = {{ defaults.get('total_sets') or 'null' }};
+    const defaultProblemsPerSet = {{ defaults.get('problems_per_set') or 'null' }};
+    function updateProblemAutofill() {
+        if (!Number.isInteger(defaultTotalSets) ||
+            !Number.isInteger(defaultProblemsPerSet) ||
+            !Number.isInteger(nextProblemNumber) ||
+            defaultTotalSets <= 0 ||
+            defaultProblemsPerSet <= 0 ||
+            nextProblemNumber <= 0) {
+            return;
+        }
+        const totalProblems = defaultTotalSets * defaultProblemsPerSet;
+        if (nextProblemNumber > totalProblems) {
+            return;
+        }
+        const setNumber = Math.ceil(nextProblemNumber / defaultProblemsPerSet);
+        const problemNumber = ((nextProblemNumber - 1) % defaultProblemsPerSet) + 1;
+        if (!problemIdInput.value) {
+            problemIdInput.value = `s${setNumber}p${problemNumber}`;
+        }
+        if (!problemNameInput.value) {
+            problemNameInput.value = `Set ${setNumber} Problem ${problemNumber}`;
+        }
+        if (!categoryInput.value) {
+            categoryInput.value = `Set ${setNumber}`;
+        }
+    }
+    {% else %}
+    const defaultTotalProblems = {{ defaults.get('total_problems') or 'null' }};
     function updateProblemAutofill() {
         if (!Number.isInteger(defaultTotalProblems) ||
             !Number.isInteger(nextProblemNumber) ||
@@ -230,6 +260,7 @@
             problemNameInput.value = `Problem ${nextProblemNumber}`;
         }
     }
+    {% endif %}
     updateProblemAutofill();
 </script>
 {% endblock %}
