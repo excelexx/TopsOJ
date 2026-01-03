@@ -4,6 +4,7 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
+{% set default_score_type = defaults.get('score_type') %}
 <h1>Create Problem</h1>
 <form autocomplete="off" method="post" enctype="multipart/form-data">
     <div class="form-floating">
@@ -50,13 +51,16 @@
                id="score_type_static"
                name="score_type"
                value="static"
+               {% if default_score_type == "static" %}checked{% endif %}
                required>
         <label for="score_type_static">Static</label>
         <input class="form-check-input"
                type="radio"
                id="score_type_dynamic"
                name="score_type"
-               value="dynamic" required>
+               value="dynamic"
+               {% if default_score_type == "dynamic" %}checked{% endif %}
+               required>
         <label for="score_type_dynamic">Dynamic</label>
     </div>
     <div id="score-static">
@@ -66,6 +70,7 @@
                    name="point_value"
                    id="point_value"
                    placeholder="Point Value"
+                   value="{{ defaults.get('point_value', '') }}"
                    required>
             <label for="point_value">Point Value</label>
         </div>
@@ -76,7 +81,8 @@
                    type="number"
                    id="min_point_value"
                    name="min_point_value"
-                   placeholder="Min Point Value">
+                   placeholder="Min Point Value"
+                   value="{{ defaults.get('score_min', '') }}">
             <label for="min_point_value">Min Point Value</label>
         </div>
         <div class="form-floating">
@@ -84,7 +90,8 @@
                    type="number"
                    id="max_point_value"
                    name="max_point_value"
-                   placeholder="Max Point Value">
+                   placeholder="Max Point Value"
+                   value="{{ defaults.get('score_max', '') }}">
             <label for="max_point_value">Max Point Value</label>
         </div>
         <div class="form-floating">
@@ -92,12 +99,13 @@
                    type="number"
                    id="users_point_value"
                    name="users_point_value"
-                   placeholder="Users Before Decay">
+                   placeholder="Users Before Decay"
+                   value="{{ defaults.get('score_users', '') }}">
             <label for="users_point_value">Users Before Decay</label>
         </div>
     </div>
     <div class="form-floating">
-        <input class="form-control mb-3" type="text" name="category" id="category" placeholder="Category" required>
+        <input class="form-control mb-3" type="text" name="category" id="category" placeholder="Category" value="{{ defaults.get('category', '') }}" required>
         <label for="category">Category</label>
     </div>
     <div class="form-floating">
@@ -110,7 +118,8 @@
                type="number"
                id="submission_limit"
                name="submission_limit"
-               placeholder="Submission Limit">
+               placeholder="Submission Limit"
+               value="{{ defaults.get('submission_limit', '') }}">
         <label for="submission_limit">Submission Limit (-1: no limit, 0: default contest limit, THIS VALUE CANNOT BE CHANGED)</label>
     </div>
 
@@ -132,12 +141,12 @@
 {% endif %}
     <input class="form-control mb-3" type="file" id="file" name="file" accept=".zip">
     <div class="form-control mb-2" style="border: 0;">
-        <input type="checkbox" id="draft" name="draft">
+        <input type="checkbox" id="draft" name="draft" {% if defaults.get('draft') %}checked{% endif %}>
         <label for="draft">Draft?</label>
     </div>
     {% if style == "full_solution" %}
         <div class="form-control mb-2" style="border: 0;">
-            <input type="checkbox" id="filesubmission" name="filesubmission">
+            <input type="checkbox" id="filesubmission" name="filesubmission" {% if defaults.get('file_submit') %}checked{% endif %}>
             <label for="filesubmission">File Submission?</label>
         </div>
     {% endif %}
@@ -184,25 +193,20 @@
     });
 
     let score_types = document.querySelectorAll("input[name='score_type']");
-    score_types[0].onclick = function() {
-        document.getElementById("score-dynamic").style.display = "none";
-        document.getElementById("score-static").style.display = "";
-        document.getElementById("score-dynamic")
-                .querySelectorAll("input")
-                .forEach(e => e.removeAttribute("required"));
+    function toggleScoreInputs() {
+        const isDynamic = document.getElementById("score_type_dynamic").checked;
+        document.getElementById("score-dynamic").style.display = isDynamic ? "" : "none";
+        document.getElementById("score-static").style.display = isDynamic ? "none" : "";
         document.getElementById("score-static")
                 .querySelectorAll("input")
-                .forEach(e => e.setAttribute("required", ""));
-    }
-    score_types[1].onclick = function() {
-        document.getElementById("score-static").style.display = "none";
-        document.getElementById("score-dynamic").style.display = "";
-        document.getElementById("score-static")
-                .querySelectorAll("input")
-                .forEach(e => e.removeAttribute("required"));
+                .forEach(e => isDynamic ? e.removeAttribute("required") : e.setAttribute("required", ""));
         document.getElementById("score-dynamic")
                 .querySelectorAll("input")
-                .forEach(e => e.setAttribute("required", ""));
+                .forEach(e => isDynamic ? e.setAttribute("required", "") : e.removeAttribute("required"));
     }
+    score_types.forEach((input) => {
+        input.addEventListener("click", toggleScoreInputs);
+    });
+    toggleScoreInputs();
 </script>
 {% endblock %}
