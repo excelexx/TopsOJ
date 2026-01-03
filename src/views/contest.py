@@ -38,9 +38,9 @@ def ensure_contest_problem_defaults_table():
          "draft boolean NOT NULL DEFAULT(0), "
          "file_submit boolean NOT NULL DEFAULT(0))")
     )
-    result = db.execute("PRAGMA table_info(contest_problem_defaults)")
-    if isinstance(result, bool):
-        result = []
+    result = db.execute(
+        "SELECT name FROM pragma_table_info('contest_problem_defaults')"
+    )
     columns = {column["name"] for column in result}
     if "total_problems" not in columns:
         db.execute(
