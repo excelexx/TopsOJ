@@ -7,28 +7,6 @@
 {% set default_score_type = defaults.get('score_type') %}
 <h1>Create Problem</h1>
 <form autocomplete="off" method="post" enctype="multipart/form-data">
-    <div class="row">
-        <div class="col-sm">
-            <div class="form-floating">
-                <input class="form-control mb-3"
-                       type="number"
-                       id="problem_number"
-                       name="problem_number"
-                       placeholder="Problem Number">
-                <label for="problem_number">Problem Number (1, 2, 3... for auto ID/name)</label>
-            </div>
-        </div>
-        <div class="col-sm">
-            <div class="form-floating">
-                <input class="form-control mb-3"
-                       type="number"
-                       id="total_problems"
-                       name="total_problems"
-                       placeholder="Total Problems">
-                <label for="total_problems">Total Problems (for zero-padding)</label>
-            </div>
-        </div>
-    </div>
     <div class="form-floating">
         <input class="form-control mb-3" type="text" id="id" name="id" placeholder="Problem ID" required>
         <label for="id">Problem ID</label>
@@ -231,31 +209,27 @@
     });
     toggleScoreInputs();
 
-    const problemNumberInput = document.getElementById("problem_number");
-    const totalProblemsInput = document.getElementById("total_problems");
     const problemIdInput = document.getElementById("id");
     const problemNameInput = document.getElementById("name");
+    const defaultTotalProblems = {{ defaults.get('total_problems') or 'null' }};
+    const nextProblemNumber = {{ next_problem_number }};
     function updateProblemAutofill() {
-        const problemNumber = parseInt(problemNumberInput.value, 10);
-        const totalProblems = parseInt(totalProblemsInput.value, 10);
-        if (!Number.isInteger(problemNumber) ||
-            !Number.isInteger(totalProblems) ||
-            totalProblems <= 0 ||
-            problemNumber <= 0 ||
-            problemNumber > totalProblems) {
+        if (!Number.isInteger(defaultTotalProblems) ||
+            !Number.isInteger(nextProblemNumber) ||
+            defaultTotalProblems <= 0 ||
+            nextProblemNumber <= 0 ||
+            nextProblemNumber > defaultTotalProblems) {
             return;
         }
-        const padding = totalProblems.toString().length;
-        const padded = problemNumber.toString().padStart(padding, "0");
-        problemIdInput.value = `p${padded}`;
-        problemNameInput.value = `Problem ${problemNumber}`;
+        const padding = defaultTotalProblems.toString().length;
+        const padded = nextProblemNumber.toString().padStart(padding, "0");
+        if (!problemIdInput.value) {
+            problemIdInput.value = `p${padded}`;
+        }
+        if (!problemNameInput.value) {
+            problemNameInput.value = `Problem ${nextProblemNumber}`;
+        }
     }
-    problemNumberInput.addEventListener("input", updateProblemAutofill);
-    totalProblemsInput.addEventListener("input", updateProblemAutofill);
-    }
-    score_types.forEach((input) => {
-        input.addEventListener("click", toggleScoreInputs);
-    });
-    toggleScoreInputs();
+    updateProblemAutofill();
 </script>
 {% endblock %}

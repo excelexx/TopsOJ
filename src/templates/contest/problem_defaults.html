@@ -90,6 +90,15 @@
                value="{{ defaults.get('submission_limit', '') }}">
         <label for="submission_limit">Submission Limit (-1: no limit, 0: default contest limit)</label>
     </div>
+    <div class="form-floating">
+        <input class="form-control mb-3"
+               type="number"
+               id="total_problems"
+               name="total_problems"
+               placeholder="Total Problems"
+               value="{{ defaults.get('total_problems', '') }}">
+        <label for="total_problems">Total Problems (for auto ID/name padding)</label>
+    </div>
 
     <div class="form-control mb-2" style="border: 0;">
         <input type="checkbox" id="draft" name="draft" {% if defaults.get('draft') %}checked{% endif %}>
