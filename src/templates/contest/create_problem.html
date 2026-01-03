@@ -15,7 +15,7 @@
                        id="problem_number"
                        name="problem_number"
                        placeholder="Problem Number">
-                <label for="problem_number">Problem Number (for auto ID/name)</label>
+                <label for="problem_number">Problem Number (1, 2, 3... for auto ID/name)</label>
             </div>
         </div>
         <div class="col-sm">
@@ -238,7 +238,11 @@
     function updateProblemAutofill() {
         const problemNumber = parseInt(problemNumberInput.value, 10);
         const totalProblems = parseInt(totalProblemsInput.value, 10);
-        if (!Number.isInteger(problemNumber) || !Number.isInteger(totalProblems) || totalProblems <= 0) {
+        if (!Number.isInteger(problemNumber) ||
+            !Number.isInteger(totalProblems) ||
+            totalProblems <= 0 ||
+            problemNumber <= 0 ||
+            problemNumber > totalProblems) {
             return;
         }
         const padding = totalProblems.toString().length;

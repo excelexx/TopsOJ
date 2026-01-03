@@ -1471,7 +1471,7 @@ def contest_problem_defaults(contest_id):
         ), 400
 
     if style == "guts" and submission_limit not in [0, 1]:
-        flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
+        flash('This problem is in a guts contest, so the submission limit must be 1, or 0 for unlimited submissions', 'danger')
         return render_template(
             "contest/problem_defaults.html",
             contest_info=contest_info[0],
@@ -1543,6 +1543,9 @@ def contest_problem_defaults(contest_id):
         sub_lim=submission_limit, draft=draft, filesub=file_submit,
     )
 
+    # Note: The following UPDATE statements modify ALL existing problems in this contest,
+    # applying the saved defaults retroactively. This ensures consistency across all problems
+    # when defaults are changed, but may overwrite individual problem settings.
     if score_type == "dynamic":
         db.execute(
             ("UPDATE contest_problems SET score_min=:smin, score_max=:smax, "
