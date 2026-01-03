@@ -38,10 +38,10 @@ def ensure_contest_problem_defaults_table():
          "draft boolean NOT NULL DEFAULT(0), "
          "file_submit boolean NOT NULL DEFAULT(0))")
     )
-    columns = {
-        column["name"]
-        for column in db.execute("PRAGMA table_info(contest_problem_defaults)")
-    }
+    result = db.execute("PRAGMA table_info(contest_problem_defaults)")
+    if isinstance(result, bool):
+        result = []
+    columns = {column["name"] for column in result}
     if "total_problems" not in columns:
         db.execute(
             "ALTER TABLE contest_problem_defaults ADD COLUMN total_problems integer"
