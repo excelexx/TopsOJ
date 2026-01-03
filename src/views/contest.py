@@ -1635,15 +1635,21 @@ def contest_add_problem(contest_id):
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
     defaults = get_contest_problem_defaults(contest_id)
     next_problem_number = len(prob_list) + 1
+
+    def render_create_problem(status_code=200):
+        return (
+            render_template(
+                "contest/create_problem.html",
+                style=style,
+                prob_list=prob_list,
+                defaults=defaults or {},
+                next_problem_number=next_problem_number,
+            ),
+            status_code,
+        )
     
     if request.method == "GET":
-        return render_template(
-            "contest/create_problem.html",
-            style=style,
-            prob_list=prob_list,
-            defaults=defaults or {},
-            next_problem_number=next_problem_number,
-        )
+        return render_create_problem()[0]
 
     # Reached via POST
 
@@ -1679,29 +1685,29 @@ def contest_add_problem(contest_id):
 
     if not problem_id or not name or not description_md or not description_html or not category or not answer:
         flash('You have not entered all required fields', 'danger')
-        return render_template("contest/create_problem.html"), 400
+        return render_create_problem(400)
 
     # Check if problem ID is valid
     if not verify_text(problem_id):
         flash('Invalid problem ID', 'danger')
-        return render_template("contest/create_problem.html"), 400
+        return render_create_problem(400)
 
     # Check if flag is valid
     if not verify_flag(answer):
         flash('Invalid answer', 'danger')
-        return render_template("contest/create_problem.html"), 400
+        return render_create_problem(400)
 
     if submission_limit < -1:
         flash('Submission limit must be -1, 0, or a positive integer', 'danger')
-        return render_template("contest/create_problem.html"), 400
+        return render_create_problem(400)
 
     if style == "guts":
         if submission_limit not in [0, 1]:
             flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
-            return render_template("contest/create_problem.html"), 400
+            return render_create_problem(400)
         if category != "Basic" and not match(r"^Set (\d+)$", category):
             flash("Since this is a guts contest, the category must either be 'Basic' or match the following regex: \"^Set \d+$\" (Set followed by a number).", 'danger')
-            return render_template("contest/create_problem.html"), 400
+            return render_create_problem(400)
 
     # Ensure problem does not already exist
     problem_info = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
@@ -1709,7 +1715,7 @@ def contest_add_problem(contest_id):
                               cid=contest_id, pid=problem_id, name=name)
     if len(problem_info) != 0:
         flash('A problem with this name or ID already exists', 'danger')
-        return render_template("contest/create_problem.html"), 409
+        return render_create_problem(409)
 
     description_md = description_md.replace('\r', '')
     description_html = description_html.replace('\r', '')
@@ -1722,7 +1728,7 @@ def contest_add_problem(contest_id):
         users_decay = request.form.get("users_point_value")
         if not min_points or not max_points or not users_decay:
             flash('You have not entered all required fields', 'danger')
-            return render_template("contest/create_problem.html"), 400
+            return render_create_problem(400)
 
         # Modify problems table
         db.execute(("INSERT INTO contest_problems VALUES(:cid, :pid, :name, :pv, "
@@ -1734,7 +1740,7 @@ def contest_add_problem(contest_id):
         point_value = request.form.get("point_value")
         if not point_value:
             flash('You have not entered all required fields', 'danger')
-            return render_template("contest/create_problem.html"), 400
+            return render_create_problem(400)
 
         # Modify problems table
         db.execute(("INSERT INTO contest_problems(contest_id, problem_id, name, "
