@@ -34,9 +34,18 @@ def ensure_contest_problem_defaults_table():
          "score_users integer, "
          "category varchar(64), "
          "submission_limit integer, "
+         "total_problems integer, "
          "draft boolean NOT NULL DEFAULT(0), "
          "file_submit boolean NOT NULL DEFAULT(0))")
     )
+    columns = {
+        column["name"]
+        for column in db.execute("PRAGMA table_info(contest_problem_defaults)")
+    }
+    if "total_problems" not in columns:
+        db.execute(
+            "ALTER TABLE contest_problem_defaults ADD COLUMN total_problems integer"
+        )
 
 
 def get_contest_problem_defaults(contest_id):
@@ -1453,6 +1462,7 @@ def contest_problem_defaults(contest_id):
     score_type = request.form.get("score_type")
     category = request.form.get("category")
     submission_limit = str(request.form.get("submission_limit"))
+    total_problems = request.form.get("total_problems")
     draft = 1 if request.form.get("draft") else 0
     file_submit = 1 if (style == "full_solution" and request.form.get("filesubmission")) else 0
 
@@ -1460,6 +1470,22 @@ def contest_problem_defaults(contest_id):
         submission_limit = 0
     else:
         submission_limit = int(submission_limit)
+
+    if total_problems:
+        try:
+            total_problems = int(total_problems)
+        except ValueError:
+            total_problems = None
+        if not total_problems or total_problems <= 0:
+            flash('Total problems must be a positive integer', 'danger')
+            return render_template(
+                "contest/problem_defaults.html",
+                contest_info=contest_info[0],
+                style=style,
+                defaults=defaults or {},
+            ), 400
+    else:
+        total_problems = None
 
     if submission_limit < -1:
         flash('Submission limit must be -1, 0, or a positive integer', 'danger')
@@ -1531,16 +1557,18 @@ def contest_problem_defaults(contest_id):
     ensure_contest_problem_defaults_table()
     db.execute(
         ("INSERT INTO contest_problem_defaults (contest_id, score_type, point_value, score_min, "
-         "score_max, score_users, category, submission_limit, draft, file_submit) "
-         "VALUES (:cid, :stype, :pv, :smin, :smax, :susers, :category, :sub_lim, :draft, :filesub) "
+         "score_max, score_users, category, submission_limit, total_problems, draft, file_submit) "
+         "VALUES (:cid, :stype, :pv, :smin, :smax, :susers, :category, :sub_lim, :total, :draft, :filesub) "
          "ON CONFLICT(contest_id) DO UPDATE SET score_type=excluded.score_type, "
          "point_value=excluded.point_value, score_min=excluded.score_min, "
          "score_max=excluded.score_max, score_users=excluded.score_users, "
          "category=excluded.category, submission_limit=excluded.submission_limit, "
-         "draft=excluded.draft, file_submit=excluded.file_submit"),
+         "total_problems=excluded.total_problems, draft=excluded.draft, "
+         "file_submit=excluded.file_submit"),
         cid=contest_id, stype=score_type, pv=point_value, smin=score_min,
         smax=score_max, susers=score_users, category=category,
-        sub_lim=submission_limit, draft=draft, filesub=file_submit,
+        sub_lim=submission_limit, total=total_problems, draft=draft,
+        filesub=file_submit,
     )
 
     # Note: The following UPDATE statements modify ALL existing problems in this contest,
@@ -1606,6 +1634,7 @@ def contest_add_problem(contest_id):
     ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
     defaults = get_contest_problem_defaults(contest_id)
+    next_problem_number = len(prob_list) + 1
     
     if request.method == "GET":
         return render_template(
@@ -1613,6 +1642,7 @@ def contest_add_problem(contest_id):
             style=style,
             prob_list=prob_list,
             defaults=defaults or {},
+            next_problem_number=next_problem_number,
         )
 
     # Reached via POST
