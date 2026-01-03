@@ -7,6 +7,28 @@
 {% set default_score_type = defaults.get('score_type') %}
 <h1>Create Problem</h1>
 <form autocomplete="off" method="post" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-sm">
+            <div class="form-floating">
+                <input class="form-control mb-3"
+                       type="number"
+                       id="problem_number"
+                       name="problem_number"
+                       placeholder="Problem Number">
+                <label for="problem_number">Problem Number (1, 2, 3... for auto ID/name)</label>
+            </div>
+        </div>
+        <div class="col-sm">
+            <div class="form-floating">
+                <input class="form-control mb-3"
+                       type="number"
+                       id="total_problems"
+                       name="total_problems"
+                       placeholder="Total Problems">
+                <label for="total_problems">Total Problems (for zero-padding)</label>
+            </div>
+        </div>
+    </div>
     <div class="form-floating">
         <input class="form-control mb-3" type="text" id="id" name="id" placeholder="Problem ID" required>
         <label for="id">Problem ID</label>
@@ -203,6 +225,33 @@
         document.getElementById("score-dynamic")
                 .querySelectorAll("input")
                 .forEach(e => isDynamic ? e.setAttribute("required", "") : e.removeAttribute("required"));
+    }
+    score_types.forEach((input) => {
+        input.addEventListener("click", toggleScoreInputs);
+    });
+    toggleScoreInputs();
+
+    const problemNumberInput = document.getElementById("problem_number");
+    const totalProblemsInput = document.getElementById("total_problems");
+    const problemIdInput = document.getElementById("id");
+    const problemNameInput = document.getElementById("name");
+    function updateProblemAutofill() {
+        const problemNumber = parseInt(problemNumberInput.value, 10);
+        const totalProblems = parseInt(totalProblemsInput.value, 10);
+        if (!Number.isInteger(problemNumber) ||
+            !Number.isInteger(totalProblems) ||
+            totalProblems <= 0 ||
+            problemNumber <= 0 ||
+            problemNumber > totalProblems) {
+            return;
+        }
+        const padding = totalProblems.toString().length;
+        const padded = problemNumber.toString().padStart(padding, "0");
+        problemIdInput.value = `p${padded}`;
+        problemNameInput.value = `Problem ${problemNumber}`;
+    }
+    problemNumberInput.addEventListener("input", updateProblemAutofill);
+    totalProblemsInput.addEventListener("input", updateProblemAutofill);
     }
     score_types.forEach((input) => {
         input.addEventListener("click", toggleScoreInputs);
