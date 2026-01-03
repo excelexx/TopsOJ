@@ -35,6 +35,8 @@ def ensure_contest_problem_defaults_table():
          "category varchar(64), "
          "submission_limit integer, "
          "total_problems integer, "
+         "total_sets integer, "
+         "problems_per_set integer, "
          "draft boolean NOT NULL DEFAULT(0), "
          "file_submit boolean NOT NULL DEFAULT(0))")
     )
@@ -45,6 +47,14 @@ def ensure_contest_problem_defaults_table():
     if "total_problems" not in columns:
         db.execute(
             "ALTER TABLE contest_problem_defaults ADD COLUMN total_problems integer"
+        )
+    if "total_sets" not in columns:
+        db.execute(
+            "ALTER TABLE contest_problem_defaults ADD COLUMN total_sets integer"
+        )
+    if "problems_per_set" not in columns:
+        db.execute(
+            "ALTER TABLE contest_problem_defaults ADD COLUMN problems_per_set integer"
         )
 
 
@@ -1463,6 +1473,8 @@ def contest_problem_defaults(contest_id):
     category = request.form.get("category")
     submission_limit = str(request.form.get("submission_limit"))
     total_problems = request.form.get("total_problems")
+    total_sets = request.form.get("total_sets")
+    problems_per_set = request.form.get("problems_per_set")
     draft = 1 if request.form.get("draft") else 0
     file_submit = 1 if (style == "full_solution" and request.form.get("filesubmission")) else 0
 
@@ -1471,21 +1483,48 @@ def contest_problem_defaults(contest_id):
     else:
         submission_limit = int(submission_limit)
 
-    if total_problems:
-        try:
-            total_problems = int(total_problems)
-        except ValueError:
-            total_problems = None
-        if not total_problems or total_problems <= 0:
-            flash('Total problems must be a positive integer', 'danger')
+    if style == "guts":
+        if not total_sets or not problems_per_set:
+            flash('Total sets and problems per set are required for guts contests', 'danger')
             return render_template(
                 "contest/problem_defaults.html",
                 contest_info=contest_info[0],
                 style=style,
                 defaults=defaults or {},
             ), 400
-    else:
+        try:
+            total_sets = int(total_sets)
+            problems_per_set = int(problems_per_set)
+        except ValueError:
+            total_sets = None
+            problems_per_set = None
+        if not total_sets or total_sets <= 0 or not problems_per_set or problems_per_set <= 0:
+            flash('Total sets and problems per set must be positive integers', 'danger')
+            return render_template(
+                "contest/problem_defaults.html",
+                contest_info=contest_info[0],
+                style=style,
+                defaults=defaults or {},
+            ), 400
         total_problems = None
+    else:
+        if total_problems:
+            try:
+                total_problems = int(total_problems)
+            except ValueError:
+                total_problems = None
+            if not total_problems or total_problems <= 0:
+                flash('Total problems must be a positive integer', 'danger')
+                return render_template(
+                    "contest/problem_defaults.html",
+                    contest_info=contest_info[0],
+                    style=style,
+                    defaults=defaults or {},
+                ), 400
+        else:
+            total_problems = None
+        total_sets = None
+        problems_per_set = None
 
     if submission_limit < -1:
         flash('Submission limit must be -1, 0, or a positive integer', 'danger')
@@ -1557,18 +1596,21 @@ def contest_problem_defaults(contest_id):
     ensure_contest_problem_defaults_table()
     db.execute(
         ("INSERT INTO contest_problem_defaults (contest_id, score_type, point_value, score_min, "
-         "score_max, score_users, category, submission_limit, total_problems, draft, file_submit) "
-         "VALUES (:cid, :stype, :pv, :smin, :smax, :susers, :category, :sub_lim, :total, :draft, :filesub) "
+         "score_max, score_users, category, submission_limit, total_problems, total_sets, "
+         "problems_per_set, draft, file_submit) "
+         "VALUES (:cid, :stype, :pv, :smin, :smax, :susers, :category, :sub_lim, :total, :sets, "
+         ":per_set, :draft, :filesub) "
          "ON CONFLICT(contest_id) DO UPDATE SET score_type=excluded.score_type, "
          "point_value=excluded.point_value, score_min=excluded.score_min, "
          "score_max=excluded.score_max, score_users=excluded.score_users, "
          "category=excluded.category, submission_limit=excluded.submission_limit, "
-         "total_problems=excluded.total_problems, draft=excluded.draft, "
+         "total_problems=excluded.total_problems, total_sets=excluded.total_sets, "
+         "problems_per_set=excluded.problems_per_set, draft=excluded.draft, "
          "file_submit=excluded.file_submit"),
         cid=contest_id, stype=score_type, pv=point_value, smin=score_min,
         smax=score_max, susers=score_users, category=category,
-        sub_lim=submission_limit, total=total_problems, draft=draft,
-        filesub=file_submit,
+        sub_lim=submission_limit, total=total_problems, sets=total_sets,
+        per_set=problems_per_set, draft=draft, filesub=file_submit,
     )
 
     # Note: The following UPDATE statements modify ALL existing problems in this contest,
@@ -1634,7 +1676,13 @@ def contest_add_problem(contest_id):
     ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
     defaults = get_contest_problem_defaults(contest_id)
-    next_problem_number = len(prob_list) + 1
+    if style == "guts":
+        guts_problem_count = sum(
+            1 for problem in ids if match(r"^s\d+p\d+$", problem["problem_id"])
+        )
+        next_problem_number = guts_problem_count + 1
+    else:
+        next_problem_number = len(prob_list) + 1
 
     def render_create_problem(status_code=200):
         return (
