@@ -248,5 +248,10 @@
     }
     problemNumberInput.addEventListener("input", updateProblemAutofill);
     totalProblemsInput.addEventListener("input", updateProblemAutofill);
+    }
+    score_types.forEach((input) => {
+        input.addEventListener("click", toggleScoreInputs);
+    });
+    toggleScoreInputs();
 </script>
 {% endblock %}
