@@ -1,12 +1,14 @@
 """Utility script for one-off maintenance tasks.
 
-This migration performs two corrective actions:
+This migration performs three corrective actions:
 
 1. Reset passwords for a set of team accounts based on their e-mail
    address and report the new passwords.
 2. Tidy up the rotated application logs by correcting common
    misspellings of "tokenization" that were accidentally introduced while
    logging errors.
+3. Award a one-point bonus to contest users who submitted a specific
+   value for a specific problem in a specific contest.
 
 Run this script from the project root once to apply the fixes::
 
@@ -64,6 +66,13 @@ TEAM_USERNAME_UPDATES: Tuple[Tuple[str, str], ...] = (
     ("mayhapsperbechance@gmail.com", "[TEAM]-mayhapsperbechance"),
     ("topsojtrolls@gmail.com", "[TEAM]-Aura_Farmer"),
 )
+
+CONTEST_SCORE_BUMP = {
+    "contest_id": "holiday-2026-indiv",
+    "problem_id": "p04",
+    "submitted_value": "85",
+    "increment": 1,
+}
 
 
 # ---------------------------------------------------------------------------
@@ -143,6 +152,37 @@ def fix_tokenization_issues(logs_dir: Path) -> List[Path]:
 
 
 # ---------------------------------------------------------------------------
+# Contest scoring adjustments
+# ---------------------------------------------------------------------------
+
+
+def bump_contest_scores_for_submission(
+    conn: sqlite3.Connection,
+    *,
+    contest_id: str,
+    problem_id: str,
+    submitted_value: str,
+    increment: int = 1,
+) -> List[int]:
+    user_rows = conn.execute(
+        ("SELECT DISTINCT user_id FROM submissions "
+         "WHERE contest_id = :cid AND problem_id = :pid AND submitted = :submitted"),
+        {"cid": contest_id, "pid": problem_id, "submitted": submitted_value},
+    ).fetchall()
+    user_ids = [row["user_id"] for row in user_rows]
+    if not user_ids:
+        return []
+
+    placeholders = ", ".join("?" for _ in user_ids)
+    conn.execute(
+        ("UPDATE contest_users SET points = points + ? "
+         f"WHERE contest_id = ? AND user_id IN ({placeholders})"),
+        (increment, contest_id, *user_ids),
+    )
+    return user_ids
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 
@@ -177,7 +217,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     if not args.yes:
         response = input(
-            "This migration will reset team passwords and modify log files. Continue? [y/N] "
+            "This migration will reset team passwords, modify log files, and adjust contest scores. "
+            "Continue? [y/N] "
         ).strip().lower()
         if response != "y":
             print("Aborting…")
@@ -196,6 +237,22 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             print("Bad team emails:")
             for user_id, username, email in bad_team_emails:
                 print(f"  user {user_id} ({username}) -> {email}")
+
+        score_users = bump_contest_scores_for_submission(
+            conn,
+            contest_id=CONTEST_SCORE_BUMP["contest_id"],
+            problem_id=CONTEST_SCORE_BUMP["problem_id"],
+            submitted_value=CONTEST_SCORE_BUMP["submitted_value"],
+            increment=CONTEST_SCORE_BUMP["increment"],
+        )
+        if score_users:
+            conn.commit()
+            print(
+                "Adjusted contest scores for users:",
+                ", ".join(str(user_id) for user_id in score_users),
+            )
+        else:
+            print("No contest users matched the score adjustment criteria.")
 
     changed_logs = fix_tokenization_issues(args.logs_dir)
     if changed_logs:
