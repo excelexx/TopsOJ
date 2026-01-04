@@ -164,7 +164,11 @@ def contest(contest_id):
         }
         data.append(keys)
     if style == 'guts':
-        problems_per_set = db.execute("SELECT COUNT(category) as cnt FROM contest_problems WHERE category='Set 1'")[0]['cnt']
+        problems_per_set = db.execute(
+            ("SELECT COUNT(category) as cnt FROM contest_problems "
+             "WHERE category='Set 1' AND contest_id=:cid"),
+            cid=contest_id,
+        )[0]['cnt']
         viewable_categories = sorted([val['category'] for val in data if val['submitted'] and val['viewable']])
         set_numbers = [int(m.group(1)) for val in viewable_categories if 'Set' in val and (m := search(r"^Set (\d+)$", val))]
         highest_set = max((num for num in set_numbers if set_numbers.count(num) >= problems_per_set), default=None)
@@ -679,22 +683,38 @@ def contest_problem(contest_id, problem_id):
             can_prev = False
             nxt_set_id = "s1p1"
         elif problem_id != "set_bonus":
-            problems_per_set = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE category='Set 1' AND contest_id=:cid", cid=contest_id)[0]['cnt']
-            categories = db.execute("SELECT category FROM contest_problems WHERE category LIKE 'Set%'")
-            total_sets = max(int(val['category'].split(' ')[-1]) for val in categories)
-            set_number, problem_number = map(int, re.findall(r'\d+', problem_id))
-            if set_number < total_sets:
-                can_next_set = True
-                nxt_set_id = f"s{set_number + 1}p1"
-            if set_number > 1:
-                can_prev_set = True
-                prev_set_id = f"s{set_number - 1}p3"
-            if problem_number < problems_per_set:
-                can_next = True
-                nxt_id = f"s{set_number}p{problem_number + 1}"
-            if problem_number > 1:
-                can_prev = True
-                prev_id = f"s{set_number}p{problem_number - 1}"
+            problems_per_set = db.execute(
+                ("SELECT COUNT(*) as cnt FROM contest_problems "
+                 "WHERE category='Set 1' AND contest_id=:cid"),
+                cid=contest_id,
+            )[0]['cnt']
+            categories = db.execute(
+                ("SELECT category FROM contest_problems "
+                 "WHERE category LIKE 'Set%' AND contest_id=:cid"),
+                cid=contest_id,
+            )
+            total_sets = max(
+                (int(val['category'].split(' ')[-1]) for val in categories),
+                default=0,
+            )
+            match_id = re.match(r"^s(\d+)p(\d+)$", problem_id)
+            if not match_id:
+                if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "PROBLEM_MANAGER"]):
+                    flash("Guts contest problem IDs should follow the format s1p1.", "warning")
+            else:
+                set_number, problem_number = map(int, match_id.groups())
+                if set_number < total_sets:
+                    can_next_set = True
+                    nxt_set_id = f"s{set_number + 1}p1"
+                if set_number > 1:
+                    can_prev_set = True
+                    prev_set_id = f"s{set_number - 1}p3"
+                if problem_number < problems_per_set:
+                    can_next = True
+                    nxt_id = f"s{set_number}p{problem_number + 1}"
+                if problem_number > 1:
+                    can_prev = True
+                    prev_id = f"s{set_number}p{problem_number - 1}"
 
     def build_problem_url(pid):
         return f"/contest/{contest_id}/problem/{pid}" if pid else ""
@@ -1089,7 +1109,7 @@ def delete_contest_problem(contest_id, problem_id):
     db.execute("DELETE FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
     db.execute("DELETE FROM submissions WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=problem_id)
     db.execute("COMMIT")
-    shutil.rmtree(f"metadata/contests/{contest_id}/{problem_id}")
+    shutil.rmtree(f"metadata/contests/{contest_id}/{problem_id}", ignore_errors=True)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) deleted "
                  f"problem {problem_id} from contest {contest_id}"), extra={"section": "contest"})
@@ -1752,6 +1772,9 @@ def contest_add_problem(contest_id):
     if style == "guts":
         if submission_limit not in [0, 1]:
             flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
+            return render_create_problem(400)
+        if problem_id not in ["basic", "set_bonus"] and not match(r"^s\d+p\d+$", problem_id):
+            flash('Guts contest problem IDs must follow the format s1p1.', 'danger')
             return render_create_problem(400)
         if category != "Basic" and not match(r"^Set (\d+)$", category):
             flash("Since this is a guts contest, the category must either be 'Basic' or match the following regex: \"^Set \d+$\" (Set followed by a number).", 'danger')
