@@ -18,6 +18,56 @@ api = Blueprint("tournament", __name__)
 
 logger = logging.getLogger("TOPSOJ")
 
+TEAM_USERNAME_PREFIX = "[team]-"
+
+def normalize_identifier(value):
+    return re.sub(r"\s+", "", value or "").lower()
+
+def build_user_lookup(team_only=False):
+    query = "SELECT id, username FROM users"
+    if team_only:
+        query += " WHERE team_account=1"
+    rows = db.execute(query)
+    lookup = {}
+    id_set = set()
+    for row in rows:
+        normalized = normalize_identifier(row["username"])
+        lookup[normalized] = row["id"]
+        id_set.add(row["id"])
+    return lookup, id_set
+
+def resolve_user_inputs(inputs, lookup, id_set, require_team_prefix=False):
+    resolved_ids = set()
+    missing = []
+    invalid = []
+    for entry in inputs:
+        raw = (entry or "").strip()
+        if not raw:
+            continue
+        id_match = None
+        if raw.isdigit():
+            id_match = int(raw)
+        else:
+            match = re.search(r"\((\d+)\)", raw)
+            if match:
+                id_match = int(match.group(1))
+        if id_match is not None:
+            if id_match in id_set:
+                resolved_ids.add(id_match)
+            else:
+                missing.append(raw)
+            continue
+        normalized = normalize_identifier(raw)
+        if require_team_prefix and not normalized.startswith(TEAM_USERNAME_PREFIX):
+            invalid.append(raw)
+            continue
+        resolved_id = lookup.get(normalized)
+        if resolved_id:
+            resolved_ids.add(resolved_id)
+        else:
+            missing.append(raw)
+    return resolved_ids, missing, invalid
+
 # There's only 1 tournament running at a time
 # Status 0 - Running
 # Status 1 - Ended
@@ -113,7 +163,7 @@ def edit_tournament():
     new_contests_raw = request.form.getlist("cidlist[]")
     new_contests = set(json.loads(new_contests_raw[0])) if new_contests_raw else []
     new_teams_raw = request.form.getlist("tidlist[]")
-    new_teams = set(json.loads(new_teams_raw[0])) if new_teams_raw else []
+    new_teams_input = json.loads(new_teams_raw[0]) if new_teams_raw else []
     new_status = request.form.get("status")
     
     if not new_name:
@@ -139,17 +189,24 @@ def edit_tournament():
     
     # Update linked teams
     old_teams = {val["team_user_id"] for val in db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)}
-    available_teams = {val['id'] for val in db.execute("SELECT id FROM users WHERE team_account=1")}
-    to_delete = old_teams - set(new_teams)
+    team_lookup, available_teams = build_user_lookup(team_only=True)
+    resolved_teams, missing_teams, invalid_teams = resolve_user_inputs(
+        new_teams_input,
+        team_lookup,
+        available_teams,
+        require_team_prefix=True
+    )
+    to_delete = old_teams - resolved_teams
     if to_delete:
         db.execute("DELETE FROM tournament_teams WHERE team_user_id IN (?) AND tournament_id=?", list(to_delete), tournament_id)
     already_linked_teams = {val["team_user_id"] for val in db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)}
-    for team_id in new_teams:
-        if int(team_id) not in available_teams:
-            flash(f"Team ID {team_id} does not exist.", "danger")
-            return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=list(already_linked_contests))
+    for team_id in resolved_teams:
         if team_id not in already_linked_teams:
             db.execute("INSERT INTO tournament_teams (team_user_id, tournament_id) VALUES (?, ?)", team_id, tournament_id)
+    if missing_teams:
+        flash(f"Teams not found: {', '.join(sorted(set(missing_teams)))}.", "danger")
+    if invalid_teams:
+        flash(f"Team usernames must start with [TEAM]-: {', '.join(sorted(set(invalid_teams)))}.", "danger")
     
     flash("Tournament successfully updated!", "success")
     if new_status==0:
@@ -176,15 +233,16 @@ def edit_teamusers():
     if request.method == "GET":
         return render_template("/tournament/edit_teamusers.html", data=data[0], teams=teams, team_ids=team_ids)
     
+    user_lookup, available_users = build_user_lookup()
+    missing_users = []
+    invalid_users = []
     for team_id in team_ids:
         new_users_raw = request.form.getlist(f"userinput-{team_id}[]")
         new_users_list = json.loads(new_users_raw[0]) if new_users_raw else []
-        new_users = {
-            int(user) if user.isdigit() else int(re.search(r'\((\d+)\)', user).group(1))
-            for user in new_users_list
-            if user.isdigit() or re.search(r'\((\d+)\)', user)
-        }
-        old_users = {str(val["user_id"]) for val in db.execute("SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?", team_id, data[0]['id'])}
+        new_users, missing, invalid = resolve_user_inputs(new_users_list, user_lookup, available_users)
+        missing_users.extend(missing)
+        invalid_users.extend(invalid)
+        old_users = {val["user_id"] for val in db.execute("SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?", team_id, data[0]['id'])}
         to_delete = old_users - new_users
         if to_delete:
             db.execute("DELETE FROM tournament_team_users WHERE user_id IN (?) AND team_user_id=? AND tournament_id=?", list(to_delete), team_id, data[0]['id'])
@@ -194,6 +252,10 @@ def edit_teamusers():
                 pass
                 db.execute("INSERT INTO tournament_team_users (user_id, team_user_id, tournament_id) VALUES (?, ?, ?)", user_id, team_id, data[0]['id'])
     
+    if missing_users:
+        flash(f"Users not found: {', '.join(sorted(set(missing_users)))}.", "danger")
+    if invalid_users:
+        flash(f"Invalid users: {', '.join(sorted(set(invalid_users)))}.", "danger")
     flash("Team users successfully updated!", "success")
     return redirect("/admin/console")
 

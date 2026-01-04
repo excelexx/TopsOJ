@@ -20,7 +20,7 @@
 
 <!-- Form for managing team-user linkages -->
 <form autocomplete="off" method="post">
-    <b>IMPORTANT: </b>Ensure you input the correct user/team ID.
+    <b>IMPORTANT: </b>Ensure you input the correct user ID or username.
     <div class="row mt-3">
             {% for team in teams %}
             <div class="form-floating col-md-4" id="{{ team.team_user_id }}-form">
@@ -28,7 +28,7 @@
                     <div class="card-header">
                         <h5 class="card-title">Members of Team <b class="badge bg-secondary">{{ team.name }}</b></h5>
                         <div class="input-group">
-                            <input id="userinput-{{ team.team_user_id }}" type="text" class="form-control" placeholder="Add a user ID...">
+                            <input id="userinput-{{ team.team_user_id }}" type="text" class="form-control" placeholder="Add a user ID or username...">
                             <div class="input-group-append">
                                 <button class="btn btn-outline-success" id="enter-{{ team.team_user_id }}" type="button" style="margin-top: 0px;">Add User</button>
                             </div>
