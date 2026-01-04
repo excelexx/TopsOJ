@@ -260,11 +260,12 @@ def annual_report(year):
                     GROUP BY user_id
                 ) t
                 ON ru.user_id = t.user_id AND ru.date = t.max_date
-            )
-            SELECT user_id, rating,
-                RANK() OVER (ORDER BY rating DESC) AS rank
-            FROM latest
-            WHERE user_id = :uid
+                ), 
+                cache AS (SELECT user_id, rating,
+                    RANK() OVER (ORDER BY rating DESC) AS rank
+                FROM latest)
+            SELECT * FROM cache WHERE user_id = :uid
+            
         """, current = a['date'], uid = uid)[0]['rank']
     
     #find max triangulate
