@@ -249,6 +249,7 @@ def annual_report(year):
         ans['highest rating contest id'] = a['contest_id']
         ans['highest rating contest name'] = db.execute("SELECT name FROM contests WHERE id = ?", a['contest_id'])[0]['name']
         
+        
         ans['highest rating ranking'] = db.execute("""
             WITH latest AS (
                 SELECT ru.user_id, ru.rating
@@ -260,11 +261,11 @@ def annual_report(year):
                     GROUP BY user_id
                 ) t
                 ON ru.user_id = t.user_id AND ru.date = t.max_date
-                ), 
-                cache AS (SELECT user_id, rating,
+                ), cach AS (
+                SELECT user_id, rating,
                     RANK() OVER (ORDER BY rating DESC) AS rank
                 FROM latest)
-            SELECT * FROM cache WHERE user_id = :uid
+            SELECT * FROM cach WHERE user_id = :uid
             
         """, current = a['date'], uid = uid)[0]['rank']
     
