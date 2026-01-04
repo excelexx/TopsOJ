@@ -176,7 +176,7 @@ def annual_report(year):
         dt_et = dt_utc.astimezone(eastern) #shift to ET
         time_et = dt_et.isoformat()
         time_et = datetime.fromisoformat(time_et).time()#get time
-        tm = f"{time_et.hour} : {time_et.minute}"
+        tm = f"{time_et.hour}:{time_et.minute}"
         time_et = time_et.hour*3600+time_et.minute*60+time_et.second
         if row['contest_id'] is None and minn>time_et:
             minn = time_et

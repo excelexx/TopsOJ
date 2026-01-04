@@ -56,6 +56,8 @@
                 <div class="metric-label">Days Activated</div>
                 <div class="metric-value" id="metric-days">--</div>
                 <div class="metric-sub" id="metric-days-note">Tracking your momentum.</div>
+                <div class="radial-meter" id="momentum-meter"><span id="momentum-score">--</span></div>
+                <p class="text-center" id="momentum-label">Charging...</p>
             </div>
         </div>
     </section>
@@ -93,12 +95,6 @@
                 <p class="mb-0">You’re building your own era on TopsOJ. Keep stacking highlights.</p>
             </div>
             <div class="yr-card">
-                <h3>Momentum Meter</h3>
-                <p>Your most focused bursts of solving power, distilled into a single glow.</p>
-                <div class="radial-meter" id="momentum-meter"><span id="momentum-score">--</span></div>
-                <p class="text-center" id="momentum-label">Charging...</p>
-            </div>
-            <div class="yr-card">
                 <h3>Most Attempted Challenge</h3>
                 <p id="attempted-problem">Loading the challenge that kept calling you back.</p>
                 <p class="mt-3"><strong id="attempts-count">--</strong> attempts on your most attempted problem.</p>
@@ -124,16 +120,19 @@
                     <h4>Most active day</h4>
                     <p><span id="active-date">--</span></p>
                     <p><strong id="active-date-solved">--</strong> solves, <strong id="active-date-points">--</strong> points</p>
+                    <p>You were really on the grind that day</p>
                 </div>
                 <div class="timeline-chip">
                     <h4>Most active month</h4>
                     <p><span id="active-month">--</span></p>
                     <p><strong id="active-month-solved">--</strong> solves, <strong id="active-month-points">--</strong> points</p>
+                    <p>What an exciting month!</p>
                 </div>
                 <div class="timeline-chip">
                     <h4>Earliest win</h4>
                     <p><span id="earliest-submit">--</span></p>
                     <p id="earliest-problem">--</p>
+                    <p>That's an early hit!</p>
                 </div>
             </div>
         </div>
@@ -156,27 +155,26 @@
     const descriptorTags = document.getElementById("descriptor-tags");
 
     const badgeForSolved = (count) => {
-        if (count >= 150) {
+        if (count >= 1200) {
             return { title: "Legendary Problem Conqueror", tags: ["Boss-level consistency", "All-out grind", "Stacked W streak"] };
         }
-        if (count >= 80) {
+        if (count >= 800) {
             return { title: "Relentless Solver", tags: ["Heavy volume", "High discipline", "Momentum merchant"] };
         }
-        if (count >= 50) {
+        if (count >= 500) {
             return { title: "Precision Pace Setter", tags: ["Smart efficiency", "Tactical streaks", "Problem hunter"] };
         }
-        if (count >= 20) {
+        if (count >= 200) {
             return { title: "Rising Strategist", tags: ["Growth arc", "Intentional practice", "Momentum builder"] };
         }
         return { title: "Curious Challenger", tags: ["Exploration mode", "First sparks", "Story just starting"] };
     };
 
-    const momentumLabel = (days, solved) => {
-        const intensity = Math.min(100, Math.round((days * 1.3 + solved) / 2));
-        if (intensity >= 85) return "Galaxy-bright momentum";
-        if (intensity >= 65) return "Steady cosmic drift";
-        if (intensity >= 45) return "Momentum warming up";
-        return "Momentum loading";
+    const momentumLabel = (intensity) => {
+        if (intensity >= 45) return "Galaxy-bright momentum";
+        if (intensity >= 30) return "Steady cosmic drift";
+        if (intensity >= 15) return "Momentum warming up";
+        return "Every journey starts small — next year is yours";
     };
 
     const formatPercent = (value) => `${Math.round(value * 100)}%`;
@@ -192,7 +190,10 @@
     };
 
     const updateRadial = (element, value) => {
-        element.style.background = `conic-gradient(var(--wrapped-accent) ${value * 3.6}deg, rgba(255, 255, 255, 0.08) 0deg)`;
+        element.style.setProperty(
+            "--angle",
+            `${value * 3.6}deg`
+        );
     };
 
     const applyParallax = () => {
@@ -284,20 +285,20 @@
             document.getElementById("metric-points-note").textContent = `${formatPercent(pointsPercent)} percentile in points`;
             document.getElementById("metric-days").textContent = data["days spent"].toLocaleString();
             document.getElementById("metric-days-note").textContent = "Active days with a solve";
-
+/*
             const maxValue = Math.max(data["problem solved"], data["point gained"], data["days spent"], 1);
             setSpark(document.getElementById("spark-solved"), (data["problem solved"] / maxValue) * 90);
             setSpark(document.getElementById("spark-points"), (data["point gained"] / maxValue) * 90);
-            setSpark(document.getElementById("spark-days"), (data["days spent"] / maxValue) * 90);
+            setSpark(document.getElementById("spark-days"), (data["days spent"] / maxValue) * 90);*/
 
             document.getElementById("solved-percent").textContent = formatPercent(solvedPercent);
             document.getElementById("points-percent").textContent = formatPercent(pointsPercent);
             applyProgress(document.getElementById("solved-percent-bar"), solvedPercent * 100);
             applyProgress(document.getElementById("points-percent-bar"), pointsPercent * 100);
 
-            const momentumScore = Math.min(100, Math.round((data["days spent"] * 1.4 + data["problem solved"]) / 2));
-            document.getElementById("momentum-score").textContent = momentumScore;
-            document.getElementById("momentum-label").textContent = momentumLabel(data["days spent"], data["problem solved"]);
+            const momentumScore = Math.min(100, Math.round(data["days spent"]/365*100));
+            document.getElementById("momentum-score").textContent = momentumScore+"%";
+            document.getElementById("momentum-label").textContent = momentumLabel(momentumScore);
             updateRadial(document.getElementById("momentum-meter"), momentumScore);
 
             const ell = document.getElementById("attempted-problem");
@@ -343,7 +344,7 @@
             document.getElementById("active-month").textContent = monthNames[data["most active month"]] || "--";
             document.getElementById("active-month-solved").textContent = data["most active month solved"] || 0;
             document.getElementById("active-month-points").textContent = data["most active month point"] || 0;
-            document.getElementById("earliest-submit").textContent = data["earliest submission"] || "--";
+            document.getElementById("earliest-submit").textContent = "At "+data["earliest submission"]+", you solved " || "--";
 
             const el = document.getElementById("earliest-problem");
             el.textContent = "";

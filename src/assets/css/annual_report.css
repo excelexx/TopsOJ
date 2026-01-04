@@ -324,18 +324,63 @@ main.container {
     animation: barPop 0.9s ease;
 }
 
+.radial-meter span {
+    position: relative; /* 在 ::before 之上 */
+    z-index: 1;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
 .radial-meter {
     width: 140px;
     height: 140px;
-    border-radius: 50%;
-    background: conic-gradient(var(--wrapped-accent) 0deg, rgba(255, 255, 255, 0.08) 0deg);
+    position: relative;
     display: grid;
     place-items: center;
-    margin: 1rem auto;
-    position: relative;
-    box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.04), var(--wrapped-shadow-soft);
-    transition: transform 0.35s ease;
+    --angle: 0deg;
+    margin: 0 auto;
+
+    background: none; 
 }
+
+.radial-meter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--wrapped-accent) var(--angle),
+        rgba(255, 255, 255, 0.08) 0deg
+    );
+
+    box-shadow:
+        inset 0 0 0 6px rgba(255, 255, 255, 0.04),
+        var(--wrapped-shadow-soft);
+
+    /* ✅ 唯一的可视层 + mask */
+    -webkit-mask-image: radial-gradient(
+        circle,
+        transparent 52px,
+        black 53px
+    );
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: 100% 100%;
+
+    mask-image: radial-gradient(
+        circle,
+        transparent 52px,
+        black 53px
+    );
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 100% 100%;
+
+    pointer-events: none; /* 可选 */
+}
+
+
 
 .radial-meter:hover {
     transform: translateY(-4px) scale(1.02);
@@ -343,21 +388,6 @@ main.container {
 
 .radial-meter.animate-in {
     animation: radialPop 0.9s ease;
-}
-.radial-meter::after {
-    content: "";
-    width: 105px;
-    height: 105px;
-    background: rgba(11, 11, 18, 0.8);
-    border-radius: 50%;
-    position: absolute;
-    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
-}
-
-.radial-meter span {
-    position: relative;
-    font-size: 1.4rem;
-    font-weight: 700;
 }
 
 .tag-cloud {
