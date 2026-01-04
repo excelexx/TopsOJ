@@ -136,7 +136,6 @@ def tournament(tournament_id):
                     row['bonus_score'] += avg_indiv_score * multiplier
                 else:
                     row['indiv_score'] += avg_indiv_score
-                row['indiv_score'] += avg_indiv_score
                 row['total_score'] += avg_indiv_score * multiplier
             elif "team" in contest_id:
                 team_score_row = db.execute(
@@ -149,7 +148,6 @@ def tournament(tournament_id):
                     row['bonus_score'] += team_score * multiplier
                 else:
                     row['team_score'] += team_score
-                row['team_score'] += team_score
                 row['total_score'] += team_score * multiplier
             else:
                 guts_score_row = db.execute(
@@ -162,7 +160,6 @@ def tournament(tournament_id):
                     row['bonus_score'] += guts_score * multiplier
                 else:
                     row['guts_score'] += guts_score
-                row['guts_score'] += guts_score
                 row['total_score'] += guts_score * multiplier
         scoreboard.append(row)
     scoreboard.sort(key=lambda x: x['total_score'], reverse=True)
