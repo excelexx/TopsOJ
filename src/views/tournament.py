@@ -105,6 +105,7 @@ def tournament(tournament_id):
             "indiv_score": 0,
             "team_score": 0,
             "guts_score": 0,
+            "bonus_score": 0,
             "total_score": 0,
         }
         team = db.execute("SELECT username FROM users WHERE id=?", team_id)
@@ -122,6 +123,7 @@ def tournament(tournament_id):
                 multiplier = float(multiplier)
             except (TypeError, ValueError):
                 multiplier = 1
+            is_bonus = "bonus" in contest_id
             if "indiv" in contest_id:
                 avg_indiv_score = 0
                 if linked_users:
@@ -130,6 +132,10 @@ def tournament(tournament_id):
                         contest_id,
                         linked_users
                     )[0]['ap'] or 0
+                if is_bonus:
+                    row['bonus_score'] += avg_indiv_score * multiplier
+                else:
+                    row['indiv_score'] += avg_indiv_score
                 row['indiv_score'] += avg_indiv_score
                 row['total_score'] += avg_indiv_score * multiplier
             elif "team" in contest_id:
@@ -139,6 +145,10 @@ def tournament(tournament_id):
                     team_id
                 )
                 team_score = team_score_row[0]['points'] if team_score_row else 0
+                if is_bonus:
+                    row['bonus_score'] += team_score * multiplier
+                else:
+                    row['team_score'] += team_score
                 row['team_score'] += team_score
                 row['total_score'] += team_score * multiplier
             else:
@@ -148,6 +158,10 @@ def tournament(tournament_id):
                     team_id
                 )
                 guts_score = guts_score_row[0]['points'] if guts_score_row else 0
+                if is_bonus:
+                    row['bonus_score'] += guts_score * multiplier
+                else:
+                    row['guts_score'] += guts_score
                 row['guts_score'] += guts_score
                 row['total_score'] += guts_score * multiplier
         scoreboard.append(row)
