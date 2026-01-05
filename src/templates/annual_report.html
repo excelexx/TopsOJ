@@ -58,6 +58,7 @@
                 <div class="metric-sub" id="metric-days-note">Tracking your momentum.</div>
                 <div class="radial-meter" id="momentum-meter"><span id="momentum-score">--</span></div>
                 <p class="text-center" id="momentum-label">Charging...</p>
+                <p class="text-center" id="text">Charging...</p>
             </div>
         </div>
     </section>
@@ -127,6 +128,21 @@
                     <p><span id="active-month">--</span></p>
                     <p><strong id="active-month-solved">--</strong> solves, <strong id="active-month-points">--</strong> points</p>
                     <p>What an exciting month!</p>
+                    <p class="text-center">Your solves by month</p>
+                    <div class="mini-chart" aria-hidden="true">
+                        <div class="bar" id="solved1"></div>
+                        <div class="bar" id="solved2"></div>
+                        <div class="bar" id="solved3"></div>
+                        <div class="bar" id="solved4"></div>
+                        <div class="bar" id="solved5"></div>
+                        <div class="bar" id="solved6"></div>
+                        <div class="bar" id="solved7"></div>
+                        <div class="bar" id="solved8"></div>
+                        <div class="bar" id="solved9"></div>
+                        <div class="bar" id="solved10"></div>
+                        <div class="bar" id="solved11"></div>
+                        <div class="bar" id="solved12"></div>
+                    </div>
                 </div>
                 <div class="timeline-chip">
                     <h4>Earliest win</h4>
@@ -298,7 +314,8 @@
 
             const momentumScore = Math.min(100, Math.round(data["days spent"]/365*100));
             document.getElementById("momentum-score").textContent = momentumScore+"%";
-            document.getElementById("momentum-label").textContent = momentumLabel(momentumScore);
+            document.getElementById("text").textContent = momentumLabel(momentumScore);
+            document.getElementById("momentum-label").textContent = "You were active "+momentumScore+"% of the time";
             updateRadial(document.getElementById("momentum-meter"), momentumScore);
 
             const ell = document.getElementById("attempted-problem");
@@ -345,6 +362,11 @@
             document.getElementById("active-month-solved").textContent = data["most active month solved"] || 0;
             document.getElementById("active-month-points").textContent = data["most active month point"] || 0;
             document.getElementById("earliest-submit").textContent = "At "+data["earliest submission"]+", you solved " || "--";
+
+            for(let i=1;i<=12;i++){
+                setSpark(document.getElementById("solved"+i),data['# solved by month'][i-1]/data['most active month solved']*90);
+            }
+            document.getElementById("solved"+data['most active month']).style.background = 'linear-gradient(180deg, yellow, orange)';;
 
             const el = document.getElementById("earliest-problem");
             el.textContent = "";

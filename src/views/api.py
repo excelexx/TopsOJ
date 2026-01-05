@@ -76,6 +76,7 @@ def annual_report(year):
            "most active month": 0,#between 1 and 12
            "most active month solved": 0,
            "most active month point": 0,
+           "# solved by month": [0,0,0,0,0,0,0,0,0,0,0,0],#require 12 integers
 
            #page 3
            "# of attempts on most attempted problem": 0,# if this value is 0 then this user has no valid submissions this year. The following three data points should be skipped
@@ -209,6 +210,9 @@ def annual_report(year):
     max_solve_month = max(solve_month, key=solve_month.get)
     max_month_solve = solve_month[max_solve_month]
     max_month_point = point_month[max_solve_month]
+
+    for key,value in solve_month.items():
+        ans['# solved by month'][key-1]=value
     
     ans["days spent"] = len(solve_day)
     ans["most active date"] = max_solve_day
