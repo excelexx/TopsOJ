@@ -34,7 +34,7 @@ def api_documentation():
 def annual_report(year):
     time_zone = "America/New_York"
     uid = get_user_id()
-    supported_years = ["2025"]
+    supported_years = ["2025","2024"]
     if year in supported_years:
         year = int(year)
     else:
