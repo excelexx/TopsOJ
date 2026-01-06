@@ -70,7 +70,6 @@ def parse_expiration(value):
 
 def annual_report_release_enabled():
     release_file = app.config.get("ANNUAL_REPORT_RELEASE_FILE")
-    print("RELEASE FILE: ", release_file)
     return bool(release_file and os.path.exists(release_file))
 
 
