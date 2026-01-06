@@ -135,14 +135,16 @@ def annual_report(year):
                     SUM(point) AS point
                 FROM per_problem
                 GROUP BY user_id
-            )
+            ),
+            ans AS (
             SELECT
                 user_id,
                 cnt,
                 point,
-                DENSE_RANK() OVER (ORDER BY cnt DESC)   AS rank_solved,
-                DENSE_RANK() OVER (ORDER BY point DESC) AS rank_point
-            FROM per_user WHERE user_id = :uid
+                RANK() OVER (ORDER BY cnt DESC)   AS rank_solved,
+                RANK() OVER (ORDER BY point DESC) AS rank_point
+            FROM per_user)
+            SELECT * FROM ans WHERE user_id = :uid
                """, start_date = start_date, end_date = end_date, uid = uid)
     
     if len(a)>0:
