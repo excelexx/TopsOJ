@@ -222,6 +222,7 @@
     backdrop-filter: blur(10px);
     z-index: 1055;
     animation: wrappedModalFade 0.35s ease;
+    pointer-events: auto;
 }
 
 .wrapped-modal__content {
@@ -237,6 +238,7 @@
     width: min(92vw, 560px);
     overflow: hidden;
     animation: wrappedCardRise 0.6s ease;
+    pointer-events: auto;
 }
 
 .wrapped-modal__content::before {
@@ -258,6 +260,7 @@
     background: conic-gradient(from 120deg, transparent 0deg, rgba(255, 255, 255, 0.22) 60deg, transparent 120deg);
     opacity: 0.35;
     animation: wrappedSweep 8s linear infinite;
+    pointer-events: none;
 }
 
 .wrapped-modal__orb {
@@ -271,6 +274,7 @@
     filter: blur(4px);
     opacity: 0.9;
     animation: wrappedFloat 6s ease-in-out infinite;
+    pointer-events: none;
 }
 
 .wrapped-modal__badge {

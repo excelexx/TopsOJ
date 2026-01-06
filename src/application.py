@@ -45,11 +45,14 @@ app = Flask(__name__)
 limiter = Limiter(get_remote_address,
                   app = app)
 
-try:
+'''try:
     app.config.from_object('settings')
 except Exception as e:
     sys.stderr.write(str(e))
-    app.config.from_object('default_settings')
+    app.config.from_object('default_settings')'''
+
+app.config.from_object("default_settings")#the app might have imported settings.py elsewhere, so it won't trigger the except portion
+
 app.jinja_env.globals['CLUB_NAME'] = app.config['CLUB_NAME']
 app.jinja_env.globals['USE_CAPTCHA'] = app.config['USE_CAPTCHA']
 app.jinja_env.globals.update(check_perm=check_perm)
@@ -67,6 +70,7 @@ def parse_expiration(value):
 
 def annual_report_release_enabled():
     release_file = app.config.get("ANNUAL_REPORT_RELEASE_FILE")
+    print("RELEASE FILE: ", release_file)
     return bool(release_file and os.path.exists(release_file))
 
 
