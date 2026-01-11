@@ -1196,35 +1196,30 @@ def get_problem_name(problem_id):
 
 @app.route("/mathgym/potdrankings")
 def potd_rankings():
-    user_info = db.execute("SELECT user_id FROM problem_solved WHERE problem_id LIKE 'potd%' GROUP BY user_id ORDER BY COUNT(*) DESC")
-    result_list = []
-    for user_dict in user_info:
-        user_id = user_dict['user_id']
-        points = db.execute(("SELECT SUM(CASE WHEN problem_id LIKE 'potd%' AND "
-                             "(problem_id LIKE '%normal' OR problem_id GLOB '*[0-9]') "
-                             "THEN 1 ELSE 0 END) AS one_pointers, SUM(CASE WHEN "
-                             "problem_id LIKE 'potd%' AND problem_id LIKE '%challenge' "
-                             "THEN 1 ELSE 0 END) AS two_pointers FROM problem_solved "
-                             "WHERE user_id=:uid"), uid=user_id)[0]
-        one_pointers = points['one_pointers']
-        two_pointers = points['two_pointers']
-        query = ("SELECT u.username, COALESCE(MAX(s.date), '') AS closest "
-                "FROM users u "
-                "LEFT JOIN submissions s ON u.id = s.user_id AND s.problem_id LIKE 'potd%' "
-                "WHERE u.id = :uid")
-
-        result = db.execute(query, uid=user_id)[0]
-
-        result_dict = {
-            'username': result['username'],
-            'potd_points': one_pointers + 2*two_pointers,
-            'most_recent_sub': result['closest'],
-            'rating': db.execute("SELECT rating FROM users WHERE id=:uid", uid=user_id)[0]['rating'],
-            'admin': db.execute("SELECT admin FROM users WHERE id=:uid", uid=user_id)[0]['admin']
+    ranking_rows = db.execute(
+        ("SELECT u.id AS user_id, u.username, u.rating, u.admin, "
+         "SUM(CASE WHEN ps.problem_id LIKE 'potd%' AND "
+         "(ps.problem_id LIKE '%normal' OR ps.problem_id GLOB '*[0-9]') "
+         "THEN 1 ELSE 0 END) AS one_pointers, "
+         "SUM(CASE WHEN ps.problem_id LIKE 'potd%' AND ps.problem_id LIKE '%challenge' "
+         "THEN 1 ELSE 0 END) AS two_pointers, "
+         "COALESCE(MAX(s.date), '') AS most_recent_sub "
+         "FROM users u "
+         "JOIN problem_solved ps ON ps.user_id = u.id AND ps.problem_id LIKE 'potd%' "
+         "LEFT JOIN submissions s ON s.user_id = u.id AND s.problem_id LIKE 'potd%' "
+         "GROUP BY u.id "
+         "ORDER BY (one_pointers + 2 * two_pointers) DESC, most_recent_sub ASC")
+    )
+    result_list = [
+        {
+            'username': row['username'],
+            'potd_points': row['one_pointers'] + 2 * row['two_pointers'],
+            'most_recent_sub': row['most_recent_sub'],
+            'rating': row['rating'],
+            'admin': row['admin'],
         }
-        result_list.append(result_dict)
-    result_list.sort(key=lambda x: x['most_recent_sub'])
-    result_list.sort(key=lambda x: x['potd_points'], reverse=True)
+        for row in ranking_rows
+    ]
     return render_template("gym/potd_rankings.html", rank_data=result_list)
 
 def add_problem_into_pdatabase(pid):
@@ -1745,6 +1740,7 @@ def problems():
     args = []
     query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
     count_query = "SELECT COUNT(*) AS cnt FROM problems p"
+    selectable_query = "SELECT DISTINCT p.id FROM problems p"
     CTE=[]
     modifier = " WHERE (draft=0"
 
@@ -1755,6 +1751,7 @@ def problems():
                 GROUP BY user_id, problem_id)""")
         query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
         count_query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
+        selectable_query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
         args.append(session['user_id'])
         modifier += " AND wrong.correct=0 AND wrong.user_id=?"
 
@@ -1763,6 +1760,7 @@ def problems():
                 SELECT pid FROM bookmarks WHERE uid=?)""")
         query+=" INNER JOIN bm ON bm.pid=p.id"
         count_query+=" INNER JOIN bm ON bm.pid=p.id"
+        selectable_query+=" INNER JOIN bm ON bm.pid=p.id"
         args.insert(0,session['user_id'])
 
     if keywords!="":
@@ -1793,6 +1791,8 @@ def problems():
         query += " LEFT JOIN tags t ON pt.tag_id = t.id"
         count_query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
         count_query += " LEFT JOIN tags t ON pt.tag_id = t.id"
+        selectable_query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
+        selectable_query += " LEFT JOIN tags t ON pt.tag_id = t.id"
         modifier += " AND t.name IN (?)"
         args.append(tags)
         selected_tags = set(tags)
@@ -1805,6 +1805,7 @@ def problems():
         args.insert(0,session['user_id'])
         count_query+=" LEFT JOIN user_solved ON user_solved.problem_id=p.id"
         query+=" LEFT JOIN user_solved ON user_solved.problem_id=p.id"
+        selectable_query+=" LEFT JOIN user_solved ON user_solved.problem_id=p.id"
         modifier += " AND user_solved.problem_id IS NULL"
             
     if not check_perm(["ADMIN", "SUPERADMIN"]):
@@ -1817,6 +1818,7 @@ def problems():
 
     query += modifier+')'
     count_query += modifier+')'
+    selectable_query += modifier+')'
     query += " GROUP BY p.id"
     string_CTE="WITH"
 
@@ -1828,6 +1830,7 @@ def problems():
             string_CTE+=' '
         count_query=string_CTE+count_query
         query=string_CTE+query
+        selectable_query=string_CTE+selectable_query
 
     if order_type:
         reverse = order_type[0] == '-'
@@ -1851,32 +1854,34 @@ def problems():
         query += " ORDER BY p.id ASC"
         index="id"
         
-    data = db.execute(query, *args)
-    selectable_problems=[]
-
-    for i in data:
-        selectable_problems.append(i['id'])
+    selectable_problems = [row['id'] for row in db.execute(selectable_query, *args)]
 
     query += " LIMIT 50 OFFSET ?"
-    args.append(page)
-    data = db.execute(query, *args)
-    length = db.execute(count_query, *(args[:-1]))
+    paged_args = list(args)
+    paged_args.append(page)
+    data = db.execute(query, *paged_args)
+    length = db.execute(count_query, *args)
     
     if (length == 0):
         flash('No such problems exist.', 'warning')
         return redirect("/problems")
 
-    quicksort.quicksort(data,0,len(data)-1,index)
-    if reverse:
-        data.reverse()
-    
-    for row in data:
-        tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=row['id'])]
-        row['tags'] = []
-        for tid in tag_ids:
-            tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
-            row['tags'].append(tag_name)
-        row['tags'].sort()
+    if data:
+        problem_ids = [row['id'] for row in data]
+        tag_rows = db.execute(
+            ("SELECT pt.problem_id, t.name FROM problem_tags pt "
+             "JOIN tags t ON pt.tag_id = t.id "
+             "WHERE pt.problem_id IN (?)"),
+            problem_ids,
+        )
+        tag_map = {}
+        for row in tag_rows:
+            tag_map.setdefault(row['problem_id'], []).append(row['name'])
+        for row in data:
+            row['tags'] = sorted(tag_map.get(row['id'], []))
+    else:
+        for row in data:
+            row['tags'] = []
 
     categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0 OR private_org IN (?)", list(organizations))
     categories.sort(key=lambda x: x['category'])
