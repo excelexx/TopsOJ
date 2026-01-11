@@ -361,7 +361,13 @@
             document.getElementById("active-month").textContent = monthNames[data["most active month"]] || "--";
             document.getElementById("active-month-solved").textContent = data["most active month solved"] || 0;
             document.getElementById("active-month-points").textContent = data["most active month point"] || 0;
-            document.getElementById("earliest-submit").textContent = "At "+data["earliest submission"]+", you solved " || "--";
+            const earliestSubmission = data["earliest submission"];
+            const earliestSubmitEl = document.getElementById("earliest-submit");
+            if (earliestSubmission) {
+                earliestSubmitEl.textContent = `At ${earliestSubmission}, you solved`;
+            } else {
+                earliestSubmitEl.textContent = "--";
+            }
 
             for(let i=1;i<=12;i++){
                 setSpark(document.getElementById("solved"+i),data['# solved by month'][i-1]/data['most active month solved']*90);
