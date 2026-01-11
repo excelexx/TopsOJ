@@ -56,8 +56,16 @@ def annual_report(year):
     start_date = start_eastern.astimezone(timezone.utc)
     end_date = end_eastern.astimezone(timezone.utc)
 
-    #count # of user
-    total_user_cnt = len(db.execute("SELECT * FROM users"))
+    #count # of user with activity in the report window
+    total_user_cnt = db.execute(
+        """
+        SELECT COUNT(DISTINCT user_id) AS total
+        FROM submissions
+        WHERE correct = 1 AND date >= :start_date AND date <= :end_date
+        """,
+        start_date=start_date,
+        end_date=end_date,
+    )[0]["total"]
 
     
     #final response form
