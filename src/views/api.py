@@ -56,8 +56,16 @@ def annual_report(year):
     start_date = start_eastern.astimezone(timezone.utc)
     end_date = end_eastern.astimezone(timezone.utc)
 
-    #count # of user
-    total_user_cnt = len(db.execute("SELECT * FROM users"))
+    #count # of user with activity in the report window
+    total_user_cnt = db.execute(
+        """
+        SELECT COUNT(DISTINCT user_id) AS total
+        FROM submissions
+        WHERE correct = 1 AND date >= :start_date AND date <= :end_date
+        """,
+        start_date=start_date,
+        end_date=end_date,
+    )[0]["total"]
 
     
     #final response form
@@ -179,7 +187,7 @@ def annual_report(year):
         dt_et = dt_utc.astimezone(eastern) #shift to ET
         time_et = dt_et.isoformat()
         time_et = datetime.fromisoformat(time_et).time()#get time
-        tm = f"{time_et.hour}:{time_et.minute}"
+        tm = f"{time_et.hour}:{time_et.minute:02d}"
         time_et = time_et.hour*3600+time_et.minute*60+time_et.second
         if row['contest_id'] is None and minn>time_et:
             minn = time_et
