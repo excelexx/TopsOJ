@@ -45,13 +45,13 @@ app = Flask(__name__)
 limiter = Limiter(get_remote_address,
                   app = app)
 
-'''try:
+try:
     app.config.from_object('settings')
+    app.config.from_object('default_settings')
 except Exception as e:
     sys.stderr.write(str(e))
-    app.config.from_object('default_settings')'''
 
-app.config.from_object("default_settings")#the app might have imported settings.py elsewhere, so it won't trigger the except portion
+#app.config.from_object("default_settings")#the app might have imported settings.py elsewhere, so it won't trigger the except portion
 
 app.jinja_env.globals['CLUB_NAME'] = app.config['CLUB_NAME']
 app.jinja_env.globals['USE_CAPTCHA'] = app.config['USE_CAPTCHA']
