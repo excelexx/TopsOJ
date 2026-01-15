@@ -281,22 +281,9 @@ def index():
     recent_contests = db.execute(
         ("SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC LIMIT 3"))
     if not session.get("username"):
-        if app.config["USE_HOMEPAGE"]:
-            template = read_file(app.config['HOMEPAGE_FILE'])
-            template_type = int(template[20])
-            return render_template("homepage.html")
-        return render_template(
-            "index.html",
-            yes_user=False,
-            user_points_last_week=[],
-            data=data,
-            length=-(-length // 10),
-            points_all_time=points_all_time,
-            points_last_week=points_last_week,
-            recent_contests=recent_contests,
-            is_ongoing_contest=is_ongoing_contest,
-            contests_happening_soon=contests_happening_soon,
-        )
+        template = read_file(app.config['HOMEPAGE_FILE'])
+        template_type = int(template[20])
+        return render_template("homepage.html")
     else:
         user_points_last_week = db.execute("""WITH RankedPoints AS (
                             SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
