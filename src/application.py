@@ -94,20 +94,42 @@ def user_has_annual_report(user_id, year):
     return rows and rows[0]["cnt"] > 0
 
 
+def wrapped_seen_path(user_id, year):
+    return os.path.join("metadata", "users", str(user_id), f"wrapped_seen_{year}.txt")
+
+
+def user_has_seen_wrapped(user_id, year):
+    if not user_id:
+        return False
+    return os.path.exists(wrapped_seen_path(user_id, year))
+
+
+def mark_wrapped_seen(user_id, year):
+    if not user_id:
+        return
+    user_dir = os.path.join("metadata", "users", str(user_id))
+    os.makedirs(user_dir, exist_ok=True)
+    seen_path = wrapped_seen_path(user_id, year)
+    if not os.path.exists(seen_path):
+        open(seen_path, "a").close()
+
+
 @app.context_processor
 def inject_wrapped_context():
     release_enabled = annual_report_release_enabled()
     eligible = False
+    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
     if session.get("user_id") and release_enabled:
         eligible = session.get("wrapped_eligible")
         if eligible is None:
-            eligible = user_has_annual_report(session.get("user_id"), app.config.get("ANNUAL_REPORT_YEAR", 2025))
+            eligible = user_has_annual_report(session.get("user_id"), report_year)
             session["wrapped_eligible"] = eligible
     return dict(
         wrapped_release_enabled=release_enabled,
         wrapped_available=bool(eligible),
         wrapped_pending=bool(session.get("wrapped_pending") and eligible and release_enabled),
-        wrapped_seen=bool(session.get("wrapped_seen"))
+        wrapped_seen=bool(session.get("wrapped_seen")),
+        wrapped_year=report_year
     )
 
 # Add middlewares
@@ -292,6 +314,7 @@ def year_in_review():
         return abort(403)
     session["wrapped_pending"] = False
     session["wrapped_seen"] = True
+    mark_wrapped_seen(session.get("user_id"), year)
     return render_template("annual_report.html", report_year=year, is_preview=preview)
 
 
@@ -500,10 +523,12 @@ def login():
     session["user_id"] = rows[0]["id"]
     session["username"] = rows[0]["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
-    session["wrapped_pending"] = True
-    session["wrapped_seen"] = False
+    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    seen_wrapped = user_has_seen_wrapped(rows[0]["id"], report_year)
+    session["wrapped_seen"] = seen_wrapped
+    session["wrapped_pending"] = not seen_wrapped
     if annual_report_release_enabled():
-        session["wrapped_eligible"] = user_has_annual_report(rows[0]["id"], app.config.get("ANNUAL_REPORT_YEAR", 2025))
+        session["wrapped_eligible"] = user_has_annual_report(rows[0]["id"], report_year)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) logged in "
                  f"on IP {request.remote_addr}"), extra={"section": "auth"})
@@ -607,10 +632,12 @@ def confirm_register(token):
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
-    session["wrapped_pending"] = True
-    session["wrapped_seen"] = False
+    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    seen_wrapped = user_has_seen_wrapped(user["id"], report_year)
+    session["wrapped_seen"] = seen_wrapped
+    session["wrapped_pending"] = not seen_wrapped
     if annual_report_release_enabled():
-        session["wrapped_eligible"] = user_has_annual_report(user["id"], app.config.get("ANNUAL_REPORT_YEAR", 2025))
+        session["wrapped_eligible"] = user_has_annual_report(user["id"], report_year)
 
     os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok = True)
     open('metadata/users/' + str(session["user_id"]) + '/profile.md', 'w').close()
