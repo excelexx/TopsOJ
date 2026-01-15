@@ -222,10 +222,6 @@ def check_for_team():
 
 @app.route("/")
 def index():
-    # Redirect to login page if homepage setting disabled
-    if not app.config["USE_HOMEPAGE"] and not session.get("username"):
-        return redirect("/login")
-
     page = request.args.get("page")
     if not page:
         page = "1"
@@ -263,10 +259,9 @@ def index():
     recent_contests = db.execute(
         ("SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC LIMIT 3"))
     if not session.get("username"):
-
         template = read_file(app.config['HOMEPAGE_FILE'])
         template_type = int(template[20])
-        return render_template(f"homepage.html")
+        return render_template("homepage.html")
     else:
         user_points_last_week = db.execute("""WITH RankedPoints AS (
                             SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
