@@ -167,6 +167,9 @@
     const loadingEl = document.getElementById("yr-loading");
     const contentEl = document.getElementById("yr-content");
     const inactiveEl = document.getElementById("yr-inactive");
+    if (year) {
+        localStorage.setItem(`wrapped-seen-${year}`, "1");
+    }
 
     const descriptorTags = document.getElementById("descriptor-tags");
 
