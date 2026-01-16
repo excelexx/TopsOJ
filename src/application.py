@@ -1741,9 +1741,14 @@ def problems():
     else:
         clienthidesolves = bool(clienthidesolves)
 
-    if (bookmarked or silly or clienthidesolves) and not session.get('user_id'):
-        flash("You need to log in to use bookmarked or silly or not solved filter","danger")
-        return redirect("/problems")
+    user_data_filters = {
+        "bookmarked": bookmarked,
+        "silly": silly,
+        "clienthidesolves": clienthidesolves,
+    }
+    if any(user_data_filters.values()) and not session.get('user_id'):
+        flash("You need to log in to use user-specific filters.", "danger")
+        return redirect("/login")
     
     order_type = request.args.get("order")
     if not order_type:
