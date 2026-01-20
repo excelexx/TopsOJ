@@ -561,7 +561,7 @@ def register():
     if code:
         return render_template("auth/register.html",
                                site_key=app.config['HCAPTCHA_SITE']), code
-    email = email.lower()
+    email = email.strip().lower()
 
     if password == '12345678':
         flash("Please choose a password better than that.", "danger")
@@ -655,6 +655,13 @@ def cancel_register(token):
     except Exception as e:
         sys.stderr.write(str(e))
         token = 0
+    if not token:
+        flash("Email verification link invalid", "danger")
+        return redirect("/register")
+    if parse_expiration(token["expiration"]) < datetime.now(timezone.utc):
+        flash("Email verification link expired. Please register again using the same email.",  # noqa
+              "danger")
+        return redirect("/register")
     r = db.execute("DELETE FROM users WHERE verified=0 and email=?", token['email'])
     if r == 0:
         flash("Email verification link invalid", "danger")
