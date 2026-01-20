@@ -508,8 +508,12 @@ def login():
                                username=request.form.get('username'), token=token)
 
         if not app.config['TESTING']:
-            send_email('TopsOJ Login Confirmation',
-                       app.config['MAIL_DEFAULT_SENDER'], [email], text)
+            if not send_email('TopsOJ Login Confirmation',
+                              app.config['MAIL_DEFAULT_SENDER'], [email], text):
+                flash(('We were unable to send the login confirmation email. '
+                       'Please contact support or try again later.'), 'danger')
+                return render_template("auth/login.html",
+                                       site_key=app.config['HCAPTCHA_SITE']), 503
 
         flash(('A login confirmation email has been sent to the email address you '
                'provided. Be sure to check your spam folder!'), 'success')
@@ -593,8 +597,13 @@ def register():
         token = create_jwt({'email': email}, app.config['SECRET_KEY'])
         text = render_template('email/confirm_account.html',
                                username=username, token=token)
-        send_email('TopsOJ Account Confirmation',
-                   app.config['MAIL_DEFAULT_SENDER'], [email], text)
+        if not send_email('TopsOJ Account Confirmation',
+                          app.config['MAIL_DEFAULT_SENDER'], [email], text):
+            db.execute("DELETE FROM users WHERE email=? AND verified=0", email)
+            flash(('We were unable to send the confirmation email. '
+                   'Please contact support or try again later.'), 'danger')
+            return render_template("auth/register.html",
+                                   site_key=app.config['HCAPTCHA_SITE']), 503
 
     flash(('An account creation confirmation email has been sent to the email address '
            'you provided. Be sure to check your spam folder!'), 'success')
@@ -850,8 +859,11 @@ def forgotpassword():
                      f"password reset from IP {request.remote_addr}"),
                     extra={"section": "auth"})
         if not app.config['TESTING']:
-            send_email('TopsOJ Password Reset',
-                       app.config['MAIL_DEFAULT_SENDER'], [email], text)
+            if not send_email('TopsOJ Password Reset',
+                              app.config['MAIL_DEFAULT_SENDER'], [email], text):
+                flash(('We were unable to send the password reset email. '
+                       'Please contact support or try again later.'), 'danger')
+                return render_template("auth/forgotpassword.html"), 503
 
     flash(('If there is an account associated with that email, a password reset email '
            'has been sent'), 'success')
@@ -1732,7 +1744,11 @@ def problems():
     if not tags:
         tags = None
     else:
-        tags = json.loads(tags)
+        try:
+            tags = json.loads(tags)
+        except json.JSONDecodeError:
+            flash("Invalid tags filter provided.", "danger")
+            return redirect(url_for("problems"))
         if not tags or tags == ["None"]:
             tags = None
     
@@ -1832,6 +1848,7 @@ def problems():
         selected_tags = set(tags)
     if nosolve is not None and nosolve:
         count_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+        selectable_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
         modifier += " AND problem_solved.problem_id IS NULL"
     if clienthidesolves is not None and clienthidesolves:
         CTE.insert(0,"""user_solved AS (

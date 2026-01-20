@@ -379,7 +379,9 @@ def contest_notify(contest_id):
                       cid=contest_id)
     emails = [participant["email"] for participant in data]
     if not app.config['TESTING']:
-        send_email(subject, app.config['MAIL_DEFAULT_SENDER'], [], message, emails)
+        if not send_email(subject, app.config['MAIL_DEFAULT_SENDER'], [], message, emails):
+            flash('Unable to send contest notification emails. Please try again later.', 'danger')
+            return render_template('contest/notify.html'), 503
 
     logger.info((f"User #{session['user_id']} ({session['username']}) sent a "
                  f"notification email to participants of contest {contest_id}"),

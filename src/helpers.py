@@ -317,8 +317,14 @@ def generate_password():
 
 def send_email(subject, sender, recipients, text, bcc=None):
     from application import mail
+    logger = logging.getLogger("CTFOJ")
     message = Message(subject, sender=sender, recipients=recipients, html=text, bcc=bcc)
-    mail.send(message)
+    try:
+        mail.send(message)
+    except Exception:
+        logger.exception("Email send failed")
+        return False
+    return True
 
 
 def read_file(filename):
