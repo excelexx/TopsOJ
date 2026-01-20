@@ -2137,6 +2137,14 @@ def profile(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
+    user_info[0]["streak_restores"] = refresh_streak_restores(db, user_info[0]["id"])
+    user_info[0]["streak_rank"] = db.execute(
+        ("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
+         "WHERE streak > :streak AND banned=0 AND verified=1"),
+        streak=user_info[0]["streak"],
+    )[0]["cnt"]
+    user_info[0]["streak_grace_end"] = STREAK_GRACE_END.isoformat()
+    user_info[0]["streak_grace_active"] = datetime.now(UTC).date() <= STREAK_GRACE_END
     organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
     return render_template("profile/profile.html", user_data=user_info[0], organizations=organizations)
 
@@ -2145,6 +2153,14 @@ def userinfo(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
+    user_info[0]["streak_restores"] = refresh_streak_restores(db, user_info[0]["id"])
+    user_info[0]["streak_rank"] = db.execute(
+        ("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
+         "WHERE streak > :streak AND banned=0 AND verified=1"),
+        streak=user_info[0]["streak"],
+    )[0]["cnt"]
+    user_info[0]["streak_grace_end"] = STREAK_GRACE_END.isoformat()
+    user_info[0]["streak_grace_active"] = datetime.now(UTC).date() <= STREAK_GRACE_END
     uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]["id"]
     submissions = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid"), uid=uid)[0]["cnt"]
 
@@ -2247,6 +2263,7 @@ def editprofile(username):
 
 @app.route("/rankings")
 def rankings():
+    ensure_streak_columns(db)
     query = request.args.get("q")
     modifier = "WHERE verified=1 AND banned=0"
     args = []
@@ -2265,6 +2282,9 @@ def rankings():
     # Leaderboard ordered by rating
     leaderboard_rating = db.execute(
         f"SELECT * FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?", *args, page)
+
+    leaderboard_streak = db.execute(
+        f"SELECT * FROM users {modifier} ORDER BY streak DESC, streak_last_date DESC LIMIT 30")
     
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
@@ -2303,6 +2323,17 @@ def rankings():
         leaderboard_rating[2]["title"] = "This user is third place."
         leaderboard_rating[3]["title"] = "This user is fourth place."
         leaderboard_rating[4]["title"] = "This user is fifth place."
+
+        leaderboard_streak[0]["image"] = "../assets/images/gold.png"
+        leaderboard_streak[1]["image"] = "../assets/images/silver.png"
+        leaderboard_streak[2]["image"] = "../assets/images/bronze.png"
+        leaderboard_streak[3]["image"] = "../assets/images/star.png"
+        leaderboard_streak[4]["image"] = "../assets/images/star.png"
+        leaderboard_streak[0]["title"] = "This user is first place."
+        leaderboard_streak[1]["title"] = "This user is second place."
+        leaderboard_streak[2]["title"] = "This user is third place."
+        leaderboard_streak[3]["title"] = "This user is fourth place."
+        leaderboard_streak[4]["title"] = "This user is fifth place."
 
     if length == 0:
         flash('No such users exist.', 'warning')
@@ -2345,6 +2376,7 @@ def rankings():
                            yes_login=session.get('username'),
                            user_points_last_week=user_points_last_week,
                            leaderboard_rating=leaderboard_rating,
+                           leaderboard_streak=leaderboard_streak,
                            is_ongoing_contest=is_ongoing_contest, 
                            banned_users=banned_users, 
                            length=-(-length // 30), 
