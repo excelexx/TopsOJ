@@ -1,6 +1,6 @@
 """Utility script for one-off maintenance tasks.
 
-This migration performs three corrective actions:
+This migration performs four corrective actions:
 
 1. Reset passwords for a set of team accounts based on their e-mail
    address and report the new passwords.
@@ -9,6 +9,7 @@ This migration performs three corrective actions:
    logging errors.
 3. Award a one-point bonus to contest users who submitted a specific
    value for a specific problem in a specific contest.
+4. Mark all existing users as verified.
 
 Run this script from the project root once to apply the fixes::
 
@@ -188,7 +189,9 @@ def bump_contest_scores_for_submission(
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Reset team passwords and fix log typos.")
+    parser = argparse.ArgumentParser(
+        description="Reset team passwords, verify users, fix log typos, and adjust contest scores.",
+    )
     parser.add_argument(
         "--database",
         type=Path,
@@ -217,8 +220,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     if not args.yes:
         response = input(
-            "This migration will reset team passwords, modify log files, and adjust contest scores. "
-            "Continue? [y/N] "
+            "This migration will reset team passwords, verify users, modify log files, "
+            "and adjust contest scores. Continue? [y/N] "
         ).strip().lower()
         if response != "y":
             print("Aborting…")
@@ -237,6 +240,15 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             print("Bad team emails:")
             for user_id, username, email in bad_team_emails:
                 print(f"  user {user_id} ({username}) -> {email}")
+
+        verified_count = conn.execute(
+            "UPDATE users SET verified = 1 WHERE verified = 0"
+        ).rowcount
+        if verified_count:
+            conn.commit()
+            print(f"Verified {verified_count} users.")
+        else:
+            print("All users already verified.")
 
         score_users = bump_contest_scores_for_submission(
             conn,
