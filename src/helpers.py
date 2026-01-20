@@ -340,8 +340,14 @@ def generate_password():
 
 def send_email(subject, sender, recipients, text, bcc=None):
     from application import mail
+    logger = logging.getLogger("CTFOJ")
     message = Message(subject, sender=sender, recipients=recipients, html=text, bcc=bcc)
-    mail.send(message)
+    try:
+        mail.send(message)
+    except Exception:
+        logger.exception("Email send failed")
+        return False
+    return True
 
 
 def read_file(filename):
@@ -558,7 +564,16 @@ def register_chk(username, password, confirmation, email):
         flash('Passwords do not match', 'danger')
         return 400
 
-    if "+" in email:
+    email_value = (email or "").strip()
+    if not email_value:
+        flash('Email is required', 'danger')
+        return 400
+
+    if "@" not in email_value or "." not in email_value.split("@")[-1]:
+        flash('Invalid email address', 'danger')
+        return 400
+
+    if "+" in email_value:
         flash('Plus character not allowed in email', 'danger')
         return 400
 
