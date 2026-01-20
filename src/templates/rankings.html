@@ -5,6 +5,9 @@
 
 {% block main %}
 <h1>User Rankings</h1>
+<button type="button" class="btn btn-outline-primary mb-3" data-bs-toggle="modal" data-bs-target="#streakLeaderboardModal">
+    View Streak Leaderboard
+</button>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         <span>There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.</span><br>
@@ -156,6 +159,48 @@
    </tbody>
 </table>
 {% endif %}
+<div class="modal fade" id="streakLeaderboardModal" tabindex="-1" aria-labelledby="streakLeaderboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="streakLeaderboardModalLabel">Streak Leaderboard</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted">Ranked by current streak length (verified, non-banned users).</p>
+                <table class="table table-hover" style="border: 1px solid #dfe2e6;">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col" style="width: 20%;">Rank</th>
+                            <th scope="col" style="width: 60%;">Username</th>
+                            <th scope="col" style="width: 20%;">Streak</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in range(leaderboard_streak | length) %}
+                            {% if not leaderboard_streak[i]["banned"] %}
+                                <tr {% if leaderboard_streak[i]["username"] == client_username %}data-toggle="tooltip" title="This is you!"{% endif %}>
+                                    <td {% if leaderboard_streak[i]["username"] == client_username %}class="client-username"{% endif %}>
+                                        {{ i + 1 }}
+                                        {% if leaderboard_streak[i]["image"] %}
+                                            <img src="{{ leaderboard_streak[i]["image"] }}"
+                                            class="icon growable"
+                                            style="width: 24px; margin-left: 10px;"
+                                            title="{{ leaderboard_streak[i]["title"] }}"
+                                            data-toggle="tooltip">
+                                        {% endif %}
+                                    </td>
+                                    <td class="username{% if leaderboard_streak[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_streak[i]["rating"] }}" data-admin="{{ leaderboard_streak[i]["admin"] }}"><a href="/users/{{ leaderboard_streak[i]["username"] }}/profile">{{ leaderboard_streak[i]["username"] }}</a></td>
+                                    <td {% if leaderboard_streak[i]["username"] == client_username %}class="client-username"{% endif %}><b>{{ leaderboard_streak[i]["streak"] }}</b></td>
+                                </tr>
+                            {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
 <script>
     var currentDate = new Date();
     var oneWeekAgo = new Date(currentDate.getTime() - (7 * 24 * 60 * 60 * 1000));

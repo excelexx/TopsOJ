@@ -8,7 +8,7 @@ import re
 import requests
 import urllib.parse
 from typing import Optional
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, date
 from functools import wraps
 
 from flask import redirect, request, session, flash, make_response
@@ -25,6 +25,8 @@ USER_PERM = {
 }
 
 _STREAK_COLUMNS_READY = False
+STREAK_RESTORES_PER_MONTH = 2
+STREAK_GRACE_END = date(2026, 1, 27)
 
 
 def ensure_streak_columns(db):
@@ -36,7 +38,38 @@ def ensure_streak_columns(db):
         db.execute("ALTER TABLE users ADD COLUMN streak integer NOT NULL DEFAULT 0")
     if "streak_last_date" not in columns:
         db.execute("ALTER TABLE users ADD COLUMN streak_last_date text")
+    if "streak_restores" not in columns:
+        db.execute(
+            "ALTER TABLE users ADD COLUMN streak_restores integer NOT NULL DEFAULT 2"
+        )
+    if "streak_restore_month" not in columns:
+        db.execute("ALTER TABLE users ADD COLUMN streak_restore_month text")
     _STREAK_COLUMNS_READY = True
+
+
+def refresh_streak_restores(db, user_id, today=None):
+    ensure_streak_columns(db)
+    if today is None:
+        today = datetime.now(timezone.utc).date()
+    month_key = today.strftime("%Y-%m")
+    streak_data = db.execute(
+        "SELECT streak_restores, streak_restore_month FROM users WHERE id=:uid",
+        uid=user_id,
+    )[0]
+    current_restores = streak_data.get("streak_restores")
+    stored_month = streak_data.get("streak_restore_month")
+    if current_restores is None:
+        current_restores = STREAK_RESTORES_PER_MONTH
+    if stored_month != month_key:
+        db.execute(
+            ("UPDATE users SET streak_restores=:count, streak_restore_month=:month "
+             "WHERE id=:uid"),
+            count=STREAK_RESTORES_PER_MONTH,
+            month=month_key,
+            uid=user_id,
+        )
+        return STREAK_RESTORES_PER_MONTH
+    return current_restores
 
 
 def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
@@ -63,6 +96,7 @@ def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #da
         last_streak_date = streak_data.get("streak_last_date")
         today = datetime.now(timezone.utc).date()
         today_str = today.isoformat()
+        streak_restores = refresh_streak_restores(db, user_id, today=today)
         if last_streak_date == today_str:
             new_streak = current_streak
         elif last_streak_date:
@@ -72,6 +106,18 @@ def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #da
                 streak_added = True
                 db.execute("UPDATE users SET streak=streak+1, streak_last_date=:today WHERE id=:uid",
                            uid=user_id, today=today_str)
+            elif diff > 1 and today <= STREAK_GRACE_END:
+                streak_added = True
+                db.execute("UPDATE users SET streak=streak+1, streak_last_date=:today WHERE id=:uid",
+                           uid=user_id, today=today_str)
+            elif diff > 1 and streak_restores > 0:
+                db.execute(
+                    ("UPDATE users SET streak_last_date=:today, "
+                     "streak_restores=:restores WHERE id=:uid"),
+                    today=today_str,
+                    restores=streak_restores - 1,
+                    uid=user_id,
+                )
             elif diff > 1:
                 streak_broken = True
                 db.execute("UPDATE users SET streak=1, streak_last_date=:today WHERE id=:uid",
