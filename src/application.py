@@ -582,8 +582,8 @@ def register():
 
     # Create entry & check for duplicate
     try:
-        db.execute(("INSERT INTO users(username, password, email, join_date) "
-                    "VALUES(?, ?, ?, datetime('now'))"),
+        db.execute(("INSERT INTO users(username, password, email, join_date, verified) "
+                    "VALUES(?, ?, ?, datetime('now'), 1)"),
                    username, generate_password_hash(password), email)
     except ValueError:
         if db.execute("SELECT COUNT(*) AS cnt FROM users WHERE username=?", username)[0]["cnt"] > 0:
@@ -593,22 +593,9 @@ def register():
         return render_template("auth/register.html",
                                site_key=app.config['HCAPTCHA_SITE']), 400
 
-    if not app.config['TESTING']:
-        token = create_jwt({'email': email}, app.config['SECRET_KEY'])
-        text = render_template('email/confirm_account.html',
-                               username=username, token=token)
-        if not send_email('TopsOJ Account Confirmation',
-                          app.config['MAIL_DEFAULT_SENDER'], [email], text):
-            db.execute("DELETE FROM users WHERE email=? AND verified=0", email)
-            flash(('We were unable to send the confirmation email. '
-                   'Please contact support or try again later.'), 'danger')
-            return render_template("auth/register.html",
-                                   site_key=app.config['HCAPTCHA_SITE']), 503
-
-    flash(('An account creation confirmation email has been sent to the email address '
-           'you provided. Be sure to check your spam folder!'), 'success')
-    logger.info((f"User {username} ({email}) has initiated a registration request "
-                 f"on IP {request.remote_addr}"), extra={"section": "auth"})
+    flash('Your account has been created and verified.', 'success')
+    logger.info((f"User {username} ({email}) has been auto-verified on registration "
+                 f"from IP {request.remote_addr}"), extra={"section": "auth"})
     return render_template("auth/register.html", site_key=app.config['HCAPTCHA_SITE'])
 
 
