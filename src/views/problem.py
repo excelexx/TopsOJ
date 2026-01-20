@@ -116,14 +116,16 @@ def problem(problem_id):
     tags = []
 
     for tid in tag_ids:
-       tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
-       tags.append(tag_name)
+        tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
+        tags.append(tag_name)
+
+    sorted_tags = sorted(tags)
 
     can_next, can_prev, nxt, prev = get_nxt_prev(data, problem_id) #this function is defined in helpers.py
 
     if request.method == "GET":
         return render_template('problem/problem.html',
-                               data=data[0], username=session['username'] if session.get("user_id") else "" , tags=sorted(tags),
+                               data=data[0], username=session['username'] if session.get("user_id") else "", tags=sorted_tags,
                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account,
                                timed_mode=timed_mode, bookmarked=bookmarked,
                                plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
@@ -131,35 +133,35 @@ def problem(problem_id):
     
     if team_account:
         flash("You are using a team account, so you aren't allowed to submit to problems!", "danger")
-        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
 
     # Reached via POST
     ans = request.form.get("answer")
     
     if not session.get("user_id"):
         flash('You must be logged in to submit an answer', 'warning')
-        return render_template('problem/problem.html', data=data[0]), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags), 400
 
     if not ans:
         flash('Cannot submit an empty answer', 'danger')
-        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
 
     if not verify_flag(ans):
         flash('Invalid answer', 'danger')
-        return render_template('problem/problem.html', data=data[0], timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
 
     check, returned = record_problem_submission(data, session['user_id'], problem_id, ans)#this function is defined in helpers.py
 
     if not check:
         flash('The answer you submitted was incorrect', 'danger')
         return render_template('problem/problem.html', data=data[0],
-                               timed_mode=timed_mode, bookmarked=bookmarked,
+                               tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
                                private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
 
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
 
-    return render_template('problem/problem.html', data=data[0], username=session['username'],
+    return render_template('problem/problem.html', data=data[0], username=session['username'], tags=sorted_tags,
                            
                            can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
                            
