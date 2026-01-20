@@ -33,7 +33,10 @@ def ensure_streak_columns(db):
     global _STREAK_COLUMNS_READY
     if _STREAK_COLUMNS_READY:
         return
-    columns = {column["name"] for column in db.execute("PRAGMA table_info(users)")}
+    columns = {
+        column["name"]
+        for column in db.execute("SELECT name FROM pragma_table_info('users')")
+    }
     if "streak" not in columns:
         db.execute("ALTER TABLE users ADD COLUMN streak integer NOT NULL DEFAULT 0")
     if "streak_last_date" not in columns:
