@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block title %}Team Profiles{% endblock %}
+{% block active %}Admin{% endblock %}
+
+{% block main %}
+<h1>Team Profiles</h1>
+<div class="mb-3">
+    <a class="btn btn-outline-primary" href="/admin/team/member/new">Add team member</a>
+</div>
+
+{% for section in team_sections %}
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>{{ section.name }}</strong>
+        <span class="text-muted">{{ section.slug }}</span>
+    </div>
+    <div class="card-body">
+        {% if section.members %}
+        <ul class="list-group">
+            {% for member in section.members %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>{{ member.full_name }}</strong>
+                    {% if not member.active %}
+                    <span class="badge bg-secondary ms-2">Inactive</span>
+                    {% endif %}
+                </div>
+                <a class="btn btn-sm btn-outline-primary" href="/admin/team/member/{{ member.id }}">Edit</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted mb-0">No team members in this section yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
