@@ -42,16 +42,11 @@ def courses():
     public_courses = db.execute(
         "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
     )
-    all_courses = []
-    if is_admin:
-        all_courses = db.execute(
-            "SELECT * FROM courses ORDER BY date_created DESC"
-        )
+    can_manage_courses = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     return render_template(
         "course/courses.html",
-        public_courses=public_courses,
-        all_courses=all_courses,
-        is_admin=is_admin
+        courses=courses_data,
+        can_manage_courses=can_manage_courses
     )
 
 
