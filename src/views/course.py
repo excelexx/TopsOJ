@@ -28,6 +28,7 @@ def courses():
     courses_data = db.execute(
         "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
     )
+    courses_data = courses_data or []
     return render_template("course/courses.html", courses=courses_data)
 
 
