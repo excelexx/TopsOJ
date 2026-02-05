@@ -581,23 +581,40 @@ def upsert_by_slug(
     row: Dict[str, object],
 ) -> bool:
     columns = table_columns(conn, table)
-    if "slug" not in columns:
+    identity_columns: List[str]
+    identity_values: List[object]
+    if "slug" in columns:
+        identity_columns = ["slug"]
+        identity_values = [slug_value]
+    elif "display_name" in columns:
+        identity_columns = ["display_name"]
+        identity_values = [row.get("display_name") or row.get("name")]
+        if "section" in columns and row.get("section") is not None:
+            identity_columns.append("section")
+            identity_values.append(row.get("section"))
+    elif "name" in columns:
+        identity_columns = ["name"]
+        identity_values = [row.get("name")]
+    else:
+        return False
+    if any(value is None for value in identity_values):
         return False
     payload = {key: row[key] for key in columns if key in row}
     if not payload:
         return False
+    where_clause = " AND ".join(f"{col} = ?" for col in identity_columns)
     exists = conn.execute(
-        f"SELECT 1 FROM {table} WHERE slug = ?",
-        (slug_value,),
+        f"SELECT 1 FROM {table} WHERE {where_clause}",
+        tuple(identity_values),
     ).fetchone()
     if exists:
-        update_columns = [col for col in payload.keys() if col != "slug"]
+        update_columns = [col for col in payload.keys() if col not in set(identity_columns)]
         if update_columns:
             assignments = ", ".join(f"{col} = ?" for col in update_columns)
             values = [payload[col] for col in update_columns]
             conn.execute(
-                f"UPDATE {table} SET {assignments} WHERE slug = ?",
-                (*values, slug_value),
+                f"UPDATE {table} SET {assignments} WHERE {where_clause}",
+                (*values, *identity_values),
             )
     else:
         columns_clause = ", ".join(payload.keys())
@@ -607,6 +624,81 @@ def upsert_by_slug(
             tuple(payload.values()),
         )
     return True
+
+
+def ensure_team_member_tables(conn: sqlite3.Connection) -> bool:
+    did_work = False
+    if not table_exists(conn, "team_members"):
+        conn.execute(
+            ("CREATE TABLE team_members ("
+             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+             "display_name varchar(128) NOT NULL, "
+             "birth_year integer, "
+             "school varchar(256), "
+             "country varchar(128), "
+             "topsoj_username varchar(64), "
+             "discord_handle varchar(64), "
+             "linkedin_url text, "
+             "section varchar(64) NOT NULL, "
+             "display_order integer NOT NULL DEFAULT(0), "
+             "owner_user_id integer, "
+             "additional_info text, "
+             "FOREIGN KEY (owner_user_id) REFERENCES users(id))")
+        )
+        did_work = True
+
+    if not table_exists(conn, "team_member_roles"):
+        conn.execute(
+            ("CREATE TABLE team_member_roles ("
+             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+             "member_id integer NOT NULL, "
+             "role_name varchar(128) NOT NULL, "
+             "position integer NOT NULL DEFAULT(0), "
+             "FOREIGN KEY (member_id) REFERENCES team_members(id))")
+        )
+        did_work = True
+
+    if not table_exists(conn, "team_member_flex_items"):
+        conn.execute(
+            ("CREATE TABLE team_member_flex_items ("
+             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+             "member_id integer NOT NULL, "
+             "item_text text NOT NULL, "
+             "item_url text, "
+             "position integer NOT NULL DEFAULT(0), "
+             "FOREIGN KEY (member_id) REFERENCES team_members(id))")
+        )
+        did_work = True
+
+    if not table_exists(conn, "team_member_links"):
+        conn.execute(
+            ("CREATE TABLE team_member_links ("
+             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+             "member_id integer NOT NULL, "
+             "link_label varchar(128) NOT NULL, "
+             "url text NOT NULL, "
+             "position integer NOT NULL DEFAULT(0), "
+             "FOREIGN KEY (member_id) REFERENCES team_members(id))")
+        )
+        did_work = True
+
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_team_members_section_order "
+        "ON team_members(section, display_order)"
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_team_member_roles_member "
+        "ON team_member_roles(member_id)"
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_team_member_flex_items_member "
+        "ON team_member_flex_items(member_id)"
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_team_member_links_member "
+        "ON team_member_links(member_id)"
+    )
+    return did_work
 
 
 def upsert_by_member(
@@ -685,10 +777,39 @@ def resolve_section_ids(conn: sqlite3.Connection) -> Dict[str, Optional[int]]:
     return {}
 
 
+def resolve_member_id(
+    conn: sqlite3.Connection,
+    columns: set,
+    slug: str,
+    name: str,
+    section: str,
+) -> Optional[int]:
+    if "id" not in columns:
+        return None
+    if "slug" in columns:
+        query = "SELECT id FROM team_members WHERE slug = ?"
+        params = (slug,)
+    elif "display_name" in columns and "section" in columns:
+        query = "SELECT id FROM team_members WHERE display_name = ? AND section = ?"
+        params = (name, section)
+    elif "display_name" in columns:
+        query = "SELECT id FROM team_members WHERE display_name = ?"
+        params = (name,)
+    elif "name" in columns and "section" in columns:
+        query = "SELECT id FROM team_members WHERE name = ? AND section = ?"
+        params = (name, section)
+    elif "name" in columns:
+        query = "SELECT id FROM team_members WHERE name = ?"
+        params = (name,)
+    else:
+        return None
+    row = conn.execute(query, params).fetchone()
+    return row["id"] if row else None
+
+
 def seed_team_tables(conn: sqlite3.Connection) -> Tuple[int, int, int, int]:
     if not (
-        table_exists(conn, "team_sections")
-        and table_exists(conn, "team_members")
+        table_exists(conn, "team_members")
         and table_exists(conn, "team_member_roles")
         and table_exists(conn, "team_member_flex_items")
     ):
@@ -699,29 +820,36 @@ def seed_team_tables(conn: sqlite3.Connection) -> Tuple[int, int, int, int]:
     roles_seeded = 0
     flex_seeded = 0
 
-    for index, section in enumerate(TEAM_SECTIONS):
-        row = {
-            "slug": section["slug"],
-            "name": section["name"],
-            "title": section["name"],
-            "label": section["name"],
-            "sort_order": index,
-            "display_order": index,
-            "position": index,
-        }
-        if upsert_by_slug(conn, "team_sections", section["slug"], row):
-            sections_seeded += 1
+    if table_exists(conn, "team_sections"):
+        for index, section in enumerate(TEAM_SECTIONS):
+            row = {
+                "slug": section["slug"],
+                "name": section["name"],
+                "title": section["name"],
+                "label": section["name"],
+                "sort_order": index,
+                "display_order": index,
+                "position": index,
+            }
+            if upsert_by_slug(conn, "team_sections", section["slug"], row):
+                sections_seeded += 1
 
     section_id_lookup = resolve_section_ids(conn)
-    member_slug_lookup: Dict[str, Optional[int]] = {}
     members_columns = set(table_columns(conn, "team_members"))
     member_id_column = "id" in members_columns
+    roles_columns = set(table_columns(conn, "team_member_roles"))
+    flex_columns = set(table_columns(conn, "team_member_flex_items"))
+    roles_require_id = "member_id" in roles_columns and "member_slug" not in roles_columns
+    flex_require_id = "member_id" in flex_columns and "member_slug" not in flex_columns
 
     for index, member in enumerate(TEAM_MEMBERS):
         slug = slugify(f"{member['section']}-{member['name']}")
+        member_name = member["name"]
         row = {
             "slug": slug,
-            "name": member["name"],
+            "name": member_name,
+            "display_name": member_name,
+            "full_name": member_name,
             "section": member["section"],
             "section_slug": member["section"],
             "section_id": section_id_lookup.get(member["section"]),
@@ -729,9 +857,12 @@ def seed_team_tables(conn: sqlite3.Connection) -> Tuple[int, int, int, int]:
             "school": member.get("school"),
             "country": member.get("country"),
             "tops_username": member.get("tops_username"),
+            "topsoj_username": member.get("tops_username"),
             "discord_username": member.get("discord_username"),
+            "discord_handle": member.get("discord_username"),
             "linkedin_url": member.get("linkedin_url"),
             "additional_info": member.get("additional_info"),
+            "bio": member.get("additional_info"),
             "sort_order": index,
             "display_order": index,
             "position": index,
@@ -739,47 +870,56 @@ def seed_team_tables(conn: sqlite3.Connection) -> Tuple[int, int, int, int]:
         if upsert_by_slug(conn, "team_members", slug, row):
             members_seeded += 1
 
+        member_id = None
         if member_id_column:
-            row = conn.execute(
-                "SELECT id FROM team_members WHERE slug = ?",
-                (slug,),
-            ).fetchone()
-            member_slug_lookup[slug] = row["id"] if row else None
+            member_id = resolve_member_id(
+                conn,
+                members_columns,
+                slug,
+                member_name,
+                member["section"],
+            )
 
         member_identifier: object = slug
-        if member_id_column and member_slug_lookup.get(slug) is not None:
-            member_identifier = member_slug_lookup[slug]
+        if member_id is not None:
+            member_identifier = member_id
+        can_seed_roles = not roles_require_id or member_id is not None
+        can_seed_flex = not flex_require_id or member_id is not None
 
-        for role_index, role in enumerate(member["roles"]):
-            role_row = {
-                "member_slug": slug,
-                "member_id": member_slug_lookup.get(slug),
-                "role": role,
-                "name": role,
-                "sort_order": role_index,
-                "display_order": role_index,
-                "position": role_index,
-            }
-            if upsert_by_member(conn, "team_member_roles", member_identifier, role_row):
-                roles_seeded += 1
+        if can_seed_roles:
+            for role_index, role in enumerate(member["roles"]):
+                role_row = {
+                    "member_slug": slug,
+                    "member_id": member_id,
+                    "role": role,
+                    "name": role,
+                    "role_name": role,
+                    "sort_order": role_index,
+                    "display_order": role_index,
+                    "position": role_index,
+                }
+                if upsert_by_member(conn, "team_member_roles", member_identifier, role_row):
+                    roles_seeded += 1
 
-        for flex_index, item in enumerate(member["flex_items"]):
-            flex_row = {
-                "member_slug": slug,
-                "member_id": member_slug_lookup.get(slug),
-                "item": item,
-                "content": item,
-                "sort_order": flex_index,
-                "display_order": flex_index,
-                "position": flex_index,
-            }
-            if upsert_by_member(
-                conn,
-                "team_member_flex_items",
-                member_identifier,
-                flex_row,
-            ):
-                flex_seeded += 1
+        if can_seed_flex:
+            for flex_index, item in enumerate(member["flex_items"]):
+                flex_row = {
+                    "member_slug": slug,
+                    "member_id": member_id,
+                    "item": item,
+                    "content": item,
+                    "item_text": item,
+                    "sort_order": flex_index,
+                    "display_order": flex_index,
+                    "position": flex_index,
+                }
+                if upsert_by_member(
+                    conn,
+                    "team_member_flex_items",
+                    member_identifier,
+                    flex_row,
+                ):
+                    flex_seeded += 1
 
     return sections_seeded, members_seeded, roles_seeded, flex_seeded
 
@@ -822,14 +962,18 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             return
 
     with connect(args.database) as conn:
+        created_tables = ensure_team_member_tables(conn)
         sections, members, roles, flex = seed_team_tables(conn)
-        if any((sections, members, roles, flex)):
+        if created_tables or any((sections, members, roles, flex)):
             conn.commit()
-            print("Seeded team tables:")
-            print(f"  sections: {sections}")
-            print(f"  members: {members}")
-            print(f"  roles: {roles}")
-            print(f"  flex items: {flex}")
+            if any((sections, members, roles, flex)):
+                print("Seeded team tables:")
+                print(f"  sections: {sections}")
+                print(f"  members: {members}")
+                print(f"  roles: {roles}")
+                print(f"  flex items: {flex}")
+            elif created_tables:
+                print("Created team member tables.")
         else:
             print("Team tables already seeded or missing.")
 
