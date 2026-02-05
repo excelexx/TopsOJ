@@ -8,7 +8,7 @@ import re
 import requests
 import urllib.parse
 from typing import Optional
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, date
 from functools import wraps
 
 from flask import redirect, request, session, flash, make_response
@@ -24,12 +24,61 @@ USER_PERM = {
     "SITE_TESTER": 4
 }
 
+_STREAK_COLUMNS_READY = False
+STREAK_RESTORES_PER_MONTH = 2
+STREAK_GRACE_END = date(2026, 1, 27)
+
+
+def ensure_streak_columns(db):
+    global _STREAK_COLUMNS_READY
+    if _STREAK_COLUMNS_READY:
+        return
+    columns = {
+        column["name"]
+        for column in db.execute("SELECT name FROM pragma_table_info('users')")
+    }
+    if "streak" not in columns:
+        db.execute("ALTER TABLE users ADD COLUMN streak integer NOT NULL DEFAULT 0")
+    if "streak_last_date" not in columns:
+        db.execute("ALTER TABLE users ADD COLUMN streak_last_date text")
+    if "streak_restores" not in columns:
+        db.execute(
+            "ALTER TABLE users ADD COLUMN streak_restores integer NOT NULL DEFAULT 2"
+        )
+    if "streak_restore_month" not in columns:
+        db.execute("ALTER TABLE users ADD COLUMN streak_restore_month text")
+    _STREAK_COLUMNS_READY = True
+
+
+def refresh_streak_restores(db, user_id, today=None):
+    ensure_streak_columns(db)
+    if today is None:
+        today = datetime.now(timezone.utc).date()
+    month_key = today.strftime("%Y-%m")
+    streak_data = db.execute(
+        "SELECT streak_restores, streak_restore_month FROM users WHERE id=:uid",
+        uid=user_id,
+    )[0]
+    current_restores = streak_data.get("streak_restores")
+    stored_month = streak_data.get("streak_restore_month")
+    if current_restores is None:
+        current_restores = STREAK_RESTORES_PER_MONTH
+    if stored_month != month_key:
+        db.execute(
+            ("UPDATE users SET streak_restores=:count, streak_restore_month=:month "
+             "WHERE id=:uid"),
+            count=STREAK_RESTORES_PER_MONTH,
+            month=month_key,
+            uid=user_id,
+        )
+        return STREAK_RESTORES_PER_MONTH
+    return current_restores
+
 
 def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
     from application import db
-    from math import floor, log
+    ensure_streak_columns(db)
     check = data[0]["flag"] == ans
-    most_recent_sub_date = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1 AND contest_id IS NULL ORDER BY date DESC LIMIT 1", uid=user_id)
     db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile) "
                 "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile)"),
                user_id=user_id, problem_id=problem_id, check=check, flag=ans, mobile=mobile)
@@ -42,28 +91,51 @@ def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #da
         "SELECT * FROM problem_solved WHERE user_id=:uid AND problem_id=:pid",
         uid=user_id, pid=problem_id)
     streak_broken, streak_added, first_streak = False, False, False
-    streak_bonus, new_streak = 0, 0
+    new_streak = 0
     if len(check) == 0:
         # Get difference in days between the most recent submission and the current submission
-        current_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=user_id)[0]['streak']
-        previous_AC_submissions = db.execute("SELECT date FROM submissions WHERE user_id=:uid AND correct=1", uid=user_id)
-        if len(most_recent_sub_date) > 0:
-            most_recent_sub_date = most_recent_sub_date[0]['date']
-            diff = (datetime.now(timezone.utc).date()-datetime.strptime(most_recent_sub_date, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).date()).days
-            # write_file("test2.txt", f"{previous_AC_submissions}\n{most_recent_sub_date}\n{diff}\n{datetime.now(timezone.utc)}\n{datetime.strptime(most_recent_sub_date, '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)}")
-            if diff == 1 or current_streak == 0:
+        streak_data = db.execute("SELECT streak, streak_last_date FROM users WHERE id=:uid", uid=user_id)[0]
+        current_streak = streak_data["streak"]
+        last_streak_date = streak_data.get("streak_last_date")
+        today = datetime.now(timezone.utc).date()
+        today_str = today.isoformat()
+        streak_restores = refresh_streak_restores(db, user_id, today=today)
+        if last_streak_date == today_str:
+            new_streak = current_streak
+        elif last_streak_date:
+            last_date = datetime.strptime(last_streak_date, "%Y-%m-%d").date()
+            diff = (today - last_date).days
+            if diff == 1:
                 streak_added = True
-                db.execute("UPDATE users SET streak=streak+1 WHERE id=:uid", uid=user_id)
+                db.execute("UPDATE users SET streak=streak+1, streak_last_date=:today WHERE id=:uid",
+                           uid=user_id, today=today_str)
+            elif diff > 1 and today <= STREAK_GRACE_END:
+                streak_added = True
+                db.execute("UPDATE users SET streak=streak+1, streak_last_date=:today WHERE id=:uid",
+                           uid=user_id, today=today_str)
+            elif diff > 1 and streak_restores > 0:
+                db.execute(
+                    ("UPDATE users SET streak_last_date=:today, "
+                     "streak_restores=:restores WHERE id=:uid"),
+                    today=today_str,
+                    restores=streak_restores - 1,
+                    uid=user_id,
+                )
             elif diff > 1:
                 streak_broken = True
-                db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=user_id)
-        elif len(previous_AC_submissions) == 1:
-            db.execute("UPDATE users SET streak=1 WHERE id=:uid", uid=user_id)
-            first_streak = True
-        new_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=user_id)[0]['streak']
-
-        # bonus is logarithm function
-        streak_bonus = floor(log(max(1, new_streak)))
+                db.execute("UPDATE users SET streak=1, streak_last_date=:today WHERE id=:uid",
+                           uid=user_id, today=today_str)
+            new_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=user_id)[0]['streak']
+        else:
+            if current_streak == 0:
+                db.execute("UPDATE users SET streak=1, streak_last_date=:today WHERE id=:uid",
+                           uid=user_id, today=today_str)
+                first_streak = True
+                new_streak = 1
+            else:
+                db.execute("UPDATE users SET streak_last_date=:today WHERE id=:uid",
+                           uid=user_id, today=today_str)
+                new_streak = current_streak
 
         db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
                    uid=user_id, pid=problem_id)
@@ -71,10 +143,10 @@ def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #da
         # Update total points and problems solved
         db.execute(("UPDATE users SET total_points=total_points+:pv, "
                     "problems_solved=problems_solved+1 WHERE id=:uid"),
-                   pv=int(data[0]["point_value"])+streak_bonus, uid=user_id)
+                   pv=int(data[0]["point_value"]), uid=user_id)
 
     return True, {'streak_broken':streak_broken, 'streak_added':streak_added,
-                           'first_streak':first_streak, 'new_streak':new_streak, 'streak_bonus':streak_bonus} #correct answer
+                           'first_streak':first_streak, 'new_streak':new_streak} #correct answer
 
 def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
     from application import db
@@ -317,8 +389,14 @@ def generate_password():
 
 def send_email(subject, sender, recipients, text, bcc=None):
     from application import mail
+    logger = logging.getLogger("CTFOJ")
     message = Message(subject, sender=sender, recipients=recipients, html=text, bcc=bcc)
-    mail.send(message)
+    try:
+        mail.send(message)
+    except Exception:
+        logger.exception("Email send failed")
+        return False
+    return True
 
 
 def read_file(filename):
@@ -535,7 +613,16 @@ def register_chk(username, password, confirmation, email):
         flash('Passwords do not match', 'danger')
         return 400
 
-    if "+" in email:
+    email_value = (email or "").strip()
+    if not email_value:
+        flash('Email is required', 'danger')
+        return 400
+
+    if "@" not in email_value or "." not in email_value.split("@")[-1]:
+        flash('Invalid email address', 'danger')
+        return 400
+
+    if "+" in email_value:
         flash('Plus character not allowed in email', 'danger')
         return 400
 

@@ -1,0 +1,1785 @@
+{
+  "schema_version": 1,
+  "courses": [
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "algebra-foundations",
+        "name": "Algebra Foundations",
+        "summary_md": "Build fluency with equations, functions, and algebraic reasoning.",
+        "summary_html": "<p>Build fluency with equations, functions, and algebraic reasoning.</p>",
+        "description_md": "A foundational algebra course covering expressions, equations, functions, and graphing.",
+        "description_html": "<p>A foundational algebra course covering expressions, equations, functions, and graphing.</p>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "expressions-equations",
+          "title": "Expressions & Equations",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Algebraic expressions",
+              "order": 1,
+              "summary_md": "**Algebraic expressions** builds key skills with guided examples and practice.",
+              "content_md": "# Algebraic expressions\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Algebraic expressions notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Algebraic expressions walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Algebraic expressions Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-01-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-02",
+              "title": "Linear equations",
+              "order": 2,
+              "summary_md": "**Linear equations** builds key skills with guided examples and practice.",
+              "content_md": "# Linear equations\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Linear equations notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Linear equations walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Linear equations Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-02-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-03",
+              "title": "Systems of equations",
+              "order": 3,
+              "summary_md": "**Systems of equations** builds key skills with guided examples and practice.",
+              "content_md": "# Systems of equations\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Systems of equations notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Systems of equations walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "Systems of equations Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-03-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-04",
+              "title": "Inequalities",
+              "order": 4,
+              "summary_md": "**Inequalities** builds key skills with guided examples and practice.",
+              "content_md": "# Inequalities\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Inequalities notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Inequalities walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Inequalities Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-04-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "functions-graphs",
+          "title": "Functions & Graphs",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-05",
+              "title": "Function notation",
+              "order": 1,
+              "summary_md": "**Function notation** builds key skills with guided examples and practice.",
+              "content_md": "# Function notation\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Function notation notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Function notation walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-05-ps",
+                  "title": "Function notation Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-05-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-05-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-06",
+              "title": "Graphing lines",
+              "order": 2,
+              "summary_md": "**Graphing lines** builds key skills with guided examples and practice.",
+              "content_md": "# Graphing lines\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Graphing lines notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Graphing lines walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-06-ps",
+                  "title": "Graphing lines Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-06-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-06-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-07",
+              "title": "Quadratic basics",
+              "order": 3,
+              "summary_md": "**Quadratic basics** builds key skills with guided examples and practice.",
+              "content_md": "# Quadratic basics\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Quadratic basics notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Quadratic basics walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-07-ps",
+                  "title": "Quadratic basics Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-07-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-07-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-08",
+              "title": "Exponents and radicals",
+              "order": 4,
+              "summary_md": "**Exponents and radicals** builds key skills with guided examples and practice.",
+              "content_md": "# Exponents and radicals\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Exponents and radicals notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Exponents and radicals walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-08-ps",
+                  "title": "Exponents and radicals Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-08-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-08-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "geometry-basics",
+        "name": "Geometry Basics",
+        "summary_md": "Understand shapes, proofs, and geometric measurement.",
+        "summary_html": "<p>Understand shapes, proofs, and geometric measurement.</p>",
+        "description_md": "Core geometry topics including congruence, similarity, and coordinate geometry.",
+        "description_html": "<p>Core geometry topics including congruence, similarity, and coordinate geometry.</p>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "core-geometry",
+          "title": "Core Geometry",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Angles and triangles",
+              "order": 1,
+              "summary_md": "**Angles and triangles** builds key skills with guided examples and practice.",
+              "content_md": "# Angles and triangles\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Angles and triangles notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Angles and triangles walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Angles and triangles Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-01-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-02",
+              "title": "Congruence criteria",
+              "order": 2,
+              "summary_md": "**Congruence criteria** builds key skills with guided examples and practice.",
+              "content_md": "# Congruence criteria\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Congruence criteria notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Congruence criteria walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Congruence criteria Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-02-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-03",
+              "title": "Similarity and scale",
+              "order": 3,
+              "summary_md": "**Similarity and scale** builds key skills with guided examples and practice.",
+              "content_md": "# Similarity and scale\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Similarity and scale notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Similarity and scale walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "Similarity and scale Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-03-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-04",
+              "title": "Polygon properties",
+              "order": 4,
+              "summary_md": "**Polygon properties** builds key skills with guided examples and practice.",
+              "content_md": "# Polygon properties\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Polygon properties notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Polygon properties walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Polygon properties Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-04-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coordinate-geometry",
+          "title": "Coordinate Geometry",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-05",
+              "title": "Distance and midpoint",
+              "order": 1,
+              "summary_md": "**Distance and midpoint** builds key skills with guided examples and practice.",
+              "content_md": "# Distance and midpoint\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Distance and midpoint notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Distance and midpoint walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-05-ps",
+                  "title": "Distance and midpoint Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-05-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-05-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-06",
+              "title": "Slope and lines",
+              "order": 2,
+              "summary_md": "**Slope and lines** builds key skills with guided examples and practice.",
+              "content_md": "# Slope and lines\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Slope and lines notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Slope and lines walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-06-ps",
+                  "title": "Slope and lines Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-06-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-06-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-07",
+              "title": "Circles in the plane",
+              "order": 3,
+              "summary_md": "**Circles in the plane** builds key skills with guided examples and practice.",
+              "content_md": "# Circles in the plane\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Circles in the plane notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Circles in the plane walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-07-ps",
+                  "title": "Circles in the plane Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-07-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-07-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-08",
+              "title": "Area and perimeter",
+              "order": 4,
+              "summary_md": "**Area and perimeter** builds key skills with guided examples and practice.",
+              "content_md": "# Area and perimeter\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Area and perimeter notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Area and perimeter walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-08-ps",
+                  "title": "Area and perimeter Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-08-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-08-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "combinatorics-essentials",
+        "name": "Combinatorics Essentials",
+        "summary_md": "Count systematically with permutations, combinations, and recursion.",
+        "summary_html": "<p>Count systematically with permutations, combinations, and recursion.</p>",
+        "description_md": "An introduction to counting strategies, recursion, and discrete structures.",
+        "description_html": "<p>An introduction to counting strategies, recursion, and discrete structures.</p>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "counting-tools",
+          "title": "Counting Tools",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Rule of product",
+              "order": 1,
+              "summary_md": "**Rule of product** builds key skills with guided examples and practice.",
+              "content_md": "# Rule of product\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Rule of product notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Rule of product walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Rule of product Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-01-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-02",
+              "title": "Permutations",
+              "order": 2,
+              "summary_md": "**Permutations** builds key skills with guided examples and practice.",
+              "content_md": "# Permutations\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Permutations notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Permutations walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Permutations Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-02-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-03",
+              "title": "Combinations",
+              "order": 3,
+              "summary_md": "**Combinations** builds key skills with guided examples and practice.",
+              "content_md": "# Combinations\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Combinations notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Combinations walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "Combinations Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-03-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-04",
+              "title": "Binomial coefficients",
+              "order": 4,
+              "summary_md": "**Binomial coefficients** builds key skills with guided examples and practice.",
+              "content_md": "# Binomial coefficients\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Binomial coefficients notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Binomial coefficients walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Binomial coefficients Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-04-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "advanced-counting",
+          "title": "Advanced Counting",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-05",
+              "title": "Inclusion-exclusion",
+              "order": 1,
+              "summary_md": "**Inclusion-exclusion** builds key skills with guided examples and practice.",
+              "content_md": "# Inclusion-exclusion\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Inclusion-exclusion notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Inclusion-exclusion walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-05-ps",
+                  "title": "Inclusion-exclusion Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-05-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-05-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-06",
+              "title": "Recurrence relations",
+              "order": 2,
+              "summary_md": "**Recurrence relations** builds key skills with guided examples and practice.",
+              "content_md": "# Recurrence relations\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Recurrence relations notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Recurrence relations walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-06-ps",
+                  "title": "Recurrence relations Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-06-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-06-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-07",
+              "title": "Pigeonhole principle",
+              "order": 3,
+              "summary_md": "**Pigeonhole principle** builds key skills with guided examples and practice.",
+              "content_md": "# Pigeonhole principle\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Pigeonhole principle notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Pigeonhole principle walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-07-ps",
+                  "title": "Pigeonhole principle Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-07-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-07-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-08",
+              "title": "Generating functions",
+              "order": 4,
+              "summary_md": "**Generating functions** builds key skills with guided examples and practice.",
+              "content_md": "# Generating functions\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Generating functions notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Generating functions walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-08-ps",
+                  "title": "Generating functions Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-08-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-08-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "number-theory-core",
+        "name": "Number Theory Core",
+        "summary_md": "Explore primes, divisibility, and modular arithmetic.",
+        "summary_html": "<p>Explore primes, divisibility, and modular arithmetic.</p>",
+        "description_md": "Classic number theory topics for olympiad-style problem solving.",
+        "description_html": "<p>Classic number theory topics for olympiad-style problem solving.</p>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "divisibility",
+          "title": "Divisibility",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Prime factorization",
+              "order": 1,
+              "summary_md": "**Prime factorization** builds key skills with guided examples and practice.",
+              "content_md": "# Prime factorization\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Prime factorization notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Prime factorization walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Prime factorization Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-01-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-02",
+              "title": "GCD and LCM",
+              "order": 2,
+              "summary_md": "**GCD and LCM** builds key skills with guided examples and practice.",
+              "content_md": "# GCD and LCM\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "GCD and LCM notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "GCD and LCM walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "GCD and LCM Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-02-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-03",
+              "title": "Euclidean algorithm",
+              "order": 3,
+              "summary_md": "**Euclidean algorithm** builds key skills with guided examples and practice.",
+              "content_md": "# Euclidean algorithm\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Euclidean algorithm notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Euclidean algorithm walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "Euclidean algorithm Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-03-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-04",
+              "title": "Diophantine equations",
+              "order": 4,
+              "summary_md": "**Diophantine equations** builds key skills with guided examples and practice.",
+              "content_md": "# Diophantine equations\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Diophantine equations notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Diophantine equations walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Diophantine equations Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-04-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modular-arithmetic",
+          "title": "Modular Arithmetic",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-05",
+              "title": "Congruences",
+              "order": 1,
+              "summary_md": "**Congruences** builds key skills with guided examples and practice.",
+              "content_md": "# Congruences\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Congruences notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Congruences walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-05-ps",
+                  "title": "Congruences Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-05-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-05-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-06",
+              "title": "Modular inverses",
+              "order": 2,
+              "summary_md": "**Modular inverses** builds key skills with guided examples and practice.",
+              "content_md": "# Modular inverses\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Modular inverses notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Modular inverses walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-06-ps",
+                  "title": "Modular inverses Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-06-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-06-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-07",
+              "title": "Fermat and Euler",
+              "order": 3,
+              "summary_md": "**Fermat and Euler** builds key skills with guided examples and practice.",
+              "content_md": "# Fermat and Euler\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Fermat and Euler notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Fermat and Euler walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-07-ps",
+                  "title": "Fermat and Euler Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-07-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-07-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-08",
+              "title": "Chinese remainder theorem",
+              "order": 4,
+              "summary_md": "**Chinese remainder theorem** builds key skills with guided examples and practice.",
+              "content_md": "# Chinese remainder theorem\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Chinese remainder theorem notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Chinese remainder theorem walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-08-ps",
+                  "title": "Chinese remainder theorem Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-08-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-08-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "precalculus-pathway",
+        "name": "Precalculus Pathway",
+        "summary_md": "Prepare for calculus with functions, trigonometry, and sequences.",
+        "summary_html": "<p>Prepare for calculus with functions, trigonometry, and sequences.</p>",
+        "description_md": "Precalculus topics emphasizing modeling, trigonometry, and sequences.",
+        "description_html": "<p>Precalculus topics emphasizing modeling, trigonometry, and sequences.</p>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "function-modeling",
+          "title": "Function Modeling",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Polynomial functions",
+              "order": 1,
+              "summary_md": "**Polynomial functions** builds key skills with guided examples and practice.",
+              "content_md": "# Polynomial functions\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Polynomial functions notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Polynomial functions walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Polynomial functions Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-01-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-02",
+              "title": "Rational functions",
+              "order": 2,
+              "summary_md": "**Rational functions** builds key skills with guided examples and practice.",
+              "content_md": "# Rational functions\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Rational functions notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Rational functions walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Rational functions Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-02-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-03",
+              "title": "Exponential models",
+              "order": 3,
+              "summary_md": "**Exponential models** builds key skills with guided examples and practice.",
+              "content_md": "# Exponential models\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Exponential models notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Exponential models walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "Exponential models Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-03-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-04",
+              "title": "Logarithmic models",
+              "order": 4,
+              "summary_md": "**Logarithmic models** builds key skills with guided examples and practice.",
+              "content_md": "# Logarithmic models\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Logarithmic models notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Logarithmic models walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Logarithmic models Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-04-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trig-sequences",
+          "title": "Trigonometry & Sequences",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-05",
+              "title": "Unit circle",
+              "order": 1,
+              "summary_md": "**Unit circle** builds key skills with guided examples and practice.",
+              "content_md": "# Unit circle\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Unit circle notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Unit circle walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-05-ps",
+                  "title": "Unit circle Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-05-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-05-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-06",
+              "title": "Trigonometric identities",
+              "order": 2,
+              "summary_md": "**Trigonometric identities** builds key skills with guided examples and practice.",
+              "content_md": "# Trigonometric identities\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Trigonometric identities notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Trigonometric identities walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-06-ps",
+                  "title": "Trigonometric identities Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-06-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-06-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-07",
+              "title": "Arithmetic sequences",
+              "order": 3,
+              "summary_md": "**Arithmetic sequences** builds key skills with guided examples and practice.",
+              "content_md": "# Arithmetic sequences\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Arithmetic sequences notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Arithmetic sequences walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-07-ps",
+                  "title": "Arithmetic sequences Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-07-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-07-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-08",
+              "title": "Geometric sequences",
+              "order": 4,
+              "summary_md": "**Geometric sequences** builds key skills with guided examples and practice.",
+              "content_md": "# Geometric sequences\n## Key Ideas\n- Define the core concept and notation.\n- Walk through a worked example.\n- Highlight common pitfalls.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "Geometric sequences notes",
+                  "type": "article",
+                  "url": "https://example.com/notes"
+                },
+                {
+                  "title": "Geometric sequences walkthrough",
+                  "type": "video",
+                  "url": "https://example.com/video"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-08-ps",
+                  "title": "Geometric sequences Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-08-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-08-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

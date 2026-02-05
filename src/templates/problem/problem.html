@@ -229,7 +229,7 @@
         let title, message;
         {% if streak_added %}
             title = "Streak Increased!";
-            message = `You have increased your streak! It is now at {{ new_streak }}. {% if streak_bonus > 0 %}Additionally, you got a streak bonus of {{ streak_bonus }} points{% else %}Keep submitting to get a streak bonus{% endif %}!`;
+            message = "You have increased your streak! It is now at {{ new_streak }}. Keep solving each day to maintain the momentum.";
         {% elif streak_broken %}
             title = "Streak Broken!";
             message = "You have broken your streak! Your streak has been reset to 1.";
@@ -242,7 +242,7 @@
             <h1 class="display-4 fw-bold">${title}</h1>
             <p class="lead">${message}</p>
             <hr class="my-4">
-            <span>Streaks are a measure of your consistency in solving problems. Once you reach a certain streak, you will get bonus points for problems (bonus points are not counted in the weekly leaderboard). Keep it up!</span><br><br>
+            <span>Streaks are a measure of your consistency in solving problems. Keep the habit going day by day.</span><br><br>
             <p class="lead">
             <a class="btn btn-outline-secondary close" href="#" role="button">Close &times;</a>
             </p>

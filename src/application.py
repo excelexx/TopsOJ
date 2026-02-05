@@ -1,6 +1,7 @@
 import logging
 import traceback
 import os
+import json
 import requests
 import shutil
 import sys
@@ -37,6 +38,12 @@ from datetime import datetime, timedelta
 from database_structure_indicator import *
 import problem_recommend
 import threading
+from curriculum import (
+    CurriculumValidationError,
+    load_curriculum_payload,
+    persist_course_package,
+    validate_course_package,
+)
 
 #from fuzzywuzzy import fuzz
 
@@ -166,7 +173,7 @@ csrf.init_app(app)
 # Load API
 from views.api import api as view_api  # noqa
 from views.contest import api as view_contest  # noqa
-from views.course import api as view_course # noqa
+from views.course import api as view_course, ensure_course_tables  # noqa
 from views.problem import api as view_problem  # noqa
 from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa
@@ -508,8 +515,12 @@ def login():
                                username=request.form.get('username'), token=token)
 
         if not app.config['TESTING']:
-            send_email('TopsOJ Login Confirmation',
-                       app.config['MAIL_DEFAULT_SENDER'], [email], text)
+            if not send_email('TopsOJ Login Confirmation',
+                              app.config['MAIL_DEFAULT_SENDER'], [email], text):
+                flash(('We were unable to send the login confirmation email. '
+                       'Please contact support or try again later.'), 'danger')
+                return render_template("auth/login.html",
+                                       site_key=app.config['HCAPTCHA_SITE']), 503
 
         flash(('A login confirmation email has been sent to the email address you '
                'provided. Be sure to check your spam folder!'), 'success')
@@ -561,7 +572,7 @@ def register():
     if code:
         return render_template("auth/register.html",
                                site_key=app.config['HCAPTCHA_SITE']), code
-    email = email.lower()
+    email = email.strip().lower()
 
     if password == '12345678':
         flash("Please choose a password better than that.", "danger")
@@ -578,8 +589,8 @@ def register():
 
     # Create entry & check for duplicate
     try:
-        db.execute(("INSERT INTO users(username, password, email, join_date) "
-                    "VALUES(?, ?, ?, datetime('now'))"),
+        db.execute(("INSERT INTO users(username, password, email, join_date, verified) "
+                    "VALUES(?, ?, ?, datetime('now'), 1)"),
                    username, generate_password_hash(password), email)
     except ValueError:
         if db.execute("SELECT COUNT(*) AS cnt FROM users WHERE username=?", username)[0]["cnt"] > 0:
@@ -589,17 +600,9 @@ def register():
         return render_template("auth/register.html",
                                site_key=app.config['HCAPTCHA_SITE']), 400
 
-    if not app.config['TESTING']:
-        token = create_jwt({'email': email}, app.config['SECRET_KEY'])
-        text = render_template('email/confirm_account.html',
-                               username=username, token=token)
-        send_email('TopsOJ Account Confirmation',
-                   app.config['MAIL_DEFAULT_SENDER'], [email], text)
-
-    flash(('An account creation confirmation email has been sent to the email address '
-           'you provided. Be sure to check your spam folder!'), 'success')
-    logger.info((f"User {username} ({email}) has initiated a registration request "
-                 f"on IP {request.remote_addr}"), extra={"section": "auth"})
+    flash('Your account has been created and verified.', 'success')
+    logger.info((f"User {username} ({email}) has been auto-verified on registration "
+                 f"from IP {request.remote_addr}"), extra={"section": "auth"})
     return render_template("auth/register.html", site_key=app.config['HCAPTCHA_SITE'])
 
 
@@ -655,6 +658,13 @@ def cancel_register(token):
     except Exception as e:
         sys.stderr.write(str(e))
         token = 0
+    if not token:
+        flash("Email verification link invalid", "danger")
+        return redirect("/register")
+    if parse_expiration(token["expiration"]) < datetime.now(timezone.utc):
+        flash("Email verification link expired. Please register again using the same email.",  # noqa
+              "danger")
+        return redirect("/register")
     r = db.execute("DELETE FROM users WHERE verified=0 and email=?", token['email'])
     if r == 0:
         flash("Email verification link invalid", "danger")
@@ -843,8 +853,11 @@ def forgotpassword():
                      f"password reset from IP {request.remote_addr}"),
                     extra={"section": "auth"})
         if not app.config['TESTING']:
-            send_email('TopsOJ Password Reset',
-                       app.config['MAIL_DEFAULT_SENDER'], [email], text)
+            if not send_email('TopsOJ Password Reset',
+                              app.config['MAIL_DEFAULT_SENDER'], [email], text):
+                flash(('We were unable to send the password reset email. '
+                       'Please contact support or try again later.'), 'danger')
+                return render_template("auth/forgotpassword.html"), 503
 
     flash(('If there is an account associated with that email, a password reset email '
            'has been sent'), 'success')
@@ -1725,7 +1738,11 @@ def problems():
     if not tags:
         tags = None
     else:
-        tags = json.loads(tags)
+        try:
+            tags = json.loads(tags)
+        except json.JSONDecodeError:
+            flash("Invalid tags filter provided.", "danger")
+            return redirect(url_for("problems"))
         if not tags or tags == ["None"]:
             tags = None
     
@@ -1825,6 +1842,7 @@ def problems():
         selected_tags = set(tags)
     if nosolve is not None and nosolve:
         count_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+        selectable_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
         modifier += " AND problem_solved.problem_id IS NULL"
     if clienthidesolves is not None and clienthidesolves:
         CTE.insert(0,"""user_solved AS (
@@ -2113,6 +2131,14 @@ def profile(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
+    user_info[0]["streak_restores"] = refresh_streak_restores(db, user_info[0]["id"])
+    user_info[0]["streak_rank"] = db.execute(
+        ("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
+         "WHERE streak > :streak AND banned=0 AND verified=1"),
+        streak=user_info[0]["streak"],
+    )[0]["cnt"]
+    user_info[0]["streak_grace_end"] = STREAK_GRACE_END.isoformat()
+    user_info[0]["streak_grace_active"] = datetime.now(UTC).date() <= STREAK_GRACE_END
     organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
     return render_template("profile/profile.html", user_data=user_info[0], organizations=organizations)
 
@@ -2121,6 +2147,14 @@ def userinfo(username):
     user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
+    user_info[0]["streak_restores"] = refresh_streak_restores(db, user_info[0]["id"])
+    user_info[0]["streak_rank"] = db.execute(
+        ("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
+         "WHERE streak > :streak AND banned=0 AND verified=1"),
+        streak=user_info[0]["streak"],
+    )[0]["cnt"]
+    user_info[0]["streak_grace_end"] = STREAK_GRACE_END.isoformat()
+    user_info[0]["streak_grace_active"] = datetime.now(UTC).date() <= STREAK_GRACE_END
     uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]["id"]
     submissions = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid"), uid=uid)[0]["cnt"]
 
@@ -2223,6 +2257,7 @@ def editprofile(username):
 
 @app.route("/rankings")
 def rankings():
+    ensure_streak_columns(db)
     query = request.args.get("q")
     modifier = "WHERE verified=1 AND banned=0"
     args = []
@@ -2241,6 +2276,9 @@ def rankings():
     # Leaderboard ordered by rating
     leaderboard_rating = db.execute(
         f"SELECT * FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?", *args, page)
+
+    leaderboard_streak = db.execute(
+        f"SELECT * FROM users {modifier} ORDER BY streak DESC, streak_last_date DESC LIMIT 30")
     
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
@@ -2279,6 +2317,17 @@ def rankings():
         leaderboard_rating[2]["title"] = "This user is third place."
         leaderboard_rating[3]["title"] = "This user is fourth place."
         leaderboard_rating[4]["title"] = "This user is fifth place."
+
+        leaderboard_streak[0]["image"] = "../assets/images/gold.png"
+        leaderboard_streak[1]["image"] = "../assets/images/silver.png"
+        leaderboard_streak[2]["image"] = "../assets/images/bronze.png"
+        leaderboard_streak[3]["image"] = "../assets/images/star.png"
+        leaderboard_streak[4]["image"] = "../assets/images/star.png"
+        leaderboard_streak[0]["title"] = "This user is first place."
+        leaderboard_streak[1]["title"] = "This user is second place."
+        leaderboard_streak[2]["title"] = "This user is third place."
+        leaderboard_streak[3]["title"] = "This user is fourth place."
+        leaderboard_streak[4]["title"] = "This user is fifth place."
 
     if length == 0:
         flash('No such users exist.', 'warning')
@@ -2321,6 +2370,7 @@ def rankings():
                            yes_login=session.get('username'),
                            user_points_last_week=user_points_last_week,
                            leaderboard_rating=leaderboard_rating,
+                           leaderboard_streak=leaderboard_streak,
                            is_ongoing_contest=is_ongoing_contest, 
                            banned_users=banned_users, 
                            length=-(-length // 30), 
@@ -2496,11 +2546,14 @@ def create_course():
 
     course_id = request.form.get("id")
     name = request.form.get("name")
+    summary_md = request.form.get("summary_md")
+    summary_html = request.form.get("summary_html")
     description_md = request.form.get("description_md")
     description_html = request.form.get("description_html")
     public = bool(request.form.get("public"))
 
-    if (not course_id or not name or not description_md or not description_html):
+    if (not course_id or not name or not summary_md or not summary_html
+            or not description_md or not description_html):
         flash('You have not entered all required fields', 'danger')
         return render_template("course/create.html"), 400
 
@@ -2509,6 +2562,7 @@ def create_course():
         flash('Invalid course ID', 'danger')
         return render_template("course/create.html"), 400
 
+    summary_md = summary_md.replace('\r', '')
     description_md = description_md.replace('\r', '')
 
     # Ensure course does not already exist
@@ -2524,12 +2578,54 @@ def create_course():
                 course_id, name, public)
 
     os.makedirs('metadata/courses/' + course_id)
+    write_file('metadata/courses/' + course_id + '/summary.md', summary_md)
+    write_file('metadata/courses/' + course_id + '/summary.html', summary_html)
     write_file('metadata/courses/' + course_id + '/description.md', description_md)
     write_file('metadata/courses/' + course_id + '/description.html', description_html)
     logger.info((f"User #{session['user_id']} ({session['username']}) created "
                  f"course {course_id}"), extra={"section": "problem"})
     flash('Course successfully created', 'success')
     return redirect("/course/" + course_id)
+
+
+@app.route("/courses/import", methods=["GET", "POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+def import_courses():
+    if request.method == "GET":
+        return render_template("course/import.html")
+
+    upload = request.files.get("package_file")
+    if not upload or not upload.filename:
+        flash("Please upload a curriculum package", "danger")
+        return render_template("course/import.html"), 400
+
+    overwrite = bool(request.form.get("overwrite"))
+    filename = upload.filename.lower()
+
+    try:
+        if filename.endswith(".json"):
+            payload = json.load(upload.stream)
+        elif filename.endswith(".zip"):
+            with zipfile.ZipFile(upload) as zf:
+                if "curriculum.json" not in zf.namelist():
+                    raise CurriculumValidationError("ZIP must include curriculum.json")
+                with zf.open("curriculum.json") as handle:
+                    payload = json.load(handle)
+        else:
+            flash("Unsupported file type. Upload a .json or .zip package.", "danger")
+            return render_template("course/import.html"), 400
+
+        course_packages = load_curriculum_payload(payload)
+        imported_ids = []
+        for package in course_packages:
+            validate_course_package(package)
+            imported_ids.append(persist_course_package(package, overwrite=overwrite))
+    except (CurriculumValidationError, json.JSONDecodeError, zipfile.BadZipFile) as exc:
+        flash(f"Curriculum import failed: {exc}", "danger")
+        return render_template("course/import.html"), 400
+
+    flash(f"Imported {len(imported_ids)} courses successfully.", "success")
+    return redirect("/courses")
 
 # Error handling
 def errorhandler(e):
