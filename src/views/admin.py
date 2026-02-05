@@ -74,8 +74,7 @@ def _parse_detail_lines(text):
 @api.route("/team")
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def team_dashboard():
-    team_sections = fetch_team_sections(include_inactive=True)
-    return render_template("admin/team.html", team_sections=team_sections)
+    return _render_team_dashboard()
 
 
 @api.route("/team/member/new", methods=["GET", "POST"])
@@ -365,6 +364,10 @@ def resolve_user_identifier(value):
 @api.route("/team")
 @login_required
 def admin_team():
+    return _render_team_dashboard()
+
+
+def _render_team_dashboard():
     _require_team_schema()
     is_admin = check_perm(["ADMIN", "SUPERADMIN"])
 
