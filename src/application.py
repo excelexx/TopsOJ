@@ -2264,6 +2264,33 @@ def editprofile(username):
 @app.route("/rankings")
 def rankings():
     ensure_streak_columns(db)
+    active_tab = request.args.get("tab", "rankings")
+    if active_tab == "organizations":
+        org_tab = request.args.get("org_tab", "public")
+        org_private = org_tab == "private"
+        query = """
+        SELECT o.*, u.username AS owner_username, u.rating, u.admin, COUNT(DISTINCT om.user_id) AS users
+        FROM organizations AS o
+        JOIN users AS u ON o.owner_id = u.id
+        LEFT JOIN organization_members AS om ON o.id = om.org_id
+        WHERE o.private=:private
+        GROUP BY o.name
+        ORDER BY o.name ASC
+        """
+        data = db.execute(query, private=1 if org_private else 0)
+        owned_organizations_data = db.execute(
+            "SELECT id FROM organizations WHERE owner_id=:uid AND private=:private",
+            uid=session["user_id"],
+            private=1 if org_private else 0,
+        ) if session.get("user_id") else []
+        owned = {org["id"] for org in owned_organizations_data}
+        return render_template(
+            "rankings.html",
+            active_tab="organizations",
+            org_private=org_private,
+            organization_data=data,
+            organization_owned=owned,
+        )
     query = request.args.get("q")
     modifier = "WHERE verified=1 AND banned=0"
     args = []
@@ -2372,6 +2399,7 @@ def rankings():
         user_points_last_week=[]
         
     return render_template("rankings.html", 
+                           active_tab="rankings",
                            leaderboard_points=leaderboard_points,
                            yes_login=session.get('username'),
                            user_points_last_week=user_points_last_week,
@@ -2386,43 +2414,15 @@ def rankings():
 
 @app.route("/organizations")
 def organizations():
-    return redirect("/organizations/public")
+    return redirect("/rankings?tab=organizations&org_tab=public")
 
 @app.route("/organizations/public")
 def organizations_public():
-    query = """
-    SELECT o.*, u.username AS owner_username, u.rating, u.admin, COUNT(DISTINCT om.user_id) AS users
-    FROM organizations AS o
-    JOIN users AS u ON o.owner_id = u.id
-    LEFT JOIN organization_members AS om ON o.id = om.org_id
-    WHERE o.private=0
-    GROUP BY o.name
-    ORDER BY o.name ASC
-    """
-    data = db.execute(query)
-    owned_organizations_data = db.execute("SELECT id FROM organizations WHERE owner_id=:uid AND private=0", uid=session["user_id"]) if session.get("user_id") else []
-    owned = set()
-    for org in owned_organizations_data:
-        owned.add(org["id"])
-    return render_template("organization/organizations.html", data=data, owned=owned)
+    return redirect("/rankings?tab=organizations&org_tab=public")
 
 @app.route("/organizations/private")
 def organizations_private():
-    query = """
-    SELECT o.*, u.username AS owner_username, u.rating, u.admin, COUNT(DISTINCT om.user_id) AS users
-    FROM organizations AS o
-    JOIN users AS u ON o.owner_id = u.id
-    LEFT JOIN organization_members AS om ON o.id = om.org_id
-    WHERE o.private=1
-    GROUP BY o.name
-    ORDER BY o.name ASC
-    """
-    data = db.execute(query)
-    owned_organizations_data = db.execute("SELECT id FROM organizations WHERE owner_id=:uid AND private=1", uid=session["user_id"]) if session.get("user_id") else []
-    owned = set()
-    for org in owned_organizations_data:
-        owned.add(org["id"])
-    return render_template("organization/organizations.html", data=data, owned=owned, private=True)
+    return redirect("/rankings?tab=organizations&org_tab=private")
 
 @app.route("/organizations/create", methods=["GET", "POST"])
 @admin_required

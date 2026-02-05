@@ -121,6 +121,19 @@
     text-align: center;
 }
 
+.dropdown-section {
+    color: white;
+    display: block;
+    font-weight: 600;
+    padding: 10px 16px 6px;
+    text-align: center;
+}
+
+.dropdown-subitem {
+    padding-left: 28px;
+    text-align: left;
+}
+
 /* Change color of dropdown links on hover */
 .dropdown-content a:hover {
     font-weight: 525;
