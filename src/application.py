@@ -44,6 +44,7 @@ from curriculum import (
     persist_course_package,
     validate_course_package,
 )
+from team_data import fetch_team_sections
 
 #from fuzzywuzzy import fuzz
 
@@ -173,7 +174,7 @@ csrf.init_app(app)
 # Load API
 from views.api import api as view_api  # noqa
 from views.contest import api as view_contest  # noqa
-from views.course import api as view_course, ensure_course_tables  # noqa
+from views.course import api as view_course  # noqa
 from views.problem import api as view_problem  # noqa
 from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa
@@ -2465,7 +2466,8 @@ def create_organization():
 
 @app.route("/team")
 def team():
-    return render_template("info/team.html")
+    team_sections = fetch_team_sections()
+    return render_template("info/team.html", team_sections=team_sections)
 
 @app.route("/changelog")
 def changelog():
