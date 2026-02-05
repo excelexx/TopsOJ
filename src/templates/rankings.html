@@ -27,29 +27,63 @@
     .dark .tab {
         color: white!important;
     }
+
+    .tab-toolbar {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .tab-group {
+        background: #ffffff;
+        border: 1px solid #dfe2e6;
+        border-radius: 10px;
+        padding: 4px;
+    }
+
+    .dark .tab-group {
+        background: #1f1f1f;
+        border-color: #3b3b3b;
+    }
+
+    .tab-group .nav-link {
+        border-radius: 8px;
+        border: 0!important;
+        margin: 0 2px;
+    }
+
+    .tab-group .active-tab {
+        border: 2px solid #741f22!important;
+    }
 </style>
 
 <div class="flex-desktop">
     <h1 style="flex: 3.5;">{% if active_tab == "organizations" %}Organizations{% else %}User Rankings{% endif %}</h1>
-    <ul class="nav nav-tabs nav-tab" style="flex: 1;">
-        <li class="nav-item">
-            <a class="tab nav-link {% if active_tab != "organizations" %}active-tab{% endif %}" href="/rankings">Leaderboard</a>
-        </li>
-        <li class="nav-item">
-            <a class="tab nav-link {% if active_tab == "organizations" %}active-tab{% endif %}" href="/rankings?tab=organizations">Organizations</a>
-        </li>
-    </ul>
+    <div class="tab-toolbar">
+        <ul class="nav nav-tabs tab-group">
+            <li class="nav-item">
+                <a class="tab nav-link {% if active_tab != "organizations" %}active-tab{% endif %}" href="/rankings">Leaderboard</a>
+            </li>
+            <li class="nav-item">
+                <a class="tab nav-link {% if active_tab == "organizations" %}active-tab{% endif %}" href="/rankings?tab=organizations">Organizations</a>
+            </li>
+        </ul>
+        {% if active_tab == "organizations" %}
+        <ul class="nav nav-tabs tab-group">
+            <li class="nav-item">
+                <a class="tab nav-link {% if not org_private %}active-tab{% endif %}" aria-current="page" href="/rankings?tab=organizations&org_tab=public">Public</a>
+            </li>
+            <li class="nav-item">
+                <a class="tab nav-link {% if org_private %}active-tab{% endif %}" aria-current="page" href="/rankings?tab=organizations&org_tab=private">Private</a>
+            </li>
+        </ul>
+        {% endif %}
+    </div>
 </div>
 
 {% if active_tab == "organizations" %}
-<div class="flex-desktop">
-    <div style="flex: 3.5;"></div>
-    <ul class="nav nav-tabs" style="flex: 1;">
-        <li class="nav-item"><a class="tab nav-link {% if not org_private %}active-tab{% endif %}" aria-current="page" href="/rankings?tab=organizations&org_tab=public">Public</a></li>
-        <li class="nav-item"><a class="tab nav-link {% if org_private %}active-tab{% endif %}" aria-current="page" href="/rankings?tab=organizations&org_tab=private" style="margin-left: 5px;">Private</a></li>
-    </ul>
-</div>
-
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
     <a class="btn btn-outline-success" href="/organizations/create" role="button" style="margin-top: 10px;">Create Organization</a>
 {% else %}
