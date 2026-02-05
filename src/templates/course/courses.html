@@ -17,13 +17,13 @@
     <div class="col">
         <div class="card h-100 shadow-sm">
             <div class="card-body d-flex flex-column">
-                <h4 class="card-title mb-2">{{ course.name }}</h4>
-                {% set summary = course.summary or course.short_description or course.description_html or course.description_md %}
+                <h4 class="card-title mb-2">{{ course["name"] }}</h4>
+                {% set summary = course["summary"] or course["short_description"] or course["description_html"] or course["description_md"] %}
                 {% if summary %}
                 <div class="card-text text-muted mb-3">{{ summary | safe }}</div>
                 {% endif %}
                 <div class="mt-auto">
-                    <a class="btn btn-primary" href="/course/{{ course.id }}">View course</a>
+                    <a class="btn btn-primary" href="/course/{{ course["id"] }}">View course</a>
                 </div>
             </div>
         </div>
