@@ -4,12 +4,19 @@ import logging
 import os
 import re
 import shutil
+import json
 from datetime import datetime
 from pathlib import Path
 from werkzeug.security import generate_password_hash
 
 from helpers import *  # noqa
 from db import db
+from team_data import (
+    ensure_team_tables,
+    fetch_team_sections,
+    fetch_team_members,
+    fetch_team_flex_items,
+)
 
 api = Blueprint("admin", __name__)
 
@@ -201,6 +208,243 @@ def create_team_account():
     open('metadata/users/' + str(uid) + '/profile.html', 'w').close()
 
     return render_template("admin/createteamaccount.html")
+
+
+def resolve_user_identifier(value):
+    if not value:
+        return None, None
+    value = value.strip()
+    if not value:
+        return None, None
+    if value.isdigit():
+        rows = db.execute("SELECT id, username FROM users WHERE id=?", int(value))
+    else:
+        rows = db.execute("SELECT id, username FROM users WHERE username=?", value)
+    if not rows:
+        return None, f"No user found for '{value}'."
+    return rows[0]["id"], None
+
+
+@api.route("/team")
+@login_required
+def admin_team():
+    ensure_team_tables(db)
+    is_admin = check_perm(["ADMIN", "SUPERADMIN"])
+
+    sections = fetch_team_sections(db)
+    members = fetch_team_members(db, [section["id"] for section in sections])
+
+    if not is_admin:
+        members = [member for member in members if member.get("user_id") == session.get("user_id")]
+        if not members:
+            flash("You do not have access to the team editor.", "danger")
+            return redirect("/")
+
+    flex_items = fetch_team_flex_items(db, [member["id"] for member in members])
+    user_lookup = {}
+    user_ids = [member["user_id"] for member in members if member.get("user_id")]
+    if user_ids:
+        users = db.execute("SELECT id, username FROM users WHERE id IN (?)", user_ids)
+        user_lookup = {user["id"]: user["username"] for user in users}
+
+    member_map = {}
+    for member in members:
+        member_map[member["id"]] = {
+            **member,
+            "flex_items": [],
+            "linked_username": user_lookup.get(member.get("user_id")),
+        }
+    for item in flex_items:
+        member = member_map.get(item["member_id"])
+        if member is not None:
+            member["flex_items"].append(item)
+
+    section_map = {section["id"]: {**section, "members": []} for section in sections}
+    for member in members:
+        section = section_map.get(member["section_id"])
+        if section is not None:
+            section["members"].append(member_map[member["id"]])
+
+    ordered_sections = []
+    for section in sections:
+        compiled = section_map.get(section["id"])
+        if compiled and (is_admin or compiled["members"]):
+            ordered_sections.append(compiled)
+
+    return render_template(
+        "admin/team.html",
+        sections=ordered_sections,
+        is_admin=is_admin,
+    )
+
+
+@api.route("/team/member/add", methods=["POST"])
+@admin_required
+def admin_team_add_member():
+    ensure_team_tables(db)
+    section_id = request.form.get("section_id")
+    display_name = request.form.get("display_name", "").strip()
+    if not section_id or not display_name:
+        flash("Section and display name are required.", "danger")
+        return redirect(url_for("admin.admin_team"))
+
+    section = db.execute("SELECT id FROM team_sections WHERE id=?", section_id)
+    if not section:
+        flash("Selected section does not exist.", "danger")
+        return redirect(url_for("admin.admin_team"))
+
+    user_input = request.form.get("linked_user")
+    user_id, error = resolve_user_identifier(user_input)
+    if error:
+        flash(error, "danger")
+        return redirect(url_for("admin.admin_team"))
+
+    birth_year = request.form.get("birth_year") or None
+    tops_username = request.form.get("tops_username") or None
+    discord_username = request.form.get("discord_username") or None
+    linkedin_url = request.form.get("linkedin_url") or None
+    bio = request.form.get("bio") or None
+    roles = request.form.get("roles") or None
+
+    next_sort = db.execute(
+        "SELECT COALESCE(MAX(sort_order), -1) AS max_sort FROM team_members WHERE section_id=?",
+        section_id,
+    )[0]["max_sort"] + 1
+
+    db.execute(
+        ("INSERT INTO team_members (section_id, user_id, display_name, birth_year, tops_username, "
+         "discord_username, linkedin_url, bio, roles, sort_order) "
+         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
+        section_id,
+        user_id,
+        display_name,
+        birth_year,
+        tops_username,
+        discord_username,
+        linkedin_url,
+        bio,
+        roles,
+        next_sort,
+    )
+    member_id = db.execute("SELECT last_insert_rowid() AS id")[0]["id"]
+    flex_items = [item.strip() for item in request.form.getlist("flex_items[]") if item.strip()]
+    for idx, item in enumerate(flex_items):
+        db.execute(
+            ("INSERT INTO team_flex_items (member_id, content, sort_order) "
+             "VALUES (?, ?, ?)"),
+            member_id,
+            item,
+            idx,
+        )
+
+    flash("Team member added.", "success")
+    return redirect(url_for("admin.admin_team"))
+
+
+@api.route("/team/member/<int:member_id>/update", methods=["POST"])
+@login_required
+def admin_team_update_member(member_id):
+    ensure_team_tables(db)
+    member_rows = db.execute("SELECT * FROM team_members WHERE id=?", member_id)
+    if not member_rows:
+        flash("Team member not found.", "danger")
+        return redirect(url_for("admin.admin_team"))
+
+    member = member_rows[0]
+    is_admin = check_perm(["ADMIN", "SUPERADMIN"])
+    if not is_admin and member.get("user_id") != session.get("user_id"):
+        flash("You do not have access to update this profile.", "danger")
+        return redirect("/")
+
+    display_name = request.form.get("display_name", "").strip()
+    if not display_name:
+        flash("Display name is required.", "danger")
+        return redirect(url_for("admin.admin_team"))
+
+    birth_year = request.form.get("birth_year") or None
+    tops_username = request.form.get("tops_username") or None
+    discord_username = request.form.get("discord_username") or None
+    linkedin_url = request.form.get("linkedin_url") or None
+    bio = request.form.get("bio") or None
+
+    roles = member.get("roles")
+    section_id = member.get("section_id")
+    user_id = member.get("user_id")
+    if is_admin:
+        roles = request.form.get("roles") or None
+        section_id = request.form.get("section_id") or section_id
+        user_input = request.form.get("linked_user")
+        user_id, error = resolve_user_identifier(user_input)
+        if error:
+            flash(error, "danger")
+            return redirect(url_for("admin.admin_team"))
+
+    db.execute(
+        ("UPDATE team_members SET section_id=?, user_id=?, display_name=?, birth_year=?, "
+         "tops_username=?, discord_username=?, linkedin_url=?, bio=?, roles=? "
+         "WHERE id=?"),
+        section_id,
+        user_id,
+        display_name,
+        birth_year,
+        tops_username,
+        discord_username,
+        linkedin_url,
+        bio,
+        roles,
+        member_id,
+    )
+
+    flex_items = [item.strip() for item in request.form.getlist("flex_items[]") if item.strip()]
+    db.execute("DELETE FROM team_flex_items WHERE member_id=?", member_id)
+    for idx, item in enumerate(flex_items):
+        db.execute(
+            ("INSERT INTO team_flex_items (member_id, content, sort_order) "
+             "VALUES (?, ?, ?)"),
+            member_id,
+            item,
+            idx,
+        )
+
+    flash("Team member updated.", "success")
+    return redirect(url_for("admin.admin_team"))
+
+
+@api.route("/team/member/<int:member_id>/delete", methods=["POST"])
+@admin_required
+def admin_team_delete_member(member_id):
+    ensure_team_tables(db)
+    db.execute("DELETE FROM team_flex_items WHERE member_id=?", member_id)
+    db.execute("DELETE FROM team_members WHERE id=?", member_id)
+    flash("Team member removed.", "success")
+    return redirect(url_for("admin.admin_team"))
+
+
+@api.route("/team/section/<int:section_id>/order", methods=["POST"])
+@admin_required
+def admin_team_reorder_section(section_id):
+    ensure_team_tables(db)
+    order_raw = request.form.get("order", "[]")
+    try:
+        order = json.loads(order_raw)
+    except json.JSONDecodeError:
+        order = []
+
+    existing = db.execute("SELECT id FROM team_members WHERE section_id=?", section_id)
+    existing_ids = [row["id"] for row in existing]
+    order_ids = [member_id for member_id in order if member_id in existing_ids]
+    remaining = [member_id for member_id in existing_ids if member_id not in order_ids]
+    combined = order_ids + remaining
+
+    for idx, member_id in enumerate(combined):
+        db.execute(
+            "UPDATE team_members SET sort_order=? WHERE id=?",
+            idx,
+            member_id,
+        )
+
+    flash("Section order updated.", "success")
+    return redirect(url_for("admin.admin_team"))
 
 
 @api.route("/ban", methods=["POST"])

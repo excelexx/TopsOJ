@@ -44,6 +44,12 @@ from curriculum import (
     persist_course_package,
     validate_course_package,
 )
+from team_data import (
+    ensure_team_tables,
+    fetch_team_sections,
+    fetch_team_members,
+    fetch_team_flex_items,
+)
 
 #from fuzzywuzzy import fuzz
 
@@ -2465,7 +2471,25 @@ def create_organization():
 
 @app.route("/team")
 def team():
-    return render_template("info/team.html")
+    ensure_team_tables(db)
+    sections = fetch_team_sections(db)
+    members = fetch_team_members(db, [section["id"] for section in sections])
+    flex_items = fetch_team_flex_items(db, [member["id"] for member in members])
+
+    member_map = {member["id"]: {**member, "flex_items": []} for member in members}
+    for item in flex_items:
+        member = member_map.get(item["member_id"])
+        if member is not None:
+            member["flex_items"].append(item)
+
+    section_map = {section["id"]: {**section, "members": []} for section in sections}
+    for member in members:
+        section = section_map.get(member["section_id"])
+        if section is not None:
+            section["members"].append(member_map[member["id"]])
+
+    ordered_sections = [section_map[section["id"]] for section in sections if section["id"] in section_map]
+    return render_template("info/team.html", sections=ordered_sections)
 
 @app.route("/changelog")
 def changelog():
