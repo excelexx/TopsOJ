@@ -1,4 +1,4 @@
-from flask import (Blueprint, flash, redirect, render_template, request, session,
+from flask import (Blueprint, abort, flash, redirect, render_template, request, session,
                    current_app as app, url_for)
 import logging
 import os
@@ -12,15 +12,23 @@ from werkzeug.security import generate_password_hash
 from helpers import *  # noqa
 from db import db
 from team_data import (
-    ensure_team_tables,
+    TeamSchemaError,
     fetch_team_sections,
     fetch_team_members,
     fetch_team_flex_items,
+    require_team_schema,
 )
 
 api = Blueprint("admin", __name__)
 
 logger = logging.getLogger("TOPSOJ")
+
+
+def _require_team_schema() -> None:
+    try:
+        require_team_schema(db)
+    except TeamSchemaError as exc:
+        abort(500, description=str(exc))
 
 
 @api.route("/console")
@@ -83,7 +91,7 @@ def team_member_edit(member_id):
 
 
 def _handle_team_member_form(member_id=None):
-    ensure_team_tables()
+    _require_team_schema()
     sections = list_team_sections()
     member = fetch_team_member(member_id) if member_id else None
     if request.method == "GET":
@@ -357,7 +365,7 @@ def resolve_user_identifier(value):
 @api.route("/team")
 @login_required
 def admin_team():
-    ensure_team_tables(db)
+    _require_team_schema()
     is_admin = check_perm(["ADMIN", "SUPERADMIN"])
 
     sections = fetch_team_sections(db)
@@ -410,7 +418,7 @@ def admin_team():
 @api.route("/team/member/add", methods=["POST"])
 @admin_required
 def admin_team_add_member():
-    ensure_team_tables(db)
+    _require_team_schema()
     section_id = request.form.get("section_id")
     display_name = request.form.get("display_name", "").strip()
     if not section_id or not display_name:
@@ -473,7 +481,7 @@ def admin_team_add_member():
 @api.route("/team/member/<int:member_id>/update", methods=["POST"])
 @login_required
 def admin_team_update_member(member_id):
-    ensure_team_tables(db)
+    _require_team_schema()
     member_rows = db.execute("SELECT * FROM team_members WHERE id=?", member_id)
     if not member_rows:
         flash("Team member not found.", "danger")
@@ -542,7 +550,7 @@ def admin_team_update_member(member_id):
 @api.route("/team/member/<int:member_id>/delete", methods=["POST"])
 @admin_required
 def admin_team_delete_member(member_id):
-    ensure_team_tables(db)
+    _require_team_schema()
     db.execute("DELETE FROM team_flex_items WHERE member_id=?", member_id)
     db.execute("DELETE FROM team_members WHERE id=?", member_id)
     flash("Team member removed.", "success")
@@ -552,7 +560,7 @@ def admin_team_delete_member(member_id):
 @api.route("/team/section/<int:section_id>/order", methods=["POST"])
 @admin_required
 def admin_team_reorder_section(section_id):
-    ensure_team_tables(db)
+    _require_team_schema()
     order_raw = request.form.get("order", "[]")
     try:
         order = json.loads(order_raw)

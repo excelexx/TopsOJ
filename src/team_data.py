@@ -15,89 +15,80 @@ def _column_names(db, table: str) -> set:
     return {row["name"] for row in db.execute(f"SELECT name FROM pragma_table_info('{table}')")}
 
 
+REQUIRED_TEAM_TABLES = {
+    "team_sections": {"id", "name", "slug", "sort_order"},
+    "team_members": {
+        "id",
+        "section_id",
+        "user_id",
+        "display_name",
+        "birth_year",
+        "tops_username",
+        "discord_username",
+        "linkedin_url",
+        "bio",
+        "roles",
+        "sort_order",
+    },
+    "team_flex_items": {"id", "member_id", "content", "sort_order"},
+}
+
+
+class TeamSchemaError(RuntimeError):
+    pass
+
+
+def _table_exists(db, table: str) -> bool:
+    return bool(
+        db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name=?",
+            table,
+        )
+    )
+
+
+def require_team_schema(db) -> None:
+    missing_tables = [table for table in REQUIRED_TEAM_TABLES if not _table_exists(db, table)]
+    if missing_tables:
+        missing = ", ".join(sorted(missing_tables))
+        raise TeamSchemaError(
+            "Team tables are missing. Run `python src/migrate.py --yes` to apply migrations. "
+            f"Missing tables: {missing}."
+        )
+
+    missing_columns = {}
+    for table, required_columns in REQUIRED_TEAM_TABLES.items():
+        existing = _column_names(db, table)
+        diff = sorted(required_columns - existing)
+        if diff:
+            missing_columns[table] = diff
+
+    if missing_columns:
+        details = ", ".join(
+            f"{table}({', '.join(columns)})" for table, columns in missing_columns.items()
+        )
+        raise TeamSchemaError(
+            "Team table schema is out of date. Run `python src/migrate.py --yes` to apply "
+            f"migrations. Missing columns: {details}."
+        )
+
+
 def ensure_team_tables(db) -> None:
-    db.execute(
-        ("CREATE TABLE IF NOT EXISTS team_sections ("
-         "id integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "name text NOT NULL, "
-         "slug text NOT NULL UNIQUE, "
-         "sort_order integer NOT NULL DEFAULT 0)")
-    )
-    db.execute(
-        ("CREATE TABLE IF NOT EXISTS team_members ("
-         "id integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "section_id integer NOT NULL, "
-         "user_id integer, "
-         "display_name text NOT NULL, "
-         "birth_year text, "
-         "tops_username text, "
-         "discord_username text, "
-         "linkedin_url text, "
-         "bio text, "
-         "roles text, "
-         "sort_order integer NOT NULL DEFAULT 0)")
-    )
-    db.execute(
-        ("CREATE TABLE IF NOT EXISTS team_flex_items ("
-         "id integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "member_id integer NOT NULL, "
-         "content text NOT NULL, "
-         "sort_order integer NOT NULL DEFAULT 0)")
-    )
-
-    member_columns = _column_names(db, "team_members")
-    if "user_id" not in member_columns:
-        db.execute("ALTER TABLE team_members ADD COLUMN user_id integer")
-    if "tops_username" not in member_columns:
-        db.execute("ALTER TABLE team_members ADD COLUMN tops_username text")
-    if "discord_username" not in member_columns:
-        db.execute("ALTER TABLE team_members ADD COLUMN discord_username text")
-    if "linkedin_url" not in member_columns:
-        db.execute("ALTER TABLE team_members ADD COLUMN linkedin_url text")
-    if "bio" not in member_columns:
-        db.execute("ALTER TABLE team_members ADD COLUMN bio text")
-    if "roles" not in member_columns:
-        db.execute("ALTER TABLE team_members ADD COLUMN roles text")
-    if "sort_order" not in member_columns:
-        db.execute("ALTER TABLE team_members ADD COLUMN sort_order integer NOT NULL DEFAULT 0")
-
-    section_columns = _column_names(db, "team_sections")
-    if "sort_order" not in section_columns:
-        db.execute("ALTER TABLE team_sections ADD COLUMN sort_order integer NOT NULL DEFAULT 0")
-
-    flex_columns = _column_names(db, "team_flex_items")
-    if "sort_order" not in flex_columns:
-        db.execute("ALTER TABLE team_flex_items ADD COLUMN sort_order integer NOT NULL DEFAULT 0")
-
-    _ensure_default_sections(db)
+    require_team_schema(db)
 
 
-def _ensure_default_sections(db) -> None:
-    existing = db.execute("SELECT id, slug FROM team_sections")
-    if not existing:
-        for name, slug, order in DEFAULT_TEAM_SECTIONS:
-            db.execute(
-                ("INSERT INTO team_sections (name, slug, sort_order) "
-                 "VALUES (?, ?, ?)"),
-                name,
-                slug,
-                order,
-            )
-        return
-    existing_slugs = {row["slug"] for row in existing}
-    for name, slug, order in DEFAULT_TEAM_SECTIONS:
-        if slug not in existing_slugs:
-            db.execute(
-                ("INSERT INTO team_sections (name, slug, sort_order) "
-                 "VALUES (?, ?, ?)"),
-                name,
-                slug,
-                order,
-            )
+def _default_team_sections() -> List[dict]:
+    return [
+        {"id": -(index + 1), "name": name, "slug": slug, "sort_order": order}
+        for index, (name, slug, order) in enumerate(DEFAULT_TEAM_SECTIONS)
+    ]
 
 
 def fetch_team_sections(db) -> List[dict]:
-    return db.execute("SELECT * FROM team_sections ORDER BY sort_order, id")
+    rows = db.execute("SELECT * FROM team_sections ORDER BY sort_order, id")
+    if rows:
+        return rows
+    return _default_team_sections()
 
 
 def fetch_team_members(db, section_ids: Optional[Iterable[int]] = None) -> List[dict]:
