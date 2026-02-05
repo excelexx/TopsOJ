@@ -1,0 +1,123 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ lesson.title or course.name }}{% endblock %}
+{% block active %}Courses{% endblock %}
+
+{% block main %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/courses">Courses</a></li>
+        <li class="breadcrumb-item"><a href="/course/{{ course.id }}">{{ course.name }}</a></li>
+        {% if module %}
+        <li class="breadcrumb-item active" aria-current="page">{{ module.title }}</li>
+        {% endif %}
+    </ol>
+</nav>
+
+<div class="mb-4">
+    <h1 class="mb-2">{{ lesson.title or "Lesson" }}</h1>
+    {% if lesson.summary %}
+    <p class="text-muted">{{ lesson.summary }}</p>
+    {% elif lesson.description %}
+    <p class="text-muted">{{ lesson.description }}</p>
+    {% endif %}
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        {% if lesson.content_html %}
+        {{ lesson.content_html | safe }}
+        {% elif lesson.content_md %}
+        <pre class="mb-0">{{ lesson.content_md }}</pre>
+        {% else %}
+        <p class="text-muted mb-0">Lesson content will appear here soon.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% if resources %}
+<div>
+    <h4>Resources</h4>
+    <div class="list-group">
+        {% for resource in resources %}
+        <div class="list-group-item d-flex justify-content-between align-items-start">
+            <div>
+                <div class="fw-semibold">{{ resource.title or "Resource" }}</div>
+                {% if resource.description %}
+                <div class="text-muted small">{{ resource.description }}</div>
+                {% endif %}
+                {% if resource.resource_type %}
+                <div class="badge bg-light text-dark mt-2">{{ resource.resource_type }}</div>
+                {% endif %}
+            </div>
+            {% if resource.url %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ resource.url }}" target="_blank">Open</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% block title %}{{ lesson["title"] }}{% endblock %}
+{% block active %}Courses{% endblock %}
+
+{% block main %}
+<div class="mb-3">
+    <a class="text-decoration-none" href="/course/{{ course["id"] }}">&larr; Back to {{ course["name"] }}</a>
+</div>
+
+<h1 class="mb-1">{{ lesson["title"] }}</h1>
+<p class="text-muted">{{ course["name"] }}</p>
+
+{% if lesson["description"] %}
+<div class="card mb-4">
+    <div class="card-body">
+        {{ lesson["description"] }}
+    </div>
+</div>
+{% endif %}
+
+<h2 class="h4">Assigned problems</h2>
+{% if total_problems %}
+<div class="d-flex flex-column flex-lg-row gap-3 align-items-lg-center justify-content-between mb-3">
+    <p class="mb-0">Completion: <strong>{{ completed_problems }}</strong> / {{ total_problems }}</p>
+    <div class="progress flex-grow-1" style="max-width: 320px; height: 18px;">
+        <div class="progress-bar bg-success" role="progressbar" style="width: {{ completion_rate }}%;" aria-valuenow="{{ completion_rate }}" aria-valuemin="0" aria-valuemax="100">
+            {{ completion_rate }}%
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th scope="col">Status</th>
+                <th scope="col">Problem</th>
+                <th scope="col">Category</th>
+                <th scope="col">Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for problem in problems %}
+            <tr>
+                <td>
+                    {% if problem["solved"] %}
+                    <span class="badge bg-success">Solved</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Not solved</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/problem/{{ problem["id"] }}">{{ problem["name"] }}</a>
+                </td>
+                <td>{{ problem["category"] or "" }}</td>
+                <td>{{ problem["point_value"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted">No problems have been assigned to this lesson yet.</p>
+{% endif %}
+{% endblock %}

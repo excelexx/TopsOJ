@@ -1,6 +1,7 @@
 import logging
 import traceback
 import os
+import json
 import requests
 import shutil
 import sys
@@ -37,6 +38,12 @@ from datetime import datetime, timedelta
 from database_structure_indicator import *
 import problem_recommend
 import threading
+from curriculum import (
+    CurriculumValidationError,
+    load_curriculum_payload,
+    persist_course_package,
+    validate_course_package,
+)
 
 #from fuzzywuzzy import fuzz
 
@@ -166,14 +173,14 @@ csrf.init_app(app)
 # Load API
 from views.api import api as view_api  # noqa
 from views.contest import api as view_contest  # noqa
-from views.course import api as view_course # noqa
+from views.course import api as view_course  # noqa
 from views.problem import api as view_problem  # noqa
 from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa
 from views.tournament import api as view_tournament
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
-app.register_blueprint(view_course, url_prefix="/course")
+app.register_blueprint(view_course)
 app.register_blueprint(view_problem, url_prefix="/problem")
 app.register_blueprint(view_admin, url_prefix="/admin")
 app.register_blueprint(view_organization, url_prefix="/organization")
@@ -2523,10 +2530,6 @@ def user_submissions():
 
     return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
 
-@app.route("/courses")
-def courses():
-    return render_template("course/courses.html")
-
 @app.route("/courses/create", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def create_course():
@@ -2537,11 +2540,14 @@ def create_course():
 
     course_id = request.form.get("id")
     name = request.form.get("name")
+    summary_md = request.form.get("summary_md")
+    summary_html = request.form.get("summary_html")
     description_md = request.form.get("description_md")
     description_html = request.form.get("description_html")
     public = bool(request.form.get("public"))
 
-    if (not course_id or not name or not description_md or not description_html):
+    if (not course_id or not name or not summary_md or not summary_html
+            or not description_md or not description_html):
         flash('You have not entered all required fields', 'danger')
         return render_template("course/create.html"), 400
 
@@ -2550,6 +2556,7 @@ def create_course():
         flash('Invalid course ID', 'danger')
         return render_template("course/create.html"), 400
 
+    summary_md = summary_md.replace('\r', '')
     description_md = description_md.replace('\r', '')
 
     # Ensure course does not already exist
@@ -2565,12 +2572,54 @@ def create_course():
                 course_id, name, public)
 
     os.makedirs('metadata/courses/' + course_id)
+    write_file('metadata/courses/' + course_id + '/summary.md', summary_md)
+    write_file('metadata/courses/' + course_id + '/summary.html', summary_html)
     write_file('metadata/courses/' + course_id + '/description.md', description_md)
     write_file('metadata/courses/' + course_id + '/description.html', description_html)
     logger.info((f"User #{session['user_id']} ({session['username']}) created "
                  f"course {course_id}"), extra={"section": "problem"})
     flash('Course successfully created', 'success')
     return redirect("/course/" + course_id)
+
+
+@app.route("/courses/import", methods=["GET", "POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+def import_courses():
+    if request.method == "GET":
+        return render_template("course/import.html")
+
+    upload = request.files.get("package_file")
+    if not upload or not upload.filename:
+        flash("Please upload a curriculum package", "danger")
+        return render_template("course/import.html"), 400
+
+    overwrite = bool(request.form.get("overwrite"))
+    filename = upload.filename.lower()
+
+    try:
+        if filename.endswith(".json"):
+            payload = json.load(upload.stream)
+        elif filename.endswith(".zip"):
+            with zipfile.ZipFile(upload) as zf:
+                if "curriculum.json" not in zf.namelist():
+                    raise CurriculumValidationError("ZIP must include curriculum.json")
+                with zf.open("curriculum.json") as handle:
+                    payload = json.load(handle)
+        else:
+            flash("Unsupported file type. Upload a .json or .zip package.", "danger")
+            return render_template("course/import.html"), 400
+
+        course_packages = load_curriculum_payload(payload)
+        imported_ids = []
+        for package in course_packages:
+            validate_course_package(package)
+            imported_ids.append(persist_course_package(package, overwrite=overwrite))
+    except (CurriculumValidationError, json.JSONDecodeError, zipfile.BadZipFile) as exc:
+        flash(f"Curriculum import failed: {exc}", "danger")
+        return render_template("course/import.html"), 400
+
+    flash(f"Imported {len(imported_ids)} courses successfully.", "success")
+    return redirect("/courses")
 
 # Error handling
 def errorhandler(e):
