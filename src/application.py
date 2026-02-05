@@ -179,7 +179,7 @@ csrf.init_app(app)
 # Load API
 from views.api import api as view_api  # noqa
 from views.contest import api as view_contest  # noqa
-from views.course import api as view_course, ensure_course_tables  # noqa
+from views.course import api as view_course  # noqa
 from views.problem import api as view_problem  # noqa
 from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa

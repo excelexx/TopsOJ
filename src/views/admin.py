@@ -43,6 +43,135 @@ def admin_console():
                            maintenance_mode=os.path.exists('maintenance_mode'),
                            release_enabled=release_enabled)
 
+
+def _parse_lines(text):
+    if not text:
+        return []
+    return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def _parse_detail_lines(text):
+    details = []
+    for line in _parse_lines(text):
+        label, separator, value = line.partition(":")
+        if not label.strip():
+            continue
+        details.append({
+            "label": label.strip(),
+            "value": value.strip() if separator else "",
+        })
+    return details
+
+
+@api.route("/team")
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+def team_dashboard():
+    team_sections = fetch_team_sections(include_inactive=True)
+    return render_template("admin/team.html", team_sections=team_sections)
+
+
+@api.route("/team/member/new", methods=["GET", "POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+def team_member_new():
+    return _handle_team_member_form()
+
+
+@api.route("/team/member/<int:member_id>", methods=["GET", "POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+def team_member_edit(member_id):
+    return _handle_team_member_form(member_id)
+
+
+def _handle_team_member_form(member_id=None):
+    ensure_team_tables()
+    sections = list_team_sections()
+    member = fetch_team_member(member_id) if member_id else None
+    if request.method == "GET":
+        return render_template(
+            "admin/team_member_edit.html",
+            sections=sections,
+            member=member,
+        )
+
+    full_name = request.form.get("full_name", "").strip()
+    section_id = request.form.get("section_id")
+    linkedin_url = request.form.get("linkedin_url", "").strip() or None
+    roles_text = request.form.get("roles_text", "").strip() or None
+    position = int(request.form.get("position") or 0)
+    active = bool(request.form.get("active"))
+    details = _parse_detail_lines(request.form.get("details", ""))
+    additional_info = _parse_lines(request.form.get("additional_info", ""))
+    flex_items = _parse_lines(request.form.get("flex_items", ""))
+
+    if not full_name or not section_id:
+        flash("Name and section are required.", "danger")
+        return render_template(
+            "admin/team_member_edit.html",
+            sections=sections,
+            member=member,
+        ), 400
+
+    section_id = int(section_id)
+
+    if member_id:
+        db.execute(
+            ("UPDATE team_members SET section_id=?, full_name=?, linkedin_url=?, "
+             "roles_text=?, position=?, active=? WHERE id=?"),
+            section_id,
+            full_name,
+            linkedin_url,
+            roles_text,
+            position,
+            int(active),
+            member_id,
+        )
+        db.execute("DELETE FROM team_member_details WHERE member_id=?", member_id)
+        db.execute("DELETE FROM team_member_additional_info WHERE member_id=?", member_id)
+        db.execute("DELETE FROM team_member_flex_items WHERE member_id=?", member_id)
+    else:
+        db.execute(
+            ("INSERT INTO team_members (section_id, full_name, linkedin_url, roles_text, "
+             "position, active) VALUES (?, ?, ?, ?, ?, ?)"),
+            section_id,
+            full_name,
+            linkedin_url,
+            roles_text,
+            position,
+            int(active),
+        )
+        member_id = db.execute("SELECT last_insert_rowid() AS id")[0]["id"]
+
+    for index, detail in enumerate(details, start=1):
+        db.execute(
+            ("INSERT INTO team_member_details (member_id, label, value, position) "
+             "VALUES (?, ?, ?, ?)"),
+            member_id,
+            detail["label"],
+            detail["value"],
+            index,
+        )
+
+    for index, info in enumerate(additional_info, start=1):
+        db.execute(
+            ("INSERT INTO team_member_additional_info (member_id, content, position) "
+             "VALUES (?, ?, ?)"),
+            member_id,
+            info,
+            index,
+        )
+
+    for index, item in enumerate(flex_items, start=1):
+        db.execute(
+            ("INSERT INTO team_member_flex_items (member_id, content, position) "
+             "VALUES (?, ?, ?)"),
+            member_id,
+            item,
+            index,
+        )
+
+    flash("Team profile saved.", "success")
+    return redirect(url_for("admin.team_dashboard"))
+
 @api.route("/problemtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def problem_todo():
