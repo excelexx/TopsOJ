@@ -4,7 +4,81 @@
 {% block active %}Rankings{% endblock %}
 
 {% block main %}
-<h1>User Rankings</h1>
+<style>
+    .nav-tab {
+        margin-left: auto;
+        justify-content: flex-end;
+    }
+
+    .active-tab {
+        background-color: #f6f6f6!important;
+        border: solid #741f22 2px!important;
+    }
+
+    .tab {
+        color: black!important;
+    }
+
+    .dark .active-tab {
+        background-color: #2f2f2f!important;
+        border: solid lightgray 2px!important;
+    }
+
+    .dark .tab {
+        color: white!important;
+    }
+</style>
+
+<div class="flex-desktop">
+    <h1 style="flex: 3.5;">{% if active_tab == "organizations" %}Organizations{% else %}User Rankings{% endif %}</h1>
+    <ul class="nav nav-tabs nav-tab" style="flex: 1;">
+        <li class="nav-item">
+            <a class="tab nav-link {% if active_tab != "organizations" %}active-tab{% endif %}" href="/rankings">Leaderboard</a>
+        </li>
+        <li class="nav-item">
+            <a class="tab nav-link {% if active_tab == "organizations" %}active-tab{% endif %}" href="/rankings?tab=organizations">Organizations</a>
+        </li>
+    </ul>
+</div>
+
+{% if active_tab == "organizations" %}
+<div class="flex-desktop">
+    <div style="flex: 3.5;"></div>
+    <ul class="nav nav-tabs" style="flex: 1;">
+        <li class="nav-item"><a class="tab nav-link {% if not org_private %}active-tab{% endif %}" aria-current="page" href="/rankings?tab=organizations&org_tab=public">Public</a></li>
+        <li class="nav-item"><a class="tab nav-link {% if org_private %}active-tab{% endif %}" aria-current="page" href="/rankings?tab=organizations&org_tab=private" style="margin-left: 5px;">Private</a></li>
+    </ul>
+</div>
+
+{% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+    <a class="btn btn-outline-success" href="/organizations/create" role="button" style="margin-top: 10px;">Create Organization</a>
+{% else %}
+    <br>
+    <p>If you would like to create an organization, please contact us in our <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a>. School clubs get free private organizations!</p>
+{% endif %}
+<div style="overflow-x: auto;">
+    <table class="table table-hover table-full-width">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col" style="width: 35%;">Name</th>
+                <th scope="col" style="width: 25%;">Owner</th>
+                <th scope="col" style="width: 20%;">Members</th>
+                <th scope="col" style="width: 20%;">Private</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in organization_data %}
+                <tr {% if row['id'] in organization_owned %}data-toggle="tooltip" title="You own this organization."{% endif %}>
+                    <td {% if row['id'] in organization_owned %}class="client-username"{% endif %}><a href="/organization/{{ row["id"] }}">{{ row["name"] }}</a></td>
+                    <td class="username{% if row['id'] in organization_owned %} client-username{% endif %}" data-rating="{{ row['rating'] }}" data-admin="{{ row['admin'] }}"><a href="/users/{{ row['owner_username'] }}/profile">{{ row["owner_username"] }}</a></td>
+                    <td {% if row['id'] in organization_owned %}class="client-username"{% endif %}><a href="/organization/{{ row["id"] }}/members">{{ row["users"] }}</a></td>
+                    <td {% if row['id'] in organization_owned %}class="client-username"{% endif %}>{{ 'Yes' if row["private"]  else 'No' }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
 <button type="button" class="btn btn-outline-primary mb-3" data-bs-toggle="modal" data-bs-target="#streakLeaderboardModal">
     View Streak Leaderboard
 </button>
@@ -208,4 +282,5 @@
     document.getElementById("points-date").title = "Since " + formattedDate;
     document.getElementById("users-search").style.top = (document.getElementById("recent-points-lb").offsetHeight + 20) + "px";
 </script>
+{% endif %}
 {% endblock %}
