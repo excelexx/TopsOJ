@@ -25,10 +25,20 @@ def _course_is_visible(course):
 
 @api.route("/courses")
 def courses():
-    courses_data = db.execute(
-        "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
+    can_view_private = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    if can_view_private:
+        courses_data = db.execute(
+            "SELECT * FROM courses ORDER BY date_created DESC"
+        )
+    else:
+        courses_data = db.execute(
+            "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
+        )
+    return render_template(
+        "course/courses.html",
+        courses=courses_data,
+        can_view_private=can_view_private,
     )
-    return render_template("course/courses.html", courses=courses_data)
 
 
 @api.route("/course/<course_id>")
