@@ -99,36 +99,5 @@
 
 {% if not modules and not unassigned_lessons %}
 <div class="alert alert-info">Lessons will be added soon.</div>
-{% block title %}{{ course["name"] }}{% endblock %}
-{% block active %}Courses{% endblock %}
-
-{% block main %}
-<h1 class="mb-3">{{ course["name"] }}</h1>
-
-{% if description_html %}
-<div class="card mb-4">
-    <div class="card-body">
-        {{ description_html | safe }}
-    </div>
-</div>
-{% endif %}
-
-<h2 class="h4">Lessons</h2>
-{% if lessons %}
-<div class="list-group">
-    {% for lesson in lessons %}
-    <a class="list-group-item list-group-item-action" href="/course/{{ course["id"] }}/lesson/{{ lesson["id"] }}">
-        <div class="d-flex w-100 justify-content-between">
-            <h5 class="mb-1">{{ lesson["title"] }}</h5>
-            <small class="text-muted">Lesson {{ loop.index }}</small>
-        </div>
-        {% if lesson["description"] %}
-        <p class="mb-1 text-muted">{{ lesson["description"] }}</p>
-        {% endif %}
-    </a>
-    {% endfor %}
-</div>
-{% else %}
-<p class="text-muted">No lessons have been added to this course yet.</p>
 {% endif %}
 {% endblock %}
