@@ -47,7 +47,7 @@
         width: 100%;
         background-color: rgb(0, 0, 0);
         border: 10px solid transparent;
-        border-image: linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
+        border-image: linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789, #ffd700, rgb(255, 187, 0));
         border-image-slice: 1;
         padding: 10px;
         border-radius: 10px;
@@ -60,16 +60,16 @@
     }
 
     .list-group-item {
-        background-color: black!important;
-        color: white!important;
+        background-color: black !important;
+        color: white !important;
     }
 
     .dark .additional-info {
-        color: black!important;
+        color: black !important;
     }
 
     .dark .additional-info p {
-        color: black!important;
+        color: black !important;
     }
 
     p, h4, .badge, .flex-zone, .list-group-item {
@@ -82,10 +82,10 @@
     }
 
     .badge {
-        font-size: 15px!important;
+        font-size: 15px !important;
         font-weight: bold;
-        padding: 10px!important;
-        border: 2px solid black!important;
+        padding: 10px !important;
+        border: 2px solid black !important;
         background-image: linear-gradient(45deg, #F0F0F0, #D9D9D9, #C0C0C0, #E6E6E6, #D9D9D9, #C0C0C0);
     }
 
@@ -98,99 +98,98 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 
 <h1>Our Team</h1>
-{% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-<div class="team-admin-link">
-    <a class="btn btn-outline-primary" href="/admin/team">Manage team profiles</a>
-</div>
-{% endif %}
-<div id="tab-group">
-    {% for section in team_sections %}
-    <button id="{{ section.slug }}-btn" type="button" class="btn btn-lg btn-outline-primary growable {% if loop.first %}active{% endif %}" style="border-width: 0px;{% if not loop.first %} margin-left: 5px;{% endif %}">{{ section.name }}</button>
-    {% endfor %}
-</div>
 
-{% for section in team_sections %}
-<div class="row {% if not loop.first %}hidden {% endif %}mt-3" id="{{ section.slug }}">
-    {% if section.members %}
-    <div class="row">
-        {% for member in section.members %}
-        <div class="col-sm">
-            <div class="custom-card">
-                <div class="banner">
-                    <h4>{{ member.full_name }}</h4>
-                    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-                    <a class="btn btn-sm btn-outline-light" href="/admin/team/member/{{ member.id }}">Edit</a>
-                    {% endif %}
-                </div>
-                <div class="info-section">
-                    {% for detail in member.details %}
-                    <p><b>{{ detail.label }}:</b> {{ detail.value }}</p>
-                    {% endfor %}
-                    {% if member.linkedin_url %}
-                    <a class="badge bg-primary rounded-pill growable" href="{{ member.linkedin_url }}" target="_blank" rel="noopener" style="color: black!important;">{{ member.full_name }}'s LinkedIn</a>
-                    {% endif %}
-                </div>
-                {% if member.additional_info or member.roles_text %}
-                <div class="additional-info">
-                    <h5>Additional Information</h5>
-                    {% for info in member.additional_info %}
-                    <p>{{ info.content }}</p>
-                    {% endfor %}
-                    {% if member.roles_text %}
-                    <p style="color: #656565; font-style: oblique;">{{ member.roles_text }}</p>
-                    {% endif %}
-                </div>
-                {% endif %}
-            </div>
-            {% if member.flex_items %}
-            <div class="flex-zone-container">
-                <div class="flex-zone">
-                    <div class="flex-zone-header">
-                        <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
-                    </div>
-                    <ul class="list-group">
-                        {% for item in member.flex_items %}
-                        <li class="list-group-item"><b>{{ item.content }}</b></li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            </div>
-            {% endif %}
-        </div>
+{% if not sections %}
+    <div class="alert alert-info mt-3">Team details are coming soon.</div>
+{% else %}
+    <div id="tab-group">
+        {% for section in sections %}
+            <button
+                type="button"
+                class="btn btn-lg btn-outline-primary growable {% if loop.first %}active{% endif %}"
+                data-team-tab="{{ section.slug }}"
+                style="border-width: 0px; {% if not loop.first %}margin-left: 5px;{% endif %}"
+            >
+                {{ section.name }}
+            </button>
         {% endfor %}
     </div>
-    {% else %}
-    <p class="text-muted">No team members listed yet.</p>
-    {% endif %}
-</div>
-{% endfor %}
 
-{% endblock %}
-{% block script %}
+    {% for section in sections %}
+        <div class="row {% if not loop.first %}hidden mt-3{% endif %}" id="section-{{ section.slug }}">
+            {% for member in section.members %}
+                <div class="col-sm">
+                    <div class="custom-card">
+                        <div class="banner">
+                            <h4>{{ member.display_name }}</h4>
+                        </div>
+                        <div class="info-section">
+                            <p><b>Name:</b> {{ member.display_name }}</p>
+                            {% if member.birth_year %}
+                                <p><b>Birth Year:</b> {{ member.birth_year }}</p>
+                            {% endif %}
+                            {% if member.tops_username %}
+                                <p><b>TopsOJ Username:</b> {{ member.tops_username }}</p>
+                            {% endif %}
+                            {% if member.discord_username %}
+                                <p><b>Discord Username:</b> {{ member.discord_username }}</p>
+                            {% endif %}
+                            {% if member.linkedin_url %}
+                                <a class="badge bg-primary rounded-pill growable" href="{{ member.linkedin_url }}" target="_blank" style="color: black !important;">{{ member.display_name }}'s LinkedIn</a>
+                            {% endif %}
+                        </div>
+                        <div class="additional-info">
+                            <h5>Additional Information</h5>
+                            {% if member.bio %}
+                                <p>{{ member.bio }}</p>
+                            {% else %}
+                                <p>Profile details coming soon.</p>
+                            {% endif %}
+                            {% if member.roles %}
+                                <p style="color: #656565; font-style: oblique;">{{ member.roles }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="flex-zone-container">
+                        <div class="flex-zone">
+                            <div class="flex-zone-header">
+                                <h1 style="font-size: 40px; font-weight: bold;">Flex Zone</h1>
+                            </div>
+                            <ul class="list-group">
+                                {% if member.flex_items %}
+                                    {% for item in member.flex_items %}
+                                        <li class="list-group-item"><b>{{ item.content }}</b></li>
+                                    {% endfor %}
+                                {% else %}
+                                    <li class="list-group-item"><b>Flex items coming soon.</b></li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+{% endif %}
+
 <script>
-    const sections = {{ team_sections | map(attribute='slug') | list | tojson }};
-    sections.forEach(section => {
-        const sectionBtn = document.querySelector("#" + section + "-btn");
-        if (!sectionBtn) {
-            return;
-        }
-        sectionBtn.addEventListener("click", function () {
-            sections.forEach(function (s) {
-                const currentSection = document.getElementById(s);
-                if (currentSection) {
-                    currentSection.classList.add("hidden");
-                }
-                const currentButton = document.getElementById(s + "-btn");
-                if (currentButton) {
-                    currentButton.classList.remove("active");
+    const tabButtons = document.querySelectorAll("[data-team-tab]");
+    const sectionPanels = document.querySelectorAll("[id^='section-']");
+
+    tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const target = button.getAttribute("data-team-tab");
+            tabButtons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+            sectionPanels.forEach((panel) => {
+                if (panel.id === `section-${target}`) {
+                    panel.classList.remove("hidden");
+                } else {
+                    panel.classList.add("hidden");
                 }
             });
-            const selectedSection = document.getElementById(section);
-            if (selectedSection) {
-                selectedSection.classList.remove("hidden");
-            }
-            sectionBtn.classList.add("active");
         });
     });
 </script>
+
 {% endblock %}

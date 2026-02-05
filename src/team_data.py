@@ -1,155 +1,122 @@
-from db import db
+from typing import Iterable, List, Optional
 
-TEAM_SECTION_DEFAULTS = [
-    {"slug": "executive-directors", "name": "Executive Directors", "position": 1},
-    {"slug": "directors", "name": "Directors", "position": 2},
-    {"slug": "devs", "name": "Developers", "position": 3},
-    {"slug": "psetters", "name": "Problem Setters", "position": 4},
-    {"slug": "ptesters", "name": "Problem Testers", "position": 5},
-    {"slug": "marketers", "name": "Marketers+", "position": 6},
+
+DEFAULT_TEAM_SECTIONS = [
+    ("Executive Directors", "executive-directors", 0),
+    ("Directors", "directors", 1),
+    ("Developers", "developers", 2),
+    ("Problem Setters", "problem-setters", 3),
+    ("Problem Testers", "problem-testers", 4),
+    ("Marketers+", "marketers", 5),
 ]
 
 
-def ensure_team_tables():
+def _column_names(db, table: str) -> set:
+    return {row["name"] for row in db.execute(f"SELECT name FROM pragma_table_info('{table}')")}
+
+
+def ensure_team_tables(db) -> None:
     db.execute(
         ("CREATE TABLE IF NOT EXISTS team_sections ("
-         "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "slug TEXT NOT NULL UNIQUE, "
-         "name TEXT NOT NULL, "
-         "position INTEGER NOT NULL DEFAULT 0)")
+         "id integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
+         "name text NOT NULL, "
+         "slug text NOT NULL UNIQUE, "
+         "sort_order integer NOT NULL DEFAULT 0)")
     )
     db.execute(
         ("CREATE TABLE IF NOT EXISTS team_members ("
-         "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "section_id INTEGER NOT NULL, "
-         "full_name TEXT NOT NULL, "
-         "linkedin_url TEXT, "
-         "roles_text TEXT, "
-         "position INTEGER NOT NULL DEFAULT 0, "
-         "active INTEGER NOT NULL DEFAULT 1)")
+         "id integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
+         "section_id integer NOT NULL, "
+         "user_id integer, "
+         "display_name text NOT NULL, "
+         "birth_year text, "
+         "tops_username text, "
+         "discord_username text, "
+         "linkedin_url text, "
+         "bio text, "
+         "roles text, "
+         "sort_order integer NOT NULL DEFAULT 0)")
     )
     db.execute(
-        ("CREATE TABLE IF NOT EXISTS team_member_details ("
-         "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "member_id INTEGER NOT NULL, "
-         "label TEXT NOT NULL, "
-         "value TEXT NOT NULL DEFAULT '', "
-         "position INTEGER NOT NULL DEFAULT 0)")
+        ("CREATE TABLE IF NOT EXISTS team_flex_items ("
+         "id integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
+         "member_id integer NOT NULL, "
+         "content text NOT NULL, "
+         "sort_order integer NOT NULL DEFAULT 0)")
     )
-    db.execute(
-        ("CREATE TABLE IF NOT EXISTS team_member_additional_info ("
-         "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "member_id INTEGER NOT NULL, "
-         "content TEXT NOT NULL, "
-         "position INTEGER NOT NULL DEFAULT 0)")
-    )
-    db.execute(
-        ("CREATE TABLE IF NOT EXISTS team_member_flex_items ("
-         "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "member_id INTEGER NOT NULL, "
-         "content TEXT NOT NULL, "
-         "position INTEGER NOT NULL DEFAULT 0)")
-    )
-    seed_team_sections()
+
+    member_columns = _column_names(db, "team_members")
+    if "user_id" not in member_columns:
+        db.execute("ALTER TABLE team_members ADD COLUMN user_id integer")
+    if "tops_username" not in member_columns:
+        db.execute("ALTER TABLE team_members ADD COLUMN tops_username text")
+    if "discord_username" not in member_columns:
+        db.execute("ALTER TABLE team_members ADD COLUMN discord_username text")
+    if "linkedin_url" not in member_columns:
+        db.execute("ALTER TABLE team_members ADD COLUMN linkedin_url text")
+    if "bio" not in member_columns:
+        db.execute("ALTER TABLE team_members ADD COLUMN bio text")
+    if "roles" not in member_columns:
+        db.execute("ALTER TABLE team_members ADD COLUMN roles text")
+    if "sort_order" not in member_columns:
+        db.execute("ALTER TABLE team_members ADD COLUMN sort_order integer NOT NULL DEFAULT 0")
+
+    section_columns = _column_names(db, "team_sections")
+    if "sort_order" not in section_columns:
+        db.execute("ALTER TABLE team_sections ADD COLUMN sort_order integer NOT NULL DEFAULT 0")
+
+    flex_columns = _column_names(db, "team_flex_items")
+    if "sort_order" not in flex_columns:
+        db.execute("ALTER TABLE team_flex_items ADD COLUMN sort_order integer NOT NULL DEFAULT 0")
+
+    _ensure_default_sections(db)
 
 
-def seed_team_sections():
-    count = db.execute("SELECT COUNT(*) AS cnt FROM team_sections")[0]["cnt"]
-    if count:
+def _ensure_default_sections(db) -> None:
+    existing = db.execute("SELECT id, slug FROM team_sections")
+    if not existing:
+        for name, slug, order in DEFAULT_TEAM_SECTIONS:
+            db.execute(
+                ("INSERT INTO team_sections (name, slug, sort_order) "
+                 "VALUES (?, ?, ?)"),
+                name,
+                slug,
+                order,
+            )
         return
-    for section in TEAM_SECTION_DEFAULTS:
-        db.execute(
-            ("INSERT INTO team_sections (slug, name, position) "
-             "VALUES (:slug, :name, :position)"),
-            slug=section["slug"],
-            name=section["name"],
-            position=section["position"],
-        )
+    existing_slugs = {row["slug"] for row in existing}
+    for name, slug, order in DEFAULT_TEAM_SECTIONS:
+        if slug not in existing_slugs:
+            db.execute(
+                ("INSERT INTO team_sections (name, slug, sort_order) "
+                 "VALUES (?, ?, ?)"),
+                name,
+                slug,
+                order,
+            )
 
 
-def fetch_team_sections(include_inactive=False):
-    ensure_team_tables()
-    sections = db.execute(
-        "SELECT id, slug, name FROM team_sections ORDER BY position ASC, id ASC"
-    )
-    active_filter = "" if include_inactive else "WHERE active=1"
-    members = db.execute(
-        f"SELECT * FROM team_members {active_filter} ORDER BY position ASC, id ASC"
-    )
-    details = db.execute(
-        "SELECT * FROM team_member_details ORDER BY position ASC, id ASC"
-    )
-    additional_info = db.execute(
-        "SELECT * FROM team_member_additional_info ORDER BY position ASC, id ASC"
-    )
-    flex_items = db.execute(
-        "SELECT * FROM team_member_flex_items ORDER BY position ASC, id ASC"
-    )
-
-    details_by_member = {}
-    for detail in details:
-        details_by_member.setdefault(detail["member_id"], []).append(detail)
-
-    additional_by_member = {}
-    for info in additional_info:
-        additional_by_member.setdefault(info["member_id"], []).append(info)
-
-    flex_by_member = {}
-    for item in flex_items:
-        flex_by_member.setdefault(item["member_id"], []).append(item)
-
-    for member in members:
-        member_id = member["id"]
-        member_details = details_by_member.get(member_id, [])
-        has_name = any(
-            detail["label"].strip().lower() == "name"
-            for detail in member_details
-        )
-        if not has_name:
-            member_details.insert(0, {
-                "label": "Name",
-                "value": member["full_name"],
-            })
-        member["details"] = member_details
-        member["additional_info"] = additional_by_member.get(member_id, [])
-        member["flex_items"] = flex_by_member.get(member_id, [])
-
-    members_by_section = {}
-    for member in members:
-        members_by_section.setdefault(member["section_id"], []).append(member)
-
-    for section in sections:
-        section["members"] = members_by_section.get(section["id"], [])
-
-    return sections
+def fetch_team_sections(db) -> List[dict]:
+    return db.execute("SELECT * FROM team_sections ORDER BY sort_order, id")
 
 
-def fetch_team_member(member_id):
-    ensure_team_tables()
-    member_rows = db.execute("SELECT * FROM team_members WHERE id=?", member_id)
-    if not member_rows:
-        return None
-    member = member_rows[0]
-    member["details"] = db.execute(
-        ("SELECT * FROM team_member_details WHERE member_id=? "
-         "ORDER BY position ASC, id ASC"),
-        member_id
-    )
-    member["additional_info"] = db.execute(
-        ("SELECT * FROM team_member_additional_info WHERE member_id=? "
-         "ORDER BY position ASC, id ASC"),
-        member_id
-    )
-    member["flex_items"] = db.execute(
-        ("SELECT * FROM team_member_flex_items WHERE member_id=? "
-         "ORDER BY position ASC, id ASC"),
-        member_id
-    )
-    return member
-
-
-def list_team_sections():
-    ensure_team_tables()
+def fetch_team_members(db, section_ids: Optional[Iterable[int]] = None) -> List[dict]:
+    if not section_ids:
+        return db.execute("SELECT * FROM team_members ORDER BY sort_order, id")
+    section_ids = list(section_ids)
     return db.execute(
-        "SELECT id, slug, name FROM team_sections ORDER BY position ASC, id ASC"
+        ("SELECT * FROM team_members WHERE section_id IN (?) "
+         "ORDER BY sort_order, id"),
+        section_ids,
+    )
+
+
+def fetch_team_flex_items(db, member_ids: Optional[Iterable[int]] = None) -> List[dict]:
+    if not member_ids:
+        return []
+    member_ids = list(member_ids)
+    return db.execute(
+        ("SELECT * FROM team_flex_items WHERE member_id IN (?) "
+         "ORDER BY sort_order, id"),
+        member_ids,
     )
