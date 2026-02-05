@@ -32,6 +32,8 @@
 </div>
 {% else %}
 <div class="alert alert-info">No public courses are available yet.</div>
+{% endif %}
+
 <h1>Courses</h1>
 <p class="text-muted">Manage course drafts, modules, and lessons.</p>
 
@@ -39,9 +41,7 @@
     <a class="btn btn-primary" href="/courses/create">Create Course</a>
 </div>
 
-{% if courses|length == 0 %}
-    <p>No courses yet.</p>
-{% else %}
+{% if courses %}
 <div class="table-responsive">
     <table class="table table-striped align-middle">
         <thead>
@@ -74,5 +74,7 @@
         </tbody>
     </table>
 </div>
+{% else %}
+<p>No courses yet.</p>
 {% endif %}
 {% endblock %}
