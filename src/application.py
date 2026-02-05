@@ -2531,40 +2531,10 @@ def user_submissions():
     return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
 
 @app.route("/courses")
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def courses():
-    ensure_course_tables()
-    if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
-        course_list = db.execute(
-            "SELECT id, name, public, date_created FROM courses ORDER BY date_created DESC"
-        )
-    else:
-        course_list = db.execute(
-            ("SELECT id, name, public, date_created FROM courses "
-             "WHERE public = 1 ORDER BY date_created DESC")
-        )
+    course_list = db.execute("SELECT * FROM courses ORDER BY date_created DESC")
     return render_template("course/courses.html", courses=course_list)
-
-
-@app.route("/my-courses")
-@login_required
-def my_courses():
-    ensure_course_tables()
-    enrolled_courses = db.execute(
-        ("SELECT c.id, c.name, c.public, ce.enrolled_at, "
-         "cp.progress_percent, cp.completed_at, cp.last_accessed "
-         "FROM course_enrollments ce "
-         "JOIN courses c ON c.id = ce.course_id "
-         "LEFT JOIN course_progress cp "
-         "ON cp.user_id = ce.user_id AND cp.course_id = ce.course_id "
-         "WHERE ce.user_id = ? "
-         "ORDER BY ce.enrolled_at DESC"),
-        session["user_id"],
-    )
-    for course in enrolled_courses:
-        progress_percent = course.get("progress_percent")
-        course["progress_percent"] = progress_percent if progress_percent is not None else 0
-        course["completed"] = bool(course.get("completed_at") or course["progress_percent"] >= 100)
-    return render_template("course/my_courses.html", courses=enrolled_courses)
 
 @app.route("/courses/create", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
