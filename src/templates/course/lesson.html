@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ lesson.title or course.name }}{% endblock %}
+{% block active %}Courses{% endblock %}
+
+{% block main %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/courses">Courses</a></li>
+        <li class="breadcrumb-item"><a href="/course/{{ course.id }}">{{ course.name }}</a></li>
+        {% if module %}
+        <li class="breadcrumb-item active" aria-current="page">{{ module.title }}</li>
+        {% endif %}
+    </ol>
+</nav>
+
+<div class="mb-4">
+    <h1 class="mb-2">{{ lesson.title or "Lesson" }}</h1>
+    {% if lesson.summary %}
+    <p class="text-muted">{{ lesson.summary }}</p>
+    {% elif lesson.description %}
+    <p class="text-muted">{{ lesson.description }}</p>
+    {% endif %}
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        {% if lesson.content_html %}
+        {{ lesson.content_html | safe }}
+        {% elif lesson.content_md %}
+        <pre class="mb-0">{{ lesson.content_md }}</pre>
+        {% else %}
+        <p class="text-muted mb-0">Lesson content will appear here soon.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% if resources %}
+<div>
+    <h4>Resources</h4>
+    <div class="list-group">
+        {% for resource in resources %}
+        <div class="list-group-item d-flex justify-content-between align-items-start">
+            <div>
+                <div class="fw-semibold">{{ resource.title or "Resource" }}</div>
+                {% if resource.description %}
+                <div class="text-muted small">{{ resource.description }}</div>
+                {% endif %}
+                {% if resource.resource_type %}
+                <div class="badge bg-light text-dark mt-2">{{ resource.resource_type }}</div>
+                {% endif %}
+            </div>
+            {% if resource.url %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ resource.url }}" target="_blank">Open</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

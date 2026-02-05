@@ -173,7 +173,7 @@ from views.organization import api as view_organization  # noqa
 from views.tournament import api as view_tournament
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
-app.register_blueprint(view_course, url_prefix="/course")
+app.register_blueprint(view_course)
 app.register_blueprint(view_problem, url_prefix="/problem")
 app.register_blueprint(view_admin, url_prefix="/admin")
 app.register_blueprint(view_organization, url_prefix="/organization")
@@ -2479,10 +2479,6 @@ def user_submissions():
                               " ORDER BY submissions.date ASC LIMIT 50 OFFSET ?"), *args)
 
     return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
-
-@app.route("/courses")
-def courses():
-    return render_template("course/courses.html")
 
 @app.route("/courses/create", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
