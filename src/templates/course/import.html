@@ -8,6 +8,73 @@
 <p class="lead">
     Upload a JSON curriculum package or a ZIP containing <code>curriculum.json</code>.
 </p>
+<div class="mb-4">
+    <h2 class="h5">JSON format guide</h2>
+    <p class="text-muted mb-2">
+        Each import expects one or more course packages. You can upload a single package object,
+        an array of packages, or an object with a <code>courses</code> array. IDs must be
+        alphanumeric and may include underscores or dashes.
+    </p>
+    <ul class="mb-3">
+        <li><strong>Top-level fields:</strong> <code>schema_version</code> (must be <code>1</code>), <code>course</code>, <code>modules</code>.</li>
+        <li><strong>Course:</strong> <code>id</code>, <code>name</code>, <code>summary_md</code>, <code>summary_html</code>,
+            <code>description_md</code>, <code>description_html</code>, <code>public</code>.</li>
+        <li><strong>Module:</strong> <code>id</code>, <code>title</code>, <code>order</code>, <code>lessons</code> (non-empty list).</li>
+        <li><strong>Lesson:</strong> <code>id</code>, <code>title</code>, <code>order</code>, <code>summary_md</code>,
+            <code>content_md</code>, <code>resources</code>, <code>problem_sets</code>.</li>
+        <li><strong>Resource:</strong> <code>title</code>, <code>type</code>.</li>
+        <li><strong>Problem set:</strong> <code>id</code>, <code>title</code>, <code>problems</code>.</li>
+        <li><strong>Problem:</strong> <code>id</code>, <code>title</code>, <code>prompt_md</code>, <code>solution_md</code>,
+            <code>difficulty</code>.</li>
+    </ul>
+    <p class="text-muted mb-2">Minimal example:</p>
+    <pre class="bg-light border rounded p-3 mb-0"><code>{
+  "schema_version": 1,
+  "course": {
+    "id": "intro_algorithms",
+    "name": "Intro to Algorithms",
+    "summary_md": "Short markdown summary.",
+    "summary_html": "<p>Short markdown summary.</p>",
+    "description_md": "Longer markdown description.",
+    "description_html": "<p>Longer markdown description.</p>",
+    "public": true
+  },
+  "modules": [
+    {
+      "id": "basics",
+      "title": "Basics",
+      "order": 1,
+      "lessons": [
+        {
+          "id": "big_o",
+          "title": "Big-O Notation",
+          "order": 1,
+          "summary_md": "Lesson summary.",
+          "content_md": "Lesson content in markdown.",
+          "resources": [
+            { "title": "Cheat Sheet", "type": "pdf" }
+          ],
+          "problem_sets": [
+            {
+              "id": "big_o_practice",
+              "title": "Practice Problems",
+              "problems": [
+                {
+                  "id": "p1",
+                  "title": "Analyze runtime",
+                  "prompt_md": "Explain the runtime of...",
+                  "solution_md": "The runtime is...",
+                  "difficulty": "easy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}</code></pre>
+</div>
 <form autocomplete="off" method="post" enctype="multipart/form-data">
     <div class="form-floating mb-3">
         <input class="form-control" type="file" id="package_file" name="package_file" required>
