@@ -1,6 +1,50 @@
-{% if can_manage_courses %}
-<h2 class="mt-5">Course Management</h2>
+{% extends "layout.html" %}
+
+{% block title %}Courses{% endblock %}
+{% block active %}Courses{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Courses</h1>
+        {% if can_view_private %}
+        <p class="text-muted mb-0">Browse published and draft courses.</p>
+        {% else %}
+        <p class="text-muted mb-0">Browse our public courses and start learning.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% if courses %}
+<div class="row row-cols-1 row-cols-lg-2 g-4">
+    {% for course in courses %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h4 class="card-title mb-2">{{ course.name }}</h4>
+                {% if can_view_private and not course.public %}
+                <span class="badge bg-secondary mb-2 align-self-start">Draft</span>
+                {% endif %}
+                {% set summary = course.summary or course.short_description or course.description_html or course.description_md %}
+                {% if summary %}
+                <div class="card-text text-muted mb-3">{{ summary | safe }}</div>
+                {% endif %}
+                <div class="mt-auto">
+                    <a class="btn btn-primary" href="/course/{{ course.id }}">View course</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+{% if can_view_private %}
+<div class="alert alert-info">No courses are available yet.</div>
+<h1>Courses</h1>
 <p class="text-muted">Manage course drafts, modules, and lessons.</p>
+{% else %}
+<div class="alert alert-info">No public courses are available yet.</div>
+{% endif %}
 
 <div class="mb-3">
     <a class="btn btn-primary" href="/courses/create">Create Course</a>

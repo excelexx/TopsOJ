@@ -38,15 +38,19 @@ def _course_card_summary(course: dict) -> str | None:
 
 @api.route("/courses")
 def courses():
-    is_admin = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
-    public_courses = db.execute(
-        "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
-    )
-    can_manage_courses = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    can_view_private = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    if can_view_private:
+        courses_data = db.execute(
+            "SELECT * FROM courses ORDER BY date_created DESC"
+        )
+    else:
+        courses_data = db.execute(
+            "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
+        )
     return render_template(
         "course/courses.html",
         courses=courses_data,
-        can_manage_courses=can_manage_courses
+        can_view_private=can_view_private,
     )
 
 
