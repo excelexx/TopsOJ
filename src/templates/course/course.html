@@ -1,5 +1,104 @@
 {% extends "layout.html" %}
 
+{% block title %}{{ course.name }}{% endblock %}
+{% block active %}Courses{% endblock %}
+
+{% block main %}
+<div class="mb-4">
+    <h1 class="mb-2">{{ course.name }}</h1>
+    {% if course.description_html %}
+    <div class="lead text-muted">{{ course.description_html | safe }}</div>
+    {% elif course.description_md %}
+    <div class="lead text-muted">{{ course.description_md }}</div>
+    {% endif %}
+</div>
+
+{% if course_resources %}
+<div class="mb-5">
+    <h4>Course resources</h4>
+    <ul class="list-group">
+        {% for resource in course_resources %}
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div>
+                <div class="fw-semibold">{{ resource.title or "Resource" }}</div>
+                {% if resource.description %}
+                <div class="text-muted small">{{ resource.description }}</div>
+                {% endif %}
+            </div>
+            {% if resource.url %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ resource.url }}" target="_blank">Open</a>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Modules & lessons</h3>
+</div>
+
+{% if modules %}
+<div class="d-grid gap-4">
+    {% for module in modules %}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title mb-1">{{ module.title or "Module" }}</h4>
+            {% if module.description %}
+            <p class="text-muted mb-3">{{ module.description }}</p>
+            {% endif %}
+            <ul class="list-group list-group-flush">
+                {% for lesson in lessons_by_module.get(module.id, []) %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <a class="fw-semibold" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
+                            {{ lesson.title or "Lesson" }}
+                        </a>
+                        {% if lesson.summary or lesson.description %}
+                        <div class="text-muted small">{{ lesson.summary or lesson.description }}</div>
+                        {% endif %}
+                    </div>
+                    {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}
+                    {% if lesson_resources %}
+                    <span class="badge bg-secondary">{{ lesson_resources | length }} resources</span>
+                    {% endif %}
+                </li>
+                {% else %}
+                <li class="list-group-item text-muted">No lessons are available in this module yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if unassigned_lessons %}
+<div class="mt-4">
+    <h4>Additional lessons</h4>
+    <ul class="list-group">
+        {% for lesson in unassigned_lessons %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <a class="fw-semibold" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
+                    {{ lesson.title or "Lesson" }}
+                </a>
+                {% if lesson.summary or lesson.description %}
+                <div class="text-muted small">{{ lesson.summary or lesson.description }}</div>
+                {% endif %}
+            </div>
+            {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}
+            {% if lesson_resources %}
+            <span class="badge bg-secondary">{{ lesson_resources | length }} resources</span>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if not modules and not unassigned_lessons %}
+<div class="alert alert-info">Lessons will be added soon.</div>
 {% block title %}{{ course["name"] }}{% endblock %}
 {% block active %}Courses{% endblock %}
 
