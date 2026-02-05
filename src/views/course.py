@@ -38,12 +38,21 @@ def _course_card_summary(course: dict) -> str | None:
 
 @api.route("/courses")
 def courses():
-    courses_data = db.execute(
+    is_admin = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    public_courses = db.execute(
         "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
     )
-    for course in courses_data:
-        course["card_summary"] = _course_card_summary(course)
-    return render_template("course/courses.html", courses=courses_data)
+    all_courses = []
+    if is_admin:
+        all_courses = db.execute(
+            "SELECT * FROM courses ORDER BY date_created DESC"
+        )
+    return render_template(
+        "course/courses.html",
+        public_courses=public_courses,
+        all_courses=all_courses,
+        is_admin=is_admin
+    )
 
 
 @api.route("/course/<course_id>")
