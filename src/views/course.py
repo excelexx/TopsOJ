@@ -28,7 +28,12 @@ def courses():
     courses_data = db.execute(
         "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
     )
-    return render_template("course/courses.html", courses=courses_data)
+    can_manage_courses = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    return render_template(
+        "course/courses.html",
+        courses=courses_data,
+        can_manage_courses=can_manage_courses
+    )
 
 
 @api.route("/course/<course_id>")
