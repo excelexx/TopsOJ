@@ -1,4 +1,5 @@
-from flask import Blueprint, flash, redirect, render_template, request, session
+from flask import Blueprint, flash, redirect, render_template, session, current_app as app
+from pathlib import Path
 
 import logging
 import os
@@ -10,164 +11,131 @@ from db import db
 api = Blueprint("course", __name__)
 logger = logging.getLogger("TOPSOJ")
 
-
-def get_table_columns(table_name: str) -> set:
-    result = db.execute(f"SELECT name FROM pragma_table_info('{table_name}')")
-    return {column["name"] for column in result}
+COURSE_METADATA_ROOT = Path("metadata/courses")
 
 
-def ensure_course_tables():
-    db.execute(
-        ("CREATE TABLE IF NOT EXISTS courses ("
-         "id varchar(64) NOT NULL PRIMARY KEY, "
-         "name varchar(256) NOT NULL, "
-         "public boolean NOT NULL DEFAULT(0), "
-         "date_created datetime NOT NULL DEFAULT (datetime('now')))"
-         )
-    )
+def ensure_course_tables() -> None:
     db.execute(
         ("CREATE TABLE IF NOT EXISTS course_enrollments ("
-         "course_id varchar(64) NOT NULL, "
          "user_id integer NOT NULL, "
-         "role varchar(32) NOT NULL DEFAULT('student'), "
-         "PRIMARY KEY (course_id, user_id))"
-         )
-    )
-    db.execute(
-        ("CREATE TABLE IF NOT EXISTS course_lessons ("
-         "id integer PRIMARY KEY AUTOINCREMENT, "
          "course_id varchar(64) NOT NULL, "
-         "title varchar(256) NOT NULL, "
-         "description text, "
-         "position integer NOT NULL DEFAULT(0))"
-         )
+         "enrolled_at datetime NOT NULL DEFAULT (datetime('now')), "
+         "PRIMARY KEY (user_id, course_id))")
     )
     db.execute(
-        ("CREATE TABLE IF NOT EXISTS course_lessons_problems ("
-         "lesson_id integer NOT NULL, "
-         "problem_id varchar(64) NOT NULL, "
-         "position integer NOT NULL DEFAULT(0), "
-         "PRIMARY KEY (lesson_id, problem_id))"
-         )
+        ("CREATE TABLE IF NOT EXISTS course_progress ("
+         "user_id integer NOT NULL, "
+         "course_id varchar(64) NOT NULL, "
+         "progress_percent integer NOT NULL DEFAULT (0), "
+         "completed_at datetime, "
+         "last_accessed datetime, "
+         "PRIMARY KEY (user_id, course_id))")
     )
 
-    courses_columns = get_table_columns("courses")
-    if "public" not in courses_columns:
-        db.execute("ALTER TABLE courses ADD COLUMN public boolean NOT NULL DEFAULT(0)")
-    if "date_created" not in courses_columns:
-        db.execute("ALTER TABLE courses ADD COLUMN date_created datetime")
 
-    enrollment_columns = get_table_columns("course_enrollments")
-    if "role" not in enrollment_columns:
-        db.execute("ALTER TABLE course_enrollments ADD COLUMN role varchar(32) NOT NULL DEFAULT('student')")
-
-    lesson_columns = get_table_columns("course_lessons")
-    if "description" not in lesson_columns:
-        db.execute("ALTER TABLE course_lessons ADD COLUMN description text")
-    if "position" not in lesson_columns:
-        db.execute("ALTER TABLE course_lessons ADD COLUMN position integer NOT NULL DEFAULT(0)")
-
-    mapping_columns = get_table_columns("course_lessons_problems")
-    if "position" not in mapping_columns:
-        db.execute("ALTER TABLE course_lessons_problems ADD COLUMN position integer NOT NULL DEFAULT(0)")
-
-
-def can_access_course(course, user_id: Optional[int]) -> bool:
-    if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
-        return True
-    if course.get("public"):
-        return True
-    if user_id is None:
-        return False
-    enrolled = db.execute(
-        "SELECT 1 FROM course_enrollments WHERE course_id=:cid AND user_id=:uid",
-        cid=course["id"],
-        uid=user_id,
-    )
-    return bool(enrolled)
+def load_course_description(course_id: str) -> str:
+    description_path = COURSE_METADATA_ROOT / course_id / "description.html"
+    if description_path.exists():
+        return read_file(str(description_path))
+    return "<p>No description has been published for this course yet.</p>"
 
 
 @api.route("/<course_id>")
-def course_home(course_id):
+def course_detail(course_id):
     ensure_course_tables()
-    course_info = db.execute("SELECT * FROM courses WHERE id=:cid", cid=course_id)
-    if len(course_info) != 1:
+    course_rows = db.execute("SELECT id, name, public, date_created FROM courses WHERE id = ?", course_id)
+    if not course_rows:
+        return render_template("error/404.html"), 404
+    course = course_rows[0]
+    if not course["public"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         return render_template("error/404.html"), 404
 
-    course = course_info[0]
-    user_id = session.get("user_id")
-    if not can_access_course(course, user_id):
-        if user_id is None:
-            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
-        flash("You are not enrolled in this course.", "danger")
-        return redirect("/courses")
+    enrollment = None
+    progress = None
+    progress_percent = 0
+    completed = False
 
-    description_path = os.path.join("metadata", "courses", course_id, "description.html")
-    description_html = read_file(description_path) if os.path.exists(description_path) else ""
-
-    lessons = db.execute(
-        ("SELECT * FROM course_lessons "
-         "WHERE course_id=:cid "
-         "ORDER BY position ASC, id ASC"),
-        cid=course_id,
-    )
+    if session.get("user_id"):
+        enrollment_rows = db.execute(
+            "SELECT enrolled_at FROM course_enrollments WHERE user_id = ? AND course_id = ?",
+            session["user_id"],
+            course_id,
+        )
+        if enrollment_rows:
+            enrollment = enrollment_rows[0]
+            progress_rows = db.execute(
+                ("SELECT progress_percent, completed_at, last_accessed "
+                 "FROM course_progress WHERE user_id = ? AND course_id = ?"),
+                session["user_id"],
+                course_id,
+            )
+            if progress_rows:
+                progress = progress_rows[0]
+                progress_percent = progress.get("progress_percent") or 0
+                completed = bool(progress.get("completed_at") or progress_percent >= 100)
 
     return render_template(
-        "course/course.html",
+        "course/detail.html",
         course=course,
-        lessons=lessons,
-        description_html=description_html,
+        description_html=load_course_description(course_id),
+        enrollment=enrollment,
+        progress=progress,
+        progress_percent=progress_percent,
+        completed=completed,
     )
 
 
-@api.route("/<course_id>/lesson/<int:lesson_id>")
-def course_lesson(course_id, lesson_id):
+@api.route("/<course_id>/enroll", methods=["POST"])
+@login_required
+def enroll_in_course(course_id):
     ensure_course_tables()
-    course_info = db.execute("SELECT * FROM courses WHERE id=:cid", cid=course_id)
-    if len(course_info) != 1:
+    course_rows = db.execute("SELECT id, public FROM courses WHERE id = ?", course_id)
+    if not course_rows:
+        return render_template("error/404.html"), 404
+    course = course_rows[0]
+    if not course["public"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         return render_template("error/404.html"), 404
 
-    course = course_info[0]
-    user_id = session.get("user_id")
-    if not can_access_course(course, user_id):
-        if user_id is None:
-            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
-        flash("You are not enrolled in this course.", "danger")
-        return redirect("/courses")
-
-    lesson_info = db.execute(
-        "SELECT * FROM course_lessons WHERE id=:lid AND course_id=:cid",
-        lid=lesson_id,
-        cid=course_id,
+    db.execute(
+        ("INSERT OR IGNORE INTO course_enrollments (user_id, course_id, enrolled_at) "
+         "VALUES (?, ?, datetime('now'))"),
+        session["user_id"],
+        course_id,
     )
-    if len(lesson_info) != 1:
-        return render_template("error/404.html"), 404
-
-    lesson = lesson_info[0]
-    solved_user_id = user_id if user_id is not None else -1
-    problems = db.execute(
-        ("SELECT p.id, p.name, p.point_value, p.category, clp.position, "
-         "CASE WHEN ps.problem_id IS NULL THEN 0 ELSE 1 END AS solved "
-         "FROM course_lessons_problems clp "
-         "JOIN problems p ON p.id = clp.problem_id "
-         "LEFT JOIN problem_solved ps "
-         "ON ps.problem_id = p.id AND ps.user_id = :uid "
-         "WHERE clp.lesson_id = :lid "
-         "ORDER BY clp.position ASC, p.name ASC"),
-        uid=solved_user_id,
-        lid=lesson_id,
+    db.execute(
+        ("INSERT OR IGNORE INTO course_progress (user_id, course_id, progress_percent, last_accessed) "
+         "VALUES (?, ?, 0, datetime('now'))"),
+        session["user_id"],
+        course_id,
     )
 
-    total_problems = len(problems)
-    completed_problems = sum(1 for problem in problems if problem["solved"])
-    completion_rate = int((completed_problems / total_problems) * 100) if total_problems else 0
+    flash("You are now enrolled in this course.", "success")
+    return redirect(f"/course/{course_id}")
 
-    return render_template(
-        "course/lesson.html",
-        course=course,
-        lesson=lesson,
-        problems=problems,
-        total_problems=total_problems,
-        completed_problems=completed_problems,
-        completion_rate=completion_rate,
+
+@api.route("/<course_id>/continue", methods=["POST"])
+@login_required
+def continue_course(course_id):
+    ensure_course_tables()
+    enrollment_rows = db.execute(
+        "SELECT enrolled_at FROM course_enrollments WHERE user_id = ? AND course_id = ?",
+        session["user_id"],
+        course_id,
     )
+    if not enrollment_rows:
+        flash("Please enroll in the course before continuing.", "warning")
+        return redirect(f"/course/{course_id}")
+
+    db.execute(
+        ("INSERT OR IGNORE INTO course_progress (user_id, course_id, progress_percent, last_accessed) "
+         "VALUES (?, ?, 0, datetime('now'))"),
+        session["user_id"],
+        course_id,
+    )
+    db.execute(
+        "UPDATE course_progress SET last_accessed = datetime('now') WHERE user_id = ? AND course_id = ?",
+        session["user_id"],
+        course_id,
+    )
+
+    return redirect(f"/course/{course_id}")
