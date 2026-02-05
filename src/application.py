@@ -2481,8 +2481,10 @@ def user_submissions():
     return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
 
 @app.route("/courses")
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def courses():
-    return render_template("course/courses.html")
+    course_list = db.execute("SELECT * FROM courses ORDER BY date_created DESC")
+    return render_template("course/courses.html", courses=course_list)
 
 @app.route("/courses/create", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])

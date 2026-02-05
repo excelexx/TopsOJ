@@ -5,5 +5,46 @@
 
 {% block main %}
 <h1>Courses</h1>
-<p>Coming Soon!</p>
+<p class="text-muted">Manage course drafts, modules, and lessons.</p>
+
+<div class="mb-3">
+    <a class="btn btn-primary" href="/courses/create">Create Course</a>
+</div>
+
+{% if courses|length == 0 %}
+    <p>No courses yet.</p>
+{% else %}
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Course ID</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course['name'] }}</td>
+                <td>{{ course['id'] }}</td>
+                <td>
+                    {% if course['public'] %}
+                        <span class="badge bg-success">Published</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Draft</span>
+                    {% endif %}
+                </td>
+                <td>{{ course['date_created'] }}</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" href="/course/{{ course['id'] }}/edit">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
 {% endblock %}
