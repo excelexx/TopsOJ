@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block title %}Team Member{% endblock %}
+{% block active %}Admin{% endblock %}
+
+{% block main %}
+<h1>{{ "Edit" if member else "Add" }} Team Member</h1>
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-floating mb-3">
+                <input class="form-control" id="full_name" name="full_name" placeholder="Full name" value="{{ member.full_name if member else '' }}" required>
+                <label for="full_name">Full name</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating mb-3">
+                <select class="form-select" id="section_id" name="section_id" required>
+                    <option value="" disabled {% if not member %}selected{% endif %}>Select section</option>
+                    {% for section in sections %}
+                    <option value="{{ section.id }}" {% if member and member.section_id == section.id %}selected{% endif %}>{{ section.name }}</option>
+                    {% endfor %}
+                </select>
+                <label for="section_id">Section</label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-floating mb-3">
+                <input class="form-control" id="linkedin_url" name="linkedin_url" placeholder="LinkedIn URL" value="{{ member.linkedin_url if member and member.linkedin_url else '' }}">
+                <label for="linkedin_url">LinkedIn URL</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-floating mb-3">
+                <input class="form-control" id="position" name="position" type="number" value="{{ member.position if member else 0 }}">
+                <label for="position">Position</label>
+            </div>
+        </div>
+        <div class="col-md-3 d-flex align-items-center">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="active" name="active" {% if member is none or member.active %}checked{% endif %}>
+                <label class="form-check-label" for="active">Active</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="roles_text" class="form-label">Roles (italic line)</label>
+        <textarea class="form-control" id="roles_text" name="roles_text" rows="2">{{ member.roles_text if member and member.roles_text else '' }}</textarea>
+    </div>
+
+    {% set detail_lines = namespace(values=[]) %}
+    {% if member %}
+        {% for detail in member.details %}
+            {% set _ = detail_lines.values.append(detail.label ~ ': ' ~ detail.value) %}
+        {% endfor %}
+    {% endif %}
+    <div class="mb-3">
+        <label for="details" class="form-label">Profile details (one per line, "Label: Value")</label>
+        <textarea class="form-control" id="details" name="details" rows="5">{{ detail_lines.values | join('\n') }}</textarea>
+    </div>
+
+    {% set info_lines = namespace(values=[]) %}
+    {% if member %}
+        {% for info in member.additional_info %}
+            {% set _ = info_lines.values.append(info.content) %}
+        {% endfor %}
+    {% endif %}
+    <div class="mb-3">
+        <label for="additional_info" class="form-label">Additional info paragraphs (one per line)</label>
+        <textarea class="form-control" id="additional_info" name="additional_info" rows="4">{{ info_lines.values | join('\n') }}</textarea>
+    </div>
+
+    {% set flex_lines = namespace(values=[]) %}
+    {% if member %}
+        {% for item in member.flex_items %}
+            {% set _ = flex_lines.values.append(item.content) %}
+        {% endfor %}
+    {% endif %}
+    <div class="mb-3">
+        <label for="flex_items" class="form-label">Flex items (one per line)</label>
+        <textarea class="form-control" id="flex_items" name="flex_items" rows="4">{{ flex_lines.values | join('\n') }}</textarea>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-outline-secondary" href="/admin/team">Cancel</a>
+    </div>
+</form>
+{% endblock %}

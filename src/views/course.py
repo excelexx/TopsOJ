@@ -2,6 +2,7 @@ from flask import Blueprint, render_template
 
 from flask import Blueprint, flash, redirect, render_template, session, current_app as app
 from pathlib import Path
+from markupsafe import escape
 
 import json
 import logging
@@ -23,9 +24,22 @@ def _course_is_visible(course):
     return check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 
 
+def _course_card_summary(course: dict) -> str | None:
+    summary = (
+        course.get("summary")
+        or course.get("short_description")
+        or course.get("description_html")
+        or course.get("description_md")
+    )
+    if not summary:
+        return None
+    return escape(summary)
+
+
 @api.route("/courses")
 def courses():
-    courses_data = db.execute(
+    is_admin = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    public_courses = db.execute(
         "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
     )
     can_manage_courses = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
