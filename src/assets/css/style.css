@@ -869,6 +869,56 @@ input[type="range"]:active::-webkit-slider-thumb{
     overflow-wrap: break-word;
 }
 
+.profile-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 45%, #38bdf8 100%);
+    color: #f8fafc;
+    margin-bottom: 24px;
+    box-shadow: 0 18px 35px rgba(15, 23, 42, 0.2);
+}
+
+.profile-banner__content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-banner__title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.profile-banner__subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.profile-banner__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.profile-banner__meta strong {
+    font-size: 20px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.profile-banner--compact {
+    margin-bottom: 16px;
+}
+
 .cardProfileDiv {
     border-style: solid;
     border-width: 1px;

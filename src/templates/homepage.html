@@ -44,6 +44,13 @@
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li"><a class="nav-link" href="/organizations/public">Organizations</a></li>
                             <li class="nav-li">
+                                <a id="help-dropdown-release1" class="nav-link dropdown-toggle" style="cursor: pointer;">Mobile App</a>
+                                <div id="help-dropdown1" class="dropdown-content" style="z-index: 9999;">
+                                    <a class="nav-link" href="https://apps.apple.com/kz/app/topsoj/id6758404876">iOS version</a>
+                                    <a class="nav-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">Android version</a>
+                                </div>
+                            </li>
+                            <li class="nav-li">
                                 <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
                                 <div id="help-dropdown" class="dropdown-content">
                                     <a class="nav-link" href="/about">About</a>
@@ -84,6 +91,13 @@
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li"><a class="nav-link" href="/organizations/public">Organizations</a></li>
+                            <li class="nav-li">
+                                <a id="help-dropdown-release1" class="nav-link dropdown-toggle" style="cursor: pointer;">Mobile App</a>
+                                <div id="help-dropdown1" class="dropdown-content" style="z-index: 9999;">
+                                    <a class="nav-link" href="https://apps.apple.com/kz/app/topsoj/id6758404876">iOS version</a>
+                                    <a class="nav-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">Android version</a>
+                                </div>
+                            </li>
                             <li class="nav-li">
                             <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
                                 <div id="help-dropdown" class="dropdown-content" style="z-index: 9999;">
@@ -421,7 +435,7 @@
         <footer class="py-4 mt-auto" style="background-color: #292121">
             <div class="container px-5">
                 <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0 text-white">Copyright &copy; Tops Online Judge 2023-2024</div></div>
+                    <div class="col-auto"><div class="small m-0 text-white">Copyright &copy; Tops Online Judge 2023-2026</div></div>
                     <div class="col-auto">
                         <a href="https://www.youtube.com/@TopsOJ" style="color: white;" class="text-decoration-none" target="_blank">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-youtube mx-1" viewBox="0 0 16 16">
@@ -475,16 +489,19 @@
 
             window.onload = function() { renderLatex(); };
 
-            var dropdownContent = document.querySelector('.dropdown-content');
-            var dropdownRelease = document.querySelector('.dropdown-toggle');
+            document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
 
-            // Show/hide dropdown on anchor click
-            dropdownRelease.addEventListener('click', function() {
-                if (dropdownContent.style.display === 'none') {
-                    dropdownContent.style.display = 'block';
-                } else {
-                    dropdownContent.style.display = 'none';
-                }
+                    document.querySelectorAll('.dropdown-content').forEach(menu => {
+                        if (menu !== this.nextElementSibling) {
+                            menu.style.display = 'none';
+                        }
+                    });
+
+                    const menu = this.nextElementSibling;
+                    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+                });
             });
 
             // Hide dropdown when clicking anywhere outside of it

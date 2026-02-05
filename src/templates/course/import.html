@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Import Curriculum{% endblock %}
+{% block active %}Courses{% endblock %}
+
+{% block main %}
+<h1>Import Curriculum Package</h1>
+<p class="lead">
+    Upload a JSON curriculum package or a ZIP containing <code>curriculum.json</code>.
+</p>
+<form autocomplete="off" method="post" enctype="multipart/form-data">
+    <div class="form-floating mb-3">
+        <input class="form-control" type="file" id="package_file" name="package_file" required>
+        <label for="package_file">Curriculum package</label>
+    </div>
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="overwrite" name="overwrite">
+        <label class="form-check-label" for="overwrite">
+            Overwrite existing courses
+        </label>
+    </div>
+    <button class="btn btn-primary fw-bold" type="submit">Import Curriculum</button>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+</form>
+{% endblock %}

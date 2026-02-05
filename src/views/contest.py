@@ -379,7 +379,9 @@ def contest_notify(contest_id):
                       cid=contest_id)
     emails = [participant["email"] for participant in data]
     if not app.config['TESTING']:
-        send_email(subject, app.config['MAIL_DEFAULT_SENDER'], [], message, emails)
+        if not send_email(subject, app.config['MAIL_DEFAULT_SENDER'], [], message, emails):
+            flash('Unable to send contest notification emails. Please try again later.', 'danger')
+            return render_template('contest/notify.html'), 503
 
     logger.info((f"User #{session['user_id']} ({session['username']}) sent a "
                  f"notification email to participants of contest {contest_id}"),
@@ -859,17 +861,7 @@ def contest_problem(contest_id, problem_id):
         file.save(file_path)
 
         flash('File uploaded successfully', 'success')
-        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], ended=ended,
-                            username=session['username'],
-                            verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict,
-                            sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
-                            can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
-                            show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub,
-                            private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                            private_org=contest_info[0]['private_org'],
-                            org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
-                                                id=contest_info[0]["private_org"])[0]["name"]
-                            if bool(contest_info[0]['private']) else "")
+        return redirect(f"/contest/{contest_id}/problem/{problem_id}")
             
     else:
         ans = request.form.get("answer")
@@ -885,11 +877,7 @@ def contest_problem(contest_id, problem_id):
         if ended:
             if ans != check[0]["flag"]:
                 flash('Your answer is incorrect', 'danger')
-                return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, ended=ended, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
-                                       show_verdict=show_verdict, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
-                                       end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                                       private_org=contest_info[0]['private_org'],
-                                       org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+                return redirect(f"/contest/{contest_id}/problem/{problem_id}")
             flash('Congratulations! You have solved this problem!', 'success')
 
             check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
@@ -902,11 +890,7 @@ def contest_problem(contest_id, problem_id):
 
 
             check[0]["solved"] = True
-            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended, can_next=can_next,
-                                   can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
-                                   time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                                   private_org=contest_info[0]['private_org'],
-                                   org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else ""), 400
+            return redirect(f"/contest/{contest_id}/problem/{problem_id}")
 
         sub_cnt = db.execute(("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
                               "AND contest_id=:cid AND problem_id=:pid AND date > :start"),
@@ -935,12 +919,7 @@ def contest_problem(contest_id, problem_id):
                 flash(f'Your answer is incorrect. You have {left} submission(s) left.', 'danger')
             else:
                 flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-            return render_template("contest/contest_problem.html", data=check[0], ended=ended, has_contest_perms=has_contest_perms,
-                                   sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
-                                   can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
-                                   end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                                   private_org=contest_info[0]['private_org'],
-                                   org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+            return redirect(f"/contest/{contest_id}/problem/{problem_id}")
 
         # Check if user has already found this flag
         check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid "
@@ -966,12 +945,7 @@ def contest_problem(contest_id, problem_id):
             flash(f'Congratulations! You have solved this problem!\nYou have {left} submission(s) left.', 'success')
         else:
             flash(f'Your submission has been successfully recorded into our database. You have {left} submission(s) left.', 'success')
-        return render_template("contest/contest_problem.html", data=check[0], ended=ended, has_contest_perms=has_contest_perms,
-                               username=session['username'], verdict_alert=check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and not show_verdict,
-                               sub_lim=limit, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
-                               show_verdict=show_verdict, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                               private_org=contest_info[0]['private_org'],
-                               org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+        return redirect(f"/contest/{contest_id}/problem/{problem_id}")
 
 @api.route('/<contest_id>/viewsub/<problem_id>')
 @login_required
