@@ -1,4 +1,4 @@
-from flask import Blueprint, redirect, current_app as app
+from flask import Blueprint, redirect, current_app as app, request
 from os.path import exists
 import uuid
 import logging
@@ -15,6 +15,29 @@ import problem_recommend
 api = Blueprint("api", __name__)
 
 logger = logging.getLogger("TOPSOJ")
+
+TEAM_MEMBER_ROLE_FIELDS = {"role", "roles"}
+TEAM_MEMBER_STAFF_PERMS = ["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER", "SITE_TESTER"]
+
+
+def team_member_columns():
+    return {row["name"] for row in db.execute("SELECT name FROM pragma_table_info('team_members')")}
+
+
+def ensure_team_member_user_id_column():
+    columns = team_member_columns()
+    if not columns:
+        return
+    if "user_id" not in columns:
+        db.execute("ALTER TABLE team_members ADD COLUMN user_id integer")
+
+
+def team_member_payload():
+    payload = request.get_json(silent=True)
+    if payload is None:
+        payload = request.form.to_dict()
+    return payload
+
 
 def not_count_limit():
     if api_logged_in():
@@ -787,6 +810,80 @@ def profiledata():
         "profile_html": profile_html,
     }
     return json_success(returns)
+
+
+@api.route("/team-members/<int:member_id>", methods=["POST"])
+@api_login_required
+def update_team_member(member_id):
+    ensure_team_member_user_id_column()
+    columns = team_member_columns()
+    if not columns:
+        return json_fail("Team members are not configured", 404)
+
+    member_rows = db.execute("SELECT * FROM team_members WHERE id=?", member_id)
+    if len(member_rows) != 1:
+        return json_fail("Team member not found", 404)
+    member = member_rows[0]
+
+    payload = team_member_payload()
+    if not payload:
+        return json_fail("No fields provided", 400)
+
+    user_id = get_user_id()
+    is_admin = check_perm(["ADMIN", "SUPERADMIN"], api_get_perms())
+
+    if not is_admin:
+        if not check_perm(TEAM_MEMBER_STAFF_PERMS, api_get_perms()):
+            return json_fail("Unauthorized", 403)
+        if user_id is None or member.get("user_id") is None:
+            return json_fail("Unauthorized", 403)
+        if str(member.get("user_id")) != str(user_id):
+            return json_fail("Unauthorized", 403)
+        if TEAM_MEMBER_ROLE_FIELDS.intersection(payload.keys()):
+            return json_fail("Roles can only be updated by admins", 403)
+
+    allowed_fields = columns - {"id"}
+    if not is_admin:
+        allowed_fields -= TEAM_MEMBER_ROLE_FIELDS
+        allowed_fields.discard("user_id")
+
+    updates = {key: payload[key] for key in payload if key in allowed_fields}
+    if not updates:
+        return json_fail("No editable fields provided", 400)
+
+    set_clause = ", ".join([f"{field}=?" for field in updates])
+    values = [updates[field] for field in updates]
+    db.execute(f"UPDATE team_members SET {set_clause} WHERE id=?", *values, member_id)
+    return json_success({"id": member_id})
+
+
+@api.route("/team-members/<int:member_id>/roles", methods=["POST"])
+@api_login_required
+def update_team_member_roles(member_id):
+    ensure_team_member_user_id_column()
+    columns = team_member_columns()
+    if not columns:
+        return json_fail("Team members are not configured", 404)
+    if not check_perm(["ADMIN", "SUPERADMIN"], api_get_perms()):
+        return json_fail("Unauthorized", 403)
+
+    role_fields = TEAM_MEMBER_ROLE_FIELDS.intersection(columns)
+    if not role_fields:
+        return json_fail("Roles are not configured for team members", 400)
+
+    member_rows = db.execute("SELECT * FROM team_members WHERE id=?", member_id)
+    if len(member_rows) != 1:
+        return json_fail("Team member not found", 404)
+
+    payload = team_member_payload()
+    updates = {key: payload[key] for key in payload if key in role_fields}
+    if not updates:
+        return json_fail("No role fields provided", 400)
+
+    set_clause = ", ".join([f"{field}=?" for field in updates])
+    values = [updates[field] for field in updates]
+    db.execute(f"UPDATE team_members SET {set_clause} WHERE id=?", *values, member_id)
+    return json_success({"id": member_id})
 
 @api.route("/rating")
 def rating():
