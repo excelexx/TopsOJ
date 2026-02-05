@@ -45,10 +45,11 @@ from curriculum import (
     validate_course_package,
 )
 from team_data import (
-    ensure_team_tables,
+    TeamSchemaError,
     fetch_team_sections,
     fetch_team_members,
     fetch_team_flex_items,
+    require_team_schema,
 )
 
 #from fuzzywuzzy import fuzz
@@ -2471,7 +2472,10 @@ def create_organization():
 
 @app.route("/team")
 def team():
-    ensure_team_tables(db)
+    try:
+        require_team_schema(db)
+    except TeamSchemaError as exc:
+        abort(500, description=str(exc))
     sections = fetch_team_sections(db)
     members = fetch_team_members(db, [section["id"] for section in sections])
     flex_items = fetch_team_flex_items(db, [member["id"] for member in members])
