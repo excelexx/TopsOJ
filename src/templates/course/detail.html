@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ course["name"] }}{% endblock %}
+{% block active %}Courses{% endblock %}
+
+{% block main %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+    <div>
+        <h1 class="mb-1">{{ course["name"] }}</h1>
+        <p class="text-muted">Course ID: {{ course["id"] }}</p>
+    </div>
+    <div class="text-md-end">
+        {% if course["public"] %}
+            <span class="badge bg-success">Public</span>
+        {% else %}
+            <span class="badge bg-secondary">Private</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <div class="course-description">
+            {{ description_html | safe }}
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4 class="card-title">Your progress</h4>
+        {% if session.user_id %}
+            {% if enrollment %}
+                <p class="text-muted mb-2">
+                    {% if completed %}
+                        You have completed this course.
+                    {% else %}
+                        Keep going—you're enrolled and can continue where you left off.
+                    {% endif %}
+                </p>
+                <div class="progress mb-3" style="height: 20px;">
+                    <div class="progress-bar{% if completed %} bg-success{% endif %}" role="progressbar"
+                         style="width: {{ progress_percent }}%;" aria-valuenow="{{ progress_percent }}"
+                         aria-valuemin="0" aria-valuemax="100">
+                        {{ progress_percent }}%
+                    </div>
+                </div>
+                <form method="post" action="/course/{{ course["id"] }}/continue" class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-primary" type="submit">Continue</button>
+                    <a class="btn btn-outline-secondary" href="/my-courses">View my courses</a>
+                </form>
+            {% else %}
+                <p class="text-muted">Enroll to start tracking your progress.</p>
+                <form method="post" action="/course/{{ course["id"] }}/enroll">
+                    <button class="btn btn-success" type="submit">Enroll</button>
+                </form>
+            {% endif %}
+        {% else %}
+            <p class="text-muted">
+                <a href="/login?next=/course/{{ course["id"] }}">Log in</a> to enroll and track your progress.
+            </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -48,7 +48,7 @@
                             <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
                             <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
-                            {% if check_perm(["ADMIN", "SUPERADMIN"]) %}<li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>{% endif %}
+                            <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
                             <li class="nav-li"><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             {% block contest_leaderboard %}{% endblock %}
@@ -85,6 +85,7 @@
                                 <button class="btn dropdown-toggle" data-bs-toggle="dropdown" style="background: transparent; border-color: #DACFBE!important; color: white;"> Hello, <b>{{ session.username }}</b>.<span class="caret"></span></button>
                                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
                                     <li class="nav-li"><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
+                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/my-courses">My Courses</a></li>
                                     <li class="nav-li"><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile/edit">Edit Profile</a></li>
                                     <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/settings">Settings</a></li>
                                     <li class="nav-li"><div class="dropdown-divider" style="margin-bottom: 16px;"><div></li>
@@ -97,7 +98,7 @@
                             <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
                             <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
-                            {% if check_perm(["ADMIN", "SUPERADMIN"]) %}<li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>{% endif %}
+                            <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li"><a class="nav-link" href="/organizations/public">Organizations</a></li>

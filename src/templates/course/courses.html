@@ -5,5 +5,28 @@
 
 {% block main %}
 <h1>Courses</h1>
-<p>Coming Soon!</p>
+{% if courses %}
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for course in courses %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ course["name"] }}</h5>
+                        <p class="card-text text-muted mb-3">Course ID: {{ course["id"] }}</p>
+                        {% if course["public"] %}
+                            <span class="badge bg-success mb-3">Public</span>
+                        {% else %}
+                            <span class="badge bg-secondary mb-3">Private</span>
+                        {% endif %}
+                        <div>
+                            <a class="btn btn-primary" href="/course/{{ course["id"] }}">View course</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No courses are available yet.</p>
+{% endif %}
 {% endblock %}
