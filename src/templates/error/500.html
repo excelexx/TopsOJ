@@ -3,8 +3,53 @@
 {% block title %}Internal Server Error{% endblock %}
 
 {% block main %}
-<h1>Internal Server Error</h1>
-An unexpected error occurred and the server was unable to process your request. Please notify an admin immediately.
-<a href="/">Back to Home</a>
-{{a|safe}}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
+                        <div class="rounded-circle bg-danger bg-gradient text-white d-flex align-items-center justify-content-center" style="width: 72px; height: 72px;">
+                            <i class="fa fa-exclamation-triangle fa-2x" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h1 class="display-6 fw-bold mb-2">Internal Server Error</h1>
+                            <p class="text-muted mb-3">
+                                Something went wrong on our end. We’re already tracking the issue, and you can try again in a moment.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-primary" href="/">Back to Home</a>
+                                <a class="btn btn-outline-secondary" href="/uptime">Server Uptime</a>
+                                <a class="btn btn-outline-secondary" href="/discordserver">Discord Support</a>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="fw-semibold">What you can do now</div>
+                            <ul class="text-muted mb-0">
+                                <li>Refresh the page or retry the action.</li>
+                                <li>Check if you have a stable connection.</li>
+                                <li>Reach out if the problem persists.</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="fw-semibold">Helpful links</div>
+                            <ul class="text-muted mb-0">
+                                <li><a class="text-decoration-none" href="/problems">Practice problems</a></li>
+                                <li><a class="text-decoration-none" href="/courses">Courses</a></li>
+                                <li><a class="text-decoration-none" href="/changelog">Release notes</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-muted small">
+                        Reference ID: {{ request.path }} · {{ request.method }}
+                    </div>
+                    {{a|safe}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

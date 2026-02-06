@@ -3,7 +3,34 @@
 {% block title %}I'm a Teapot{% endblock %}
 
 {% block main %}
-<h1>I'm a Teapot</h1>
-This server is a teapot, not a coffee machine.
-<a href="/">Back to Home</a>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
+                        <div class="rounded-circle bg-warning bg-gradient text-white d-flex align-items-center justify-content-center" style="width: 72px; height: 72px;">
+                            <i class="fa fa-coffee fa-2x" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h1 class="display-6 fw-bold mb-2">I’m a Teapot</h1>
+                            <p class="text-muted mb-3">
+                                This server is a teapot, not a coffee machine. That means we can’t brew what you requested.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-primary" href="/">Back to Home</a>
+                                <a class="btn btn-outline-secondary" href="/zen">Math Gym</a>
+                                <a class="btn btn-outline-secondary" href="/problems">Practice</a>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="text-muted small">
+                        Fun fact: HTTP 418 is a classic Easter egg from the original Hyper Text Coffee Pot Control Protocol.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

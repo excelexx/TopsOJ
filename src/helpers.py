@@ -311,7 +311,14 @@ def zen_login_required(f):
         if request.path.startswith("/api/"):
             return json_fail("Unauthorized", 401)
         message = "Create a free account to unlock infinite practice."
-        return render_template("zen/login_required.html", message=message), 401
+        next_url = request.full_path
+        if next_url.endswith("?"):
+            next_url = request.path
+        return render_template(
+            "zen/login_required.html",
+            message=message,
+            next_url=next_url,
+        ), 401
     return decorated_function
 
 
@@ -351,7 +358,10 @@ def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
-            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+            next_url = request.full_path
+            if next_url.endswith("?"):
+                next_url = request.path
+            return redirect("/login-required?next=" + urllib.parse.quote(next_url))
         return f(*args, **kwargs)
     return decorated_function
 
