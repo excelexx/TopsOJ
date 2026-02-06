@@ -5,10 +5,18 @@
 
 {% block main %}
 <style>
+    :root {
+        --settings-primary: #2563eb;
+        --settings-secondary: #4f46e5;
+        --settings-accent: #0ea5e9;
+        --settings-ink: #0f172a;
+        --settings-muted: #64748b;
+    }
+
     .settings-hero {
-        background: radial-gradient(circle at top left, rgba(13, 110, 253, 0.18), transparent 55%),
-            linear-gradient(135deg, rgba(13, 110, 253, 0.12), rgba(111, 66, 193, 0.12));
-        border: 1px solid rgba(13, 110, 253, 0.15);
+        background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.22), transparent 55%),
+            linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(79, 70, 229, 0.18));
+        border: 1px solid rgba(37, 99, 235, 0.18);
         border-radius: 20px;
         padding: 32px;
         box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
@@ -49,6 +57,9 @@
         font-weight: 600;
         padding: 0.35rem 0.6rem;
         border-radius: 999px;
+        background: linear-gradient(135deg, var(--settings-primary), var(--settings-secondary));
+        color: #fff;
+        border: 1px solid rgba(37, 99, 235, 0.4);
     }
 
     .settings-action {
@@ -71,8 +82,8 @@
     }
 
     .settings-highlight {
-        border-color: rgba(13, 110, 253, 0.6);
-        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+        border-color: rgba(37, 99, 235, 0.6);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
     }
 
     .settings-icon {
@@ -83,17 +94,60 @@
         align-items: center;
         justify-content: center;
         font-size: 1.1rem;
-        color: #0d6efd;
-        background: rgba(13, 110, 253, 0.1);
+        color: var(--settings-primary);
+        background: rgba(37, 99, 235, 0.12);
     }
 
     .settings-muted {
-        color: #64748b;
+        color: var(--settings-muted);
         font-size: 0.9rem;
     }
 
+    .settings-btn {
+        border-radius: 12px;
+        padding: 0.45rem 1rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--settings-primary), var(--settings-secondary));
+        border: 1px solid rgba(37, 99, 235, 0.5);
+        color: #fff;
+        box-shadow: 0 10px 18px rgba(37, 99, 235, 0.18);
+    }
+
+    .settings-btn:hover,
+    .settings-btn:focus {
+        color: #fff;
+        background: linear-gradient(135deg, #1d4ed8, #4338ca);
+        border-color: rgba(29, 78, 216, 0.6);
+        box-shadow: 0 12px 20px rgba(37, 99, 235, 0.24);
+    }
+
+    .settings-btn-outline {
+        border-radius: 12px;
+        padding: 0.45rem 1rem;
+        font-weight: 600;
+        background: #fff;
+        border: 1px solid rgba(37, 99, 235, 0.35);
+        color: var(--settings-primary);
+    }
+
+    .settings-btn-outline:hover,
+    .settings-btn-outline:focus {
+        background: rgba(37, 99, 235, 0.08);
+        border-color: rgba(37, 99, 235, 0.6);
+        color: var(--settings-primary);
+    }
+
+    .settings-toggle-badge {
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+        background: rgba(15, 23, 42, 0.85);
+        color: #fff;
+        padding: 0.25rem 0.5rem;
+        border-radius: 999px;
+    }
+
     .settings-table thead th {
-        background: #0d6efd;
+        background: var(--settings-primary);
         color: #fff;
         border-bottom: none;
     }
@@ -120,7 +174,7 @@
             <p class="settings-muted mb-0">Fine-tune your account, security, and practice experience with fast toggles, clear statuses, and control over your API access.</p>
         </div>
         <div class="col-lg-4 text-lg-end">
-            <span class="badge bg-primary settings-pill">Account &amp; Preferences</span>
+            <span class="settings-pill">Account &amp; Preferences</span>
         </div>
     </div>
 </div>
@@ -141,14 +195,14 @@
                         <strong>Change password</strong>
                         <div class="settings-muted">Update your login credentials.</div>
                     </div>
-                    <a class="btn btn-outline-primary" href="/settings/changepassword" role="button">Manage</a>
+                    <a class="btn settings-btn-outline" href="/settings/changepassword" role="button">Manage</a>
                 </div>
                 <div class="settings-action">
                     <div>
                         <strong>Two-factor authentication</strong>
                         <div class="settings-muted">Extra protection for sign-ins.</div>
                     </div>
-                    <a class="btn btn-outline-danger" href="/settings/toggle2fa" role="button">Toggle</a>
+                    <a class="btn settings-btn-outline" href="/settings/toggle2fa" role="button">Toggle</a>
                 </div>
             </div>
         </div>
@@ -168,8 +222,8 @@
                         <strong>Tag visibility</strong>
                         <div class="settings-muted">Show or hide tags in lists.</div>
                     </div>
-                    <a class="btn btn-primary" href="/settings/toggletags" role="button">
-                        Toggle <span class="badge bg-dark ms-2">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
+                    <a class="btn settings-btn" href="/settings/toggletags" role="button">
+                        Toggle <span class="badge settings-toggle-badge ms-2">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
                     </a>
                 </div>
                 <div class="settings-action">
@@ -177,8 +231,8 @@
                         <strong>Timed mode</strong>
                         <div class="settings-muted">Track how long you solve problems.</div>
                     </div>
-                    <a class="btn btn-primary" href="/settings/toggletimed" id="timedmodetoggle" role="button">
-                        Toggle <span class="badge bg-dark ms-2">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
+                    <a class="btn settings-btn" href="/settings/toggletimed" id="timedmodetoggle" role="button">
+                        Toggle <span class="badge settings-toggle-badge ms-2">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
                     </a>
                 </div>
             </div>
@@ -199,7 +253,7 @@
                         <strong>API keys</strong>
                         <div class="settings-muted">See when keys were created and revoke.</div>
                     </div>
-                    <button class="btn btn-primary" id="btnApi" type="button" onclick="fetch_apikeys()">Show keys</button>
+                    <button class="btn settings-btn" id="btnApi" type="button" onclick="fetch_apikeys()">Show keys</button>
                 </div>
                 <div class="mt-3 hidden" id="apiKeyInfo">
                     <p class="settings-muted">Here are all of your API keys. One can access your account through API with one of these keys. You can delete the keys that you don't recognize.</p>

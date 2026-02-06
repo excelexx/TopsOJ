@@ -267,6 +267,21 @@ def index():
 
     data = db.execute(
         "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page)
+    announcement_tags = set()
+    for announcement in data:
+        title = announcement.get("name", "")
+        tags = ["General"]
+        lowered_title = title.lower()
+        if "contest" in lowered_title:
+            tags.append("Contest")
+        if "maintenance" in lowered_title:
+            tags.append("Maintenance")
+        if "update" in lowered_title or "release" in lowered_title:
+            tags.append("Update")
+        if "event" in lowered_title or "meet" in lowered_title:
+            tags.append("Event")
+        announcement["tags"] = sorted(set(tags))
+        announcement_tags.update(announcement["tags"])
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
@@ -326,6 +341,7 @@ def index():
             yes_user=len(user_points_last_week) > 0,
             user_points_last_week=user_points_last_week,
             data=data,
+            announcement_tags=sorted(announcement_tags),
             length=-(-length // 10),
             points_all_time=points_all_time,
             points_last_week=points_last_week,

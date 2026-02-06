@@ -75,13 +75,29 @@
 {% endif %}
 <div class="flex-desktop">
     <div style="flex: 3.5; overflow-x: auto">
+        <div class="d-flex flex-wrap gap-2 mb-3" id="announcement-filter">
+            <button type="button"
+                    class="btn btn-sm btn-outline-primary filter-pill active"
+                    data-filter="all">
+                All
+            </button>
+            {% for tag in announcement_tags %}
+            <button type="button"
+                    class="btn btn-sm btn-outline-primary filter-pill"
+                    data-filter="{{ tag | lower }}">
+                {{ tag }}
+            </button>
+            {% endfor %}
+        </div>
         {% for announcement in data %}
-            <div class="card post-card" style="border-radius: 15px;">
+            <div class="card post-card"
+                 style="border-radius: 15px;"
+                 data-tags="{{ announcement['tags'] | join(',') | lower }}">
                 <div class="see-more-wrapper">
                     <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
                 </div>
-                <h3>{{ announcement["name"] }}</h3>
-                <p style="margin: 0;" class="text-muted mb-2"><i>Posted <span class="dt">{{ announcement["date"] }}</span>.</i></p>
+                <h3 class="post-card-title">{{ announcement["name"] }}</h3>
+                <p style="margin: 0;" class="post-card-meta mb-2"><i>Posted <span class="dt">{{ announcement["date"] }}</span>.</i></p>
                 <div id="announcement-{{ announcement['id'] }}" class="hidden smarkdown"></div>
                 {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                     <a href="/admin/editannouncement/{{ announcement['id'] }}"
@@ -105,6 +121,71 @@
         {% endfor %}
     </div>
     <div style="flex: 1;" class="mx-2">
+        <div class="card sticky" id="leaderboard-tabs">
+            <ul class="nav nav-tabs" id="leaderboardTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="all-time-tab" data-bs-toggle="tab" data-bs-target="#all-time-pane" type="button" role="tab" aria-controls="all-time-pane" aria-selected="true">All Time</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="last-week-tab" data-bs-toggle="tab" data-bs-target="#last-week-pane" type="button" role="tab" aria-controls="last-week-pane" aria-selected="false">Last 7 Days</button>
+                </li>
+            </ul>
+            <div class="tab-content mt-3" id="leaderboardTabContent">
+                <div class="tab-pane fade show active" id="all-time-pane" role="tabpanel" aria-labelledby="all-time-tab">
+                    <h3>Most Points (All Time)</h3>
+                    <table class="table table-hover table-full-width">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col" style="width: 30%; font-size: 15px;">Rank</th>
+                                <th scope="col" style="width: 40%; font-size: 15px;">Username</th>
+                                <th scope="col" style="width: 30%; font-size: 15px;">Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in range(points_all_time | length) %}
+                                <tr>
+                                    <td>{{ i + 1 }}</td>
+                                    <td class="username" data-rating="{{ points_all_time[i]["rating"] }}"><a href="/users/{{ points_all_time[i]["username"] }}/profile">{{ points_all_time[i]["username"] }}</a></td>
+                                    <td>{{ points_all_time[i]["total_points"] }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tab-pane fade" id="last-week-pane" role="tabpanel" aria-labelledby="last-week-tab">
+                    <h3>Most Points (Last 7 Days)</h3>
+                    <table class="table table-hover table-full-width">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col" style="width: 30%; font-size: 15px;">Rank</th>
+                                <th scope="col" style="width: 40%; font-size: 15px;">Username</th>
+                                <th scope="col" style="width: 30%; font-size: 15px;">Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in range(points_last_week | length) %}
+                                <tr>
+                                    <td>{{ i + 1 }}</td>
+                                    <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]['username'] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
+                                    <td>{{ points_last_week[i]["total_points"] }}</td>
+                                </tr>
+                            {% endfor %}
+        <div class="card upcoming-contests-card">
+            <h3>Upcoming Contests</h3>
+            {% if contests_happening_soon | length == 0 %}
+                <p class="text-muted mb-2"><em>No contests in the next 3 days.</em></p>
+            {% else %}
+                <ul class="upcoming-contests-list">
+                    {% for contest in contests_happening_soon[:3] %}
+                        <li>
+                            <a href="/contest/{{ contest['id'] }}">{{ contest['name'] }}</a>
+                            <div class="contest-time">Starts <span class="dt">{{ contest['start'] }}</span></div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <a class="view-all-link" href="/contests">View all contests</a>
+        </div>
         <div class="card sticky" style="max-height: 275px; top: 1em!important;" id="all-time-lb">
             <h3>Most Points (All Time)</h3>
             <table class="table table-hover table-full-width">
@@ -126,7 +207,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="card sticky mt-2" style="top: 300px; max-height: 450px; overflow: auto;" id="last-week-lb">
+        <div class="card sticky mt-2 leaderboard-last-week" id="last-week-lb">
             <h3>Most Points (Last 7 Days)</h3>
             <table class="table table-hover table-full-width">
                 <thead class="table-dark">
@@ -145,22 +226,24 @@
                         </tr>
                     {% endfor %}
 
-                    {% if yes_user %}
-                    <tr>
-                        <td>--</td>
-                        <td>--</a></td>
-                        <td>--</td>
-                    </tr>
+                            {% if yes_user %}
+                            <tr>
+                                <td>--</td>
+                                <td>--</a></td>
+                                <td>--</td>
+                            </tr>
 
-                    <tr>
-                        <td>{{ user_points_last_week[0]['rank']}}</td>
-                        <td class="username" data-rating="{{ user_points_last_week[0]["rating"] }}" data-admin="{{ user_points_last_week[0]["admin"] }}"><a href="/users/{{ user_points_last_week[0]['username'] }}/profile">{{ user_points_last_week[0]["username"] }}</a></td>
-                        <td>{{ user_points_last_week[0]["total_points"] }}</td>
-                    </tr>
+                            <tr>
+                                <td>{{ user_points_last_week[0]['rank']}}</td>
+                                <td class="username" data-rating="{{ user_points_last_week[0]["rating"] }}" data-admin="{{ user_points_last_week[0]["admin"] }}"><a href="/users/{{ user_points_last_week[0]['username'] }}/profile">{{ user_points_last_week[0]["username"] }}</a></td>
+                                <td>{{ user_points_last_week[0]["total_points"] }}</td>
+                            </tr>
 
-                    {% endif %}
-                </tbody>
-            </table>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -190,6 +273,5 @@
             document.querySelector("#confirm input[name='aid']").setAttribute("value", id);
         });
     }
-    document.getElementById("last-week-lb").style.top = (document.getElementById("all-time-lb").offsetHeight + 20) + "px";
 </script>
 {% endblock %}
