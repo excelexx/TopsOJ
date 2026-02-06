@@ -27,13 +27,29 @@
 {% endif %}
 <div class="flex-desktop">
     <div style="flex: 3.5; overflow-x: auto">
+        <div class="d-flex flex-wrap gap-2 mb-3" id="announcement-filter">
+            <button type="button"
+                    class="btn btn-sm btn-outline-primary filter-pill active"
+                    data-filter="all">
+                All
+            </button>
+            {% for tag in announcement_tags %}
+            <button type="button"
+                    class="btn btn-sm btn-outline-primary filter-pill"
+                    data-filter="{{ tag | lower }}">
+                {{ tag }}
+            </button>
+            {% endfor %}
+        </div>
         {% for announcement in data %}
-            <div class="card post-card" style="border-radius: 15px;">
+            <div class="card post-card"
+                 style="border-radius: 15px;"
+                 data-tags="{{ announcement['tags'] | join(',') | lower }}">
                 <div class="see-more-wrapper">
                     <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
                 </div>
-                <h3>{{ announcement["name"] }}</h3>
-                <p style="margin: 0;" class="text-muted mb-2"><i>Posted <span class="dt">{{ announcement["date"] }}</span>.</i></p>
+                <h3 class="post-card-title">{{ announcement["name"] }}</h3>
+                <p style="margin: 0;" class="post-card-meta mb-2"><i>Posted <span class="dt">{{ announcement["date"] }}</span>.</i></p>
                 <div id="announcement-{{ announcement['id'] }}" class="hidden smarkdown"></div>
                 {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                     <a href="/admin/editannouncement/{{ announcement['id'] }}"
@@ -106,6 +122,61 @@
                                     <td>{{ points_last_week[i]["total_points"] }}</td>
                                 </tr>
                             {% endfor %}
+        <div class="card upcoming-contests-card">
+            <h3>Upcoming Contests</h3>
+            {% if contests_happening_soon | length == 0 %}
+                <p class="text-muted mb-2"><em>No contests in the next 3 days.</em></p>
+            {% else %}
+                <ul class="upcoming-contests-list">
+                    {% for contest in contests_happening_soon[:3] %}
+                        <li>
+                            <a href="/contest/{{ contest['id'] }}">{{ contest['name'] }}</a>
+                            <div class="contest-time">Starts <span class="dt">{{ contest['start'] }}</span></div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <a class="view-all-link" href="/contests">View all contests</a>
+        </div>
+        <div class="card sticky" style="max-height: 275px; top: 1em!important;" id="all-time-lb">
+            <h3>Most Points (All Time)</h3>
+            <table class="table table-hover table-full-width">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col" style="width: 30%; font-size: 15px;">Rank</th>
+                        <th scope="col" style="width: 40%; font-size: 15px;">Username</th>
+                        <th scope="col" style="width: 30%; font-size: 15px;">Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in range(points_all_time | length) %}
+                        <tr>
+                            <td>{{ i + 1 }}</td>
+                            <td class="username" data-rating="{{ points_all_time[i]["rating"] }}"><a href="/users/{{ points_all_time[i]["username"] }}/profile">{{ points_all_time[i]["username"] }}</a></td>
+                            <td>{{ points_all_time[i]["total_points"] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="card sticky mt-2 leaderboard-last-week" id="last-week-lb">
+            <h3>Most Points (Last 7 Days)</h3>
+            <table class="table table-hover table-full-width">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col" style="width: 30%; font-size: 15px;">Rank</th>
+                        <th scope="col" style="width: 40%; font-size: 15px;">Username</th>
+                        <th scope="col" style="width: 30%; font-size: 15px;">Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in range(points_last_week | length) %}
+                        <tr>
+                            <td>{{ i + 1 }}</td>
+                            <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]['username'] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
+                            <td>{{ points_last_week[i]["total_points"] }}</td>
+                        </tr>
+                    {% endfor %}
 
                             {% if yes_user %}
                             <tr>
