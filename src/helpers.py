@@ -373,7 +373,10 @@ def admin_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
-            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+            next_url = request.full_path
+            if next_url.endswith("?"):
+                next_url = request.path
+            return redirect("/login-required?next=" + urllib.parse.quote(next_url))
         if not check_perm(["ADMIN", "SUPERADMIN"]):
             return redirect("/")
         return f(*args, **kwargs)
@@ -386,7 +389,10 @@ def org_admin_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
-            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+            next_url = request.full_path
+            if next_url.endswith("?"):
+                next_url = request.path
+            return redirect("/login-required?next=" + urllib.parse.quote(next_url))
         if not has_org_perms(request.view_args["org_id"]):
             return redirect("/")
         return f(*args, **kwargs)
@@ -400,7 +406,10 @@ def perm_required(perms):
         @wraps(f)
         def decorated_function(*args, **kwargs):
             if session.get("user_id") is None:
-                return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+                next_url = request.full_path
+                if next_url.endswith("?"):
+                    next_url = request.path
+                return redirect("/login-required?next=" + urllib.parse.quote(next_url))
             if not check_perm(perms):
                 return redirect("/")
             return f(*args, **kwargs)
@@ -415,7 +424,10 @@ def cadmin_perm_required(perms):
         @wraps(f)
         def decorated_function(*args, **kwargs):
             if session.get("user_id") is None:
-                return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+                next_url = request.full_path
+                if next_url.endswith("?"):
+                    next_url = request.path
+                return redirect("/login-required?next=" + urllib.parse.quote(next_url))
             if not check_perm(perms) and not has_contest_perms(request.view_args["contest_id"]):
                 return redirect("/")
             return f(*args, **kwargs)
