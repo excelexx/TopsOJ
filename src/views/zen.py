@@ -20,11 +20,22 @@ MAX_SEEN_FILTER = 50
 
 
 def get_zen_token():
-    token = request.headers.get("X-Zen-Token") or request.args.get("token")
+    token = request.headers.get("X-Zen-Session-Token") or request.headers.get("X-Zen-Token")
+    if token:
+        return token
+    token = request.args.get("token")
     if token:
         return token
     payload = request.get_json(silent=True) or {}
-    return payload.get("token") or request.form.get("token")
+    token = payload.get("token") or payload.get("session_token")
+    if token:
+        return token
+    session_state = payload.get("session_state")
+    if isinstance(session_state, dict):
+        token = session_state.get("token") or session_state.get("session_token")
+        if token:
+            return token
+    return request.form.get("token") or request.form.get("session_token")
 
 
 def get_zen_state(token):
@@ -93,7 +104,7 @@ def zen_settings():
     return render_template("zen/settings.html", settings=settings)
 
 
-@zen.route("/api/zen/next")
+@zen.route("/api/zen/next", methods=["GET", "POST"])
 def zen_next():
     token = get_zen_token()
     if not token:
