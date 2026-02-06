@@ -11,29 +11,72 @@
     }
 
     .active-tab {
-        background-color: #f6f6f6!important;
-        border: solid #741f22 2px!important;
+        background: linear-gradient(135deg, rgba(116, 31, 34, 0.15), rgba(116, 31, 34, 0.05))!important;
+        border: 1px solid rgba(116, 31, 34, 0.55)!important;
+        box-shadow: 0 6px 14px rgba(116, 31, 34, 0.12);
+        color: #5a1115!important;
+        font-weight: 600;
     }
 
     .tab {
         color: black!important;
+        font-weight: 500;
+        padding: 8px 18px;
+        border-radius: 999px;
+        transition: all 0.2s ease;
     }
 
     .dark .active-tab {
-        background-color: #2f2f2f!important;
-        border: solid lightgray 2px!important;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(116, 31, 34, 0.2))!important;
+        border: 1px solid rgba(236, 191, 194, 0.7)!important;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+        color: #f8d7da!important;
     }
 
     .dark .tab {
         color: white!important;
     }
+
+    .tab:hover,
+    .tab:focus {
+        background: rgba(116, 31, 34, 0.08);
+        color: #5a1115!important;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+    .dark .tab:hover,
+    .dark .tab:focus {
+        background: rgba(236, 191, 194, 0.12);
+        color: #f8d7da!important;
+    }
+
+    .tab-group {
+        background: linear-gradient(180deg, #ffffff 0%, #f7f7f8 100%);
+        border: 1px solid #e5e7eb;
+        border-radius: 999px;
+        padding: 6px;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .dark .tab-group {
+        background: linear-gradient(180deg, #1f1f1f 0%, #1a1a1a 100%);
+        border-color: #2f2f2f;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .tab-group .nav-link {
+        border-radius: 999px;
+        border: 0!important;
+        margin: 0 2px;
+    }
 </style>
 
 <div class="flex-desktop">
     <h1 style="flex: 3.5">Organizations</h1>
-    <ul class="nav nav-tabs" style="flex: 1">
+    <ul class="nav nav-tabs tab-group" style="flex: 1">
         <li class="nav-item"><a class="tab nav-link {% if not private %}active-tab{% endif %}" aria-current="page" href="/organizations/public">Public</a></li>
-        <li class="nav-item"><a class="tab nav-link {% if private %}active-tab{% endif %}" aria-current="page" href="/organizations/private" style="margin-left: 5px;">Private</a></li>
+        <li class="nav-item"><a class="tab nav-link {% if private %}active-tab{% endif %}" aria-current="page" href="/organizations/private">Private</a></li>
 
     </ul>
 </div>
