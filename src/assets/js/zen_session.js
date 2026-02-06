@@ -14,7 +14,12 @@
         exclude_tags: [],
         exploration: 50,
         allow_images: true,
-        exclude_categories: []
+        exclude_image_only: false,
+        require_two_tags: false,
+        strict_focus_mode: false,
+        variety_protection: 50,
+        replay_tutorial: 0,
+        exclude_categories: ['AHSME', 'Fermat', 'Pascal', 'Cayley']
     };
     const DEFAULT_STATE = {
         recent_ids: [],
@@ -42,7 +47,16 @@
         merged.exploration = Number.isFinite(Number(merged.exploration))
             ? Number(merged.exploration)
             : DEFAULT_SETTINGS.exploration;
+        merged.variety_protection = Number.isFinite(Number(merged.variety_protection))
+            ? Number(merged.variety_protection)
+            : DEFAULT_SETTINGS.variety_protection;
+        merged.replay_tutorial = Number.isFinite(Number(merged.replay_tutorial))
+            ? Number(merged.replay_tutorial)
+            : DEFAULT_SETTINGS.replay_tutorial;
         merged.allow_images = Boolean(merged.allow_images);
+        merged.exclude_image_only = Boolean(merged.exclude_image_only);
+        merged.require_two_tags = Boolean(merged.require_two_tags);
+        merged.strict_focus_mode = Boolean(merged.strict_focus_mode);
         merged.focus_mode = Boolean(merged.focus_mode);
         merged.mute_notifications = Boolean(merged.mute_notifications);
         merged.compact_layout = Boolean(merged.compact_layout);
@@ -165,7 +179,14 @@
             }
         }
 
-        return originalFetch(input, requestInit);
+        return originalFetch(input, requestInit).then((response) => {
+            if (response.status === 401 || response.status === 403) {
+                clearSession();
+                const next = window.location.pathname + window.location.search;
+                window.location.href = `/login?next=${encodeURIComponent(next)}`;
+            }
+            return response;
+        });
     };
 
     window.ZenSession = {

@@ -47,11 +47,11 @@
     <aside class="zen-sidebar">
         <div class="zen-panel">
             <h3>Mode</h3>
-            <div class="zen-chip-group" id="zen-mode-group">
-                <button class="zen-chip is-active" type="button" data-value="focus">Focus</button>
-                <button class="zen-chip" type="button" data-value="review">Review</button>
-                <button class="zen-chip" type="button" data-value="challenge">Challenge</button>
-            </div>
+            <select class="form-select" id="zen-mode-select">
+                <option value="focus">Focus</option>
+                <option value="ladder">Ladder</option>
+                <option value="random">Random</option>
+            </select>
         </div>
         <div class="zen-panel">
             <h3>Include tags</h3>
@@ -80,33 +80,12 @@
         <div class="zen-panel">
             <h3>Preferences</h3>
             <div class="form-check form-switch zen-toggle">
-                <input class="form-check-input" type="checkbox" id="zen-allow-images" checked>
-                <label class="form-check-label" for="zen-allow-images">Allow images</label>
+                <input class="form-check-input" type="checkbox" id="zen-exclude-image-only">
+                <label class="form-check-label" for="zen-exclude-image-only">Exclude image-only problems</label>
             </div>
-        </div>
-        <div class="zen-panel">
-            <h3>Exclude categories</h3>
-            <div class="zen-toggle-group" id="zen-category-group">
-                <label class="form-check form-switch zen-toggle">
-                    <input class="form-check-input" type="checkbox" value="Algebra">
-                    <span class="form-check-label">Algebra</span>
-                </label>
-                <label class="form-check form-switch zen-toggle">
-                    <input class="form-check-input" type="checkbox" value="Geometry">
-                    <span class="form-check-label">Geometry</span>
-                </label>
-                <label class="form-check form-switch zen-toggle">
-                    <input class="form-check-input" type="checkbox" value="Number Theory">
-                    <span class="form-check-label">Number Theory</span>
-                </label>
-                <label class="form-check form-switch zen-toggle">
-                    <input class="form-check-input" type="checkbox" value="Combinatorics">
-                    <span class="form-check-label">Combinatorics</span>
-                </label>
-                <label class="form-check form-switch zen-toggle">
-                    <input class="form-check-input" type="checkbox" value="Other">
-                    <span class="form-check-label">Other</span>
-                </label>
+            <div class="form-check form-switch zen-toggle">
+                <input class="form-check-input" type="checkbox" id="zen-require-two-tags">
+                <label class="form-check-label" for="zen-require-two-tags">Require 2+ tags</label>
             </div>
         </div>
     </aside>
@@ -122,7 +101,11 @@
         excludeTags: [],
         exploration: 50,
         allowImages: true,
+        excludeImageOnly: false,
+        requireTwoTags: false,
         excludeCategories: [],
+        strictFocusMode: false,
+        varietyProtection: 50,
         currentProblemId: null,
     };
     const zenSettingsDefaults = {
@@ -131,12 +114,16 @@
         exclude_tags: [],
         exploration: 50,
         allow_images: true,
+        exclude_image_only: false,
+        require_two_tags: false,
+        strict_focus_mode: false,
+        variety_protection: 50,
         exclude_categories: [],
     };
 
     const elements = {
         nextButton: document.getElementById("zen-next"),
-        modeGroup: document.getElementById("zen-mode-group"),
+        modeSelect: document.getElementById("zen-mode-select"),
         includeInput: document.getElementById("zen-include-input"),
         includeAdd: document.getElementById("zen-include-add"),
         includeTags: document.getElementById("zen-include-tags"),
@@ -145,8 +132,8 @@
         excludeTags: document.getElementById("zen-exclude-tags"),
         exploration: document.getElementById("zen-exploration"),
         explorationValue: document.getElementById("zen-exploration-value"),
-        allowImages: document.getElementById("zen-allow-images"),
-        categoryGroup: document.getElementById("zen-category-group"),
+        excludeImageOnly: document.getElementById("zen-exclude-image-only"),
+        requireTwoTags: document.getElementById("zen-require-two-tags"),
         problemTitle: document.getElementById("zen-problem-title"),
         problemBody: document.getElementById("zen-problem-body"),
         problemCategory: document.getElementById("zen-problem-category"),
@@ -158,14 +145,11 @@
         feedback: document.getElementById("zen-feedback"),
     };
 
-    function updateMode(target) {
-        if (!target || !target.dataset.value) {
+    function updateMode(value) {
+        if (!value) {
             return;
         }
-        zenState.mode = target.dataset.value;
-        [...elements.modeGroup.querySelectorAll(".zen-chip")].forEach((chip) => {
-            chip.classList.toggle("is-active", chip === target);
-        });
+        zenState.mode = value;
         persistSettings();
     }
 
@@ -206,17 +190,19 @@
 
     function gatherFilters() {
         zenState.exploration = Number(elements.exploration.value);
-        zenState.allowImages = elements.allowImages.checked;
-        zenState.excludeCategories = [...elements.categoryGroup.querySelectorAll("input:checked")].map(
-            (checkbox) => checkbox.value
-        );
+        zenState.excludeImageOnly = elements.excludeImageOnly.checked;
+        zenState.requireTwoTags = elements.requireTwoTags.checked;
         return {
             mode: zenState.mode,
             include_tags: zenState.includeTags,
             exclude_tags: zenState.excludeTags,
             exploration: zenState.exploration,
             allow_images: zenState.allowImages,
+            exclude_image_only: zenState.excludeImageOnly,
+            require_two_tags: zenState.requireTwoTags,
             exclude_categories: zenState.excludeCategories,
+            strict_focus_mode: zenState.strictFocusMode,
+            variety_protection: zenState.varietyProtection,
         };
     }
 
@@ -230,7 +216,11 @@
             exclude_tags: [...zenState.excludeTags],
             exploration: zenState.exploration,
             allow_images: zenState.allowImages,
+            exclude_image_only: zenState.excludeImageOnly,
+            require_two_tags: zenState.requireTwoTags,
             exclude_categories: [...zenState.excludeCategories],
+            strict_focus_mode: zenState.strictFocusMode,
+            variety_protection: zenState.varietyProtection,
         });
     }
 
@@ -245,21 +235,18 @@
         zenState.excludeTags = Array.isArray(settings.exclude_tags) ? [...settings.exclude_tags] : [];
         zenState.exploration = Number(settings.exploration) || zenSettingsDefaults.exploration;
         zenState.allowImages = settings.allow_images !== false;
+        zenState.excludeImageOnly = Boolean(settings.exclude_image_only);
+        zenState.requireTwoTags = Boolean(settings.require_two_tags);
         zenState.excludeCategories = Array.isArray(settings.exclude_categories)
             ? [...settings.exclude_categories]
             : [];
-        const selectedMode = elements.modeGroup.querySelector(
-            `.zen-chip[data-value="${zenState.mode}"]`
-        );
-        if (selectedMode) {
-            updateMode(selectedMode);
-        }
+        zenState.strictFocusMode = Boolean(settings.strict_focus_mode);
+        zenState.varietyProtection = Number(settings.variety_protection) || zenSettingsDefaults.variety_protection;
+        elements.modeSelect.value = zenState.mode;
         elements.exploration.value = zenState.exploration;
         elements.explorationValue.textContent = zenState.exploration;
-        elements.allowImages.checked = zenState.allowImages;
-        [...elements.categoryGroup.querySelectorAll("input[type=\"checkbox\"]")].forEach((checkbox) => {
-            checkbox.checked = zenState.excludeCategories.includes(checkbox.value);
-        });
+        elements.excludeImageOnly.checked = zenState.excludeImageOnly;
+        elements.requireTwoTags.checked = zenState.requireTwoTags;
         syncTags();
         persistSettings();
     }
@@ -371,10 +358,8 @@
         }
     }
 
-    elements.modeGroup.addEventListener("click", (event) => {
-        if (event.target.classList.contains("zen-chip")) {
-            updateMode(event.target);
-        }
+    elements.modeSelect.addEventListener("change", (event) => {
+        updateMode(event.target.value);
     });
 
     elements.includeAdd.addEventListener("click", () => {
@@ -389,20 +374,17 @@
 
     elements.exploration.addEventListener("input", () => {
         elements.explorationValue.textContent = elements.exploration.value;
+        zenState.exploration = Number(elements.exploration.value);
         persistSettings();
     });
 
-    elements.allowImages.addEventListener("change", () => {
-        if (!elements.allowImages.checked) {
-            elements.problemImage.hidden = true;
-        }
+    elements.excludeImageOnly.addEventListener("change", () => {
+        zenState.excludeImageOnly = elements.excludeImageOnly.checked;
         persistSettings();
     });
 
-    elements.categoryGroup.addEventListener("change", () => {
-        zenState.excludeCategories = [...elements.categoryGroup.querySelectorAll("input:checked")].map(
-            (checkbox) => checkbox.value
-        );
+    elements.requireTwoTags.addEventListener("change", () => {
+        zenState.requireTwoTags = elements.requireTwoTags.checked;
         persistSettings();
     });
 
