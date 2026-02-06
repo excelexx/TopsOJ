@@ -68,6 +68,11 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     </div>
 </div>
 <div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div><br>
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <button class="btn btn-outline-primary quick-filter" type="button" data-param="clienthidesolves" data-value="true">Unsolved</button>
+    <button class="btn btn-outline-primary quick-filter" type="button" data-param="nosolves" data-value="true">Zero solves</button>
+    <button class="btn btn-outline-primary quick-filter" type="button" data-order="-points">High value</button>
+</div>
 <span class="lead">Click on a column title to sort by that column.</span>
 <div class="flex-desktop">
     <div style="flex: 3.1; overflow-x: auto;">
@@ -240,10 +245,10 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                         <h5 class="mb-2">Quick Filters</h5>
                         <p class="smart-widget__meta mb-3">Jump straight to the practice set you want.</p>
                         <div class="smart-widget__actions d-grid gap-2">
-                            <button class="btn btn-outline-primary" id="zero-solves" data-bs-dismiss="modal">Problems with Zero Solves</button>
-                            <button class="btn btn-outline-primary" id="client-hide-solves" data-bs-dismiss="modal">Problems I Haven't Solved</button>
-                            <button class="btn btn-outline-primary" id="silly" data-bs-dismiss="modal">Problems I Sillied</button>
-                            <button class="btn btn-outline-primary" id="bookmark" data-bs-dismiss="modal">Problems I Bookmarked</button>
+                            <button class="btn btn-outline-primary quick-filter" id="zero-solves" data-param="nosolves" data-value="true" data-bs-dismiss="modal">Problems with Zero Solves</button>
+                            <button class="btn btn-outline-primary quick-filter" id="client-hide-solves" data-param="clienthidesolves" data-value="true" data-bs-dismiss="modal">Problems I Haven't Solved</button>
+                            <button class="btn btn-outline-primary quick-filter" id="silly" data-param="silly" data-value="true" data-bs-dismiss="modal">Problems I Sillied</button>
+                            <button class="btn btn-outline-primary quick-filter" id="bookmark" data-param="bookmarked" data-value="true" data-bs-dismiss="modal">Problems I Bookmarked</button>
                         </div>
                     </div>
                     <div class="card smart-widget p-3">
@@ -450,72 +455,29 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         item.href = url.toString();
     });
 
-    document.querySelector("#zero-solves").addEventListener("click", function () {    
+    const applyQuickFilter = ({ param, value, order }) => {
         const url = new URL(document.location.href);
-        if (url.searchParams.has('nosolves')) {
-            url.searchParams.set('nosolves', 'true');
-        } else {
-            if (url.search) {
-                url.search += '&nosolves=true';
-            } else {
-                url.search = '?nosolves=true';
-            }
-        } if (url.searchParams.has('page')) {
+        if (param) {
+            url.searchParams.set(param, value || 'true');
+        }
+        if (order) {
+            url.searchParams.set('order', order);
+        }
+        if (url.searchParams.has('page')) {
             url.searchParams.delete('page')
         }
 
         window.location.href = url.toString();
-    });
+    };
 
-    document.querySelector("#client-hide-solves").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('clienthidesolves')) {
-            url.searchParams.set('clienthidesolves', 'true');
-        } else {
-            if (url.search) {
-                url.search += '&clienthidesolves=true';
-            } else {
-                url.search = '?clienthidesolves=true';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
-    });
-
-    document.querySelector("#silly").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('silly')) {
-            url.searchParams.set('silly', 'true');
-        } else {
-            if (url.search) {
-                url.search += '&silly=true';
-            } else {
-                url.search = '?silly=true';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
-    });
-
-    document.querySelector("#bookmark").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('bookmarked')) {
-            url.searchParams.set('bookmarked', 'true');
-        } else {
-            if (url.search) {
-                url.search += '&bookmarked=true';
-            } else {
-                url.search = '?bookmarked=true';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
+    document.querySelectorAll(".quick-filter").forEach((button) => {
+        button.addEventListener("click", function () {
+            applyQuickFilter({
+                param: button.dataset.param,
+                value: button.dataset.value,
+                order: button.dataset.order,
+            });
+        });
     });
 
     document.querySelector("#name-col").addEventListener("click", function () {    
