@@ -1,4 +1,5 @@
-from flask import Blueprint, redirect, current_app as app, request
+from flask import Blueprint, redirect, current_app as app, request, session
+import os
 from os.path import exists
 import uuid
 import logging
@@ -11,6 +12,7 @@ from db import db
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 import problem_recommend
+import zen
 
 api = Blueprint("api", __name__)
 
@@ -43,6 +45,77 @@ def not_count_limit():
     if api_logged_in():
         return None
     return get_remote_address()
+
+
+def _zen_tags_for_item(item):
+    if isinstance(item, dict):
+        tags = item.get("tags", [])
+        if isinstance(tags, list):
+            return tags
+    return []
+
+
+def _zen_statement_payload(item, contest_id=None):
+    statement_root = os.path.join("metadata", "problems")
+    if contest_id:
+        statement_root = os.path.join("metadata", "contests", contest_id)
+    statement_path = zen.resolve_statement_path(item, statement_root)
+    statement_html = ""
+    if statement_path and os.path.exists(statement_path):
+        statement_html = read_file(statement_path)
+    return statement_html, statement_path
+
+
+def _zen_pool_path(contest_id=None):
+    if contest_id:
+        return os.path.join("metadata", "contests", contest_id, "zen_pool.json")
+    return os.path.join("metadata", "zen_pool.json")
+
+
+def _zen_select_payload(pool, session_state):
+    anti_repeat = True
+    selection, updated_state = zen.select_zen_item(pool, session_state, anti_repeat=anti_repeat)
+    if selection is None:
+        return None, updated_state, anti_repeat
+    return selection, updated_state, anti_repeat
+
+
+def _zen_response(selection, contest_id=None, anti_repeat=False):
+    statement_html, statement_path = _zen_statement_payload(selection, contest_id=contest_id)
+    payload = {
+        "item": selection,
+        "statement_html": statement_html,
+        "statement_path": statement_path,
+        "tags": _zen_tags_for_item(selection),
+        "anti_repeat": anti_repeat,
+    }
+    return json_success(payload)
+
+
+@api.route("/zen")
+@api_login_required
+def zen_session():
+    pool_path = _zen_pool_path()
+    pool = zen.load_cached_eligible_pool(pool_path)
+    session_state = session.get("zen_session_state", {})
+    selection, updated_state, anti_repeat = _zen_select_payload(pool, session_state)
+    session["zen_session_state"] = updated_state
+    if selection is None:
+        return json_fail("No eligible zen items found", 404)
+    return _zen_response(selection, anti_repeat=anti_repeat)
+
+
+@api.route("/zen/<contest_id>")
+@api_login_required
+def zen_contest_session(contest_id):
+    pool_path = _zen_pool_path(contest_id)
+    pool = zen.load_cached_eligible_pool(pool_path)
+    session_state = session.get("zen_session_state", {})
+    selection, updated_state, anti_repeat = _zen_select_payload(pool, session_state)
+    session["zen_session_state"] = updated_state
+    if selection is None:
+        return json_fail("No eligible zen items found", 404)
+    return _zen_response(selection, contest_id=contest_id, anti_repeat=anti_repeat)
 
 
 @api.route("/")
