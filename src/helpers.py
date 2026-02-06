@@ -75,13 +75,27 @@ def refresh_streak_restores(db, user_id, today=None):
     return current_restores
 
 
-def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
+def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
+    data,
+    user_id,
+    problem_id,
+    ans,
+    mobile=False,
+    zen=False,
+):
     from application import db
     ensure_streak_columns(db)
     check = data[0]["flag"] == ans
-    db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile) "
-                "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile)"),
-               user_id=user_id, problem_id=problem_id, check=check, flag=ans, mobile=mobile)
+    db.execute(
+        ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
+         "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile, :zen)"),
+        user_id=user_id,
+        problem_id=problem_id,
+        check=check,
+        flag=ans,
+        mobile=mobile,
+        zen=zen,
+    )
 
     if not check:
         return False,{} #wrong answer
@@ -92,7 +106,9 @@ def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #da
         uid=user_id, pid=problem_id)
     streak_broken, streak_added, first_streak = False, False, False
     new_streak = 0
+    points_awarded = 0
     if len(check) == 0:
+        points_awarded = int(data[0]["point_value"])
         # Get difference in days between the most recent submission and the current submission
         streak_data = db.execute("SELECT streak, streak_last_date FROM users WHERE id=:uid", uid=user_id)[0]
         current_streak = streak_data["streak"]
@@ -143,10 +159,15 @@ def record_problem_submission(data, user_id, problem_id, ans, mobile=False): #da
         # Update total points and problems solved
         db.execute(("UPDATE users SET total_points=total_points+:pv, "
                     "problems_solved=problems_solved+1 WHERE id=:uid"),
-                   pv=int(data[0]["point_value"]), uid=user_id)
+                   pv=points_awarded, uid=user_id)
 
-    return True, {'streak_broken':streak_broken, 'streak_added':streak_added,
-                           'first_streak':first_streak, 'new_streak':new_streak} #correct answer
+    return True, {
+        'streak_broken':streak_broken,
+        'streak_added':streak_added,
+        'first_streak':first_streak,
+        'new_streak':new_streak,
+        'points_awarded': points_awarded,
+    } #correct answer
 
 def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
     from application import db

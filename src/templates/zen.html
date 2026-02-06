@@ -38,7 +38,7 @@
                     <input class="form-control" id="zen-answer-input" name="answer" placeholder="Type your answer" required>
                     <div class="zen-answer-actions">
                         <button class="btn btn-primary" type="submit">Submit answer</button>
-                        <span class="zen-status" id="zen-status" role="status"></span>
+                        <div class="zen-feedback" id="zen-feedback" role="status" aria-live="polite"></div>
                     </div>
                 </form>
             </div>
@@ -155,7 +155,7 @@
         problemImage: document.getElementById("zen-problem-image"),
         answerForm: document.getElementById("zen-answer-form"),
         answerInput: document.getElementById("zen-answer-input"),
-        status: document.getElementById("zen-status"),
+        feedback: document.getElementById("zen-feedback"),
     };
 
     function updateMode(target) {
@@ -264,9 +264,9 @@
         persistSettings();
     }
 
-    function setStatus(message, variant) {
-        elements.status.textContent = message;
-        elements.status.className = `zen-status ${variant || ""}`.trim();
+    function setFeedback(message, variant) {
+        elements.feedback.textContent = message;
+        elements.feedback.className = `zen-feedback ${variant || ""}`.trim();
     }
 
     function updateProblem(problem) {
@@ -302,7 +302,7 @@
     }
 
     async function fetchNextProblem() {
-        setStatus("Loading problem...", "is-loading");
+        setFeedback("Loading problem...", "is-loading");
         const payload = {
             ...gatherFilters(),
             ...getSessionPayload(),
@@ -322,24 +322,24 @@
                 throw new Error(raw.message || "Unable to fetch a problem.");
             }
             updateProblem(data.problem || data);
-            setStatus("Problem loaded.", "is-success");
+            setFeedback("Problem loaded.", "is-success");
         } catch (error) {
             console.error(error);
-            setStatus(error.message, "is-error");
+            setFeedback(error.message, "is-error");
         }
     }
 
     async function submitAnswer(event) {
         event.preventDefault();
         if (!zenState.currentProblemId) {
-            setStatus("Load a problem before submitting.", "is-error");
+            setFeedback("Load a problem before submitting.", "is-error");
             return;
         }
         const answer = elements.answerInput.value.trim();
         if (!answer) {
             return;
         }
-        setStatus("Submitting...", "is-loading");
+        setFeedback("Submitting...", "is-loading");
         const payload = {
             ...gatherFilters(),
             ...getSessionPayload(),
@@ -359,11 +359,15 @@
             if (!response.ok || raw.status === "error") {
                 throw new Error(raw.message || "Submission failed.");
             }
-            const message = raw.message || "Answer submitted.";
-            setStatus(message, "is-success");
+            const data = raw.data || raw;
+            const pointsAwarded = Number(data.points_awarded || 0);
+            const message = data.correct
+                ? `✅ Correct — +${pointsAwarded} points`
+                : "❌ Incorrect — Try another or skip.";
+            setFeedback(message, data.correct ? "is-success" : "is-error");
         } catch (error) {
             console.error(error);
-            setStatus(error.message, "is-error");
+            setFeedback(error.message, "is-error");
         }
     }
 
@@ -475,21 +479,32 @@
         flex-wrap: wrap;
     }
 
-    .zen-status {
-        font-size: 0.9rem;
-        color: #6c757d;
-    }
-
-    .zen-status.is-success {
-        color: #198754;
-    }
-
-    .zen-status.is-error {
-        color: #dc3545;
-    }
-
-    .zen-status.is-loading {
+    .zen-feedback {
+        font-size: 0.85rem;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(13, 110, 253, 0.08);
         color: #0d6efd;
+        border: 1px solid rgba(13, 110, 253, 0.2);
+        white-space: nowrap;
+    }
+
+    .zen-feedback.is-success {
+        background: rgba(25, 135, 84, 0.1);
+        color: #198754;
+        border-color: rgba(25, 135, 84, 0.2);
+    }
+
+    .zen-feedback.is-error {
+        background: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+        border-color: rgba(220, 53, 69, 0.2);
+    }
+
+    .zen-feedback.is-loading {
+        background: rgba(13, 110, 253, 0.08);
+        color: #0d6efd;
+        border-color: rgba(13, 110, 253, 0.2);
     }
 
     .zen-sidebar {
