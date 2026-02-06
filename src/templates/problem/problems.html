@@ -43,6 +43,118 @@
         text-align: left;
     }
 
+    .filter-chips-panel {
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+        padding: 0.75rem 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .filter-chips-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .filter-chips-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 0;
+    }
+
+    .filter-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.85rem;
+        border: 1px solid rgba(13, 110, 253, 0.2);
+        border-radius: 999px;
+        background: rgba(13, 110, 253, 0.08);
+        font-size: 0.9rem;
+        color: #1f2a37;
+    }
+
+    .filter-chip__label {
+        font-weight: 600;
+        color: #6c757d;
+        margin-right: 0.1rem;
+    }
+
+    .filter-chip__clear {
+        margin-left: 0.2rem;
+        padding: 0.25rem;
+        opacity: 0.7;
+    }
+
+    .filter-chip__clear:hover {
+        opacity: 1;
+    }
+
+    .problems-table tbody tr:nth-child(odd) {
+        background-color: #f8f9fb;
+    }
+
+    .problems-table tbody tr:nth-child(even) {
+        background-color: #ffffff;
+    }
+
+    .problems-table tbody tr:hover {
+        background-color: #d7ebff;
+    }
+
+    .problem-filter-card {
+        border-radius: 20px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
+        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .problem-filter-card .card-header {
+        background: transparent;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        padding: 1rem 1.25rem 0.5rem;
+    }
+
+    .filter-section {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .filter-section:last-of-type {
+        border-bottom: none;
+    }
+
+    .filter-section-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #6b7280;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .filter-advanced {
+        background: rgba(13, 110, 253, 0.08);
+        border-radius: 14px;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .filter-advanced .form-check-label {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .filter-advanced .btn {
+        box-shadow: 0 10px 22px rgba(13, 110, 253, 0.2);
+    }
+
     @media (max-width: 990.98px) {
         .flex-desktop {
             display: flex;
@@ -60,61 +172,6 @@
             max-height: none;
             overflow-y: visible;
         }
-    .filter-chips-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        margin-bottom: 0.75rem;
-    }
-
-    .filter-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.3rem 0.75rem;
-        border: 1px solid rgba(0, 0, 0, 0.15);
-        border-radius: 999px;
-        background: #f8f9fa;
-        font-size: 0.9rem;
-    }
-
-    .filter-chip__label {
-        font-weight: 600;
-        color: #6c757d;
-        margin-right: 0.1rem;
-    }
-
-    .filter-chip__clear {
-        margin-left: 0.2rem;
-        padding: 0.25rem;
-        opacity: 0.7;
-    .problems-table tbody tr:nth-child(odd) {
-        background-color: #f8f9fb;
-    }
-
-    .problems-table tbody tr:nth-child(even) {
-        background-color: #ffffff;
-    }
-
-    .problems-table tbody tr:hover {
-        background-color: #d7ebff;
-    .filter-section {
-        padding: 0.75rem 0;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .filter-section:last-of-type {
-        border-bottom: none;
-    }
-
-    .filter-section-title {
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: #495057;
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
     }
 </style>
 <h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
@@ -155,38 +212,52 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
 {% set has_tag_filter = selected_tags and selected_tags|length > 0 %}
 {% set has_points_filter = (plb|int != 1 or pub|int != 10) %}
 {% if has_category_filter or has_title_filter or has_text_filter or has_tag_filter or has_points_filter %}
-    <div class="filter-chips-row">
-        <span class="filter-chip__label">Active filters:</span>
-        {% if has_category_filter %}
-            <div class="filter-chip">
-                <span>Category: {{ selected }}</span>
-                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear category filter" data-clear-filter="category"></button>
+    {% set active_filters = namespace(count=0) %}
+    {% if has_category_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
+    {% if has_title_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
+    {% if has_text_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
+    {% if has_tag_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
+    {% if has_points_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
+    <div class="filter-chips-panel">
+        <div class="filter-chips-header">
+            <div class="d-flex align-items-center gap-2">
+                <span class="filter-chip__label">Active filters</span>
+                <span class="badge rounded-pill bg-primary">{{ active_filters.count }}</span>
             </div>
-        {% endif %}
-        {% if has_title_filter %}
-            <div class="filter-chip">
-                <span>Title: {{ title }}</span>
-                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear title filter" data-clear-filter="title"></button>
-            </div>
-        {% endif %}
-        {% if has_text_filter %}
-            <div class="filter-chip">
-                <span>Text: {{ default }}</span>
-                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear text filter" data-clear-filter="keywords"></button>
-            </div>
-        {% endif %}
-        {% if has_tag_filter %}
-            <div class="filter-chip">
-                <span>Tags: {{ selected_tags|join(", ") }}</span>
-                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear tag filter" data-clear-filter="tags"></button>
-            </div>
-        {% endif %}
-        {% if has_points_filter %}
-            <div class="filter-chip">
-                <span>Points: {{ plb }}–{{ pub }}</span>
-                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear points filter" data-clear-filter="points"></button>
-            </div>
-        {% endif %}
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="clear-all-filters">Clear all</button>
+        </div>
+        <div class="filter-chips-row">
+            {% if has_category_filter %}
+                <div class="filter-chip">
+                    <span>Category: {{ selected }}</span>
+                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear category filter" data-clear-filter="category"></button>
+                </div>
+            {% endif %}
+            {% if has_title_filter %}
+                <div class="filter-chip">
+                    <span>Title: {{ title }}</span>
+                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear title filter" data-clear-filter="title"></button>
+                </div>
+            {% endif %}
+            {% if has_text_filter %}
+                <div class="filter-chip">
+                    <span>Text: {{ default }}</span>
+                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear text filter" data-clear-filter="keywords"></button>
+                </div>
+            {% endif %}
+            {% if has_tag_filter %}
+                <div class="filter-chip">
+                    <span>Tags: {{ selected_tags|join(", ") }}</span>
+                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear tag filter" data-clear-filter="tags"></button>
+                </div>
+            {% endif %}
+            {% if has_points_filter %}
+                <div class="filter-chip">
+                    <span>Points: {{ plb }}–{{ pub }}</span>
+                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear points filter" data-clear-filter="points"></button>
+                </div>
+            {% endif %}
+        </div>
     </div>
 {% endif %}
 <div class="flex-desktop">
@@ -283,9 +354,22 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         {% endif %}
     </div>
     <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
-        <div class="card sticky" style="overflow-y: auto; height: calc(100vh - 140px); max-height: calc(100vh - 140px); margin-bottom: 1rem;">
-            <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
-            <button class="btn btn-outline-info w-100 fs-5 mb-1" id="save-filter">Save Filter</button>
+        <div class="card sticky problem-filter-card" style="overflow-y: auto; height: calc(100vh - 140px); max-height: calc(100vh - 140px); margin-bottom: 1rem;">
+            <div class="card-header text-center">
+                <h2 class="fw-bold mb-1">Filter Problems</h2>
+                <p class="text-muted small mb-0">Refine your practice set with precision controls.</p>
+            </div>
+            <div class="card-body pt-2">
+                <button class="btn btn-outline-info w-100 fs-5 mb-2" id="save-filter">Save Filter</button>
+                <div class="filter-advanced">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="stack-filters-toggle">
+                        <label class="form-check-label" for="stack-filters-toggle">Stack filters (advanced)</label>
+                    </div>
+                    <p class="text-muted small mb-2">Stage multiple filters, then apply them in one request.</p>
+                    <button class="btn btn-primary w-100" id="apply-stacked-filters" type="button" disabled>Apply staged filters</button>
+                    <div class="small text-muted mt-2" id="stacked-filters-status">Staging is off.</div>
+                </div>
             <div class="filter-section">
                 <h5 class="filter-section-title">Category</h5>
                 <div class="dropdown mb-2">
@@ -366,6 +450,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 <h5 class="filter-section-title">Random &amp; Reset</h5>
                 <button class="btn btn-outline-info w-100 fs-5 mb-2" id="get-random-item">Get Random Problem</button>
                 <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
+            </div>
             </div>
         </div>
     </div>
@@ -480,6 +565,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
 <script>
     const initial_items={{ selectable_problems | tojson }};
     let items=[...initial_items];
+    let stackFiltersEnabled = false;
+    let pendingUrl = new URL(document.location.href);
     // Filter by points
     let sliderOne = document.getElementById("slider-1");
     let sliderTwo = document.getElementById("slider-2");
@@ -512,6 +599,54 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         location.reload(false);
     });
 
+    const stackToggle = document.getElementById("stack-filters-toggle");
+    const applyStackedFiltersButton = document.getElementById("apply-stacked-filters");
+    const stackedFiltersStatus = document.getElementById("stacked-filters-status");
+
+    const updateStackedFiltersStatus = () => {
+        if (!stackToggle || !applyStackedFiltersButton || !stackedFiltersStatus) {
+            return;
+        }
+        if (!stackFiltersEnabled) {
+            applyStackedFiltersButton.disabled = true;
+            stackedFiltersStatus.textContent = "Staging is off.";
+            return;
+        }
+        const paramsCount = Array.from(pendingUrl.searchParams.keys()).length;
+        applyStackedFiltersButton.disabled = false;
+        stackedFiltersStatus.textContent = paramsCount
+            ? `Staged ${paramsCount} parameter${paramsCount === 1 ? "" : "s"}.`
+            : "No filters staged yet.";
+    };
+
+    const applyOrQueue = (url) => {
+        if (stackFiltersEnabled) {
+            pendingUrl = url;
+            updateStackedFiltersStatus();
+            return;
+        }
+        window.location.href = url.toString();
+    };
+
+    if (stackToggle) {
+        stackToggle.addEventListener("change", function () {
+            stackFiltersEnabled = stackToggle.checked;
+            pendingUrl = new URL(document.location.href);
+            updateStackedFiltersStatus();
+        });
+    }
+
+    if (applyStackedFiltersButton) {
+        applyStackedFiltersButton.addEventListener("click", function () {
+            if (!stackFiltersEnabled) {
+                return;
+            }
+            window.location.href = pendingUrl.toString();
+        });
+    }
+
+    updateStackedFiltersStatus();
+
     function search_problems(){
         var inputText = document.getElementById("searchProblem").value;
 
@@ -528,9 +663,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             url.searchParams.delete('page')
         }
 
-        window.location.href = url.toString();
-
-        window.location.href = link;
+        applyOrQueue(url);
     }
 
     function get_random_item(){
@@ -594,6 +727,13 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         }
         
         item.href = url.toString();
+        item.addEventListener("click", function (event) {
+            if (!stackFiltersEnabled) {
+                return;
+            }
+            event.preventDefault();
+            applyOrQueue(new URL(item.href));
+        });
     });
 
     const applyQuickFilter = ({ param, value, order }) => {
@@ -608,7 +748,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             url.searchParams.delete('page')
         }
 
-        window.location.href = url.toString();
+        applyOrQueue(url);
     };
 
     document.querySelectorAll(".quick-filter").forEach((button) => {
@@ -733,7 +873,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             url.searchParams.delete('page')
         }
     
-        window.location.href = url.toString();
+        applyOrQueue(url);
     }
 
     const url = new URL(document.location.href);
@@ -809,7 +949,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             url.searchParams.delete('page')
         }
 
-        window.location.href = decodeURIComponent(url.toString());
+        applyOrQueue(new URL(decodeURIComponent(url.toString())));
     });
 
     document.querySelector("#filter-points").addEventListener("click", function () {
@@ -844,7 +984,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             url.searchParams.delete('page')
         }
     
-        window.location.href = url.toString();
+        applyOrQueue(url);
     });
 
     document.querySelectorAll('[data-clear-filter]').forEach((button) => {
@@ -863,9 +1003,23 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 url.searchParams.delete('page');
             }
 
-            window.location.href = url.toString();
+            applyOrQueue(url);
         });
     });
+
+    const clearAllFiltersButton = document.getElementById("clear-all-filters");
+    if (clearAllFiltersButton) {
+        clearAllFiltersButton.addEventListener("click", function () {
+            const url = new URL(document.location.href);
+            ["category", "title", "keywords", "tags", "plb", "pub"].forEach((param) => {
+                url.searchParams.delete(param);
+            });
+            if (url.searchParams.has("page")) {
+                url.searchParams.delete("page");
+            }
+            applyOrQueue(url);
+        });
+    }
 
     window.addEventListener("beforeunload", function () {
         console.log("efefef");
