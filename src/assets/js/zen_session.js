@@ -1,10 +1,26 @@
 (function() {
     const TOKEN_KEY = 'zen_session_token';
     const STATE_KEY = 'zen_session_state';
+    const DEFAULT_SETTINGS = {
+        focus_mode: true,
+        mute_notifications: false,
+        compact_layout: true,
+        reduce_motion: false,
+        eligible_only: true,
+        hide_solved: false,
+        difficulty: 'all',
+        mode: 'focus',
+        include_tags: [],
+        exclude_tags: [],
+        exploration: 50,
+        allow_images: true,
+        exclude_categories: []
+    };
     const DEFAULT_STATE = {
         recent_ids: [],
         tags: [],
-        streaks: {}
+        streaks: {},
+        settings: DEFAULT_SETTINGS
     };
 
     function safeParse(value) {
@@ -16,6 +32,26 @@
         }
     }
 
+    function normalizeSettings(settings) {
+        const merged = Object.assign({}, DEFAULT_SETTINGS, settings || {});
+        if (!Array.isArray(merged.include_tags)) merged.include_tags = [];
+        if (!Array.isArray(merged.exclude_tags)) merged.exclude_tags = [];
+        if (!Array.isArray(merged.exclude_categories)) merged.exclude_categories = [];
+        merged.difficulty = String(merged.difficulty || 'all').toLowerCase();
+        merged.mode = String(merged.mode || 'focus').toLowerCase();
+        merged.exploration = Number.isFinite(Number(merged.exploration))
+            ? Number(merged.exploration)
+            : DEFAULT_SETTINGS.exploration;
+        merged.allow_images = Boolean(merged.allow_images);
+        merged.focus_mode = Boolean(merged.focus_mode);
+        merged.mute_notifications = Boolean(merged.mute_notifications);
+        merged.compact_layout = Boolean(merged.compact_layout);
+        merged.reduce_motion = Boolean(merged.reduce_motion);
+        merged.eligible_only = Boolean(merged.eligible_only);
+        merged.hide_solved = Boolean(merged.hide_solved);
+        return merged;
+    }
+
     function normalizeState(state) {
         const base = Object.assign({}, DEFAULT_STATE, state || {});
         if (!Array.isArray(base.recent_ids)) base.recent_ids = [];
@@ -23,6 +59,7 @@
         if (base.streaks === null || typeof base.streaks !== 'object' || Array.isArray(base.streaks)) {
             base.streaks = {};
         }
+        base.settings = normalizeSettings(base.settings);
         return base;
     }
 
@@ -63,6 +100,17 @@
             session_token: getToken(),
             session_state: loadState()
         };
+    }
+
+    function getSettings() {
+        return loadState().settings;
+    }
+
+    function updateSettings(patch) {
+        const state = loadState();
+        state.settings = normalizeSettings(Object.assign({}, state.settings, patch || {}));
+        saveState(state);
+        return state.settings;
     }
 
     function isZenEndpoint(url) {
@@ -126,6 +174,8 @@
         getState: loadState,
         setState: saveState,
         updateState,
+        getSettings,
+        updateSettings,
         clearSession,
         getSessionPayload
     };

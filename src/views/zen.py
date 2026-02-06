@@ -1,3 +1,5 @@
+import json
+
 from flask import Blueprint, render_template, request, session
 import os
 import threading
@@ -15,16 +17,87 @@ DEFAULT_SETTINGS = {
     "min_point": None,
     "max_point": None,
 }
+DEFAULT_ZEN_SETTINGS = {
+    "focus_mode": True,
+    "mute_notifications": False,
+    "compact_layout": True,
+    "reduce_motion": False,
+    "eligible_only": True,
+    "hide_solved": False,
+    "difficulty": "all",
+    "mode": "focus",
+    "include_tags": [],
+    "exclude_tags": [],
+    "exploration": 50,
+    "allow_images": True,
+    "exclude_categories": [],
+}
+DIFFICULTY_POINT_RANGES = {
+    "easy": (0, 200),
+    "medium": (201, 500),
+    "hard": (501, None),
+}
 MAX_SEEN = 200
 MAX_SEEN_FILTER = 50
 
 
 def get_zen_token():
-    token = request.headers.get("X-Zen-Token") or request.args.get("token")
+    token = (
+        request.headers.get("X-Zen-Session-Token")
+        or request.headers.get("X-Zen-Token")
+        or request.args.get("token")
+    )
     if token:
         return token
     payload = request.get_json(silent=True) or {}
-    return payload.get("token") or request.form.get("token")
+    return payload.get("session_token") or payload.get("token") or request.form.get("token")
+
+
+def _safe_load_json(value):
+    if not value:
+        return None
+    if isinstance(value, dict):
+        return value
+    if not isinstance(value, str):
+        return None
+    try:
+        return json.loads(value)
+    except json.JSONDecodeError:
+        return None
+
+
+def get_session_state():
+    header_state = _safe_load_json(request.headers.get("X-Zen-Session-State"))
+    if isinstance(header_state, dict):
+        return header_state
+    payload = request.get_json(silent=True) or {}
+    return _safe_load_json(payload.get("session_state")) or {}
+
+
+def normalize_settings(session_state):
+    settings = session_state.get("settings", {}) if isinstance(session_state, dict) else {}
+    merged = {**DEFAULT_ZEN_SETTINGS, **(settings if isinstance(settings, dict) else {})}
+    merged["difficulty"] = str(merged.get("difficulty") or "all").lower()
+    merged["include_tags"] = merged.get("include_tags") or []
+    merged["exclude_tags"] = merged.get("exclude_tags") or []
+    merged["exclude_categories"] = merged.get("exclude_categories") or []
+    merged["hide_solved"] = bool(merged.get("hide_solved"))
+    merged["eligible_only"] = bool(merged.get("eligible_only"))
+    merged["allow_images"] = bool(merged.get("allow_images"))
+    return merged
+
+
+def resolve_difficulty(point_value):
+    if point_value is None:
+        return "Unknown"
+    for label, bounds in DIFFICULTY_POINT_RANGES.items():
+        min_point, max_point = bounds
+        if min_point is not None and point_value < min_point:
+            continue
+        if max_point is not None and point_value > max_point:
+            continue
+        return label.title()
+    return "Unknown"
 
 
 def get_zen_state(token):
@@ -45,7 +118,7 @@ def trim_seen(state):
         state["seen"].pop()
 
 
-def build_problem_query(settings, seen):
+def build_problem_query(settings, seen, user_id=None):
     sql = "SELECT id, name, point_value, category FROM problems WHERE draft = 0 AND private = 0"
     params = {}
     if settings.get("category"):
@@ -57,6 +130,58 @@ def build_problem_query(settings, seen):
     if settings.get("max_point") is not None:
         sql += " AND point_value <= :max_point"
         params["max_point"] = settings["max_point"]
+    difficulty = settings.get("difficulty")
+    if difficulty and difficulty != "all":
+        bounds = DIFFICULTY_POINT_RANGES.get(difficulty)
+        if bounds:
+            min_point, max_point = bounds
+            if min_point is not None:
+                sql += " AND point_value >= :difficulty_min"
+                params["difficulty_min"] = min_point
+            if max_point is not None:
+                sql += " AND point_value <= :difficulty_max"
+                params["difficulty_max"] = max_point
+    exclude_categories = settings.get("exclude_categories") or []
+    if exclude_categories:
+        placeholders = []
+        for idx, category in enumerate(exclude_categories):
+            key = f"exclude_category_{idx}"
+            placeholders.append(f":{key}")
+            params[key] = category
+        sql += f" AND category NOT IN ({', '.join(placeholders)})"
+    include_tags = settings.get("include_tags") or []
+    if include_tags:
+        placeholders = []
+        for idx, tag in enumerate(include_tags):
+            key = f"include_tag_{idx}"
+            placeholders.append(f":{key}")
+            params[key] = tag
+        sql += (
+            " AND id IN (SELECT pt.problem_id FROM problem_tags pt "
+            "JOIN tags t ON t.id = pt.tag_id "
+            f"WHERE t.name IN ({', '.join(placeholders)}) "
+            "GROUP BY pt.problem_id "
+            "HAVING COUNT(DISTINCT t.name) = :include_tag_count)"
+        )
+        params["include_tag_count"] = len(include_tags)
+    exclude_tags = settings.get("exclude_tags") or []
+    if exclude_tags:
+        placeholders = []
+        for idx, tag in enumerate(exclude_tags):
+            key = f"exclude_tag_{idx}"
+            placeholders.append(f":{key}")
+            params[key] = tag
+        sql += (
+            " AND id NOT IN (SELECT pt.problem_id FROM problem_tags pt "
+            "JOIN tags t ON t.id = pt.tag_id "
+            f"WHERE t.name IN ({', '.join(placeholders)}))"
+        )
+    if settings.get("hide_solved") and user_id:
+        sql += (
+            " AND id NOT IN (SELECT problem_id FROM submissions "
+            "WHERE user_id = :solved_user AND correct = 1)"
+        )
+        params["solved_user"] = user_id
     if seen:
         placeholders = []
         for idx, pid in enumerate(seen):
@@ -68,13 +193,13 @@ def build_problem_query(settings, seen):
     return sql, params
 
 
-def fetch_problem(settings, state):
+def fetch_problem(settings, state, user_id=None):
     seen_list = list(state["seen"])[:MAX_SEEN_FILTER]
-    sql, params = build_problem_query(settings, seen_list)
+    sql, params = build_problem_query(settings, seen_list, user_id=user_id)
     data = db.execute(sql, **params)
     if not data and seen_list:
         state["seen"].clear()
-        sql, params = build_problem_query(settings, [])
+        sql, params = build_problem_query(settings, [], user_id=user_id)
         data = db.execute(sql, **params)
     return data[0] if data else None
 
@@ -99,8 +224,10 @@ def zen_next():
     if not token:
         return json_fail("Missing zen token", 400)
     state = get_zen_state(token)
-    settings = state["settings"]
-    problem = fetch_problem(settings, state)
+    session_state = get_session_state()
+    settings = normalize_settings(session_state)
+    user_id = session.get("user_id")
+    problem = fetch_problem(settings, state, user_id=user_id)
     if not problem:
         return json_fail("No problems available", 404)
     problem_id = problem["id"]
@@ -116,7 +243,9 @@ def zen_next():
         "name": problem["name"],
         "point_value": problem["point_value"],
         "category": problem["category"],
+        "difficulty": resolve_difficulty(problem["point_value"]),
         "description": description,
+        "settings": settings,
     })
 
 

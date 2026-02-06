@@ -125,6 +125,14 @@
         excludeCategories: [],
         currentProblemId: null,
     };
+    const zenSettingsDefaults = {
+        mode: "focus",
+        include_tags: [],
+        exclude_tags: [],
+        exploration: 50,
+        allow_images: true,
+        exclude_categories: [],
+    };
 
     const elements = {
         nextButton: document.getElementById("zen-next"),
@@ -158,6 +166,7 @@
         [...elements.modeGroup.querySelectorAll(".zen-chip")].forEach((chip) => {
             chip.classList.toggle("is-active", chip === target);
         });
+        persistSettings();
     }
 
     function renderTagChips(container, tags, onRemove) {
@@ -180,6 +189,7 @@
         }
         list.push(value);
         input.value = "";
+        persistSettings();
     }
 
     function syncTags() {
@@ -191,6 +201,7 @@
             zenState.excludeTags = zenState.excludeTags.filter((item) => item !== tag);
             syncTags();
         });
+        persistSettings();
     }
 
     function gatherFilters() {
@@ -207,6 +218,50 @@
             allow_images: zenState.allowImages,
             exclude_categories: zenState.excludeCategories,
         };
+    }
+
+    function persistSettings() {
+        if (!window.ZenSession || typeof window.ZenSession.updateSettings !== "function") {
+            return;
+        }
+        window.ZenSession.updateSettings({
+            mode: zenState.mode,
+            include_tags: [...zenState.includeTags],
+            exclude_tags: [...zenState.excludeTags],
+            exploration: zenState.exploration,
+            allow_images: zenState.allowImages,
+            exclude_categories: [...zenState.excludeCategories],
+        });
+    }
+
+    function applyPersistedSettings() {
+        if (!window.ZenSession || typeof window.ZenSession.getSettings !== "function") {
+            return;
+        }
+        const persisted = window.ZenSession.getSettings() || {};
+        const settings = { ...zenSettingsDefaults, ...persisted };
+        zenState.mode = settings.mode;
+        zenState.includeTags = Array.isArray(settings.include_tags) ? [...settings.include_tags] : [];
+        zenState.excludeTags = Array.isArray(settings.exclude_tags) ? [...settings.exclude_tags] : [];
+        zenState.exploration = Number(settings.exploration) || zenSettingsDefaults.exploration;
+        zenState.allowImages = settings.allow_images !== false;
+        zenState.excludeCategories = Array.isArray(settings.exclude_categories)
+            ? [...settings.exclude_categories]
+            : [];
+        const selectedMode = elements.modeGroup.querySelector(
+            `.zen-chip[data-value="${zenState.mode}"]`
+        );
+        if (selectedMode) {
+            updateMode(selectedMode);
+        }
+        elements.exploration.value = zenState.exploration;
+        elements.explorationValue.textContent = zenState.exploration;
+        elements.allowImages.checked = zenState.allowImages;
+        [...elements.categoryGroup.querySelectorAll("input[type=\"checkbox\"]")].forEach((checkbox) => {
+            checkbox.checked = zenState.excludeCategories.includes(checkbox.value);
+        });
+        syncTags();
+        persistSettings();
     }
 
     function setStatus(message, variant) {
@@ -319,16 +374,26 @@
 
     elements.exploration.addEventListener("input", () => {
         elements.explorationValue.textContent = elements.exploration.value;
+        persistSettings();
     });
 
     elements.allowImages.addEventListener("change", () => {
         if (!elements.allowImages.checked) {
             elements.problemImage.hidden = true;
         }
+        persistSettings();
+    });
+
+    elements.categoryGroup.addEventListener("change", () => {
+        zenState.excludeCategories = [...elements.categoryGroup.querySelectorAll("input:checked")].map(
+            (checkbox) => checkbox.value
+        );
+        persistSettings();
     });
 
     elements.nextButton.addEventListener("click", fetchNextProblem);
     elements.answerForm.addEventListener("submit", submitAnswer);
+    applyPersistedSettings();
     syncTags();
 </script>
 <style>
