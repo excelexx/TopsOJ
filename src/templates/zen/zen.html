@@ -1,24 +1,731 @@
 {% extends "layout.html" %}
 
 {% block title %}Zen Mode{% endblock %}
+{% block active %}Practice{% endblock %}
+
+{% block preload %}
+    <link rel="preload" href="/api/zen/next" as="fetch" crossorigin="anonymous">
+{% endblock %}
 
 {% block main %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
-            <div class="card shadow-sm">
-                <div class="card-body p-4">
-                    <h1 class="h3 fw-bold mb-3">Zen Mode</h1>
-                    <p class="text-muted mb-3">
-                        Zen Mode delivers a calm, focused practice flow driven by your local session token.
-                    </p>
-                    <p class="mb-0">
-                        Open the Zen settings page to review your current preferences, then use the API endpoints
-                        to fetch the next problem and submit answers.
-                    </p>
+<div class="zen-shell" data-zen-onboarding="{{ '1' if show_onboarding else '0' }}" data-zen-onboarding-auth="{{ '1' if session.get('user_id') else '0' }}">
+    <div class="zen-main">
+        <div class="zen-header">
+            <div>
+                <h1 class="zen-title">Zen Practice</h1>
+                <p class="zen-subtitle">Stay in flow with one problem at a time.</p>
+            </div>
+            <div class="zen-actions">
+                <div class="zen-session-stats" id="zen-session-stats">
+                    <span class="zen-session-label">Session</span>
+                    <span class="zen-session-count" id="zen-session-count">0</span>
+                    <span class="zen-session-text">problems ·</span>
+                    <span class="zen-session-count" id="zen-session-correct">0</span>
+                    <span class="zen-session-text">correct</span>
                 </div>
+                <a class="btn btn-outline-secondary" href="/zen/settings" id="zen-settings" aria-label="Open Zen settings">
+                    Settings
+                </a>
+                <button class="btn btn-outline-primary" type="button" id="zen-next">Next problem</button>
+            </div>
+        </div>
+        <div class="zen-problem card" id="zen-problem-area">
+            <div class="card-body">
+                <div class="zen-problem-meta">
+                    <span class="badge bg-primary" id="zen-problem-category">Category</span>
+                    <span class="badge bg-secondary" id="zen-problem-difficulty">Difficulty</span>
+                    <span class="badge bg-light text-dark" id="zen-problem-id">#--</span>
+                </div>
+                <h2 class="zen-problem-title" id="zen-problem-title">Ready when you are.</h2>
+                <div class="zen-problem-body" id="zen-problem-body">
+                    Fetch a problem to begin your session.
+                </div>
+                <div class="zen-problem-image" id="zen-problem-image" hidden>
+                    <img alt="Problem illustration" />
+                </div>
+                <form class="zen-answer" id="zen-answer-form" autocomplete="off">
+                    <label class="form-label" for="zen-answer-input">Answer</label>
+                    <input class="form-control" id="zen-answer-input" name="answer" placeholder="Type your answer" required>
+                    <div class="zen-answer-actions">
+                        <button class="btn btn-primary" type="submit">Submit answer</button>
+                        <span class="zen-status" id="zen-status" role="status"></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <aside class="zen-sidebar">
+        <div class="zen-panel">
+            <h3>Mode</h3>
+            <div class="zen-chip-group" id="zen-mode-group">
+                <button class="zen-chip is-active" type="button" data-value="focus">Focus</button>
+                <button class="zen-chip" type="button" data-value="review">Review</button>
+                <button class="zen-chip" type="button" data-value="challenge">Challenge</button>
+            </div>
+        </div>
+        <div class="zen-panel">
+            <h3>Include tags</h3>
+            <div class="zen-tag-input">
+                <input class="form-control" id="zen-include-input" placeholder="Add tag">
+                <button class="btn btn-outline-secondary" type="button" id="zen-include-add">Add</button>
+            </div>
+            <div class="zen-chip-group" id="zen-include-tags"></div>
+        </div>
+        <div class="zen-panel">
+            <h3>Exclude tags</h3>
+            <div class="zen-tag-input">
+                <input class="form-control" id="zen-exclude-input" placeholder="Add tag">
+                <button class="btn btn-outline-secondary" type="button" id="zen-exclude-add">Add</button>
+            </div>
+            <div class="zen-chip-group" id="zen-exclude-tags"></div>
+        </div>
+        <div class="zen-panel">
+            <div class="zen-slider-header">
+                <h3>Exploration</h3>
+                <span id="zen-exploration-value">50</span>
+            </div>
+            <input class="form-range" id="zen-exploration" type="range" min="0" max="100" value="50">
+            <p class="zen-helper">Lower values focus on similar topics. Higher values explore new areas.</p>
+        </div>
+        <div class="zen-panel">
+            <h3>Preferences</h3>
+            <div class="form-check form-switch zen-toggle">
+                <input class="form-check-input" type="checkbox" id="zen-allow-images" checked>
+                <label class="form-check-label" for="zen-allow-images">Allow images</label>
+            </div>
+        </div>
+        <div class="zen-panel">
+            <h3>Exclude categories</h3>
+            <div class="zen-toggle-group" id="zen-category-group">
+                <label class="form-check form-switch zen-toggle">
+                    <input class="form-check-input" type="checkbox" value="Algebra">
+                    <span class="form-check-label">Algebra</span>
+                </label>
+                <label class="form-check form-switch zen-toggle">
+                    <input class="form-check-input" type="checkbox" value="Geometry">
+                    <span class="form-check-label">Geometry</span>
+                </label>
+                <label class="form-check form-switch zen-toggle">
+                    <input class="form-check-input" type="checkbox" value="Number Theory">
+                    <span class="form-check-label">Number Theory</span>
+                </label>
+                <label class="form-check form-switch zen-toggle">
+                    <input class="form-check-input" type="checkbox" value="Combinatorics">
+                    <span class="form-check-label">Combinatorics</span>
+                </label>
+                <label class="form-check form-switch zen-toggle">
+                    <input class="form-check-input" type="checkbox" value="Other">
+                    <span class="form-check-label">Other</span>
+                </label>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<div class="zen-onboarding" id="zen-onboarding" hidden aria-hidden="true">
+    <div class="zen-onboarding-backdrop" aria-hidden="true"></div>
+    <div class="zen-onboarding-highlight" aria-hidden="true"></div>
+    <div class="zen-onboarding-card" role="dialog" aria-modal="true" aria-labelledby="zen-onboarding-title">
+        <div class="zen-onboarding-step" id="zen-onboarding-step">Step 1</div>
+        <h2 class="zen-onboarding-title" id="zen-onboarding-title"></h2>
+        <p class="zen-onboarding-body" id="zen-onboarding-body"></p>
+        <label class="zen-onboarding-opt">
+            <input type="checkbox" id="zen-onboarding-opt-out">
+            Don't show again
+        </label>
+        <div class="zen-onboarding-actions">
+            <button class="btn btn-link" type="button" data-action="skip">Skip</button>
+            <div class="zen-onboarding-actions-right">
+                <button class="btn btn-outline-primary" type="button" data-action="next">Next</button>
+                <button class="btn btn-primary" type="button" data-action="finish" hidden>Finish</button>
             </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block script %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
+<script>
+    window.ZenOnboardingConfig = {
+        shouldShow: {{ 'true' if show_onboarding else 'false' }},
+        isAuthenticated: {{ 'true' if session.get('user_id') else 'false' }},
+        csrfToken: "{{ csrf_token() }}",
+    };
+</script>
+<script src="/assets/js/zen_onboarding.js"></script>
+<script>
+    const zenState = {
+        mode: "focus",
+        includeTags: [],
+        excludeTags: [],
+        exploration: 50,
+        allowImages: true,
+        excludeCategories: [],
+        currentProblemId: null,
+        sessionStats: {
+            problems: 0,
+            correct: 0,
+        },
+    };
+    const zenSettingsDefaults = {
+        mode: "focus",
+        include_tags: [],
+        exclude_tags: [],
+        exploration: 50,
+        allow_images: true,
+        exclude_categories: [],
+    };
+
+    const elements = {
+        nextButton: document.getElementById("zen-next"),
+        modeGroup: document.getElementById("zen-mode-group"),
+        includeInput: document.getElementById("zen-include-input"),
+        includeAdd: document.getElementById("zen-include-add"),
+        includeTags: document.getElementById("zen-include-tags"),
+        excludeInput: document.getElementById("zen-exclude-input"),
+        excludeAdd: document.getElementById("zen-exclude-add"),
+        excludeTags: document.getElementById("zen-exclude-tags"),
+        exploration: document.getElementById("zen-exploration"),
+        explorationValue: document.getElementById("zen-exploration-value"),
+        allowImages: document.getElementById("zen-allow-images"),
+        categoryGroup: document.getElementById("zen-category-group"),
+        problemTitle: document.getElementById("zen-problem-title"),
+        problemBody: document.getElementById("zen-problem-body"),
+        problemCategory: document.getElementById("zen-problem-category"),
+        problemDifficulty: document.getElementById("zen-problem-difficulty"),
+        problemId: document.getElementById("zen-problem-id"),
+        problemImage: document.getElementById("zen-problem-image"),
+        answerForm: document.getElementById("zen-answer-form"),
+        answerInput: document.getElementById("zen-answer-input"),
+        status: document.getElementById("zen-status"),
+        sessionCount: document.getElementById("zen-session-count"),
+        sessionCorrect: document.getElementById("zen-session-correct"),
+    };
+
+    function updateSessionStats() {
+        if (elements.sessionCount) {
+            elements.sessionCount.textContent = zenState.sessionStats.problems;
+        }
+        if (elements.sessionCorrect) {
+            elements.sessionCorrect.textContent = zenState.sessionStats.correct;
+        }
+    }
+
+    function updateMode(target) {
+        if (!target || !target.dataset.value) {
+            return;
+        }
+        zenState.mode = target.dataset.value;
+        [...elements.modeGroup.querySelectorAll(".zen-chip")].forEach((chip) => {
+            chip.classList.toggle("is-active", chip === target);
+        });
+        persistSettings();
+    }
+
+    function renderTagChips(container, tags, onRemove) {
+        container.innerHTML = "";
+        tags.forEach((tag) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "zen-chip";
+            chip.textContent = tag;
+            chip.addEventListener("click", () => onRemove(tag));
+            container.appendChild(chip);
+        });
+    }
+
+    function addTag(input, list) {
+        const value = input.value.trim();
+        if (!value || list.includes(value)) {
+            input.value = "";
+            return;
+        }
+        list.push(value);
+        input.value = "";
+        persistSettings();
+    }
+
+    function syncTags() {
+        renderTagChips(elements.includeTags, zenState.includeTags, (tag) => {
+            zenState.includeTags = zenState.includeTags.filter((item) => item !== tag);
+            syncTags();
+        });
+        renderTagChips(elements.excludeTags, zenState.excludeTags, (tag) => {
+            zenState.excludeTags = zenState.excludeTags.filter((item) => item !== tag);
+            syncTags();
+        });
+        persistSettings();
+    }
+
+    function gatherFilters() {
+        zenState.exploration = Number(elements.exploration.value);
+        zenState.allowImages = elements.allowImages.checked;
+        zenState.excludeCategories = [...elements.categoryGroup.querySelectorAll("input:checked")].map(
+            (checkbox) => checkbox.value
+        );
+        return {
+            mode: zenState.mode,
+            include_tags: zenState.includeTags,
+            exclude_tags: zenState.excludeTags,
+            exploration: zenState.exploration,
+            allow_images: zenState.allowImages,
+            exclude_categories: zenState.excludeCategories,
+        };
+    }
+
+    function persistSettings() {
+        if (!window.ZenSession || typeof window.ZenSession.updateSettings !== "function") {
+            return;
+        }
+        window.ZenSession.updateSettings({
+            mode: zenState.mode,
+            include_tags: [...zenState.includeTags],
+            exclude_tags: [...zenState.excludeTags],
+            exploration: zenState.exploration,
+            allow_images: zenState.allowImages,
+            exclude_categories: [...zenState.excludeCategories],
+        });
+    }
+
+    function applyPersistedSettings() {
+        if (!window.ZenSession || typeof window.ZenSession.getSettings !== "function") {
+            return;
+        }
+        const persisted = window.ZenSession.getSettings() || {};
+        const settings = { ...zenSettingsDefaults, ...persisted };
+        zenState.mode = settings.mode;
+        zenState.includeTags = Array.isArray(settings.include_tags) ? [...settings.include_tags] : [];
+        zenState.excludeTags = Array.isArray(settings.exclude_tags) ? [...settings.exclude_tags] : [];
+        zenState.exploration = Number(settings.exploration) || zenSettingsDefaults.exploration;
+        zenState.allowImages = settings.allow_images !== false;
+        zenState.excludeCategories = Array.isArray(settings.exclude_categories)
+            ? [...settings.exclude_categories]
+            : [];
+        const selectedMode = elements.modeGroup.querySelector(
+            `.zen-chip[data-value="${zenState.mode}"]`
+        );
+        if (selectedMode) {
+            updateMode(selectedMode);
+        }
+        elements.exploration.value = zenState.exploration;
+        elements.explorationValue.textContent = zenState.exploration;
+        elements.allowImages.checked = zenState.allowImages;
+        [...elements.categoryGroup.querySelectorAll("input[type=\"checkbox\"]")].forEach((checkbox) => {
+            checkbox.checked = zenState.excludeCategories.includes(checkbox.value);
+        });
+        syncTags();
+        persistSettings();
+    }
+
+    function setStatus(message, variant) {
+        elements.status.textContent = message;
+        elements.status.className = `zen-status ${variant || ""}`.trim();
+    }
+
+    function updateProblem(problem) {
+        if (!problem) {
+            elements.problemTitle.textContent = "No problem available";
+            elements.problemBody.textContent = "Try adjusting your filters and fetching again.";
+            return;
+        }
+        zenState.currentProblemId = problem.id || problem.problem_id || null;
+        elements.problemTitle.textContent = problem.name || problem.title || "Untitled problem";
+        const description = problem.description_html || problem.description || "";
+        elements.problemBody.innerHTML = DOMPurify.sanitize(description);
+        elements.problemCategory.textContent = problem.category || "Category";
+        elements.problemDifficulty.textContent = problem.difficulty || problem.level || "Level";
+        elements.problemId.textContent = `#${zenState.currentProblemId || "--"}`;
+        if (problem.image_url && zenState.allowImages) {
+            const image = elements.problemImage.querySelector("img");
+            image.src = problem.image_url;
+            elements.problemImage.hidden = false;
+        } else {
+            elements.problemImage.hidden = true;
+        }
+        if (typeof renderLatex === "function") {
+            renderLatex();
+        }
+    }
+
+    function getSessionPayload() {
+        if (window.ZenSession && typeof window.ZenSession.getSessionPayload === "function") {
+            return window.ZenSession.getSessionPayload();
+        }
+        return {};
+    }
+
+    async function fetchNextProblem() {
+        setStatus("Loading problem...", "is-loading");
+        const payload = {
+            ...gatherFilters(),
+            ...getSessionPayload(),
+        };
+        try {
+            const response = await fetch("/api/zen/next", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": "{{ csrf_token() }}",
+                },
+                body: JSON.stringify(payload),
+            });
+            const raw = await response.json();
+            const data = raw.data || raw;
+            if (!response.ok || raw.status === "error") {
+                throw new Error(raw.message || "Unable to fetch a problem.");
+            }
+            updateProblem(data.problem || data);
+            zenState.sessionStats.problems += 1;
+            updateSessionStats();
+            setStatus("Problem loaded.", "is-success");
+        } catch (error) {
+            console.error(error);
+            setStatus(error.message, "is-error");
+        }
+    }
+
+    async function submitAnswer(event) {
+        event.preventDefault();
+        if (!zenState.currentProblemId) {
+            setStatus("Load a problem before submitting.", "is-error");
+            return;
+        }
+        const answer = elements.answerInput.value.trim();
+        if (!answer) {
+            return;
+        }
+        setStatus("Submitting...", "is-loading");
+        const payload = {
+            ...gatherFilters(),
+            ...getSessionPayload(),
+            problem_id: zenState.currentProblemId,
+            answer,
+        };
+        try {
+            const response = await fetch("/api/zen/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": "{{ csrf_token() }}",
+                },
+                body: JSON.stringify(payload),
+            });
+            const raw = await response.json();
+            if (!response.ok || raw.status === "error") {
+                throw new Error(raw.message || "Submission failed.");
+            }
+            const data = raw.data || {};
+            if (data.correct) {
+                zenState.sessionStats.correct += 1;
+                updateSessionStats();
+            }
+            const message = raw.message || "Answer submitted.";
+            setStatus(message, "is-success");
+        } catch (error) {
+            console.error(error);
+            setStatus(error.message, "is-error");
+        }
+    }
+
+    elements.modeGroup.addEventListener("click", (event) => {
+        if (event.target.classList.contains("zen-chip")) {
+            updateMode(event.target);
+        }
+    });
+
+    elements.includeAdd.addEventListener("click", () => {
+        addTag(elements.includeInput, zenState.includeTags);
+        syncTags();
+    });
+
+    elements.excludeAdd.addEventListener("click", () => {
+        addTag(elements.excludeInput, zenState.excludeTags);
+        syncTags();
+    });
+
+    elements.exploration.addEventListener("input", () => {
+        elements.explorationValue.textContent = elements.exploration.value;
+        persistSettings();
+    });
+
+    elements.allowImages.addEventListener("change", () => {
+        if (!elements.allowImages.checked) {
+            elements.problemImage.hidden = true;
+        }
+        persistSettings();
+    });
+
+    elements.categoryGroup.addEventListener("change", () => {
+        zenState.excludeCategories = [...elements.categoryGroup.querySelectorAll("input:checked")].map(
+            (checkbox) => checkbox.value
+        );
+        persistSettings();
+    });
+
+    elements.nextButton.addEventListener("click", fetchNextProblem);
+    elements.answerForm.addEventListener("submit", submitAnswer);
+    applyPersistedSettings();
+    syncTags();
+    updateSessionStats();
+</script>
+<style>
+    .zen-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .zen-main {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .zen-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .zen-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .zen-session-stats {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(13, 110, 253, 0.08);
+        color: #0d6efd;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .zen-session-label {
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        opacity: 0.7;
+    }
+
+    .zen-session-count {
+        font-weight: 700;
+    }
+
+    .zen-session-text {
+        color: #495057;
+        font-weight: 500;
+    }
+
+    .zen-title {
+        margin-bottom: 0;
+    }
+
+    .zen-subtitle {
+        margin: 4px 0 0;
+        color: #6c757d;
+    }
+
+    .zen-problem {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .zen-problem-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .zen-problem-title {
+        margin-bottom: 12px;
+    }
+
+    .zen-problem-body {
+        margin-bottom: 16px;
+        line-height: 1.6;
+    }
+
+    .zen-problem-image img {
+        max-width: 100%;
+        border-radius: 8px;
+        margin-bottom: 16px;
+    }
+
+    .zen-answer {
+        display: grid;
+        gap: 8px;
+    }
+
+    .zen-answer-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .zen-status {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .zen-status.is-success {
+        color: #198754;
+    }
+
+    .zen-status.is-error {
+        color: #dc3545;
+    }
+
+    .zen-status.is-loading {
+        color: #0d6efd;
+    }
+
+    .zen-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .zen-panel {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        padding: 16px;
+        background: #fff;
+    }
+
+    .zen-panel h3 {
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+
+    .zen-chip-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .zen-chip {
+        border: 1px solid rgba(13, 110, 253, 0.3);
+        border-radius: 999px;
+        padding: 6px 12px;
+        background: #f8f9ff;
+        color: #0d6efd;
+        font-size: 0.85rem;
+    }
+
+    .zen-chip.is-active {
+        background: #0d6efd;
+        color: #fff;
+    }
+
+    .zen-tag-input {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .zen-slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .zen-helper {
+        margin-top: 8px;
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+
+    .zen-toggle-group {
+        display: grid;
+        gap: 8px;
+    }
+
+    .zen-onboarding {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+    }
+
+    .zen-onboarding-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+    }
+
+    .zen-onboarding-highlight {
+        position: absolute;
+        border-radius: 12px;
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.3), 0 12px 24px rgba(15, 23, 42, 0.35);
+        transition: all 0.2s ease;
+        pointer-events: none;
+    }
+
+    .zen-onboarding-card {
+        position: absolute;
+        width: min(320px, calc(100vw - 48px));
+        background: #fff;
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25);
+        z-index: 1;
+        pointer-events: auto;
+    }
+
+    .zen-onboarding-step {
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        color: #6c757d;
+        margin-bottom: 6px;
+    }
+
+    .zen-onboarding-title {
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+    }
+
+    .zen-onboarding-body {
+        font-size: 0.9rem;
+        color: #495057;
+    }
+
+    .zen-onboarding-opt {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        margin: 12px 0;
+        color: #6c757d;
+    }
+
+    .zen-onboarding-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .zen-onboarding-actions-right {
+        display: flex;
+        gap: 8px;
+    }
+
+    @media (max-width: 992px) {
+        .zen-shell {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
 {% endblock %}

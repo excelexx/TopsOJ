@@ -108,6 +108,13 @@
     </div>
     <small class="text-muted d-block mt-2">Presets apply globally across devices.</small>
 </section>
+
+<section class="mb-4">
+    <h2 class="h5 mb-3">Onboarding</h2>
+    <p class="text-muted mb-3">Need a refresher? Replay the Zen walkthrough and reset your tutorial progress.</p>
+    <button class="btn btn-outline-primary" type="button" id="zenReplayTutorial">Replay Zen Tutorial</button>
+    <div class="form-text" id="zenReplayStatus" role="status"></div>
+</section>
 {% endblock %}
 
 {% block script %}
@@ -177,6 +184,38 @@
                 window.ZenSession.updateSettings({ include_tags: [...selected] });
             });
         });
+
+        const replayButton = document.getElementById("zenReplayTutorial");
+        const replayStatus = document.getElementById("zenReplayStatus");
+        if (replayButton) {
+            replayButton.addEventListener("click", async () => {
+                replayButton.disabled = true;
+                if (replayStatus) {
+                    replayStatus.textContent = "Resetting tutorial…";
+                }
+                try {
+                    const response = await fetch("/api/zen/onboarding", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": "{{ csrf_token() }}",
+                        },
+                        body: JSON.stringify({ completed: false }),
+                    });
+                    const payload = await response.json();
+                    if (!response.ok || payload.status === "fail") {
+                        throw new Error(payload.message || "Unable to reset the tutorial.");
+                    }
+                    localStorage.setItem("zen_onboarding_force", "1");
+                    window.location.href = "/zen?onboarding=1";
+                } catch (error) {
+                    if (replayStatus) {
+                        replayStatus.textContent = error.message;
+                    }
+                    replayButton.disabled = false;
+                }
+            });
+        }
     })();
 </script>
 {% endblock %}
