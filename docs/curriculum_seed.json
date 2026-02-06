@@ -360,6 +360,184 @@
     {
       "schema_version": 1,
       "course": {
+        "id": "intro-functions-graphs",
+        "name": "Intro to Functions & Graphs",
+        "summary_md": "Introduce core function concepts and graphing fundamentals.",
+        "summary_html": "<p>Introduce core function concepts and graphing fundamentals.</p>",
+        "description_md": "## Goal\nDevelop fluency with function notation, interpreting graphs, and modeling with basic functions.\n\n## Prerequisites\n- Comfort with linear equations and the coordinate plane\n- Ability to substitute values into expressions\n\n## Modules\n- Function basics\n- Graphs of lines\n- Quadratic graph intro\n- Piecewise functions intro\n\n## Resources\n- [AoPS Intro to Algebra: Graphing](https://artofproblemsolving.com/wiki/index.php/Introduction_to_Algebra/Graphing)\n- [Khan Academy Functions](https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:functions)\n\n## Assessments\n- Module check-ins for key skills\n- Graph interpretation quiz\n- End-of-course mixed practice set\n\n## Problems\n- Problems placeholder.",
+        "description_html": "<h2>Goal</h2><p>Develop fluency with function notation, interpreting graphs, and modeling with basic functions.</p><h2>Prerequisites</h2><ul><li>Comfort with linear equations and the coordinate plane</li><li>Ability to substitute values into expressions</li></ul><h2>Modules</h2><ul><li>Function basics</li><li>Graphs of lines</li><li>Quadratic graph intro</li><li>Piecewise functions intro</li></ul><h2>Resources</h2><ul><li><a href=\"https://artofproblemsolving.com/wiki/index.php/Introduction_to_Algebra/Graphing\">AoPS Intro to Algebra: Graphing</a></li><li><a href=\"https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:functions\">Khan Academy Functions</a></li></ul><h2>Assessments</h2><ul><li>Module check-ins for key skills</li><li>Graph interpretation quiz</li><li>End-of-course mixed practice set</li></ul><h2>Problems</h2><ul><li>Problems placeholder.</li></ul>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "function-basics",
+          "title": "Function Basics",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Function basics",
+              "order": 1,
+              "summary_md": "**Function basics** builds key skills with guided examples and practice.",
+              "content_md": "# Function basics\n## Key Ideas\n- Define functions, inputs, and outputs.\n- Evaluate functions from equations and tables.\n- Identify domain and range in simple contexts.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Intro to Algebra: Graphing",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/wiki/index.php/Introduction_to_Algebra/Graphing"
+                },
+                {
+                  "title": "Khan Academy Functions",
+                  "type": "video",
+                  "url": "https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:functions"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Function basics Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Problems placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "Solution placeholder.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graphs-lines",
+          "title": "Graphs of Lines",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-02",
+              "title": "Graphs of lines",
+              "order": 1,
+              "summary_md": "**Graphs of lines** builds key skills with guided examples and practice.",
+              "content_md": "# Graphs of lines\n## Key Ideas\n- Connect slope-intercept form to a graph.\n- Interpret intercepts in context.\n- Sketch lines using tables or two points.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Intro to Algebra: Graphing",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/wiki/index.php/Introduction_to_Algebra/Graphing"
+                },
+                {
+                  "title": "Khan Academy Functions",
+                  "type": "video",
+                  "url": "https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:functions"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Graphs of lines Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Problems placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "Solution placeholder.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quadratic-graph-intro",
+          "title": "Quadratic Graph Intro",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "lesson-03",
+              "title": "Quadratic graph intro",
+              "order": 1,
+              "summary_md": "**Quadratic graph intro** builds key skills with guided examples and practice.",
+              "content_md": "# Quadratic graph intro\n## Key Ideas\n- Recognize the shape of a parabola.\n- Identify the vertex and axis of symmetry.\n- Sketch basic quadratic graphs from tables.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Intro to Algebra: Graphing",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/wiki/index.php/Introduction_to_Algebra/Graphing"
+                },
+                {
+                  "title": "Khan Academy Functions",
+                  "type": "video",
+                  "url": "https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:functions"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "Quadratic graph intro Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Problems placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "Solution placeholder.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "piecewise-functions-intro",
+          "title": "Piecewise Functions Intro",
+          "order": 4,
+          "lessons": [
+            {
+              "id": "lesson-04",
+              "title": "Piecewise functions intro",
+              "order": 1,
+              "summary_md": "**Piecewise functions intro** builds key skills with guided examples and practice.",
+              "content_md": "# Piecewise functions intro\n## Key Ideas\n- Interpret piecewise definitions and intervals.\n- Evaluate outputs for given inputs.\n- Sketch graphs with open and closed endpoints.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Intro to Algebra: Graphing",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/wiki/index.php/Introduction_to_Algebra/Graphing"
+                },
+                {
+                  "title": "Khan Academy Functions",
+                  "type": "video",
+                  "url": "https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:functions"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Piecewise functions intro Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Problems placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "Solution placeholder.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
         "id": "geometry-basics",
         "name": "Geometry Basics",
         "summary_md": "Understand shapes, proofs, and geometric measurement.",
