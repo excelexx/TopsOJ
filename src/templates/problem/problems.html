@@ -42,6 +42,18 @@
     .smart-widget__actions .btn {
         text-align: left;
     }
+
+    .problems-table tbody tr:nth-child(odd) {
+        background-color: #f8f9fb;
+    }
+
+    .problems-table tbody tr:nth-child(even) {
+        background-color: #ffffff;
+    }
+
+    .problems-table tbody tr:hover {
+        background-color: #d7ebff;
+    }
 </style>
 <h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
 {% if is_ongoing_contest %}
@@ -71,7 +83,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
 <span class="lead">Click on a column title to sort by that column.</span>
 <div class="flex-desktop">
     <div style="flex: 3.1; overflow-x: auto;">
-        <table class="table table-hover table-full-width">
+        <table class="table table-hover table-full-width problems-table">
             <thead class="table-dark" style="position: sticky; top: 0;">
                 <tr>
                     <th scope="col" style="width: 9%;">Status</th>
