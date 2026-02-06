@@ -53,6 +53,22 @@
 
     .problems-table tbody tr:hover {
         background-color: #d7ebff;
+    .filter-section {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .filter-section:last-of-type {
+        border-bottom: none;
+    }
+
+    .filter-section-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
     }
 </style>
 <h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
@@ -80,102 +96,128 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     </div>
 </div>
 <div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div><br>
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <button class="btn btn-outline-primary quick-filter" type="button" data-param="clienthidesolves" data-value="true">Unsolved</button>
+    <button class="btn btn-outline-primary quick-filter" type="button" data-param="nosolves" data-value="true">Zero solves</button>
+    <button class="btn btn-outline-primary quick-filter" type="button" data-order="-points">High value</button>
+</div>
 <span class="lead">Click on a column title to sort by that column.</span>
 <div class="flex-desktop">
     <div style="flex: 3.1; overflow-x: auto;">
-        <table class="table table-hover table-full-width problems-table">
-            <thead class="table-dark" style="position: sticky; top: 0;">
-                <tr>
-                    <th scope="col" style="width: 9%;">Status</th>
-                    <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
-                    <th scope="col" style="width: 29%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
-                    <th scope="col" id="cat-col" style="width: 16%; cursor: pointer;">Category</th>
-                    <th scope="col" id="points-col" style="width: 8%; cursor: pointer;">Value</th>
-                    <th scope="col" id="solved-col" style="width: 8%; cursor: pointer;">Users</th>
-                </tr>
-            </thead>
-            <tbody class="fs-6">
-                {% for row in data %}
-                <tr>
-                    <td>
-                        {% if row["id"] in solved %}
-                            <img class="icon growable"
-                                src="/assets/images/checkmark.png"
-                                data-toggle="tooltip"
-                                alt="Solved"
-                                title="You have solved this problem."
-                                style="width: 24px; height: 24px;"
-                                onerror="this.src='/assets/images/check.png'">
-                        {% elif row["id"] in incorrect %}
-                            <img class="icon growable"
-                                src="/assets/images/blank.png"
-                                data-toggle="tooltip"
-                                alt="Attempted"
-                                title="You have attempted this problem."
-                                style="width: 24px; height: 24px;"
-                                onerror="this.src='/assets/images/blank.png'">
-                        {% else %}
-                            <img class="icon growable"
-                                src="/assets/images/wrong.png"
-                                data-toggle="tooltip"
-                                alt="Did not attempt"
-                                title="You have not attempted this problem."
-                                style="width: 24px; height: 24px;"
-                                onerror="this.src='/assets/images/times.png'">
-                        {% endif %}
-                    </td>
-                    <td>
-                        <a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a>
-                        {% if row["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
-                    </td>
-                    <td>
-                        {% if show_tags %}
-                            {% if row["tags"] %}
-                                {% for tag in row["tags"] %}
-                                    <a href='/problems?tags=["{{ tag }}"]' class="badge bg-primary rounded-pill growable" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</a>
-                                {% endfor %}
+        {% if data %}
+            <table class="table table-hover table-full-width">
+                <thead class="table-dark" style="position: sticky; top: 0;">
+                    <tr>
+                        <th scope="col" style="width: 9%;">Status</th>
+                        <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
+                        <th scope="col" style="width: 29%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
+                        <th scope="col" id="cat-col" style="width: 16%; cursor: pointer;">Category</th>
+                        <th scope="col" id="points-col" style="width: 8%; cursor: pointer;">Value</th>
+                        <th scope="col" id="solved-col" style="width: 8%; cursor: pointer;">Users</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-6">
+                    {% for row in data %}
+                    <tr>
+                        <td>
+                            {% if row["id"] in solved %}
+                                <img class="icon growable"
+                                    src="/assets/images/checkmark.png"
+                                    data-toggle="tooltip"
+                                    alt="Solved"
+                                    title="You have solved this problem."
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/check.png'">
+                            {% elif row["id"] in incorrect %}
+                                <img class="icon growable"
+                                    src="/assets/images/blank.png"
+                                    data-toggle="tooltip"
+                                    alt="Attempted"
+                                    title="You have attempted this problem."
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/blank.png'">
                             {% else %}
-                                <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
+                                <img class="icon growable"
+                                    src="/assets/images/wrong.png"
+                                    data-toggle="tooltip"
+                                    alt="Did not attempt"
+                                    title="You have not attempted this problem."
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/times.png'">
                             {% endif %}
+                        </td>
+                        <td>
+                            <a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a>
+                            {% if row["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
+                        </td>
+                        <td>
+                            {% if show_tags %}
+                                {% if row["tags"] %}
+                                    {% for tag in row["tags"] %}
+                                        <a href='/problems?tags=["{{ tag }}"]' class="badge bg-primary rounded-pill growable" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</a>
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
+                                {% endif %}
+                            {% else %}
+                                <a class="badge bg-danger rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center;">Hidden</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ row["category"] }}</td>
+                        <td>{{ row["point_value"] }}</td>
+                        {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+                            <td><a href="/admin/submissions?problem_id={{ row["id"] }}&correct=AC">
+                                {{ row["sols"] }}
+                            </a></td>
                         {% else %}
-                            <a class="badge bg-danger rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center;">Hidden</span>
+                            <td><a href="/submissions?problem_id={{ row["id"] }}&correct=AC">
+                                {{ row["sols"] }}
+                            </a></td>
                         {% endif %}
-                    </td>
-                    <td>{{ row["category"] }}</td>
-                    <td>{{ row["point_value"] }}</td>
-                    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-                        <td><a href="/admin/submissions?problem_id={{ row["id"] }}&correct=AC">
-                            {{ row["sols"] }}
-                        </a></td>
-                    {% else %}
-                        <td><a href="/submissions?problem_id={{ row["id"] }}&correct=AC">
-                            {{ row["sols"] }}
-                        </a></td>
-                    {% endif %}
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="card shadow-sm border-0" style="min-height: 240px;">
+                <div class="card-body d-flex flex-column align-items-center justify-content-center text-center p-4">
+                    <h3 class="mb-2">No problems match these filters yet.</h3>
+                    <p class="text-muted mb-3">Try broadening the search to keep exploring new challenges.</p>
+                    <div class="mb-3">
+                        <div class="fw-semibold mb-2">Suggested actions:</div>
+                        <ul class="list-unstyled mb-0">
+                            <li>Clear the active filters.</li>
+                            <li>Try fewer tags or a different category.</li>
+                        </ul>
+                    </div>
+                    <a class="btn btn-danger btn-lg px-4" href="/problems">Reset Filters</a>
+                </div>
+            </div>
+        {% endif %}
     </div>
     <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
         <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
             <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="save-filter">Save Filter</button>
-            <div class="dropdown mb-2">
-                <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
-                <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
-                    <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
-                    <li><div class="dropdown-divider mb-3" style="margin-left: 2px;"><div></li>
-                    {% for category in categories %}
-                        {% if selected == category['category'] %}
-                            <a title="You are currently filtering this category." class="dropdown-item"><option disabled style="background-color: lightgray; cursor: not-allowed;">{{ category['category'] }}</option></a>
-                        {% else %}
-                            <a class="dropdown-item category-select" style="color: white!important; z-index: 9999!important;"><option>{{ category['category'] }}</option></a>
-                        {% endif %}
-                    {% endfor %}
+            <div class="filter-section">
+                <h5 class="filter-section-title">Category</h5>
+                <div class="dropdown mb-2">
+                    <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
+                    <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
+                        <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
+                        <li><div class="dropdown-divider mb-3" style="margin-left: 2px;"><div></li>
+                        {% for category in categories %}
+                            {% if selected == category['category'] %}
+                                <a title="You are currently filtering this category." class="dropdown-item"><option disabled style="background-color: lightgray; cursor: not-allowed;">{{ category['category'] }}</option></a>
+                            {% else %}
+                                <a class="dropdown-item category-select" style="color: white!important; z-index: 9999!important;"><option>{{ category['category'] }}</option></a>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
-            <div id="title-search" style="margin-bottom: -1em;">
+            <div class="filter-section" id="title-search">
+                <h5 class="filter-section-title">Title / ID</h5>
                 <div class="form-floating d-flex">
                     <input class="form-control mb-3" type="text" id="search-by-title" placeholder=""{% if title %} value="{{ title }}"{% endif %}>
                     <label for="search-by-title">Title / ID</label>
@@ -184,7 +226,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     </div>
                 </div>
             </div>
-            <div id="search" class="mt-3">
+            <div class="filter-section" id="search">
+                <h5 class="filter-section-title">Full Text</h5>
                 <div class="form-floating" style="display: flex; margin-bottom: -10px;">
                     <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem">
                     <label for="Search for anything in the problem description">Full Text Search</label>
@@ -193,7 +236,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     </div>
                 </div>
             </div>
-            <div id="points-search">
+            <div class="filter-section" id="points-search">
+                <h5 class="filter-section-title">Points</h5>
                 <button class="btn btn-outline-info w-100 d-block mb-3 fs-4" id="filter-points" type="button" style="cursor: pointer;">Filter by Points</button>
                 <div style="display: flex; align-items: center; justify-content: space-between;">
                     <b style="font-size: 23px;">Points Range:</b>
@@ -212,7 +256,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     </div>
                 </div>
             </div>
-            <div id="tag-search">
+            <div class="filter-section" id="tag-search">
+                <h5 class="filter-section-title">Tags</h5>
                 <button class="btn btn-outline-info w-100 d-block mb-3 fs-4" id="filter-tags" style="cursor: pointer;">Filter by Tags</button> 
                 <div id="tags" style="height: 250px; overflow-y: scroll; border: 1px solid gray; border-radius: 5px; padding: 2px;">
                     <ul id="taglist" class="list-group">
@@ -230,9 +275,11 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     <br>
                 </div>
             </div>
-            <button class="btn btn-outline-info w-100 fs-5" id="get-random-item">Get Random Problem</button>
-            <hr>
-            <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
+            <div class="filter-section">
+                <h5 class="filter-section-title">Random &amp; Reset</h5>
+                <button class="btn btn-outline-info w-100 fs-5 mb-2" id="get-random-item">Get Random Problem</button>
+                <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
+            </div>
         </div>
     </div>
 </div>
@@ -252,10 +299,10 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                         <h5 class="mb-2">Quick Filters</h5>
                         <p class="smart-widget__meta mb-3">Jump straight to the practice set you want.</p>
                         <div class="smart-widget__actions d-grid gap-2">
-                            <button class="btn btn-outline-primary" id="zero-solves" data-bs-dismiss="modal">Problems with Zero Solves</button>
-                            <button class="btn btn-outline-primary" id="client-hide-solves" data-bs-dismiss="modal">Problems I Haven't Solved</button>
-                            <button class="btn btn-outline-primary" id="silly" data-bs-dismiss="modal">Problems I Sillied</button>
-                            <button class="btn btn-outline-primary" id="bookmark" data-bs-dismiss="modal">Problems I Bookmarked</button>
+                            <button class="btn btn-outline-primary quick-filter" id="zero-solves" data-param="nosolves" data-value="true" data-bs-dismiss="modal">Problems with Zero Solves</button>
+                            <button class="btn btn-outline-primary quick-filter" id="client-hide-solves" data-param="clienthidesolves" data-value="true" data-bs-dismiss="modal">Problems I Haven't Solved</button>
+                            <button class="btn btn-outline-primary quick-filter" id="silly" data-param="silly" data-value="true" data-bs-dismiss="modal">Problems I Sillied</button>
+                            <button class="btn btn-outline-primary quick-filter" id="bookmark" data-param="bookmarked" data-value="true" data-bs-dismiss="modal">Problems I Bookmarked</button>
                         </div>
                     </div>
                     <div class="card smart-widget p-3">
@@ -462,72 +509,29 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         item.href = url.toString();
     });
 
-    document.querySelector("#zero-solves").addEventListener("click", function () {    
+    const applyQuickFilter = ({ param, value, order }) => {
         const url = new URL(document.location.href);
-        if (url.searchParams.has('nosolves')) {
-            url.searchParams.set('nosolves', 'true');
-        } else {
-            if (url.search) {
-                url.search += '&nosolves=true';
-            } else {
-                url.search = '?nosolves=true';
-            }
-        } if (url.searchParams.has('page')) {
+        if (param) {
+            url.searchParams.set(param, value || 'true');
+        }
+        if (order) {
+            url.searchParams.set('order', order);
+        }
+        if (url.searchParams.has('page')) {
             url.searchParams.delete('page')
         }
 
         window.location.href = url.toString();
-    });
+    };
 
-    document.querySelector("#client-hide-solves").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('clienthidesolves')) {
-            url.searchParams.set('clienthidesolves', 'true');
-        } else {
-            if (url.search) {
-                url.search += '&clienthidesolves=true';
-            } else {
-                url.search = '?clienthidesolves=true';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
-    });
-
-    document.querySelector("#silly").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('silly')) {
-            url.searchParams.set('silly', 'true');
-        } else {
-            if (url.search) {
-                url.search += '&silly=true';
-            } else {
-                url.search = '?silly=true';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
-    });
-
-    document.querySelector("#bookmark").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('bookmarked')) {
-            url.searchParams.set('bookmarked', 'true');
-        } else {
-            if (url.search) {
-                url.search += '&bookmarked=true';
-            } else {
-                url.search = '?bookmarked=true';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
+    document.querySelectorAll(".quick-filter").forEach((button) => {
+        button.addEventListener("click", function () {
+            applyQuickFilter({
+                param: button.dataset.param,
+                value: button.dataset.value,
+                order: button.dataset.order,
+            });
+        });
     });
 
     document.querySelector("#name-col").addEventListener("click", function () {    
