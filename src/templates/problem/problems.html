@@ -67,7 +67,9 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         </button>
     </div>
 </div>
-<div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div><br>
+<div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div>
+<div class="text-muted small mt-1" id="pagination-meta" data-total="{{ total_problems }}"></div>
+<br>
 <span class="lead">Click on a column title to sort by that column.</span>
 <div class="flex-desktop">
     <div style="flex: 3.1; overflow-x: auto;">
@@ -636,6 +638,33 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     const url = new URL(document.location.href);
     url.searchParams.delete('category');
     document.querySelector("#filter-no-categories").href = url.toString();
+
+    function updatePaginationMeta() {
+        const meta = document.getElementById('pagination-meta');
+        if (!meta) {
+            return;
+        }
+        const totalResults = meta.dataset.total;
+        const pageParam = url.searchParams.get('page');
+        const currentPage = pageParam ? pageParam : '1';
+        const orderParam = url.searchParams.get('order');
+        const orderMap = {
+            name: 'Name',
+            category: 'Category',
+            points: 'Value',
+            solves: 'Users'
+        };
+        let sortLabel = 'Default';
+        if (orderParam) {
+            const direction = orderParam.startsWith('-') ? 'desc' : 'asc';
+            const key = orderParam.replace('-', '');
+            if (orderMap[key]) {
+                sortLabel = `${orderMap[key]} (${direction})`;
+            }
+        }
+        meta.textContent = `Total results: ${totalResults} • Page: ${currentPage} • Sort: ${sortLabel}`;
+    }
+    updatePaginationMeta();
 
     var no_tag = document.querySelector('#None');
     var other_tags = document.querySelectorAll('input[type="checkbox"]:not(#None)');
