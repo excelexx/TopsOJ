@@ -69,22 +69,22 @@
 <section class="mb-4">
     <h2 class="h5 mb-3">Tags</h2>
     <div class="d-flex flex-wrap gap-2">
-        <input type="checkbox" class="btn-check" id="tagGreedy" autocomplete="off" checked>
+        <input type="checkbox" class="btn-check" id="tagGreedy" autocomplete="off" checked value="Greedy">
         <label class="btn btn-sm btn-outline-primary" for="tagGreedy">Greedy</label>
 
-        <input type="checkbox" class="btn-check" id="tagDp" autocomplete="off" checked>
+        <input type="checkbox" class="btn-check" id="tagDp" autocomplete="off" checked value="DP">
         <label class="btn btn-sm btn-outline-primary" for="tagDp">DP</label>
 
-        <input type="checkbox" class="btn-check" id="tagGraph" autocomplete="off">
+        <input type="checkbox" class="btn-check" id="tagGraph" autocomplete="off" value="Graph">
         <label class="btn btn-sm btn-outline-primary" for="tagGraph">Graph</label>
 
-        <input type="checkbox" class="btn-check" id="tagMath" autocomplete="off">
+        <input type="checkbox" class="btn-check" id="tagMath" autocomplete="off" value="Math">
         <label class="btn btn-sm btn-outline-primary" for="tagMath">Math</label>
 
-        <input type="checkbox" class="btn-check" id="tagStrings" autocomplete="off">
+        <input type="checkbox" class="btn-check" id="tagStrings" autocomplete="off" value="Strings">
         <label class="btn btn-sm btn-outline-primary" for="tagStrings">Strings</label>
 
-        <input type="checkbox" class="btn-check" id="tagDataStructures" autocomplete="off">
+        <input type="checkbox" class="btn-check" id="tagDataStructures" autocomplete="off" value="Data Structures">
         <label class="btn btn-sm btn-outline-primary" for="tagDataStructures">Data Structures</label>
     </div>
     <small class="text-muted d-block mt-2">Tap tags to include/exclude them in Zen mode.</small>
@@ -108,4 +108,75 @@
     </div>
     <small class="text-muted d-block mt-2">Presets apply globally across devices.</small>
 </section>
+{% endblock %}
+
+{% block script %}
+<script>
+    (function() {
+        if (!window.ZenSession || typeof window.ZenSession.getSettings !== "function") {
+            return;
+        }
+        const defaultSettings = {
+            focus_mode: true,
+            mute_notifications: false,
+            compact_layout: true,
+            reduce_motion: false,
+            eligible_only: true,
+            hide_solved: false,
+            difficulty: "all",
+            include_tags: [],
+        };
+        const settings = {
+            ...defaultSettings,
+            ...(window.ZenSession.getSettings() || {}),
+        };
+        const toggles = {
+            focus_mode: document.getElementById("zenFocusMode"),
+            mute_notifications: document.getElementById("zenMuteNotifications"),
+            compact_layout: document.getElementById("zenCompactLayout"),
+            reduce_motion: document.getElementById("zenReduceMotion"),
+            eligible_only: document.getElementById("zenEligibleOnly"),
+            hide_solved: document.getElementById("zenHideSolved"),
+        };
+        const difficultyInputs = {
+            all: document.getElementById("difficultyAll"),
+            easy: document.getElementById("difficultyEasy"),
+            medium: document.getElementById("difficultyMedium"),
+            hard: document.getElementById("difficultyHard"),
+        };
+        Object.entries(toggles).forEach(([key, input]) => {
+            if (!input) return;
+            input.checked = Boolean(settings[key]);
+            input.addEventListener("change", () => {
+                window.ZenSession.updateSettings({ [key]: input.checked });
+            });
+        });
+        if (difficultyInputs[settings.difficulty]) {
+            difficultyInputs[settings.difficulty].checked = true;
+        }
+        Object.values(difficultyInputs).forEach((input) => {
+            if (!input) return;
+            input.addEventListener("change", () => {
+                if (input.checked) {
+                    window.ZenSession.updateSettings({ difficulty: input.id.replace("difficulty", "").toLowerCase() });
+                }
+            });
+        });
+        const tagInputs = [...document.querySelectorAll("input[type=\"checkbox\"][id^=\"tag\"]")];
+        tagInputs.forEach((input) => {
+            const tagValue = input.value;
+            if (!tagValue) return;
+            input.checked = settings.include_tags.includes(tagValue);
+            input.addEventListener("change", () => {
+                const selected = new Set(window.ZenSession.getSettings().include_tags || []);
+                if (input.checked) {
+                    selected.add(tagValue);
+                } else {
+                    selected.delete(tagValue);
+                }
+                window.ZenSession.updateSettings({ include_tags: [...selected] });
+            });
+        });
+    })();
+</script>
 {% endblock %}
