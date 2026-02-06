@@ -644,6 +644,68 @@ def ensure_table_columns(
     return did_work
 
 
+def index_exists(conn: sqlite3.Connection, index: str) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'index' AND name = ?",
+        (index,),
+    ).fetchone()
+    return row is not None
+
+
+ZEN_FORWARD_SQL = (
+    ("CREATE TABLE IF NOT EXISTS zen_presets ("
+     "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+     "name varchar(128) NOT NULL UNIQUE, "
+     "config text NOT NULL DEFAULT('{}'), "
+     "created_at datetime NOT NULL DEFAULT(datetime('now')), "
+     "updated_at datetime NOT NULL DEFAULT(datetime('now'))"
+     ")"),
+    ("CREATE TABLE IF NOT EXISTS zen_statement_cache ("
+     "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+     "cache_key varchar(128) NOT NULL UNIQUE, "
+     "statement text NOT NULL, "
+     "updated_at datetime NOT NULL DEFAULT(datetime('now'))"
+     ")"),
+    ("CREATE INDEX IF NOT EXISTS idx_problem_tags_problem_id "
+     "ON problem_tags(problem_id)"),
+    ("CREATE INDEX IF NOT EXISTS idx_problem_tags_tag_id "
+     "ON problem_tags(tag_id)"),
+    ("CREATE INDEX IF NOT EXISTS idx_submissions_user_problem_contest "
+     "ON submissions(user_id, problem_id, contest_id)"),
+    ("CREATE INDEX IF NOT EXISTS idx_submissions_problem_contest_graded "
+     "ON submissions(problem_id, contest_id, graded)"),
+)
+
+ZEN_ROLLBACK_SQL = (
+    "DROP INDEX IF EXISTS idx_submissions_problem_contest_graded",
+    "DROP INDEX IF EXISTS idx_submissions_user_problem_contest",
+    "DROP INDEX IF EXISTS idx_problem_tags_tag_id",
+    "DROP INDEX IF EXISTS idx_problem_tags_problem_id",
+    "DROP TABLE IF EXISTS zen_statement_cache",
+    "DROP TABLE IF EXISTS zen_presets",
+)
+
+
+def ensure_zen_tables_and_indexes(conn: sqlite3.Connection) -> bool:
+    did_work = False
+    if not table_exists(conn, "zen_presets"):
+        did_work = True
+    if not table_exists(conn, "zen_statement_cache"):
+        did_work = True
+    for index_name in (
+        "idx_problem_tags_problem_id",
+        "idx_problem_tags_tag_id",
+        "idx_submissions_user_problem_contest",
+        "idx_submissions_problem_contest_graded",
+    ):
+        if not index_exists(conn, index_name):
+            did_work = True
+
+    for statement in ZEN_FORWARD_SQL:
+        conn.execute(statement)
+    return did_work
+
+
 def ensure_team_member_tables(conn: sqlite3.Connection) -> bool:
     did_work = False
     if not table_exists(conn, "team_sections"):
@@ -1031,8 +1093,9 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     with connect(args.database) as conn:
         created_tables = ensure_team_member_tables(conn)
+        zen_migrated = ensure_zen_tables_and_indexes(conn)
         sections, members, roles, flex = seed_team_tables(conn)
-        if created_tables or any((sections, members, roles, flex)):
+        if created_tables or zen_migrated or any((sections, members, roles, flex)):
             conn.commit()
             if any((sections, members, roles, flex)):
                 print("Seeded team tables:")
@@ -1040,6 +1103,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
                 print(f"  members: {members}")
                 print(f"  roles: {roles}")
                 print(f"  flex items: {flex}")
+            if zen_migrated:
+                print("Created zen tables and indexes.")
             elif created_tables:
                 print("Created team member tables.")
         else:
