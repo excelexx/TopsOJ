@@ -362,10 +362,10 @@
       "course": {
         "id": "intro-algebra",
         "name": "Intro to Algebra",
-        "summary_md": "Learn algebra fundamentals, from variables to linear systems and factoring.",
-        "summary_html": "<p>Learn algebra fundamentals, from variables to linear systems and factoring.</p>",
-        "description_md": "### Goal\nBuild confidence with algebraic language, equations, and core transformations.\n\n### Prerequisites\n- Comfort with basic arithmetic and fractions\n- Familiarity with order of operations\n\n### Modules\n1. Variables & expressions\n2. Linear equations (one variable)\n3. Linear equations (two variables)\n4. Inequalities\n5. Absolute value & basic piecewise\n6. Polynomials & factoring basics\n\n### Resources\n- [AoPS Introduction to Algebra](https://artofproblemsolving.com/store/book/introduction-to-algebra)\n- [Khan Academy Algebra 1](https://www.khanacademy.org/math/algebra)\n\n### Assessments\n- Module quizzes focused on skill checks and error analysis\n- Cumulative unit review with mixed problem types\n- End-of-course diagnostic to guide next steps\n\n### Problems\n- Placeholder: add practice sets and challenge problems",
-        "description_html": "<h3>Goal</h3><p>Build confidence with algebraic language, equations, and core transformations.</p><h3>Prerequisites</h3><ul><li>Comfort with basic arithmetic and fractions</li><li>Familiarity with order of operations</li></ul><h3>Modules</h3><ol><li>Variables &amp; expressions</li><li>Linear equations (one variable)</li><li>Linear equations (two variables)</li><li>Inequalities</li><li>Absolute value &amp; basic piecewise</li><li>Polynomials &amp; factoring basics</li></ol><h3>Resources</h3><ul><li><a href=\"https://artofproblemsolving.com/store/book/introduction-to-algebra\">AoPS Introduction to Algebra</a></li><li><a href=\"https://www.khanacademy.org/math/algebra\">Khan Academy Algebra 1</a></li></ul><h3>Assessments</h3><ul><li>Module quizzes focused on skill checks and error analysis</li><li>Cumulative unit review with mixed problem types</li><li>End-of-course diagnostic to guide next steps</li></ul><h3>Problems</h3><ul><li>Placeholder: add practice sets and challenge problems</li></ul>",
+        "summary_md": "A crystal-clear, beginner-friendly algebra track that builds contest-ready habits without raising difficulty.",
+        "summary_html": "<p>A crystal-clear, beginner-friendly algebra track that builds contest-ready habits without raising difficulty.</p>",
+        "description_md": "## Goal\nBuild reliable algebra foundations with deep intuition, careful scaffolding, and early contest habits (checking work, organizing steps, and spotting structure).\n\n## Audience\n- Students moving from arithmetic to algebra.\n- Contest beginners who want a strong, stress-free foundation.\n\n## Prerequisites\n- Comfort with integers, fractions, and decimals.\n- Familiarity with order of operations and basic arithmetic properties.\n\n## Course Architecture\n1. Variables & expressions (translation and simplification).\n2. Linear equations (one variable) with solution checking.\n3. Linear equations (two variables): interpretation and methods.\n4. Inequalities and interval thinking.\n5. Absolute value & basic piecewise (case reasoning).\n6. Polynomials & factoring basics (structure spotting).\n7. Global assessment & reflection (diagnostic and next-step plan).\n\n## Learning Outcomes\nBy the end of the course, learners will:\n- Translate words to algebra with precise structure.\n- Solve and verify linear equations and inequalities.\n- Interpret solutions on graphs and number lines.\n- Use factoring to solve simple equations.\n- Build contest habits: check edge cases, organize work, and verify answers.\n\n## Contest DNA (Beginner-Friendly)\n- Always check by substitution.\n- Mark constraints before solving.\n- Track signs and units carefully.\n\n## Assessments\n- Baseline diagnostic for placement.\n- Module check-ins focused on accuracy and reasoning.\n- End-of-course diagnostic with a personalized next-step plan.\n",
+        "description_html": "<h2>Goal</h2><p>Build reliable algebra foundations with deep intuition, careful scaffolding, and early contest habits (checking work, organizing steps, and spotting structure).</p><h2>Audience</h2><ul><li>Students moving from arithmetic to algebra.</li><li>Contest beginners who want a strong, stress-free foundation.</li></ul><h2>Prerequisites</h2><ul><li>Comfort with integers, fractions, and decimals.</li><li>Familiarity with order of operations and basic arithmetic properties.</li></ul><h2>Course Architecture</h2><ol><li>Variables &amp; expressions (translation and simplification).</li><li>Linear equations (one variable) with solution checking.</li><li>Linear equations (two variables): interpretation and methods.</li><li>Inequalities and interval thinking.</li><li>Absolute value &amp; basic piecewise (case reasoning).</li><li>Polynomials &amp; factoring basics (structure spotting).</li><li>Global assessment &amp; reflection (diagnostic and next-step plan).</li></ol><h2>Learning Outcomes</h2><ul><li>Translate words to algebra with precise structure.</li><li>Solve and verify linear equations and inequalities.</li><li>Interpret solutions on graphs and number lines.</li><li>Use factoring to solve simple equations.</li><li>Build contest habits: check edge cases, organize work, and verify answers.</li></ul><h2>Contest DNA (Beginner-Friendly)</h2><ul><li>Always check by substitution.</li><li>Mark constraints before solving.</li><li>Track signs and units carefully.</li></ul><h2>Assessments</h2><ul><li>Baseline diagnostic for placement.</li><li>Module check-ins focused on accuracy and reasoning.</li><li>End-of-course diagnostic with a personalized next-step plan.</li></ul>",
         "public": true
       },
       "modules": [
@@ -378,8 +378,8 @@
               "id": "lesson-01",
               "title": "Variables and expressions",
               "order": 1,
-              "summary_md": "**Variables and expressions** builds fluency with notation and simplification.",
-              "content_md": "# Variables and expressions\n## Key Ideas\n- Interpret variables and constants.\n- Translate verbal statements into algebraic expressions.\n- Simplify using order of operations.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Variables and expressions** builds translation skill, simplification fluency, and early error-checking habits.",
+              "content_md": "# Variables and expressions\n## Learning Goals\n- Translate words into algebra without losing meaning.\n- Simplify expressions reliably using structure, not guesswork.\n- Build habits for checking signs and grouping.\n\n## Intuition First\nThink of an expression as a **recipe**: order matters, and parentheses are the instructions.\nA variable is a placeholder, not a mystery. Treat it like a labeled box that holds a number.\n\n## Mental Steps (Repeatable)\n1. Underline the action words (sum, difference, product, quotient).\n2. Decide what is grouped together.\n3. Translate one phrase at a time.\n4. Simplify only after the structure is correct.\n\n## Pause & Predict\nIf the phrase says \"twice a number plus three,\" should the 3 be doubled?\nStop and decide before writing.\n\n## Common Mistakes to Avoid\n- Combining unlike terms (x and x^2).\n- Dropping parentheses in phrases like \"the sum of.\"\n- Confusing 2x with x^2.\n\n## Problem Types to Add Later\n- Translation drills with nested phrases and parentheses.\n- Simplification problems with like terms and distribution.\n- Evaluate expressions at given values (including negatives).\n- Error-spotting: identify the incorrect step.\n\n## Skill Labels\ntranslation, simplification, structure, error-checking\n\n## Progress Checkpoint\nReady to move on when you can translate 10 phrases in a row without structure errors.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Algebra",
@@ -395,13 +395,13 @@
               "problem_sets": [
                 {
                   "id": "variables-expressions-ps",
-                  "title": "Variables and Expressions Practice",
+                  "title": "Variables and Expressions (Planned Problem Types)",
                   "problems": [
                     {
                       "id": "variables-expressions-p1",
-                      "title": "Placeholder",
-                      "prompt_md": "Add introductory practice problems for variables and expressions.",
-                      "solution_md": "Placeholder solution.",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: translation with grouping, simplification with distribution, evaluation with negatives, error-spotting steps.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -419,8 +419,8 @@
               "id": "lesson-01",
               "title": "Solving one-variable linear equations",
               "order": 1,
-              "summary_md": "**Solving one-variable linear equations** builds skill with balancing and checking.",
-              "content_md": "# Solving one-variable linear equations\n## Key Ideas\n- Use inverse operations to isolate the variable.\n- Check solutions by substitution.\n- Recognize special cases (no solution, infinite solutions).\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**One-variable linear equations** builds balance, inverse operations, and solution verification habits.",
+              "content_md": "# Solving one-variable linear equations\n## Learning Goals\n- Use inverse operations to isolate the variable.\n- Verify solutions by substitution.\n- Recognize special cases (no solution, infinite solutions).\n\n## Intuition First\nAn equation is a **balance scale**. Whatever you do to one side, do to the other.\nYour goal is to isolate the variable without changing the balance.\n\n## Reliable Steps\n1. Simplify each side (distribute, combine like terms).\n2. Move variable terms to one side and constants to the other.\n3. Divide by the coefficient.\n4. Check the result.\n\n## Pause & Predict\nIf you subtract 3 from both sides, what changes? Only the constant terms.\n\n## Common Mistakes\n- Distributing incorrectly with negatives.\n- Forgetting to apply the same operation to both sides.\n- Skipping the check.\n\n## Problem Types to Add Later\n- Equations with parentheses and distribution.\n- Equations with fractions and decimals (easy scale).\n- Special-case identification (no solution / infinite solutions).\n- Word-to-equation translation with checking.\n\n## Skill Labels\nbalancing, inverse-operations, verification, equation-sense\n\n## Gatekeeper\nStudents should solve 8/10 equations correctly before moving on.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Algebra",
@@ -436,13 +436,13 @@
               "problem_sets": [
                 {
                   "id": "linear-equations-one-variable-ps",
-                  "title": "One-Variable Linear Equations Practice",
+                  "title": "One-Variable Equations (Planned Problem Types)",
                   "problems": [
                     {
                       "id": "linear-equations-one-variable-p1",
-                      "title": "Placeholder",
-                      "prompt_md": "Add practice problems for one-variable linear equations.",
-                      "solution_md": "Placeholder solution.",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: distribution equations, fractional coefficients, special-case classification, simple word equations with checks.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -460,8 +460,8 @@
               "id": "lesson-01",
               "title": "Solving linear systems",
               "order": 1,
-              "summary_md": "**Solving linear systems** introduces graphing, substitution, and elimination.",
-              "content_md": "# Solving linear systems\n## Key Ideas\n- Interpret solutions as intersections of lines.\n- Solve using graphing, substitution, and elimination.\n- Identify consistent vs. inconsistent systems.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Linear systems** builds interpretation, method selection, and verification in two-variable settings.",
+              "content_md": "# Solving linear systems\n## Learning Goals\n- Interpret solutions as intersection points.\n- Use substitution and elimination efficiently.\n- Classify systems (one solution, none, infinitely many).\n\n## Intuition First\nEach equation is a line. Solving the system means finding where the lines meet.\n\n## Method Choice\n- **Substitution** when one equation is already solved for a variable.\n- **Elimination** when coefficients line up or can be made to line up.\n\n## Pause & Predict\nBefore solving, predict: do the lines seem parallel, intersecting, or the same?\n\n## Common Mistakes\n- Mixing up x and y in ordered pairs.\n- Arithmetic slips during elimination.\n- Forgetting to check in both equations.\n\n## Problem Types to Add Later\n- Substitution with simple integer solutions.\n- Elimination with small coefficients.\n- Classification tasks based on equation structure.\n- Word problems that set up two equations.\n\n## Skill Labels\nsystems, substitution, elimination, interpretation\n\n## Gatekeeper\nStudents should solve a mix of 5 systems and classify 3 correctly.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Algebra",
@@ -477,13 +477,13 @@
               "problem_sets": [
                 {
                   "id": "linear-equations-two-variables-ps",
-                  "title": "Linear Systems Practice",
+                  "title": "Linear Systems (Planned Problem Types)",
                   "problems": [
                     {
                       "id": "linear-equations-two-variables-p1",
-                      "title": "Placeholder",
-                      "prompt_md": "Add practice problems for two-variable linear equations.",
-                      "solution_md": "Placeholder solution.",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: substitution and elimination with integers, classification of system type, simple word setups.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -501,8 +501,8 @@
               "id": "lesson-01",
               "title": "Linear inequalities",
               "order": 1,
-              "summary_md": "**Linear inequalities** emphasizes solution sets and number line graphs.",
-              "content_md": "# Linear inequalities\n## Key Ideas\n- Solve inequalities using inverse operations.\n- Understand when to flip the inequality.\n- Graph solution sets on a number line.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Inequalities** builds solution-set thinking, interval notation, and sign awareness.",
+              "content_md": "# Linear inequalities\n## Learning Goals\n- Solve linear inequalities accurately.\n- Understand and apply the sign flip rule.\n- Express solutions using number lines and intervals.\n\n## Intuition First\nInequalities describe **ranges**, not single answers. Think of shading on a number line.\n\n## Reliable Steps\n1. Simplify both sides.\n2. Isolate the variable.\n3. If you multiply/divide by a negative, flip the sign.\n4. Graph and write interval notation.\n\n## Pause & Predict\nIf the inequality is x > 3, should 100 work? Should 0 work? Test.\n\n## Common Mistakes\n- Forgetting to flip the sign.\n- Confusing open vs. closed endpoints.\n- Treating it like a single-solution equation.\n\n## Problem Types to Add Later\n- One-step and two-step inequalities.\n- Compound inequalities with interval answers.\n- Word problems leading to inequality setups.\n- Error-checking: choose a test value to verify.\n\n## Skill Labels\ninequalities, intervals, sign-control, solution-sets\n\n## Gatekeeper\nStudents can move on after correctly graphing 6/8 inequalities.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Algebra",
@@ -518,13 +518,13 @@
               "problem_sets": [
                 {
                   "id": "inequalities-ps",
-                  "title": "Inequalities Practice",
+                  "title": "Inequalities (Planned Problem Types)",
                   "problems": [
                     {
                       "id": "inequalities-p1",
-                      "title": "Placeholder",
-                      "prompt_md": "Add practice problems for linear inequalities.",
-                      "solution_md": "Placeholder solution.",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: one- and two-step inequalities, compound intervals, basic word problems, test-value checks.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -542,8 +542,8 @@
               "id": "lesson-01",
               "title": "Absolute value basics",
               "order": 1,
-              "summary_md": "**Absolute value basics** introduces distance and simple piecewise forms.",
-              "content_md": "# Absolute value basics\n## Key Ideas\n- Interpret absolute value as distance.\n- Solve basic absolute value equations and inequalities.\n- Translate simple piecewise definitions.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Absolute value basics** builds distance intuition and clean case analysis.",
+              "content_md": "# Absolute value basics\n## Learning Goals\n- Interpret absolute value as distance.\n- Solve basic absolute value equations and inequalities.\n- Write simple piecewise definitions.\n\n## Intuition First\n|x| measures how far x is from 0. Distance is never negative.\n|x - h| measures distance from h.\n\n## Case Analysis Habit\nWhen you see |expression| = k, split into two cases: expression = k or expression = -k.\n\n## Pause & Predict\nIf |x| = 3, can x be 0? Can x be 5?\n\n## Common Mistakes\n- Forgetting the \u00b1 when solving |x| = k.\n- Trying to solve |x| = -3 (no solutions).\n- Mixing up the interval boundaries.\n\n## Problem Types to Add Later\n- Basic absolute value equations with integer solutions.\n- Inequalities that translate to intervals.\n- Piecewise definitions from absolute value.\n- Graph-reading: describe |x| from a plot.\n\n## Skill Labels\nabsolute-value, distance, cases, piecewise\n\n## Gatekeeper\nStudents should correctly split cases in 6/6 problems.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Algebra",
@@ -559,13 +559,13 @@
               "problem_sets": [
                 {
                   "id": "absolute-value-piecewise-ps",
-                  "title": "Absolute Value Practice",
+                  "title": "Absolute Value (Planned Problem Types)",
                   "problems": [
                     {
                       "id": "absolute-value-piecewise-p1",
-                      "title": "Placeholder",
-                      "prompt_md": "Add practice problems for absolute value and piecewise basics.",
-                      "solution_md": "Placeholder solution.",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: simple absolute value equations, inequalities to intervals, piecewise definitions, graph interpretation.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -583,8 +583,8 @@
               "id": "lesson-01",
               "title": "Polynomial operations and factoring",
               "order": 1,
-              "summary_md": "**Polynomial operations and factoring** builds fluency with expansion and grouping.",
-              "content_md": "# Polynomial operations and factoring\n## Key Ideas\n- Add, subtract, and multiply polynomials.\n- Factor common terms and simple quadratics.\n- Connect factoring to solving equations.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Polynomial operations and factoring** builds structure recognition without raising difficulty.",
+              "content_md": "# Polynomial operations and factoring\n## Learning Goals\n- Add, subtract, and multiply polynomials accurately.\n- Factor out common terms and simple patterns.\n- Use factoring to solve simple equations.\n\n## Intuition First\nFactoring is the reverse of expanding. It reveals structure and makes equations easier.\n\n## Structure Spotting\n- Look for a common factor first (GCF).\n- Recognize patterns like difference of squares.\n- Use zero-product property after factoring.\n\n## Pause & Predict\nIf x^2 - 9 = 0, what numbers multiply to -9 and add to 0?\n\n## Common Mistakes\n- Dropping terms during distribution.\n- Skipping the GCF step.\n- Forgetting to set each factor equal to zero.\n\n## Problem Types to Add Later\n- Expand binomials with small integers.\n- Factor GCF and simple quadratic patterns.\n- Solve by factoring with integer roots only.\n- Error-checking: identify a bad factoring step.\n\n## Skill Labels\npolynomials, factoring, structure, zero-product\n\n## Gatekeeper\nStudents should factor 6/8 expressions correctly before moving on.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Algebra",
@@ -600,13 +600,54 @@
               "problem_sets": [
                 {
                   "id": "polynomials-factoring-basics-ps",
-                  "title": "Polynomials and Factoring Practice",
+                  "title": "Polynomials & Factoring (Planned Problem Types)",
                   "problems": [
                     {
                       "id": "polynomials-factoring-basics-p1",
-                      "title": "Placeholder",
-                      "prompt_md": "Add practice problems for polynomial operations and factoring.",
-                      "solution_md": "Placeholder solution.",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: expand binomials, GCF factoring, simple quadratics, solve by factoring with integer roots.",
+                      "solution_md": "TBD - problem set will be authored later.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "global-assessment",
+          "title": "Global Assessment & Reflection",
+          "order": 7,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Cumulative diagnostic and next steps",
+              "order": 1,
+              "summary_md": "**Global assessment** consolidates algebra skills with a diagnostic and reflective action plan.",
+              "content_md": "# Global assessment and reflection\n## Purpose\nThis is a structured diagnostic to check readiness for the next track.\n\n## Assessment Blueprint\n- Expressions & simplification.\n- One-variable equations and checks.\n- Systems and interpretation.\n- Inequalities and absolute value.\n- Factoring and simple solving.\n\n## Reflection Prompts\n- Where did I lose points: translation, algebra steps, or checking?\n- Which topic felt slow or uncertain?\n- What is one habit I can improve immediately?\n\n## Next-Step Plan\nSet one remediation goal and one stretch goal with a concrete number of practice tasks.\n\n## Progression Checkpoint\nRecommend unlocking the next course when accuracy is 80%+ with clear reasoning.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Algebra",
+                  "type": "textbook",
+                  "url": "https://artofproblemsolving.com/store/book/introduction-to-algebra"
+                },
+                {
+                  "title": "Khan Academy Algebra 1",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "global-assessment-ps",
+                  "title": "Global Assessment (Planned Problem Types)",
+                  "problems": [
+                    {
+                      "id": "global-assessment-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: mixed diagnostics across modules, quick checks, and a short reflection prompt.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -978,10 +1019,10 @@
       "course": {
         "id": "intro-geometry",
         "name": "Intro Geometry",
-        "summary_md": "Build geometric reasoning with angles, shapes, and coordinate tools.",
-        "summary_html": "<p>Build geometric reasoning with angles, shapes, and coordinate tools.</p>",
-        "description_md": "## Goal\nBuild foundational geometric reasoning with angles, shapes, and coordinate tools.\n\n## Prerequisites\n- Comfort with arithmetic and fractions.\n- Familiarity with basic algebraic notation is helpful but not required.\n\n## Modules\n1. Angles and lines\n2. Triangles\n3. Quadrilaterals and polygons\n4. Circles\n5. Coordinate geometry\n\n## Resources\n- AoPS Introduction to Geometry\n- Khan Academy Geometry Basics\n\n## Assessments\n- Module check-ins and cumulative quizzes.\n- Capstone mixed problem set.\n\n## Problems\nProblems placeholder.",
-        "description_html": "<h2>Goal</h2><p>Build foundational geometric reasoning with angles, shapes, and coordinate tools.</p><h2>Prerequisites</h2><ul><li>Comfort with arithmetic and fractions.</li><li>Familiarity with basic algebraic notation is helpful but not required.</li></ul><h2>Modules</h2><ol><li>Angles and lines</li><li>Triangles</li><li>Quadrilaterals and polygons</li><li>Circles</li><li>Coordinate geometry</li></ol><h2>Resources</h2><ul><li>AoPS Introduction to Geometry</li><li>Khan Academy Geometry Basics</li></ul><h2>Assessments</h2><ul><li>Module check-ins and cumulative quizzes.</li><li>Capstone mixed problem set.</li></ul><h2>Problems</h2><p>Problems placeholder.</p>",
+        "summary_md": "A highly scaffolded geometry introduction that builds diagram habits, clear reasoning, and careful measurement intuition.",
+        "summary_html": "<p>A highly scaffolded geometry introduction that builds diagram habits, clear reasoning, and careful measurement intuition.</p>",
+        "description_md": "## Goal\nDevelop confident geometric reasoning with clear diagrams, step-by-step logic, and beginner-safe proof habits.\n\n## Audience\n- New geometry learners.\n- Contest beginners who need clean, dependable foundations.\n\n## Prerequisites\n- Comfort with arithmetic and fractions.\n- Basic algebra notation is helpful but not required.\n\n## Course Architecture\n1. Angles and lines (relationships and equation setup).\n2. Triangles (classification, angle sums, congruence).\n3. Quadrilaterals and polygons (properties and angle sums).\n4. Circles (arcs, chords, tangents, and area).\n5. Coordinate geometry (slope, distance, midpoint).\n6. Global assessment & reflection (diagnostic and next-step plan).\n\n## Learning Outcomes\n- Translate diagrams into equations with correct relationships.\n- Use triangle and polygon facts without over-assuming.\n- Solve basic circle and coordinate geometry questions reliably.\n- Build diagram habits: label, mark equalities, and justify steps.\n\n## Contest DNA (Beginner-Friendly)\n- Always label a diagram before computing.\n- Check units and angle types (acute/obtuse).\n- Verify whether lines are actually parallel before using parallel-line rules.\n\n## Assessments\n- Module check-ins focused on diagram reading and justification.\n- End-of-course diagnostic with targeted skill recommendations.\n",
+        "description_html": "<h2>Goal</h2><p>Develop confident geometric reasoning with clear diagrams, step-by-step logic, and beginner-safe proof habits.</p><h2>Audience</h2><ul><li>New geometry learners.</li><li>Contest beginners who need clean, dependable foundations.</li></ul><h2>Prerequisites</h2><ul><li>Comfort with arithmetic and fractions.</li><li>Basic algebra notation is helpful but not required.</li></ul><h2>Course Architecture</h2><ol><li>Angles and lines (relationships and equation setup).</li><li>Triangles (classification, angle sums, congruence).</li><li>Quadrilaterals and polygons (properties and angle sums).</li><li>Circles (arcs, chords, tangents, and area).</li><li>Coordinate geometry (slope, distance, midpoint).</li><li>Global assessment &amp; reflection (diagnostic and next-step plan).</li></ol><h2>Learning Outcomes</h2><ul><li>Translate diagrams into equations with correct relationships.</li><li>Use triangle and polygon facts without over-assuming.</li><li>Solve basic circle and coordinate geometry questions reliably.</li><li>Build diagram habits: label, mark equalities, and justify steps.</li></ul><h2>Contest DNA (Beginner-Friendly)</h2><ul><li>Always label a diagram before computing.</li><li>Check units and angle types (acute/obtuse).</li><li>Verify whether lines are actually parallel before using parallel-line rules.</li></ul><h2>Assessments</h2><ul><li>Module check-ins focused on diagram reading and justification.</li><li>End-of-course diagnostic with targeted skill recommendations.</li></ul>",
         "public": true
       },
       "modules": [
@@ -994,8 +1035,8 @@
               "id": "lesson-01",
               "title": "Angles and lines overview",
               "order": 1,
-              "summary_md": "**Angles and lines** builds key skills with guided examples and practice.",
-              "content_md": "# Angles and lines\n## Key Ideas\n- Identify angle relationships and line pairs.\n- Apply angle sum and supplementary rules.\n- Translate geometric language into equations.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Angles and lines** builds diagram labeling, angle-relationship recognition, and clean equation setup.",
+              "content_md": "# Angles and lines\n## Learning Goals\n- Identify complementary, supplementary, vertical, and linear-pair angles.\n- Use parallel-line angle relationships correctly.\n- Translate a diagram into equations before solving.\n\n## Intuition First\nAngles are about **turning**. A straight line is a 180\u00b0 turn, so a linear pair must add to 180\u00b0.\nParallel lines never meet, so corresponding directions match.\n\n## Diagram Habits\n1. Label all given angles clearly.\n2. Mark equal angles with matching symbols.\n3. Write the relationship in words before equations.\n\n## Pause & Predict\nIf two lines look parallel but are not marked, should you still use corresponding angles? No.\n\n## Common Mistakes\n- Using parallel-line rules without a parallel marking.\n- Mixing up vertical and adjacent angles.\n- Solving before labeling the diagram.\n\n## Problem Types to Add Later\n- Angle-chasing with transversals and parallel lines.\n- Linear pair and vertical angle identification.\n- Simple algebraic angle equations.\n- Error-checking: identify the false relationship.\n\n## Skill Labels\nangle-relationships, diagram-labeling, equation-setup\n\n## Gatekeeper\nReady when you can correctly name 8/10 angle relationships from a diagram.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Geometry",
@@ -1010,14 +1051,14 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-01-ps",
-                  "title": "Angles and lines Problem Set",
+                  "id": "angles-lines-ps",
+                  "title": "Angles and Lines (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-01-p1",
-                      "title": "Problems placeholder",
-                      "prompt_md": "Problems placeholder.",
-                      "solution_md": "TBD.",
+                      "id": "angles-lines-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: parallel-line angle relationships, linear pairs, vertical angles, diagram labeling, and error-spotting.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -1035,8 +1076,8 @@
               "id": "lesson-02",
               "title": "Triangle basics",
               "order": 1,
-              "summary_md": "**Triangles** builds key skills with guided examples and practice.",
-              "content_md": "# Triangles\n## Key Ideas\n- Classify triangles by sides and angles.\n- Use triangle sum and inequality theorems.\n- Apply congruence and similarity criteria.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Triangles** builds angle-sum fluency, classification accuracy, and cautious congruence reasoning.",
+              "content_md": "# Triangles\n## Learning Goals\n- Classify triangles by sides and angles.\n- Use triangle sum and exterior angle facts.\n- Apply congruence criteria carefully (SSS, SAS, ASA, AAS).\n\n## Intuition First\nTriangles are the simplest rigid shapes. Small changes in one side or angle change the whole triangle.\n\n## Reliable Steps\n1. Mark known sides/angles.\n2. Use triangle sum (180\u00b0) before anything else.\n3. For congruence, match corresponding parts explicitly.\n\n## Pause & Predict\nIf two angles in a triangle are 40\u00b0 and 60\u00b0, what should the third be?\n\n## Common Mistakes\n- Using SSA as a congruence criterion.\n- Mixing up which sides/angles correspond.\n- Assuming a triangle is isosceles without markings.\n\n## Problem Types to Add Later\n- Angle sum and exterior angle problems.\n- Congruence identification drills.\n- Simple triangle classification tasks.\n- Error-checking: identify invalid congruence claims.\n\n## Skill Labels\ntriangle-sum, congruence, classification, diagram-accuracy\n\n## Gatekeeper\nStudents should correctly justify 6/8 triangle facts before moving on.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Geometry",
@@ -1051,14 +1092,14 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-02-ps",
-                  "title": "Triangles Problem Set",
+                  "id": "triangles-ps",
+                  "title": "Triangles (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-02-p1",
-                      "title": "Problems placeholder",
-                      "prompt_md": "Problems placeholder.",
-                      "solution_md": "TBD.",
+                      "id": "triangles-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: triangle sum, exterior angles, congruence ID, triangle classification, and invalid reasoning checks.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -1076,8 +1117,8 @@
               "id": "lesson-03",
               "title": "Quadrilaterals and polygons overview",
               "order": 1,
-              "summary_md": "**Quadrilaterals and polygons** builds key skills with guided examples and practice.",
-              "content_md": "# Quadrilaterals and polygons\n## Key Ideas\n- Compare properties of common quadrilaterals.\n- Use interior and exterior angle sums.\n- Analyze regular and irregular polygons.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Quadrilaterals and polygons** builds property recognition and angle-sum fluency.",
+              "content_md": "# Quadrilaterals and polygons\n## Learning Goals\n- Identify properties of common quadrilaterals.\n- Use interior and exterior angle sums.\n- Recognize hierarchy (e.g., square is a rectangle and a rhombus).\n\n## Intuition First\nA polygon\u2019s angle sum grows predictably with sides. Think of adding one triangle at a time.\n\n## Reliable Steps\n1. Determine the number of sides.\n2. Use (n-2)\u00b7180\u00b0 for interior sum.\n3. For regular polygons, divide by n.\n\n## Pause & Predict\nIf a polygon has 5 sides, should its interior sum be less or greater than 360\u00b0?\n\n## Common Mistakes\n- Using n\u00b7180\u00b0 instead of (n-2)\u00b7180\u00b0.\n- Confusing interior and exterior angles.\n- Forgetting that a square inherits rectangle and rhombus properties.\n\n## Problem Types to Add Later\n- Interior/exterior angle sum calculations.\n- Regular polygon angle problems.\n- Property identification for quadrilaterals.\n- Error-checking: incorrect property statements.\n\n## Skill Labels\npolygon-sums, quadrilateral-properties, regular-polygons\n\n## Gatekeeper\nMove on when you can solve 6/8 angle-sum problems correctly.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Geometry",
@@ -1092,14 +1133,14 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-03-ps",
-                  "title": "Quadrilaterals and polygons Problem Set",
+                  "id": "quadrilaterals-polygons-ps",
+                  "title": "Quadrilaterals & Polygons (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-03-p1",
-                      "title": "Problems placeholder",
-                      "prompt_md": "Problems placeholder.",
-                      "solution_md": "TBD.",
+                      "id": "quadrilaterals-polygons-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: polygon angle sums, regular polygon angles, quadrilateral property identification, error spotting.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -1117,8 +1158,8 @@
               "id": "lesson-04",
               "title": "Circle relationships",
               "order": 1,
-              "summary_md": "**Circles** builds key skills with guided examples and practice.",
-              "content_md": "# Circles\n## Key Ideas\n- Relate radius, diameter, arc, and central angles.\n- Use chord and tangent properties.\n- Solve problems with circumference and area.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Circles** builds core vocabulary (arc, chord, tangent) and accurate formula use.",
+              "content_md": "# Circles\n## Learning Goals\n- Relate radius, diameter, arcs, and central angles.\n- Use tangent and chord relationships.\n- Compute circumference and area accurately.\n\n## Intuition First\nA central angle measures the same as its intercepted arc (in degrees).\nA tangent touches the circle at exactly one point and is perpendicular to the radius there.\n\n## Reliable Steps\n1. Label the radius and central angle.\n2. Decide if the problem is about arc length, sector area, or whole circle.\n3. Apply the correct formula and simplify.\n\n## Pause & Predict\nIf the radius doubles, what happens to circumference? What about area?\n\n## Common Mistakes\n- Using diameter in place of radius.\n- Mixing degrees and radians (we use degrees here).\n- Treating any chord as a diameter.\n\n## Problem Types to Add Later\n- Arc measure and central angle relationships.\n- Tangent-radius perpendicular reasoning.\n- Circumference and area computations.\n- Sector area with simple fractions.\n\n## Skill Labels\ncircles, arcs, tangents, area, circumference\n\n## Gatekeeper\nStudents should solve 5/6 circle-measure problems correctly.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Geometry",
@@ -1133,14 +1174,14 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-04-ps",
-                  "title": "Circles Problem Set",
+                  "id": "circles-ps",
+                  "title": "Circles (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-04-p1",
-                      "title": "Problems placeholder",
-                      "prompt_md": "Problems placeholder.",
-                      "solution_md": "TBD.",
+                      "id": "circles-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: central angle to arc measure, tangent-radius perpendicular, circumference/area, simple sector area.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -1158,8 +1199,8 @@
               "id": "lesson-05",
               "title": "Coordinate geometry toolkit",
               "order": 1,
-              "summary_md": "**Coordinate geometry** builds key skills with guided examples and practice.",
-              "content_md": "# Coordinate geometry\n## Key Ideas\n- Use the distance and midpoint formulas.\n- Connect slope to parallel and perpendicular lines.\n- Interpret geometric loci on the coordinate plane.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Coordinate geometry** connects algebraic formulas to geometric meaning.",
+              "content_md": "# Coordinate geometry\n## Learning Goals\n- Use slope to compare lines.\n- Apply distance and midpoint formulas.\n- Interpret coordinate results geometrically.\n\n## Intuition First\nSlope is **rise over run**. Distance is a straight-line measurement from the Pythagorean theorem.\n\n## Reliable Steps\n1. Plot or sketch the points.\n2. Compute slope or distance carefully.\n3. Interpret the result (parallel, perpendicular, midpoint).\n\n## Pause & Predict\nIf two points have the same y-value, what should the slope be?\n\n## Common Mistakes\n- Swapping x and y coordinates.\n- Forgetting to square in the distance formula.\n- Confusing slope and distance.\n\n## Problem Types to Add Later\n- Slope comparisons for parallel/perpendicular lines.\n- Distance and midpoint calculations with integers.\n- Simple coordinate proofs (midpoint on a segment).\n- Error-checking: identify incorrect formula use.\n\n## Skill Labels\nslope, distance, midpoint, coordinate-interpretation\n\n## Gatekeeper\nMove on after 6/8 coordinate tasks are correct.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Geometry",
@@ -1174,14 +1215,55 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-05-ps",
-                  "title": "Coordinate geometry Problem Set",
+                  "id": "coordinate-geometry-ps",
+                  "title": "Coordinate Geometry (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-05-p1",
-                      "title": "Problems placeholder",
-                      "prompt_md": "Problems placeholder.",
-                      "solution_md": "TBD.",
+                      "id": "coordinate-geometry-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: slope, distance, midpoint, parallel/perpendicular checks, coordinate interpretation.",
+                      "solution_md": "TBD - problem set will be authored later.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "global-assessment",
+          "title": "Global Assessment & Reflection",
+          "order": 6,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Cumulative geometry diagnostic",
+              "order": 1,
+              "summary_md": "**Global assessment** consolidates geometry skills with a diagnostic and reflective action plan.",
+              "content_md": "# Global assessment and reflection\n## Purpose\nConfirm readiness for the next geometry track and reveal fragile skills.\n\n## Assessment Blueprint\n- Angle relationships and diagram labeling.\n- Triangle facts and congruence.\n- Polygon sums and properties.\n- Circles (arcs, tangents, area).\n- Coordinate geometry (slope, distance, midpoint).\n\n## Reflection Prompts\n- Which step did I skip most often?\n- Where did I assume something not given?\n- What diagram habit will I adopt immediately?\n\n## Progression Checkpoint\nRecommend advancing with 80%+ accuracy and clear written justification.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Geometry",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/intro-geometry"
+                },
+                {
+                  "title": "Khan Academy Geometry Basics",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/geometry/hs-geo-foundations"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "intro-geometry-global-ps",
+                  "title": "Geometry Global Assessment (Planned Problem Types)",
+                  "problems": [
+                    {
+                      "id": "intro-geometry-global-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: mixed diagnostic across modules, diagram labeling, and short reflection prompt.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
                   ]
@@ -2265,10 +2347,10 @@
       "course": {
         "id": "counting-probability-basic",
         "name": "Counting & Probability (Basic)",
-        "summary_md": "Build core counting and probability intuition with foundational techniques.",
-        "summary_html": "<p>Build core counting and probability intuition with foundational techniques.</p>",
-        "description_md": "## Goal\nDevelop confidence with foundational counting methods and simple probability models.\n\n## Prerequisites\n- Comfort with basic arithmetic and fractions.\n- Familiarity with simple algebraic notation.\n\n## Modules\n- Counting principles\n- Permutations & simple arrangements\n- Combinations (intro)\n- Basic probability\n- Complements & expected value (intro)\n\n## Resources\n- [AoPS Counting & Probability](https://artofproblemsolving.com/store/book/counting-and-probability)\n- [Khan Academy Probability](https://www.khanacademy.org/math/statistics-probability/probability-library)\n\n## Assessments\n- Short check-in quizzes after each module.\n- Mixed practice set covering counting and probability basics.\n\n## Problems\n- Placeholder: curated problem sets to be added.",
-        "description_html": "<h2>Goal</h2><p>Develop confidence with foundational counting methods and simple probability models.</p><h2>Prerequisites</h2><ul><li>Comfort with basic arithmetic and fractions.</li><li>Familiarity with simple algebraic notation.</li></ul><h2>Modules</h2><ul><li>Counting principles</li><li>Permutations &amp; simple arrangements</li><li>Combinations (intro)</li><li>Basic probability</li><li>Complements &amp; expected value (intro)</li></ul><h2>Resources</h2><ul><li><a href=\"https://artofproblemsolving.com/store/book/counting-and-probability\">AoPS Counting &amp; Probability</a></li><li><a href=\"https://www.khanacademy.org/math/statistics-probability/probability-library\">Khan Academy Probability</a></li></ul><h2>Assessments</h2><ul><li>Short check-in quizzes after each module.</li><li>Mixed practice set covering counting and probability basics.</li></ul><h2>Problems</h2><ul><li>Placeholder: curated problem sets to be added.</li></ul>",
+        "summary_md": "A beginner-safe counting and probability track that builds intuition, structure, and careful reasoning.",
+        "summary_html": "<p>A beginner-safe counting and probability track that builds intuition, structure, and careful reasoning.</p>",
+        "description_md": "## Goal\nBuild reliable counting and probability instincts: organize choices, avoid overcounting, and compute probabilities clearly.\n\n## Audience\n- Students new to combinatorics and probability.\n- Contest beginners who want a gentle start.\n\n## Prerequisites\n- Comfort with arithmetic and fractions.\n- Simple algebraic notation.\n\n## Course Architecture\n1. Counting principles (product and sum rules).\n2. Permutations & arrangements (order matters).\n3. Combinations (order does not matter).\n4. Basic probability (sample spaces and events).\n5. Complements & expected value (intro-level intuition).\n\n## Learning Outcomes\n- Translate word problems into organized counting steps.\n- Distinguish ordered vs. unordered selections.\n- Compute basic probabilities and complements.\n- Build early contest habits: check for overcounting and verify with small cases.\n\n## Assessments\n- Module check-ins with short counting justifications.\n- End-of-course diagnostic with topic-specific recommendations.\n",
+        "description_html": "<h2>Goal</h2><p>Build reliable counting and probability instincts: organize choices, avoid overcounting, and compute probabilities clearly.</p><h2>Audience</h2><ul><li>Students new to combinatorics and probability.</li><li>Contest beginners who want a gentle start.</li></ul><h2>Prerequisites</h2><ul><li>Comfort with arithmetic and fractions.</li><li>Simple algebraic notation.</li></ul><h2>Course Architecture</h2><ol><li>Counting principles (product and sum rules).</li><li>Permutations &amp; arrangements (order matters).</li><li>Combinations (order does not matter).</li><li>Basic probability (sample spaces and events).</li><li>Complements &amp; expected value (intro-level intuition).</li></ol><h2>Learning Outcomes</h2><ul><li>Translate word problems into organized counting steps.</li><li>Distinguish ordered vs. unordered selections.</li><li>Compute basic probabilities and complements.</li><li>Build early contest habits: check for overcounting and verify with small cases.</li></ul><h2>Assessments</h2><ul><li>Module check-ins with short counting justifications.</li><li>End-of-course diagnostic with topic-specific recommendations.</li></ul>",
         "public": true
       },
       "modules": [
@@ -2281,8 +2363,8 @@
               "id": "lesson-01",
               "title": "Counting principles overview",
               "order": 1,
-              "summary_md": "**Counting principles overview** builds key skills with guided examples and practice.",
-              "content_md": "# Counting principles overview\n## Key Ideas\n- Apply the rule of product and sum.\n- Break problems into sequential choices.\n- Check for overcounting.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Counting principles** builds systematic choice tracking and overcounting awareness.",
+              "content_md": "# Counting principles overview\n## Learning Goals\n- Apply the rule of product and the rule of sum.\n- Break problems into clear stages.\n- Recognize when counting overlaps.\n\n## Intuition First\nCounting is about **choices**. If you make independent choices, multiply. If you choose between options, add.\n\n## Reliable Steps\n1. Write the stages of the decision.\n2. Count choices for each stage.\n3. Multiply for sequential choices; add for alternatives.\n4. Check for double-counting with a small example.\n\n## Pause & Predict\nIf you can choose a shirt (3 ways) and pants (2 ways), is it 3+2 or 3\u00d72?\n\n## Common Mistakes\n- Adding when stages are sequential.\n- Multiplying when options are alternatives.\n- Forgetting to exclude invalid choices.\n\n## Problem Types to Add Later\n- Two- and three-stage product rule problems.\n- Sum rule with disjoint cases.\n- Combined sum/product with clear cases.\n- Overcounting checks using small cases.\n\n## Skill Labels\nproduct-rule, sum-rule, casework, overcounting\n\n## Gatekeeper\nMove on when you can classify 8/10 problems as sum vs. product.",
               "resources": [
                 {
                   "title": "AoPS Counting & Probability",
@@ -2297,22 +2379,15 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-01-ps",
-                  "title": "Counting principles Problem Set",
+                  "id": "counting-principles-ps",
+                  "title": "Counting Principles (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-01-p1",
-                      "title": "Warm-up",
-                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
-                      "solution_md": "Show the steps clearly and verify the result.",
+                      "id": "counting-principles-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: product rule stages, sum rule alternatives, combined casework, and overcounting checks.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
-                    },
-                    {
-                      "id": "lesson-01-p2",
-                      "title": "Challenge",
-                      "prompt_md": "Solve an application problem that combines two key ideas.",
-                      "solution_md": "Explain the strategy, then compute the final answer.",
-                      "difficulty": "medium"
                     }
                   ]
                 }
@@ -2329,8 +2404,8 @@
               "id": "lesson-02",
               "title": "Permutations and arrangements",
               "order": 1,
-              "summary_md": "**Permutations and arrangements** builds key skills with guided examples and practice.",
-              "content_md": "# Permutations and arrangements\n## Key Ideas\n- Interpret permutations as ordered selections.\n- Use factorial notation for arrangements.\n- Distinguish ordered vs. unordered cases.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Permutations and arrangements** builds order-awareness and factorial fluency without overload.",
+              "content_md": "# Permutations and arrangements\n## Learning Goals\n- Distinguish ordered selections from unordered selections.\n- Use factorial notation for simple arrangements.\n- Interpret arrangements as filling slots.\n\n## Intuition First\nOrder matters when swapping two items changes the outcome (ABC vs. ACB).\n\n## Reliable Steps\n1. Ask: does order matter?\n2. Count using slots: choices for first slot, then second, etc.\n3. Multiply the slot counts.\n\n## Pause & Predict\nIf you choose 2 letters from A, B, C, is AB the same as BA?\n\n## Common Mistakes\n- Forgetting to reduce choices after selecting one item.\n- Using combinations when order matters.\n- Overusing factorials without defining the slots.\n\n## Problem Types to Add Later\n- Arrange all items (simple factorial).\n- Arrange k of n items (slot method).\n- Simple restrictions (first position fixed).\n- Compare ordered vs unordered counts.\n\n## Skill Labels\npermutations, order-matters, factorial, slot-method\n\n## Gatekeeper\nStudents should correctly decide order vs. no-order in 7/8 cases.",
               "resources": [
                 {
                   "title": "AoPS Counting & Probability",
@@ -2345,22 +2420,15 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-02-ps",
-                  "title": "Permutations Problem Set",
+                  "id": "permutations-arrangements-ps",
+                  "title": "Permutations (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-02-p1",
-                      "title": "Warm-up",
-                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
-                      "solution_md": "Show the steps clearly and verify the result.",
+                      "id": "permutations-arrangements-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: full permutations, k-permutations, slot method with simple restrictions, order-vs-no-order comparisons.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
-                    },
-                    {
-                      "id": "lesson-02-p2",
-                      "title": "Challenge",
-                      "prompt_md": "Solve an application problem that combines two key ideas.",
-                      "solution_md": "Explain the strategy, then compute the final answer.",
-                      "difficulty": "medium"
                     }
                   ]
                 }
@@ -2377,8 +2445,8 @@
               "id": "lesson-03",
               "title": "Introduction to combinations",
               "order": 1,
-              "summary_md": "**Introduction to combinations** builds key skills with guided examples and practice.",
-              "content_md": "# Introduction to combinations\n## Key Ideas\n- Recognize unordered selections.\n- Connect combinations to permutations.\n- Use small examples to validate results.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Combinations (intro)** builds unordered selection intuition and connects to permutations.",
+              "content_md": "# Introduction to combinations\n## Learning Goals\n- Recognize unordered selections.\n- Connect combinations to permutations (divide by rearrangements).\n- Use small examples to verify.\n\n## Intuition First\nCombinations answer: how many groups, regardless of order.\nThink of choosing a team\u2014order doesn\u2019t matter.\n\n## Reliable Steps\n1. Decide that order does NOT matter.\n2. Use slot counting for permutations.\n3. Divide by the number of rearrangements.\n\n## Pause & Predict\nHow many 2-person teams can you make from A, B, C?\n\n## Common Mistakes\n- Counting AB and BA separately.\n- Dividing by the wrong factorial.\n- Switching to combinations too early without checking order.\n\n## Problem Types to Add Later\n- Small n choose k with explicit listing.\n- Combination vs permutation comparisons.\n- Simple selection problems (teams, committees).\n- Error-checking: identify overcounting.\n\n## Skill Labels\ncombinations, unordered, overcounting, choose-notation\n\n## Gatekeeper\nMove on when you can explain why order does not matter in 6/6 tasks.",
               "resources": [
                 {
                   "title": "AoPS Counting & Probability",
@@ -2393,22 +2461,15 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-03-ps",
-                  "title": "Combinations Problem Set",
+                  "id": "combinations-intro-ps",
+                  "title": "Combinations (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-03-p1",
-                      "title": "Warm-up",
-                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
-                      "solution_md": "Show the steps clearly and verify the result.",
+                      "id": "combinations-intro-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: small nCk with listing, unordered selections, compare with permutations, overcounting checks.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
-                    },
-                    {
-                      "id": "lesson-03-p2",
-                      "title": "Challenge",
-                      "prompt_md": "Solve an application problem that combines two key ideas.",
-                      "solution_md": "Explain the strategy, then compute the final answer.",
-                      "difficulty": "medium"
                     }
                   ]
                 }
@@ -2425,8 +2486,8 @@
               "id": "lesson-04",
               "title": "Basic probability models",
               "order": 1,
-              "summary_md": "**Basic probability models** builds key skills with guided examples and practice.",
-              "content_md": "# Basic probability models\n## Key Ideas\n- Define sample spaces and events.\n- Compute simple probabilities.\n- Translate word problems into fractions.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Basic probability** builds sample-space awareness and clean fraction setup.",
+              "content_md": "# Basic probability models\n## Learning Goals\n- Define sample spaces and events clearly.\n- Compute probabilities as favorable/total.\n- Translate word problems into fractions.\n\n## Intuition First\nProbability is a fraction: outcomes you want divided by total outcomes.\nA good sample space is complete and non-overlapping.\n\n## Reliable Steps\n1. List or count total outcomes.\n2. Count favorable outcomes.\n3. Reduce the fraction if possible.\n\n## Pause & Predict\nIf there are 10 equally likely outcomes and 3 are favorable, what should the probability be?\n\n## Common Mistakes\n- Incomplete sample space.\n- Mixing dependent and independent counting.\n- Not simplifying the fraction.\n\n## Problem Types to Add Later\n- Simple dice, coin, and card probabilities.\n- Probability from counting principles.\n- Complement checks (1 - P).\n- Error-checking: identify missing outcomes.\n\n## Skill Labels\nsample-space, probability, favorable-over-total\n\n## Gatekeeper\nAdvance after 7/8 probabilities are correct with clear sample spaces.",
               "resources": [
                 {
                   "title": "AoPS Counting & Probability",
@@ -2441,22 +2502,15 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-04-ps",
-                  "title": "Basic probability Problem Set",
+                  "id": "basic-probability-ps",
+                  "title": "Basic Probability (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-04-p1",
-                      "title": "Warm-up",
-                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
-                      "solution_md": "Show the steps clearly and verify the result.",
+                      "id": "basic-probability-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: coin/dice/card probabilities, counting-based probabilities, complement checks, sample space verification.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
-                    },
-                    {
-                      "id": "lesson-04-p2",
-                      "title": "Challenge",
-                      "prompt_md": "Solve an application problem that combines two key ideas.",
-                      "solution_md": "Explain the strategy, then compute the final answer.",
-                      "difficulty": "medium"
                     }
                   ]
                 }
@@ -2473,8 +2527,8 @@
               "id": "lesson-05",
               "title": "Complements and expected value basics",
               "order": 1,
-              "summary_md": "**Complements and expected value basics** builds key skills with guided examples and practice.",
-              "content_md": "# Complements and expected value basics\n## Key Ideas\n- Use complements to simplify probability.\n- Introduce expected value in simple settings.\n- Interpret results in context.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "summary_md": "**Complements & expected value (intro)** builds smart shortcuts and intuitive averages.",
+              "content_md": "# Complements and expected value basics\n## Learning Goals\n- Use complements to simplify probability.\n- Interpret expected value as a long-run average.\n- Keep computations simple and grounded.\n\n## Intuition First\nSometimes it\u2019s easier to count what does NOT happen.\nExpected value is the average outcome if you repeat many times.\n\n## Reliable Steps\n1. Identify the complement event if it is easier to count.\n2. Use P(A) = 1 - P(not A).\n3. For expected value, multiply outcomes by probabilities and add.\n\n## Pause & Predict\nIf you have a 1/2 chance to win 10 and 1/2 chance to win 0, what is the expected value?\n\n## Common Mistakes\n- Using complements when events are not the opposite.\n- Forgetting probabilities must sum to 1.\n- Treating expected value as guaranteed outcome.\n\n## Problem Types to Add Later\n- Complement-based probability shortcuts.\n- Expected value with two or three outcomes.\n- Simple games with fair vs. unfair comparison.\n- Error-checking: probability totals and missing cases.\n\n## Skill Labels\ncomplements, expected-value, shortcut-counting\n\n## Gatekeeper\nStudents should justify complement use in 5/6 tasks.",
               "resources": [
                 {
                   "title": "AoPS Counting & Probability",
@@ -2489,22 +2543,351 @@
               ],
               "problem_sets": [
                 {
-                  "id": "lesson-05-ps",
-                  "title": "Complements & expected value Problem Set",
+                  "id": "complements-expected-value-ps",
+                  "title": "Complements & Expected Value (Planned Problem Types)",
                   "problems": [
                     {
-                      "id": "lesson-05-p1",
-                      "title": "Warm-up",
-                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
-                      "solution_md": "Show the steps clearly and verify the result.",
+                      "id": "complements-expected-value-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: complement shortcuts, expected value with 2\u20133 outcomes, simple fairness checks, missing-case checks.",
+                      "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
-                    },
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "contest-strategies",
+        "name": "Contest Strategies & Preparation",
+        "summary_md": "An ultra-detailed contest preparation playbook: strategy, pacing, debugging habits, and reflective improvement.",
+        "summary_html": "<p>An ultra-detailed contest preparation playbook: strategy, pacing, debugging habits, and reflective improvement.</p>",
+        "description_md": "## Goal\nTeach repeatable contest behaviors: choose the right problems, manage time, debug efficiently, and learn from every round.\n\n## Audience\n- First-time contestants.\n- Beginners who want a reliable routine under pressure.\n\n## Course Architecture\n1. Contest ecosystem & rules.\n2. Problem-solving frameworks.\n3. Time management & triage.\n4. Implementation discipline & debugging.\n5. Preparation & training plans.\n6. Contest day execution & post-mortem.\n7. Global assessment & playbook.\n\n## Learning Outcomes\n- Create a personal contest playbook.\n- Improve solve rate by choosing problems strategically.\n- Reduce wrong answers through systematic checks.\n- Build a sustainable weekly training plan.\n\n## Assessments\n- Scenario-based strategy choices.\n- Mock contest review with timing breakdown.\n- Final playbook submission and reflection.\n",
+        "description_html": "<h2>Goal</h2><p>Teach repeatable contest behaviors: choose the right problems, manage time, debug efficiently, and learn from every round.</p><h2>Audience</h2><ul><li>First-time contestants.</li><li>Beginners who want a reliable routine under pressure.</li></ul><h2>Course Architecture</h2><ol><li>Contest ecosystem &amp; rules.</li><li>Problem-solving frameworks.</li><li>Time management &amp; triage.</li><li>Implementation discipline &amp; debugging.</li><li>Preparation &amp; training plans.</li><li>Contest day execution &amp; post-mortem.</li><li>Global assessment &amp; playbook.</li></ol><h2>Learning Outcomes</h2><ul><li>Create a personal contest playbook.</li><li>Improve solve rate by choosing problems strategically.</li><li>Reduce wrong answers through systematic checks.</li><li>Build a sustainable weekly training plan.</li></ul><h2>Assessments</h2><ul><li>Scenario-based strategy choices.</li><li>Mock contest review with timing breakdown.</li><li>Final playbook submission and reflection.</li></ul>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "contest-ecosystem",
+          "title": "Contest Ecosystem & Rules",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Formats, scoring, and constraints",
+              "order": 1,
+              "summary_md": "**Contest formats and rules** builds awareness of scoring, penalties, and how they shape strategy.",
+              "content_md": "# Formats, scoring, and constraints\n## Learning Goals\n- Understand common contest formats.\n- Interpret constraints to estimate complexity.\n- Avoid rule-based mistakes (penalties, hacks, submissions).\n\n## Intuition First\nRules define incentives. A format that penalizes wrong submissions should slow you down and push for testing.\n\n## Quick Reference\n- ICPC-style: penalties for wrong submissions.\n- Codeforces-style: time-based scoring, partials, hacks.\n- AtCoder-style: strict penalties and fast scoring.\n\n## Pause & Predict\nIf the time limit is 1s and n is 2e5, should you try O(n^2)?\n\n## Common Mistakes\n- Ignoring constraints and timing out.\n- Submitting without testing in penalty-heavy formats.\n- Misreading problem statements about input limits.\n\n## Practice Types to Add Later\n- Complexity estimation drills.\n- Format-based strategy case studies.\n- Rule-interpretation checklists.\n\n## Skill Labels\nrules, constraints, complexity, format-awareness\n\n## Gatekeeper\nReady when you can classify constraints and choose a viable complexity 8/10 times.",
+              "resources": [
+                {
+                  "title": "USACO Guide: Contest Basics",
+                  "type": "article",
+                  "url": "https://usaco.guide/general/contest-basics?lang=cpp"
+                },
+                {
+                  "title": "cp-algorithms",
+                  "type": "reference",
+                  "url": "https://cp-algorithms.com/"
+                },
+                {
+                  "title": "Codeforces Blog",
+                  "type": "article",
+                  "url": "https://codeforces.com/blog"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "contest-ecosystem-ps",
+                  "title": "Contest Ecosystem (Planned Problem Types)",
+                  "problems": [
                     {
-                      "id": "lesson-05-p2",
-                      "title": "Challenge",
-                      "prompt_md": "Solve an application problem that combines two key ideas.",
-                      "solution_md": "Explain the strategy, then compute the final answer.",
-                      "difficulty": "medium"
+                      "id": "contest-ecosystem-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: complexity estimation, format-based strategy choices, and rule-interpretation checks.",
+                      "solution_md": "TBD - problem set will be authored later.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "problem-solving-frameworks",
+          "title": "Problem-Solving Frameworks",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Modeling, decomposition, and technique selection",
+              "order": 1,
+              "summary_md": "**Problem-solving frameworks** builds a repeatable path from statement to approach.",
+              "content_md": "# Modeling, decomposition, and technique selection\n## Learning Goals\n- Translate statements into structured tasks.\n- Identify likely techniques (greedy, DP, graphs, math).\n- Use small cases to test ideas quickly.\n\n## Intuition First\nA good approach starts by **naming the problem type**. Is it about shortest path, counting, or optimization?\n\n## Reliable Steps\n1. Restate the problem in your own words.\n2. Identify input size and constraints.\n3. Try tiny examples; look for patterns.\n4. Choose a method and sanity-check complexity.\n\n## Pause & Predict\nIf n is 30, could backtracking be feasible? Why?\n\n## Common Mistakes\n- Coding immediately without modeling.\n- Ignoring constraints.\n- Sticking to a failing idea too long.\n\n## Practice Types to Add Later\n- Technique identification drills by problem statement.\n- Decomposition exercises: break into subproblems.\n- Pattern-spotting on small cases.\n\n## Skill Labels\nmodeling, decomposition, technique-selection, complexity-check\n\n## Gatekeeper\nStudents should outline a plausible approach for 6/8 prompts.",
+              "resources": [
+                {
+                  "title": "USACO Guide: Contest Basics",
+                  "type": "article",
+                  "url": "https://usaco.guide/general/contest-basics?lang=cpp"
+                },
+                {
+                  "title": "cp-algorithms",
+                  "type": "reference",
+                  "url": "https://cp-algorithms.com/"
+                },
+                {
+                  "title": "Codeforces Blog",
+                  "type": "article",
+                  "url": "https://codeforces.com/blog"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "problem-solving-frameworks-ps",
+                  "title": "Frameworks (Planned Problem Types)",
+                  "problems": [
+                    {
+                      "id": "problem-solving-frameworks-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: technique identification, decomposition prompts, small-case pattern recognition, complexity checks.",
+                      "solution_md": "TBD - problem set will be authored later.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "time-management",
+          "title": "Time Management & Triage",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Problem selection and pacing",
+              "order": 1,
+              "summary_md": "**Time management & triage** builds pacing habits and smart problem selection.",
+              "content_md": "# Problem selection and pacing\n## Learning Goals\n- Prioritize problems by confidence and time cost.\n- Avoid tunnel vision with checkpoints.\n- Allocate time to maximize score.\n\n## Intuition First\nPoints come from finishing problems, not from grinding one problem for too long.\n\n## Reliable Steps\n1. First 10 minutes: scan and label easy/medium/hard.\n2. Solve easy wins first.\n3. Set a checkpoint (e.g., 20 minutes) for harder tasks.\n4. Pivot if progress stalls.\n\n## Pause & Predict\nIf you are stuck for 25 minutes, what is your next move?\n\n## Common Mistakes\n- Spending too long on a single problem.\n- Ignoring easy points.\n- Not tracking time.\n\n## Practice Types to Add Later\n- Triage scenarios with limited time.\n- Time-logging mock contests.\n- Pivot-decision practice.\n\n## Skill Labels\ntriage, pacing, time-awareness, decision-making\n\n## Gatekeeper\nStudents should produce a reasoned problem order for 3/3 scenarios.",
+              "resources": [
+                {
+                  "title": "USACO Guide: Contest Basics",
+                  "type": "article",
+                  "url": "https://usaco.guide/general/contest-basics?lang=cpp"
+                },
+                {
+                  "title": "cp-algorithms",
+                  "type": "reference",
+                  "url": "https://cp-algorithms.com/"
+                },
+                {
+                  "title": "Codeforces Blog",
+                  "type": "article",
+                  "url": "https://codeforces.com/blog"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "time-management-ps",
+                  "title": "Time Management (Planned Problem Types)",
+                  "problems": [
+                    {
+                      "id": "time-management-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: triage scenarios, time allocation plans, pivot decisions, mock contest logs.",
+                      "solution_md": "TBD - problem set will be authored later.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "implementation-debugging",
+          "title": "Implementation Discipline & Debugging",
+          "order": 4,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Correctness under time pressure",
+              "order": 1,
+              "summary_md": "**Implementation discipline** builds reliable debugging routines and error prevention habits.",
+              "content_md": "# Correctness under time pressure\n## Learning Goals\n- Build a pre-submission checklist.\n- Test edge cases systematically.\n- Debug efficiently without panic.\n\n## Intuition First\nMost wrong answers come from small mistakes, not big ideas. A checklist prevents those.\n\n## Debugging Routine\n1. Verify input parsing.\n2. Check boundary cases.\n3. Run a small hand-made test.\n4. Confirm complexity and data types.\n\n## Pause & Predict\nIf you fail on large input, what should you check first: complexity or off-by-one?\n\n## Common Mistakes\n- Off-by-one errors in loops.\n- Overflow due to wrong data types.\n- Forgetting to reset variables between test cases.\n\n## Practice Types to Add Later\n- Edge-case identification drills.\n- Bug-hunt prompts (spot the bug).\n- Checklist creation exercises.\n\n## Skill Labels\ndebugging, edge-cases, correctness, checklist\n\n## Gatekeeper\nStudents should design a checklist and apply it to 3 sample solutions.",
+              "resources": [
+                {
+                  "title": "USACO Guide: Contest Basics",
+                  "type": "article",
+                  "url": "https://usaco.guide/general/contest-basics?lang=cpp"
+                },
+                {
+                  "title": "cp-algorithms",
+                  "type": "reference",
+                  "url": "https://cp-algorithms.com/"
+                },
+                {
+                  "title": "Codeforces Blog",
+                  "type": "article",
+                  "url": "https://codeforces.com/blog"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "implementation-debugging-ps",
+                  "title": "Implementation & Debugging (Planned Problem Types)",
+                  "problems": [
+                    {
+                      "id": "implementation-debugging-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: edge-case listing, bug-spotting prompts, checklist creation, overflow checks.",
+                      "solution_md": "TBD - problem set will be authored later.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "preparation-training",
+          "title": "Preparation & Training Plans",
+          "order": 5,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Deliberate practice and review loops",
+              "order": 1,
+              "summary_md": "**Preparation & training** builds a realistic schedule with review loops and reflection.",
+              "content_md": "# Deliberate practice and review loops\n## Learning Goals\n- Design a weekly plan that balances new topics and review.\n- Track mistakes and convert them into drills.\n- Increase difficulty gradually without burnout.\n\n## Intuition First\nConsistency beats intensity. Small daily practice builds stronger memory than rare marathons.\n\n## Training Template\n- 2 days: new topic + easy problems.\n- 2 days: medium problems + review.\n- 1 day: mock contest + post-mortem.\n- 1 day: error log drills.\n\n## Pause & Predict\nIf you miss a week, should you double the next week? Probably not\u2014return to routine.\n\n## Common Mistakes\n- Skipping review after contests.\n- Doing only easy or only hard problems.\n- Not tracking what went wrong.\n\n## Practice Types to Add Later\n- Build a 7-day plan with realistic hours.\n- Create an error log and follow-up tasks.\n- Plan a gradual difficulty ramp.\n\n## Skill Labels\ntraining-plan, review-loop, reflection, habit-building\n\n## Gatekeeper\nStudents should submit a weekly plan with 2 review sessions and 1 mock contest.",
+              "resources": [
+                {
+                  "title": "USACO Guide: Contest Basics",
+                  "type": "article",
+                  "url": "https://usaco.guide/general/contest-basics?lang=cpp"
+                },
+                {
+                  "title": "cp-algorithms",
+                  "type": "reference",
+                  "url": "https://cp-algorithms.com/"
+                },
+                {
+                  "title": "Codeforces Blog",
+                  "type": "article",
+                  "url": "https://codeforces.com/blog"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "preparation-training-ps",
+                  "title": "Training Plans (Planned Problem Types)",
+                  "problems": [
+                    {
+                      "id": "preparation-training-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: weekly plan design, error log creation, difficulty ramp scheduling, review loops.",
+                      "solution_md": "TBD - problem set will be authored later.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "contest-day-post-mortem",
+          "title": "Contest Day Execution & Post-Mortem",
+          "order": 6,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Execution checklist and analysis",
+              "order": 1,
+              "summary_md": "**Contest day execution** builds pre-contest routines and reflective post-mortems.",
+              "content_md": "# Execution checklist and analysis\n## Learning Goals\n- Create a pre-contest checklist.\n- Maintain focus during the contest.\n- Conduct a post-mortem within 24 hours.\n\n## Intuition First\nYour performance depends on preparation, not improvisation. Checklists reduce stress.\n\n## Contest Day Routine\n- Before: read rules, set up templates, review notes.\n- During: log progress, set checkpoints, avoid panic.\n- After: analyze every unsolved problem and record lessons.\n\n## Pause & Predict\nIf you solved fewer problems than expected, what should you review first?\n\n## Common Mistakes\n- Skipping the post-mortem.\n- Not tracking time per problem.\n- Ignoring simple mistakes in review.\n\n## Practice Types to Add Later\n- Pre-contest checklist drafting.\n- Post-mortem write-ups from mock contests.\n- Timing analysis and adjustments.\n\n## Skill Labels\nexecution, checklist, post-mortem, reflection\n\n## Gatekeeper\nStudents should submit one mock contest report with timing analysis.",
+              "resources": [
+                {
+                  "title": "USACO Guide: Contest Basics",
+                  "type": "article",
+                  "url": "https://usaco.guide/general/contest-basics?lang=cpp"
+                },
+                {
+                  "title": "cp-algorithms",
+                  "type": "reference",
+                  "url": "https://cp-algorithms.com/"
+                },
+                {
+                  "title": "Codeforces Blog",
+                  "type": "article",
+                  "url": "https://codeforces.com/blog"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "contest-day-post-mortem-ps",
+                  "title": "Contest Day (Planned Problem Types)",
+                  "problems": [
+                    {
+                      "id": "contest-day-post-mortem-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: checklist drafting, mock post-mortem analysis, timing breakdown prompts.",
+                      "solution_md": "TBD - problem set will be authored later.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "global-assessment",
+          "title": "Global Assessment & Playbook",
+          "order": 7,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Personal contest playbook",
+              "order": 1,
+              "summary_md": "**Global assessment** culminates in a personal contest playbook and self-review.",
+              "content_md": "# Personal contest playbook\n## Objective\nSynthesize strategy, pacing, debugging, and review habits into one reusable document.\n\n## Required Sections\n- Pre-contest setup checklist.\n- First-10-minutes triage plan.\n- Debugging checklist and test protocol.\n- Post-contest review steps.\n\n## Reflection Prompts\n- Which step do I skip most often?\n- What single habit will improve my score fastest?\n- How will I measure progress next contest?\n\n## Progression Checkpoint\nReady when the playbook is complete and tested in one mock contest.",
+              "resources": [
+                {
+                  "title": "USACO Guide: Contest Basics",
+                  "type": "article",
+                  "url": "https://usaco.guide/general/contest-basics?lang=cpp"
+                },
+                {
+                  "title": "cp-algorithms",
+                  "type": "reference",
+                  "url": "https://cp-algorithms.com/"
+                },
+                {
+                  "title": "Codeforces Blog",
+                  "type": "article",
+                  "url": "https://codeforces.com/blog"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "contest-strategies-global-ps",
+                  "title": "Contest Playbook (Planned Problem Types)",
+                  "problems": [
+                    {
+                      "id": "contest-strategies-global-ps-p1",
+                      "title": "Planned set",
+                      "prompt_md": "Outline problem types: playbook draft, mock contest review, reflection prompts, improvement plan.",
+                      "solution_md": "TBD - problem set will be authored later.",
+                      "difficulty": "easy"
                     }
                   ]
                 }
