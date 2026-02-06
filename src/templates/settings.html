@@ -4,42 +4,234 @@
 {% block active %}Settings{% endblock %}
 
 {% block main %}
-<h1>Settings</h1> <br>
-<div class="row g-3">
-    <div class="col-md-6">
-        <a class="btn btn-lg btn-danger fw-bold w-100 white-anchor" href="/settings/changepassword" role="button">Change Password</a>
-    </div>
-    <div class="col-md-6">
-        <a class="btn btn-lg btn-danger fw-bold w-100 white-anchor" href="/settings/toggle2fa" role="button">Toggle 2FA</a>
-    </div> 
-    <div class="col-md-6">
-        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" {% if highlight_tags %} style="box-shadow: 0 0 7px 7px lightblue;"{% endif %} href="/settings/toggletags" role="button">
-            Toggle Tag Showing <span class="badge bg-dark">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
-        </a>
-    </div>
-    <div class="col-md-6">
-        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" href="/settings/toggletimed" id="timedmodetoggle" role="button">
-            Toggle Timed Mode <span class="badge bg-dark">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
-        </a>
-    </div>
-    <div class="col-12">
-        <a class="btn btn-lg btn-primary fw-bold w-100 white-anchor" id="btnApi" role="button" onclick="fetch_apikeys()">Show All API Keys</a>
-        <div class="col-12 mt-3 hidden" id="apiKeyInfo">
-            <p>Here are all of your API keys. One can access your account through API with one of these keys.<br>You can delete the keys that you don't recognize</p>
-            <details>
-                <summary>Click to reveal the API keys</summary>
-            </details>
+<style>
+    .settings-hero {
+        background: radial-gradient(circle at top left, rgba(13, 110, 253, 0.18), transparent 55%),
+            linear-gradient(135deg, rgba(13, 110, 253, 0.12), rgba(111, 66, 193, 0.12));
+        border: 1px solid rgba(13, 110, 253, 0.15);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
+    }
+
+    .settings-hero h1 {
+        font-size: clamp(2rem, 3vw, 2.6rem);
+        font-weight: 700;
+    }
+
+    .settings-section-title {
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .settings-card {
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        border-radius: 18px;
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+        background: #ffffff;
+        height: 100%;
+    }
+
+    .settings-card .card-header {
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        background: rgba(248, 250, 252, 0.8);
+        padding: 18px 20px;
+        border-top-left-radius: 18px;
+        border-top-right-radius: 18px;
+    }
+
+    .settings-card .card-body {
+        padding: 20px;
+    }
+
+    .settings-pill {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.35rem 0.6rem;
+        border-radius: 999px;
+    }
+
+    .settings-action {
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: rgba(248, 250, 252, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .settings-action + .settings-action {
+        margin-top: 12px;
+    }
+
+    .settings-action strong {
+        font-size: 1rem;
+    }
+
+    .settings-highlight {
+        border-color: rgba(13, 110, 253, 0.6);
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+    }
+
+    .settings-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: #0d6efd;
+        background: rgba(13, 110, 253, 0.1);
+    }
+
+    .settings-muted {
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .settings-table thead th {
+        background: #0d6efd;
+        color: #fff;
+        border-bottom: none;
+    }
+
+    .settings-table tbody tr {
+        background: #fff;
+    }
+
+    .settings-table tbody tr:nth-child(even) {
+        background: #f8fafc;
+    }
+
+    .settings-tip {
+        border-radius: 16px;
+        padding: 18px 20px;
+        background: rgba(15, 23, 42, 0.04);
+    }
+</style>
+
+<div class="settings-hero mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+            <h1 class="mb-2">Settings</h1>
+            <p class="settings-muted mb-0">Fine-tune your account, security, and practice experience with fast toggles, clear statuses, and control over your API access.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <span class="badge bg-primary settings-pill">Account &amp; Preferences</span>
         </div>
     </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card settings-card">
+            <div class="card-header d-flex align-items-center gap-3">
+                <span class="settings-icon"><i class="fa fa-shield"></i></span>
+                <div>
+                    <div class="settings-section-title">Security</div>
+                    <div class="settings-muted">Keep your account protected.</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="settings-action">
+                    <div>
+                        <strong>Change password</strong>
+                        <div class="settings-muted">Update your login credentials.</div>
+                    </div>
+                    <a class="btn btn-outline-primary" href="/settings/changepassword" role="button">Manage</a>
+                </div>
+                <div class="settings-action">
+                    <div>
+                        <strong>Two-factor authentication</strong>
+                        <div class="settings-muted">Extra protection for sign-ins.</div>
+                    </div>
+                    <a class="btn btn-outline-danger" href="/settings/toggle2fa" role="button">Toggle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card settings-card">
+            <div class="card-header d-flex align-items-center gap-3">
+                <span class="settings-icon"><i class="fa fa-sliders"></i></span>
+                <div>
+                    <div class="settings-section-title">Practice Preferences</div>
+                    <div class="settings-muted">Control how you browse problems.</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="settings-action {% if highlight_tags %}settings-highlight{% endif %}">
+                    <div>
+                        <strong>Tag visibility</strong>
+                        <div class="settings-muted">Show or hide tags in lists.</div>
+                    </div>
+                    <a class="btn btn-primary" href="/settings/toggletags" role="button">
+                        Toggle <span class="badge bg-dark ms-2">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
+                    </a>
+                </div>
+                <div class="settings-action">
+                    <div>
+                        <strong>Timed mode</strong>
+                        <div class="settings-muted">Track how long you solve problems.</div>
+                    </div>
+                    <a class="btn btn-primary" href="/settings/toggletimed" id="timedmodetoggle" role="button">
+                        Toggle <span class="badge bg-dark ms-2">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card settings-card">
+            <div class="card-header d-flex align-items-center gap-3">
+                <span class="settings-icon"><i class="fa fa-key"></i></span>
+                <div>
+                    <div class="settings-section-title">API Access</div>
+                    <div class="settings-muted">Review active API keys.</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="settings-action">
+                    <div>
+                        <strong>API keys</strong>
+                        <div class="settings-muted">See when keys were created and revoke.</div>
+                    </div>
+                    <button class="btn btn-primary" id="btnApi" type="button" onclick="fetch_apikeys()">Show keys</button>
+                </div>
+                <div class="mt-3 hidden" id="apiKeyInfo">
+                    <p class="settings-muted">Here are all of your API keys. One can access your account through API with one of these keys. You can delete the keys that you don't recognize.</p>
+                    <details>
+                        <summary>Click to reveal the API keys</summary>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="col-12">
-        <details class="mt-3">
-            <summary>What is Timed Mode?</summary>
-            <p>Timed mode is a feature that lets you measure how long it takes you to solve a problem by displaying a timer and telling you your time taken once you submit a correct answer.</p>
-        </details>
-        <details class="mt-3">
-            <summary>If you are looking for the "Generate API key" button</summary>
-            <p>It is gone. Now TopsOJ Mobile supports login using username and password. Please update your TopsOJ Mobile app and log in again.</p>
-        </details>
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <div class="settings-tip h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="settings-icon"><i class="fa fa-clock-o"></i></span>
+                        <strong>What is Timed Mode?</strong>
+                    </div>
+                    <p class="mb-0 settings-muted">Timed mode is a feature that lets you measure how long it takes you to solve a problem by displaying a timer and telling you your time taken once you submit a correct answer.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="settings-tip h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="settings-icon"><i class="fa fa-mobile"></i></span>
+                        <strong>Looking for &ldquo;Generate API key&rdquo;?</strong>
+                    </div>
+                    <p class="mb-0 settings-muted">It is gone. Now TopsOJ Mobile supports login using username and password. Please update your TopsOJ Mobile app and log in again.</p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}
@@ -68,15 +260,13 @@
         const container = document.getElementById("apiKeyInfo");
         const details = container.querySelector("details");
         let table = details.querySelector("table");
-        
+
         if (table) table.remove();
-        
+
         table = document.createElement("table");
-        table.className = "table table-hover";
-        table.style.border = "1px solid #dfe2e6";
-        
+        table.className = "table table-hover settings-table";
+
         const thead = document.createElement("thead");
-        thead.className = "table-dark";
         thead.innerHTML = `
             <tr>
                 <th scope="col" style="width: 30%;">Platform</th>
@@ -84,33 +274,33 @@
                 <th scope="col" style="width: 20%;">Actions</th>
             </tr>
         `;
-        
+
         const tbody = document.createElement("tbody");
         apikeys.forEach((key, index) => {
             const row = document.createElement("tr");
-            
+
             if(key.is_expired){
                 row.innerHTML = `
-                    <td><a class="badge bg-primary rounded-pill growable mx-1" title='expired' data-toggle="tooltip">${key.platform || 'N/A'}</a></td>
+                    <td><span class="badge bg-primary rounded-pill growable mx-1" title='expired' data-toggle="tooltip">${key.platform || 'N/A'}</span></td>
                     <td>${new Date(key.apikeycreationdate).toLocaleDateString()}</td>
-                    <td><a class="btn btn-outline-primary" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
+                    <td><a class="btn btn-outline-primary btn-sm" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
                 `;
             }
             else{
                 row.innerHTML = `
-                    <td><a class="badge bg-secondary rounded-pill growable mx-1">${key.platform || 'N/A'}</a></td>
+                    <td><span class="badge bg-secondary rounded-pill growable mx-1">${key.platform || 'N/A'}</span></td>
                     <td>${new Date(key.apikeycreationdate).toLocaleDateString()}</td>
-                    <td><a class="btn btn-outline-primary" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
+                    <td><a class="btn btn-outline-primary btn-sm" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
                 `;
             }
-            
+
             tbody.appendChild(row);
         });
-        
+
         table.appendChild(thead);
         table.appendChild(tbody);
         details.appendChild(table);
-        
+
         container.classList.remove("hidden");
     }
     const btn = document.getElementById("btnApi");
