@@ -360,6 +360,266 @@
     {
       "schema_version": 1,
       "course": {
+        "id": "intro-algebra",
+        "name": "Intro to Algebra",
+        "summary_md": "Learn algebra fundamentals, from variables to linear systems and factoring.",
+        "summary_html": "<p>Learn algebra fundamentals, from variables to linear systems and factoring.</p>",
+        "description_md": "### Goal\nBuild confidence with algebraic language, equations, and core transformations.\n\n### Prerequisites\n- Comfort with basic arithmetic and fractions\n- Familiarity with order of operations\n\n### Modules\n1. Variables & expressions\n2. Linear equations (one variable)\n3. Linear equations (two variables)\n4. Inequalities\n5. Absolute value & basic piecewise\n6. Polynomials & factoring basics\n\n### Resources\n- [AoPS Introduction to Algebra](https://artofproblemsolving.com/store/book/introduction-to-algebra)\n- [Khan Academy Algebra 1](https://www.khanacademy.org/math/algebra)\n\n### Assessments\n- Module quizzes focused on skill checks and error analysis\n- Cumulative unit review with mixed problem types\n- End-of-course diagnostic to guide next steps\n\n### Problems\n- Placeholder: add practice sets and challenge problems",
+        "description_html": "<h3>Goal</h3><p>Build confidence with algebraic language, equations, and core transformations.</p><h3>Prerequisites</h3><ul><li>Comfort with basic arithmetic and fractions</li><li>Familiarity with order of operations</li></ul><h3>Modules</h3><ol><li>Variables &amp; expressions</li><li>Linear equations (one variable)</li><li>Linear equations (two variables)</li><li>Inequalities</li><li>Absolute value &amp; basic piecewise</li><li>Polynomials &amp; factoring basics</li></ol><h3>Resources</h3><ul><li><a href=\"https://artofproblemsolving.com/store/book/introduction-to-algebra\">AoPS Introduction to Algebra</a></li><li><a href=\"https://www.khanacademy.org/math/algebra\">Khan Academy Algebra 1</a></li></ul><h3>Assessments</h3><ul><li>Module quizzes focused on skill checks and error analysis</li><li>Cumulative unit review with mixed problem types</li><li>End-of-course diagnostic to guide next steps</li></ul><h3>Problems</h3><ul><li>Placeholder: add practice sets and challenge problems</li></ul>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "variables-expressions",
+          "title": "Variables & Expressions",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Variables and expressions",
+              "order": 1,
+              "summary_md": "**Variables and expressions** builds fluency with notation and simplification.",
+              "content_md": "# Variables and expressions\n## Key Ideas\n- Interpret variables and constants.\n- Translate verbal statements into algebraic expressions.\n- Simplify using order of operations.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Algebra",
+                  "type": "textbook",
+                  "url": "https://artofproblemsolving.com/store/book/introduction-to-algebra"
+                },
+                {
+                  "title": "Khan Academy Algebra 1",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "variables-expressions-ps",
+                  "title": "Variables and Expressions Practice",
+                  "problems": [
+                    {
+                      "id": "variables-expressions-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Add introductory practice problems for variables and expressions.",
+                      "solution_md": "Placeholder solution.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "linear-equations-one-variable",
+          "title": "Linear Equations (One Variable)",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Solving one-variable linear equations",
+              "order": 1,
+              "summary_md": "**Solving one-variable linear equations** builds skill with balancing and checking.",
+              "content_md": "# Solving one-variable linear equations\n## Key Ideas\n- Use inverse operations to isolate the variable.\n- Check solutions by substitution.\n- Recognize special cases (no solution, infinite solutions).\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Algebra",
+                  "type": "textbook",
+                  "url": "https://artofproblemsolving.com/store/book/introduction-to-algebra"
+                },
+                {
+                  "title": "Khan Academy Algebra 1",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "linear-equations-one-variable-ps",
+                  "title": "One-Variable Linear Equations Practice",
+                  "problems": [
+                    {
+                      "id": "linear-equations-one-variable-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Add practice problems for one-variable linear equations.",
+                      "solution_md": "Placeholder solution.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "linear-equations-two-variables",
+          "title": "Linear Equations (Two Variables)",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Solving linear systems",
+              "order": 1,
+              "summary_md": "**Solving linear systems** introduces graphing, substitution, and elimination.",
+              "content_md": "# Solving linear systems\n## Key Ideas\n- Interpret solutions as intersections of lines.\n- Solve using graphing, substitution, and elimination.\n- Identify consistent vs. inconsistent systems.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Algebra",
+                  "type": "textbook",
+                  "url": "https://artofproblemsolving.com/store/book/introduction-to-algebra"
+                },
+                {
+                  "title": "Khan Academy Algebra 1",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "linear-equations-two-variables-ps",
+                  "title": "Linear Systems Practice",
+                  "problems": [
+                    {
+                      "id": "linear-equations-two-variables-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Add practice problems for two-variable linear equations.",
+                      "solution_md": "Placeholder solution.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inequalities",
+          "title": "Inequalities",
+          "order": 4,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Linear inequalities",
+              "order": 1,
+              "summary_md": "**Linear inequalities** emphasizes solution sets and number line graphs.",
+              "content_md": "# Linear inequalities\n## Key Ideas\n- Solve inequalities using inverse operations.\n- Understand when to flip the inequality.\n- Graph solution sets on a number line.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Algebra",
+                  "type": "textbook",
+                  "url": "https://artofproblemsolving.com/store/book/introduction-to-algebra"
+                },
+                {
+                  "title": "Khan Academy Algebra 1",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "inequalities-ps",
+                  "title": "Inequalities Practice",
+                  "problems": [
+                    {
+                      "id": "inequalities-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Add practice problems for linear inequalities.",
+                      "solution_md": "Placeholder solution.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "absolute-value-piecewise",
+          "title": "Absolute Value & Basic Piecewise",
+          "order": 5,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Absolute value basics",
+              "order": 1,
+              "summary_md": "**Absolute value basics** introduces distance and simple piecewise forms.",
+              "content_md": "# Absolute value basics\n## Key Ideas\n- Interpret absolute value as distance.\n- Solve basic absolute value equations and inequalities.\n- Translate simple piecewise definitions.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Algebra",
+                  "type": "textbook",
+                  "url": "https://artofproblemsolving.com/store/book/introduction-to-algebra"
+                },
+                {
+                  "title": "Khan Academy Algebra 1",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "absolute-value-piecewise-ps",
+                  "title": "Absolute Value Practice",
+                  "problems": [
+                    {
+                      "id": "absolute-value-piecewise-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Add practice problems for absolute value and piecewise basics.",
+                      "solution_md": "Placeholder solution.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "polynomials-factoring-basics",
+          "title": "Polynomials & Factoring Basics",
+          "order": 6,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Polynomial operations and factoring",
+              "order": 1,
+              "summary_md": "**Polynomial operations and factoring** builds fluency with expansion and grouping.",
+              "content_md": "# Polynomial operations and factoring\n## Key Ideas\n- Add, subtract, and multiply polynomials.\n- Factor common terms and simple quadratics.\n- Connect factoring to solving equations.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Algebra",
+                  "type": "textbook",
+                  "url": "https://artofproblemsolving.com/store/book/introduction-to-algebra"
+                },
+                {
+                  "title": "Khan Academy Algebra 1",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "polynomials-factoring-basics-ps",
+                  "title": "Polynomials and Factoring Practice",
+                  "problems": [
+                    {
+                      "id": "polynomials-factoring-basics-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Add practice problems for polynomial operations and factoring.",
+                      "solution_md": "Placeholder solution.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
         "id": "geometry-basics",
         "name": "Geometry Basics",
         "summary_md": "Understand shapes, proofs, and geometric measurement.",
