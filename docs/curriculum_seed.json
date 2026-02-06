@@ -1780,6 +1780,197 @@
           ]
         }
       ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "number-theory-foundations",
+        "name": "Number Theory Foundations",
+        "summary_md": "Build number sense with divisibility, primes, and modular arithmetic.",
+        "summary_html": "<p>Build number sense with divisibility, primes, and modular arithmetic.</p>",
+        "description_md": "## Goal\nDevelop foundational number theory skills for contest and problem solving.\n\n## Prerequisites\n- Comfort with basic arithmetic operations and integers.\n\n## Modules\n- Divisibility rules\n- Primes and composites\n- GCF and LCM\n- Remainders and modular arithmetic\n- Digits and base systems (intro)\n\n## Resources\n- AoPS Introduction to Number Theory\n- Brilliant: Basic Number Theory\n\n## Assessments\n- Module checks after each lesson\n- Mixed review quiz covering all topics\n\n## Problems\n- Placeholder: curated problem sets will be added.",
+        "description_html": "<h2>Goal</h2><p>Develop foundational number theory skills for contest and problem solving.</p><h2>Prerequisites</h2><ul><li>Comfort with basic arithmetic operations and integers.</li></ul><h2>Modules</h2><ul><li>Divisibility rules</li><li>Primes and composites</li><li>GCF and LCM</li><li>Remainders and modular arithmetic</li><li>Digits and base systems (intro)</li></ul><h2>Resources</h2><ul><li>AoPS Introduction to Number Theory</li><li>Brilliant: Basic Number Theory</li></ul><h2>Assessments</h2><ul><li>Module checks after each lesson</li><li>Mixed review quiz covering all topics</li></ul><h2>Problems</h2><ul><li>Placeholder: curated problem sets will be added.</li></ul>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "nt-foundations",
+          "title": "Number Theory Foundations",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Divisibility rules",
+              "order": 1,
+              "summary_md": "**Divisibility rules** builds key skills with guided examples and practice.",
+              "content_md": "# Divisibility rules\n## Key Ideas\n- Review common divisibility tests.\n- Apply rules to speed up factor checks.\n- Combine rules for composite divisibility.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Divisibility rules Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-02",
+              "title": "Primes and composites",
+              "order": 2,
+              "summary_md": "**Primes and composites** builds key skills with guided examples and practice.",
+              "content_md": "# Primes and composites\n## Key Ideas\n- Define prime, composite, and unit.\n- Use prime factorization to analyze numbers.\n- Recognize common prime patterns.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Primes and composites Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-03",
+              "title": "GCF and LCM",
+              "order": 3,
+              "summary_md": "**GCF and LCM** builds key skills with guided examples and practice.",
+              "content_md": "# GCF and LCM\n## Key Ideas\n- Relate GCF/LCM to prime factorizations.\n- Use the Euclidean algorithm for GCF.\n- Solve word problems with multiples.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "GCF and LCM Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-04",
+              "title": "Remainders and modular arithmetic",
+              "order": 4,
+              "summary_md": "**Remainders and modular arithmetic** builds key skills with guided examples and practice.",
+              "content_md": "# Remainders and modular arithmetic\n## Key Ideas\n- Interpret remainders with modular notation.\n- Compute with congruences.\n- Use modular arithmetic in pattern problems.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Remainders and modular arithmetic Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-05",
+              "title": "Digits and base systems (intro)",
+              "order": 5,
+              "summary_md": "**Digits and base systems (intro)** builds key skills with guided examples and practice.",
+              "content_md": "# Digits and base systems (intro)\n## Key Ideas\n- Review place value in different bases.\n- Convert between base ten and small bases.\n- Apply digit properties to divisibility checks.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-05-ps",
+                  "title": "Digits and base systems (intro) Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-05-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
