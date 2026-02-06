@@ -7,7 +7,14 @@ from flask import Blueprint, render_template, request, session
 from application import csrf
 from app.zen.selector import select_next_problem
 from db import db
-from helpers import json_fail, json_success, read_file, record_problem_submission, verify_flag
+from helpers import (
+    json_fail,
+    json_success,
+    read_file,
+    record_problem_submission,
+    verify_flag,
+    zen_login_required,
+)
 import zen as zen_module
 
 zen = Blueprint("zen", __name__)
