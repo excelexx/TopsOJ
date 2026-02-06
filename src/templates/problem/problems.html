@@ -43,6 +43,35 @@
         text-align: left;
     }
 
+    .filter-chips-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .filter-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3rem 0.75rem;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 999px;
+        background: #f8f9fa;
+        font-size: 0.9rem;
+    }
+
+    .filter-chip__label {
+        font-weight: 600;
+        color: #6c757d;
+        margin-right: 0.1rem;
+    }
+
+    .filter-chip__clear {
+        margin-left: 0.2rem;
+        padding: 0.25rem;
+        opacity: 0.7;
     .problems-table tbody tr:nth-child(odd) {
         background-color: #f8f9fb;
     }
@@ -102,6 +131,46 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     <button class="btn btn-outline-primary quick-filter" type="button" data-order="-points">High value</button>
 </div>
 <span class="lead">Click on a column title to sort by that column.</span>
+{% set has_category_filter = selected %}
+{% set has_title_filter = title %}
+{% set has_text_filter = default %}
+{% set has_tag_filter = selected_tags and selected_tags|length > 0 %}
+{% set has_points_filter = (plb|int != 1 or pub|int != 10) %}
+{% if has_category_filter or has_title_filter or has_text_filter or has_tag_filter or has_points_filter %}
+    <div class="filter-chips-row">
+        <span class="filter-chip__label">Active filters:</span>
+        {% if has_category_filter %}
+            <div class="filter-chip">
+                <span>Category: {{ selected }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear category filter" data-clear-filter="category"></button>
+            </div>
+        {% endif %}
+        {% if has_title_filter %}
+            <div class="filter-chip">
+                <span>Title: {{ title }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear title filter" data-clear-filter="title"></button>
+            </div>
+        {% endif %}
+        {% if has_text_filter %}
+            <div class="filter-chip">
+                <span>Text: {{ default }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear text filter" data-clear-filter="keywords"></button>
+            </div>
+        {% endif %}
+        {% if has_tag_filter %}
+            <div class="filter-chip">
+                <span>Tags: {{ selected_tags|join(", ") }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear tag filter" data-clear-filter="tags"></button>
+            </div>
+        {% endif %}
+        {% if has_points_filter %}
+            <div class="filter-chip">
+                <span>Points: {{ plb }}–{{ pub }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear points filter" data-clear-filter="points"></button>
+            </div>
+        {% endif %}
+    </div>
+{% endif %}
 <div class="flex-desktop">
     <div style="flex: 3.1; overflow-x: auto;">
         {% if data %}
@@ -731,6 +800,26 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         }
     
         window.location.href = url.toString();
+    });
+
+    document.querySelectorAll('[data-clear-filter]').forEach((button) => {
+        button.addEventListener('click', function () {
+            const url = new URL(document.location.href);
+            const param = this.dataset.clearFilter;
+
+            if (param === 'points') {
+                url.searchParams.delete('plb');
+                url.searchParams.delete('pub');
+            } else {
+                url.searchParams.delete(param);
+            }
+
+            if (url.searchParams.has('page')) {
+                url.searchParams.delete('page');
+            }
+
+            window.location.href = url.toString();
+        });
     });
 
     window.addEventListener("beforeunload", function () {
