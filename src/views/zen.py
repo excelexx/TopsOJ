@@ -9,7 +9,7 @@ from flask import Blueprint, render_template, request, session
 from application import csrf
 from app.zen.selector import select_next_problem
 from db import db
-from helpers import json_fail, json_success, read_file, verify_flag, zen_login_required
+from helpers import json_fail, json_success, read_file, record_problem_submission, verify_flag
 
 zen = Blueprint("zen", __name__)
 
@@ -457,22 +457,25 @@ def zen_submit():
     ans = payload.get("answer") or payload.get("flag") or payload.get("submitted")
     if not problem_id:
         return json_fail("Missing problem id", 400)
+    if not session.get("user_id"):
+        return json_fail("You must be logged in to submit an answer", 401)
     if not ans or not verify_flag(ans):
         return json_fail("Invalid answer", 400)
     data = db.execute(
-        "SELECT flag, draft, private FROM problems WHERE id = :pid",
+        "SELECT * FROM problems WHERE id = :pid",
         pid=problem_id,
     )
     if len(data) != 1 or data[0]["draft"] or data[0]["private"]:
         return json_fail("Problem not available", 404)
-    correct = ans == data[0]["flag"]
-    db.execute(
-        ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile) "
-         "VALUES (datetime('now'), :user_id, :problem_id, :correct, :submitted, :mobile)"),
-        user_id=session.get("user_id"),
-        problem_id=problem_id,
-        correct=correct,
-        submitted=ans,
-        mobile=False,
+    correct, returned = record_problem_submission(
+        data,
+        session["user_id"],
+        problem_id,
+        ans,
+        zen=True,
     )
-    return json_success({"problem_id": problem_id, "correct": correct})
+    return json_success({
+        "problem_id": problem_id,
+        "correct": correct,
+        "points_awarded": returned.get("points_awarded", 0),
+    })

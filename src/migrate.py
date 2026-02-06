@@ -692,18 +692,13 @@ def ensure_zen_tables_and_indexes(conn: sqlite3.Connection) -> bool:
         did_work = True
     if not table_exists(conn, "zen_statement_cache"):
         did_work = True
-    if table_exists(conn, "submissions"):
-        did_work |= ensure_table_columns(
-            conn,
-            "submissions",
-            {"zen": "boolean NOT NULL DEFAULT 0"},
-        )
-    if table_exists(conn, "users"):
-        did_work |= ensure_table_columns(
-            conn,
-            "users",
-            {"zen_onboarding_complete": "boolean NOT NULL DEFAULT 0"},
-        )
+    did_work |= ensure_table_columns(
+        conn,
+        "submissions",
+        {
+            "zen": "boolean NOT NULL DEFAULT 0",
+        },
+    )
     for index_name in (
         "idx_problem_tags_problem_id",
         "idx_problem_tags_tag_id",
