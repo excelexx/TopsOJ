@@ -1,4 +1,4 @@
-.hero-header {
+.homepage-main .hero-header {
     position: relative;
     min-height: clamp(360px, 62vh, 640px);
     padding: 3.5rem 0 3rem;
@@ -11,20 +11,20 @@
 }
 
 @media (max-width: 767.98px) {
-    .hero-header {
+    .homepage-main .hero-header {
         min-height: 0;
         padding: 3rem 0 2.5rem;
     }
 }
 
-.hero-header__base {
+.homepage-main .hero-header__base {
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(73, 20, 21, 0.95) 0%, rgba(33, 16, 18, 0.98) 100%);
     z-index: -1;
 }
 
-.hero-header .gradient-bg {
+.homepage-main .hero-header .gradient-bg {
     position: absolute;
     inset: 0;
     min-height: 100%;
@@ -32,12 +32,12 @@
     opacity: 0.5;
 }
 
-.hero-header .container {
+.homepage-main .hero-header .container {
     position: relative;
     z-index: 1;
 }
 
-.hero-content {
+.homepage-main .hero-content {
     background: rgba(18, 9, 12, 0.6);
     border-radius: 28px;
     padding: 2.1rem 2.4rem;
@@ -47,7 +47,7 @@
 }
 
 @media (max-width: 575.98px) {
-    .hero-content {
+    .homepage-main .hero-content {
         padding: 2rem 1.75rem;
     }
 }
@@ -56,7 +56,7 @@
     padding-top: 0 !important;
 }
 
-.hero-cta {
+.homepage-main .hero-cta {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
@@ -66,12 +66,12 @@
 }
 
 @media (min-width: 992px) {
-    .hero-cta {
+    .homepage-main .hero-cta {
         justify-content: flex-start;
     }
 }
 
-.hero-cta__btn {
+.homepage-main .hero-cta__btn {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
@@ -83,11 +83,11 @@
     justify-content: center;
 }
 
-.hero-cta__btn.btn-outline-light {
+.homepage-main .hero-cta__btn.btn-outline-light {
     border-width: 2px;
 }
 
-.hero-cta__icon {
+.homepage-main .hero-cta__icon {
     width: 1.5rem;
     height: 1.5rem;
 }
@@ -289,6 +289,9 @@
 .hero-stats {
     margin: 16px 0 24px;
     border-radius: 18px;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid rgba(115, 26, 30, 0.08);
 }
 
 .hero-header {
@@ -296,6 +299,35 @@
     flex-direction: column;
     gap: 12px;
     margin-bottom: 16px;
+}
+
+.hero-stats .hero-header {
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f9f4f4, #f1dfe0);
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.hero-stats .hero-title {
+    color: #2f1c1f;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.hero-stats .text-muted {
+    color: #6b5b5d !important;
+}
+
+.hero-stats .btn-outline-primary {
+    border-width: 2px;
+}
+
+@media (min-width: 992px) {
+    .hero-stats .hero-header {
+        flex-direction: row;
+        align-items: center;
+    }
 }
 
 .hero-title {
