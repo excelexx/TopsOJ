@@ -24,7 +24,7 @@
 {% else %}
     <div class="alert alert-info alert-dismissible fade show" role="alert">
         {% if style == "guts" %}
-        <span>Since this is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest, the submission limit for every problem is <b>1</b>.</span>
+        <span>This is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest. The contest default submission limit is {{ default_limit }}.</span>
         <br><span>You must have one submission in each required problem to view the next problem, you can view requirements in show/hide requirements.</span>
         {% else %}
         <span>The contest default submission limit is {{ default_limit }}.</span>

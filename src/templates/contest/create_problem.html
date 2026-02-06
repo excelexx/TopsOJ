@@ -126,7 +126,11 @@
 {% if style == "guts" %}
     <div class="form-floating">
         <div id="guts_restrictions">
-            <p>This problem is part of a contest that is marked as a guts type. Please select the problem id's that should be solved before viewing this problem. Multiple can be selected.</p>
+            <p>
+                This problem is part of a contest that is marked as a guts type. Please select the problem ID(s) that
+                must be solved before viewing this problem. Multiple can be selected. Naming rules are configurable in
+                Problem Defaults.
+            </p>
             <div style="padding: 10px; border: 1px solid #DEE2E6; border-radius: 5px; height: 300px; overflow-y: scroll;">
                 {% for problem in prob_list %}
                     <label class="check-container">

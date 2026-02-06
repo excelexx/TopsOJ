@@ -8,6 +8,7 @@ import zipfile
 import quicksort
 import base64
 from math import sqrt, pow
+import re
 from re import match, search
 from io import BytesIO
 
@@ -21,6 +22,9 @@ import random, json
 
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
+
+DEFAULT_GUTS_PROBLEM_ID_REGEX = r"^(?:basic|set_bonus|s\d+p\d+)$"
+DEFAULT_GUTS_CATEGORY_REGEX = r"^(?:Basic|Set \d+)$"
 
 
 def ensure_contest_problem_defaults_table():
@@ -37,6 +41,9 @@ def ensure_contest_problem_defaults_table():
          "total_problems integer, "
          "total_sets integer, "
          "problems_per_set integer, "
+         "guts_enforce_naming boolean NOT NULL DEFAULT(1), "
+         "guts_problem_id_regex varchar(128), "
+         "guts_category_regex varchar(128), "
          "draft boolean NOT NULL DEFAULT(0), "
          "file_submit boolean NOT NULL DEFAULT(0))")
     )
@@ -56,6 +63,18 @@ def ensure_contest_problem_defaults_table():
         db.execute(
             "ALTER TABLE contest_problem_defaults ADD COLUMN problems_per_set integer"
         )
+    if "guts_enforce_naming" not in columns:
+        db.execute(
+            "ALTER TABLE contest_problem_defaults ADD COLUMN guts_enforce_naming boolean NOT NULL DEFAULT(1)"
+        )
+    if "guts_problem_id_regex" not in columns:
+        db.execute(
+            "ALTER TABLE contest_problem_defaults ADD COLUMN guts_problem_id_regex varchar(128)"
+        )
+    if "guts_category_regex" not in columns:
+        db.execute(
+            "ALTER TABLE contest_problem_defaults ADD COLUMN guts_category_regex varchar(128)"
+        )
 
 
 def get_contest_problem_defaults(contest_id):
@@ -65,6 +84,18 @@ def get_contest_problem_defaults(contest_id):
         cid=contest_id,
     )
     return defaults[0] if defaults else None
+
+
+def get_guts_rules(defaults):
+    enforce_naming = True
+    problem_id_regex = DEFAULT_GUTS_PROBLEM_ID_REGEX
+    category_regex = DEFAULT_GUTS_CATEGORY_REGEX
+    if defaults:
+        if defaults.get("guts_enforce_naming") is not None:
+            enforce_naming = bool(defaults.get("guts_enforce_naming"))
+        problem_id_regex = defaults.get("guts_problem_id_regex") or problem_id_regex
+        category_regex = defaults.get("guts_category_regex") or category_regex
+    return enforce_naming, problem_id_regex, category_regex
 
 @api.route("/<contest_id>")
 @login_required
@@ -1542,6 +1573,9 @@ def contest_problem_defaults(contest_id):
     total_problems = request.form.get("total_problems")
     total_sets = request.form.get("total_sets")
     problems_per_set = request.form.get("problems_per_set")
+    guts_enforce_naming = 1 if request.form.get("guts_enforce_naming") else 0
+    guts_problem_id_regex = request.form.get("guts_problem_id_regex") or None
+    guts_category_regex = request.form.get("guts_category_regex") or None
     draft = 1 if request.form.get("draft") else 0
     file_submit = 1 if (style == "full_solution" and request.form.get("filesubmission")) else 0
 
@@ -1551,28 +1585,32 @@ def contest_problem_defaults(contest_id):
         submission_limit = int(submission_limit)
 
     if style == "guts":
-        if not total_sets or not problems_per_set:
-            flash('Total sets and problems per set are required for guts contests', 'danger')
-            return render_template(
-                "contest/problem_defaults.html",
-                contest_info=contest_info[0],
-                style=style,
-                defaults=defaults or {},
-            ), 400
-        try:
-            total_sets = int(total_sets)
-            problems_per_set = int(problems_per_set)
-        except ValueError:
+        if total_sets or problems_per_set:
+            if not total_sets or not problems_per_set:
+                flash('Total sets and problems per set must be provided together', 'danger')
+                return render_template(
+                    "contest/problem_defaults.html",
+                    contest_info=contest_info[0],
+                    style=style,
+                    defaults=defaults or {},
+                ), 400
+            try:
+                total_sets = int(total_sets)
+                problems_per_set = int(problems_per_set)
+            except ValueError:
+                total_sets = None
+                problems_per_set = None
+            if not total_sets or total_sets <= 0 or not problems_per_set or problems_per_set <= 0:
+                flash('Total sets and problems per set must be positive integers', 'danger')
+                return render_template(
+                    "contest/problem_defaults.html",
+                    contest_info=contest_info[0],
+                    style=style,
+                    defaults=defaults or {},
+                ), 400
+        else:
             total_sets = None
             problems_per_set = None
-        if not total_sets or total_sets <= 0 or not problems_per_set or problems_per_set <= 0:
-            flash('Total sets and problems per set must be positive integers', 'danger')
-            return render_template(
-                "contest/problem_defaults.html",
-                contest_info=contest_info[0],
-                style=style,
-                defaults=defaults or {},
-            ), 400
         total_problems = None
     else:
         if total_problems:
@@ -1602,14 +1640,29 @@ def contest_problem_defaults(contest_id):
             defaults=defaults or {},
         ), 400
 
-    if style == "guts" and submission_limit not in [0, 1]:
-        flash('This problem is in a guts contest, so the submission limit must be 1, or 0 for unlimited submissions', 'danger')
-        return render_template(
-            "contest/problem_defaults.html",
-            contest_info=contest_info[0],
-            style=style,
-            defaults=defaults or {},
-        ), 400
+    if style == "guts":
+        if guts_problem_id_regex:
+            try:
+                re.compile(guts_problem_id_regex)
+            except re.error:
+                flash('Problem ID regex for guts contests is invalid', 'danger')
+                return render_template(
+                    "contest/problem_defaults.html",
+                    contest_info=contest_info[0],
+                    style=style,
+                    defaults=defaults or {},
+                ), 400
+        if guts_category_regex:
+            try:
+                re.compile(guts_category_regex)
+            except re.error:
+                flash('Category regex for guts contests is invalid', 'danger')
+                return render_template(
+                    "contest/problem_defaults.html",
+                    contest_info=contest_info[0],
+                    style=style,
+                    defaults=defaults or {},
+                ), 400
 
     if score_type not in ["static", "dynamic"]:
         flash('Invalid scoring type selected', 'danger')
@@ -1664,20 +1717,27 @@ def contest_problem_defaults(contest_id):
     db.execute(
         ("INSERT INTO contest_problem_defaults (contest_id, score_type, point_value, score_min, "
          "score_max, score_users, category, submission_limit, total_problems, total_sets, "
-         "problems_per_set, draft, file_submit) "
+         "problems_per_set, guts_enforce_naming, guts_problem_id_regex, guts_category_regex, "
+         "draft, file_submit) "
          "VALUES (:cid, :stype, :pv, :smin, :smax, :susers, :category, :sub_lim, :total, :sets, "
-         ":per_set, :draft, :filesub) "
+         ":per_set, :guts_enforce, :guts_id_regex, :guts_cat_regex, :draft, :filesub) "
          "ON CONFLICT(contest_id) DO UPDATE SET score_type=excluded.score_type, "
          "point_value=excluded.point_value, score_min=excluded.score_min, "
          "score_max=excluded.score_max, score_users=excluded.score_users, "
          "category=excluded.category, submission_limit=excluded.submission_limit, "
          "total_problems=excluded.total_problems, total_sets=excluded.total_sets, "
-         "problems_per_set=excluded.problems_per_set, draft=excluded.draft, "
+         "problems_per_set=excluded.problems_per_set, "
+         "guts_enforce_naming=excluded.guts_enforce_naming, "
+         "guts_problem_id_regex=excluded.guts_problem_id_regex, "
+         "guts_category_regex=excluded.guts_category_regex, "
+         "draft=excluded.draft, "
          "file_submit=excluded.file_submit"),
         cid=contest_id, stype=score_type, pv=point_value, smin=score_min,
         smax=score_max, susers=score_users, category=category,
         sub_lim=submission_limit, total=total_problems, sets=total_sets,
-        per_set=problems_per_set, draft=draft, filesub=file_submit,
+        per_set=problems_per_set, guts_enforce=guts_enforce_naming,
+        guts_id_regex=guts_problem_id_regex, guts_cat_regex=guts_category_regex,
+        draft=draft, filesub=file_submit,
     )
 
     # Note: The following UPDATE statements modify ALL existing problems in this contest,
@@ -1744,8 +1804,18 @@ def contest_add_problem(contest_id):
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
     defaults = get_contest_problem_defaults(contest_id)
     if style == "guts":
+        enforce_naming, guts_problem_id_regex, _ = get_guts_rules(defaults)
+        if enforce_naming:
+            try:
+                guts_problem_id_pattern = re.compile(guts_problem_id_regex)
+            except re.error:
+                guts_problem_id_pattern = None
+        else:
+            guts_problem_id_pattern = None
         guts_problem_count = sum(
-            1 for problem in ids if match(r"^s\d+p\d+$", problem["problem_id"])
+            1 for problem in ids
+            if (guts_problem_id_pattern and guts_problem_id_pattern.match(problem["problem_id"]))
+            or match(r"^s\d+p\d+$", problem["problem_id"])
         )
         next_problem_number = guts_problem_count + 1
     else:
@@ -1817,15 +1887,22 @@ def contest_add_problem(contest_id):
         return render_create_problem(400)
 
     if style == "guts":
-        if submission_limit not in [0, 1]:
-            flash('This problem is in a guts contest, so the submission limit MUST be 1', 'danger')
-            return render_create_problem(400)
-        if problem_id not in ["basic", "set_bonus"] and not match(r"^s\d+p\d+$", problem_id):
-            flash('Guts contest problem IDs must follow the format s1p1.', 'danger')
-            return render_create_problem(400)
-        if category != "Basic" and not match(r"^Set (\d+)$", category):
-            flash("Since this is a guts contest, the category must either be 'Basic' or match the following regex: \"^Set \d+$\" (Set followed by a number).", 'danger')
-            return render_create_problem(400)
+        enforce_naming, guts_problem_id_regex, guts_category_regex = get_guts_rules(defaults)
+        if enforce_naming:
+            try:
+                if not re.match(guts_problem_id_regex, problem_id):
+                    flash('Guts contest problem IDs must match the configured pattern.', 'danger')
+                    return render_create_problem(400)
+            except re.error:
+                flash('Guts contest problem ID pattern is invalid. Update problem defaults first.', 'danger')
+                return render_create_problem(400)
+            try:
+                if not re.match(guts_category_regex, category):
+                    flash('Guts contest categories must match the configured pattern.', 'danger')
+                    return render_create_problem(400)
+            except re.error:
+                flash('Guts contest category pattern is invalid. Update problem defaults first.', 'danger')
+                return render_create_problem(400)
 
     # Ensure problem does not already exist
     problem_info = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "

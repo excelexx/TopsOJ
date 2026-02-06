@@ -1162,7 +1162,15 @@ def create_contest():
     use_window_timer = bool(request.form.get("use_window_timer"))
     rated = bool(request.form.get("rated"))
     window_time = -1
-    submission_limit = int(request.form.get("submission_limit")) if style not in ["amc", "aime", "full_solution", 'standard'] else 1
+    submission_limit_raw = request.form.get("submission_limit")
+    if submission_limit_raw in (None, ""):
+        submission_limit = -1
+    else:
+        try:
+            submission_limit = int(submission_limit_raw)
+        except ValueError:
+            flash('Submission limit must be -1 or a positive integer', 'danger')
+            return render_template("contest/create.html"), 400
     show_verdict = bool(request.form.get("show_verdicts"))
     team = bool(request.form.get("team"))
     export_category = request.form.get("export_category")
@@ -1182,9 +1190,6 @@ def create_contest():
 
     if style == 'full_solution':
         show_verdict=False
-
-    if style == "guts" and submission_limit != 1:
-        submission_limit = 1
 
     if not description_md:
         flash('Description cannot be empty', 'danger')
