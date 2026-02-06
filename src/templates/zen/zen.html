@@ -729,3 +729,548 @@
     }
 </style>
 {% endblock %}
+
+{% block script %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
+<script>
+    const zenState = {
+        mode: "focus",
+        includeTags: [],
+        excludeTags: [],
+        exploration: 50,
+        allowImages: true,
+        excludeCategories: [],
+        currentProblemId: null,
+    };
+
+    const zenStats = {
+        solved: 0,
+        attempted: 0,
+        currentStreak: 0,
+    };
+
+    const zenSettingsDefaults = {
+        mode: "focus",
+        include_tags: [],
+        exclude_tags: [],
+        exploration: 50,
+        allow_images: true,
+        exclude_categories: [],
+    };
+
+    const elements = {
+        nextButton: document.getElementById("zen-next"),
+        controlNext: document.getElementById("zen-control-next"),
+        skipButton: document.getElementById("zen-skip"),
+        modeGroup: document.getElementById("zen-mode-group"),
+        includeInput: document.getElementById("zen-include-input"),
+        includeAdd: document.getElementById("zen-include-add"),
+        includeTags: document.getElementById("zen-include-tags"),
+        excludeInput: document.getElementById("zen-exclude-input"),
+        excludeAdd: document.getElementById("zen-exclude-add"),
+        excludeTags: document.getElementById("zen-exclude-tags"),
+        exploration: document.getElementById("zen-exploration"),
+        explorationValue: document.getElementById("zen-exploration-value"),
+        allowImages: document.getElementById("zen-allow-images"),
+        categoryGroup: document.getElementById("zen-category-group"),
+        problemTitle: document.getElementById("zen-problem-title"),
+        problemBody: document.getElementById("zen-problem-body"),
+        problemCategory: document.getElementById("zen-problem-category"),
+        problemDifficulty: document.getElementById("zen-problem-difficulty"),
+        problemId: document.getElementById("zen-problem-id"),
+        problemImage: document.getElementById("zen-problem-image"),
+        answerForm: document.getElementById("zen-answer-form"),
+        answerInput: document.getElementById("zen-answer-input"),
+        status: document.getElementById("zen-status"),
+        statsSolved: document.getElementById("zen-stat-solved"),
+        statsAttempted: document.getElementById("zen-stat-attempted"),
+        statsAccuracy: document.getElementById("zen-stat-accuracy"),
+        statsStreak: document.getElementById("zen-stat-streak"),
+    };
+
+    function updateMode(target) {
+        if (!target || !target.dataset.value) {
+            return;
+        }
+        zenState.mode = target.dataset.value;
+        [...elements.modeGroup.querySelectorAll(".zen-chip")].forEach((chip) => {
+            chip.classList.toggle("is-active", chip === target);
+        });
+        persistSettings();
+    }
+
+    function updateStatsDisplay() {
+        elements.statsSolved.textContent = zenStats.solved;
+        elements.statsAttempted.textContent = zenStats.attempted;
+        const accuracy = zenStats.attempted
+            ? Math.round((zenStats.solved / zenStats.attempted) * 100)
+            : 0;
+        elements.statsAccuracy.textContent = `${accuracy}%`;
+        elements.statsStreak.textContent = zenStats.currentStreak;
+    }
+
+    function recordAttempt({ correct }) {
+        zenStats.attempted += 1;
+        if (correct) {
+            zenStats.solved += 1;
+            zenStats.currentStreak += 1;
+        } else {
+            zenStats.currentStreak = 0;
+        }
+        updateStatsDisplay();
+    }
+
+    function renderTagChips(container, tags, onRemove) {
+        container.innerHTML = "";
+        tags.forEach((tag) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "zen-chip";
+            chip.textContent = tag;
+            chip.addEventListener("click", () => onRemove(tag));
+            container.appendChild(chip);
+        });
+    }
+
+    function addTag(input, list) {
+        const value = input.value.trim();
+        if (!value || list.includes(value)) {
+            input.value = "";
+            return;
+        }
+        list.push(value);
+        input.value = "";
+        persistSettings();
+    }
+
+    function syncTags() {
+        renderTagChips(elements.includeTags, zenState.includeTags, (tag) => {
+            zenState.includeTags = zenState.includeTags.filter((item) => item !== tag);
+            syncTags();
+        });
+        renderTagChips(elements.excludeTags, zenState.excludeTags, (tag) => {
+            zenState.excludeTags = zenState.excludeTags.filter((item) => item !== tag);
+            syncTags();
+        });
+        persistSettings();
+    }
+
+    function gatherFilters() {
+        zenState.exploration = Number(elements.exploration.value);
+        zenState.allowImages = elements.allowImages.checked;
+        zenState.excludeCategories = [...elements.categoryGroup.querySelectorAll("input:checked")].map(
+            (checkbox) => checkbox.value
+        );
+        return {
+            mode: zenState.mode,
+            include_tags: zenState.includeTags,
+            exclude_tags: zenState.excludeTags,
+            exploration: zenState.exploration,
+            allow_images: zenState.allowImages,
+            exclude_categories: zenState.excludeCategories,
+        };
+    }
+
+    function persistSettings() {
+        if (!window.ZenSession || typeof window.ZenSession.updateSettings !== "function") {
+            return;
+        }
+        window.ZenSession.updateSettings({
+            mode: zenState.mode,
+            include_tags: [...zenState.includeTags],
+            exclude_tags: [...zenState.excludeTags],
+            exploration: zenState.exploration,
+            allow_images: zenState.allowImages,
+            exclude_categories: [...zenState.excludeCategories],
+        });
+    }
+
+    function applyPersistedSettings() {
+        if (!window.ZenSession || typeof window.ZenSession.getSettings !== "function") {
+            return;
+        }
+        const persisted = window.ZenSession.getSettings() || {};
+        const settings = { ...zenSettingsDefaults, ...persisted };
+        zenState.mode = settings.mode;
+        zenState.includeTags = Array.isArray(settings.include_tags) ? [...settings.include_tags] : [];
+        zenState.excludeTags = Array.isArray(settings.exclude_tags) ? [...settings.exclude_tags] : [];
+        zenState.exploration = Number(settings.exploration) || zenSettingsDefaults.exploration;
+        zenState.allowImages = settings.allow_images !== false;
+        zenState.excludeCategories = Array.isArray(settings.exclude_categories)
+            ? [...settings.exclude_categories]
+            : [];
+        const selectedMode = elements.modeGroup.querySelector(
+            `.zen-chip[data-value="${zenState.mode}"]`
+        );
+        if (selectedMode) {
+            updateMode(selectedMode);
+        }
+        elements.exploration.value = zenState.exploration;
+        elements.explorationValue.textContent = zenState.exploration;
+        elements.allowImages.checked = zenState.allowImages;
+        [...elements.categoryGroup.querySelectorAll("input[type=\"checkbox\"]")].forEach((checkbox) => {
+            checkbox.checked = zenState.excludeCategories.includes(checkbox.value);
+        });
+        syncTags();
+        persistSettings();
+    }
+
+    function setStatus(message, variant) {
+        elements.status.textContent = message;
+        elements.status.className = `zen-status ${variant || ""}`.trim();
+    }
+
+    function updateProblem(problem) {
+        if (!problem) {
+            elements.problemTitle.textContent = "No problem available";
+            elements.problemBody.textContent = "Try adjusting your filters and fetching again.";
+            return;
+        }
+        zenState.currentProblemId = problem.id || problem.problem_id || null;
+        elements.problemTitle.textContent = problem.name || problem.title || "Untitled problem";
+        const description = problem.description_html || problem.description || "";
+        elements.problemBody.innerHTML = DOMPurify.sanitize(description);
+        elements.problemCategory.textContent = problem.category || "Category";
+        elements.problemDifficulty.textContent = problem.difficulty || problem.level || "Level";
+        elements.problemId.textContent = `#${zenState.currentProblemId || "--"}`;
+        if (problem.image_url && zenState.allowImages) {
+            const image = elements.problemImage.querySelector("img");
+            image.src = problem.image_url;
+            elements.problemImage.hidden = false;
+        } else {
+            elements.problemImage.hidden = true;
+        }
+        if (typeof renderLatex === "function") {
+            renderLatex();
+        }
+    }
+
+    function getSessionPayload() {
+        if (window.ZenSession && typeof window.ZenSession.getSessionPayload === "function") {
+            return window.ZenSession.getSessionPayload();
+        }
+        return {};
+    }
+
+    async function fetchNextProblem() {
+        setStatus("Loading problem...", "is-loading");
+        const payload = {
+            ...gatherFilters(),
+            ...getSessionPayload(),
+        };
+        try {
+            const response = await fetch("/api/zen/next", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": "{{ csrf_token() }}",
+                },
+                body: JSON.stringify(payload),
+            });
+            const raw = await response.json();
+            const data = raw.data || raw;
+            if (!response.ok || raw.status === "error" || raw.status === "fail") {
+                throw new Error(raw.message || "Unable to fetch a problem.");
+            }
+            updateProblem(data.problem || data);
+            setStatus("Problem loaded.", "is-success");
+        } catch (error) {
+            console.error(error);
+            setStatus(error.message, "is-error");
+        }
+    }
+
+    async function submitAnswer(event) {
+        event.preventDefault();
+        if (!zenState.currentProblemId) {
+            setStatus("Load a problem before submitting.", "is-error");
+            return;
+        }
+        const answer = elements.answerInput.value.trim();
+        if (!answer) {
+            return;
+        }
+        setStatus("Submitting...", "is-loading");
+        const payload = {
+            ...gatherFilters(),
+            ...getSessionPayload(),
+            problem_id: zenState.currentProblemId,
+            answer,
+        };
+        try {
+            const response = await fetch("/api/zen/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": "{{ csrf_token() }}",
+                },
+                body: JSON.stringify(payload),
+            });
+            const raw = await response.json();
+            if (!response.ok || raw.status === "error" || raw.status === "fail") {
+                throw new Error(raw.message || "Submission failed.");
+            }
+            const data = raw.data || {};
+            const isCorrect = Boolean(data.correct);
+            recordAttempt({ correct: isCorrect });
+            setStatus(isCorrect ? "Correct!" : "Incorrect. Keep going.", isCorrect ? "is-success" : "is-error");
+            elements.answerInput.value = "";
+        } catch (error) {
+            console.error(error);
+            setStatus(error.message, "is-error");
+        }
+    }
+
+    function skipProblem() {
+        if (zenState.currentProblemId) {
+            recordAttempt({ correct: false });
+        }
+        fetchNextProblem();
+    }
+
+    elements.modeGroup.addEventListener("click", (event) => {
+        if (event.target.classList.contains("zen-chip")) {
+            updateMode(event.target);
+        }
+    });
+
+    elements.includeAdd.addEventListener("click", () => {
+        addTag(elements.includeInput, zenState.includeTags);
+        syncTags();
+    });
+
+    elements.excludeAdd.addEventListener("click", () => {
+        addTag(elements.excludeInput, zenState.excludeTags);
+        syncTags();
+    });
+
+    elements.exploration.addEventListener("input", () => {
+        elements.explorationValue.textContent = elements.exploration.value;
+        persistSettings();
+    });
+
+    elements.allowImages.addEventListener("change", () => {
+        if (!elements.allowImages.checked) {
+            elements.problemImage.hidden = true;
+        }
+        persistSettings();
+    });
+
+    elements.categoryGroup.addEventListener("change", () => {
+        zenState.excludeCategories = [...elements.categoryGroup.querySelectorAll("input:checked")].map(
+            (checkbox) => checkbox.value
+        );
+        persistSettings();
+    });
+
+    elements.nextButton.addEventListener("click", fetchNextProblem);
+    elements.controlNext.addEventListener("click", fetchNextProblem);
+    elements.skipButton.addEventListener("click", skipProblem);
+    elements.answerForm.addEventListener("submit", submitAnswer);
+
+    applyPersistedSettings();
+    syncTags();
+    updateStatsDisplay();
+</script>
+<style>
+    .zen-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .zen-main {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .zen-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .zen-title {
+        margin-bottom: 0;
+    }
+
+    .zen-subtitle {
+        margin: 4px 0 0;
+        color: #6c757d;
+    }
+
+    .zen-problem {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .zen-problem-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .zen-problem-title {
+        margin-bottom: 12px;
+    }
+
+    .zen-problem-body {
+        margin-bottom: 16px;
+        line-height: 1.6;
+    }
+
+    .zen-problem-image img {
+        max-width: 100%;
+        border-radius: 8px;
+        margin-bottom: 16px;
+    }
+
+    .zen-answer {
+        display: grid;
+        gap: 8px;
+    }
+
+    .zen-answer-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .zen-status {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .zen-status.is-success {
+        color: #198754;
+    }
+
+    .zen-status.is-error {
+        color: #dc3545;
+    }
+
+    .zen-status.is-loading {
+        color: #0d6efd;
+    }
+
+    .zen-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .zen-section {
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .zen-section:last-child {
+        border-bottom: none;
+    }
+
+    .zen-section-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        margin-bottom: 8px;
+        color: #6c757d;
+    }
+
+    .zen-controls {
+        padding-top: 0;
+    }
+
+    .zen-control-group {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .zen-settings-button {
+        width: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .zen-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 16px;
+    }
+
+    .zen-stat {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .zen-stat-value {
+        font-weight: 600;
+        color: #212529;
+    }
+
+    .zen-section h3 {
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+    }
+
+    .zen-chip-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .zen-chip {
+        border: 1px solid rgba(13, 110, 253, 0.3);
+        border-radius: 999px;
+        padding: 6px 12px;
+        background: #f8f9ff;
+        color: #0d6efd;
+        font-size: 0.85rem;
+    }
+
+    .zen-chip.is-active {
+        background: #0d6efd;
+        color: #fff;
+    }
+
+    .zen-tag-input {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .zen-slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .zen-helper {
+        margin-top: 6px;
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+
+    .zen-toggle-group {
+        display: grid;
+        gap: 8px;
+    }
+
+    @media (max-width: 992px) {
+        .zen-shell {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
