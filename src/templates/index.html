@@ -73,6 +73,55 @@
         {% endfor %}
     </div>
     <div style="flex: 1;" class="mx-2">
+        <div class="card sticky" id="leaderboard-tabs">
+            <ul class="nav nav-tabs" id="leaderboardTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="all-time-tab" data-bs-toggle="tab" data-bs-target="#all-time-pane" type="button" role="tab" aria-controls="all-time-pane" aria-selected="true">All Time</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="last-week-tab" data-bs-toggle="tab" data-bs-target="#last-week-pane" type="button" role="tab" aria-controls="last-week-pane" aria-selected="false">Last 7 Days</button>
+                </li>
+            </ul>
+            <div class="tab-content mt-3" id="leaderboardTabContent">
+                <div class="tab-pane fade show active" id="all-time-pane" role="tabpanel" aria-labelledby="all-time-tab">
+                    <h3>Most Points (All Time)</h3>
+                    <table class="table table-hover table-full-width">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col" style="width: 30%; font-size: 15px;">Rank</th>
+                                <th scope="col" style="width: 40%; font-size: 15px;">Username</th>
+                                <th scope="col" style="width: 30%; font-size: 15px;">Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in range(points_all_time | length) %}
+                                <tr>
+                                    <td>{{ i + 1 }}</td>
+                                    <td class="username" data-rating="{{ points_all_time[i]["rating"] }}"><a href="/users/{{ points_all_time[i]["username"] }}/profile">{{ points_all_time[i]["username"] }}</a></td>
+                                    <td>{{ points_all_time[i]["total_points"] }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tab-pane fade" id="last-week-pane" role="tabpanel" aria-labelledby="last-week-tab">
+                    <h3>Most Points (Last 7 Days)</h3>
+                    <table class="table table-hover table-full-width">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col" style="width: 30%; font-size: 15px;">Rank</th>
+                                <th scope="col" style="width: 40%; font-size: 15px;">Username</th>
+                                <th scope="col" style="width: 30%; font-size: 15px;">Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in range(points_last_week | length) %}
+                                <tr>
+                                    <td>{{ i + 1 }}</td>
+                                    <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]['username'] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
+                                    <td>{{ points_last_week[i]["total_points"] }}</td>
+                                </tr>
+                            {% endfor %}
         <div class="card upcoming-contests-card">
             <h3>Upcoming Contests</h3>
             {% if contests_happening_soon | length == 0 %}
@@ -129,22 +178,24 @@
                         </tr>
                     {% endfor %}
 
-                    {% if yes_user %}
-                    <tr>
-                        <td>--</td>
-                        <td>--</a></td>
-                        <td>--</td>
-                    </tr>
+                            {% if yes_user %}
+                            <tr>
+                                <td>--</td>
+                                <td>--</a></td>
+                                <td>--</td>
+                            </tr>
 
-                    <tr>
-                        <td>{{ user_points_last_week[0]['rank']}}</td>
-                        <td class="username" data-rating="{{ user_points_last_week[0]["rating"] }}" data-admin="{{ user_points_last_week[0]["admin"] }}"><a href="/users/{{ user_points_last_week[0]['username'] }}/profile">{{ user_points_last_week[0]["username"] }}</a></td>
-                        <td>{{ user_points_last_week[0]["total_points"] }}</td>
-                    </tr>
+                            <tr>
+                                <td>{{ user_points_last_week[0]['rank']}}</td>
+                                <td class="username" data-rating="{{ user_points_last_week[0]["rating"] }}" data-admin="{{ user_points_last_week[0]["admin"] }}"><a href="/users/{{ user_points_last_week[0]['username'] }}/profile">{{ user_points_last_week[0]["username"] }}</a></td>
+                                <td>{{ user_points_last_week[0]["total_points"] }}</td>
+                            </tr>
 
-                    {% endif %}
-                </tbody>
-            </table>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -174,28 +225,5 @@
             document.querySelector("#confirm input[name='aid']").setAttribute("value", id);
         });
     }
-    const filterButtons = document.querySelectorAll("#announcement-filter .filter-pill");
-    const announcementCards = document.querySelectorAll(".post-card");
-    const applyFilter = (filterValue) => {
-        const normalizedFilter = filterValue.toLowerCase();
-        for (const card of announcementCards) {
-            const cardTags = (card.dataset.tags || "")
-                .split(",")
-                .map((tag) => tag.trim())
-                .filter(Boolean);
-            const matches = normalizedFilter === "all" || cardTags.includes(normalizedFilter);
-            card.style.display = matches ? "" : "none";
-        }
-    };
-    for (const button of filterButtons) {
-        button.addEventListener("click", () => {
-            for (const otherButton of filterButtons) {
-                otherButton.classList.remove("active");
-            }
-            button.classList.add("active");
-            applyFilter(button.dataset.filter || "all");
-        });
-    }
-    document.getElementById("last-week-lb").style.top = (document.getElementById("all-time-lb").offsetHeight + 20) + "px";
 </script>
 {% endblock %}

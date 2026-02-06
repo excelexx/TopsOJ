@@ -156,7 +156,7 @@
     padding: 20px 22px;
     position: relative;
     overflow-y: hidden;
-    max-height: 600px;
+    max-height: 70vh;
 }
 
 .post-card-title {
@@ -1043,7 +1043,8 @@ input[type="range"]:active::-webkit-slider-thumb{
 .sticky {
     position: -webkit-sticky;
     position: sticky;
-    top: 1.5%;
+    top: 1rem;
+    align-self: flex-start;
 }
 
 /****************** MISC DISPLAY FIXES ***********************/
