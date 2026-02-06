@@ -316,6 +316,11 @@ def index():
         template_type = int(template[20])
         return render_template("homepage.html")
     else:
+        user_summary = db.execute(
+            "SELECT rating, total_points, streak FROM users WHERE id=:uid",
+            uid=session.get("user_id"),
+        )
+        next_contest = contests_happening_soon[0] if contests_happening_soon else None
         user_points_last_week = db.execute("""WITH RankedPoints AS (
                             SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
                                    RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
@@ -343,6 +348,8 @@ def index():
             recent_contests=recent_contests,
             is_ongoing_contest=is_ongoing_contest,
             contests_happening_soon=contests_happening_soon,
+            user_summary=user_summary[0] if user_summary else None,
+            next_contest=next_contest,
         )
 
 

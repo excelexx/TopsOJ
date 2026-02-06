@@ -4,6 +4,54 @@
 {% block active %}Home{% endblock %}
 
 {% block main %}
+<section class="card hero-stats">
+    <div class="hero-header">
+        <div>
+            <h1 class="hero-title">Welcome back{% if session.get("username") %}, {{ session.get("username") }}{% endif %}.</h1>
+            <p class="text-muted mb-0">Track your momentum and keep an eye on the next contest.</p>
+        </div>
+        <a class="btn btn-outline-primary" href="/contests">View contests</a>
+    </div>
+    <div class="stat-grid">
+        <div class="stat-tile">
+            <span class="stat-label">Rating</span>
+            <span class="stat-value username" data-rating="{{ user_summary['rating'] if user_summary else None }}">
+                <a>{% if user_summary and user_summary['rating'] %}{{ user_summary['rating'] }}{% else %}Unrated{% endif %}</a>
+            </span>
+            <span class="stat-sub">Contest performance score</span>
+        </div>
+        <div class="stat-tile">
+            <span class="stat-label">Points</span>
+            <span class="stat-value">{% if user_summary %}{{ user_summary['total_points'] }}{% else %}0{% endif %}</span>
+            <span class="stat-sub">Total points earned</span>
+        </div>
+        <div class="stat-tile">
+            <span class="stat-label">Streak</span>
+            <span class="stat-value">
+                {% if user_summary %}{{ user_summary['streak'] }}{% else %}0{% endif %}
+                <span class="stat-unit">{{ 'day' if user_summary and user_summary['streak'] == 1 else 'days' }}</span>
+            </span>
+            <span class="stat-sub">Daily solve momentum</span>
+        </div>
+        <div class="stat-tile">
+            <span class="stat-label">Next contest</span>
+            <span class="stat-value">
+                {% if next_contest %}
+                    {{ next_contest["name"] }}
+                {% else %}
+                    None scheduled
+                {% endif %}
+            </span>
+            <span class="stat-sub">
+                {% if next_contest %}
+                    Starts <span class="dt">{{ next_contest["start"] }}</span>
+                {% else %}
+                    Check back for updates
+                {% endif %}
+            </span>
+        </div>
+    </div>
+</section>
 <h1>Announcements</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
