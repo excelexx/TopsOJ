@@ -26,7 +26,7 @@
     }
 
     .team-subtitle {
-        color: rgba(23, 23, 23, 0.7);
+        color: rgba(23, 23, 23, 0.85);
         margin-bottom: 22px;
     }
 
@@ -201,7 +201,7 @@
         margin-top: 2px;
     }
 
-    p, h4, .badge, .flex-zone, .list-group-item, .flex-zone-title {
+    p, h4, .badge, .flex-zone, .flex-list-item, .flex-zone-title {
         font-family: 'Montserrat', sans-serif;
     }
 
@@ -210,7 +210,7 @@
         margin: 0;
     }
 
-    .badge {
+    .silver-badge {
         font-size: 0.9rem !important;
         font-weight: bold;
         padding: 8px 12px !important;
@@ -231,6 +231,22 @@
 
         .team-card {
             grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .member-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .member-meta {
+            width: 100%;
+        }
+
+        .flex-zone-header {
+            flex-direction: column;
+            align-items: flex-start;
         }
     }
 </style>
@@ -287,14 +303,14 @@
                                     <p class="member-roles">{{ member.roles }}</p>
                                 {% endif %}
                                 {% if member.linkedin_url %}
-                                    <a class="badge bg-primary rounded-pill growable" href="{{ member.linkedin_url }}" target="_blank" style="color: black !important;">LinkedIn Profile</a>
+                                    <a class="badge bg-primary rounded-pill growable" href="{{ member.linkedin_url }}" target="_blank" rel="noopener" style="color: black !important;">LinkedIn Profile</a>
                                 {% endif %}
                             </div>
                         </div>
                         <div class="flex-zone">
                             <div class="flex-zone-header">
                                 <div>
-                                    <h2 class="flex-zone-title">Highlights</h2>
+                                    <h6 class="flex-zone-title">Highlights</h6>
                                     <p class="flex-zone-subtitle">Awards & standout moments</p>
                                 </div>
                                 <span class="flex-zone-badge">Honors</span>
