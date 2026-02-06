@@ -1780,6 +1780,225 @@
           ]
         }
       ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "pre-algebra-foundations",
+        "name": "Pre-Algebra Foundations",
+        "summary_md": "Solidify core arithmetic and problem-solving skills before moving into algebra.",
+        "summary_html": "<p>Solidify core arithmetic and problem-solving skills before moving into algebra.</p>",
+        "description_md": "## Goal\nBuild confidence with integer operations, fractions, decimals, ratios, and percents while applying them to everyday word problems.\n\n## Prerequisites\n- Comfort with basic addition, subtraction, multiplication, and division.\n- Familiarity with place value and whole-number comparisons.\n\n## Modules\n1. Integers & order of operations\n2. Fractions & decimals\n3. Ratios, rates, & proportions\n4. Percents\n5. Basic word problems\n\n## Resources\n- AoPS Prealgebra\n- Khan Academy Pre-Algebra\n\n## Assessment checkpoints\n- Integer operations quiz\n- Fractions/decimals fluency check\n- Ratios and proportions word problem set\n- Percent applications exit ticket\n- Mixed review (cumulative)\n\n## Problems\n_TBD: curated practice sets aligned to each module._",
+        "description_html": "<h2>Goal</h2><p>Build confidence with integer operations, fractions, decimals, ratios, and percents while applying them to everyday word problems.</p><h2>Prerequisites</h2><ul><li>Comfort with basic addition, subtraction, multiplication, and division.</li><li>Familiarity with place value and whole-number comparisons.</li></ul><h2>Modules</h2><ol><li>Integers &amp; order of operations</li><li>Fractions &amp; decimals</li><li>Ratios, rates, &amp; proportions</li><li>Percents</li><li>Basic word problems</li></ol><h2>Resources</h2><ul><li>AoPS Prealgebra</li><li>Khan Academy Pre-Algebra</li></ul><h2>Assessment checkpoints</h2><ul><li>Integer operations quiz</li><li>Fractions/decimals fluency check</li><li>Ratios and proportions word problem set</li><li>Percent applications exit ticket</li><li>Mixed review (cumulative)</li></ul><h2>Problems</h2><p><em>TBD: curated practice sets aligned to each module.</em></p>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "integers-order-ops",
+          "title": "Integers & Order of Operations",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "integers-order-ops-lesson",
+              "title": "Integers & Order of Operations",
+              "order": 1,
+              "summary_md": "**Integers & order of operations** builds accuracy with signed numbers and structured calculation.",
+              "content_md": "# Integers & Order of Operations\n## Key Ideas\n- Add, subtract, multiply, and divide with integers.\n- Apply PEMDAS/BEDMAS consistently.\n- Check work using estimation and inverse operations.\n\n## Problems\n_TBD: integer operations and order-of-operations practice._",
+              "resources": [
+                {
+                  "title": "AoPS Prealgebra",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/prealgebra"
+                },
+                {
+                  "title": "Khan Academy Pre-Algebra",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/pre-algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "integers-order-ops-ps",
+                  "title": "Integers & Order of Operations Problem Set",
+                  "problems": [
+                    {
+                      "id": "integers-order-ops-p1",
+                      "title": "Practice placeholder",
+                      "prompt_md": "Solve a set of integer arithmetic and order-of-operations exercises.",
+                      "solution_md": "Provide worked solutions for each expression.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fractions-decimals",
+          "title": "Fractions & Decimals",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "fractions-decimals-lesson",
+              "title": "Fractions & Decimals",
+              "order": 1,
+              "summary_md": "**Fractions & decimals** emphasizes equivalence, operations, and conversions.",
+              "content_md": "# Fractions & Decimals\n## Key Ideas\n- Compare and simplify fractions.\n- Add, subtract, multiply, and divide fractions.\n- Convert between fractions, decimals, and mixed numbers.\n\n## Problems\n_TBD: fraction/decimal fluency practice._",
+              "resources": [
+                {
+                  "title": "AoPS Prealgebra",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/prealgebra"
+                },
+                {
+                  "title": "Khan Academy Pre-Algebra",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/pre-algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "fractions-decimals-ps",
+                  "title": "Fractions & Decimals Problem Set",
+                  "problems": [
+                    {
+                      "id": "fractions-decimals-p1",
+                      "title": "Practice placeholder",
+                      "prompt_md": "Solve fraction and decimal computation problems.",
+                      "solution_md": "Show steps and conversions clearly.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ratios-rates-proportions",
+          "title": "Ratios, Rates, & Proportions",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "ratios-rates-proportions-lesson",
+              "title": "Ratios, Rates, & Proportions",
+              "order": 1,
+              "summary_md": "**Ratios, rates, & proportions** builds reasoning with comparisons and scaling.",
+              "content_md": "# Ratios, Rates, & Proportions\n## Key Ideas\n- Write and simplify ratios.\n- Interpret unit rates in context.\n- Solve proportional relationships using tables and equations.\n\n## Problems\n_TBD: ratio and proportion word problems._",
+              "resources": [
+                {
+                  "title": "AoPS Prealgebra",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/prealgebra"
+                },
+                {
+                  "title": "Khan Academy Pre-Algebra",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/pre-algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "ratios-rates-proportions-ps",
+                  "title": "Ratios, Rates, & Proportions Problem Set",
+                  "problems": [
+                    {
+                      "id": "ratios-rates-proportions-p1",
+                      "title": "Practice placeholder",
+                      "prompt_md": "Solve ratio, rate, and proportion exercises.",
+                      "solution_md": "Explain the setup and the proportional reasoning.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "percents",
+          "title": "Percents",
+          "order": 4,
+          "lessons": [
+            {
+              "id": "percents-lesson",
+              "title": "Percents",
+              "order": 1,
+              "summary_md": "**Percents** focuses on percent models, conversions, and applications.",
+              "content_md": "# Percents\n## Key Ideas\n- Convert between fractions, decimals, and percents.\n- Use percent of a number and percent change.\n- Interpret percent in real-world contexts.\n\n## Problems\n_TBD: percent applications practice._",
+              "resources": [
+                {
+                  "title": "AoPS Prealgebra",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/prealgebra"
+                },
+                {
+                  "title": "Khan Academy Pre-Algebra",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/pre-algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "percents-ps",
+                  "title": "Percents Problem Set",
+                  "problems": [
+                    {
+                      "id": "percents-p1",
+                      "title": "Practice placeholder",
+                      "prompt_md": "Solve percent calculation and application problems.",
+                      "solution_md": "Show conversions and computation steps.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "basic-word-problems",
+          "title": "Basic Word Problems",
+          "order": 5,
+          "lessons": [
+            {
+              "id": "basic-word-problems-lesson",
+              "title": "Basic Word Problems",
+              "order": 1,
+              "summary_md": "**Basic word problems** emphasizes reading strategies and multi-step reasoning.",
+              "content_md": "# Basic Word Problems\n## Key Ideas\n- Translate words into math expressions.\n- Identify knowns, unknowns, and constraints.\n- Check reasonableness of answers.\n\n## Problems\n_TBD: mixed-topic word problem set._",
+              "resources": [
+                {
+                  "title": "AoPS Prealgebra",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/prealgebra"
+                },
+                {
+                  "title": "Khan Academy Pre-Algebra",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/pre-algebra"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "basic-word-problems-ps",
+                  "title": "Basic Word Problems Problem Set",
+                  "problems": [
+                    {
+                      "id": "basic-word-problems-p1",
+                      "title": "Practice placeholder",
+                      "prompt_md": "Solve a set of multi-step word problems.",
+                      "solution_md": "Outline the translation to math and compute the answer.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
