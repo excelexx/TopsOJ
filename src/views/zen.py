@@ -211,16 +211,40 @@ def fetch_problem(settings, state, user_id=None):
 
 @zen.route("/zen")
 def zen_home():
-    return render_template("zen/zen.html")
+    user_id = session.get("user_id")
+    onboarding_complete = False
+    if user_id:
+        onboarding_row = db.execute(
+            "SELECT zen_onboarding_complete FROM users WHERE id=?",
+            user_id,
+        )
+        if onboarding_row:
+            onboarding_complete = bool(onboarding_row[0]["zen_onboarding_complete"])
+    return render_template(
+        "zen/zen.html",
+        show_onboarding=not onboarding_complete,
+        onboarding_complete=onboarding_complete,
+    )
 
 
 @zen.route("/zen/settings")
 def zen_settings():
-    token = get_zen_token()
-    settings = DEFAULT_SETTINGS.copy()
-    if token:
-        settings = get_zen_state(token)["settings"]
-    return render_template("zen/settings.html", settings=settings)
+    return render_template("zen_settings.html")
+
+
+@zen.route("/api/zen/onboarding", methods=["POST"])
+def zen_onboarding():
+    user_id = session.get("user_id")
+    if not user_id:
+        return json_fail("Login required", 401)
+    payload = request.get_json(silent=True) or {}
+    completed = bool(payload.get("completed"))
+    db.execute(
+        "UPDATE users SET zen_onboarding_complete=? WHERE id=?",
+        int(completed),
+        user_id,
+    )
+    return json_success({"completed": completed})
 
 
 def resolve_problem_image(problem_id):
