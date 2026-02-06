@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}Login Required{% endblock %}
+
+{% block main %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <h1 class="h3 fw-bold mb-3">Login Required</h1>
+                    <p class="text-muted mb-4">{{ message }}</p>
+                    <a class="btn btn-primary" href="/login">Log In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -9,8 +9,7 @@ from flask import Blueprint, render_template, request, session
 from application import csrf
 from app.zen.selector import select_next_problem
 from db import db
-from helpers import json_fail, json_success, read_file, verify_flag
-import zen as zen_module
+from helpers import json_fail, json_success, read_file, verify_flag, zen_login_required
 
 zen = Blueprint("zen", __name__)
 
@@ -304,6 +303,7 @@ def _build_selector_state(session_state, settings, pool, seen_ids):
 
 
 @zen.route("/zen")
+@zen_login_required
 def zen_home():
     user_id = session.get("user_id")
     onboarding_complete = False
@@ -322,6 +322,7 @@ def zen_home():
 
 
 @zen.route("/zen/settings")
+@zen_login_required
 def zen_settings():
     return render_template("zen_settings.html")
 
@@ -355,6 +356,7 @@ def resolve_problem_image(problem_id):
 
 
 @zen.route("/api/zen/next", methods=["GET", "POST"])
+@zen_login_required
 def zen_next():
     token = get_zen_token()
     if not token:
@@ -434,6 +436,7 @@ def zen_next():
 
 @zen.route("/api/zen/submit", methods=["POST"])
 @csrf.exempt
+@zen_login_required
 def zen_submit():
     token = get_zen_token()
     if not token:

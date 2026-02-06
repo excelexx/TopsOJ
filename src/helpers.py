@@ -11,7 +11,7 @@ from typing import Optional
 from datetime import datetime, timedelta, timezone, date
 from functools import wraps
 
-from flask import redirect, request, session, flash, make_response
+from flask import redirect, request, session, flash, make_response, render_template
 from flask_mail import Message
 from werkzeug.security import check_password_hash
 
@@ -276,6 +276,21 @@ def api_login_required(f):
             return f(*args, **kwargs)
         else:
             return json_fail("Unauthorized", 401)
+    return decorated_function
+
+
+def zen_login_required(f):
+    """
+    Decorate zen routes to require login.
+    """
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if api_logged_in():
+            return f(*args, **kwargs)
+        if request.path.startswith("/api/"):
+            return json_fail("Unauthorized", 401)
+        message = "Create a free account to unlock infinite practice."
+        return render_template("zen/login_required.html", message=message), 401
     return decorated_function
 
 
