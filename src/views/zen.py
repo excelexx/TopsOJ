@@ -1,9 +1,8 @@
 import json
-
-from flask import Blueprint, render_template, request, session
-import json
 import os
 import threading
+
+from flask import Blueprint, render_template, request, session
 
 from application import csrf
 from db import db
@@ -105,6 +104,80 @@ def resolve_difficulty(point_value):
     return "Unknown"
 
 
+def resolve_difficulty_label(point_value):
+    if point_value is None:
+        return "unknown"
+    for label, bounds in DIFFICULTY_POINT_RANGES.items():
+        min_point, max_point = bounds
+        if min_point is not None and point_value < min_point:
+            continue
+        if max_point is not None and point_value > max_point:
+            continue
+        return label
+    return "unknown"
+
+
+def _coerce_int(value):
+    if value is None or value == "":
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _normalize_list(value):
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    if isinstance(value, str):
+        loaded = _safe_load_json(value)
+        if isinstance(loaded, list):
+            return loaded
+        return [item.strip() for item in value.split(",") if item.strip()]
+    return []
+
+
+def get_zen_payload():
+    payload = request.get_json(silent=True)
+    if payload is None:
+        payload = request.form.to_dict()
+    return payload or {}
+
+
+def update_settings(state_settings, payload, session_state):
+    incoming = {}
+    if isinstance(payload, dict):
+        payload_settings = payload.get("settings")
+        if isinstance(payload_settings, str):
+            payload_settings = _safe_load_json(payload_settings) or payload_settings
+        if isinstance(payload_settings, dict):
+            incoming.update(payload_settings)
+        for key in DEFAULT_SETTINGS:
+            if key in payload:
+                incoming[key] = payload[key]
+    if not incoming and isinstance(session_state, dict):
+        session_settings = session_state.get("settings")
+        if isinstance(session_settings, dict):
+            incoming.update(session_settings)
+    if "category" in incoming:
+        state_settings["category"] = incoming.get("category")
+    if "exclude_categories" in incoming:
+        state_settings["exclude_categories"] = _normalize_list(incoming.get("exclude_categories"))
+    if "min_point" in incoming:
+        state_settings["min_point"] = _coerce_int(incoming.get("min_point"))
+    if "max_point" in incoming:
+        state_settings["max_point"] = _coerce_int(incoming.get("max_point"))
+    if "difficulty" in incoming:
+        difficulty = incoming.get("difficulty")
+        state_settings["difficulty"] = str(difficulty).lower() if difficulty else None
+    if "include_tags" in incoming:
+        state_settings["include_tags"] = _normalize_list(incoming.get("include_tags"))
+    if "exclude_tags" in incoming:
+        state_settings["exclude_tags"] = _normalize_list(incoming.get("exclude_tags"))
+
+
 def get_zen_state(token):
     with ZEN_STATE_LOCK:
         state = ZEN_STATE.get(token)
@@ -124,16 +197,17 @@ def trim_seen(state):
 
 
 def build_problem_query(settings, seen, user_id=None):
-    sql = "SELECT id, name, point_value, category FROM problems WHERE draft = 0 AND private = 0"
+    sql = ("SELECT p.id, p.name, p.point_value, p.category FROM problems p "
+           "WHERE p.draft = 0 AND p.private = 0")
     params = {}
     if settings.get("category"):
         sql += " AND p.category = :category"
         params["category"] = settings["category"]
     if settings.get("min_point") is not None:
-        sql += " AND point_value >= :min_point"
+        sql += " AND p.point_value >= :min_point"
         params["min_point"] = settings["min_point"]
     if settings.get("max_point") is not None:
-        sql += " AND point_value <= :max_point"
+        sql += " AND p.point_value <= :max_point"
         params["max_point"] = settings["max_point"]
     difficulty = settings.get("difficulty")
     if difficulty and difficulty != "all":
@@ -141,10 +215,10 @@ def build_problem_query(settings, seen, user_id=None):
         if bounds:
             min_point, max_point = bounds
             if min_point is not None:
-                sql += " AND point_value >= :difficulty_min"
+                sql += " AND p.point_value >= :difficulty_min"
                 params["difficulty_min"] = min_point
             if max_point is not None:
-                sql += " AND point_value <= :difficulty_max"
+                sql += " AND p.point_value <= :difficulty_max"
                 params["difficulty_max"] = max_point
     exclude_categories = settings.get("exclude_categories") or []
     if exclude_categories:
@@ -153,7 +227,7 @@ def build_problem_query(settings, seen, user_id=None):
             key = f"exclude_category_{idx}"
             placeholders.append(f":{key}")
             params[key] = category
-        sql += f" AND category NOT IN ({', '.join(placeholders)})"
+        sql += f" AND p.category NOT IN ({', '.join(placeholders)})"
     include_tags = settings.get("include_tags") or []
     if include_tags:
         placeholders = []
@@ -162,7 +236,7 @@ def build_problem_query(settings, seen, user_id=None):
             placeholders.append(f":{key}")
             params[key] = tag
         sql += (
-            " AND id IN (SELECT pt.problem_id FROM problem_tags pt "
+            " AND p.id IN (SELECT pt.problem_id FROM problem_tags pt "
             "JOIN tags t ON t.id = pt.tag_id "
             f"WHERE t.name IN ({', '.join(placeholders)}) "
             "GROUP BY pt.problem_id "
@@ -177,13 +251,13 @@ def build_problem_query(settings, seen, user_id=None):
             placeholders.append(f":{key}")
             params[key] = tag
         sql += (
-            " AND id NOT IN (SELECT pt.problem_id FROM problem_tags pt "
+            " AND p.id NOT IN (SELECT pt.problem_id FROM problem_tags pt "
             "JOIN tags t ON t.id = pt.tag_id "
             f"WHERE t.name IN ({', '.join(placeholders)}))"
         )
     if settings.get("hide_solved") and user_id:
         sql += (
-            " AND id NOT IN (SELECT problem_id FROM submissions "
+            " AND p.id NOT IN (SELECT problem_id FROM submissions "
             "WHERE user_id = :solved_user AND correct = 1)"
         )
         params["solved_user"] = user_id
@@ -260,17 +334,20 @@ def zen_next():
         description_html = read_file(description_html_path)
     if os.path.exists(description_md_path):
         description = read_file(description_md_path)
-    difficulty = resolve_difficulty_label(problem["point_value"])
     image_url = resolve_problem_image(problem_id)
-    return json_success({
+    payload = {
         "problem_id": problem_id,
         "name": problem["name"],
         "point_value": problem["point_value"],
         "category": problem["category"],
         "difficulty": resolve_difficulty(problem["point_value"]),
         "description": description,
+        "description_html": description_html,
         "settings": settings,
-    })
+    }
+    if image_url:
+        payload["image_url"] = image_url
+    return json_success(payload)
 
 
 @zen.route("/api/zen/submit", methods=["POST"])
