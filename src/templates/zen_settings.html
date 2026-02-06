@@ -1,0 +1,111 @@
+{% extends "layout.html" %}
+
+{% block title %}Zen Settings{% endblock %}
+{% block active %}Zen Settings{% endblock %}
+
+{% block main %}
+<h1 class="mb-4">Zen Settings</h1>
+
+<section class="mb-4">
+    <h2 class="h5 mb-3">Core Behavior</h2>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="zenFocusMode" checked>
+                <label class="form-check-label" for="zenFocusMode">Focus mode (hide distractions)</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="zenMuteNotifications">
+                <label class="form-check-label" for="zenMuteNotifications">Mute notifications</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="zenCompactLayout" checked>
+                <label class="form-check-label" for="zenCompactLayout">Compact layout</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="zenReduceMotion">
+                <label class="form-check-label" for="zenReduceMotion">Reduce motion</label>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4">
+    <h2 class="h5 mb-3">Eligibility</h2>
+    <div class="row g-3 align-items-center">
+        <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="zenEligibleOnly" checked>
+                <label class="form-check-label" for="zenEligibleOnly">Eligible problems only</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="zenHideSolved">
+                <label class="form-check-label" for="zenHideSolved">Hide solved problems</label>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="Difficulty range">
+                <input type="radio" class="btn-check" name="zenDifficulty" id="difficultyAll" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary" for="difficultyAll">All</label>
+                <input type="radio" class="btn-check" name="zenDifficulty" id="difficultyEasy" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="difficultyEasy">Easy</label>
+                <input type="radio" class="btn-check" name="zenDifficulty" id="difficultyMedium" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="difficultyMedium">Medium</label>
+                <input type="radio" class="btn-check" name="zenDifficulty" id="difficultyHard" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="difficultyHard">Hard</label>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4">
+    <h2 class="h5 mb-3">Tags</h2>
+    <div class="d-flex flex-wrap gap-2">
+        <input type="checkbox" class="btn-check" id="tagGreedy" autocomplete="off" checked>
+        <label class="btn btn-sm btn-outline-primary" for="tagGreedy">Greedy</label>
+
+        <input type="checkbox" class="btn-check" id="tagDp" autocomplete="off" checked>
+        <label class="btn btn-sm btn-outline-primary" for="tagDp">DP</label>
+
+        <input type="checkbox" class="btn-check" id="tagGraph" autocomplete="off">
+        <label class="btn btn-sm btn-outline-primary" for="tagGraph">Graph</label>
+
+        <input type="checkbox" class="btn-check" id="tagMath" autocomplete="off">
+        <label class="btn btn-sm btn-outline-primary" for="tagMath">Math</label>
+
+        <input type="checkbox" class="btn-check" id="tagStrings" autocomplete="off">
+        <label class="btn btn-sm btn-outline-primary" for="tagStrings">Strings</label>
+
+        <input type="checkbox" class="btn-check" id="tagDataStructures" autocomplete="off">
+        <label class="btn btn-sm btn-outline-primary" for="tagDataStructures">Data Structures</label>
+    </div>
+    <small class="text-muted d-block mt-2">Tap tags to include/exclude them in Zen mode.</small>
+</section>
+
+<section class="mb-4">
+    <h2 class="h5 mb-3">Presets</h2>
+    <div class="row g-3 align-items-center">
+        <div class="col-md-6">
+            <label class="form-label" for="zenPresetSelect">Global preset</label>
+            <select class="form-select form-select-sm" id="zenPresetSelect">
+                <option selected>Focus Sprint</option>
+                <option>Evening Warmup</option>
+                <option>Contest Prep</option>
+            </select>
+        </div>
+        <div class="col-md-6 d-flex flex-wrap gap-2">
+            <button class="btn btn-sm btn-primary" type="button">Apply preset</button>
+            <button class="btn btn-sm btn-outline-primary" type="button">Save as global preset</button>
+        </div>
+    </div>
+    <small class="text-muted d-block mt-2">Presets apply globally across devices.</small>
+</section>
+{% endblock %}
