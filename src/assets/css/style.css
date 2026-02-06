@@ -155,7 +155,7 @@
     margin: 16px 0 16px 0;
     position: relative;
     overflow-y: hidden;
-    max-height: 600px;
+    max-height: 70vh;
 }
 
 .see-more-wrapper {
@@ -1009,7 +1009,8 @@ input[type="range"]:active::-webkit-slider-thumb{
 .sticky {
     position: -webkit-sticky;
     position: sticky;
-    top: 1.5%;
+    top: 1rem;
+    align-self: flex-start;
 }
 
 /****************** MISC DISPLAY FIXES ***********************/
