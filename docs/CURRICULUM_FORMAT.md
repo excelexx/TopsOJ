@@ -64,7 +64,33 @@ one course package or a bundle under `courses`.
         }
       ]
     }
-  ]
+  ],
+  "assessments": {
+    "weekly_mixed_review_sets": [
+      {
+        "id": "week-1-review",
+        "title": "Week 1 Mixed Review",
+        "covers_module_ids": ["foundations"],
+        "problem_set_ids": ["prime-factors-practice"]
+      }
+    ],
+    "monthly_cumulative_quizzes": [
+      {
+        "id": "month-1-quiz",
+        "title": "Month 1 Cumulative Quiz",
+        "covers_module_ids": ["foundations"],
+        "problem_set_ids": ["prime-factors-practice"]
+      }
+    ],
+    "post_module_skill_checks": [
+      {
+        "id": "foundations-skill-check",
+        "title": "Foundations Skill Check",
+        "module_id": "foundations",
+        "problem_set_ids": ["prime-factors-practice"]
+      }
+    ]
+  }
 }
 ```
 
@@ -85,3 +111,5 @@ one course package or a bundle under `courses`.
 - HTML fields (`*_html`) are stored alongside Markdown so the UI can render
   course summaries immediately.
 - Each lesson must include at least one resource and one problem set.
+- The optional `assessments` block can define global review or checkpoint sets
+  that reference existing `problem_sets` by ID.
