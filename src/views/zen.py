@@ -7,7 +7,7 @@ import threading
 
 from application import csrf
 from db import db
-from helpers import json_fail, json_success, read_file, verify_flag
+from helpers import json_fail, json_success, read_file, verify_flag, zen_login_required
 
 zen = Blueprint("zen", __name__)
 
@@ -210,11 +210,13 @@ def fetch_problem(settings, state, user_id=None):
 
 
 @zen.route("/zen")
+@zen_login_required
 def zen_home():
     return render_template("zen/zen.html")
 
 
 @zen.route("/zen/settings")
+@zen_login_required
 def zen_settings():
     token = get_zen_token()
     settings = DEFAULT_SETTINGS.copy()
@@ -237,6 +239,7 @@ def resolve_problem_image(problem_id):
 
 
 @zen.route("/api/zen/next", methods=["GET", "POST"])
+@zen_login_required
 def zen_next():
     token = get_zen_token()
     if not token:
@@ -275,6 +278,7 @@ def zen_next():
 
 @zen.route("/api/zen/submit", methods=["POST"])
 @csrf.exempt
+@zen_login_required
 def zen_submit():
     token = get_zen_token()
     if not token:
