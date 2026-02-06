@@ -1,7 +1,7 @@
 """Utility script for one-off maintenance tasks.
 
-This migration seeds the team tables with the content currently defined
-in the team HTML template.
+This migration ensures the team tables exist and seeds them with the
+content currently defined in the team HTML template.
 
 Run this script from the project root once to apply the fixes::
 
@@ -21,9 +21,9 @@ from typing import Dict, List, Optional, Sequence, Tuple
 TEAM_SECTIONS = (
     {"slug": "executive-directors", "name": "Executive Directors"},
     {"slug": "directors", "name": "Directors"},
-    {"slug": "devs", "name": "Developers"},
-    {"slug": "psetters", "name": "Problem Setters"},
-    {"slug": "ptesters", "name": "Problem Testers"},
+    {"slug": "developers", "name": "Developers"},
+    {"slug": "problem-setters", "name": "Problem Setters"},
+    {"slug": "problem-testers", "name": "Problem Testers"},
     {"slug": "marketers", "name": "Marketers+"},
 )
 
@@ -130,7 +130,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "devs",
+        "section": "developers",
         "name": "Jonathan Wu",
         "school": "Harvard University (USA)",
         "tops_username": "jdabtieu",
@@ -142,7 +142,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "devs",
+        "section": "developers",
         "name": "NY0",
         "tops_username": "NY0",
         "discord_username": "n.y0",
@@ -153,7 +153,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "devs",
+        "section": "developers",
         "name": "Jikai Jerry Chen",
         "school": "Lauremont School",
         "tops_username": "Jerrychenjikai",
@@ -174,7 +174,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Ming Yang",
         "birth_year": 2007,
         "tops_username": "awesomeming327",
@@ -195,7 +195,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Victor Wen",
         "school": "St. Roberts CHS (Canada)",
         "tops_username": "pro37_497",
@@ -209,7 +209,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Lucas Hao Sun",
         "birth_year": 2010,
         "school": "St. Roberts CHS (Canada)",
@@ -226,7 +226,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Jacob Lu",
         "birth_year": 2007,
         "school": "Earl Haig S.S. (Canada)",
@@ -245,7 +245,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Jessica Pu",
         "birth_year": 2009,
         "school": "St. Roberts CHS (Canada)",
@@ -259,7 +259,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Tom Sharma",
         "birth_year": 2008,
         "country": "Canada",
@@ -277,7 +277,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Math645",
         "birth_year": 2011,
         "school": "Evergreen Middle School (Redmond, Washington)",
@@ -293,7 +293,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Mohan Dixit",
         "birth_year": 2008,
         "school": "Bur Oak S.S. (Canada)",
@@ -309,7 +309,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Kevin Yang",
         "birth_year": 2008,
         "school": "St. Roberts CHS (Canada)",
@@ -326,7 +326,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Nathan Yang",
         "birth_year": 2008,
         "school": "St. Roberts CHS (Canada)",
@@ -348,7 +348,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Owen Qu",
         "birth_year": 2008,
         "school": "West Point Grey Academy (Vancouver, Canada)",
@@ -365,7 +365,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "psetters",
+        "section": "problem-setters",
         "name": "Leo Wu",
         "birth_year": 2009,
         "school": "Bayview Secondary School (Canada)",
@@ -388,7 +388,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "ptesters",
+        "section": "problem-testers",
         "name": "Bailey Min",
         "birth_year": 2008,
         "school": "Marc Garneau C.I. (Canada)",
@@ -409,7 +409,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "ptesters",
+        "section": "problem-testers",
         "name": "Eric Ning",
         "birth_year": 2008,
         "school": "William Lyon Mackenzie C.I. (Canada)",
@@ -425,7 +425,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "ptesters",
+        "section": "problem-testers",
         "name": "Daniel Chen",
         "birth_year": 2006,
         "school": "University of Waterloo (Canada)",
@@ -440,7 +440,7 @@ TEAM_MEMBERS = (
         ],
     },
     {
-        "section": "ptesters",
+        "section": "problem-testers",
         "name": "Kaden Wu",
         "birth_year": 2010,
         "tops_username": "MoonCaller27",
@@ -589,7 +589,10 @@ def upsert_by_slug(
     elif "display_name" in columns:
         identity_columns = ["display_name"]
         identity_values = [row.get("display_name") or row.get("name")]
-        if "section" in columns and row.get("section") is not None:
+        if "section_id" in columns and row.get("section_id") is not None:
+            identity_columns.append("section_id")
+            identity_values.append(row.get("section_id"))
+        elif "section" in columns and row.get("section") is not None:
             identity_columns.append("section")
             identity_values.append(row.get("section"))
     elif "name" in columns:
@@ -626,33 +629,118 @@ def upsert_by_slug(
     return True
 
 
+def ensure_table_columns(
+    conn: sqlite3.Connection,
+    table: str,
+    columns: Dict[str, str],
+) -> bool:
+    existing = set(table_columns(conn, table))
+    did_work = False
+    for column, definition in columns.items():
+        if column in existing:
+            continue
+        conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+        did_work = True
+    return did_work
+
+
 def ensure_team_member_tables(conn: sqlite3.Connection) -> bool:
     did_work = False
+    if not table_exists(conn, "team_sections"):
+        conn.execute(
+            ("CREATE TABLE team_sections ("
+             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+             "name varchar(128) NOT NULL, "
+             "slug varchar(128) NOT NULL, "
+             "sort_order integer NOT NULL DEFAULT(0))")
+        )
+        did_work = True
+    else:
+        did_work |= ensure_table_columns(
+            conn,
+            "team_sections",
+            {
+                "name": "varchar(128) NOT NULL DEFAULT ''",
+                "slug": "varchar(128) NOT NULL DEFAULT ''",
+                "sort_order": "integer NOT NULL DEFAULT 0",
+            },
+        )
+
     if not table_exists(conn, "team_members"):
         conn.execute(
             ("CREATE TABLE team_members ("
              "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+             "section_id integer NOT NULL, "
+             "user_id integer, "
              "display_name varchar(128) NOT NULL, "
              "birth_year integer, "
-             "school varchar(256), "
-             "country varchar(128), "
-             "topsoj_username varchar(64), "
-             "discord_handle varchar(64), "
+             "tops_username varchar(64), "
+             "discord_username varchar(64), "
              "linkedin_url text, "
-             "section varchar(64) NOT NULL, "
-             "display_order integer NOT NULL DEFAULT(0), "
-             "owner_user_id integer, "
-             "additional_info text, "
-             "FOREIGN KEY (owner_user_id) REFERENCES users(id))")
+             "bio text, "
+             "roles text, "
+             "sort_order integer NOT NULL DEFAULT(0), "
+             "FOREIGN KEY (section_id) REFERENCES team_sections(id), "
+             "FOREIGN KEY (user_id) REFERENCES users(id))")
+        )
+        did_work = True
+    else:
+        did_work |= ensure_table_columns(
+            conn,
+            "team_members",
+            {
+                "section_id": "integer NOT NULL DEFAULT 0",
+                "user_id": "integer",
+                "display_name": "varchar(128) NOT NULL DEFAULT ''",
+                "birth_year": "integer",
+                "tops_username": "varchar(64)",
+                "discord_username": "varchar(64)",
+                "linkedin_url": "text",
+                "bio": "text",
+                "roles": "text",
+                "sort_order": "integer NOT NULL DEFAULT 0",
+            },
+        )
+
+    if not table_exists(conn, "team_flex_items"):
+        conn.execute(
+            ("CREATE TABLE team_flex_items ("
+             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+             "member_id integer NOT NULL, "
+             "content text NOT NULL, "
+             "sort_order integer NOT NULL DEFAULT(0), "
+             "FOREIGN KEY (member_id) REFERENCES team_members(id))")
+        )
+        did_work = True
+    else:
+        did_work |= ensure_table_columns(
+            conn,
+            "team_flex_items",
+            {
+                "member_id": "integer NOT NULL DEFAULT 0",
+                "content": "text NOT NULL DEFAULT ''",
+                "sort_order": "integer NOT NULL DEFAULT 0",
+            },
+        )
+
+    if not table_exists(conn, "team_member_details"):
+        conn.execute(
+            ("CREATE TABLE team_member_details ("
+             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+             "member_id integer NOT NULL, "
+             "label varchar(128) NOT NULL, "
+             "value text NOT NULL, "
+             "position integer NOT NULL DEFAULT(0), "
+             "FOREIGN KEY (member_id) REFERENCES team_members(id))")
         )
         did_work = True
 
-    if not table_exists(conn, "team_member_roles"):
+    if not table_exists(conn, "team_member_additional_info"):
         conn.execute(
-            ("CREATE TABLE team_member_roles ("
+            ("CREATE TABLE team_member_additional_info ("
              "id INTEGER PRIMARY KEY AUTOINCREMENT, "
              "member_id integer NOT NULL, "
-             "role_name varchar(128) NOT NULL, "
+             "content text NOT NULL, "
              "position integer NOT NULL DEFAULT(0), "
              "FOREIGN KEY (member_id) REFERENCES team_members(id))")
         )
@@ -663,20 +751,7 @@ def ensure_team_member_tables(conn: sqlite3.Connection) -> bool:
             ("CREATE TABLE team_member_flex_items ("
              "id INTEGER PRIMARY KEY AUTOINCREMENT, "
              "member_id integer NOT NULL, "
-             "item_text text NOT NULL, "
-             "item_url text, "
-             "position integer NOT NULL DEFAULT(0), "
-             "FOREIGN KEY (member_id) REFERENCES team_members(id))")
-        )
-        did_work = True
-
-    if not table_exists(conn, "team_member_links"):
-        conn.execute(
-            ("CREATE TABLE team_member_links ("
-             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-             "member_id integer NOT NULL, "
-             "link_label varchar(128) NOT NULL, "
-             "url text NOT NULL, "
+             "content text NOT NULL, "
              "position integer NOT NULL DEFAULT(0), "
              "FOREIGN KEY (member_id) REFERENCES team_members(id))")
         )
@@ -684,19 +759,23 @@ def ensure_team_member_tables(conn: sqlite3.Connection) -> bool:
 
     conn.execute(
         "CREATE INDEX IF NOT EXISTS idx_team_members_section_order "
-        "ON team_members(section, display_order)"
+        "ON team_members(section_id, sort_order)"
     )
     conn.execute(
-        "CREATE INDEX IF NOT EXISTS idx_team_member_roles_member "
-        "ON team_member_roles(member_id)"
+        "CREATE INDEX IF NOT EXISTS idx_team_flex_items_member "
+        "ON team_flex_items(member_id)"
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_team_member_details_member "
+        "ON team_member_details(member_id)"
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_team_member_additional_member "
+        "ON team_member_additional_info(member_id)"
     )
     conn.execute(
         "CREATE INDEX IF NOT EXISTS idx_team_member_flex_items_member "
         "ON team_member_flex_items(member_id)"
-    )
-    conn.execute(
-        "CREATE INDEX IF NOT EXISTS idx_team_member_links_member "
-        "ON team_member_links(member_id)"
     )
     return did_work
 
@@ -789,6 +868,9 @@ def resolve_member_id(
     if "slug" in columns:
         query = "SELECT id FROM team_members WHERE slug = ?"
         params = (slug,)
+    elif "display_name" in columns and "section_id" in columns:
+        query = "SELECT id FROM team_members WHERE display_name = ? AND section_id = ?"
+        params = (name, section)
     elif "display_name" in columns and "section" in columns:
         query = "SELECT id FROM team_members WHERE display_name = ? AND section = ?"
         params = (name, section)
@@ -810,8 +892,7 @@ def resolve_member_id(
 def seed_team_tables(conn: sqlite3.Connection) -> Tuple[int, int, int, int]:
     if not (
         table_exists(conn, "team_members")
-        and table_exists(conn, "team_member_roles")
-        and table_exists(conn, "team_member_flex_items")
+        and table_exists(conn, "team_flex_items")
     ):
         return 0, 0, 0, 0
 
@@ -837,14 +918,14 @@ def seed_team_tables(conn: sqlite3.Connection) -> Tuple[int, int, int, int]:
     section_id_lookup = resolve_section_ids(conn)
     members_columns = set(table_columns(conn, "team_members"))
     member_id_column = "id" in members_columns
-    roles_columns = set(table_columns(conn, "team_member_roles"))
-    flex_columns = set(table_columns(conn, "team_member_flex_items"))
-    roles_require_id = "member_id" in roles_columns and "member_slug" not in roles_columns
+    flex_columns = set(table_columns(conn, "team_flex_items"))
     flex_require_id = "member_id" in flex_columns and "member_slug" not in flex_columns
 
     for index, member in enumerate(TEAM_MEMBERS):
         slug = slugify(f"{member['section']}-{member['name']}")
         member_name = member["name"]
+        roles_text = ", ".join(member["roles"]) if member.get("roles") else None
+        section_identifier = section_id_lookup.get(member["section"]) or member["section"]
         row = {
             "slug": slug,
             "name": member_name,
@@ -863,12 +944,15 @@ def seed_team_tables(conn: sqlite3.Connection) -> Tuple[int, int, int, int]:
             "linkedin_url": member.get("linkedin_url"),
             "additional_info": member.get("additional_info"),
             "bio": member.get("additional_info"),
+            "roles": roles_text,
             "sort_order": index,
             "display_order": index,
             "position": index,
         }
         if upsert_by_slug(conn, "team_members", slug, row):
             members_seeded += 1
+            if roles_text:
+                roles_seeded += 1
 
         member_id = None
         if member_id_column:
@@ -877,29 +961,13 @@ def seed_team_tables(conn: sqlite3.Connection) -> Tuple[int, int, int, int]:
                 members_columns,
                 slug,
                 member_name,
-                member["section"],
+                section_identifier,
             )
 
         member_identifier: object = slug
         if member_id is not None:
             member_identifier = member_id
-        can_seed_roles = not roles_require_id or member_id is not None
         can_seed_flex = not flex_require_id or member_id is not None
-
-        if can_seed_roles:
-            for role_index, role in enumerate(member["roles"]):
-                role_row = {
-                    "member_slug": slug,
-                    "member_id": member_id,
-                    "role": role,
-                    "name": role,
-                    "role_name": role,
-                    "sort_order": role_index,
-                    "display_order": role_index,
-                    "position": role_index,
-                }
-                if upsert_by_member(conn, "team_member_roles", member_identifier, role_row):
-                    roles_seeded += 1
 
         if can_seed_flex:
             for flex_index, item in enumerate(member["flex_items"]):
@@ -915,7 +983,7 @@ def seed_team_tables(conn: sqlite3.Connection) -> Tuple[int, int, int, int]:
                 }
                 if upsert_by_member(
                     conn,
-                    "team_member_flex_items",
+                    "team_flex_items",
                     member_identifier,
                     flex_row,
                 ):
