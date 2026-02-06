@@ -210,15 +210,26 @@ if not app.config['TESTING']:
         else:
             logging.debug("Settings validation: Email credentials valid.")
         if app.config['USE_CAPTCHA']:
-            captcha = requests.post('https://hcaptcha.com/siteverify', data={
-                'secret': app.config['HCAPTCHA_SECRET'],
-                'response': "placeholder",
-                'sitekey': app.config['HCAPTCHA_SITE']
-            })
-            if len(captcha.json()["error-codes"]) == 1:  # only error is invalid input
-                logging.debug("Settings validation: hCaptcha credentials valid.")
+            try:
+                captcha = requests.post(
+                    'https://hcaptcha.com/siteverify',
+                    data={
+                        'secret': app.config['HCAPTCHA_SECRET'],
+                        'response': "placeholder",
+                        'sitekey': app.config['HCAPTCHA_SITE']
+                    },
+                    timeout=app.config.get("EXTERNAL_REQUEST_TIMEOUT", 8),
+                )
+                captcha.raise_for_status()
+                captcha_payload = captcha.json()
+            except (requests.RequestException, ValueError) as error:
+                logging.warning("Settings validation: hCaptcha request failed.")
+                logging.warning(str(error))
             else:
-                logging.warning("Settings validation: hCaptcha credentials invalid.")
+                if len(captcha_payload.get("error-codes", [])) == 1:  # only error is invalid input
+                    logging.debug("Settings validation: hCaptcha credentials valid.")
+                else:
+                    logging.warning("Settings validation: hCaptcha credentials invalid.")
         if app.config['USE_HOMEPAGE']:
             if os.path.isfile(app.config['HOMEPAGE_FILE']):
                 logging.debug("Settings validation: Homepage file exists.")

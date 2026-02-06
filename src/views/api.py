@@ -92,6 +92,38 @@ def _zen_response(selection, contest_id=None, anti_repeat=False):
     return json_success(payload)
 
 
+def _instancer_post(path, body):
+    headers = {
+        "Authorization": "Bearer " + app.config["INSTANCER_TOKEN"],
+    }
+    try:
+        response = requests.post(
+            app.config["INSTANCER_HOST"] + path,
+            headers=headers,
+            json=body,
+            timeout=app.config.get("EXTERNAL_REQUEST_TIMEOUT", 8),
+        )
+    except requests.RequestException as exc:
+        logger.warning("Instancer request failed: %s", exc)
+        return json_fail("Failed to get a valid response from the instance server", 502)
+    if not response.ok:
+        logger.warning(
+            "Instancer responded with status %s: %s",
+            response.status_code,
+            response.text,
+        )
+        return json_fail(
+            "Failed to get a valid response from the instance server",
+            response.status_code,
+        )
+    try:
+        payload = response.json()
+    except ValueError as exc:
+        logger.warning("Instancer response parsing failed: %s", exc)
+        return json_fail("Failed to get a valid response from the instance server", 502)
+    return json_success(payload)
+
+
 @api.route("/zen")
 @api_login_required
 def zen_session():
@@ -1028,16 +1060,7 @@ def query_instancer():
         "player": session["user_id"],
     }
 
-    headers = {
-        "Authorization": "Bearer " + app.config["INSTANCER_TOKEN"],
-    }
-
-    try:
-        response = requests.post(app.config["INSTANCER_HOST"] + "/api/v1/query",
-                                 headers=headers, json=body)
-        return json_success(response.json())
-    except Exception:
-        return json_fail("Failed to get a valid response from the instance server", 500)
+    return _instancer_post("/api/v1/query", body)
 
 @api.route("/instancer/create")
 @api_login_required
@@ -1073,16 +1096,7 @@ def create_instancer():
         "flag": data[0]["flag"],
     }
 
-    headers = {
-        "Authorization": "Bearer " + app.config["INSTANCER_TOKEN"],
-    }
-
-    try:
-        response = requests.post(app.config["INSTANCER_HOST"] + "/api/v1/create",
-                                 headers=headers, json=body)
-        return json_success(response.json())
-    except Exception:
-        return json_fail("Failed to get a valid response from the instance server", 500)
+    return _instancer_post("/api/v1/create", body)
 
 @api.route("/instancer/destroy")
 @api_login_required
@@ -1117,13 +1131,4 @@ def destroy_instancer():
         "player": session["user_id"],
     }
 
-    headers = {
-        "Authorization": "Bearer " + app.config["INSTANCER_TOKEN"],
-    }
-
-    try:
-        response = requests.post(app.config["INSTANCER_HOST"] + "/api/v1/destroy",
-                                 headers=headers, json=body)
-        return json_success(response.json())
-    except Exception:
-        return json_fail("Failed to get a valid response from the instance server", 500)
+    return _instancer_post("/api/v1/destroy", body)

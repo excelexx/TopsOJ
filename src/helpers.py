@@ -11,7 +11,7 @@ from typing import Optional
 from datetime import datetime, timedelta, timezone, date
 from functools import wraps
 
-from flask import redirect, request, session, flash, make_response, render_template
+from flask import redirect, request, session, flash, make_response, render_template, current_app
 from flask_mail import Message
 from werkzeug.security import check_password_hash
 
@@ -467,12 +467,24 @@ def check_captcha(secret, response, sitekey):
     if not response:  # No captcha, possibly if the request is made by a naive script
         flash('CAPTCHA invalid', 'danger')
         return False
-    captcha = requests.post('https://hcaptcha.com/siteverify', data={
-        'secret': secret,
-        'response': response,
-        'sitekey': sitekey
-    })
-    if not captcha.json()['success']:
+    logger = logging.getLogger("CTFOJ")
+    try:
+        captcha = requests.post(
+            'https://hcaptcha.com/siteverify',
+            data={
+                'secret': secret,
+                'response': response,
+                'sitekey': sitekey
+            },
+            timeout=current_app.config.get("EXTERNAL_REQUEST_TIMEOUT", 8),
+        )
+        captcha.raise_for_status()
+        captcha_payload = captcha.json()
+    except (requests.RequestException, ValueError) as exc:
+        logger.warning("hCaptcha verification failed: %s", exc)
+        flash('CAPTCHA invalid', 'danger')
+        return False
+    if not captcha_payload.get('success'):
         flash('CAPTCHA invalid', 'danger')
         return False
     return True

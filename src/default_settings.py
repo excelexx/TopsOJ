@@ -34,6 +34,7 @@ MAIL_DEFAULT_SENDER = ("sender name", "sender email")
 USE_CAPTCHA = False
 HCAPTCHA_SECRET = "0xdeADbeEf"
 HCAPTCHA_SITE = "site_key"
+EXTERNAL_REQUEST_TIMEOUT = 8
 
 # Configure other settings here
 """
