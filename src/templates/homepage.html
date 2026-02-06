@@ -35,7 +35,12 @@
                     {% if session.user_id %}
                         <ul class="navbar-nav me-auto">
                             <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
+                            <li class="nav-li">
+                                <a class="nav-link" href="/zen">
+                                    Math Gym
+                                    <span class="d-block small text-white-50">Infinite practice. Zero distractions.</span>
+                                </a>
+                            </li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
                             <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
                             <li class="nav-li"><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
@@ -80,7 +85,12 @@
                     {% else %}
                         <ul class="navbar-nav me-auto">
                             <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
+                            <li class="nav-li">
+                                <a class="nav-link" href="/zen">
+                                    Math Gym
+                                    <span class="d-block small text-white-50">Infinite practice. Zero distractions.</span>
+                                </a>
+                            </li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
                             <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
@@ -158,6 +168,7 @@
                                 </div>
                                 
                                 <div class="hero-cta">
+                                    <a class="btn btn-primary btn-lg fw-bold hero-cta__btn" href="/zen">Math Gym</a>
                                     <a class="btn btn-primary btn-lg fw-bold hero-cta__btn" href="/register">Register</a>
                                     <a class="btn btn-outline-light btn-lg fw-bold hero-cta__btn" href="/login">Log In</a>
                                     <a id="learnMore" class="btn btn-ghost-light btn-lg fw-bold hero-cta__btn" href="#features">

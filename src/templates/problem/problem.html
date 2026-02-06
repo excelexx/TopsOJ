@@ -46,6 +46,10 @@
     </div>
 {% endif %}
 <hr>
+{% set zen_tag_query = "" %}
+{% if tags %}
+    {% set zen_tag_query = "?tags=" ~ (tags|join(",")) %}
+{% endif %}
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
     <div id="confirm" style="display: none;">
         <form method="post" style="margin-bottom: 1rem;" action="">
@@ -116,6 +120,7 @@
             <b>Category:</b> <a href="/problems?category={{ data["category"] }}">{{ data["category"] }}</a><br>
             <b>Points:</b> {{ data["point_value"] }}<br>
             <b><a href="/problems">Back to practice</a></b>
+            <br><a class="btn btn-outline-success mt-2 w-100" href="/zen{{ zen_tag_query }}">Train more like this</a>
             {% if session.user_id %}
                 {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                     <br><a href="/admin/submissions?problem_id={{ request.path.split('/')[2] }}">All submissions</a>
