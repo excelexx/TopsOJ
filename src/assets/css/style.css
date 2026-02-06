@@ -1,7 +1,7 @@
 .hero-header {
     position: relative;
-    min-height: clamp(520px, 82vh, 860px);
-    padding: 5.5rem 0 4.5rem;
+    min-height: clamp(360px, 62vh, 640px);
+    padding: 3.5rem 0 3rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -13,7 +13,7 @@
 @media (max-width: 767.98px) {
     .hero-header {
         min-height: 0;
-        padding: 4.5rem 0 3rem;
+        padding: 3rem 0 2.5rem;
     }
 }
 
@@ -40,7 +40,7 @@
 .hero-content {
     background: rgba(18, 9, 12, 0.6);
     border-radius: 28px;
-    padding: 2.5rem 2.75rem;
+    padding: 2.1rem 2.4rem;
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(10px);
@@ -374,9 +374,9 @@
     color: #fff;
     font-weight: 700;
     text-decoration: none;
-    background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8), rgba(255, 131, 168, 0.45) 45%, rgba(120, 26, 36, 0.9) 100%);
+    background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.82), rgba(187, 122, 92, 0.45) 45%, rgba(92, 25, 29, 0.92) 100%);
     border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow: 0 0 18px rgba(255, 139, 188, 0.55), 0 0 45px rgba(255, 139, 188, 0.35);
+    box-shadow: 0 0 18px rgba(148, 74, 58, 0.55), 0 0 45px rgba(148, 74, 58, 0.35);
     backdrop-filter: blur(12px);
     transition: transform 0.2s ease, box-shadow 0.3s ease;
     overflow: hidden;
@@ -393,12 +393,12 @@
 
 .wrapped-orb:hover {
     transform: translateY(-1px) scale(1.02);
-    box-shadow: 0 0 22px rgba(255, 139, 188, 0.65), 0 0 60px rgba(255, 139, 188, 0.4);
+    box-shadow: 0 0 22px rgba(148, 74, 58, 0.65), 0 0 60px rgba(148, 74, 58, 0.4);
     color: #fff;
 }
 
 .wrapped-orb--gentle {
-    box-shadow: 0 0 10px rgba(255, 139, 188, 0.3), 0 0 28px rgba(255, 139, 188, 0.2);
+    box-shadow: 0 0 10px rgba(148, 74, 58, 0.3), 0 0 28px rgba(148, 74, 58, 0.2);
 }
 
 .wrapped-orb--gentle::after {
@@ -444,8 +444,8 @@
     position: absolute;
     inset: 0;
     background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 55%),
-        radial-gradient(circle at 80% 20%, rgba(255, 139, 188, 0.3), transparent 45%),
-        radial-gradient(circle at 15% 90%, rgba(137, 242, 255, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(178, 98, 76, 0.3), transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(201, 169, 138, 0.25), transparent 45%),
         linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 50%, rgba(255, 255, 255, 0.08));
     opacity: 0.6;
     pointer-events: none;
@@ -468,7 +468,7 @@
     border-radius: 50%;
     top: -70px;
     right: -60px;
-    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(255, 139, 188, 0.45) 45%, transparent 75%);
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(178, 98, 76, 0.45) 45%, transparent 75%);
     filter: blur(4px);
     opacity: 0.9;
     animation: wrappedFloat 6s ease-in-out infinite;
@@ -511,13 +511,13 @@
 }
 
 .wrapped-modal__actions .btn-primary {
-    background: linear-gradient(135deg, #f0658c, #f7b3d7);
+    background: linear-gradient(135deg, #8b2f2f, #b16547);
     border: none;
-    box-shadow: 0 14px 36px rgba(232, 76, 120, 0.4);
+    box-shadow: 0 14px 36px rgba(116, 31, 34, 0.4);
 }
 
 .wrapped-modal__actions .btn-primary:hover {
-    box-shadow: 0 20px 45px rgba(232, 76, 120, 0.5);
+    box-shadow: 0 20px 45px rgba(116, 31, 34, 0.5);
     transform: translateY(-1px);
 }
 
