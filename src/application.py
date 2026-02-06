@@ -185,6 +185,7 @@ from views.problem import api as view_problem  # noqa
 from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa
 from views.tournament import api as view_tournament
+from views.zen import zen as view_zen
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
 app.register_blueprint(view_course)
@@ -192,6 +193,7 @@ app.register_blueprint(view_problem, url_prefix="/problem")
 app.register_blueprint(view_admin, url_prefix="/admin")
 app.register_blueprint(view_organization, url_prefix="/organization")
 app.register_blueprint(view_tournament, url_prefix="/tournament")
+app.register_blueprint(view_zen)
 
 # Validate settings
 if not app.config['TESTING']:
