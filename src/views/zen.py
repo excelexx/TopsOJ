@@ -1,12 +1,16 @@
 import json
+
+from flask import Blueprint, render_template, request, session
 import os
 import threading
 
 from flask import Blueprint, render_template, request, session
 
 from application import csrf
+from app.zen.selector import select_next_problem
 from db import db
 from helpers import json_fail, json_success, read_file, verify_flag
+import zen as zen_module
 
 zen = Blueprint("zen", __name__)
 
@@ -42,7 +46,6 @@ DIFFICULTY_POINT_RANGES = {
     "hard": (501, None),
 }
 MAX_SEEN = 200
-MAX_SEEN_FILTER = 50
 
 
 def get_zen_token():
@@ -196,91 +199,108 @@ def trim_seen(state):
         state["seen"].pop()
 
 
-def build_problem_query(settings, seen, user_id=None):
-    sql = ("SELECT p.id, p.name, p.point_value, p.category FROM problems p "
-           "WHERE p.draft = 0 AND p.private = 0")
-    params = {}
-    if settings.get("category"):
-        sql += " AND p.category = :category"
-        params["category"] = settings["category"]
-    if settings.get("min_point") is not None:
-        sql += " AND p.point_value >= :min_point"
-        params["min_point"] = settings["min_point"]
-    if settings.get("max_point") is not None:
-        sql += " AND p.point_value <= :max_point"
-        params["max_point"] = settings["max_point"]
+def _zen_pool_path():
+    return os.path.join("metadata", "zen_pool.json")
+
+
+def _get_item_id(item):
+    if isinstance(item, dict):
+        return item.get("problem_id") or item.get("id")
+    if isinstance(item, str):
+        return item
+    return None
+
+
+def _coerce_point_value(item):
+    if not isinstance(item, dict):
+        return None
+    for key in ("point_value", "points", "point"):
+        if key in item:
+            try:
+                return float(item[key]) if item[key] is not None else None
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def _is_item_eligible(item):
+    if not isinstance(item, dict):
+        return True
+    for key in ("eligible", "is_eligible", "eligible_only"):
+        if key in item:
+            return bool(item.get(key))
+    return True
+
+
+def _filter_pool_for_settings(pool, settings, solved_ids=None):
+    filtered = []
+    include_tags = set(settings.get("include_tags") or [])
+    exclude_tags = set(settings.get("exclude_tags") or [])
+    exclude_categories = set(settings.get("exclude_categories") or [])
+    category = settings.get("category")
+    min_point = settings.get("min_point")
+    max_point = settings.get("max_point")
     difficulty = settings.get("difficulty")
-    if difficulty and difficulty != "all":
-        bounds = DIFFICULTY_POINT_RANGES.get(difficulty)
-        if bounds:
-            min_point, max_point = bounds
-            if min_point is not None:
-                sql += " AND p.point_value >= :difficulty_min"
-                params["difficulty_min"] = min_point
-            if max_point is not None:
-                sql += " AND p.point_value <= :difficulty_max"
-                params["difficulty_max"] = max_point
-    exclude_categories = settings.get("exclude_categories") or []
-    if exclude_categories:
-        placeholders = []
-        for idx, category in enumerate(exclude_categories):
-            key = f"exclude_category_{idx}"
-            placeholders.append(f":{key}")
-            params[key] = category
-        sql += f" AND p.category NOT IN ({', '.join(placeholders)})"
-    include_tags = settings.get("include_tags") or []
-    if include_tags:
-        placeholders = []
-        for idx, tag in enumerate(include_tags):
-            key = f"include_tag_{idx}"
-            placeholders.append(f":{key}")
-            params[key] = tag
-        sql += (
-            " AND p.id IN (SELECT pt.problem_id FROM problem_tags pt "
-            "JOIN tags t ON t.id = pt.tag_id "
-            f"WHERE t.name IN ({', '.join(placeholders)}) "
-            "GROUP BY pt.problem_id "
-            "HAVING COUNT(DISTINCT t.name) = :include_tag_count)"
-        )
-        params["include_tag_count"] = len(include_tags)
-    exclude_tags = settings.get("exclude_tags") or []
-    if exclude_tags:
-        placeholders = []
-        for idx, tag in enumerate(exclude_tags):
-            key = f"exclude_tag_{idx}"
-            placeholders.append(f":{key}")
-            params[key] = tag
-        sql += (
-            " AND p.id NOT IN (SELECT pt.problem_id FROM problem_tags pt "
-            "JOIN tags t ON t.id = pt.tag_id "
-            f"WHERE t.name IN ({', '.join(placeholders)}))"
-        )
-    if settings.get("hide_solved") and user_id:
-        sql += (
-            " AND p.id NOT IN (SELECT problem_id FROM submissions "
-            "WHERE user_id = :solved_user AND correct = 1)"
-        )
-        params["solved_user"] = user_id
-    if seen:
-        placeholders = []
-        for idx, pid in enumerate(seen):
-            key = f"seen_{idx}"
-            placeholders.append(f":{key}")
-            params[key] = pid
-        sql += f" AND p.id NOT IN ({', '.join(placeholders)})"
-    sql += " ORDER BY RANDOM() LIMIT 1"
-    return sql, params
+    eligible_only = settings.get("eligible_only")
+
+    for item in pool:
+        item_id = _get_item_id(item)
+        if not item_id:
+            continue
+        if solved_ids and item_id in solved_ids:
+            continue
+        if eligible_only and not _is_item_eligible(item):
+            continue
+        if category and isinstance(item, dict) and item.get("category") != category:
+            continue
+        if exclude_categories and isinstance(item, dict):
+            if item.get("category") in exclude_categories:
+                continue
+        point_value = _coerce_point_value(item)
+        if min_point is not None and point_value is not None and point_value < min_point:
+            continue
+        if max_point is not None and point_value is not None and point_value > max_point:
+            continue
+        if difficulty and difficulty != "all":
+            bounds = DIFFICULTY_POINT_RANGES.get(difficulty)
+            if bounds:
+                min_bound, max_bound = bounds
+                if point_value is None:
+                    continue
+                if min_bound is not None and point_value < min_bound:
+                    continue
+                if max_bound is not None and point_value > max_bound:
+                    continue
+        if include_tags or exclude_tags:
+            if not isinstance(item, dict):
+                continue
+            item_tags = {str(tag) for tag in (item.get("tags") or []) if tag}
+            if exclude_tags and item_tags.intersection(exclude_tags):
+                continue
+            if include_tags and not item_tags.intersection(include_tags):
+                continue
+        filtered.append(item)
+    return filtered
 
 
-def fetch_problem(settings, state, user_id=None):
-    seen_list = list(state["seen"])[:MAX_SEEN_FILTER]
-    sql, params = build_problem_query(settings, seen_list, user_id=user_id)
-    data = db.execute(sql, **params)
-    if not data and seen_list:
-        state["seen"].clear()
-        sql, params = build_problem_query(settings, [], user_id=user_id)
-        data = db.execute(sql, **params)
-    return data[0] if data else None
+def _build_selector_state(session_state, settings, pool, seen_ids):
+    selector_state = {
+        "problems": pool,
+        "include_tags": settings.get("include_tags") or [],
+        "exclude_tags": settings.get("exclude_tags") or [],
+        "mode": settings.get("mode") or "auto",
+        "exploration_rate": float(settings.get("exploration", 0)) / 100.0,
+        "recent_problem_ids": seen_ids or [],
+        "recent_tags": session_state.get("tags") or session_state.get("recent_tags") or [],
+        "random_seed": session_state.get("random_seed"),
+    }
+    streaks = session_state.get("streaks")
+    if isinstance(streaks, dict):
+        if "correct" in streaks:
+            selector_state["streak_correct"] = streaks.get("correct")
+        if "wrong" in streaks:
+            selector_state["streak_wrong"] = streaks.get("wrong")
+    return selector_state
 
 
 @zen.route("/zen")
@@ -341,26 +361,64 @@ def zen_next():
         return json_fail("Missing zen token", 400)
     state = get_zen_state(token)
     session_state = get_session_state()
+    if not isinstance(session_state, dict):
+        session_state = {}
     settings = normalize_settings(session_state)
-    user_id = session.get("user_id")
-    problem = fetch_problem(settings, state, user_id=user_id)
-    if not problem:
+    pool_path = _zen_pool_path()
+    pool = zen_module.load_cached_eligible_pool(pool_path)
+    if not pool:
         return json_fail("No problems available", 404)
-    problem_id = problem["id"]
-    state["current"] = problem_id
-    state["seen"].add(problem_id)
+    seen_ids = list(session_state.get("seen_ids") or state.get("seen") or [])
+    if seen_ids and "seen_ids" not in session_state:
+        session_state["seen_ids"] = list(seen_ids)
+    solved_ids = None
+    user_id = session.get("user_id")
+    if settings.get("hide_solved") and user_id:
+        solved_rows = db.execute(
+            "SELECT problem_id FROM submissions WHERE user_id = :user_id AND correct = 1",
+            user_id=user_id,
+        )
+        solved_ids = {row["problem_id"] for row in solved_rows}
+    filtered_pool = _filter_pool_for_settings(pool, settings, solved_ids=solved_ids)
+    selector_state = _build_selector_state(session_state, settings, filtered_pool, seen_ids)
+    selected_id = select_next_problem(selector_state)
+    if not selected_id:
+        return json_fail("No problems available", 404)
+    selected_item = next(
+        (item for item in filtered_pool if _get_item_id(item) == selected_id),
+        None,
+    )
+    if not selected_item:
+        return json_fail("No problems available", 404)
+    selection, updated_state = zen_module.select_zen_item(
+        [selected_item],
+        session_state,
+        anti_repeat=True,
+    )
+    if not selection:
+        return json_fail("No problems available", 404)
+    if isinstance(updated_state, dict):
+        state["seen"] = set(updated_state.get("seen_ids", state["seen"]))
+    state["current"] = selected_id
+    state["seen"].add(selected_id)
     trim_seen(state)
-    description_html_path = os.path.join("metadata", "problems", problem_id, "description.html")
-    description_md_path = os.path.join("metadata", "problems", problem_id, "description.md")
-    description_html = ""
+    problem_rows = db.execute(
+        "SELECT id, name, point_value, category FROM problems "
+        "WHERE id = :pid AND draft = 0 AND private = 0",
+        pid=selected_id,
+    )
+    if not problem_rows:
+        return json_fail("Problem not available", 404)
+    problem = problem_rows[0]
+    description_html_path = os.path.join("metadata", "problems", selected_id, "description.html")
+    description_md_path = os.path.join("metadata", "problems", selected_id, "description.md")
     description = ""
     if os.path.exists(description_html_path):
-        description_html = read_file(description_html_path)
-    if os.path.exists(description_md_path):
+        description = read_file(description_html_path)
+    elif os.path.exists(description_md_path):
         description = read_file(description_md_path)
-    image_url = resolve_problem_image(problem_id)
-    payload = {
-        "problem_id": problem_id,
+    return json_success({
+        "problem_id": selected_id,
         "name": problem["name"],
         "point_value": problem["point_value"],
         "category": problem["category"],
