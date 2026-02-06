@@ -1,6 +1,7 @@
 import json
 
 from flask import Blueprint, render_template, request, session
+import json
 import os
 import threading
 
@@ -14,8 +15,12 @@ ZEN_STATE = {}
 ZEN_STATE_LOCK = threading.Lock()
 DEFAULT_SETTINGS = {
     "category": None,
+    "exclude_categories": [],
     "min_point": None,
     "max_point": None,
+    "difficulty": None,
+    "include_tags": [],
+    "exclude_tags": [],
 }
 DEFAULT_ZEN_SETTINGS = {
     "focus_mode": True,
@@ -122,7 +127,7 @@ def build_problem_query(settings, seen, user_id=None):
     sql = "SELECT id, name, point_value, category FROM problems WHERE draft = 0 AND private = 0"
     params = {}
     if settings.get("category"):
-        sql += " AND category = :category"
+        sql += " AND p.category = :category"
         params["category"] = settings["category"]
     if settings.get("min_point") is not None:
         sql += " AND point_value >= :min_point"
@@ -188,7 +193,7 @@ def build_problem_query(settings, seen, user_id=None):
             key = f"seen_{idx}"
             placeholders.append(f":{key}")
             params[key] = pid
-        sql += f" AND id NOT IN ({', '.join(placeholders)})"
+        sql += f" AND p.id NOT IN ({', '.join(placeholders)})"
     sql += " ORDER BY RANDOM() LIMIT 1"
     return sql, params
 
@@ -218,7 +223,20 @@ def zen_settings():
     return render_template("zen/settings.html", settings=settings)
 
 
-@zen.route("/api/zen/next")
+def resolve_problem_image(problem_id):
+    metadata_root = os.path.join("metadata", "problems", problem_id)
+    url_path = os.path.join(metadata_root, "image_url.txt")
+    if os.path.exists(url_path):
+        return read_file(url_path).strip() or None
+    for ext in ("png", "jpg", "jpeg", "gif", "webp", "svg"):
+        filename = f"image.{ext}"
+        image_path = os.path.join(metadata_root, filename)
+        if os.path.exists(image_path):
+            return f"/metadata/problems/{problem_id}/{filename}"
+    return None
+
+
+@zen.route("/api/zen/next", methods=["GET", "POST"])
 def zen_next():
     token = get_zen_token()
     if not token:
@@ -234,10 +252,16 @@ def zen_next():
     state["current"] = problem_id
     state["seen"].add(problem_id)
     trim_seen(state)
-    description_path = os.path.join("metadata", "problems", problem_id, "description.md")
+    description_html_path = os.path.join("metadata", "problems", problem_id, "description.html")
+    description_md_path = os.path.join("metadata", "problems", problem_id, "description.md")
+    description_html = ""
     description = ""
-    if os.path.exists(description_path):
-        description = read_file(description_path)
+    if os.path.exists(description_html_path):
+        description_html = read_file(description_html_path)
+    if os.path.exists(description_md_path):
+        description = read_file(description_md_path)
+    difficulty = resolve_difficulty_label(problem["point_value"])
+    image_url = resolve_problem_image(problem_id)
     return json_success({
         "problem_id": problem_id,
         "name": problem["name"],
@@ -256,7 +280,17 @@ def zen_submit():
     if not token:
         return json_fail("Missing zen token", 400)
     state = get_zen_state(token)
-    payload = request.get_json(silent=True) or request.form.to_dict()
+    payload = get_zen_payload()
+    session_state = get_session_state()
+    update_settings(state["settings"], payload, session_state)
+    state["last_filters"] = {
+        "include_tags": state["settings"].get("include_tags"),
+        "exclude_tags": state["settings"].get("exclude_tags"),
+        "exclude_categories": state["settings"].get("exclude_categories"),
+        "min_point": state["settings"].get("min_point"),
+        "max_point": state["settings"].get("max_point"),
+        "difficulty": state["settings"].get("difficulty"),
+    }
     problem_id = payload.get("problem_id") or state.get("current")
     ans = payload.get("answer") or payload.get("flag") or payload.get("submitted")
     if not problem_id:
