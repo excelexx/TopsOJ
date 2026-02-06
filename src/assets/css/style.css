@@ -1930,6 +1930,59 @@ input {
     border: 1px solid rgba(123, 215, 255, 0.25);
 }
 
+.dark .bg-light,
+.dark .bg-white,
+.dark .bg-body,
+.dark .bg-body-secondary,
+.dark .bg-body-tertiary {
+    background-color: var(--dark-surface)!important;
+    color: var(--dark-text)!important;
+}
+
+.dark .text-dark {
+    color: var(--dark-text)!important;
+}
+
+.dark .text-muted {
+    color: var(--dark-muted)!important;
+}
+
+.dark .border,
+.dark .border-light,
+.dark .border-secondary {
+    border-color: var(--dark-border)!important;
+}
+
+.dark .list-group-item {
+    background-color: var(--dark-surface)!important;
+    border-color: var(--dark-border)!important;
+    color: var(--dark-text)!important;
+}
+
+.dark .list-group-item-action:hover,
+.dark .list-group-item-action:focus {
+    background-color: var(--dark-surface-2)!important;
+    color: var(--dark-text)!important;
+}
+
+.dark .btn-light {
+    background-color: var(--dark-surface-2)!important;
+    border-color: var(--dark-border)!important;
+    color: var(--dark-text)!important;
+}
+
+.dark .btn-outline-dark {
+    color: var(--dark-text)!important;
+    border-color: var(--dark-border)!important;
+}
+
+.dark .btn-outline-dark:hover,
+.dark .btn-outline-dark:focus {
+    background-color: var(--dark-surface-2)!important;
+    color: var(--dark-text)!important;
+    border-color: var(--dark-border)!important;
+}
+
 .dark .btn-primary {
     background-color: #1a9cc2!important;
     border-color: #1a9cc2!important;

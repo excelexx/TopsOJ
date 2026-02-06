@@ -92,6 +92,7 @@ CREATE TABLE IF NOT EXISTS "users" (
     "rating" integer,
     "admin" boolean NOT NULL DEFAULT(0),
     "profile_customize" integer DEFAULT(1048575),
+    "zen_onboarding_complete" boolean NOT NULL DEFAULT(0),
     "api_key_create_date" datetime NOT NULL DEFAULT('1970-01-01 00:00:00'),
     "streak_last_date" text,
     "streak_restores" integer NOT NULL DEFAULT(2),

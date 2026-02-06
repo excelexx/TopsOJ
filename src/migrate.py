@@ -692,6 +692,18 @@ def ensure_zen_tables_and_indexes(conn: sqlite3.Connection) -> bool:
         did_work = True
     if not table_exists(conn, "zen_statement_cache"):
         did_work = True
+    if table_exists(conn, "submissions"):
+        did_work |= ensure_table_columns(
+            conn,
+            "submissions",
+            {"zen": "boolean NOT NULL DEFAULT 0"},
+        )
+    if table_exists(conn, "users"):
+        did_work |= ensure_table_columns(
+            conn,
+            "users",
+            {"zen_onboarding_complete": "boolean NOT NULL DEFAULT 0"},
+        )
     for index_name in (
         "idx_problem_tags_problem_id",
         "idx_problem_tags_tag_id",
@@ -704,6 +716,16 @@ def ensure_zen_tables_and_indexes(conn: sqlite3.Connection) -> bool:
     for statement in ZEN_FORWARD_SQL:
         conn.execute(statement)
     return did_work
+
+
+def ensure_user_onboarding_column(conn: sqlite3.Connection) -> bool:
+    if not table_exists(conn, "users"):
+        return False
+    return ensure_table_columns(
+        conn,
+        "users",
+        {"zen_onboarding_complete": "boolean NOT NULL DEFAULT 0"},
+    )
 
 
 def ensure_team_member_tables(conn: sqlite3.Connection) -> bool:
@@ -1094,8 +1116,9 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     with connect(args.database) as conn:
         created_tables = ensure_team_member_tables(conn)
         zen_migrated = ensure_zen_tables_and_indexes(conn)
+        onboarding_migrated = ensure_user_onboarding_column(conn)
         sections, members, roles, flex = seed_team_tables(conn)
-        if created_tables or zen_migrated or any((sections, members, roles, flex)):
+        if created_tables or zen_migrated or onboarding_migrated or any((sections, members, roles, flex)):
             conn.commit()
             if any((sections, members, roles, flex)):
                 print("Seeded team tables:")
@@ -1107,6 +1130,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
                 print("Created zen tables and indexes.")
             elif created_tables:
                 print("Created team member tables.")
+            if onboarding_migrated:
+                print("Added zen onboarding completion column.")
         else:
             print("Team tables already seeded or missing.")
 

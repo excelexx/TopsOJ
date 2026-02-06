@@ -179,7 +179,14 @@
             }
         }
 
-        return originalFetch(input, requestInit);
+        return originalFetch(input, requestInit).then((response) => {
+            if (response.status === 401 || response.status === 403) {
+                clearSession();
+                const next = window.location.pathname + window.location.search;
+                window.location.href = `/login?next=${encodeURIComponent(next)}`;
+            }
+            return response;
+        });
     };
 
     window.ZenSession = {
