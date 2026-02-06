@@ -158,6 +158,30 @@
     max-height: 600px;
 }
 
+.upcoming-contests-card {
+    margin-bottom: 0.5rem;
+}
+
+.upcoming-contests-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 0.5rem;
+}
+
+.upcoming-contests-list li + li {
+    margin-top: 0.5rem;
+}
+
+.upcoming-contests-card .contest-time {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.upcoming-contests-card .view-all-link {
+    display: inline-flex;
+    font-weight: 600;
+}
+
 .see-more-wrapper {
     background-color: inherit;
     position: absolute;
@@ -1039,9 +1063,37 @@ input[type="range"]:active::-webkit-slider-thumb{
     display: flex;
 }
 
+.flex-desktop-main {
+    flex: 3.5;
+    overflow-x: auto;
+}
+
+.flex-desktop-sidebar {
+    flex: 1;
+}
+
+.leaderboard-last-week {
+    top: 300px;
+    max-height: 450px;
+    overflow: auto;
+}
+
 @media screen and (min-width: 991px) {
     .flex-desktop {
         display: flex;
+    }
+}
+
+@media screen and (max-width: 990px) {
+    .flex-desktop {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .flex-desktop-sidebar {
+        margin-left: 0;
+        margin-right: 0;
     }
 }
 
