@@ -6,14 +6,14 @@
 {% block main %}
 <style>
     .smart-suggestions-banner {
-        background: linear-gradient(135deg, rgba(116, 31, 34, 0.12), rgba(13, 110, 253, 0.12));
-        border: 1px solid rgba(116, 31, 34, 0.2);
+        background: linear-gradient(135deg, rgba(116, 31, 34, 0.14), rgba(92, 25, 29, 0.08));
+        border: 1px solid rgba(116, 31, 34, 0.25);
         border-radius: 18px;
         padding: 18px 22px;
     }
 
     .smart-suggestions-banner .btn {
-        box-shadow: 0 12px 24px rgba(13, 110, 253, 0.18);
+        box-shadow: 0 12px 24px rgba(116, 31, 34, 0.18);
     }
 
     .smart-suggestions-grid {
@@ -46,7 +46,7 @@
     .filter-chips-panel {
         border: 1px solid rgba(0, 0, 0, 0.08);
         border-radius: 16px;
-        background: #ffffff;
+        background: #fff9f7;
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
         padding: 0.75rem 1rem;
         margin-bottom: 1.25rem;
@@ -73,9 +73,9 @@
         align-items: center;
         gap: 0.5rem;
         padding: 0.35rem 0.85rem;
-        border: 1px solid rgba(13, 110, 253, 0.2);
+        border: 1px solid rgba(116, 31, 34, 0.25);
         border-radius: 999px;
-        background: rgba(13, 110, 253, 0.08);
+        background: rgba(116, 31, 34, 0.08);
         font-size: 0.9rem;
         color: #1f2a37;
     }
@@ -105,14 +105,14 @@
     }
 
     .problems-table tbody tr:hover {
-        background-color: #d7ebff;
+        background-color: #f6e8e5;
     }
 
     .problem-filter-card {
         border-radius: 20px;
         border: 1px solid rgba(0, 0, 0, 0.08);
         box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
-        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        background: linear-gradient(180deg, #ffffff 0%, #f9f0ee 100%);
     }
 
     .problem-filter-card .card-header {
@@ -133,14 +133,14 @@
     .filter-section-title {
         font-size: 0.78rem;
         font-weight: 700;
-        color: #6b7280;
+        color: #6c4a4d;
         margin-bottom: 0.5rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
     }
 
     .filter-advanced {
-        background: rgba(13, 110, 253, 0.08);
+        background: rgba(116, 31, 34, 0.08);
         border-radius: 14px;
         padding: 0.75rem 0.9rem;
         margin-bottom: 1rem;
@@ -152,14 +152,14 @@
     }
 
     .filter-advanced .btn {
-        box-shadow: 0 10px 22px rgba(13, 110, 253, 0.2);
+        box-shadow: 0 10px 22px rgba(116, 31, 34, 0.2);
     }
 
     .filter-btn {
         position: relative;
         border-radius: 14px;
         border: 1px solid rgba(15, 23, 42, 0.12);
-        background: linear-gradient(135deg, #ffffff 0%, #f1f5ff 100%);
+        background: linear-gradient(135deg, #ffffff 0%, #f6ede9 100%);
         color: #0f172a;
         font-weight: 600;
         letter-spacing: 0.01em;
@@ -170,7 +170,7 @@
     .filter-btn:hover {
         transform: translateY(-2px);
         box-shadow: 0 16px 32px rgba(15, 23, 42, 0.2);
-        border-color: rgba(37, 99, 235, 0.35);
+        border-color: rgba(116, 31, 34, 0.35);
     }
 
     .filter-btn:active {
@@ -180,30 +180,30 @@
 
     .filter-btn:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35), 0 16px 32px rgba(15, 23, 42, 0.2);
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.28), 0 16px 32px rgba(15, 23, 42, 0.2);
     }
 
     .filter-btn--primary {
         border: none;
-        background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        background: linear-gradient(135deg, #7a2429 0%, #9a4b35 100%);
         color: #ffffff;
         text-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
     }
 
     .filter-btn--primary:hover {
-        background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+        background: linear-gradient(135deg, #651d22 0%, #864030 100%);
     }
 
     .filter-btn--outline {
         background: rgba(255, 255, 255, 0.92);
-        border: 1px solid rgba(37, 99, 235, 0.45);
-        color: #1d4ed8;
+        border: 1px solid rgba(116, 31, 34, 0.45);
+        color: #7a2429;
     }
 
     .filter-btn--outline:hover {
-        background: rgba(37, 99, 235, 0.12);
-        border-color: rgba(37, 99, 235, 0.6);
-        color: #1e40af;
+        background: rgba(116, 31, 34, 0.1);
+        border-color: rgba(116, 31, 34, 0.6);
+        color: #5c1a1f;
     }
 
     .filter-btn--danger {
@@ -223,6 +223,47 @@
 
     .quick-filter.filter-btn {
         padding: 0.4rem 1.2rem;
+    }
+
+    .problem-layout {
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .problem-table-wrap {
+        flex: 3.1;
+        min-width: 0;
+        overflow-x: auto;
+    }
+
+    .problem-sidebar {
+        flex: 1.4;
+        min-width: 260px;
+    }
+
+    .filter-field-row {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+    }
+
+    .filter-field-row .form-floating {
+        flex: 1;
+    }
+
+    .filter-field-row .filter-btn {
+        height: 100%;
+        min-width: 6.5rem;
+    }
+
+    .filter-badge {
+        background: #741f22 !important;
+    }
+
+    .problems-table .badge.bg-primary,
+    .problems-table .badge.bg-info {
+        background-color: #7a2429 !important;
+        color: #fff;
     }
 
     @media (max-width: 990.98px) {
@@ -292,7 +333,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         <div class="filter-chips-header">
             <div class="d-flex align-items-center gap-2">
                 <span class="filter-chip__label">Active filters</span>
-                <span class="badge rounded-pill bg-primary">{{ active_filters.count }}</span>
+                <span class="badge rounded-pill bg-primary filter-badge">{{ active_filters.count }}</span>
             </div>
             <button type="button" class="btn btn-sm filter-btn filter-btn--outline" id="clear-all-filters">Clear all</button>
         </div>
@@ -330,8 +371,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         </div>
     </div>
 {% endif %}
-<div class="flex-desktop">
-    <div style="flex: 3.1; overflow-x: auto;">
+<div class="flex-desktop problem-layout">
+    <div class="problem-table-wrap">
         {% if data %}
             <table class="table table-hover table-full-width">
                 <thead class="table-dark" style="position: sticky; top: 0;">
@@ -423,7 +464,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </div>
         {% endif %}
     </div>
-    <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
+    <div class="problem-sidebar">
         <div class="card sticky problem-filter-card" style="overflow-y: auto; height: calc(100vh - 140px); max-height: calc(100vh - 140px); margin-bottom: 1rem;">
             <div class="card-header text-center">
                 <h2 class="fw-bold mb-1">Filter Problems</h2>
@@ -459,22 +500,22 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </div>
             <div class="filter-section" id="title-search">
                 <h5 class="filter-section-title">Title / ID</h5>
-                <div class="form-floating d-flex">
-                    <input class="form-control mb-3" type="text" id="search-by-title" placeholder=""{% if title %} value="{{ title }}"{% endif %}>
-                    <label for="search-by-title">Title / ID</label>
-                    <div class="input-group-append">
-                        <button class="btn filter-btn filter-btn--primary" id="filter-problem-name" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Filter</button>
+                <div class="filter-field-row">
+                    <div class="form-floating">
+                        <input class="form-control mb-3" type="text" id="search-by-title" placeholder=""{% if title %} value="{{ title }}"{% endif %}>
+                        <label for="search-by-title">Title / ID</label>
                     </div>
+                    <button class="btn filter-btn filter-btn--primary" id="filter-problem-name" type="button">Filter</button>
                 </div>
             </div>
             <div class="filter-section" id="search">
                 <h5 class="filter-section-title">Full Text</h5>
-                <div class="form-floating" style="display: flex; margin-bottom: -10px;">
-                    <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem">
-                    <label for="Search for anything in the problem description">Full Text Search</label>
-                    <div class="input-group-append">
-                        <button onclick="search_problems()" class="btn filter-btn filter-btn--primary" id="search-problem" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Search</button>
+                <div class="filter-field-row">
+                    <div class="form-floating">
+                        <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem">
+                        <label for="Search for anything in the problem description">Full Text Search</label>
                     </div>
+                    <button onclick="search_problems()" class="btn filter-btn filter-btn--primary" id="search-problem" type="button">Search</button>
                 </div>
             </div>
             <div class="filter-section" id="points-search">
@@ -768,7 +809,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     function fillColor(){
         percent1 = (sliderOne.value / sliderMaxValue) * 100;
         percent2 = (sliderTwo.value / sliderMaxValue) * 100;
-        sliderTrack.style.background = `linear-gradient(to right, #dadae5 ${percent1}% , #3264fe ${percent1}% , #3264fe ${percent2}%, #dadae5 ${percent2}%)`;
+        sliderTrack.style.background = `linear-gradient(to right, #eadfda ${percent1}% , #8b2f2f ${percent1}% , #8b2f2f ${percent2}%, #eadfda ${percent2}%)`;
     }
 
     window.addEventListener("load", function(){
