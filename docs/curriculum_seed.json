@@ -1780,6 +1780,260 @@
           ]
         }
       ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "counting-probability-basic",
+        "name": "Counting & Probability (Basic)",
+        "summary_md": "Build core counting and probability intuition with foundational techniques.",
+        "summary_html": "<p>Build core counting and probability intuition with foundational techniques.</p>",
+        "description_md": "## Goal\nDevelop confidence with foundational counting methods and simple probability models.\n\n## Prerequisites\n- Comfort with basic arithmetic and fractions.\n- Familiarity with simple algebraic notation.\n\n## Modules\n- Counting principles\n- Permutations & simple arrangements\n- Combinations (intro)\n- Basic probability\n- Complements & expected value (intro)\n\n## Resources\n- [AoPS Counting & Probability](https://artofproblemsolving.com/store/book/counting-and-probability)\n- [Khan Academy Probability](https://www.khanacademy.org/math/statistics-probability/probability-library)\n\n## Assessments\n- Short check-in quizzes after each module.\n- Mixed practice set covering counting and probability basics.\n\n## Problems\n- Placeholder: curated problem sets to be added.",
+        "description_html": "<h2>Goal</h2><p>Develop confidence with foundational counting methods and simple probability models.</p><h2>Prerequisites</h2><ul><li>Comfort with basic arithmetic and fractions.</li><li>Familiarity with simple algebraic notation.</li></ul><h2>Modules</h2><ul><li>Counting principles</li><li>Permutations &amp; simple arrangements</li><li>Combinations (intro)</li><li>Basic probability</li><li>Complements &amp; expected value (intro)</li></ul><h2>Resources</h2><ul><li><a href=\"https://artofproblemsolving.com/store/book/counting-and-probability\">AoPS Counting &amp; Probability</a></li><li><a href=\"https://www.khanacademy.org/math/statistics-probability/probability-library\">Khan Academy Probability</a></li></ul><h2>Assessments</h2><ul><li>Short check-in quizzes after each module.</li><li>Mixed practice set covering counting and probability basics.</li></ul><h2>Problems</h2><ul><li>Placeholder: curated problem sets to be added.</li></ul>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "counting-principles",
+          "title": "Counting principles",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Counting principles overview",
+              "order": 1,
+              "summary_md": "**Counting principles overview** builds key skills with guided examples and practice.",
+              "content_md": "# Counting principles overview\n## Key Ideas\n- Apply the rule of product and sum.\n- Break problems into sequential choices.\n- Check for overcounting.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Counting & Probability",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/counting-and-probability"
+                },
+                {
+                  "title": "Khan Academy Probability",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/statistics-probability/probability-library"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Counting principles Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-01-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "permutations-arrangements",
+          "title": "Permutations & simple arrangements",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-02",
+              "title": "Permutations and arrangements",
+              "order": 1,
+              "summary_md": "**Permutations and arrangements** builds key skills with guided examples and practice.",
+              "content_md": "# Permutations and arrangements\n## Key Ideas\n- Interpret permutations as ordered selections.\n- Use factorial notation for arrangements.\n- Distinguish ordered vs. unordered cases.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Counting & Probability",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/counting-and-probability"
+                },
+                {
+                  "title": "Khan Academy Probability",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/statistics-probability/probability-library"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Permutations Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-02-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "combinations-intro",
+          "title": "Combinations (intro)",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "lesson-03",
+              "title": "Introduction to combinations",
+              "order": 1,
+              "summary_md": "**Introduction to combinations** builds key skills with guided examples and practice.",
+              "content_md": "# Introduction to combinations\n## Key Ideas\n- Recognize unordered selections.\n- Connect combinations to permutations.\n- Use small examples to validate results.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Counting & Probability",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/counting-and-probability"
+                },
+                {
+                  "title": "Khan Academy Probability",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/statistics-probability/probability-library"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "Combinations Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-03-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "basic-probability",
+          "title": "Basic probability",
+          "order": 4,
+          "lessons": [
+            {
+              "id": "lesson-04",
+              "title": "Basic probability models",
+              "order": 1,
+              "summary_md": "**Basic probability models** builds key skills with guided examples and practice.",
+              "content_md": "# Basic probability models\n## Key Ideas\n- Define sample spaces and events.\n- Compute simple probabilities.\n- Translate word problems into fractions.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Counting & Probability",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/counting-and-probability"
+                },
+                {
+                  "title": "Khan Academy Probability",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/statistics-probability/probability-library"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Basic probability Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-04-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "complements-expected-value",
+          "title": "Complements & expected value (intro)",
+          "order": 5,
+          "lessons": [
+            {
+              "id": "lesson-05",
+              "title": "Complements and expected value basics",
+              "order": 1,
+              "summary_md": "**Complements and expected value basics** builds key skills with guided examples and practice.",
+              "content_md": "# Complements and expected value basics\n## Key Ideas\n- Use complements to simplify probability.\n- Introduce expected value in simple settings.\n- Interpret results in context.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Counting & Probability",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/counting-and-probability"
+                },
+                {
+                  "title": "Khan Academy Probability",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/statistics-probability/probability-library"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-05-ps",
+                  "title": "Complements & expected value Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-05-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Solve a basic exercise that mirrors the example in the lesson.",
+                      "solution_md": "Show the steps clearly and verify the result.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-05-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Solve an application problem that combines two key ideas.",
+                      "solution_md": "Explain the strategy, then compute the final answer.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
