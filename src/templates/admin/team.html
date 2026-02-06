@@ -77,8 +77,22 @@
     <div class="alert alert-info">No team sections available.</div>
 {% endif %}
 
+{% if sections %}
+    <div class="mb-3 d-flex flex-wrap gap-2">
+        {% for section in sections %}
+            <button
+                type="button"
+                class="btn btn-outline-primary {% if loop.first %}active{% endif %}"
+                data-team-tab="{{ section.slug }}"
+            >
+                {{ section.name }}
+            </button>
+        {% endfor %}
+    </div>
+{% endif %}
+
 {% for section in sections %}
-    <div class="mb-4">
+    <div class="mb-4 team-section-panel {% if not loop.first %}d-none{% endif %}" id="section-{{ section.slug }}">
         <h3>{{ section.name }}</h3>
         {% if is_admin and section.members|length > 1 %}
             <form action="/admin/team/section/{{ section.id }}/order" method="POST" class="team-order-form mb-3">
@@ -269,6 +283,24 @@
                 const item = event.target.closest("li");
                 moveListItem(item, event.target.classList.contains("flex-up") ? "up" : "down");
             }
+        });
+    });
+
+    const tabButtons = document.querySelectorAll("[data-team-tab]");
+    const sectionPanels = document.querySelectorAll(".team-section-panel");
+
+    tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const target = button.getAttribute("data-team-tab");
+            tabButtons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+            sectionPanels.forEach((panel) => {
+                if (panel.id === `section-${target}`) {
+                    panel.classList.remove("d-none");
+                } else {
+                    panel.classList.add("d-none");
+                }
+            });
         });
     });
 </script>
