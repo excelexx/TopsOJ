@@ -60,6 +60,35 @@
             max-height: none;
             overflow-y: visible;
         }
+    .filter-chips-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .filter-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3rem 0.75rem;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 999px;
+        background: #f8f9fa;
+        font-size: 0.9rem;
+    }
+
+    .filter-chip__label {
+        font-weight: 600;
+        color: #6c757d;
+        margin-right: 0.1rem;
+    }
+
+    .filter-chip__clear {
+        margin-left: 0.2rem;
+        padding: 0.25rem;
+        opacity: 0.7;
     .problems-table tbody tr:nth-child(odd) {
         background-color: #f8f9fb;
     }
@@ -113,12 +142,53 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     </div>
 </div>
 <div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div><br>
+<div class="text-muted small mt-1" id="pagination-meta" data-total="{{ total_problems }}"></div>
 <div class="d-flex flex-wrap gap-2 mb-3">
     <button class="btn btn-outline-primary quick-filter" type="button" data-param="clienthidesolves" data-value="true">Unsolved</button>
     <button class="btn btn-outline-primary quick-filter" type="button" data-param="nosolves" data-value="true">Zero solves</button>
     <button class="btn btn-outline-primary quick-filter" type="button" data-order="-points">High value</button>
-</div>
+</div><br>
 <span class="lead">Click on a column title to sort by that column.</span>
+{% set has_category_filter = selected %}
+{% set has_title_filter = title %}
+{% set has_text_filter = default %}
+{% set has_tag_filter = selected_tags and selected_tags|length > 0 %}
+{% set has_points_filter = (plb|int != 1 or pub|int != 10) %}
+{% if has_category_filter or has_title_filter or has_text_filter or has_tag_filter or has_points_filter %}
+    <div class="filter-chips-row">
+        <span class="filter-chip__label">Active filters:</span>
+        {% if has_category_filter %}
+            <div class="filter-chip">
+                <span>Category: {{ selected }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear category filter" data-clear-filter="category"></button>
+            </div>
+        {% endif %}
+        {% if has_title_filter %}
+            <div class="filter-chip">
+                <span>Title: {{ title }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear title filter" data-clear-filter="title"></button>
+            </div>
+        {% endif %}
+        {% if has_text_filter %}
+            <div class="filter-chip">
+                <span>Text: {{ default }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear text filter" data-clear-filter="keywords"></button>
+            </div>
+        {% endif %}
+        {% if has_tag_filter %}
+            <div class="filter-chip">
+                <span>Tags: {{ selected_tags|join(", ") }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear tag filter" data-clear-filter="tags"></button>
+            </div>
+        {% endif %}
+        {% if has_points_filter %}
+            <div class="filter-chip">
+                <span>Points: {{ plb }}–{{ pub }}</span>
+                <button type="button" class="btn-close filter-chip__clear" aria-label="Clear points filter" data-clear-filter="points"></button>
+            </div>
+        {% endif %}
+    </div>
+{% endif %}
 <div class="flex-desktop">
     <div style="flex: 3.1; overflow-x: auto;">
         {% if data %}
@@ -212,8 +282,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </div>
         {% endif %}
     </div>
-    <div class="problem-filter" style="flex: 1.4; margin-left: 1.5%; height: auto;">
-        <div class="card sticky problem-filter-card" style="overflow-y: scroll; height: 57vh;">
+    <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
+        <div class="card sticky" style="overflow-y: auto; height: calc(100vh - 140px); max-height: calc(100vh - 140px); margin-bottom: 1rem;">
             <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="save-filter">Save Filter</button>
             <div class="filter-section">
@@ -670,6 +740,33 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     url.searchParams.delete('category');
     document.querySelector("#filter-no-categories").href = url.toString();
 
+    function updatePaginationMeta() {
+        const meta = document.getElementById('pagination-meta');
+        if (!meta) {
+            return;
+        }
+        const totalResults = meta.dataset.total;
+        const pageParam = url.searchParams.get('page');
+        const currentPage = pageParam ? pageParam : '1';
+        const orderParam = url.searchParams.get('order');
+        const orderMap = {
+            name: 'Name',
+            category: 'Category',
+            points: 'Value',
+            solves: 'Users'
+        };
+        let sortLabel = 'Default';
+        if (orderParam) {
+            const direction = orderParam.startsWith('-') ? 'desc' : 'asc';
+            const key = orderParam.replace('-', '');
+            if (orderMap[key]) {
+                sortLabel = `${orderMap[key]} (${direction})`;
+            }
+        }
+        meta.textContent = `Total results: ${totalResults} • Page: ${currentPage} • Sort: ${sortLabel}`;
+    }
+    updatePaginationMeta();
+
     var no_tag = document.querySelector('#None');
     var other_tags = document.querySelectorAll('input[type="checkbox"]:not(#None)');
     no_tag.addEventListener('change', function () {
@@ -748,6 +845,26 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         }
     
         window.location.href = url.toString();
+    });
+
+    document.querySelectorAll('[data-clear-filter]').forEach((button) => {
+        button.addEventListener('click', function () {
+            const url = new URL(document.location.href);
+            const param = this.dataset.clearFilter;
+
+            if (param === 'points') {
+                url.searchParams.delete('plb');
+                url.searchParams.delete('pub');
+            } else {
+                url.searchParams.delete(param);
+            }
+
+            if (url.searchParams.has('page')) {
+                url.searchParams.delete('page');
+            }
+
+            window.location.href = url.toString();
+        });
     });
 
     window.addEventListener("beforeunload", function () {
