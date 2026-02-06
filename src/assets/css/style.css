@@ -158,6 +158,30 @@
     max-height: 600px;
 }
 
+.upcoming-contests-card {
+    margin-bottom: 0.5rem;
+}
+
+.upcoming-contests-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 0.5rem;
+}
+
+.upcoming-contests-list li + li {
+    margin-top: 0.5rem;
+}
+
+.upcoming-contests-card .contest-time {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.upcoming-contests-card .view-all-link {
+    display: inline-flex;
+    font-weight: 600;
+}
+
 .see-more-wrapper {
     background-color: inherit;
     position: absolute;
