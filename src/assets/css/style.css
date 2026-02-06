@@ -152,10 +152,22 @@
 .show {display:block;}
 
 .post-card {
-    margin: 16px 0 16px 0;
+    margin: 20px 0;
+    padding: 20px 22px;
     position: relative;
     overflow-y: hidden;
     max-height: 600px;
+}
+
+.post-card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.post-card-meta {
+    color: rgba(33, 37, 41, 0.55);
+    font-size: 0.95rem;
 }
 
 .see-more-wrapper {

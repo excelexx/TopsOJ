@@ -32,8 +32,8 @@
                 <div class="see-more-wrapper">
                     <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
                 </div>
-                <h3>{{ announcement["name"] }}</h3>
-                <p style="margin: 0;" class="text-muted mb-2"><i>Posted <span class="dt">{{ announcement["date"] }}</span>.</i></p>
+                <h3 class="post-card-title">{{ announcement["name"] }}</h3>
+                <p style="margin: 0;" class="post-card-meta mb-2"><i>Posted <span class="dt">{{ announcement["date"] }}</span>.</i></p>
                 <div id="announcement-{{ announcement['id'] }}" class="hidden smarkdown"></div>
                 {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                     <a href="/admin/editannouncement/{{ announcement['id'] }}"
