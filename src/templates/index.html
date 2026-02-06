@@ -26,9 +26,25 @@
 </div>
 {% endif %}
 <div class="flex-desktop">
-    <div class="flex-desktop-main">
+    <div style="flex: 3.5; overflow-x: auto">
+        <div class="d-flex flex-wrap gap-2 mb-3" id="announcement-filter">
+            <button type="button"
+                    class="btn btn-sm btn-outline-primary filter-pill active"
+                    data-filter="all">
+                All
+            </button>
+            {% for tag in announcement_tags %}
+            <button type="button"
+                    class="btn btn-sm btn-outline-primary filter-pill"
+                    data-filter="{{ tag | lower }}">
+                {{ tag }}
+            </button>
+            {% endfor %}
+        </div>
         {% for announcement in data %}
-            <div class="card post-card" style="border-radius: 15px;">
+            <div class="card post-card"
+                 style="border-radius: 15px;"
+                 data-tags="{{ announcement['tags'] | join(',') | lower }}">
                 <div class="see-more-wrapper">
                     <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
                 </div>
@@ -158,5 +174,28 @@
             document.querySelector("#confirm input[name='aid']").setAttribute("value", id);
         });
     }
+    const filterButtons = document.querySelectorAll("#announcement-filter .filter-pill");
+    const announcementCards = document.querySelectorAll(".post-card");
+    const applyFilter = (filterValue) => {
+        const normalizedFilter = filterValue.toLowerCase();
+        for (const card of announcementCards) {
+            const cardTags = (card.dataset.tags || "")
+                .split(",")
+                .map((tag) => tag.trim())
+                .filter(Boolean);
+            const matches = normalizedFilter === "all" || cardTags.includes(normalizedFilter);
+            card.style.display = matches ? "" : "none";
+        }
+    };
+    for (const button of filterButtons) {
+        button.addEventListener("click", () => {
+            for (const otherButton of filterButtons) {
+                otherButton.classList.remove("active");
+            }
+            button.classList.add("active");
+            applyFilter(button.dataset.filter || "all");
+        });
+    }
+    document.getElementById("last-week-lb").style.top = (document.getElementById("all-time-lb").offsetHeight + 20) + "px";
 </script>
 {% endblock %}
