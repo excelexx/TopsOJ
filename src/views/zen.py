@@ -4,6 +4,8 @@ from flask import Blueprint, render_template, request, session
 import os
 import threading
 
+from flask import Blueprint, render_template, request, session
+
 from application import csrf
 from app.zen.selector import select_next_problem
 from db import db
@@ -103,6 +105,80 @@ def resolve_difficulty(point_value):
             continue
         return label.title()
     return "Unknown"
+
+
+def resolve_difficulty_label(point_value):
+    if point_value is None:
+        return "unknown"
+    for label, bounds in DIFFICULTY_POINT_RANGES.items():
+        min_point, max_point = bounds
+        if min_point is not None and point_value < min_point:
+            continue
+        if max_point is not None and point_value > max_point:
+            continue
+        return label
+    return "unknown"
+
+
+def _coerce_int(value):
+    if value is None or value == "":
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _normalize_list(value):
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    if isinstance(value, str):
+        loaded = _safe_load_json(value)
+        if isinstance(loaded, list):
+            return loaded
+        return [item.strip() for item in value.split(",") if item.strip()]
+    return []
+
+
+def get_zen_payload():
+    payload = request.get_json(silent=True)
+    if payload is None:
+        payload = request.form.to_dict()
+    return payload or {}
+
+
+def update_settings(state_settings, payload, session_state):
+    incoming = {}
+    if isinstance(payload, dict):
+        payload_settings = payload.get("settings")
+        if isinstance(payload_settings, str):
+            payload_settings = _safe_load_json(payload_settings) or payload_settings
+        if isinstance(payload_settings, dict):
+            incoming.update(payload_settings)
+        for key in DEFAULT_SETTINGS:
+            if key in payload:
+                incoming[key] = payload[key]
+    if not incoming and isinstance(session_state, dict):
+        session_settings = session_state.get("settings")
+        if isinstance(session_settings, dict):
+            incoming.update(session_settings)
+    if "category" in incoming:
+        state_settings["category"] = incoming.get("category")
+    if "exclude_categories" in incoming:
+        state_settings["exclude_categories"] = _normalize_list(incoming.get("exclude_categories"))
+    if "min_point" in incoming:
+        state_settings["min_point"] = _coerce_int(incoming.get("min_point"))
+    if "max_point" in incoming:
+        state_settings["max_point"] = _coerce_int(incoming.get("max_point"))
+    if "difficulty" in incoming:
+        difficulty = incoming.get("difficulty")
+        state_settings["difficulty"] = str(difficulty).lower() if difficulty else None
+    if "include_tags" in incoming:
+        state_settings["include_tags"] = _normalize_list(incoming.get("include_tags"))
+    if "exclude_tags" in incoming:
+        state_settings["exclude_tags"] = _normalize_list(incoming.get("exclude_tags"))
 
 
 def get_zen_state(token):
@@ -229,16 +305,40 @@ def _build_selector_state(session_state, settings, pool, seen_ids):
 
 @zen.route("/zen")
 def zen_home():
-    return render_template("zen/zen.html")
+    user_id = session.get("user_id")
+    onboarding_complete = False
+    if user_id:
+        onboarding_row = db.execute(
+            "SELECT zen_onboarding_complete FROM users WHERE id=?",
+            user_id,
+        )
+        if onboarding_row:
+            onboarding_complete = bool(onboarding_row[0]["zen_onboarding_complete"])
+    return render_template(
+        "zen/zen.html",
+        show_onboarding=not onboarding_complete,
+        onboarding_complete=onboarding_complete,
+    )
 
 
 @zen.route("/zen/settings")
 def zen_settings():
-    token = get_zen_token()
-    settings = DEFAULT_SETTINGS.copy()
-    if token:
-        settings = get_zen_state(token)["settings"]
-    return render_template("zen/settings.html", settings=settings)
+    return render_template("zen_settings.html")
+
+
+@zen.route("/api/zen/onboarding", methods=["POST"])
+def zen_onboarding():
+    user_id = session.get("user_id")
+    if not user_id:
+        return json_fail("Login required", 401)
+    payload = request.get_json(silent=True) or {}
+    completed = bool(payload.get("completed"))
+    db.execute(
+        "UPDATE users SET zen_onboarding_complete=? WHERE id=?",
+        int(completed),
+        user_id,
+    )
+    return json_success({"completed": completed})
 
 
 def resolve_problem_image(problem_id):
@@ -324,8 +424,12 @@ def zen_next():
         "category": problem["category"],
         "difficulty": resolve_difficulty(problem["point_value"]),
         "description": description,
+        "description_html": description_html,
         "settings": settings,
-    })
+    }
+    if image_url:
+        payload["image_url"] = image_url
+    return json_success(payload)
 
 
 @zen.route("/api/zen/submit", methods=["POST"])
