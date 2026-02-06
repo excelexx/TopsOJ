@@ -662,9 +662,11 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         let sortLabel = 'Default';
         if (orderParam) {
             const direction = orderParam.startsWith('-') ? 'desc' : 'asc';
-            const key = orderParam.replace('-', '');
+            const key = orderParam.replace(/^-/, '');
             if (orderMap[key]) {
                 sortLabel = `${orderMap[key]} (${direction})`;
+            } else {
+                sortLabel = 'Unknown';
             }
         }
         meta.textContent = `Total results: ${totalResults} • Page: ${currentPage} • Sort: ${sortLabel}`;
