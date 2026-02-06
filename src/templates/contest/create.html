@@ -97,6 +97,34 @@
     </div>
 
     <div id="style_fields"></div>
+    <button class="btn btn-link px-0" type="button" data-bs-toggle="modal" data-bs-target="#contestStyleInstructions">
+        Contest Style Instructions
+    </button>
+    <div class="modal fade" id="contestStyleInstructions" tabindex="-1" aria-labelledby="contestStyleInstructionsLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contestStyleInstructionsLabel">Contest Style Instructions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Standard</h6>
+                    <p>Use this for typical problem sets. Configure the default submission limit and problem defaults as needed.</p>
+                    <h6>Guts</h6>
+                    <p>Guts contests support custom submission limits, per-problem locks, and optional naming rules.</p>
+                    <ul>
+                        <li>Set <strong>Total Sets</strong> and <strong>Problems Per Set</strong> in Problem Defaults if you want auto-generated IDs/names.</li>
+                        <li>Optionally customize or disable the problem ID/category regex rules in Problem Defaults.</li>
+                        <li>Use required problem locks when creating or editing each problem.</li>
+                    </ul>
+                    <h6>AMC / AIME</h6>
+                    <p>Use these for contest formats that mirror AMC/AIME scoring. Adjust problem defaults and submission limits to match your format.</p>
+                    <h6>Full Solution</h6>
+                    <p>Best for written-solution contests. You can enable file submissions in Problem Defaults.</p>
+                </div>
+            </div>
+        </div>
+    </div>
     <hr>
 
     <div class="mb-2 mt-3">
@@ -186,33 +214,32 @@
         document.getElementById('weight').style.display = this.checked ? 'block' : 'none';
     });
 
-    document.querySelector("#style-select").addEventListener("change", function() {
-        new_style = document.querySelector("#style-select").value;
-        document.querySelector("#style").value = new_style;
-        if (new_style === "guts") {
-            const gutsFields = document.querySelector("#style_fields");
-            if (!this.checked) {
-                const expCatField = document.createElement("div");
-                expCatField.className = "form-floating";
-                expCatField.innerHTML = `
-                    <input class="form-control mb-3"
-                        name="export_category"
-                        id="export_category"
-                        placeholder="Export Category"
-                        type="export_category"
-                        autocomplete="new-export_category"
-                        required>
-                    <label for="export_category">Export Category</label>
-                `;
-                gutsFields.appendChild(expCatField);
-            } else {
-                while (gutsFields.firstChild) {
-                    gutsFields.removeChild(gutsFields.firstChild);
-                }
-            }
-        } else {
-            document.querySelector("#submission_limit").disabled = true;
+    function renderStyleFields(style) {
+        const styleFields = document.querySelector("#style_fields");
+        while (styleFields.firstChild) {
+            styleFields.removeChild(styleFields.firstChild);
         }
+        if (style === "guts") {
+            const expCatField = document.createElement("div");
+            expCatField.className = "form-floating";
+            expCatField.innerHTML = `
+                <input class="form-control mb-3"
+                    name="export_category"
+                    id="export_category"
+                    placeholder="Export Category"
+                    type="export_category"
+                    autocomplete="new-export_category"
+                    required>
+                <label for="export_category">Export Category</label>
+            `;
+            styleFields.appendChild(expCatField);
+        }
+    }
+    document.querySelector("#style-select").addEventListener("change", function() {
+        const newStyle = document.querySelector("#style-select").value;
+        document.querySelector("#style").value = newStyle;
+        renderStyleFields(newStyle);
     });
+    renderStyleFields(document.querySelector("#style").value);
 </script>
 {% endblock %}

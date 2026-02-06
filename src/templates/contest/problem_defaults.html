@@ -97,8 +97,7 @@
                    id="total_sets"
                    name="total_sets"
                    placeholder="Total Sets"
-                   value="{{ defaults.get('total_sets', '') }}"
-                   required>
+                   value="{{ defaults.get('total_sets', '') }}">
             <label for="total_sets">Total Sets (for auto ID/name generation)</label>
         </div>
         <div class="form-floating">
@@ -107,9 +106,35 @@
                    id="problems_per_set"
                    name="problems_per_set"
                    placeholder="Problems Per Set"
-                   value="{{ defaults.get('problems_per_set', '') }}"
-                   required>
+                   value="{{ defaults.get('problems_per_set', '') }}">
             <label for="problems_per_set">Problems Per Set (for auto ID/name generation)</label>
+        </div>
+        <div class="form-control mb-2" style="border: 0;">
+            <input type="checkbox"
+                   id="guts_enforce_naming"
+                   name="guts_enforce_naming"
+                   {% if defaults.get('guts_enforce_naming', 1) %}checked{% endif %}>
+            <label for="guts_enforce_naming">Enforce guts naming rules?</label>
+        </div>
+        <div class="form-floating">
+            <input class="form-control mb-3"
+                   type="text"
+                   id="guts_problem_id_regex"
+                   name="guts_problem_id_regex"
+                   placeholder="Problem ID Regex"
+                   value="{{ defaults.get('guts_problem_id_regex', '') }}">
+            <label for="guts_problem_id_regex">Problem ID Regex (optional)</label>
+            <div class="form-text">Leave blank to use the default: {{ "^" ~ "(?:basic|set_bonus|s\\d+p\\d+)" ~ "$" }}.</div>
+        </div>
+        <div class="form-floating">
+            <input class="form-control mb-3"
+                   type="text"
+                   id="guts_category_regex"
+                   name="guts_category_regex"
+                   placeholder="Category Regex"
+                   value="{{ defaults.get('guts_category_regex', '') }}">
+            <label for="guts_category_regex">Category Regex (optional)</label>
+            <div class="form-text">Leave blank to use the default: {{ "^" ~ "(?:Basic|Set \\d+)" ~ "$" }}.</div>
         </div>
     {% else %}
         <div class="form-floating">
