@@ -76,79 +76,96 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
 <span class="lead">Click on a column title to sort by that column.</span>
 <div class="flex-desktop">
     <div style="flex: 3.1; overflow-x: auto;">
-        <table class="table table-hover table-full-width">
-            <thead class="table-dark" style="position: sticky; top: 0;">
-                <tr>
-                    <th scope="col" style="width: 9%;">Status</th>
-                    <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
-                    <th scope="col" style="width: 29%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
-                    <th scope="col" id="cat-col" style="width: 16%; cursor: pointer;">Category</th>
-                    <th scope="col" id="points-col" style="width: 8%; cursor: pointer;">Value</th>
-                    <th scope="col" id="solved-col" style="width: 8%; cursor: pointer;">Users</th>
-                </tr>
-            </thead>
-            <tbody class="fs-6">
-                {% for row in data %}
-                <tr>
-                    <td>
-                        {% if row["id"] in solved %}
-                            <img class="icon growable"
-                                src="/assets/images/checkmark.png"
-                                data-toggle="tooltip"
-                                alt="Solved"
-                                title="You have solved this problem."
-                                style="width: 24px; height: 24px;"
-                                onerror="this.src='/assets/images/check.png'">
-                        {% elif row["id"] in incorrect %}
-                            <img class="icon growable"
-                                src="/assets/images/blank.png"
-                                data-toggle="tooltip"
-                                alt="Attempted"
-                                title="You have attempted this problem."
-                                style="width: 24px; height: 24px;"
-                                onerror="this.src='/assets/images/blank.png'">
-                        {% else %}
-                            <img class="icon growable"
-                                src="/assets/images/wrong.png"
-                                data-toggle="tooltip"
-                                alt="Did not attempt"
-                                title="You have not attempted this problem."
-                                style="width: 24px; height: 24px;"
-                                onerror="this.src='/assets/images/times.png'">
-                        {% endif %}
-                    </td>
-                    <td>
-                        <a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a>
-                        {% if row["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
-                    </td>
-                    <td>
-                        {% if show_tags %}
-                            {% if row["tags"] %}
-                                {% for tag in row["tags"] %}
-                                    <a href='/problems?tags=["{{ tag }}"]' class="badge bg-primary rounded-pill growable" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</a>
-                                {% endfor %}
+        {% if data %}
+            <table class="table table-hover table-full-width">
+                <thead class="table-dark" style="position: sticky; top: 0;">
+                    <tr>
+                        <th scope="col" style="width: 9%;">Status</th>
+                        <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
+                        <th scope="col" style="width: 29%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
+                        <th scope="col" id="cat-col" style="width: 16%; cursor: pointer;">Category</th>
+                        <th scope="col" id="points-col" style="width: 8%; cursor: pointer;">Value</th>
+                        <th scope="col" id="solved-col" style="width: 8%; cursor: pointer;">Users</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-6">
+                    {% for row in data %}
+                    <tr>
+                        <td>
+                            {% if row["id"] in solved %}
+                                <img class="icon growable"
+                                    src="/assets/images/checkmark.png"
+                                    data-toggle="tooltip"
+                                    alt="Solved"
+                                    title="You have solved this problem."
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/check.png'">
+                            {% elif row["id"] in incorrect %}
+                                <img class="icon growable"
+                                    src="/assets/images/blank.png"
+                                    data-toggle="tooltip"
+                                    alt="Attempted"
+                                    title="You have attempted this problem."
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/blank.png'">
                             {% else %}
-                                <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
+                                <img class="icon growable"
+                                    src="/assets/images/wrong.png"
+                                    data-toggle="tooltip"
+                                    alt="Did not attempt"
+                                    title="You have not attempted this problem."
+                                    style="width: 24px; height: 24px;"
+                                    onerror="this.src='/assets/images/times.png'">
                             {% endif %}
+                        </td>
+                        <td>
+                            <a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a>
+                            {% if row["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
+                        </td>
+                        <td>
+                            {% if show_tags %}
+                                {% if row["tags"] %}
+                                    {% for tag in row["tags"] %}
+                                        <a href='/problems?tags=["{{ tag }}"]' class="badge bg-primary rounded-pill growable" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</a>
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
+                                {% endif %}
+                            {% else %}
+                                <a class="badge bg-danger rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center;">Hidden</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ row["category"] }}</td>
+                        <td>{{ row["point_value"] }}</td>
+                        {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
+                            <td><a href="/admin/submissions?problem_id={{ row["id"] }}&correct=AC">
+                                {{ row["sols"] }}
+                            </a></td>
                         {% else %}
-                            <a class="badge bg-danger rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center;">Hidden</span>
+                            <td><a href="/submissions?problem_id={{ row["id"] }}&correct=AC">
+                                {{ row["sols"] }}
+                            </a></td>
                         {% endif %}
-                    </td>
-                    <td>{{ row["category"] }}</td>
-                    <td>{{ row["point_value"] }}</td>
-                    {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-                        <td><a href="/admin/submissions?problem_id={{ row["id"] }}&correct=AC">
-                            {{ row["sols"] }}
-                        </a></td>
-                    {% else %}
-                        <td><a href="/submissions?problem_id={{ row["id"] }}&correct=AC">
-                            {{ row["sols"] }}
-                        </a></td>
-                    {% endif %}
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="card shadow-sm border-0" style="min-height: 240px;">
+                <div class="card-body d-flex flex-column align-items-center justify-content-center text-center p-4">
+                    <h3 class="mb-2">No problems match these filters yet.</h3>
+                    <p class="text-muted mb-3">Try broadening the search to keep exploring new challenges.</p>
+                    <div class="mb-3">
+                        <div class="fw-semibold mb-2">Suggested actions:</div>
+                        <ul class="list-unstyled mb-0">
+                            <li>Clear the active filters.</li>
+                            <li>Try fewer tags or a different category.</li>
+                        </ul>
+                    </div>
+                    <a class="btn btn-danger btn-lg px-4" href="/problems">Reset Filters</a>
+                </div>
+            </div>
+        {% endif %}
     </div>
     <div style="flex: 1.4; margin-left: 1.5%; height: auto;">
         <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
