@@ -155,6 +155,76 @@
         box-shadow: 0 10px 22px rgba(13, 110, 253, 0.2);
     }
 
+    .filter-btn {
+        position: relative;
+        border-radius: 14px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: linear-gradient(135deg, #ffffff 0%, #f1f5ff 100%);
+        color: #0f172a;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .filter-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.2);
+        border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .filter-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 10px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .filter-btn:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35), 0 16px 32px rgba(15, 23, 42, 0.2);
+    }
+
+    .filter-btn--primary {
+        border: none;
+        background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+    }
+
+    .filter-btn--primary:hover {
+        background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+    }
+
+    .filter-btn--outline {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(37, 99, 235, 0.45);
+        color: #1d4ed8;
+    }
+
+    .filter-btn--outline:hover {
+        background: rgba(37, 99, 235, 0.12);
+        border-color: rgba(37, 99, 235, 0.6);
+        color: #1e40af;
+    }
+
+    .filter-btn--danger {
+        border: none;
+        background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+    }
+
+    .filter-btn--danger:hover {
+        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    }
+
+    .quick-filter {
+        border-radius: 999px;
+    }
+
+    .quick-filter.filter-btn {
+        padding: 0.4rem 1.2rem;
+    }
+
     @media (max-width: 990.98px) {
         .flex-desktop {
             display: flex;
@@ -193,7 +263,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             <h4 class="mb-1">Smart Suggestions</h4>
             <p class="mb-0 text-muted">Personalized picks, trendsetters, and fresh additions for your next session.</p>
         </div>
-        <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#smartSuggestionsModal">
+        <button class="btn filter-btn filter-btn--primary btn-lg" data-bs-toggle="modal" data-bs-target="#smartSuggestionsModal">
             Open Smart Suggestions
         </button>
     </div>
@@ -201,9 +271,9 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
 <div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div><br>
 <div class="text-muted small mt-1" id="pagination-meta" data-total="{{ total_problems }}"></div>
 <div class="d-flex flex-wrap gap-2 mb-3">
-    <button class="btn btn-outline-primary quick-filter" type="button" data-param="clienthidesolves" data-value="true">Unsolved</button>
-    <button class="btn btn-outline-primary quick-filter" type="button" data-param="nosolves" data-value="true">Zero solves</button>
-    <button class="btn btn-outline-primary quick-filter" type="button" data-order="-points">High value</button>
+    <button class="btn filter-btn filter-btn--outline quick-filter" type="button" data-param="clienthidesolves" data-value="true">Unsolved</button>
+    <button class="btn filter-btn filter-btn--outline quick-filter" type="button" data-param="nosolves" data-value="true">Zero solves</button>
+    <button class="btn filter-btn filter-btn--outline quick-filter" type="button" data-order="-points">High value</button>
 </div><br>
 <span class="lead">Click on a column title to sort by that column.</span>
 {% set has_category_filter = selected %}
@@ -224,7 +294,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 <span class="filter-chip__label">Active filters</span>
                 <span class="badge rounded-pill bg-primary">{{ active_filters.count }}</span>
             </div>
-            <button type="button" class="btn btn-sm btn-outline-secondary" id="clear-all-filters">Clear all</button>
+            <button type="button" class="btn btn-sm filter-btn filter-btn--outline" id="clear-all-filters">Clear all</button>
         </div>
         <div class="filter-chips-row">
             {% if has_category_filter %}
@@ -348,7 +418,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                             <li>Try fewer tags or a different category.</li>
                         </ul>
                     </div>
-                    <a class="btn btn-danger btn-lg px-4" href="/problems">Reset Filters</a>
+                    <a class="btn filter-btn filter-btn--danger btn-lg px-4" href="/problems">Reset Filters</a>
                 </div>
             </div>
         {% endif %}
@@ -360,20 +430,20 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 <p class="text-muted small mb-0">Refine your practice set with precision controls.</p>
             </div>
             <div class="card-body pt-2">
-                <button class="btn btn-outline-info w-100 fs-5 mb-2" id="save-filter">Save Filter</button>
+                <button class="btn filter-btn filter-btn--outline w-100 fs-5 mb-2" id="save-filter">Save Filter</button>
                 <div class="filter-advanced">
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" id="stack-filters-toggle">
                         <label class="form-check-label" for="stack-filters-toggle">Stack filters (advanced)</label>
                     </div>
                     <p class="text-muted small mb-2">Stage multiple filters, then apply them in one request.</p>
-                    <button class="btn btn-primary w-100" id="apply-stacked-filters" type="button" disabled>Apply staged filters</button>
+                    <button class="btn filter-btn filter-btn--primary w-100" id="apply-stacked-filters" type="button" disabled>Apply staged filters</button>
                     <div class="small text-muted mt-2" id="stacked-filters-status">Staging is off.</div>
                 </div>
             <div class="filter-section">
                 <h5 class="filter-section-title">Category</h5>
                 <div class="dropdown mb-2">
-                    <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
+                    <button class="btn filter-btn filter-btn--outline dropdown-toggle p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown"><b>Filter Category<span class="caret bg-white"></span></b></button>
                     <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
                         <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
                         <li><div class="dropdown-divider mb-3" style="margin-left: 2px;"><div></li>
@@ -393,7 +463,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     <input class="form-control mb-3" type="text" id="search-by-title" placeholder=""{% if title %} value="{{ title }}"{% endif %}>
                     <label for="search-by-title">Title / ID</label>
                     <div class="input-group-append">
-                        <button class="btn btn-outline-info" id="filter-problem-name" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Filter</button>
+                        <button class="btn filter-btn filter-btn--primary" id="filter-problem-name" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Filter</button>
                     </div>
                 </div>
             </div>
@@ -403,13 +473,13 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem">
                     <label for="Search for anything in the problem description">Full Text Search</label>
                     <div class="input-group-append">
-                        <button onclick="search_problems()" class="btn btn-outline-info" id="search-problem" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Search</button>
+                        <button onclick="search_problems()" class="btn filter-btn filter-btn--primary" id="search-problem" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Search</button>
                     </div>
                 </div>
             </div>
             <div class="filter-section" id="points-search">
                 <h5 class="filter-section-title">Points</h5>
-                <button class="btn btn-outline-info w-100 d-block mb-3 fs-4" id="filter-points" type="button" style="cursor: pointer;">Filter by Points</button>
+                <button class="btn filter-btn filter-btn--primary w-100 d-block mb-3 fs-4" id="filter-points" type="button" style="cursor: pointer;">Filter by Points</button>
                 <div style="display: flex; align-items: center; justify-content: space-between;">
                     <b style="font-size: 23px;">Points Range:</b>
                     <span class="values" style="margin-left: 10px; display: block;">
@@ -429,7 +499,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </div>
             <div class="filter-section" id="tag-search">
                 <h5 class="filter-section-title">Tags</h5>
-                <button class="btn btn-outline-info w-100 d-block mb-3 fs-4" id="filter-tags" style="cursor: pointer;">Filter by Tags</button> 
+                <button class="btn filter-btn filter-btn--primary w-100 d-block mb-3 fs-4" id="filter-tags" style="cursor: pointer;">Filter by Tags</button> 
                 <div id="tags" style="height: 250px; overflow-y: scroll; border: 1px solid gray; border-radius: 5px; padding: 2px;">
                     <ul id="taglist" class="list-group">
                         {% for tag in tags %}
@@ -448,8 +518,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </div>
             <div class="filter-section">
                 <h5 class="filter-section-title">Random &amp; Reset</h5>
-                <button class="btn btn-outline-info w-100 fs-5 mb-2" id="get-random-item">Get Random Problem</button>
-                <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
+                <button class="btn filter-btn filter-btn--outline w-100 fs-5 mb-2" id="get-random-item">Get Random Problem</button>
+                <a href="/problems" class="btn filter-btn filter-btn--danger w-100 fs-5" id="reset-filters">Reset Filters</a>
             </div>
             </div>
         </div>
@@ -471,10 +541,10 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                         <h5 class="mb-2">Quick Filters</h5>
                         <p class="smart-widget__meta mb-3">Jump straight to the practice set you want.</p>
                         <div class="smart-widget__actions d-grid gap-2">
-                            <button class="btn btn-outline-primary quick-filter" id="zero-solves" data-param="nosolves" data-value="true" data-bs-dismiss="modal">Problems with Zero Solves</button>
-                            <button class="btn btn-outline-primary quick-filter" id="client-hide-solves" data-param="clienthidesolves" data-value="true" data-bs-dismiss="modal">Problems I Haven't Solved</button>
-                            <button class="btn btn-outline-primary quick-filter" id="silly" data-param="silly" data-value="true" data-bs-dismiss="modal">Problems I Sillied</button>
-                            <button class="btn btn-outline-primary quick-filter" id="bookmark" data-param="bookmarked" data-value="true" data-bs-dismiss="modal">Problems I Bookmarked</button>
+                            <button class="btn filter-btn filter-btn--outline quick-filter" id="zero-solves" data-param="nosolves" data-value="true" data-bs-dismiss="modal">Problems with Zero Solves</button>
+                            <button class="btn filter-btn filter-btn--outline quick-filter" id="client-hide-solves" data-param="clienthidesolves" data-value="true" data-bs-dismiss="modal">Problems I Haven't Solved</button>
+                            <button class="btn filter-btn filter-btn--outline quick-filter" id="silly" data-param="silly" data-value="true" data-bs-dismiss="modal">Problems I Sillied</button>
+                            <button class="btn filter-btn filter-btn--outline quick-filter" id="bookmark" data-param="bookmarked" data-value="true" data-bs-dismiss="modal">Problems I Bookmarked</button>
                         </div>
                     </div>
                     <div class="card smart-widget p-3">
@@ -490,7 +560,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                                         </div>
                                         <span class="badge bg-light text-dark">{{ problem['sols'] }} solves</span>
                                     </div>
-                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm btn-outline-primary mt-2">View Problem</a>
+                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--outline mt-2">View Problem</a>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -508,7 +578,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                                                 <div class="smart-widget__meta">Problem {{ problem['pid'] }}</div>
                                             </div>
                                         </div>
-                                        <a href="/problem/{{ problem['pid'] }}" class="btn btn-sm btn-outline-primary mt-2">View Problem</a>
+                                        <a href="/problem/{{ problem['pid'] }}" class="btn btn-sm filter-btn filter-btn--outline mt-2">View Problem</a>
                                     </li>
                                 {% endfor %}
                             </ul>
@@ -528,7 +598,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                                             <div class="smart-widget__meta">{{ problem['category'] }}</div>
                                         </div>
                                     </div>
-                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm btn-outline-primary mt-2">View Problem</a>
+                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--outline mt-2">View Problem</a>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -546,7 +616,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                                         </div>
                                         <span class="badge bg-warning text-dark">{{ problem['cnt'] }} first misses</span>
                                     </div>
-                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm btn-outline-primary mt-2">View Problem</a>
+                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--outline mt-2">View Problem</a>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -554,7 +624,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     <div class="card smart-widget p-3">
                         <h5 class="mb-2">Mock Generator</h5>
                         <p class="smart-widget__meta mb-3">Build full-length mocks with real contest pacing and curated problems.</p>
-                        <a href="/mathgym/mockgenerator" class="btn btn-primary">Visit the Mock Generator</a>
+                        <a href="/mathgym/mockgenerator" class="btn filter-btn filter-btn--primary">Visit the Mock Generator</a>
                         <p class="text-muted mt-3 mb-0">If you want to write real mocks, this is your professional-grade starting point.</p>
                     </div>
                 </div>
@@ -582,7 +652,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
 
         button.innerText = 'Previous Filter';
         button.id = "prev-filter";
-        button.className = "btn btn-outline-info w-100 fs-5 mb-1";
+        button.className = "btn filter-btn filter-btn--outline w-100 fs-5 mb-1";
 
         console.log(prev_url);
 
