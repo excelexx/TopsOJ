@@ -35,12 +35,7 @@
                     {% if session.user_id %}
                         <ul class="navbar-nav me-auto">
                             <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
-                            <li class="nav-li">
-                                <a class="nav-link" href="/zen">
-                                    Math Gym
-                                    <span class="d-block small text-white-50">Infinite practice. Zero distractions.</span>
-                                </a>
-                            </li>
+                            <li class="nav-li"><a class="nav-link" href="/gym">Math Gym</a></li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
                             <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
                             <li class="nav-li"><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
@@ -85,12 +80,7 @@
                     {% else %}
                         <ul class="navbar-nav me-auto">
                             <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
-                            <li class="nav-li">
-                                <a class="nav-link" href="/zen">
-                                    Math Gym
-                                    <span class="d-block small text-white-50">Infinite practice. Zero distractions.</span>
-                                </a>
-                            </li>
+                            <li class="nav-li"><a class="nav-link" href="/gym">Math Gym</a></li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
                             <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
@@ -160,15 +150,14 @@
                         <div class="col-lg-8 col-xl-7 col-xxl-6 mt-3">
                             <div class="my-5 text-center text-xl-start hero-content">
                                 <h1 class="display-3 fw-bolder text-white mb-2"><b>Tops Online Judge</b></h1>
-                                <p class="lead fw-normal text-white-50 fs-4" style="margin-top: 15px; margin-bottom: 25px;">Welcome to <b style="background: -webkit-linear-gradient(45deg, #8b2f2f, #b16547); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" class="fw-bold"><b>TopsOJ</b></b> - a robust, lightweight, and powerful online math solving platform with thousands of problems for anyone who is interested. Track your progress and rise the ranks! We are an <b>official registered Not-for-Profit Organization</b>.</p>
+                                <p class="lead fw-normal text-white-50 fs-4" style="margin-top: 15px; margin-bottom: 25px;">Welcome to <b style="background: -webkit-linear-gradient(45deg, #f06292, #8e44ad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" class="fw-bold"><b>TopsOJ</b></b> - a robust, lightweight, and powerful online math solving platform with thousands of problems for anyone who is interested. Track your progress and rise the ranks! We are an <b>official registered Not-for-Profit Organization</b>.</p>
 
                                 <div>
-                                    <span id="ojIs">TopsOJ is a </span><span id="typingText"></span><span id="flashCursor">|</span>
+                                    <p id="ojIs">TopsOJ is a </p><p id="typingText"></p><p id="flashCursor">|</p>
                                     <br><br>
                                 </div>
                                 
                                 <div class="hero-cta">
-                                    <a class="btn btn-primary btn-lg fw-bold hero-cta__btn" href="/zen">Math Gym</a>
                                     <a class="btn btn-primary btn-lg fw-bold hero-cta__btn" href="/register">Register</a>
                                     <a class="btn btn-outline-light btn-lg fw-bold hero-cta__btn" href="/login">Log In</a>
                                     <a id="learnMore" class="btn btn-ghost-light btn-lg fw-bold hero-cta__btn" href="#features">
