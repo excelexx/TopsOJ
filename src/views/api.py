@@ -568,17 +568,17 @@ def get_problems():
 
     solved=request.form.get("solved")
     #none -> no limit, true -> only solved, false -> only unsolved
-	user_id=get_user_id()
-	if user_id:
-	    #user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
-	    if solved=="true":
-	        solved = True
-	    elif solved=="false":
-	        solved = False
-	    else:
-	        solved = None
-	else:
-		solved = None
+    user_id = get_user_id()
+    if user_id:
+        #user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
+        if solved == "true":
+            solved = True
+        elif solved == "false":
+            solved = False
+        else:
+            solved = None
+    else:
+        solved = None
 
     count_query="SELECT COUNT(*) AS cnt FROM problems p"
     query="SELECT id, name, (ps.problem_id IS NOT NULL) AS solved FROM problems p"
