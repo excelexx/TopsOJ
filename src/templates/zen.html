@@ -239,9 +239,19 @@
         }
     }
 
+    function getSessionPayload() {
+        if (window.ZenSession && typeof window.ZenSession.getSessionPayload === "function") {
+            return window.ZenSession.getSessionPayload();
+        }
+        return {};
+    }
+
     async function fetchNextProblem() {
         setStatus("Loading problem...", "is-loading");
-        const payload = gatherFilters();
+        const payload = {
+            ...gatherFilters(),
+            ...getSessionPayload(),
+        };
         try {
             const response = await fetch("/api/zen/next", {
                 method: "POST",
@@ -277,6 +287,7 @@
         setStatus("Submitting...", "is-loading");
         const payload = {
             ...gatherFilters(),
+            ...getSessionPayload(),
             problem_id: zenState.currentProblemId,
             answer,
         };
