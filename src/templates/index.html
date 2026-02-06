@@ -26,7 +26,7 @@
 </div>
 {% endif %}
 <div class="flex-desktop">
-    <div style="flex: 3.5; overflow-x: auto">
+    <div class="flex-desktop-main">
         {% for announcement in data %}
             <div class="card post-card" style="border-radius: 15px;">
                 <div class="see-more-wrapper">
@@ -56,7 +56,7 @@
             </div>
         {% endfor %}
     </div>
-    <div style="flex: 1;" class="mx-2">
+    <div class="flex-desktop-sidebar mx-2">
         <div class="card sticky" style="max-height: 275px; top: 1em!important;" id="all-time-lb">
             <h3>Most Points (All Time)</h3>
             <table class="table table-hover table-full-width">
@@ -78,7 +78,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="card sticky mt-2" style="top: 300px; max-height: 450px; overflow: auto;" id="last-week-lb">
+        <div class="card sticky mt-2 leaderboard-last-week" id="last-week-lb">
             <h3>Most Points (Last 7 Days)</h3>
             <table class="table table-hover table-full-width">
                 <thead class="table-dark">
@@ -142,6 +142,5 @@
             document.querySelector("#confirm input[name='aid']").setAttribute("value", id);
         });
     }
-    document.getElementById("last-week-lb").style.top = (document.getElementById("all-time-lb").offsetHeight + 20) + "px";
 </script>
 {% endblock %}
