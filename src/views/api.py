@@ -549,16 +549,13 @@ def get_recommend_problems():
 
 @api.route("/problems",methods=["POST"])
 @limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
-@api_login_required
+#@api_login_required
 @csrf.exempt
 def get_problems():
-    user_id=get_user_id()
-    user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
-
     #currently supported parameters:
     #1. title: string, could be null
     #2. page: int, could be null
-    #3. solved: true/false, could be null
+    #3. solved: true/false, could be null (if not logged in: automatically null)
 
     title=request.form.get("title")
     page=request.form.get("page")
@@ -571,12 +568,17 @@ def get_problems():
 
     solved=request.form.get("solved")
     #none -> no limit, true -> only solved, false -> only unsolved
-    if solved=="true":
-        solved = True
-    elif solved=="false":
-        solved = False
-    else:
-        solved = None
+	user_id=get_user_id()
+	if user_id:
+	    #user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
+	    if solved=="true":
+	        solved = True
+	    elif solved=="false":
+	        solved = False
+	    else:
+	        solved = None
+	else:
+		solved = None
 
     count_query="SELECT COUNT(*) AS cnt FROM problems p"
     query="SELECT id, name, (ps.problem_id IS NOT NULL) AS solved FROM problems p"
