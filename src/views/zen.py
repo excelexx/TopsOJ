@@ -1,6 +1,4 @@
 import json
-
-from flask import Blueprint, render_template, request, session
 import os
 import threading
 
@@ -10,6 +8,7 @@ from application import csrf
 from app.zen.selector import select_next_problem
 from db import db
 from helpers import json_fail, json_success, read_file, record_problem_submission, verify_flag
+import zen as zen_module
 
 zen = Blueprint("zen", __name__)
 
@@ -419,7 +418,8 @@ def zen_next():
         description = read_file(description_html_path)
     elif os.path.exists(description_md_path):
         description = read_file(description_md_path)
-    return json_success({
+    description_html = description
+    payload = {
         "problem_id": selected_id,
         "name": problem["name"],
         "point_value": problem["point_value"],
@@ -429,6 +429,7 @@ def zen_next():
         "description_html": description_html,
         "settings": settings,
     }
+    image_url = resolve_problem_image(selected_id)
     if image_url:
         payload["image_url"] = image_url
     return json_success(payload)
