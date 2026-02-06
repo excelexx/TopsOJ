@@ -976,6 +976,225 @@
     {
       "schema_version": 1,
       "course": {
+        "id": "intro-geometry",
+        "name": "Intro Geometry",
+        "summary_md": "Build geometric reasoning with angles, shapes, and coordinate tools.",
+        "summary_html": "<p>Build geometric reasoning with angles, shapes, and coordinate tools.</p>",
+        "description_md": "## Goal\nBuild foundational geometric reasoning with angles, shapes, and coordinate tools.\n\n## Prerequisites\n- Comfort with arithmetic and fractions.\n- Familiarity with basic algebraic notation is helpful but not required.\n\n## Modules\n1. Angles and lines\n2. Triangles\n3. Quadrilaterals and polygons\n4. Circles\n5. Coordinate geometry\n\n## Resources\n- AoPS Introduction to Geometry\n- Khan Academy Geometry Basics\n\n## Assessments\n- Module check-ins and cumulative quizzes.\n- Capstone mixed problem set.\n\n## Problems\nProblems placeholder.",
+        "description_html": "<h2>Goal</h2><p>Build foundational geometric reasoning with angles, shapes, and coordinate tools.</p><h2>Prerequisites</h2><ul><li>Comfort with arithmetic and fractions.</li><li>Familiarity with basic algebraic notation is helpful but not required.</li></ul><h2>Modules</h2><ol><li>Angles and lines</li><li>Triangles</li><li>Quadrilaterals and polygons</li><li>Circles</li><li>Coordinate geometry</li></ol><h2>Resources</h2><ul><li>AoPS Introduction to Geometry</li><li>Khan Academy Geometry Basics</li></ul><h2>Assessments</h2><ul><li>Module check-ins and cumulative quizzes.</li><li>Capstone mixed problem set.</li></ul><h2>Problems</h2><p>Problems placeholder.</p>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "angles-lines",
+          "title": "Angles and Lines",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Angles and lines overview",
+              "order": 1,
+              "summary_md": "**Angles and lines** builds key skills with guided examples and practice.",
+              "content_md": "# Angles and lines\n## Key Ideas\n- Identify angle relationships and line pairs.\n- Apply angle sum and supplementary rules.\n- Translate geometric language into equations.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Geometry",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/intro-geometry"
+                },
+                {
+                  "title": "Khan Academy Geometry Basics",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/geometry/hs-geo-foundations"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Angles and lines Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Problems placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "triangles",
+          "title": "Triangles",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-02",
+              "title": "Triangle basics",
+              "order": 1,
+              "summary_md": "**Triangles** builds key skills with guided examples and practice.",
+              "content_md": "# Triangles\n## Key Ideas\n- Classify triangles by sides and angles.\n- Use triangle sum and inequality theorems.\n- Apply congruence and similarity criteria.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Geometry",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/intro-geometry"
+                },
+                {
+                  "title": "Khan Academy Geometry Basics",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/geometry/hs-geo-foundations"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Triangles Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Problems placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quadrilaterals-polygons",
+          "title": "Quadrilaterals and Polygons",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "lesson-03",
+              "title": "Quadrilaterals and polygons overview",
+              "order": 1,
+              "summary_md": "**Quadrilaterals and polygons** builds key skills with guided examples and practice.",
+              "content_md": "# Quadrilaterals and polygons\n## Key Ideas\n- Compare properties of common quadrilaterals.\n- Use interior and exterior angle sums.\n- Analyze regular and irregular polygons.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Geometry",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/intro-geometry"
+                },
+                {
+                  "title": "Khan Academy Geometry Basics",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/geometry/hs-geo-foundations"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "Quadrilaterals and polygons Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Problems placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "circles",
+          "title": "Circles",
+          "order": 4,
+          "lessons": [
+            {
+              "id": "lesson-04",
+              "title": "Circle relationships",
+              "order": 1,
+              "summary_md": "**Circles** builds key skills with guided examples and practice.",
+              "content_md": "# Circles\n## Key Ideas\n- Relate radius, diameter, arc, and central angles.\n- Use chord and tangent properties.\n- Solve problems with circumference and area.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Geometry",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/intro-geometry"
+                },
+                {
+                  "title": "Khan Academy Geometry Basics",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/geometry/hs-geo-foundations"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Circles Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Problems placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coordinate-geometry",
+          "title": "Coordinate Geometry",
+          "order": 5,
+          "lessons": [
+            {
+              "id": "lesson-05",
+              "title": "Coordinate geometry toolkit",
+              "order": 1,
+              "summary_md": "**Coordinate geometry** builds key skills with guided examples and practice.",
+              "content_md": "# Coordinate geometry\n## Key Ideas\n- Use the distance and midpoint formulas.\n- Connect slope to parallel and perpendicular lines.\n- Interpret geometric loci on the coordinate plane.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Geometry",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/intro-geometry"
+                },
+                {
+                  "title": "Khan Academy Geometry Basics",
+                  "type": "course",
+                  "url": "https://www.khanacademy.org/math/geometry/hs-geo-foundations"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-05-ps",
+                  "title": "Coordinate geometry Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-05-p1",
+                      "title": "Problems placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
         "id": "combinatorics-essentials",
         "name": "Combinatorics Essentials",
         "summary_md": "Count systematically with permutations, combinations, and recursion.",
