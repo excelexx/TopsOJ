@@ -42,6 +42,24 @@
     .smart-widget__actions .btn {
         text-align: left;
     }
+
+    .filter-section {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .filter-section:last-of-type {
+        border-bottom: none;
+    }
+
+    .filter-section-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
 </style>
 <h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
 {% if is_ongoing_contest %}
@@ -171,21 +189,25 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         <div class="card sticky" style="overflow-y: scroll; height: 57vh;">
             <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
             <button class="btn btn-outline-info w-100 fs-5 mb-1" id="save-filter">Save Filter</button>
-            <div class="dropdown mb-2">
-                <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
-                <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
-                    <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
-                    <li><div class="dropdown-divider mb-3" style="margin-left: 2px;"><div></li>
-                    {% for category in categories %}
-                        {% if selected == category['category'] %}
-                            <a title="You are currently filtering this category." class="dropdown-item"><option disabled style="background-color: lightgray; cursor: not-allowed;">{{ category['category'] }}</option></a>
-                        {% else %}
-                            <a class="dropdown-item category-select" style="color: white!important; z-index: 9999!important;"><option>{{ category['category'] }}</option></a>
-                        {% endif %}
-                    {% endfor %}
+            <div class="filter-section">
+                <h5 class="filter-section-title">Category</h5>
+                <div class="dropdown mb-2">
+                    <button class="btn btn-primary dropdown-toggle bg-transparent p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown" style="border: 1.5px solid #741F22; color: #741F22;"><b>Filter Category<span class="caret bg-white"></span></b></button>
+                    <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
+                        <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
+                        <li><div class="dropdown-divider mb-3" style="margin-left: 2px;"><div></li>
+                        {% for category in categories %}
+                            {% if selected == category['category'] %}
+                                <a title="You are currently filtering this category." class="dropdown-item"><option disabled style="background-color: lightgray; cursor: not-allowed;">{{ category['category'] }}</option></a>
+                            {% else %}
+                                <a class="dropdown-item category-select" style="color: white!important; z-index: 9999!important;"><option>{{ category['category'] }}</option></a>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
-            <div id="title-search" style="margin-bottom: -1em;">
+            <div class="filter-section" id="title-search">
+                <h5 class="filter-section-title">Title / ID</h5>
                 <div class="form-floating d-flex">
                     <input class="form-control mb-3" type="text" id="search-by-title" placeholder=""{% if title %} value="{{ title }}"{% endif %}>
                     <label for="search-by-title">Title / ID</label>
@@ -194,7 +216,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     </div>
                 </div>
             </div>
-            <div id="search" class="mt-3">
+            <div class="filter-section" id="search">
+                <h5 class="filter-section-title">Full Text</h5>
                 <div class="form-floating" style="display: flex; margin-bottom: -10px;">
                     <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem">
                     <label for="Search for anything in the problem description">Full Text Search</label>
@@ -203,7 +226,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     </div>
                 </div>
             </div>
-            <div id="points-search">
+            <div class="filter-section" id="points-search">
+                <h5 class="filter-section-title">Points</h5>
                 <button class="btn btn-outline-info w-100 d-block mb-3 fs-4" id="filter-points" type="button" style="cursor: pointer;">Filter by Points</button>
                 <div style="display: flex; align-items: center; justify-content: space-between;">
                     <b style="font-size: 23px;">Points Range:</b>
@@ -222,7 +246,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     </div>
                 </div>
             </div>
-            <div id="tag-search">
+            <div class="filter-section" id="tag-search">
+                <h5 class="filter-section-title">Tags</h5>
                 <button class="btn btn-outline-info w-100 d-block mb-3 fs-4" id="filter-tags" style="cursor: pointer;">Filter by Tags</button> 
                 <div id="tags" style="height: 250px; overflow-y: scroll; border: 1px solid gray; border-radius: 5px; padding: 2px;">
                     <ul id="taglist" class="list-group">
@@ -240,9 +265,11 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     <br>
                 </div>
             </div>
-            <button class="btn btn-outline-info w-100 fs-5" id="get-random-item">Get Random Problem</button>
-            <hr>
-            <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
+            <div class="filter-section">
+                <h5 class="filter-section-title">Random &amp; Reset</h5>
+                <button class="btn btn-outline-info w-100 fs-5 mb-2" id="get-random-item">Get Random Problem</button>
+                <a href="/problems" class="btn btn-outline-danger w-100 fs-5" id="reset-filters">Reset Filters</a>
+            </div>
         </div>
     </div>
 </div>
