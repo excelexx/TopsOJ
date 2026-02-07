@@ -607,7 +607,7 @@ def login():
 @app.route("/login-required")
 def login_required_page():
     next_url = request.args.get("next") or "/"
-    if "//" in next_url or ":" in next_url:
+    if "//" in next_url or ":" in next_url or not next_url.startswith("/"):
         next_url = "/"
     message = request.args.get("message") or "Sign in to keep your progress synced."
     return render_template("zen/login_required.html", message=message, next_url=next_url)
