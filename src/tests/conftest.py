@@ -65,10 +65,6 @@ def database():
          "'end' datetime NOT NULL, 'scoreboard_visible' boolean NOT NULL DEFAULT (1), "
          "'scoreboard_key' varchar(36), 'duration_seconds' integer, 'use_window_timer' boolean NOT NULL DEFAULT(1))"))
     db.execute(
-        ("CREATE TABLE 'courses' ('id' varchar(64) NOT NULL, "
-         "'name' varchar(256) NOT NULL, 'public' boolean NOT NULL DEFAULT(0), "
-         "'date_created' datetime NOT NULL)"))
-    db.execute(
         ("CREATE TABLE 'announcements' ('id' integer PRIMARY KEY NOT NULL, "
          "'name' varchar(256) NOT NULL, 'date' datetime NOT NULL)"))
     db.execute(
@@ -91,17 +87,6 @@ def database():
     db.execute(
         ("CREATE TABLE 'problem_solved' ('user_id' integer NOT NULL, "
          "'problem_id' varchar(64) NOT NULL)"))
-    db.execute(
-        ("CREATE TABLE 'course_enrollments' ('user_id' integer NOT NULL, "
-         "'course_id' varchar(64) NOT NULL, "
-         "'enrolled_at' datetime NOT NULL DEFAULT (datetime('now')), "
-         "PRIMARY KEY ('user_id', 'course_id'))"))
-    db.execute(
-        ("CREATE TABLE 'course_progress' ('user_id' integer NOT NULL, "
-         "'course_id' varchar(64) NOT NULL, "
-         "'progress_percent' integer NOT NULL DEFAULT(0), "
-         "'completed_at' datetime, 'last_accessed' datetime, "
-         "PRIMARY KEY ('user_id', 'course_id'))"))
     db.execute(
         ("CREATE TABLE user_perms ('id' integer PRIMARY KEY NOT NULL, "
          "'user_id' integer NOT NULL, 'perm_id' integer NOT NULL)"))
