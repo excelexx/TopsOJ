@@ -249,8 +249,10 @@ def get_user_id():#to be used in both session and api login
     key=get_api_key()
     if key:
         from application import db
-        user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
-        return user_id
+        user_rows = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))
+        if user_rows:
+            return user_rows[0]['id']
+        return None
     return None
 
 def api_logged_in() -> bool:
@@ -336,7 +338,7 @@ def api_get_perms() -> set:
 
     # Check API key
     from application import db
-    user = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(request.args["key"]))
+    user = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))
     if len(user) == 0:
         return set()
     perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user[0]["id"])
