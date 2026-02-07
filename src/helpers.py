@@ -173,7 +173,10 @@ def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems W
     from application import db
     can_next, can_prev = False, False
     nxt, prev = "", ""
-    contest_problem = bool(db.execute("SELECT contest_problem AS cp FROM problems WHERE id=:pid", pid=problem_id)[0]['cp'])
+    if not data:
+        return can_next, can_prev, nxt, prev
+    contest_rows = db.execute("SELECT contest_problem AS cp FROM problems WHERE id=:pid", pid=problem_id)
+    contest_problem = bool(contest_rows[0]['cp']) if contest_rows else False
 
     if (contest_problem):
         p_number = int(data[0]['name'].split()[-1])
@@ -182,7 +185,8 @@ def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems W
         if p_number > 1:
             can_prev = True
             prev = "/problem/"+decrement(data[0]['id'])
-        if p_number < int(db.execute("SELECT contest_problem_num AS cpn FROM problems WHERE id=:pid", pid=problem_id)[0]['cpn']):
+        contest_num_rows = db.execute("SELECT contest_problem_num AS cpn FROM problems WHERE id=:pid", pid=problem_id)
+        if contest_num_rows and p_number < int(contest_num_rows[0]['cpn']):
             can_next = True
             nxt = "/problem/"+increment(data[0]['id'])
 
