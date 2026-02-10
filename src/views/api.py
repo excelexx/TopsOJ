@@ -580,7 +580,7 @@ def get_recommend_problems():
 
 
 @api.route("/problems",methods=["POST"])
-@limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
+#@limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
 #@api_login_required
 @csrf.exempt
 def get_problems():
@@ -613,13 +613,14 @@ def get_problems():
         solved = None
 
     count_query="SELECT COUNT(*) AS cnt FROM problems p"
-    query="SELECT id, name, (ps.problem_id IS NOT NULL) AS solved FROM problems p"
+    query="SELECT id, name, (ps.problem_id IS NOT NULL) AS solved FROM problems p" if user_id is not None else "SELECT id, name FROM problems p"
     modifier = " WHERE (draft=0 AND private=0"
     args=[]
 
-    count_query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-    query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-    args.append(user_id)
+    if user_id is not None:
+        count_query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
+        query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
+        args.append(user_id)
 
     if solved is not None:
         if solved:
