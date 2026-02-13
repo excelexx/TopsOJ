@@ -580,7 +580,7 @@ def get_recommend_problems():
 
 
 @api.route("/problems",methods=["POST"])
-#@limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
+@limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
 #@api_login_required
 @csrf.exempt
 def get_problems():
