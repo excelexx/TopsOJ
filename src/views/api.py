@@ -479,7 +479,17 @@ def login():
     
     logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) "
                  "logged in on {request.form.get('platform')}"), extra={"section": "api"})
-    new_key = str(uuid.uuid4())+str(uuid.uuid4())
+    
+    for i in range(5):
+        new_key = str(uuid.uuid4())+str(uuid.uuid4())
+        cache = db.execute("SELECT * FROM api_keys WHERE apikey = ?", sha256sum(new_key))
+
+        if len(cache)==0:
+            break
+
+        if i==4:
+            raise RuntimeError("failed to generate unique key")
+
     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     db.execute("INSERT INTO api_keys (apikey, apikeycreationdate, id, platform) VALUES (?,?,?,?)", sha256sum(new_key), now, rows[0]['id'], request.form.get('platform'))
     return json_success({'key':new_key, "username":rows[0]['username']})
@@ -579,6 +589,94 @@ def get_recommend_problems():
     return json_success(ans)
 
 
+@api.route("/rankings",methods=["POST"])
+#@limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
+@csrf.exempt
+def rankings():
+    #supported params:
+    #1. page (could be null, 30 names per page)
+    #2. leaderboard_type (could be null, default "total points") ["total points", "rating", "triangulate", "mental math"]
+
+    #return format:
+    '''
+    {
+        'status': 'success', 
+        'data': {
+            'users': 
+            [
+                {'username': string, 'points': int, 'uid': int},  # ranking = (page - 1) * 30 + index in list + 1
+                ...
+            ], 
+            #future# 'user': {'rank': int, 'name': string, 'points': int}, #to indicate current user's position in the leaderboard
+            'length': total # of users in leaderboard (used to calc max page),
+        }
+    }
+    '''
+    modifier = "WHERE verified=1 AND banned=0"
+    args = []
+    page = request.form.get("page")
+    try:
+        page = int(page)
+        page = max(1, page)
+    except:
+        page = 1
+    offset = (int(page) - 1) * 30
+
+    leaderboard_type = request.form.get("leaderboard_type")
+    if leaderboard_type not in ["total points","rating","triangulate","mental math"]:
+        leaderboard_type = "total points"
+    
+    if leaderboard_type == "total points":
+        # Leaderboard ordered by total points
+        leaderboard = db.execute(
+            f"SELECT username, id AS uid, total_points AS points FROM users {modifier} ORDER BY total_points DESC LIMIT 30 OFFSET ?", *args, offset)
+        cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
+    
+    elif leaderboard_type == "rating":
+        # Leaderboard ordered by rating
+        leaderboard = db.execute(
+            f"SELECT username, id AS uid, rating AS points FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?", *args, offset)
+        cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
+    
+    elif leaderboard_type == "triangulate":
+        leaderboard = rank_data = db.execute("""
+            SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
+            FROM game_leaderboard AS gl
+            JOIN users AS u ON gl.user_id = u.id
+            WHERE gl.game_type = 'triangulate'
+            ORDER BY gl.score ASC 
+            LIMIT 30 OFFSET ?
+        """, offset)
+        cnt = db.execute("""
+            SELECT COUNT(*) AS cnt 
+            FROM game_leaderboard AS gl
+            JOIN users AS u ON gl.user_id = u.id
+            WHERE gl.game_type = 'triangulate'
+        """)
+    elif leaderboard_type == "mental math":
+        leaderboard = rank_data = db.execute("""
+            SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
+            FROM game_leaderboard AS gl
+            JOIN users AS u ON gl.user_id = u.id
+            WHERE gl.game_type = 'mentalmath'
+            ORDER BY gl.score ASC
+            LIMIT 30 OFFSET ?
+        """, offset)
+        cnt = db.execute("""
+            SELECT COUNT(*) AS cnt
+            FROM game_leaderboard AS gl
+            JOIN users AS u ON gl.user_id = u.id
+            WHERE gl.game_type = 'mentalmath'
+        """)
+    
+    cnt = cnt[0]['cnt']
+    results = {}
+    results['users'] = leaderboard
+    results['length'] = cnt
+    return json_success(results)
+    
+
+
 @api.route("/problems",methods=["POST"])
 @limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
 #@api_login_required
@@ -588,6 +686,20 @@ def get_problems():
     #1. title: string, could be null
     #2. page: int, could be null
     #3. solved: true/false, could be null (if not logged in: automatically null)
+
+    #return format:
+    '''
+    {
+        'status': 'success', 
+        'data': {
+            'problems': [
+                {'id': 'helloworld', 'name': 'Hello, World!', 'solved': 1 or 0},
+                ...
+            ], 
+            'length': [{'cnt': 8346}]
+        }
+    }
+    '''
 
     title=request.form.get("title")
     page=request.form.get("page")
