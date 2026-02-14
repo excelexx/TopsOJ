@@ -590,7 +590,7 @@ def get_recommend_problems():
 
 
 @api.route("/rankings",methods=["POST"])
-@limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
+#@limiter.limit("5 per minute", methods=["POST"], key_func= not_count_limit)
 @csrf.exempt
 def rankings():
     #supported params:
