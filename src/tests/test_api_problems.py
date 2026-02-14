@@ -45,7 +45,14 @@ def get_problems(
     print()
     return resp
 
+
+APIKEY = login("test", "jerry102788")
+
+get_problems(apikey=APIKEY)
+get_problems(solved="none", apikey=APIKEY)
+
 get_problems()
+get_problems(apikey="fake_key")
 get_problems(page=1)
 get_problems(page=2)
 get_problems(title="amc")
@@ -54,10 +61,6 @@ get_problems(title="02_amc10A")
 get_problems(solved="true")
 get_problems(solved="false")
 
-APIKEY = login("test", "jerry102788")
-
-get_problems(apikey=APIKEY)
-get_problems(solved="none", apikey=APIKEY)
 
 
 get_problems(solved="true", apikey=APIKEY)
@@ -84,5 +87,3 @@ get_problems(page="abc")
 get_problems(solved="True", apikey=APIKEY)
 get_problems(solved="1", apikey=APIKEY)
 get_problems(solved="xxx", apikey=APIKEY)
-
-get_problems(apikey="fake_key")
