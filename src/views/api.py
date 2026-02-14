@@ -604,7 +604,7 @@ def rankings():
         'data': {
             'users': 
             [
-                {'username': string, 'points': int, 'uid': int},  # ranking = (page - 1) * 30 + index in list + 1
+                {'username': string, 'points': int/double, 'uid': int},  # ranking = (page - 1) * 30 + index in list + 1
                 ...
             ], 
             #future# 'user': {'rank': int, 'name': string, 'points': int}, #to indicate current user's position in the leaderboard
