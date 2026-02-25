@@ -1432,7 +1432,7 @@ def del_t():
 
 
 @app.route("/submit-time",methods=['POST'])
-@login_required
+@api_login_required
 def submit_time():
     try:
         data=request.get_json()
@@ -1444,7 +1444,7 @@ def submit_time():
             raise ValueError("Invalid timeTaken value")
 
         # Update the user's time_taken_on_mental_math value
-        user_id = session.get("user_id")
+        user_id = get_user_id()
 
         current_time=db.execute("SELECT * FROM game_leaderboard WHERE user_id=? AND game_type='mentalmath'",user_id)
         
