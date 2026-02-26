@@ -1432,6 +1432,7 @@ def del_t():
 
 
 @app.route("/submit-time",methods=['POST'])
+@csrf.exempt
 @api_login_required
 def submit_time():
     try:
