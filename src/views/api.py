@@ -695,7 +695,7 @@ def get_problems():
         'status': 'success', 
         'data': {
             'problems': [
-                {'id': 'helloworld', 'name': 'Hello, World!', 'solved': 1 or 0, 'point_value': int},
+                {'id': 'helloworld', 'name': 'Hello, World!', 'solved': 1 or 0 or null when not loggin in, 'point_value': int},
                 ...
             ], 
             'length': [{'cnt': 8346}]
