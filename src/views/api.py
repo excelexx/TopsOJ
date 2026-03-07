@@ -686,6 +686,8 @@ def get_problems():
     #1. title: string, could be null
     #2. page: int, could be null
     #3. solved: true/false, could be null (if not logged in: automatically null)
+    #4. maxPoints: int, could be null, default 10, inclusive, should be between 1 and 10 inclusive
+    #5. minPoints: int, could be null, default 1, inclusive, should be between 1 and 10 inclusive. If minPoints>maxPoints, minPoints = maxPoints
 
     #return format:
     '''
@@ -693,7 +695,7 @@ def get_problems():
         'status': 'success', 
         'data': {
             'problems': [
-                {'id': 'helloworld', 'name': 'Hello, World!', 'solved': 1 or 0},
+                {'id': 'helloworld', 'name': 'Hello, World!', 'solved': 1 or 0, 'point_value': int},
                 ...
             ], 
             'length': [{'cnt': 8346}]
@@ -703,12 +705,27 @@ def get_problems():
 
     title=request.form.get("title")
     page=request.form.get("page")
+    maxPoints = request.form.get("maxPoints")
+    minPoints = request.form.get("minPoints")
+    
     try:
         page=int(page)
         page=max(1,page)
     except:
         page=1
     page=(page-1)*10
+
+    try:
+        maxPoints = int(maxPoints)
+        maxPoints = min(10, max(1, maxPoints))
+    except:
+        maxPoints = 10
+    
+    try:
+        minPoints = int(minPoints)
+        minPoints = min(maxPoints, max(1, minPoints))
+    except:
+        minPoints = 1
 
     solved=request.form.get("solved")
     #none -> no limit, true -> only solved, false -> only unsolved
@@ -725,14 +742,15 @@ def get_problems():
         solved = None
 
     count_query="SELECT COUNT(*) AS cnt FROM problems p"
-    query="SELECT id, name, (ps.problem_id IS NOT NULL) AS solved FROM problems p" if user_id is not None else "SELECT id, name FROM problems p"
-    modifier = " WHERE (draft=0 AND private=0"
-    args=[]
+    query="SELECT id, name, point_value, (ps.problem_id IS NOT NULL) AS solved FROM problems p" if user_id is not None else "SELECT id, name, point_value FROM problems p"
+    join_args = []
+    modifier = " WHERE (draft=0 AND private=0 AND point_value <= ? AND point_value >= ?"
+    args=[maxPoints, minPoints]
 
     if user_id is not None:
         count_query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
         query+=" LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-        args.append(user_id)
+        join_args.append(user_id)
 
     if solved is not None:
         if solved:
@@ -749,6 +767,8 @@ def get_problems():
     count_query+=modifier+')'
     query+=" LIMIT 10 OFFSET ?"
     args.append(page)
+
+    args = join_args + args
 
     length = db.execute(count_query, *(args[:-1]))
     problems = db.execute(query, *args)
