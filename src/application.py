@@ -1441,7 +1441,8 @@ def del_t():
 
 
 @app.route("/submit-time",methods=['POST'])
-@login_required
+@csrf.exempt
+@api_login_required
 def submit_time():
     try:
         data=request.get_json()
@@ -1453,7 +1454,7 @@ def submit_time():
             raise ValueError("Invalid timeTaken value")
 
         # Update the user's time_taken_on_mental_math value
-        user_id = session.get("user_id")
+        user_id = get_user_id()
 
         current_time=db.execute("SELECT * FROM game_leaderboard WHERE user_id=? AND game_type='mentalmath'",user_id)
         
@@ -1806,13 +1807,22 @@ def problems():
     if not tags:
         tags = None
     else:
+        parsed_tags = None
         try:
-            tags = json.loads(tags)
+            parsed_tags = json.loads(tags)
         except json.JSONDecodeError:
+            parsed_tags = None
+        if isinstance(parsed_tags, str):
+            parsed_tags = [parsed_tags]
+        if parsed_tags is None:
+            parsed_tags = [tag.strip() for tag in tags.split(",") if tag.strip()]
+        if not isinstance(parsed_tags, list):
             flash("Invalid tags filter provided.", "danger")
             return redirect(url_for("problems"))
-        if not tags or tags == ["None"]:
+        if not parsed_tags or parsed_tags == ["None"]:
             tags = None
+        else:
+            tags = parsed_tags
     
     nosolve = request.args.get("nosolves")
     if not nosolve:
@@ -2373,7 +2383,7 @@ def rankings():
         f"SELECT * FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?", *args, page)
 
     leaderboard_streak = db.execute(
-        f"SELECT * FROM users {modifier} ORDER BY streak DESC, streak_last_date DESC LIMIT 30")
+        f"SELECT * FROM users {modifier} ORDER BY streak DESC, streak_last_date DESC LIMIT 30 OFFSET ?", *args, page)
     
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")

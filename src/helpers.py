@@ -253,10 +253,10 @@ def get_user_id():#to be used in both session and api login
     key=get_api_key()
     if key:
         from application import db
-        user_rows = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))
-        if user_rows:
-            return user_rows[0]['id']
-        return None
+        user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(key))
+        if len(user_id)==0:
+            return None
+        return user_id[0]['id']
     return None
 
 def api_logged_in() -> bool:

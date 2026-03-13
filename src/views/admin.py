@@ -514,10 +514,11 @@ def admin_team_update_member(member_id):
         roles = request.form.get("roles") or None
         section_id = request.form.get("section_id") or section_id
         user_input = request.form.get("linked_user")
-        user_id, error = resolve_user_identifier(user_input)
-        if error:
-            flash(error, "danger")
-            return redirect(url_for("admin.admin_team"))
+        if user_input and user_input.strip():
+            user_id, error = resolve_user_identifier(user_input)
+            if error:
+                flash(error, "danger")
+                return redirect(url_for("admin.admin_team"))
 
     db.execute(
         ("UPDATE team_members SET section_id=?, user_id=?, display_name=?, birth_year=?, "

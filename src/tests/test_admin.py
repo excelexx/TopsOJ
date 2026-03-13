@@ -150,3 +150,54 @@ def test_admin(client, database):
                          data={'aid': 1}, follow_redirects=True)
     assert result.status_code == 200
     assert b'successfully deleted' in result.data
+
+
+def test_admin_team_update_keeps_linked_user_when_blank(client, database):
+    database.execute(
+        ("INSERT INTO users VALUES(1, 'admin', 'pbkdf2:sha256:150000$XoLKRd3I$"
+         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', "
+         "datetime('now'), 0, 1, 0, '00000000-0000-0000-0000-000000000000', 0, 0, 0)"))
+    database.execute("INSERT INTO user_perms VALUES(1, 1, ?)", USER_PERM["ADMIN"])
+    database.execute(
+        ("INSERT INTO users VALUES(2, 'linked_user', 'pw', 'e2', datetime('now'), 0, 1, 0, "
+         "'00000000-0000-0000-0000-000000000001', 0, 0, 0)"))
+
+    database.execute(
+        "CREATE TABLE team_sections (id integer PRIMARY KEY, name text, slug text, sort_order integer)"
+    )
+    database.execute(
+        ("CREATE TABLE team_members (id integer PRIMARY KEY, section_id integer, user_id integer, "
+         "display_name text, birth_year text, tops_username text, discord_username text, "
+         "linkedin_url text, bio text, roles text, sort_order integer)")
+    )
+    database.execute(
+        "CREATE TABLE team_flex_items (id integer PRIMARY KEY, member_id integer, content text, sort_order integer)"
+    )
+
+    database.execute("INSERT INTO team_sections VALUES(1, 'Developers', 'developers', 0)")
+    database.execute(
+        ("INSERT INTO team_members VALUES(1, 1, 2, 'Original Name', NULL, NULL, NULL, NULL, NULL, NULL, 0)")
+    )
+
+    client.post('/login', data={'username': 'admin', 'password': 'CTFOJadmin'})
+    response = client.post(
+        '/admin/team/member/1/update',
+        data={
+            'section_id': '1',
+            'linked_user': '',
+            'display_name': 'Updated Name',
+            'birth_year': '',
+            'tops_username': '',
+            'discord_username': '',
+            'linkedin_url': '',
+            'bio': '',
+            'roles': '',
+            'flex_items[]': [''],
+        },
+        follow_redirects=True,
+    )
+
+    assert response.status_code == 200
+    member = database.execute("SELECT user_id, display_name FROM team_members WHERE id=1")[0]
+    assert member['user_id'] == 2
+    assert member['display_name'] == 'Updated Name'
