@@ -183,7 +183,7 @@
             if (response.status === 401 || response.status === 403) {
                 clearSession();
                 const next = window.location.pathname + window.location.search;
-                window.location.href = `/login?next=${encodeURIComponent(next)}`;
+                window.location.href = `/login-required?next=${encodeURIComponent(next)}`;
             }
             return response;
         });

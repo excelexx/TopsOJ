@@ -173,7 +173,10 @@ def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems W
     from application import db
     can_next, can_prev = False, False
     nxt, prev = "", ""
-    contest_problem = bool(db.execute("SELECT contest_problem AS cp FROM problems WHERE id=:pid", pid=problem_id)[0]['cp'])
+    if not data:
+        return can_next, can_prev, nxt, prev
+    contest_rows = db.execute("SELECT contest_problem AS cp FROM problems WHERE id=:pid", pid=problem_id)
+    contest_problem = bool(contest_rows[0]['cp']) if contest_rows else False
 
     if (contest_problem):
         p_number = int(data[0]['name'].split()[-1])
@@ -182,7 +185,8 @@ def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems W
         if p_number > 1:
             can_prev = True
             prev = "/problem/"+decrement(data[0]['id'])
-        if p_number < int(db.execute("SELECT contest_problem_num AS cpn FROM problems WHERE id=:pid", pid=problem_id)[0]['cpn']):
+        contest_num_rows = db.execute("SELECT contest_problem_num AS cpn FROM problems WHERE id=:pid", pid=problem_id)
+        if contest_num_rows and p_number < int(contest_num_rows[0]['cpn']):
             can_next = True
             nxt = "/problem/"+increment(data[0]['id'])
 
@@ -313,7 +317,14 @@ def zen_login_required(f):
         if request.path.startswith("/api/"):
             return json_fail("Unauthorized", 401)
         message = "Create a free account to unlock infinite practice."
-        return render_template("zen/login_required.html", message=message), 401
+        next_url = request.full_path
+        if next_url.endswith("?"):
+            next_url = request.path
+        return render_template(
+            "zen/login_required.html",
+            message=message,
+            next_url=next_url,
+        ), 401
     return decorated_function
 
 
@@ -331,7 +342,7 @@ def api_get_perms() -> set:
 
     # Check API key
     from application import db
-    user = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(request.args["key"]))
+    user = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))
     if len(user) == 0:
         return set()
     perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user[0]["id"])
@@ -353,7 +364,10 @@ def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
-            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+            next_url = request.full_path
+            if next_url.endswith("?"):
+                next_url = request.path
+            return redirect("/login-required?next=" + urllib.parse.quote(next_url))
         return f(*args, **kwargs)
     return decorated_function
 
@@ -365,7 +379,10 @@ def admin_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
-            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+            next_url = request.full_path
+            if next_url.endswith("?"):
+                next_url = request.path
+            return redirect("/login-required?next=" + urllib.parse.quote(next_url))
         if not check_perm(["ADMIN", "SUPERADMIN"]):
             return redirect("/")
         return f(*args, **kwargs)
@@ -378,7 +395,10 @@ def org_admin_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
-            return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+            next_url = request.full_path
+            if next_url.endswith("?"):
+                next_url = request.path
+            return redirect("/login-required?next=" + urllib.parse.quote(next_url))
         if not has_org_perms(request.view_args["org_id"]):
             return redirect("/")
         return f(*args, **kwargs)
@@ -392,7 +412,10 @@ def perm_required(perms):
         @wraps(f)
         def decorated_function(*args, **kwargs):
             if session.get("user_id") is None:
-                return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+                next_url = request.full_path
+                if next_url.endswith("?"):
+                    next_url = request.path
+                return redirect("/login-required?next=" + urllib.parse.quote(next_url))
             if not check_perm(perms):
                 return redirect("/")
             return f(*args, **kwargs)
@@ -407,7 +430,10 @@ def cadmin_perm_required(perms):
         @wraps(f)
         def decorated_function(*args, **kwargs):
             if session.get("user_id") is None:
-                return redirect("/login?next=" + urllib.parse.quote(request.full_path))
+                next_url = request.full_path
+                if next_url.endswith("?"):
+                    next_url = request.path
+                return redirect("/login-required?next=" + urllib.parse.quote(next_url))
             if not check_perm(perms) and not has_contest_perms(request.view_args["contest_id"]):
                 return redirect("/")
             return f(*args, **kwargs)

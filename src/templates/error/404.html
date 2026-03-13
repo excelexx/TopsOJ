@@ -3,7 +3,49 @@
 {% block title %}Page Not Found{% endblock %}
 
 {% block main %}
-<h1>Page Not Found</h1>
-The page {{ request.path[1:] }} could not be found.
-<a href="/">Back to Home</a>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
+                        <div class="rounded-circle bg-primary bg-gradient text-white d-flex align-items-center justify-content-center" style="width: 72px; height: 72px;">
+                            <i class="fa fa-map-signs fa-2x" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h1 class="display-6 fw-bold mb-2">Page Not Found</h1>
+                            <p class="text-muted mb-3">
+                                We couldn’t locate <span class="fw-semibold text-dark">{{ request.path }}</span>.
+                                It may have moved, or the link may be outdated.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-primary" href="/">Back to Home</a>
+                                <a class="btn btn-outline-secondary" href="/problems">Browse Problems</a>
+                                <a class="btn btn-outline-secondary" href="/contests">View Contests</a>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="row text-center g-3">
+                        <div class="col-md-4">
+                            <div class="fw-semibold">Need help?</div>
+                            <div class="text-muted small">Visit the About page for support.</div>
+                            <a class="text-decoration-none" href="/about">About TopsOJ</a>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="fw-semibold">Keep practicing</div>
+                            <div class="text-muted small">Jump back into your training.</div>
+                            <a class="text-decoration-none" href="/zen">Math Gym</a>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="fw-semibold">See updates</div>
+                            <div class="text-muted small">Explore what’s new on TopsOJ.</div>
+                            <a class="text-decoration-none" href="/changelog">Changelog</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

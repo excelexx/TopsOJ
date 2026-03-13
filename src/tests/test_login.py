@@ -85,5 +85,42 @@ def test_login(client, database):
 
     result = client.get('/contests', follow_redirects=True)
     assert result.status_code == 200
-    assert result.request.path == '/login'
+    assert result.request.path == '/login-required'
     assert b'/contests' in result.data
+
+
+def test_login_required_redirect(client, database):
+    '''Test that protected routes redirect to /login-required with next parameter.'''
+    # Test redirect to login-required page
+    result = client.get('/year-in-review', follow_redirects=False)
+    assert result.status_code == 302
+    assert '/login-required?next=' in result.location
+    assert 'year-in-review' in result.location
+
+    # Follow redirect and verify we're on login-required page
+    result = client.get('/year-in-review', follow_redirects=True)
+    assert result.status_code == 200
+    assert result.request.path == '/login-required'
+    assert b'Log In' in result.data
+    assert b'Create Account' in result.data
+
+
+def test_login_required_sanitization(client, database):
+    '''Test that /login-required sanitizes the next parameter.'''
+    # Test valid next parameter
+    result = client.get('/login-required?next=/problems')
+    assert result.status_code == 200
+    assert b'/problems' in result.data
+
+    # Test malicious next parameters are sanitized to /
+    result = client.get('/login-required?next=//evil.com')
+    assert result.status_code == 200
+    assert b'//evil.com' not in result.data
+
+    result = client.get('/login-required?next=https://evil.com')
+    assert result.status_code == 200
+    assert b'https://evil.com' not in result.data
+
+    result = client.get('/login-required?next=javascript:alert(1)')
+    assert result.status_code == 200
+    assert b'javascript:' not in result.data

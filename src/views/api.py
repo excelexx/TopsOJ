@@ -503,8 +503,15 @@ def login():
 @api_login_required
 def confirm_login():
     key=get_api_key()
-    userid = db.execute("SELECT id,apikey FROM api_keys WHERE apikey=?",sha256sum(key))[0]['id']
+    if not key:
+        return json_fail("Unauthorized", 401)
+    key_rows = db.execute("SELECT id,apikey FROM api_keys WHERE apikey=?", sha256sum(key))
+    if len(key_rows) == 0:
+        return json_fail("Unauthorized", 401)
+    userid = key_rows[0]['id']
     username = db.execute("SELECT * FROM users WHERE id=?", userid)
+    if len(username) == 0:
+        return json_fail("User not found", 404)
     username[0]['password']=None
     return json_success({"key": key, "username": username})
 
@@ -558,7 +565,12 @@ def weekly_leaderboard():
 @csrf.exempt
 def api_submit_problem():
     user_id=get_user_id()
-    user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
+    if not user_id:
+        return json_fail("Unauthorized", 401)
+    user_rows = db.execute("SELECT * FROM users WHERE id = ?", user_id)
+    if len(user_rows) == 0:
+        return json_fail("User not found", 404)
+    user_data = user_rows[0]
 
     problem_id=request.form.get("problem_id")
     if not problem_id:
