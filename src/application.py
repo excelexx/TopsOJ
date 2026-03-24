@@ -1446,7 +1446,7 @@ def del_t():
 def submit_time():
     try:
         data=request.get_json()
-        time_taken=float(data.get('timeTaken'))*1000
+        time_taken=int(data.get('timeTaken')*1000)
 
         print('time taken:',time_taken)
 
