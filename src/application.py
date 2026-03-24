@@ -1463,16 +1463,16 @@ def submit_time():
         else:
             score=time_taken
         
-        play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
+        play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'", uid=user_id)
         if len(play_time)==0 or datetime.now(UTC) - datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) >= timedelta(hours=4):
             if len(play_time)==0:
-                db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'mentalmath')", session["user_id"])
+                db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'mentalmath')", user_id)
             else:
-                db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
+                db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'", uid=user_id)
             if len(current_time)!=0:
-                db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'", score=score, uid=session["user_id"])
+                db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'", score=score, uid=user_id)
             else:
-                db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", session["user_id"], score)
+                db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", user_id, score)
 
         return "", 200
     except Exception as e:
