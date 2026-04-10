@@ -31,6 +31,18 @@ def _require_team_schema() -> None:
         abort(500, description=str(exc))
 
 
+def _team_member_columns() -> set:
+    return {row["name"] for row in db.execute("SELECT name FROM pragma_table_info('team_members')")}
+
+
+def _legacy_section_value(section_id):
+    rows = db.execute("SELECT slug, name FROM team_sections WHERE id=?", section_id)
+    if not rows:
+        return None
+    section = rows[0]
+    return section.get("slug") or section.get("name")
+
+
 @api.route("/console")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def admin_console():
@@ -451,10 +463,20 @@ def admin_team_add_member():
         section_id,
     )[0]["max_sort"] + 1
 
-    db.execute(
-        ("INSERT INTO team_members (section_id, user_id, display_name, birth_year, tops_username, "
-         "discord_username, linkedin_url, bio, roles, sort_order) "
-         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
+    team_member_columns = _team_member_columns()
+    insert_columns = [
+        "section_id",
+        "user_id",
+        "display_name",
+        "birth_year",
+        "tops_username",
+        "discord_username",
+        "linkedin_url",
+        "bio",
+        "roles",
+        "sort_order",
+    ]
+    insert_values = [
         section_id,
         user_id,
         display_name,
@@ -465,6 +487,15 @@ def admin_team_add_member():
         bio,
         roles,
         next_sort,
+    ]
+    if "section" in team_member_columns:
+        insert_columns.append("section")
+        insert_values.append(_legacy_section_value(section_id))
+
+    placeholders = ", ".join(["?"] * len(insert_columns))
+    db.execute(
+        f"INSERT INTO team_members ({', '.join(insert_columns)}) VALUES ({placeholders})",
+        *insert_values,
     )
     member_id = db.execute("SELECT last_insert_rowid() AS id")[0]["id"]
     flex_items = [item.strip() for item in request.form.getlist("flex_items[]") if item.strip()]
@@ -520,10 +551,18 @@ def admin_team_update_member(member_id):
                 flash(error, "danger")
                 return redirect(url_for("admin.admin_team"))
 
-    db.execute(
-        ("UPDATE team_members SET section_id=?, user_id=?, display_name=?, birth_year=?, "
-         "tops_username=?, discord_username=?, linkedin_url=?, bio=?, roles=? "
-         "WHERE id=?"),
+    update_parts = [
+        "section_id=?",
+        "user_id=?",
+        "display_name=?",
+        "birth_year=?",
+        "tops_username=?",
+        "discord_username=?",
+        "linkedin_url=?",
+        "bio=?",
+        "roles=?",
+    ]
+    update_values = [
         section_id,
         user_id,
         display_name,
@@ -533,6 +572,14 @@ def admin_team_update_member(member_id):
         linkedin_url,
         bio,
         roles,
+    ]
+    if "section" in _team_member_columns():
+        update_parts.append("section=?")
+        update_values.append(_legacy_section_value(section_id))
+
+    db.execute(
+        f"UPDATE team_members SET {', '.join(update_parts)} WHERE id=?",
+        *update_values,
         member_id,
     )
 
