@@ -44,13 +44,13 @@ int MathPvpRanking::tarjan(int current) {
     }
     if (lowest == reached_time[current]) {
         int pop_node;
-        while (stack_nodes[top_stack_nodes] != current) {
+        do {
             pop_node = stack_nodes[top_stack_nodes - 1];
             scc[total_scc].push_back(pop_node);
             belong_scc[pop_node] = total_scc;
             in_stack[pop_node] = 0;
             top_stack_nodes--;
-        }
+        } while (pop_node != current);
         total_scc++;
     }
     return lowest;
