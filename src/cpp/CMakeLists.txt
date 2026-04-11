@@ -1,8 +1,15 @@
 cmake_minimum_required(VERSION 3.12)
 project(math_pvp_leaderboard_sorter LANGUAGES CXX)
 
+include(FetchContent)
+FetchContent_Declare(
+  pybind11
+  GIT_REPOSITORY https://github.com/pybind/pybind11.git
+  GIT_TAG        v2.13.6     # 稳定版，已完美支持 Python 3.11+
+)
+FetchContent_MakeAvailable(pybind11)
+
 find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
-find_package(pybind11 REQUIRED HINTS "${Python3_SITELIB}" CONFIG)
 
 pybind11_add_module(math_pvp_leaderboard_sorter
     bindings.cpp
@@ -11,7 +18,6 @@ pybind11_add_module(math_pvp_leaderboard_sorter
 
 target_compile_features(math_pvp_leaderboard_sorter PRIVATE cxx_std_17)
 
-# 让编译器能找到头文件（强烈推荐加上）
 target_include_directories(math_pvp_leaderboard_sorter PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
