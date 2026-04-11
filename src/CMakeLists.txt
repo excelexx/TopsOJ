@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.12)
 project(math_pvp_leaderboard_sorter LANGUAGES CXX)
 
-find_package(pybind11 REQUIRED)
+find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
+find_package(pybind11 REQUIRED HINTS "${Python3_SITELIB}" CONFIG)
 
 pybind11_add_module(math_pvp_leaderboard_sorter
     cpp/bindings.cpp
