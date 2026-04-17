@@ -723,7 +723,7 @@ def rankings():
 
     elif leaderboard_type == "triangulate":
         if not use_username_mode:
-            leaderboard = rank_data = db.execute("""
+            leaderboard = db.execute("""
                 SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
                 FROM game_leaderboard AS gl
                 JOIN users AS u ON gl.user_id = u.id
@@ -782,7 +782,7 @@ def rankings():
 
     elif leaderboard_type == "mental math":
         if not use_username_mode:
-            leaderboard = rank_data = db.execute("""
+            leaderboard = db.execute("""
                 SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
                 FROM game_leaderboard AS gl
                 JOIN users AS u ON gl.user_id = u.id
