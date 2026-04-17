@@ -608,6 +608,9 @@ def rankings():
     #supported params:
     #1. page (could be null, 30 names per page)
     #2. leaderboard_type (could be null, default "total points") ["total points", "rating", "triangulate", "mental math"]
+    #3. username (could be null, string). When provided, ignore page and return the user + up to 3 before/after (max 7 total). 
+    #   If <3 before, return top 7 (or whole if <7). If <3 after, return bottom 7 (or whole if <7). 
+    #   If username not in leaderboard, return empty users list.
 
     #return format:
     '''
@@ -616,7 +619,7 @@ def rankings():
         'data': {
             'users': 
             [
-                {'username': string, 'points': int/double, 'uid': int},  # ranking = (page - 1) * 30 + index in list + 1
+                {'username': string, 'points': int/double, 'uid': int, 'ranking': int},  # global ranking (unique even if points tie; ties broken by id/user_id)
                 ...
             ], 
             #future# 'user': {'rank': int, 'name': string, 'points': int}, #to indicate current user's position in the leaderboard
@@ -638,48 +641,207 @@ def rankings():
     if leaderboard_type not in ["total points","rating","triangulate","mental math"]:
         leaderboard_type = "total points"
     
+    username = request.form.get("username")
+    use_username_mode = bool(username)
+    rank_offset = offset   # will be overwritten in username mode
+
     if leaderboard_type == "total points":
-        # Leaderboard ordered by total points
-        leaderboard = db.execute(
-            f"SELECT username, id AS uid, total_points AS points FROM users {modifier} ORDER BY total_points DESC LIMIT 30 OFFSET ?", *args, offset)
-        cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
-    
+        if not use_username_mode:
+            # Leaderboard ordered by total points
+            leaderboard = db.execute(
+                f"SELECT username, id AS uid, total_points AS points FROM users {modifier} ORDER BY total_points DESC, id ASC LIMIT 30 OFFSET ?", *args, offset)
+            cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
+        else:
+            # username mode: first compute global ranking r
+            r_data = db.execute("""
+                SELECT ranking FROM (
+                    SELECT ROW_NUMBER() OVER (ORDER BY total_points DESC, id ASC) AS ranking, username
+                    FROM users 
+                    WHERE verified=1 AND banned=0
+                ) ranked 
+                WHERE username = ?
+            """, username)
+            cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
+            if not r_data:
+                leaderboard = []
+            else:
+                r = r_data[0]['ranking']
+                total = cnt[0]['cnt'] if cnt else 0
+                before = r - 1
+                after = total - r
+                if before >= 3 and after >= 3:
+                    start_rank = r - 3
+                    fetch_limit = 7
+                elif before < 3:
+                    start_rank = 1
+                    fetch_limit = min(7, total)
+                else:
+                    start_rank = total - min(7, total) + 1
+                    fetch_limit = min(7, total)
+                leaderboard = db.execute(
+                    f"SELECT username, id AS uid, total_points AS points FROM users {modifier} ORDER BY total_points DESC, id ASC LIMIT ? OFFSET ?", 
+                    fetch_limit, start_rank - 1)
+                rank_offset = start_rank - 1
+
     elif leaderboard_type == "rating":
-        # Leaderboard ordered by rating
-        leaderboard = db.execute(
-            f"SELECT username, id AS uid, rating AS points FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?", *args, offset)
-        cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
-    
+        if not use_username_mode:
+            # Leaderboard ordered by rating
+            leaderboard = db.execute(
+                f"SELECT username, id AS uid, rating AS points FROM users {modifier} ORDER BY rating DESC, id ASC LIMIT 30 OFFSET ?", *args, offset)
+            cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
+        else:
+            # username mode: first compute global ranking r
+            r_data = db.execute("""
+                SELECT ranking FROM (
+                    SELECT ROW_NUMBER() OVER (ORDER BY rating DESC, id ASC) AS ranking, username
+                    FROM users 
+                    WHERE verified=1 AND banned=0
+                ) ranked 
+                WHERE username = ?
+            """, username)
+            cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
+            if not r_data:
+                leaderboard = []
+            else:
+                r = r_data[0]['ranking']
+                total = cnt[0]['cnt'] if cnt else 0
+                before = r - 1
+                after = total - r
+                if before >= 3 and after >= 3:
+                    start_rank = r - 3
+                    fetch_limit = 7
+                elif before < 3:
+                    start_rank = 1
+                    fetch_limit = min(7, total)
+                else:
+                    start_rank = total - min(7, total) + 1
+                    fetch_limit = min(7, total)
+                leaderboard = db.execute(
+                    f"SELECT username, id AS uid, rating AS points FROM users {modifier} ORDER BY rating DESC, id ASC LIMIT ? OFFSET ?", 
+                    fetch_limit, start_rank - 1)
+                rank_offset = start_rank - 1
+
     elif leaderboard_type == "triangulate":
-        leaderboard = rank_data = db.execute("""
-            SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
-            FROM game_leaderboard AS gl
-            JOIN users AS u ON gl.user_id = u.id
-            WHERE gl.game_type = 'triangulate'
-            ORDER BY gl.score ASC 
-            LIMIT 30 OFFSET ?
-        """, offset)
-        cnt = db.execute("""
-            SELECT COUNT(*) AS cnt 
-            FROM game_leaderboard AS gl
-            JOIN users AS u ON gl.user_id = u.id
-            WHERE gl.game_type = 'triangulate'
-        """)
+        if not use_username_mode:
+            leaderboard = rank_data = db.execute("""
+                SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
+                FROM game_leaderboard AS gl
+                JOIN users AS u ON gl.user_id = u.id
+                WHERE gl.game_type = 'triangulate'
+                ORDER BY gl.score ASC, gl.user_id ASC 
+                LIMIT 30 OFFSET ?
+            """, offset)
+            cnt = db.execute("""
+                SELECT COUNT(*) AS cnt 
+                FROM game_leaderboard AS gl
+                JOIN users AS u ON gl.user_id = u.id
+                WHERE gl.game_type = 'triangulate'
+            """)
+        else:
+            # username mode: first compute global ranking r
+            r_data = db.execute("""
+                SELECT ranking FROM (
+                    SELECT ROW_NUMBER() OVER (ORDER BY gl.score ASC, gl.user_id ASC) AS ranking, u.username
+                    FROM game_leaderboard AS gl
+                    JOIN users AS u ON gl.user_id = u.id
+                    WHERE gl.game_type = 'triangulate'
+                ) ranked 
+                WHERE username = ?
+            """, username)
+            cnt = db.execute("""
+                SELECT COUNT(*) AS cnt 
+                FROM game_leaderboard AS gl
+                JOIN users AS u ON gl.user_id = u.id
+                WHERE gl.game_type = 'triangulate'
+            """)
+            if not r_data:
+                leaderboard = []
+            else:
+                r = r_data[0]['ranking']
+                total = cnt[0]['cnt'] if cnt else 0
+                before = r - 1
+                after = total - r
+                if before >= 3 and after >= 3:
+                    start_rank = r - 3
+                    fetch_limit = 7
+                elif before < 3:
+                    start_rank = 1
+                    fetch_limit = min(7, total)
+                else:
+                    start_rank = total - min(7, total) + 1
+                    fetch_limit = min(7, total)
+                leaderboard = db.execute("""
+                    SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
+                    FROM game_leaderboard AS gl
+                    JOIN users AS u ON gl.user_id = u.id
+                    WHERE gl.game_type = 'triangulate'
+                    ORDER BY gl.score ASC, gl.user_id ASC 
+                    LIMIT ? OFFSET ?
+                """, fetch_limit, start_rank - 1)
+                rank_offset = start_rank - 1
+
     elif leaderboard_type == "mental math":
-        leaderboard = rank_data = db.execute("""
-            SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
-            FROM game_leaderboard AS gl
-            JOIN users AS u ON gl.user_id = u.id
-            WHERE gl.game_type = 'mentalmath'
-            ORDER BY gl.score ASC
-            LIMIT 30 OFFSET ?
-        """, offset)
-        cnt = db.execute("""
-            SELECT COUNT(*) AS cnt
-            FROM game_leaderboard AS gl
-            JOIN users AS u ON gl.user_id = u.id
-            WHERE gl.game_type = 'mentalmath'
-        """)
+        if not use_username_mode:
+            leaderboard = rank_data = db.execute("""
+                SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
+                FROM game_leaderboard AS gl
+                JOIN users AS u ON gl.user_id = u.id
+                WHERE gl.game_type = 'mentalmath'
+                ORDER BY gl.score ASC, gl.user_id ASC
+                LIMIT 30 OFFSET ?
+            """, offset)
+            cnt = db.execute("""
+                SELECT COUNT(*) AS cnt
+                FROM game_leaderboard AS gl
+                JOIN users AS u ON gl.user_id = u.id
+                WHERE gl.game_type = 'mentalmath'
+            """)
+        else:
+            # username mode: first compute global ranking r
+            r_data = db.execute("""
+                SELECT ranking FROM (
+                    SELECT ROW_NUMBER() OVER (ORDER BY gl.score ASC, gl.user_id ASC) AS ranking, u.username
+                    FROM game_leaderboard AS gl
+                    JOIN users AS u ON gl.user_id = u.id
+                    WHERE gl.game_type = 'mentalmath'
+                ) ranked 
+                WHERE username = ?
+            """, username)
+            cnt = db.execute("""
+                SELECT COUNT(*) AS cnt
+                FROM game_leaderboard AS gl
+                JOIN users AS u ON gl.user_id = u.id
+                WHERE gl.game_type = 'mentalmath'
+            """)
+            if not r_data:
+                leaderboard = []
+            else:
+                r = r_data[0]['ranking']
+                total = cnt[0]['cnt'] if cnt else 0
+                before = r - 1
+                after = total - r
+                if before >= 3 and after >= 3:
+                    start_rank = r - 3
+                    fetch_limit = 7
+                elif before < 3:
+                    start_rank = 1
+                    fetch_limit = min(7, total)
+                else:
+                    start_rank = total - min(7, total) + 1
+                    fetch_limit = min(7, total)
+                leaderboard = db.execute("""
+                    SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
+                    FROM game_leaderboard AS gl
+                    JOIN users AS u ON gl.user_id = u.id
+                    WHERE gl.game_type = 'mentalmath'
+                    ORDER BY gl.score ASC, gl.user_id ASC
+                    LIMIT ? OFFSET ?
+                """, fetch_limit, start_rank - 1)
+                rank_offset = start_rank - 1
+
+    # assign unique global ranking to every returned user (works for both page mode and username mode)
+    for i, user in enumerate(leaderboard):
+        user['ranking'] = rank_offset + i + 1
     
     cnt = cnt[0]['cnt']
     results = {}
