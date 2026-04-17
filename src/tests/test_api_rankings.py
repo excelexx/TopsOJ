@@ -6,6 +6,7 @@ import math
 # ====== CONFIG ======
 BASE_URL = "http://127.0.0.1:5000/api/rankings"
 LOGIN_URL = "http://127.0.0.1:5000/api/login"
+
 TEST_USER = "Jerrychenjikai"
 # ====================
 
