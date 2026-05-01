@@ -894,8 +894,7 @@ def new_pvp_record():
         print(f"Database Error: {e}") 
         return json_fail("Server database error", 500)
     
-@api.route('/pvpleaderboard', methods=['POST'])
-@limiter.limit("5 per minute", methods=["POST"], key_func=not_count_limit)
+@api.route('/pvpleaderboard', methods=['GET'])
 @csrf.exempt
 @api_login_required
 def pvp_leaderboard():
