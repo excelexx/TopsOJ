@@ -445,6 +445,27 @@ CREATE TABLE "team_member_links" (
     "position" integer NOT NULL DEFAULT(0),
     FOREIGN KEY (member_id) REFERENCES team_members(id)
 );
+
+CREATE TABLE IF NOT EXISTS pvp_user (
+    userid INTEGER PRIMARY KEY,
+    root INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_pvp_user_root ON pvp_user(root);
+
+CREATE TABLE IF NOT EXISTS pvp_record (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    winner_id INTEGER NOT NULL,
+    loser_id INTEGER NOT NULL,
+    match_time DATETIME NOT NULL,
+    FOREIGN KEY (winner_id) REFERENCES pvp_user(userid),
+    FOREIGN KEY (loser_id) REFERENCES pvp_user(userid)
+);
+
+CREATE INDEX IF NOT EXISTS idx_pvp_record_winner ON pvp_record(winner_id);
+CREATE INDEX IF NOT EXISTS idx_pvp_record_loser ON pvp_record(loser_id);
+CREATE INDEX IF NOT EXISTS idx_pvp_record_time ON pvp_record(match_time);
+
 CREATE INDEX "idx_team_members_section_order" ON team_members(section, display_order);
 CREATE INDEX "idx_team_member_roles_member" ON team_member_roles(member_id);
 CREATE INDEX "idx_team_member_flex_items_member" ON team_member_flex_items(member_id);
