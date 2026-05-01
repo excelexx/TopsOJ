@@ -2200,3 +2200,42 @@ input {
 .dark u {
     color: var(--dark-text)!important;
 }
+
+/* Homepage display fixes */
+.homepage-main .homepage-highlight {
+    background-color: #5B1923;
+    margin: 0 0 2rem;
+}
+
+.homepage-main #features {
+    padding-top: 4rem !important;
+}
+
+.homepage-main .homepage-card-link {
+    color: inherit !important;
+}
+
+.dark .homepage-main .hero-content {
+    background: rgba(12, 16, 24, 0.72);
+    border-color: rgba(123, 215, 255, 0.2);
+}
+
+.dark .homepage-main .homepage-highlight {
+    background-color: #2a1020;
+}
+
+.dark .homepage-main .card {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+}
+
+.dark .homepage-main .card .text-muted,
+.dark .homepage-main .card .small,
+.dark .homepage-main .card p {
+    color: var(--dark-muted) !important;
+}
+
+.dark .homepage-main .homepage-card-link,
+.dark .homepage-main .homepage-card-link h5 {
+    color: var(--dark-text) !important;
+}
