@@ -10,6 +10,7 @@ from flask_limiter.util import get_remote_address
 from helpers import *  # noqa
 from db import db
 from datetime import datetime, timedelta, timezone
+from collections import defaultdict
 from zoneinfo import ZoneInfo
 import problem_recommend
 import zen
@@ -848,7 +849,150 @@ def rankings():
     results['users'] = leaderboard
     results['length'] = cnt
     return json_success(results)
+
+
+@api.route('/newpvprecord', methods=['POST'])
+@limiter.limit("5 per minute", methods=["POST"], key_func=not_count_limit)
+@csrf.exempt
+def new_pvp_record():
+    winner_id = request.form.get("winner")
+    loser_id = request.form.get("loser")
+
+    try:
+        winner_id = int(winner_id)
+        loser_id = int(loser_id)
+    except (TypeError, ValueError):
+        return json_fail("Must provide valid winner and loser ID", 400)
+
+    if winner_id == loser_id:
+        return json_fail("Winner and loser cannot be the same person", 400)
+
+    try:
+        db.execute("BEGIN TRANSACTION")
+
+        # 1. record match
+        db.execute("INSERT INTO pvp_record (winner_id, loser_id) VALUES (?, ?)", winner_id, loser_id)
+
+        # 2. ensure user exists
+        db.execute("INSERT OR IGNORE INTO pvp_user (userid, root) VALUES (?, ?)", winner_id, winner_id)
+        db.execute("INSERT OR IGNORE INTO pvp_user (userid, root) VALUES (?, ?)", loser_id, loser_id)
+
+        # 3. ensure they dont already belong to the same wcc
+        winner_root = db.execute("SELECT root FROM pvp_user WHERE userid = ?", winner_id)[0]['root']
+        loser_root = db.execute("SELECT root FROM pvp_user WHERE userid = ?", loser_id)[0]['root']
+
+        if winner_root != loser_root:
+            # merge everyone from loser to winner
+            db.execute("UPDATE pvp_user SET root = ? WHERE root = ?", winner_root, loser_root)
+
+        db.execute("COMMIT")
+        return json_success({})
+
+    except Exception as e:
+        db.execute("ROLLBACK")
+        # 记录错误日志
+        print(f"Database Error: {e}") 
+        return json_fail("Server database error", 500)
     
+@api.route('/pvpleaderboard', methods=['POST'])
+@limiter.limit("5 per minute", methods=["POST"], key_func=not_count_limit)
+@csrf.exempt
+@api_login_required
+def pvp_leaderboard():
+    # supported parameters:
+    # none. requires login to get userid
+
+    #return format:
+    '''
+    {
+        'status': 'success', 
+        'data': {
+            'users': [
+                [userid(int), ...],
+                ...
+            ],
+        }
+    }
+    '''
+    uid = get_user_id()
+    EARLIEST_DATE = "2026-05-01 00:00:00"
+
+    try:
+        # 1. 直接通过 uid 找到对应的 root
+        # 2. 通过 JOIN，只拉取 winner 和 loser 的 root 都等于该 root 的记录
+        # 这样就不需要把所有的 ID 先查出来放到 Python 列表里了
+        query = """
+            SELECT r.winner_id, r.loser_id
+            FROM pvp_record r
+            JOIN pvp_user u_w ON r.winner_id = u_w.userid
+            JOIN pvp_user u_l ON r.loser_id = u_l.userid
+            WHERE u_w.root = (SELECT root FROM pvp_user WHERE userid = ?)
+              AND u_l.root = u_w.root
+              AND r.match_time > ?
+        """
+        records = db.execute(query, uid, EARLIEST_DATE)
+
+        # 3. 统计该分量内的人数 (用于后续 C++ 的 n 参数)
+        # 同样使用 root 直接查询
+        count_query = "SELECT userid FROM pvp_user WHERE root = (SELECT root FROM pvp_user WHERE userid = ?)"
+        user_rows = db.execute(count_query, uid)
+        user_list = [row['userid'] for row in user_rows] # 0~n-1 to userid
+
+        stats = defaultdict(lambda: defaultdict(int))
+        
+        for a in records:
+            winner = a['winner_id']
+            loser = a['loser_id']
+            # 保证 key 的顺序一致，方便聚合
+            pair = tuple(sorted([winner, loser]))
+            stats[pair][winner] += 1
+            # 确保即使没赢过的一方在字典里也有 0，方便后面比较
+            if loser not in stats[pair]:
+                stats[pair][loser] = 0
+
+        # 转换为 C++ 函数需要的 (winner, loser) 元组列表[cite: 2]
+        aggregated_matches = []
+        for (p1, p2), win_map in stats.items():
+            wins_p1 = win_map[p1]
+            wins_p2 = win_map[p2]
+
+            if wins_p1 > wins_p2:
+                aggregated_matches.append((p1, p2))
+            elif wins_p2 > wins_p1:
+                aggregated_matches.append((p2, p1))
+            else:
+                # 胜场一样多，记录两条，形成互胜关系
+                aggregated_matches.append((p1, p2))
+                aggregated_matches.append((p2, p1))
+
+        # 5. map userid to 0~n-1
+        reverse_user_list = {} # userid to 0~n-1
+        for i in range(len(user_list)):
+            reverse_user_list[user_list[i]] = i
+        
+        for i in range(len(aggregated_matches)):
+            aggregated_matches[i] = (reverse_user_list[aggregated_matches[i][0]], reverse_user_list[aggregated_matches[i][1]])
+        
+        # 目前先直接返回处理后的中间数据长度或摘要用于调试
+        import math_pvp_leaderboard_sorter
+
+        solver = math_pvp_leaderboard_sorter.MathPvpRanking()
+
+        #this is a test case
+        n, m = len(user_list), len(aggregated_matches)
+        edges = aggregated_matches
+        mapped_result = solver.mathPvpRanking(n, m, edges)
+
+        for i in range(len(mapped_result)):
+            for j in range(len(mapped_result[i])):
+                mapped_result[i][j] = user_list[mapped_result[i][j]]
+        
+        return json_success({'users': mapped_result})
+        
+
+    except Exception as e:
+        print(f"Error generating leaderboard: {e}")
+        return json_fail("Failed to generate leaderboard", 500)
 
 
 @api.route("/problems",methods=["POST"])
