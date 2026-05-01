@@ -11,7 +11,7 @@ Use ``--database`` to override the default database location when
 necessary.
 """
 
-from __future__ import annotations
+'''from __future__ import annotations
 
 import argparse
 import sqlite3
@@ -1133,3 +1133,29 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
 if __name__ == "__main__":
     main()
+'''
+
+from db import *
+
+if(input("This migrate will add pvp record and pvp users table. Continue? [y/n]")=='y'):
+
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS pvp_user (
+            userid INTEGER PRIMARY KEY,
+            root INTEGER NOT NULL
+        )
+    """)
+    db.execute("CREATE INDEX IF NOT EXISTS idx_pvp_user_root ON pvp_user(root)")
+
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS pvp_record (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            winner_id INTEGER NOT NULL,
+            loser_id INTEGER NOT NULL,
+            match_time DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    db.execute("""CREATE INDEX IF NOT EXISTS idx_pvp_record_winner ON pvp_record(winner_id)""")
+    db.execute("""CREATE INDEX IF NOT EXISTS idx_pvp_record_loser ON pvp_record(loser_id)""")
+    db.execute("""CREATE INDEX IF NOT EXISTS idx_pvp_record_time ON pvp_record(match_time)""")
