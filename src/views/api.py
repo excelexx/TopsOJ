@@ -936,9 +936,9 @@ def pvp_leaderboard():
         count_query = "SELECT userid FROM pvp_user WHERE root = (SELECT root FROM pvp_user WHERE userid = ?)"
         user_rows = db.execute(count_query, uid)
         user_list = [row['userid'] for row in user_rows] # 0~n-1 to userid
-
-		if len(user_list) == 0:
-			return json_success({'users': []})
+        
+        if len(user_list) == 0:
+            return json_success({'users': []})
 
         stats = defaultdict(lambda: defaultdict(int))
         
