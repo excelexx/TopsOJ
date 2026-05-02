@@ -2201,6 +2201,56 @@ input {
     color: var(--dark-text)!important;
 }
 
+
+.dark .hero-stats {
+    background: linear-gradient(135deg, #0f1523, #131a2a);
+    border: 1px solid rgba(123, 215, 255, 0.18);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+}
+
+.dark .hero-stats .hero-header {
+    background: linear-gradient(135deg, rgba(249, 244, 244, 0.06), rgba(241, 223, 224, 0.1));
+    border: 1px solid rgba(123, 215, 255, 0.16);
+}
+
+.dark .hero-stats .hero-title {
+    color: var(--dark-text) !important;
+}
+
+.dark .hero-stats .text-muted {
+    color: var(--dark-muted) !important;
+}
+
+.dark .hero-stats .stat-tile {
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-border);
+    box-shadow: none;
+}
+
+.dark .hero-stats .stat-label,
+.dark .hero-stats .stat-sub,
+.dark .hero-stats .stat-value .stat-unit {
+    color: var(--dark-muted);
+}
+
+.dark .hero-stats .stat-value,
+.dark .hero-stats .stat-value a {
+    color: var(--dark-text) !important;
+    text-decoration: none;
+}
+
+.dark .hero-stats .btn-outline-primary {
+    color: var(--dark-link) !important;
+    border-color: rgba(123, 215, 255, 0.45) !important;
+}
+
+.dark .hero-stats .btn-outline-primary:hover,
+.dark .hero-stats .btn-outline-primary:focus {
+    color: #04111a !important;
+    background-color: var(--dark-link) !important;
+    border-color: var(--dark-link) !important;
+}
+
 /* Homepage display fixes */
 .homepage-main .homepage-highlight {
     background-color: #5B1923;
