@@ -907,7 +907,7 @@ def pvp_leaderboard():
         'status': 'success', 
         'data': {
             'users': [
-                [userid(int), ...],
+                [{'id': int, 'username': string}, ...],
                 ...
             ],
         }
@@ -982,9 +982,21 @@ def pvp_leaderboard():
         edges = aggregated_matches
         mapped_result = solver.mathPvpRanking(n, m, edges)
 
+        placeholders = ','.join(['?'] * len(user_list))
+        query = f"SELECT id, username FROM users WHERE id IN ({placeholders})"
+
+        # db.execute 返回一个结果集对象，可直接迭代得到字典行
+        rows = db.execute(query, user_list)   # 假设 rows 是字典列表或可迭代的 Row 对象
+
+        # 使用字典推导式快速构建 {id: username}
+        uid_to_username = {row['id']: row['username'] for row in rows}
+
         for i in range(len(mapped_result)):
             for j in range(len(mapped_result[i])):
-                mapped_result[i][j] = user_list[mapped_result[i][j]]
+                mapped_result[i][j] = {
+                    'id': user_list[mapped_result[i][j]], 
+                    'username': uid_to_username[user_list[mapped_result[i][j]]],
+                }
         
         return json_success({'users': mapped_result})
         
