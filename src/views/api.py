@@ -937,6 +937,9 @@ def pvp_leaderboard():
         user_rows = db.execute(count_query, uid)
         user_list = [row['userid'] for row in user_rows] # 0~n-1 to userid
 
+		if len(user_list) == 0:
+			return json_success({'users': []})
+
         stats = defaultdict(lambda: defaultdict(int))
         
         for a in records:
@@ -986,7 +989,7 @@ def pvp_leaderboard():
         query = f"SELECT id, username FROM users WHERE id IN ({placeholders})"
 
         # db.execute 返回一个结果集对象，可直接迭代得到字典行
-        rows = db.execute(query, user_list)   # 假设 rows 是字典列表或可迭代的 Row 对象
+        rows = db.execute(query, *user_list)   # 假设 rows 是字典列表或可迭代的 Row 对象
 
         # 使用字典推导式快速构建 {id: username}
         uid_to_username = {row['id']: row['username'] for row in rows}
