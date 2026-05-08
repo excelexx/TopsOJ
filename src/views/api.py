@@ -589,6 +589,8 @@ def api_submit_problem():
 
     check, returned = record_problem_submission(data, user_id, problem_id, ans, True)
     if returned.get("locked"):
+        if returned.get("lock_type") == "non_mcq_rate_limit":
+            return json_fail("You have submitted too many times in a short period. This task is locked for 30 minutes.", 429)
         return json_fail("You are locked from this problem for 24 hours after 2 incorrect attempts", 429)
     returned['check']=check
 

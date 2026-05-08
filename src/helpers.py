@@ -29,6 +29,9 @@ STREAK_RESTORES_PER_MONTH = 2
 STREAK_GRACE_END = date(2026, 1, 27)
 MCQ_MAX_INCORRECT = 2
 MCQ_LOCK_HOURS = 24
+NON_MCQ_WINDOW_SECONDS = 60
+NON_MCQ_MAX_SUBMISSIONS = 8
+NON_MCQ_LOCK_MINUTES = 30
 
 
 def ensure_streak_columns(db):
@@ -87,18 +90,68 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
 ):
     from application import db
     ensure_streak_columns(db)
+    db.execute(
+        ("CREATE TABLE IF NOT EXISTS submission_locks ("
+         "user_id integer NOT NULL, "
+         "problem_id text NOT NULL, "
+         "lock_type text NOT NULL, "
+         "lock_until text NOT NULL, "
+         "created_at text NOT NULL DEFAULT (datetime('now')), "
+         "PRIMARY KEY (user_id, problem_id, lock_type))")
+    )
+    db.execute(
+        ("CREATE INDEX IF NOT EXISTS idx_submission_locks_lookup "
+         "ON submission_locks(user_id, problem_id, lock_type, lock_until)")
+    )
+    problem_data = data[0]
+    contest_problem = bool(problem_data.get("contest_problem"))
+    is_mcq = bool(problem_data.get("mcq")) or problem_data.get("problem_type") == "mcq"
+    if re.fullmatch(r"[A-E]", str(problem_data.get("flag", "")).strip().upper()):
+        is_mcq = True
+    if contest_problem:
+        is_mcq = True
+
+    non_mcq_lock = db.execute(
+        ("SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+         "AND lock_type='non_mcq_rate_limit' LIMIT 1"),
+        uid=user_id,
+        pid=problem_id,
+    )
+    if len(non_mcq_lock) == 1:
+        lock_until = datetime.strptime(non_mcq_lock[0]["lock_until"], "%Y-%m-%d %H:%M:%S")
+        if datetime.utcnow() < lock_until:
+            return False, {"locked": True, "lock_type": "non_mcq_rate_limit"}
+        db.execute(
+            ("DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+             "AND lock_type='non_mcq_rate_limit'"),
+            uid=user_id,
+            pid=problem_id,
+        )
+
+    if not is_mcq:
+        recent_submissions = db.execute(
+            ("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+             "AND date >= datetime('now', '-60 seconds')"),
+            uid=user_id,
+            pid=problem_id,
+        )[0]["cnt"]
+        if recent_submissions >= (NON_MCQ_MAX_SUBMISSIONS - 1):
+            db.execute(
+                ("INSERT INTO submission_locks (user_id, problem_id, lock_type, lock_until) "
+                 "VALUES (:uid, :pid, 'non_mcq_rate_limit', datetime('now', '+30 minutes')) "
+                 "ON CONFLICT(user_id, problem_id, lock_type) "
+                 "DO UPDATE SET lock_until=datetime('now', '+30 minutes'), created_at=datetime('now')"),
+                uid=user_id,
+                pid=problem_id,
+            )
+            return False, {"locked": True, "lock_type": "non_mcq_rate_limit"}
+
     exempt_from_mcq_lock = check_perm(
         ["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"],
         api_get_perms(),
     )
     if not exempt_from_mcq_lock:
-        contest_problem = bool(data[0].get("contest_problem"))
-        has_mcq_choices = bool(data[0].get("mcq")) or data[0].get("problem_type") == "mcq"
-        if re.fullmatch(r"[A-E]", str(data[0].get("flag", "")).strip().upper()):
-            has_mcq_choices = True
-        if contest_problem:
-            has_mcq_choices = True
-        if has_mcq_choices:
+        if is_mcq:
             recent_wrong = db.execute(
                 ("SELECT date FROM submissions WHERE user_id=:uid AND problem_id=:pid "
                  "AND correct=0 ORDER BY date DESC LIMIT :limit"),
