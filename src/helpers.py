@@ -72,7 +72,7 @@ def get_submission_lock_message(returned):
         f"{MCQ_LOCK_HOURS} hours after {MCQ_MAX_INCORRECT} incorrect attempts."
     )
     lock_until = _coerce_datetime(returned.get("lock_until"))
-    if lock_until is not None:
+    if lock_until is not None and lock_until > datetime.utcnow():
         message += f" You can try again after {lock_until.strftime('%Y-%m-%d %H:%M:%S')} UTC."
     return message
 
@@ -212,16 +212,20 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
             )
             if len(recent_wrong) >= MCQ_MAX_INCORRECT and len(has_solved) == 0:
                 lock_start = _coerce_datetime(recent_wrong[0]["date"])
-                if lock_start is not None:
-                    lock_until = lock_start + timedelta(hours=MCQ_LOCK_HOURS)
+                if lock_start is None:
+                    logging.warning(
+                        "Unable to parse submission timestamp for MCQ lock check (uid=%s, pid=%s)",
+                        user_id,
+                        problem_id,
+                    )
                 else:
-                    lock_until = datetime.utcnow() + timedelta(hours=MCQ_LOCK_HOURS)
-                if datetime.utcnow() < lock_until:
-                    return False, {
-                        "locked": True,
-                        "lock_type": "mcq_incorrect_limit",
-                        "lock_until": lock_until.isoformat() + "Z",
-                    }
+                    lock_until = lock_start + timedelta(hours=MCQ_LOCK_HOURS)
+                    if datetime.utcnow() < lock_until:
+                        return False, {
+                            "locked": True,
+                            "lock_type": "mcq_incorrect_limit",
+                            "lock_until": lock_until.isoformat() + "Z",
+                        }
     check = data[0]["flag"] == ans
     db.execute(
         ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
