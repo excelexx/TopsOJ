@@ -153,6 +153,11 @@ def problem(problem_id):
     check, returned = record_problem_submission(data, session['user_id'], problem_id, ans)#this function is defined in helpers.py
 
     if not check:
+        if returned.get("locked"):
+            flash(get_submission_lock_message(returned), 'danger')
+            return render_template('problem/problem.html', data=data[0],
+                                   tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
+                                   private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 429
         flash('The answer you submitted was incorrect', 'danger')
         return render_template('problem/problem.html', data=data[0],
                                tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,

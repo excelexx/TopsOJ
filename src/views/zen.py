@@ -8,6 +8,7 @@ from application import csrf
 from app.zen.selector import select_next_problem
 from db import db
 from helpers import (
+    get_submission_lock_message,
     json_fail,
     json_success,
     read_file,
@@ -482,6 +483,8 @@ def zen_submit():
         ans,
         zen=True,
     )
+    if returned.get("locked"):
+        return json_fail(get_submission_lock_message(returned), 429)
     return json_success({
         "problem_id": problem_id,
         "correct": correct,

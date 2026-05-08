@@ -27,6 +27,56 @@ USER_PERM = {
 _STREAK_COLUMNS_READY = False
 STREAK_RESTORES_PER_MONTH = 2
 STREAK_GRACE_END = date(2026, 1, 27)
+MCQ_MAX_INCORRECT = 2
+MCQ_LOCK_HOURS = 24
+MCQ_LOCK_TYPE = "mcq_incorrect_limit"
+NON_MCQ_WINDOW_SECONDS = 60
+NON_MCQ_MAX_SUBMISSIONS = 8
+NON_MCQ_LOCK_MINUTES = 30
+NON_MCQ_LOCK_TYPE = "non_mcq_rate_limit"
+
+
+def _coerce_datetime(value):
+    if isinstance(value, datetime):
+        result = value
+    elif isinstance(value, str):
+        raw = value.strip()
+        if raw.endswith("Z"):
+            raw = raw[:-1] + "+00:00"
+        try:
+            result = datetime.fromisoformat(raw)
+        except ValueError:
+            for fmt in ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S"):
+                try:
+                    result = datetime.strptime(raw, fmt)
+                    break
+                except ValueError:
+                    continue
+            else:
+                return None
+    else:
+        return None
+
+    if result.tzinfo is not None:
+        result = result.astimezone(timezone.utc).replace(tzinfo=None)
+    return result
+
+
+def get_submission_lock_message(returned):
+    if returned.get("lock_type") == NON_MCQ_LOCK_TYPE:
+        return (
+            "You have submitted too many times in a short period. "
+            f"This task is locked for {NON_MCQ_LOCK_MINUTES} minutes."
+        )
+
+    message = (
+        "You are locked from submitting to this problem for "
+        f"{MCQ_LOCK_HOURS} hours after {MCQ_MAX_INCORRECT} incorrect attempts."
+    )
+    lock_until = _coerce_datetime(returned.get("lock_until"))
+    if lock_until is not None and lock_until > datetime.utcnow():
+        message += f" You can try again after {lock_until.strftime('%Y-%m-%d %H:%M:%S')} UTC."
+    return message
 
 
 def ensure_streak_columns(db):
@@ -85,6 +135,102 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
 ):
     from application import db
     ensure_streak_columns(db)
+    db.execute(
+        ("CREATE TABLE IF NOT EXISTS submission_locks ("
+         "user_id integer NOT NULL, "
+         "problem_id text NOT NULL, "
+         "lock_type text NOT NULL, "
+         "lock_until text NOT NULL, "
+         "created_at text NOT NULL DEFAULT (datetime('now')), "
+         "PRIMARY KEY (user_id, problem_id, lock_type))")
+    )
+    db.execute(
+        ("CREATE INDEX IF NOT EXISTS idx_submission_locks_lookup "
+         "ON submission_locks(user_id, problem_id, lock_type, lock_until)")
+    )
+    problem_data = data[0]
+    contest_problem = bool(problem_data.get("contest_problem"))
+    is_mcq = bool(problem_data.get("mcq")) or problem_data.get("problem_type") == "mcq"
+    if re.fullmatch(r"[A-E]", str(problem_data.get("flag", "")).strip().upper()):
+        is_mcq = True
+    if contest_problem:
+        is_mcq = True
+
+    non_mcq_lock = db.execute(
+        ("SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+         "AND lock_type=:lock_type LIMIT 1"),
+        uid=user_id,
+        pid=problem_id,
+        lock_type=NON_MCQ_LOCK_TYPE,
+    )
+    if len(non_mcq_lock) == 1:
+        lock_until = _coerce_datetime(non_mcq_lock[0]["lock_until"])
+        if lock_until is not None and datetime.utcnow() < lock_until:
+            return False, {"locked": True, "lock_type": NON_MCQ_LOCK_TYPE}
+        db.execute(
+            ("DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+             "AND lock_type=:lock_type"),
+            uid=user_id,
+            pid=problem_id,
+            lock_type=NON_MCQ_LOCK_TYPE,
+        )
+
+    if not is_mcq:
+        recent_submissions = db.execute(
+            ("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+             "AND date >= datetime('now', '-60 seconds')"),
+            uid=user_id,
+            pid=problem_id,
+        )[0]["cnt"]
+        if recent_submissions >= (NON_MCQ_MAX_SUBMISSIONS - 1):
+            db.execute(
+                ("INSERT INTO submission_locks (user_id, problem_id, lock_type, lock_until) "
+                 "VALUES (:uid, :pid, :lock_type, datetime('now', '+30 minutes')) "
+                 "ON CONFLICT(user_id, problem_id, lock_type) "
+                 "DO UPDATE SET lock_until=datetime('now', '+30 minutes'), created_at=datetime('now')"),
+                uid=user_id,
+                pid=problem_id,
+                lock_type=NON_MCQ_LOCK_TYPE,
+            )
+            return False, {"locked": True, "lock_type": NON_MCQ_LOCK_TYPE}
+
+    exempt_from_mcq_lock = check_perm(
+        ["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"],
+        api_get_perms(),
+    )
+    if not exempt_from_mcq_lock:
+        if is_mcq:
+            recent_wrong = db.execute(
+                ("SELECT date FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+                 "AND correct=0 AND date >= datetime('now', :window) "
+                 "ORDER BY date DESC LIMIT :limit"),
+                uid=user_id,
+                pid=problem_id,
+                window=f"-{MCQ_LOCK_HOURS} hours",
+                limit=MCQ_MAX_INCORRECT,
+            )
+            has_solved = db.execute(
+                ("SELECT 1 FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+                 "AND correct=1 LIMIT 1"),
+                uid=user_id,
+                pid=problem_id,
+            )
+            if len(recent_wrong) >= MCQ_MAX_INCORRECT and len(has_solved) == 0:
+                lock_start = _coerce_datetime(recent_wrong[0]["date"])
+                if lock_start is None:
+                    logging.warning(
+                        "Unable to parse submission timestamp for MCQ lock check (uid=%s, pid=%s)",
+                        user_id,
+                        problem_id,
+                    )
+                else:
+                    lock_until = lock_start + timedelta(hours=MCQ_LOCK_HOURS)
+                    if datetime.utcnow() < lock_until:
+                        return False, {
+                            "locked": True,
+                            "lock_type": MCQ_LOCK_TYPE,
+                            "lock_until": lock_until.isoformat() + "Z",
+                        }
     check = data[0]["flag"] == ans
     db.execute(
         ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
