@@ -29,9 +29,11 @@ STREAK_RESTORES_PER_MONTH = 2
 STREAK_GRACE_END = date(2026, 1, 27)
 MCQ_MAX_INCORRECT = 2
 MCQ_LOCK_HOURS = 24
+MCQ_LOCK_TYPE = "mcq_incorrect_limit"
 NON_MCQ_WINDOW_SECONDS = 60
 NON_MCQ_MAX_SUBMISSIONS = 8
 NON_MCQ_LOCK_MINUTES = 30
+NON_MCQ_LOCK_TYPE = "non_mcq_rate_limit"
 
 
 def _coerce_datetime(value):
@@ -61,7 +63,7 @@ def _coerce_datetime(value):
 
 
 def get_submission_lock_message(returned):
-    if returned.get("lock_type") == "non_mcq_rate_limit":
+    if returned.get("lock_type") == NON_MCQ_LOCK_TYPE:
         return (
             "You have submitted too many times in a short period. "
             f"This task is locked for {NON_MCQ_LOCK_MINUTES} minutes."
@@ -156,19 +158,21 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
 
     non_mcq_lock = db.execute(
         ("SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
-         "AND lock_type='non_mcq_rate_limit' LIMIT 1"),
+         "AND lock_type=:lock_type LIMIT 1"),
         uid=user_id,
         pid=problem_id,
+        lock_type=NON_MCQ_LOCK_TYPE,
     )
     if len(non_mcq_lock) == 1:
         lock_until = _coerce_datetime(non_mcq_lock[0]["lock_until"])
         if lock_until is not None and datetime.utcnow() < lock_until:
-            return False, {"locked": True, "lock_type": "non_mcq_rate_limit"}
+            return False, {"locked": True, "lock_type": NON_MCQ_LOCK_TYPE}
         db.execute(
             ("DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
-             "AND lock_type='non_mcq_rate_limit'"),
+             "AND lock_type=:lock_type"),
             uid=user_id,
             pid=problem_id,
+            lock_type=NON_MCQ_LOCK_TYPE,
         )
 
     if not is_mcq:
@@ -181,13 +185,14 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
         if recent_submissions >= (NON_MCQ_MAX_SUBMISSIONS - 1):
             db.execute(
                 ("INSERT INTO submission_locks (user_id, problem_id, lock_type, lock_until) "
-                 "VALUES (:uid, :pid, 'non_mcq_rate_limit', datetime('now', '+30 minutes')) "
+                 "VALUES (:uid, :pid, :lock_type, datetime('now', '+30 minutes')) "
                  "ON CONFLICT(user_id, problem_id, lock_type) "
                  "DO UPDATE SET lock_until=datetime('now', '+30 minutes'), created_at=datetime('now')"),
                 uid=user_id,
                 pid=problem_id,
+                lock_type=NON_MCQ_LOCK_TYPE,
             )
-            return False, {"locked": True, "lock_type": "non_mcq_rate_limit"}
+            return False, {"locked": True, "lock_type": NON_MCQ_LOCK_TYPE}
 
     exempt_from_mcq_lock = check_perm(
         ["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"],
@@ -223,7 +228,7 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
                     if datetime.utcnow() < lock_until:
                         return False, {
                             "locked": True,
-                            "lock_type": "mcq_incorrect_limit",
+                            "lock_type": MCQ_LOCK_TYPE,
                             "lock_until": lock_until.isoformat() + "Z",
                         }
     check = data[0]["flag"] == ans
