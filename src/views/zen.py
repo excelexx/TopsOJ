@@ -482,6 +482,8 @@ def zen_submit():
         ans,
         zen=True,
     )
+    if returned.get("locked"):
+        return json_fail("You are locked from this problem for 24 hours after 2 incorrect attempts", 429)
     return json_success({
         "problem_id": problem_id,
         "correct": correct,

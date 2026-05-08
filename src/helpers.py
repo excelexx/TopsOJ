@@ -27,6 +27,8 @@ USER_PERM = {
 _STREAK_COLUMNS_READY = False
 STREAK_RESTORES_PER_MONTH = 2
 STREAK_GRACE_END = date(2026, 1, 27)
+MCQ_MAX_INCORRECT = 2
+MCQ_LOCK_HOURS = 24
 
 
 def ensure_streak_columns(db):
@@ -85,6 +87,39 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
 ):
     from application import db
     ensure_streak_columns(db)
+    exempt_from_mcq_lock = check_perm(
+        ["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"],
+        api_get_perms(),
+    )
+    if not exempt_from_mcq_lock:
+        contest_problem = bool(data[0].get("contest_problem"))
+        has_mcq_choices = bool(data[0].get("mcq")) or data[0].get("problem_type") == "mcq"
+        if re.fullmatch(r"[A-E]", str(data[0].get("flag", "")).strip().upper()):
+            has_mcq_choices = True
+        if contest_problem:
+            has_mcq_choices = True
+        if has_mcq_choices:
+            recent_wrong = db.execute(
+                ("SELECT date FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+                 "AND correct=0 ORDER BY date DESC LIMIT :limit"),
+                uid=user_id,
+                pid=problem_id,
+                limit=MCQ_MAX_INCORRECT,
+            )
+            has_solved = db.execute(
+                ("SELECT 1 FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+                 "AND correct=1 LIMIT 1"),
+                uid=user_id,
+                pid=problem_id,
+            )
+            if len(recent_wrong) >= MCQ_MAX_INCORRECT and len(has_solved) == 0:
+                lock_start = datetime.strptime(recent_wrong[0]["date"], "%Y-%m-%d %H:%M:%S")
+                lock_until = lock_start + timedelta(hours=MCQ_LOCK_HOURS)
+                if datetime.utcnow() < lock_until:
+                    return False, {
+                        "locked": True,
+                        "lock_until": lock_until.isoformat() + "Z",
+                    }
     check = data[0]["flag"] == ans
     db.execute(
         ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
