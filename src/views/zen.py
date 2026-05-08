@@ -8,6 +8,7 @@ from application import csrf
 from app.zen.selector import select_next_problem
 from db import db
 from helpers import (
+    get_submission_lock_message,
     json_fail,
     json_success,
     read_file,
@@ -483,9 +484,7 @@ def zen_submit():
         zen=True,
     )
     if returned.get("locked"):
-        if returned.get("lock_type") == "non_mcq_rate_limit":
-            return json_fail("You have submitted too many times in a short period. This task is locked for 30 minutes.", 429)
-        return json_fail("You are locked from this problem for 24 hours after 2 incorrect attempts", 429)
+        return json_fail(get_submission_lock_message(returned), 429)
     return json_success({
         "problem_id": problem_id,
         "correct": correct,

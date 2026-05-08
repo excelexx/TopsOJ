@@ -34,6 +34,49 @@ NON_MCQ_MAX_SUBMISSIONS = 8
 NON_MCQ_LOCK_MINUTES = 30
 
 
+def _coerce_datetime(value):
+    if isinstance(value, datetime):
+        result = value
+    elif isinstance(value, str):
+        raw = value.strip()
+        if raw.endswith("Z"):
+            raw = raw[:-1] + "+00:00"
+        try:
+            result = datetime.fromisoformat(raw)
+        except ValueError:
+            for fmt in ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S"):
+                try:
+                    result = datetime.strptime(raw, fmt)
+                    break
+                except ValueError:
+                    continue
+            else:
+                return None
+    else:
+        return None
+
+    if result.tzinfo is not None:
+        result = result.astimezone(timezone.utc).replace(tzinfo=None)
+    return result
+
+
+def get_submission_lock_message(returned):
+    if returned.get("lock_type") == "non_mcq_rate_limit":
+        return (
+            "You have submitted too many times in a short period. "
+            f"This task is locked for {NON_MCQ_LOCK_MINUTES} minutes."
+        )
+
+    message = (
+        "You are locked from submitting to this problem for "
+        f"{MCQ_LOCK_HOURS} hours after {MCQ_MAX_INCORRECT} incorrect attempts."
+    )
+    lock_until = _coerce_datetime(returned.get("lock_until"))
+    if lock_until is not None:
+        message += f" You can try again after {lock_until.strftime('%Y-%m-%d %H:%M:%S')} UTC."
+    return message
+
+
 def ensure_streak_columns(db):
     global _STREAK_COLUMNS_READY
     if _STREAK_COLUMNS_READY:
@@ -118,8 +161,8 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
         pid=problem_id,
     )
     if len(non_mcq_lock) == 1:
-        lock_until = datetime.strptime(non_mcq_lock[0]["lock_until"], "%Y-%m-%d %H:%M:%S")
-        if datetime.utcnow() < lock_until:
+        lock_until = _coerce_datetime(non_mcq_lock[0]["lock_until"])
+        if lock_until is not None and datetime.utcnow() < lock_until:
             return False, {"locked": True, "lock_type": "non_mcq_rate_limit"}
         db.execute(
             ("DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
@@ -154,9 +197,11 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
         if is_mcq:
             recent_wrong = db.execute(
                 ("SELECT date FROM submissions WHERE user_id=:uid AND problem_id=:pid "
-                 "AND correct=0 ORDER BY date DESC LIMIT :limit"),
+                 "AND correct=0 AND date >= datetime('now', :window) "
+                 "ORDER BY date DESC LIMIT :limit"),
                 uid=user_id,
                 pid=problem_id,
+                window=f"-{MCQ_LOCK_HOURS} hours",
                 limit=MCQ_MAX_INCORRECT,
             )
             has_solved = db.execute(
@@ -166,11 +211,15 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
                 pid=problem_id,
             )
             if len(recent_wrong) >= MCQ_MAX_INCORRECT and len(has_solved) == 0:
-                lock_start = datetime.strptime(recent_wrong[0]["date"], "%Y-%m-%d %H:%M:%S")
-                lock_until = lock_start + timedelta(hours=MCQ_LOCK_HOURS)
+                lock_start = _coerce_datetime(recent_wrong[0]["date"])
+                if lock_start is not None:
+                    lock_until = lock_start + timedelta(hours=MCQ_LOCK_HOURS)
+                else:
+                    lock_until = datetime.utcnow() + timedelta(hours=MCQ_LOCK_HOURS)
                 if datetime.utcnow() < lock_until:
                     return False, {
                         "locked": True,
+                        "lock_type": "mcq_incorrect_limit",
                         "lock_until": lock_until.isoformat() + "Z",
                     }
     check = data[0]["flag"] == ans

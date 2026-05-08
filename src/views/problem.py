@@ -154,12 +154,7 @@ def problem(problem_id):
 
     if not check:
         if returned.get("locked"):
-            if returned.get("lock_type") == "non_mcq_rate_limit":
-                flash('You have submitted too many times in a short period. This task is locked for 30 minutes.', 'danger')
-                return render_template('problem/problem.html', data=data[0],
-                                       tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
-                                       private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 429
-            flash('You are locked from submitting to this problem for 24 hours after 2 incorrect attempts.', 'danger')
+            flash(get_submission_lock_message(returned), 'danger')
             return render_template('problem/problem.html', data=data[0],
                                    tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
                                    private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 429
