@@ -27,7 +27,7 @@
         </select>
         <label for="numDrills">Game Mode</label>
     </div> <br>
-    <a class="btn btn-primary btn-lg my-2" id="create-game">Create Game</button>
+    <button type="button" class="btn btn-primary btn-lg my-2" id="create-game">Create Game</button>
     <a href="/mathgym" class="btn btn-secondary btn-lg m-2">Back to Math Gym</a>
     <br>
     <div id="info" class="card">
@@ -149,22 +149,8 @@
         drillsContainer.appendChild(flexContainer);
         drillsContainer.appendChild(drillNumberElement);
         renderLatex();
-
         answerInput.focus();
-
-        document.getElementById('answer').addEventListener('input', (event) => {
-            checkAnswer(parseInt(event.target.value), drill.answer);
-        });
-
-        flexContainer.appendChild(questionElement);
-        flexContainer.appendChild(answerInput);
-
-        drillsContainer.appendChild(flexContainer);
-        renderLatex();
-
-        answerInput.focus();
-
-        document.getElementById('answer').addEventListener('input', (event) => {
+        answerInput.addEventListener('input', (event) => {
             checkAnswer(parseInt(event.target.value), drill.answer, currentDrillIndex);
         });
     }
