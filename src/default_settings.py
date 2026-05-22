@@ -19,8 +19,11 @@ SESSION_PERMANENT = False
 SESSION_TYPE = "filesystem"
 SESSION_COOKIE_SAMESITE = "Strict"
 SESSION_COOKIE_HTTPONLY = True
-SESSION_FILE_DIR = "session"
-os.makedirs(SESSION_FILE_DIR, 0o770, True)
+# Use an absolute path for filesystem-backed sessions so cachelib can safely
+# create temporary files regardless of the process working directory.
+_DEFAULT_SESSION_DIR = os.path.join(os.path.dirname(__file__), "..", "session")
+SESSION_FILE_DIR = os.path.abspath(os.getenv("TOPSOJ_SESSION_DIR", _DEFAULT_SESSION_DIR))
+os.makedirs(SESSION_FILE_DIR, mode=0o770, exist_ok=True)
 
 # Configure your email settings here
 MAIL_SERVER = "smtp.gmail.com"
