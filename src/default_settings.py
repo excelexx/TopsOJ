@@ -19,6 +19,10 @@ SESSION_PERMANENT = False
 SESSION_TYPE = "filesystem"
 SESSION_COOKIE_SAMESITE = "Strict"
 SESSION_COOKIE_HTTPONLY = True
+
+# Temporary mitigation: disable Flask-Session server-side storage to avoid
+# cache-file writes until disk-space issues are resolved.
+DISABLE_SERVER_SIDE_SESSIONS = os.getenv("TOPSOJ_DISABLE_SERVER_SIDE_SESSIONS", "1") == "1"
 SESSION_FILE_DIR = "session"
 os.makedirs(SESSION_FILE_DIR, 0o770, True)
 

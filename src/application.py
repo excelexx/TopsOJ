@@ -168,7 +168,10 @@ logging.basicConfig(
 logging.getLogger().addHandler(logging.StreamHandler())
 
 # Configure flask-session
-Session(app)
+if not app.config.get("DISABLE_SERVER_SIDE_SESSIONS", False):
+    Session(app)
+else:
+    logging.warning("Server-side sessions are temporarily disabled (DISABLE_SERVER_SIDE_SESSIONS=1).")
 
 # Configure flask-mail
 mail = Mail(app)
