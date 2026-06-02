@@ -892,8 +892,7 @@ def new_pvp_record():
 
     except Exception as e:
         db.execute("ROLLBACK")
-        # 记录错误日志
-        print(f"Database Error: {e}") 
+        logging.getLogger("TOPSOJ").exception("Database error: %s", e)
         return json_fail("Server database error", 500)
     
 @api.route('/pvpleaderboard', methods=['GET'])
@@ -1007,7 +1006,7 @@ def pvp_leaderboard():
         
 
     except Exception as e:
-        print(f"Error generating leaderboard: {e}")
+        logging.getLogger("TOPSOJ").exception("Error generating leaderboard: %s", e)
         return json_fail("Failed to generate leaderboard", 500)
 
 
@@ -1187,6 +1186,11 @@ def private_problem():
 
 @api.route("/problemanswer")
 def problem_answer():
+    # Revealing a problem's answer is privileged: require an authenticated
+    # session or API key belonging to a content/problem manager or admin.
+    if not api_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]):
+        return json_fail("Unauthorized", 401)
+
     if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
     problem_id = request.args["id"]

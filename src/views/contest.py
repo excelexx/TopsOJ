@@ -557,7 +557,6 @@ def grading(contest_id, problem_id, user_id):
     #reached via post
     point = str(request.form.get('point'))
     feedback = str(request.form.get('feedback'))
-    print(feedback)
 
     #construct folder name
     filepath = f"dl/{contest_id}/{user_id}/{problem_id}"
@@ -1090,8 +1089,6 @@ def viewsub(contest_id, problem_id):
         ext = os.path.splitext(file_path)[1].lower()
 
         submission_info=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=uid)
-
-        print(submission_info)
 
         if not os.path.exists(filepath+"feedback.txt"):
             with open(filepath+"feedback.txt","w") as fo:
@@ -1852,7 +1849,6 @@ def contest_add_problem(contest_id):
     filesubmission = False
     if style == "full_solution":
         filesubmission = request.form.get("filesubmission")
-        print(filesubmission)
         if filesubmission==None:
             filesubmission=False
 
@@ -2009,13 +2005,10 @@ def rate_contest(contest_id):
         while right - left > 1:
             mid = (left + right) // 2
             seed_mid = 1 + sum(prob(u['rating'], mid) for u in contestants)
-            print(seed_mid, mid)
             if seed_mid < rank:
                 right = mid
             else:
                 left = mid
-        print(rank, left)
-        # print(e)
         return left
 
     # Fetch user data

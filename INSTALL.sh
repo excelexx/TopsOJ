@@ -407,6 +407,10 @@ CREATE INDEX "idx_course_modules_slug" ON course_modules(slug);
 CREATE INDEX "idx_course_lessons_slug" ON course_lessons(slug);
 CREATE INDEX "idx_course_progress_user_course" ON course_progress(user_id, course_id);
 CREATE INDEX "idx_course_progress_user_lesson" ON course_progress(user_id, lesson_id);
+CREATE INDEX IF NOT EXISTS idx_problem_tags_problem_id ON problem_tags(problem_id);
+CREATE INDEX IF NOT EXISTS idx_problem_tags_tag_id ON problem_tags(tag_id);
+CREATE INDEX IF NOT EXISTS idx_submissions_user_problem_contest ON submissions(user_id, problem_id, contest_id);
+CREATE INDEX IF NOT EXISTS idx_submissions_problem_contest_graded ON submissions(problem_id, contest_id, graded);
 CREATE TABLE "team_members" (
     "id" integer PRIMARY KEY AUTOINCREMENT,
     "display_name" varchar(128) NOT NULL,

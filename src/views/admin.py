@@ -203,9 +203,7 @@ def problem_todo():
         args = [f'%{keywords}%', f'%{keywords}%']
 
     page = request.args.get("page")
-    print(page)
     if not page:
-        print('yes')
         page = "1"
     page = (int(page) - 1) * 50
 

@@ -80,8 +80,6 @@ def org_members(org_id):
                            , org_id)
     is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
 
-    print(user_data)
-
     return render_template("organization/members.html", org_data=org_data[0], user_data=user_data, is_owner=is_owner)
 
 @api.route("/<org_id>/members/remove", methods=["POST"])
@@ -255,7 +253,7 @@ def problemtolist(list_id):
 
         return jsonify({'status': 'success'})
     except Exception as e:
-        print(f"Error processing timeTaken: {e}")
+        logging.getLogger("TOPSOJ").warning("Error processing timeTaken: %s", e)
         return "", 400
 
 @api.route("/problemlist/<list_id>")
@@ -355,7 +353,7 @@ def addproblemlist(org_id):
 
         return jsonify({'status': 'success'})
     except Exception as e:
-        print(f"Error processing timeTaken: {e}")
+        logging.getLogger("TOPSOJ").warning("Error processing timeTaken: %s", e)
         return "", 400
 
 

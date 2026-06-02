@@ -412,7 +412,6 @@ def docs():
 
 @app.route("/impostergame")
 def impostergame():
-    write_file("test.txt", "poo")
     return render_template("imposter.html")
 
 
@@ -2747,16 +2746,47 @@ def teapot():
     return render_template("error/418.html"), 418
 
 
+# Content Security Policy. 'unsafe-inline'/'unsafe-eval' are required for now
+# because templates still embed inline <script>/<style> blocks and Plotly; the
+# Phase 4 frontend work should remove these and move to nonces. The host
+# allowlist below covers every external origin currently referenced by the
+# templates (scripts, styles, fonts, iframes), so this should not break the UI.
+CSP_POLICY = "; ".join([
+    "default-src 'self'",
+    ("script-src 'self' 'unsafe-inline' 'unsafe-eval' "
+     "https://cdn.jsdelivr.net https://cdn.plot.ly https://cdnjs.cloudflare.com "
+     "https://d3js.org https://unpkg.com https://static.hetrix.io "
+     "https://www.googletagmanager.com https://www.google-analytics.com "
+     "https://hcaptcha.com https://*.hcaptcha.com"),
+    ("style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net "
+     "https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com "
+     "https://hcaptcha.com https://*.hcaptcha.com"),
+    "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com",
+    "img-src 'self' data: blob: https:",
+    "connect-src 'self' https:",
+    "frame-src https:",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'self'",
+    "form-action 'self'",
+])
+
+
 # Security headers
 @app.after_request
 def security_policies(response):
     response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
-    response.headers['X-XSS-Protection'] = '1; mode=block'
+    # X-XSS-Protection is deprecated and can introduce vulnerabilities; OWASP
+    # recommends disabling the legacy auditor and relying on CSP instead.
+    response.headers['X-XSS-Protection'] = '0'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    response.headers['Content-Security-Policy'] = CSP_POLICY
     return response
 
 
 if __name__ == "__main__":
-    app.run(threaded = True, debug=True, port=5000)
+    app.run(threaded=True, debug=os.environ.get("FLASK_DEBUG") == "1", port=5000)
     

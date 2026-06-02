@@ -361,7 +361,7 @@ def json_fail(message: str, http_code: int):
     Return the fail message as a JSON response with the specified http code
     """
     resp = make_response((json.dumps({"status": "fail", "message": message}), http_code))
-    print(message)
+    logging.getLogger("TOPSOJ").debug("API fail (%s): %s", http_code, message)
     resp.headers['Content-Type'] = 'application/json; charset=utf-8'
     return resp
 
