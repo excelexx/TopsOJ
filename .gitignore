@@ -23,3 +23,6 @@ src/metadata
 src/backups
 .vscode
 src/problemdatabase.db
+# Flask-Session server-side session store (runtime artifact)
+/session
+src/session
