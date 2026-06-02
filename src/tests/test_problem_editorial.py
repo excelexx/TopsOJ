@@ -1,0 +1,16 @@
+def test_draft_editorial_hidden_from_non_privileged(client, database):
+    """A draft problem's editorial must 404 for non-privileged users.
+
+    Regression: the route previously read session["admin"], a key that is
+    never set anywhere, so any draft problem raised KeyError -> HTTP 500.
+    """
+    database.execute(
+        "INSERT INTO problems VALUES('draftprob', 'Draft', 0, 'cat', 'FLAG{x}', 1, '', 0)")
+
+    with client.session_transaction() as sess:
+        sess['user_id'] = 2
+        sess['username'] = 'normaluser'
+        sess['perms'] = set()
+
+    result = client.get('/problem/draftprob/editorial')
+    assert result.status_code == 404

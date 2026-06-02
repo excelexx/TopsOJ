@@ -240,7 +240,8 @@ def problem_editorial(problem_id):
     if len(data) == 0:
         return render_template("problem/problem_noexist.html"), 404
 
-    if data[0]["draft"] == 1 and session["admin"] != 1:
+    if data[0]["draft"] == 1 and not check_perm(
+            ["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]):
         return render_template("problem/problem_noexist.html"), 404
 
     # Ensure user has perms to view the problem (if private)
