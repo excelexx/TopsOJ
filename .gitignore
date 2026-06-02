@@ -26,3 +26,6 @@ src/problemdatabase.db
 # Flask-Session server-side session store (runtime artifact)
 /session
 src/session
+# Test artifacts
+src/test_upload.txt
+src/maintenance_mode

@@ -1,3 +1,5 @@
+import socket
+
 import pytest
 import requests
 import itertools
@@ -9,6 +11,21 @@ LOGIN_URL = "http://127.0.0.1:5000/api/login"
 
 TEST_USER = "Jerrychenjikai"
 # ====================
+
+
+def _server_up(host="127.0.0.1", port=5000):
+    try:
+        with socket.create_connection((host, port), timeout=0.25):
+            return True
+    except OSError:
+        return False
+
+
+# These are integration tests that hit a live server on :5000 (via requests),
+# not the Flask test client. Skip the whole module when no server is running
+# so they don't fail the unit suite / CI.
+pytestmark = pytest.mark.skipif(
+    not _server_up(), reason="requires a live TopsOJ server on 127.0.0.1:5000")
 
 session = requests.Session()
 

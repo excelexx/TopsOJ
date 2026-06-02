@@ -5,7 +5,8 @@ def test_draft_editorial_hidden_from_non_privileged(client, database):
     never set anywhere, so any draft problem raised KeyError -> HTTP 500.
     """
     database.execute(
-        "INSERT INTO problems VALUES('draftprob', 'Draft', 0, 'cat', 'FLAG{x}', 1, '', 0)")
+        "INSERT INTO problems (id, name, point_value, category, flag, draft, flag_hint, "
+        "instanced) VALUES('draftprob', 'Draft', 0, 'cat', 'FLAG{x}', 1, '', 0)")
 
     with client.session_transaction() as sess:
         sess['user_id'] = 2

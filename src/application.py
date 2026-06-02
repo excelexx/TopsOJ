@@ -323,8 +323,6 @@ def index():
     recent_contests = db.execute(
         ("SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC LIMIT 3"))
     if not session.get("username"):
-        template = read_file(app.config['HOMEPAGE_FILE'])
-        template_type = int(template[20])
         return render_template("homepage.html")
     else:
         user_summary = db.execute(
