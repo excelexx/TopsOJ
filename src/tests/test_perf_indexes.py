@@ -14,6 +14,22 @@ def test_leaderboard_indexes_created(database):
         "SELECT name FROM sqlite_master WHERE type='index'")}
     assert "idx_users_total_points" in indexes
     assert "idx_users_rating" in indexes
+    assert "idx_contest_users_scoreboard" in indexes
+
+
+def test_scoreboard_query_uses_index(database):
+    ensure_performance_indexes(database)
+    raw = database._engine.raw_connection()
+    try:
+        cur = raw.cursor()
+        cur.execute(
+            "EXPLAIN QUERY PLAN SELECT user_id, points, lastAC FROM contest_users "
+            "WHERE contest_id='c1' ORDER BY points DESC, lastAC ASC")
+        detail = " ".join(str(row[-1]) for row in cur.fetchall())
+    finally:
+        raw.close()
+    assert "idx_contest_users_scoreboard" in detail
+    assert "USE TEMP B-TREE FOR ORDER BY" not in detail
 
 
 def test_total_points_query_uses_index(database):

@@ -61,19 +61,23 @@ for _sql in (db, problem_db):
 
 
 def ensure_performance_indexes(sql):
-    """Best-effort indexes for the hot leaderboard queries.
+    """Best-effort indexes for hot read paths.
 
-    The total-points and rating leaderboards (/api/rankings and the homepage
-    top-3) order the whole users table; without these indexes every load is a
-    full scan + sort. Each statement is guarded so a fresh/test database whose
-    schema isn't created until later doesn't break startup -- these are pure
-    performance helpers, never correctness-critical.
+    Covers queries that otherwise scan + sort a whole table on every request:
+    the total-points/rating leaderboards (/api/rankings, homepage top-3) order
+    the users table, and the contest scoreboards filter contest_users by
+    contest and order by points/lastAC. Each statement is guarded so a
+    fresh/test database whose schema isn't created until later doesn't break
+    startup -- these are pure performance helpers, never correctness-critical.
     """
     statements = (
         "CREATE INDEX IF NOT EXISTS idx_users_total_points "
         "ON users(total_points DESC, id ASC)",
         "CREATE INDEX IF NOT EXISTS idx_users_rating "
         "ON users(rating DESC, id ASC)",
+        # Contest scoreboards: WHERE contest_id=? ORDER BY points DESC, lastAC ASC
+        "CREATE INDEX IF NOT EXISTS idx_contest_users_scoreboard "
+        "ON contest_users(contest_id, points DESC, lastAC ASC)",
     )
     for statement in statements:
         try:
