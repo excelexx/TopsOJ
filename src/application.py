@@ -609,7 +609,7 @@ def login():
                  f"on IP {request.remote_addr}"), extra={"section": "auth"})
     # Redirect user to next page
     next_url = request.form.get("next")
-    if next_url and '//' not in next_url and ':' not in next_url:
+    if is_safe_next_url(next_url):
         return redirect(next_url)
     return redirect('/')
 
@@ -617,7 +617,7 @@ def login():
 @app.route("/login-required")
 def login_required_page():
     next_url = request.args.get("next") or "/"
-    if "//" in next_url or ":" in next_url or not next_url.startswith("/"):
+    if not is_safe_next_url(next_url):
         next_url = "/"
     message = request.args.get("message") or "Sign in to keep your progress synced."
     return render_template("zen/login_required.html", message=message, next_url=next_url)

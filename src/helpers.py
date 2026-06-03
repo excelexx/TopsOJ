@@ -647,6 +647,20 @@ def sanitize_html(html):
                         protocols=_SANITIZE_PROTOCOLS, strip=True)
 
 
+def is_safe_next_url(target):
+    """Return True only for same-site relative redirect targets.
+
+    Requires a single leading slash and rejects protocol-relative forms like
+    //host and /\\host (which browsers treat as absolute), preventing open
+    redirects.
+    """
+    if not target or not target.startswith('/'):
+        return False
+    if target.startswith('//') or target.startswith('/\\'):
+        return False
+    return True
+
+
 def read_file(filename):
     with open(filename, 'r', errors='ignore') as file:
         return file.read()
