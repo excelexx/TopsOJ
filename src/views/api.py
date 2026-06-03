@@ -140,6 +140,10 @@ def zen_session():
 @api.route("/zen/<contest_id>")
 @api_login_required
 def zen_contest_session(contest_id):
+    # contest_id flows into os.path.join(..., contest_id, ...); reject anything
+    # outside [\w-] (e.g. "..") so it can't escape metadata/contests.
+    if not verify_text(contest_id):
+        return json_fail("Invalid contest", 400)
     pool_path = _zen_pool_path(contest_id)
     pool = zen.load_cached_eligible_pool(pool_path)
     session_state = session.get("zen_session_state", {})

@@ -714,6 +714,13 @@ def read_problem_metadata(problem_id):
     Consolidates the block that was copy-pasted across the problem API routes.
     editorial_html falls back to '' when the file doesn't exist.
     """
+    # Defense in depth: problem_id is interpolated into a filesystem path.
+    # Current callers DB-validate it, but guard here too so a future caller
+    # can't trigger a path escape (e.g. problem_id == "..").
+    if not verify_text(str(problem_id)):
+        return {key: "" for key in (
+            "description_md", "description_html", "hints_md", "hints_html",
+            "editorial_md", "editorial_html")}
     base = f"metadata/problems/{problem_id}"
     editorial_html_path = f"{base}/editorial.html"
     return {
