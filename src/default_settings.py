@@ -2,17 +2,26 @@ import os
 import secrets
 import sys
 
-# DO NOT MODIFY THESE SETTINGS! Scroll down to line 22 for settings that you should change
-# The secret key is located in secret_key.txt by default
-try:
-    with open("secret_key.txt", "r") as file:
-        secret_key = file.readline().strip()
-        SECRET_KEY = secret_key
-except Exception as e:
-    sys.stderr.write(str(e))
-    with open("secret_key.txt", "w+") as file:
-        file.write(secrets.token_hex(48))  # 384 bits
-        SECRET_KEY = file.readline().strip()
+# DO NOT MODIFY THESE SETTINGS! Scroll down for settings that you should change.
+# The secret key is read from secret_key.txt (or the TOPSOJ_SECRET_KEY env var)
+# and generated on first run if absent.
+SECRET_KEY = os.getenv("TOPSOJ_SECRET_KEY")
+if not SECRET_KEY:
+    try:
+        with open("secret_key.txt", "r") as file:
+            SECRET_KEY = file.readline().strip()
+    except Exception as e:
+        sys.stderr.write(str(e))
+# Generate and persist a key if none exists or the file was empty. Reading the
+# handle back after writing would return '' (cursor at EOF), so use the
+# in-memory value directly.
+if not SECRET_KEY:
+    SECRET_KEY = secrets.token_hex(48)  # 384 bits
+    try:
+        with open("secret_key.txt", "w") as file:
+            file.write(SECRET_KEY)
+    except Exception as e:
+        sys.stderr.write(str(e))
 
 TEMPLATES_AUTO_RELOAD = True
 SESSION_PERMANENT = False
