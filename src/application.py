@@ -1802,7 +1802,6 @@ def mockgenerator():
         flash("Here are your problems! The timer has started.", "success")
         return render_template("gym/mock_generator.html", problem_type=problem_type, problems=problems, answers=answers, generate=True, time=time, contest_type=formatted_contest_type, mock_type=mock_type, year_type=year_type, max_score=mx_score, type=type, title=title, pids=pids)
 
-    score = request.form.get("score")
     time = request.form.get("time")
     correct = request.form.getlist("correct[]")
     wrong = request.form.getlist("wrong[]")
@@ -2038,22 +2037,17 @@ def problems():
             order_type = order_type[1:]
         if order_type == "name":
             query += " ORDER BY p.name"
-            index="name"
         elif order_type == "category":
             query += " ORDER BY category"
-            index="category"
         elif order_type == "points":
             query += " ORDER BY p.point_value"
-            index="point_value"
         elif order_type == "solves":
             query += " ORDER BY sols"
-            index="sols"
         query += " DESC" if reverse else " ASC"
     else:
         reverse=False
         query += " ORDER BY p.id ASC"
-        index="id"
-        
+
     selectable_problems = [row['id'] for row in db.execute(selectable_query, *args)]
 
     query += " LIMIT 50 OFFSET ?"
