@@ -600,7 +600,7 @@ def generate_password():
 
 def send_email(subject, sender, recipients, text, bcc=None):
     from application import mail
-    logger = logging.getLogger("CTFOJ")
+    logger = logging.getLogger("TOPSOJ")
     message = Message(subject, sender=sender, recipients=recipients, html=text, bcc=bcc)
     try:
         mail.send(message)
@@ -673,7 +673,7 @@ def check_captcha(secret, response, sitekey):
     if not response:  # No captcha, possibly if the request is made by a naive script
         flash('CAPTCHA invalid', 'danger')
         return False
-    logger = logging.getLogger("CTFOJ")
+    logger = logging.getLogger("TOPSOJ")
     try:
         captcha = requests.post(
             'https://hcaptcha.com/siteverify',
@@ -792,7 +792,7 @@ def login_chk(rows):
     Used by login() in application.py
     rows is a result of a db query for the user
     """
-    logger = logging.getLogger("CTFOJ")
+    logger = logging.getLogger("TOPSOJ")
     # Check if username and password match db entry
     if len(rows) != 1 or not check_password_hash(rows[0]["password"],
                                                  request.form.get("password")):
@@ -823,7 +823,7 @@ def api_login_chk(rows):
     Used in api.py
     rows is a result of a db query for the user
     """
-    logger = logging.getLogger("CTFOJ")
+    logger = logging.getLogger("TOPSOJ")
     # Check if username and password match db entry
     if len(rows) != 1:
         #simulate the time required for password check
