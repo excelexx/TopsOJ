@@ -38,6 +38,7 @@ from services.cache import query_cache
 from services.leaderboard import competition_rank
 from services.mock import plan_mock_save, ordered_answers
 from services.search import problem_ids_for_keywords
+from services.problem_feedback import ensure_problem_upvotes_table
 import problem_recommend
 import threading
 from curriculum import (
@@ -2092,6 +2093,13 @@ def problems():
             query += " ORDER BY p.point_value"
         elif order_type == "solves":
             query += " ORDER BY sols"
+        elif order_type == "upvotes":
+            # Top-rated sort. Correlated subquery (not a JOIN) so it can't
+            # fan out the existing COUNT(sols) aggregate; use order=-upvotes
+            # for most-upvoted first.
+            ensure_problem_upvotes_table(db)
+            query += (" ORDER BY (SELECT COUNT(*) FROM problem_upvotes "
+                      "WHERE problem_id=p.id)")
         query += " DESC" if reverse else " ASC"
     else:
         reverse=False

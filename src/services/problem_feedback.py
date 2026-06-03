@@ -95,3 +95,13 @@ def validate_note(content):
         return ""
     content = str(content)
     return content if len(content) <= NOTE_MAX_LEN else None
+
+
+# --- Upvotes -----------------------------------------------------------------
+
+def ensure_problem_upvotes_table(db):
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS problem_upvotes ("
+        "problem_id varchar(64) NOT NULL, "
+        "user_id integer NOT NULL, "
+        "UNIQUE(problem_id, user_id) ON CONFLICT IGNORE)")

@@ -15,7 +15,8 @@ from db import *
 from services.problem_feedback import (
     ensure_difficulty_votes_table, validate_difficulty, difficulty_summary,
     ensure_issue_reports_table, validate_report_message,
-    ensure_problem_notes_table, validate_note)
+    ensure_problem_notes_table, validate_note,
+    ensure_problem_upvotes_table)
 
 api = Blueprint("problem", __name__)
 
@@ -318,6 +319,41 @@ def save_problem_note(problem_id):
     db.execute(("INSERT INTO problem_notes (problem_id, user_id, content) "
                 "VALUES (?, ?, ?)"), problem_id, session['user_id'], content)
     return json_success({"content": content, "saved": True})
+
+
+def _upvote_payload(problem_id, user_id=None):
+    count = db.execute(
+        "SELECT COUNT(*) AS c FROM problem_upvotes WHERE problem_id=?",
+        problem_id)[0]['c']
+    upvoted = bool(user_id) and len(db.execute(
+        "SELECT 1 FROM problem_upvotes WHERE problem_id=? AND user_id=?",
+        problem_id, user_id)) > 0
+    return {"count": count, "upvoted": upvoted}
+
+
+@api.route('<problem_id>/upvote', methods=['GET'])
+def get_problem_upvotes(problem_id):
+    """Upvote count for a problem, plus whether the caller has upvoted."""
+    ensure_problem_upvotes_table(db)
+    return json_success(_upvote_payload(problem_id, session.get('user_id')))
+
+
+@api.route('<problem_id>/upvote', methods=['POST'])
+@login_required
+def toggle_problem_upvote(problem_id):
+    """Toggle the logged-in user's upvote on a problem."""
+    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+        return json_fail("Problem not found", 404)
+    ensure_problem_upvotes_table(db)
+    uid = session['user_id']
+    if db.execute("SELECT 1 FROM problem_upvotes WHERE problem_id=? AND user_id=?",
+                  problem_id, uid):
+        db.execute("DELETE FROM problem_upvotes WHERE problem_id=? AND user_id=?",
+                   problem_id, uid)
+    else:
+        db.execute("INSERT INTO problem_upvotes (problem_id, user_id) VALUES (?, ?)",
+                   problem_id, uid)
+    return json_success(_upvote_payload(problem_id, uid))
 
 
 @api.route('<problem_id>/editorial')
