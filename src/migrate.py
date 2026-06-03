@@ -674,13 +674,6 @@ ZEN_FORWARD_SQL = (
      "ON submissions(user_id, problem_id, contest_id)"),
     ("CREATE INDEX IF NOT EXISTS idx_submissions_problem_contest_graded "
      "ON submissions(problem_id, contest_id, graded)"),
-    ("CREATE INDEX IF NOT EXISTS idx_submissions_recent "
-     "ON submissions(user_id, problem_id, correct, date)"),
-    ("CREATE INDEX IF NOT EXISTS idx_submissions_date ON submissions(date)"),
-    ("CREATE INDEX IF NOT EXISTS idx_contest_solved_contest_problem "
-     "ON contest_solved(contest_id, problem_id)"),
-    ("CREATE INDEX IF NOT EXISTS idx_contest_solved_user_contest "
-     "ON contest_solved(user_id, contest_id)"),
 )
 
 ZEN_ROLLBACK_SQL = (
@@ -1166,3 +1159,27 @@ if(input("This migrate will add pvp record and pvp users table. Continue? [y/n]"
     db.execute("""CREATE INDEX IF NOT EXISTS idx_pvp_record_winner ON pvp_record(winner_id)""")
     db.execute("""CREATE INDEX IF NOT EXISTS idx_pvp_record_loser ON pvp_record(loser_id)""")
     db.execute("""CREATE INDEX IF NOT EXISTS idx_pvp_record_time ON pvp_record(match_time)""")
+
+# Performance indexes for the hottest queries. Idempotent (IF NOT EXISTS), so
+# running this script repeatedly is safe; applies them to existing deployments
+# whose database predates these indexes.
+_PERF_INDEXES = (
+    "CREATE INDEX IF NOT EXISTS idx_problem_tags_problem_id ON problem_tags(problem_id)",
+    "CREATE INDEX IF NOT EXISTS idx_problem_tags_tag_id ON problem_tags(tag_id)",
+    "CREATE INDEX IF NOT EXISTS idx_submissions_user_problem_contest "
+    "ON submissions(user_id, problem_id, contest_id)",
+    "CREATE INDEX IF NOT EXISTS idx_submissions_problem_contest_graded "
+    "ON submissions(problem_id, contest_id, graded)",
+    "CREATE INDEX IF NOT EXISTS idx_submissions_recent "
+    "ON submissions(user_id, problem_id, correct, date)",
+    "CREATE INDEX IF NOT EXISTS idx_submissions_date ON submissions(date)",
+    "CREATE INDEX IF NOT EXISTS idx_contest_solved_contest_problem "
+    "ON contest_solved(contest_id, problem_id)",
+    "CREATE INDEX IF NOT EXISTS idx_contest_solved_user_contest "
+    "ON contest_solved(user_id, contest_id)",
+)
+
+if input("Apply performance indexes? [y/n] ") == 'y':
+    for _stmt in _PERF_INDEXES:
+        db.execute(_stmt)
+    print(f"Applied {len(_PERF_INDEXES)} performance indexes.")
