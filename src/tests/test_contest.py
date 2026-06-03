@@ -155,6 +155,13 @@ def test_contest(client, database):
     })
     assert result.status_code == 302
 
+    # The edit form has no flag_hint field; editing must preserve the existing
+    # hint rather than wipe it (regression: fhint used to be hardcoded to "").
+    hint = database.execute(
+        "SELECT flag_hint FROM contest_problems WHERE contest_id='testingcontest' "
+        "AND problem_id='helloworldtesting'")[0]['flag_hint']
+    assert hint == 'ctf{...}'
+
     result = client.get('/contest/testingcontest/drafts')
     assert result.status_code == 200
     assert b'Draft' in result.data

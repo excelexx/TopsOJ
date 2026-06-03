@@ -570,7 +570,6 @@ def api_submit_problem():
     user_rows = db.execute("SELECT * FROM users WHERE id = ?", user_id)
     if len(user_rows) == 0:
         return json_fail("User not found", 404)
-    user_data = user_rows[0]
 
     problem_id=request.form.get("problem_id")
     if not problem_id:
@@ -1196,6 +1195,8 @@ def organization():
         return json_fail("Must specify id", 400)
     org_id = request.args["id"]
     res = db.execute("SELECT * FROM organizations WHERE id=:oid", oid=org_id)
+    if len(res) == 0:
+        return json_fail("Organization not found", 404)
     description_md = read_file(f"metadata/organizations/{org_id}.md")
     description_html = read_file(f"metadata/organizations/{org_id}.html")
     returns = {
@@ -1326,8 +1327,8 @@ def homepage():
 
 def _homepage():
     returns = {
-	"data_md" : read_file(f"metadata/homepage.md"),
-	"data_html" : read_file(f"metadata/homepage.html")
+	"data_md" : read_file("metadata/homepage.md"),
+	"data_html" : read_file("metadata/homepage.html")
     }
     return json_success(returns)
 

@@ -47,7 +47,6 @@ def _legacy_section_value(section_id):
 def admin_console():
     tournaments_not_started=db.execute("""SELECT * FROM tournaments WHERE status=2""")
     tournaments_started=db.execute("SELECT * FROM tournaments WHERE status=0")
-    tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=1")
 
     if len(tournaments_started)==1:
         button="Edit Tournament"

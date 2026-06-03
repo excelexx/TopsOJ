@@ -1545,7 +1545,7 @@ def triangulate():
             db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')", session["user_id"], score)
         logger.info((f"User #{session['user_id']} ({session['username']}) played a game of triangulate."))
     else:
-        logger.info((f"A user without an account has played a game of triangulate."))
+        logger.info(("A user without an account has played a game of triangulate."))
     return redirect("/mathgym/triangulate")
 
 @app.route("/mathgym/triangulate/leaderboard")
@@ -1636,7 +1636,7 @@ def mockgenerator():
                 for group in ranges_2:
                     random.shuffle(group)
                 problems = [problem for group in ranges_2 for problem in group]
-                base_path = f"static/AMC/8/"
+                base_path = "static/AMC/8/"
                 years = [year if year != 2021 else random.choice([2020, 2022]) for year in years]
                 file_names = [f"{str(year)[-2:]}_{contest_type}_p{problem}.png" for year, problem in zip(years, problems)]
                 pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
@@ -1647,7 +1647,7 @@ def mockgenerator():
                 for group in ranges_1:
                     random.shuffle(group)
                 problems = [problem for group in ranges_1 for problem in group]
-                base_path = f"static/AIME/"
+                base_path = "static/AIME/"
                 types = [random.choice(["_I", "_II"]) if year >= 2000 else "" for year in years]
                 file_names = [f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png" for year, tp, problem in zip(years, types, problems)]
                 pids = [f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}" for year, tp, problem in zip(years, types, problems)]

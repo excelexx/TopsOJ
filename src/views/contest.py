@@ -1246,6 +1246,11 @@ def edit_contest_problem(contest_id, problem_id):
     new_points = str(request.form.get("point_value"))
     new_flag = request.form.get("answer")
     new_instanced = bool(request.form.get("instanced"))
+    # Preserve the existing flag hint when the edit form doesn't submit one
+    # (the form has no flag_hint field today); respect an explicit value if set.
+    new_flag_hint = request.form.get("flag_hint")
+    if new_flag_hint is None:
+        new_flag_hint = data[0]["flag_hint"]
 
     if (not new_name or not new_description_md or not new_category
             or (not new_points and data[0]["score_users"] == -1)):
@@ -1260,7 +1265,6 @@ def edit_contest_problem(contest_id, problem_id):
             rejudge_contest_problem(contest_id, problem_id, new_flag)
     else:
         new_flag = data[0]["flag"]
-        new_flag_hint = data[0]["flag_hint"]
 
     new_description_md = new_description_md.replace('\r', '')
     new_description_html = new_description_html.replace('\r', '')
@@ -1283,7 +1287,7 @@ def edit_contest_problem(contest_id, problem_id):
     db.execute(("UPDATE contest_problems SET name=:name, category=:category, flag=:flag, "
                 "flag_hint=:fhint, instanced=:inst WHERE contest_id=:cid AND problem_id=:pid"),
                name=new_name, category=new_category, flag=new_flag, cid=contest_id,
-               pid=problem_id, fhint="", inst=new_instanced)
+               pid=problem_id, fhint=new_flag_hint, inst=new_instanced)
 
     if style == 'guts':
         required_problems = set(request.form.getlist("selected_problems[]"))
@@ -1844,7 +1848,7 @@ def contest_add_problem(contest_id):
     filesubmission = False
     if style == "full_solution":
         filesubmission = request.form.get("filesubmission")
-        if filesubmission==None:
+        if filesubmission is None:
             filesubmission=False
 
     if submission_limit == '':
