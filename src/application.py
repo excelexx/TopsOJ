@@ -19,7 +19,8 @@ import warnings
 warnings.filterwarnings("ignore", category=DeprecationWarning) 
 
 import jwt
-from flask import (abort, Flask, flash, redirect, render_template, request,
+import time
+from flask import (abort, Flask, flash, g, redirect, render_template, request,
                    send_from_directory, session, url_for)
 from flask_mail import Mail
 from flask_session import Session
@@ -321,6 +322,31 @@ def check_for_team():
             session["team_account"] = bool(row and row[0]['team'])
         if session["team_account"]:
             flash("You are using a team account, most features are disabled.", "team")
+
+
+# Slow-request logging for observability. Disabled when the threshold is <= 0.
+SLOW_REQUEST_MS = int(os.environ.get("TOPSOJ_SLOW_REQUEST_MS", 1500))
+
+
+def _is_slow(elapsed_ms, threshold_ms):
+    return threshold_ms > 0 and elapsed_ms >= threshold_ms
+
+
+@app.before_request
+def _start_request_timer():
+    g._request_start = time.monotonic()
+
+
+@app.after_request
+def _log_slow_request(response):
+    start = getattr(g, "_request_start", None)
+    if start is not None:
+        elapsed_ms = (time.monotonic() - start) * 1000
+        if _is_slow(elapsed_ms, SLOW_REQUEST_MS):
+            logger.warning("Slow request: %s %s -> %s in %.0f ms",
+                           request.method, request.path, response.status_code,
+                           elapsed_ms, extra={"section": "perf"})
+    return response
 
 @app.route("/")
 def index():
