@@ -285,8 +285,9 @@ if not app.config['TESTING']:
 
 @app.before_request
 def check_for_maintenance():
-    # Don't prevent login or getting assets
-    if request.path == '/login' or request.path.startswith('/assets/'):
+    # Don't prevent login, asset fetches, or health checks
+    if (request.path == '/login' or request.path.startswith('/assets/')
+            or request.path == '/healthz'):
         return
 
     maintenance_mode = bool(os.path.exists('maintenance_mode'))
@@ -2783,6 +2784,23 @@ for code in default_exceptions:
 @app.route("/teapot")
 def teapot():
     return render_template("error/418.html"), 418
+
+
+@app.route("/healthz")
+@csrf.exempt
+def healthz():
+    """Liveness/readiness probe for load balancers and uptime monitors.
+
+    Unauthenticated and exempt from maintenance mode; pings the database so a
+    failed DB connection surfaces as 503 rather than a misleading 200.
+    """
+    try:
+        db.execute("SELECT 1")
+    except Exception as exc:
+        logger.error("Health check DB ping failed: %s", exc,
+                     extra={"section": "general"})
+        return {"status": "unhealthy"}, 503
+    return {"status": "ok"}, 200
 
 
 # Content Security Policy. 'unsafe-inline'/'unsafe-eval' are required for now
