@@ -356,6 +356,36 @@ def toggle_problem_upvote(problem_id):
     return json_success(_upvote_payload(problem_id, uid))
 
 
+@api.route('<problem_id>/stats', methods=['GET'])
+def get_problem_stats(problem_id):
+    """One call for a problem's engagement data: difficulty, upvotes, solves,
+    and (for a logged-in caller) whether they've noted it. Drives the problem
+    page's feedback panel without four separate requests."""
+    ensure_difficulty_votes_table(db)
+    ensure_problem_upvotes_table(db)
+    ensure_problem_notes_table(db)
+    uid = session.get('user_id')
+
+    your_vote = None
+    if uid:
+        mine = db.execute(
+            "SELECT difficulty FROM problem_difficulty_votes WHERE problem_id=? AND user_id=?",
+            problem_id, uid)
+        your_vote = mine[0]['difficulty'] if mine else None
+    solves = db.execute(
+        "SELECT COUNT(*) AS c FROM problem_solved WHERE problem_id=?",
+        problem_id)[0]['c']
+    has_note = bool(uid) and len(db.execute(
+        "SELECT 1 FROM problem_notes WHERE problem_id=? AND user_id=?",
+        problem_id, uid)) > 0
+    return json_success({
+        "difficulty": _difficulty_payload(problem_id, your_vote),
+        "upvotes": _upvote_payload(problem_id, uid),
+        "solves": solves,
+        "has_note": has_note,
+    })
+
+
 @api.route('<problem_id>/editorial')
 @login_required
 def problem_editorial(problem_id):
