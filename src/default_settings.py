@@ -126,3 +126,11 @@ API_KEY_EXPIRY_DAYS controls how long an issued API key remains valid before
 the holder must request a new one.
 """
 API_KEY_EXPIRY_DAYS = 14
+
+"""
+MAX_UPLOAD_MB caps the size of any request body (file uploads + form data) to
+prevent resource-exhaustion denial-of-service. Raise it if you host very large
+problem attachments. Flask returns HTTP 413 for requests over the limit.
+"""
+MAX_UPLOAD_MB = 64
+MAX_CONTENT_LENGTH = MAX_UPLOAD_MB * 1024 * 1024
