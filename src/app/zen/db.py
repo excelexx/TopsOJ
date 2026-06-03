@@ -70,7 +70,6 @@ def warm_tag_problem_cache(*, connection=default_db) -> None:
 
 def get_cached_tag_problem_map(*, connection=default_db) -> _TagProblemMap:
     """Fetch cached tag→problem map, building it on first request."""
-    global _tag_problem_map
     if _tag_problem_map is None:
         with _cache_lock:
             if _tag_problem_map is None:
@@ -80,7 +79,6 @@ def get_cached_tag_problem_map(*, connection=default_db) -> _TagProblemMap:
 
 def get_cached_problem_tags_map(*, connection=default_db) -> _ProblemTagsMap:
     """Fetch cached problem→tags map, building it on first request."""
-    global _problem_tags_map
     if _problem_tags_map is None:
         with _cache_lock:
             if _problem_tags_map is None:

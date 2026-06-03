@@ -166,9 +166,14 @@ def test_contest(client, database):
 
     # TODO assert that the instanced box shows up
 
+    # Standard contests use a preview/batch flow: saving an answer stores a
+    # draft, then submitting via the preview page finalizes and judges them.
     client.post('/contest/testingcontest/problem/helloworldtesting', data={
         'answer': 'ctf{hello}'
     })
+    client.post('/contest/testingcontest/preview', data={
+        'helloworldtesting': 'ctf{hello}', 'finalize': '1'
+    }, follow_redirects=True)
 
     result = client.post('/contest/testingcontest/scoreboard/hide', data={
         'user_id': 1
@@ -229,11 +234,14 @@ def test_contest(client, database):
     assert result.status_code == 404
     assert json.loads(result.data)['status'] == 'fail'
 
-    result = client.post('/contest/testingcontest/problem/helloworldtesting', data={
+    client.post('/contest/testingcontest/problem/helloworldtesting', data={
         'answer': 'ctf{hello}'
+    })
+    result = client.post('/contest/testingcontest/preview', data={
+        'helloworldtesting': 'ctf{hello}', 'finalize': '1'
     }, follow_redirects=True)
     assert result.status_code == 200
-    assert b'Congratulations' in result.data
+    assert b'All answers submitted' in result.data
 
     result = client.get('/contest/testingcontest/scoreboard')
     assert result.status_code == 200
@@ -251,15 +259,15 @@ def test_contest(client, database):
     assert result.status_code == 200
     assert b'exported' in result.data
 
-    result = client.get('/api/contest/scoreboard/testingcontest')
+    result = client.get('/api/contestpublic/scoreboard/testingcontest')
     assert result.status_code == 401
 
-    result = client.get('/api/contest/scoreboard/testingcontest?key=00000000-0000-0000-0000-000000000001')
+    result = client.get('/api/contestpublic/scoreboard/testingcontest?key=00000000-0000-0000-0000-000000000001')
     assert result.status_code == 401
 
-    result = client.get('/api/contest/scoreboard/testingcontest?key=00000000-0000-0000-0000-000000000000')
+    result = client.get('/api/contestpublic/scoreboard/testingcontest?key=00000000-0000-0000-0000-000000000000')
     assert result.status_code == 200
-    assert result.data == b'{"standings": [{"pos": 1, "team": "normal_user", "score": 2}]}'
+    assert json.loads(result.data) == {"standings": [{"pos": 1, "team": "normal_user", "score": 2}]}
 
     result = client.post('/contest/testingcontest/scoreboard/hide', data={
         'user_id': 2
@@ -295,15 +303,17 @@ def test_contest(client, database):
         'users_point_value': 0,
         'category': 'general',
         'answer': 'ctf{hello}',
-        'draft': False,
         'file': ('test_upload.txt', 'test_upload.txt')
     })
     os.remove("test_upload.txt")
     assert result.status_code == 302
 
-    result = client.post('/contest/testingcontest/problem/dynscore', data={
+    client.post('/contest/testingcontest/problem/dynscore', data={
         'answer': 'ctf{hello}'
     })
+    result = client.post('/contest/testingcontest/preview', data={
+        'dynscore': 'ctf{hello}', 'finalize': '1'
+    }, follow_redirects=True)
     assert result.status_code == 200
 
     result = client.get('/contest/testingcontest/problem/dynscore')
@@ -344,7 +354,8 @@ def test_contest(client, database):
     result = client.get('/contest/testingcontest/scoreboard')
     assert result.status_code == 200
     assert b'Hidden' in result.data
-    assert b'admin' not in result.data
+    # admin is hidden, so their scoreboard row (profile link) must be absent
+    assert b'/users/admin/profile' not in result.data
 
     client.get('/logout')
 

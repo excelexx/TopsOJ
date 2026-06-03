@@ -1033,7 +1033,7 @@ def contest_preview(contest_id):
                 ans = session['drafts'][contest_id].get(pid, "")
                 if not ans or not verify_flag(ans):
                     continue
-                flag_row = db.execute("SELECT flag, point_value FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=pid)[0]
+                flag_row = db.execute("SELECT flag, point_value, score_users FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=pid)[0]
                 correct = (ans == flag_row['flag'])
                 db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, submitted) "
                             "VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
@@ -1042,10 +1042,13 @@ def contest_preview(contest_id):
                     check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid AND user_id=:uid AND problem_id=:pid"),
                                         cid=contest_id, uid=uid, pid=pid)
                     if len(check1) == 0:
-                        db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) VALUES(:cid, :uid, :pid)"),
-                                   cid=contest_id, uid=uid, pid=pid)
-                        db.execute(("UPDATE contest_users SET lastAC=datetime('now'), points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
-                                   cid=contest_id, points=flag_row['point_value'], uid=uid)
+                        if flag_row['score_users'] != -1:  # dynamic scoring
+                            update_dyn_score(contest_id, pid)
+                        else:  # static scoring
+                            db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) VALUES(:cid, :uid, :pid)"),
+                                       cid=contest_id, uid=uid, pid=pid)
+                            db.execute(("UPDATE contest_users SET lastAC=datetime('now'), points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
+                                       cid=contest_id, points=flag_row['point_value'], uid=uid)
             db.execute("UPDATE contest_users SET submitted=1 WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=uid)
             session['drafts'].pop(contest_id, None)
             flash('All answers submitted.', 'success')
@@ -1282,7 +1285,8 @@ def edit_contest_problem(contest_id, problem_id):
         new_hint_html = ""
 
     # Only edit score for statically scored problems whose value has changed
-    if data[0]["point_value"] != new_points:
+    if (data[0]["score_users"] == -1 and new_points not in (None, "", "None")
+            and int(new_points) != data[0]["point_value"]):
         point_change = int(new_points) - data[0]["point_value"]
         db.execute(("UPDATE contest_users SET points=points+:point_change WHERE "
                     "contest_id=:cid AND user_id IN (SELECT user_id FROM contest_solved "
