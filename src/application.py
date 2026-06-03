@@ -1224,7 +1224,7 @@ def create_contest():
         return render_template("contest/create.html"), 400
 
     description_md = (request.form.get("description_md") or "").replace('\r', '')
-    description_html = (request.form.get("description_html") or "").replace('\r', '')
+    description_html = (sanitize_html(request.form.get("description_html")) or "").replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     style = request.form.get("style")
     use_window_timer = bool(request.form.get("use_window_timer"))
@@ -2126,9 +2126,9 @@ def create_problem():
     problem_id = request.form.get("id")
     name = request.form.get("name")
     description_md = request.form.get("description_md")
-    description_html = request.form.get("description_html")
+    description_html = sanitize_html(request.form.get("description_html"))
     hints_md = request.form.get("hints_md")
-    hints_html = request.form.get("hints_html")
+    hints_html = sanitize_html(request.form.get("hints_html"))
     point_value = request.form.get("point_value")
     category = request.form.get("category")
     ans = request.form.get("answer")
@@ -2334,7 +2334,7 @@ def editprofile(username):
     if request.method == "GET":
         return render_template('profile/edit_profile.html', user_data=user_data[0])
     new_profile_md = request.form.get("profile_md")
-    new_profile_html = request.form.get("profile_html")
+    new_profile_html = sanitize_html(request.form.get("profile_html"))
     if not new_profile_md:
         flash('You have not entered a description.', 'danger')
         return render_template('profile/edit_profile.html', user_data=user_data[0]), 400
@@ -2497,7 +2497,7 @@ def create_organization():
     name = request.form.get("name")
     owner_id = request.form.get("owner")
     description_md = (request.form.get("description_md") or "").replace('\r', '')
-    description_html = (request.form.get("description_html") or "").replace('\r', '')
+    description_html = (sanitize_html(request.form.get("description_html")) or "").replace('\r', '')
     private = request.form.get("private_org")
     
     if not name or not owner_id or not description_md:
@@ -2632,9 +2632,9 @@ def create_course():
     course_id = request.form.get("id")
     name = request.form.get("name")
     summary_md = request.form.get("summary_md")
-    summary_html = request.form.get("summary_html")
+    summary_html = sanitize_html(request.form.get("summary_html"))
     description_md = request.form.get("description_md")
-    description_html = request.form.get("description_html")
+    description_html = sanitize_html(request.form.get("description_html"))
     public = bool(request.form.get("public"))
 
     if (not course_id or not name or not summary_md or not summary_html

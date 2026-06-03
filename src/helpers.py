@@ -609,6 +609,37 @@ def send_email(subject, sender, recipients, text, bcc=None):
     return True
 
 
+import bleach
+
+# Tags/attributes allowed in user-authored HTML (Markdown output + KaTeX
+# markup). bleach strips everything else, including <script>, event handlers,
+# inline styles, and dangerous URL schemes.
+_SANITIZE_TAGS = set(bleach.sanitizer.ALLOWED_TAGS) | {
+    'p', 'br', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'span', 'div',
+    'img', 'del', 'ins', 'sup', 'sub', 'u', 's', 'dl', 'dt', 'dd',
+    'table', 'thead', 'tbody', 'tr', 'th', 'td'}
+_SANITIZE_ATTRS = {
+    '*': ['class'],
+    'a': ['href', 'title', 'target', 'rel'],
+    'img': ['src', 'alt', 'title', 'width', 'height'],
+    'td': ['colspan', 'rowspan', 'align'],
+    'th': ['colspan', 'rowspan', 'align'],
+}
+_SANITIZE_PROTOCOLS = ['http', 'https', 'mailto']
+
+
+def sanitize_html(html):
+    """Sanitize user-supplied HTML, preserving Markdown and KaTeX markup.
+
+    Returns falsy input (None / "") unchanged so callers that expect those
+    keep working.
+    """
+    if not html:
+        return html
+    return bleach.clean(html, tags=_SANITIZE_TAGS, attributes=_SANITIZE_ATTRS,
+                        protocols=_SANITIZE_PROTOCOLS, strip=True)
+
+
 def read_file(filename):
     with open(filename, 'r', errors='ignore') as file:
         return file.read()

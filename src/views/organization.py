@@ -440,7 +440,7 @@ def editorganization(org_id):
     
     new_name = data[0]["name"] if is_owner and not check_perm(["ADMIN", "SUPERADMIN"]) else request.form.get("name")
     new_description_md = request.form.get("description_md").replace('\r', '')
-    new_description_html = request.form.get("description_html").replace('\r', '')
+    new_description_html = sanitize_html(request.form.get("description_html")).replace('\r', '')
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -477,9 +477,9 @@ def createproblem(org_id):
     name = request.form.get("name")
     category = org_data[0]["name"]
     description_md = request.form.get("description_md").replace('\r', '')
-    description_html = request.form.get("description_html").replace('\r', '')
+    description_html = sanitize_html(request.form.get("description_html")).replace('\r', '')
     hints_md = request.form.get("hints_md").replace('\r', '')
-    hints_html = request.form.get("hints_html").replace('\r', '')
+    hints_html = sanitize_html(request.form.get("hints_html")).replace('\r', '')
     point_value = request.form.get("point_value")
     ans = request.form.get("answer")
     taglist = request.form.getlist("taglist[]")
@@ -583,7 +583,7 @@ def createcontest(org_id):
         return render_template("contest/create.html"), 400
 
     description_md = request.form.get("description_md").replace('\r', '')
-    description_html = request.form.get("description_html").replace('\r', '')
+    description_html = sanitize_html(request.form.get("description_html")).replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     standard = bool(request.form.get("standard"))
     if standard:

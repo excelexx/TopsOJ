@@ -287,9 +287,9 @@ def editproblem(problem_id):
     
     new_name = request.form.get("name")
     new_description_md = request.form.get("description_md")
-    new_description_html = request.form.get("description_html")
+    new_description_html = sanitize_html(request.form.get("description_html"))
     new_hint_md = request.form.get("hints_md")
-    new_hint_html = request.form.get("hints_html")
+    new_hint_html = sanitize_html(request.form.get("hints_html"))
     new_category = data[0]["category"] if data[0]["private"] else request.form.get("category")
     new_points = int(request.form.get("point_value"))
     new_answer = request.form.get("answer")
@@ -407,7 +407,7 @@ def problem_editeditorial(problem_id):
     new_editorial_md = request.form.get("editorial_md")
     new_editorial_md = new_editorial_md.replace('\r', '')
 
-    new_editorial_html = request.form.get("editorial_html")
+    new_editorial_html = sanitize_html(request.form.get("editorial_html"))
     new_editorial_html = new_editorial_html.replace('\r', '')
     
     if not new_editorial_md or not new_editorial_html:

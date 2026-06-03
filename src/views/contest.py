@@ -323,7 +323,7 @@ def editcontest(contest_id):
     # Reached via POST
     new_name = request.form.get("name")
     new_description_md = str(request.form.get("description_md")).replace('\r', '')
-    new_description_html = str(request.form.get("description_html")).replace('\r', '')
+    new_description_html = str(sanitize_html(request.form.get("description_html"))).replace('\r', '')
     start = str(request.form.get("start"))
     end = str(request.form.get("end"))
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
@@ -1255,9 +1255,9 @@ def edit_contest_problem(contest_id, problem_id):
 
     new_name = request.form.get("name")
     new_description_md = str(request.form.get("description_md"))
-    new_description_html = str(request.form.get("description_html"))
+    new_description_html = str(sanitize_html(request.form.get("description_html")))
     new_hint_md = request.form.get("hints_md")
-    new_hint_html = request.form.get("hints_html")
+    new_hint_html = sanitize_html(request.form.get("hints_html"))
     new_category = request.form.get("category")
     new_points = str(request.form.get("point_value"))
     new_flag = request.form.get("answer")
@@ -1849,9 +1849,9 @@ def contest_add_problem(contest_id):
     problem_id = request.form.get("id")
     name = request.form.get("name")
     description_md = request.form.get("description_md")
-    description_html = request.form.get("description_html")
+    description_html = sanitize_html(request.form.get("description_html"))
     hints_md = request.form.get("hints_md")
-    hints_html = request.form.get("hints_html")
+    hints_html = sanitize_html(request.form.get("hints_html"))
     category = request.form.get("category")
     answer = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
