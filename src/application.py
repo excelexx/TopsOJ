@@ -1,4 +1,5 @@
 import logging
+from logging.handlers import RotatingFileHandler
 import traceback
 import os
 import json
@@ -156,7 +157,13 @@ if app.config["USE_X_FORWARDED_FOR"]:
     app.wsgi_app = ProxyFix(app.wsgi_app, num_proxies=app.config.get("NUM_PROXIES", 1))
 
 # Configure logging
-LOG_HANDLER = logging.FileHandler(app.config['LOGGING_FILE_LOCATION'])
+# Rotate the log file so it can't grow without bound and fill the disk. Size
+# and retention are configurable via env (defaults: 10 MB x 10 files).
+LOG_HANDLER = RotatingFileHandler(
+    app.config['LOGGING_FILE_LOCATION'],
+    maxBytes=int(os.environ.get("TOPSOJ_LOG_MAX_BYTES", 10 * 1024 * 1024)),
+    backupCount=int(os.environ.get("TOPSOJ_LOG_BACKUP_COUNT", 10)),
+)
 LOG_HANDLER.setFormatter(
     logging.Formatter(fmt="[TOPSOJ] [{section}] [{levelname}] [{asctime}] {message}",
                       style='{'))
@@ -178,14 +185,15 @@ LOG_HANDLER.addFilter(_SectionDefaultFilter())
 logger = logging.getLogger("TOPSOJ")
 logger.addHandler(LOG_HANDLER)
 logger.propagate = False
-for handler in logging.root.handlers[:]:
-    logging.root.removeHandler(handler)
-logging.basicConfig(
-    filename=app.config['LOGGING_FILE_LOCATION'],
-    level=logging.DEBUG,
-    format='%(asctime)s %(levelname)s %(name)s %(threadName)s : %(message)s',
-)
-logging.getLogger().addHandler(logging.StreamHandler())
+# Route library/root logs through the same rotating handler (instead of a
+# second, non-rotating FileHandler on the same path, which would have left the
+# file unbounded and could corrupt rotation) plus the console.
+root_logger = logging.getLogger()
+for handler in root_logger.handlers[:]:
+    root_logger.removeHandler(handler)
+root_logger.setLevel(logging.DEBUG)
+root_logger.addHandler(LOG_HANDLER)
+root_logger.addHandler(logging.StreamHandler())
 
 # Configure flask-session
 Session(app)
