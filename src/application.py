@@ -195,6 +195,24 @@ root_logger.setLevel(logging.DEBUG)
 root_logger.addHandler(LOG_HANDLER)
 root_logger.addHandler(logging.StreamHandler())
 
+# Optional remote error monitoring. Only activates when SENTRY_DSN is set and
+# sentry-sdk is installed (pip install sentry-sdk); otherwise it's a no-op, so
+# dev/CI are unaffected and no hard dependency is added.
+SENTRY_DSN = os.environ.get("SENTRY_DSN")
+if SENTRY_DSN:
+    try:
+        import sentry_sdk
+        from sentry_sdk.integrations.flask import FlaskIntegration
+        sentry_sdk.init(
+            dsn=SENTRY_DSN,
+            integrations=[FlaskIntegration()],
+            traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", 0.0)),
+            environment=os.environ.get("SENTRY_ENVIRONMENT", "production"),
+        )
+        logger.info("Sentry error monitoring enabled", extra={"section": "general"})
+    except Exception as exc:  # missing package or bad config must not break boot
+        sys.stderr.write(f"Sentry not initialized: {exc}\n")
+
 # Configure flask-session
 Session(app)
 
@@ -2735,9 +2753,16 @@ def import_courses():
 
 # Error handling
 def errorhandler(e):
-    a=traceback.format_exc().replace('\n','<br>')
+    tb = traceback.format_exc()
     if not isinstance(e, HTTPException):
         e = InternalServerError()
+    # Log server errors so they're visible in the (rotated) log and to Sentry,
+    # not just shown on the admin-facing 500 page.
+    if e.code == 500:
+        logger.error("Unhandled exception on %s %s:\n%s",
+                     request.method, request.path, tb,
+                     extra={"section": "error"})
+    a = tb.replace('\n', '<br>')
     if request.path.startswith('/api/'):
         if e.code == 500:
             return json_fail("Internal Server Error", 500)
