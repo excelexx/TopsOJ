@@ -35,6 +35,7 @@ from middlewares import ProxyFix
 from database_structure_indicator import *
 from services.cache import query_cache
 from services.leaderboard import competition_rank
+from services.search import problem_ids_for_keywords
 import problem_recommend
 import threading
 from curriculum import (
@@ -1941,11 +1942,9 @@ def problems():
         original=keywords
         keywords=keywords.split(" ")
 
-        keywords_list = [keyword.lower() for keyword in keywords]
-        placeholders='?'
-        problem_query = f"SELECT problem_id FROM problems WHERE keyword IN ({placeholders})"
-        cache = problem_db.execute(problem_query, [keywords[i] for i in range(len(keywords))])
-        problems = [j['problem_id'] for j in cache]
+        # Case-insensitive keyword match (keywords are stored verbatim), matching
+        # the title search below which also LOWER()s both sides.
+        problems = problem_ids_for_keywords(problem_db, keywords)
 
         modifier += " AND p.id IN (?)"
         args.append(problems)
