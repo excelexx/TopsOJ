@@ -712,6 +712,9 @@ def logout():
 
 
 @app.route("/register", methods=["GET", "POST"])
+# Generous backstop behind the captcha: high enough not to block a classroom
+# registering from one shared/NAT IP, low enough to cap scripted abuse.
+@limiter.limit("50 per hour", methods=["POST"])
 def register():
     if request.method == "GET":
         return render_template("auth/register.html", site_key=app.config['HCAPTCHA_SITE'])
@@ -897,6 +900,9 @@ def delapikey(apikey):
     return json_success("Successfully deleted")
 
 @app.route("/settings/changepassword", methods=["GET", "POST"])
+# Limit before the login check so it also caps unauthenticated hits; guards the
+# old-password check against brute-forcing via a hijacked session.
+@limiter.limit("10 per hour", methods=["POST"])
 @login_required
 def changepassword():
     if request.method == "GET":
