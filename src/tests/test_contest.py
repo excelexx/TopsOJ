@@ -29,6 +29,8 @@ def test_contest(client, database):
         'description_md': 'testing contest description',
         'description_html': 'testing contest description',
         'style': 'standard',
+        'show_verdict': True,
+        'show_verdicts': True,
         'scoreboard_visible': True
     }, follow_redirects=True)
     assert result.status_code == 400
@@ -43,6 +45,8 @@ def test_contest(client, database):
         'description_md': 'testing contest description',
         'description_html': 'testing contest description',
         'style': 'standard',
+        'show_verdict': True,
+        'show_verdicts': True,
         'scoreboard_visible': True
     }, follow_redirects=True)
     assert result.status_code == 400
@@ -57,6 +61,8 @@ def test_contest(client, database):
         'description_md': 'testing contest description',
         'description_html': 'testing contest description',
         'style': 'standard',
+        'show_verdict': True,
+        'show_verdicts': True,
         'scoreboard_visible': True,
         'scoreboard_key': '00000000-0000-0000-0000-000000000000'
     }, follow_redirects=True)
@@ -72,6 +78,8 @@ def test_contest(client, database):
         'description_md': 'testing contest description',
         'description_html': 'testing contest description',
         'style': 'standard',
+        'show_verdict': True,
+        'show_verdicts': True,
         'scoreboard_visible': True
     }, follow_redirects=True)
     assert result.status_code == 409
@@ -85,6 +93,8 @@ def test_contest(client, database):
         'description_md': 'testing contest description',
         'description_html': 'testing contest description',
         'style': 'standard',
+        'show_verdict': True,
+        'show_verdicts': True,
         'scoreboard_visible': True
     }, follow_redirects=True)
     assert result.status_code == 200
@@ -210,12 +220,12 @@ def test_contest(client, database):
     assert json.loads(result.data)['status'] == 'success'
     assert json.loads(result.data)['data']['testingcontest_md'] == 'testing contest description'
 
-    result = client.get('/api/contest/problem?cid=testingcontest&pid=helloworldtesting')
+    result = client.get('/api/contestpublic/problem?cid=testingcontest&pid=helloworldtesting')
     assert json.loads(result.data)['status'] == 'success'
-    assert json.loads(result.data)['data']['description'] == 'a short fun problem 2'
-    assert json.loads(result.data)['data']['hints'] == 'try looking at the title 2'
+    assert json.loads(result.data)['data']['description_md'] == 'a short fun problem 2'
+    assert json.loads(result.data)['data']['hints_md'] == 'try looking at the title 2'
 
-    result = client.get('/api/contest/problem?cid=testingcontest&pid=boo')
+    result = client.get('/api/contestpublic/problem?cid=testingcontest&pid=boo')
     assert result.status_code == 404
     assert json.loads(result.data)['status'] == 'fail'
 
