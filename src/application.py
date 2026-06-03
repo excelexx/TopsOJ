@@ -36,6 +36,7 @@ from middlewares import ProxyFix
 from database_structure_indicator import *
 from services.cache import query_cache
 from services.leaderboard import competition_rank
+from services.mock import plan_mock_save
 from services.search import problem_ids_for_keywords
 import problem_recommend
 import threading
@@ -1816,39 +1817,66 @@ def mockgenerator():
         flash("Here are your problems! The timer has started.", "success")
         return render_template("gym/mock_generator.html", problem_type=problem_type, problems=problems, answers=answers, generate=True, time=time, contest_type=formatted_contest_type, mock_type=mock_type, year_type=year_type, max_score=mx_score, type=type, title=title, pids=pids)
 
-    time = request.form.get("time")
     correct = request.form.getlist("correct[]")
     wrong = request.form.getlist("wrong[]")
-    blank = request.form.getlist("blank[]") if contest_type in ["amc10", "amc12"] else []
     user_answers = request.form.getlist("user_answers[]")
     pid_list = request.form.getlist("pid_list[]")
 
     correct = (correct[0].split(',') if correct[0] else []) if correct else []
     wrong = (wrong[0].split(',') if wrong[0] else []) if wrong else []
-    blank = (blank[0].split(',') if blank[0] else []) if blank else []
-    user_answers = user_answers[0].split(',') if user_answers[0] else []
-    pid_list = pid_list[0].split(',') if pid_list[0] else []
-    pid_to_user_answers = {pid_list[i]: user_answers[i] for i in range(len(pid_list))}
+    user_answers = user_answers[0].split(',') if user_answers and user_answers[0] else []
+    pid_list = pid_list[0].split(',') if pid_list and pid_list[0] else []
+    pid_to_user_answers = {pid_list[i]: user_answers[i]
+                           for i in range(min(len(pid_list), len(user_answers)))}
 
-    for problem in correct:
-        data = db.execute("SELECT flag, point_value FROM problems WHERE id=?", problem)[0]
-        answer = data["flag"]
-        check = db.execute("SELECT * FROM problem_solved WHERE user_id=:uid AND problem_id=:pid", uid=session["user_id"], pid=problem)
-        if not check:
-            db.execute("INSERT INTO problem_solved (user_id, problem_id) VALUES (?, ?)", session["user_id"], problem)
-            db.execute(("UPDATE users SET total_points=total_points+:pv, "
-                        "problems_solved=problems_solved+1 WHERE id=:uid"),
-                    pv=data["point_value"], uid=session["user_id"])
-        db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
-                    "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
-                user_id=session["user_id"], problem_id=problem, check=1, flag=answer)
+    uid = session["user_id"]
+    # Two batched reads replace the per-correct-problem flag/point lookup and
+    # solved-check that previously ran in a loop.
+    problem_info = {}
+    already_solved = set()
+    if correct:
+        for row in db.execute(
+                "SELECT id, flag, point_value FROM problems WHERE id IN (?)", correct):
+            problem_info[row["id"]] = {"flag": row["flag"],
+                                       "point_value": row["point_value"]}
+        already_solved = {row["problem_id"] for row in db.execute(
+            "SELECT problem_id FROM problem_solved WHERE user_id=? AND problem_id IN (?)",
+            uid, correct)}
 
-    for problem in wrong:
-        if pid_to_user_answers[problem] == "no-answer":
-            continue
-        db.execute(("INSERT INTO submissions (date, user_id, problem_id, correct, submitted) "
-                    "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag)"),
-                user_id=session["user_id"], problem_id=problem, check=0, flag=pid_to_user_answers[problem])
+    plan = plan_mock_save(correct, wrong, pid_to_user_answers, problem_info,
+                          already_solved)
+
+    # Apply all effects atomically and in O(1) statements: a multi-row insert
+    # for newly-solved problems, a single summed points update, and a multi-row
+    # insert for submissions. The transaction means a mid-save error can't leave
+    # a half-recorded mock.
+    if plan.submissions or plan.newly_solved:
+        db.execute("BEGIN")
+        try:
+            if plan.newly_solved:
+                rows = ", ".join(["(?, ?)"] * len(plan.newly_solved))
+                solved_params = []
+                for pid in plan.newly_solved:
+                    solved_params += [uid, pid]
+                # `rows` is only "(?, ?)" repeated; every value is bound below.
+                solved_sql = "INSERT INTO problem_solved (user_id, problem_id) VALUES " + rows  # noqa: E501  # nosec B608
+                db.execute(solved_sql, *solved_params)
+                db.execute(
+                    ("UPDATE users SET total_points=total_points+:pv, "
+                     "problems_solved=problems_solved+:n WHERE id=:uid"),
+                    pv=plan.points_delta, n=len(plan.newly_solved), uid=uid)
+            if plan.submissions:
+                rows = ", ".join(["(datetime('now'), ?, ?, ?, ?)"] * len(plan.submissions))
+                sub_params = []
+                for pid, is_correct, submitted in plan.submissions:
+                    sub_params += [uid, pid, is_correct, submitted]
+                # `rows` is only value-placeholder tuples; every value is bound.
+                sub_sql = "INSERT INTO submissions (date, user_id, problem_id, correct, submitted) VALUES " + rows  # noqa: E501  # nosec B608
+                db.execute(sub_sql, *sub_params)
+            db.execute("COMMIT")
+        except Exception:
+            db.execute("ROLLBACK")
+            raise
 
     flash("Mock Saved! New problems have been added to your profiles and submissions.", "success")
     return redirect("/mathgym/mockgenerator")
