@@ -240,7 +240,10 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
                             "lock_type": MCQ_LOCK_TYPE,
                             "lock_until": lock_until.isoformat() + "Z",
                         }
-    check = answers_match(ans, data[0]["flag"])
+    # Single-letter A-E answers are multiple-choice selections; match those
+    # case-insensitively ('a' == 'A'). Everything else stays case-sensitive.
+    is_letter_choice = bool(re.fullmatch(r"[A-Ea-e]", str(data[0]["flag"]).strip()))
+    check = answers_match(ans, data[0]["flag"], case_insensitive=is_letter_choice)
     db.execute(
         ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
          "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile, :zen)"),

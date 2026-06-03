@@ -36,3 +36,14 @@ def test_none_is_empty():
 def test_normalize_is_idempotent():
     once = normalize_answer("  a  b  ")
     assert normalize_answer(once) == once == "a b"
+
+
+def test_case_insensitive_mode_folds_case():
+    assert answers_match("a", "A", case_insensitive=True)
+    assert answers_match("  c ", "C", case_insensitive=True)
+    assert not answers_match("a", "B", case_insensitive=True)
+
+
+def test_case_sensitive_is_the_default():
+    assert not answers_match("a", "A")
+    assert not answers_match("a", "A", case_insensitive=False)

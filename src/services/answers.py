@@ -16,6 +16,15 @@ def normalize_answer(value):
     return " ".join(str(value).split())
 
 
-def answers_match(submitted, correct):
-    """True if ``submitted`` equals ``correct`` ignoring only whitespace."""
-    return normalize_answer(submitted) == normalize_answer(correct)
+def answers_match(submitted, correct, case_insensitive=False):
+    """True if ``submitted`` equals ``correct`` ignoring only whitespace.
+
+    With ``case_insensitive=True`` the comparison also folds case -- used for
+    single-letter multiple-choice answers, where 'a' and 'A' mean the same
+    choice. It is never enabled for free-text answers.
+    """
+    left = normalize_answer(submitted)
+    right = normalize_answer(correct)
+    if case_insensitive:
+        return left.casefold() == right.casefold()
+    return left == right
