@@ -289,10 +289,9 @@ def database():
         ("CREATE TABLE 'rate_limit' ('id' integer PRIMARY KEY NOT NULL, "
          "'limit_id' string NOT NULL DEFAULT('psubmit'), 'user_id' integer NOT NULL, "
          "'date' datetime DEFAULT(datetime('now')))"))
-    # NOTE: team_* tables are intentionally not created here. They have two
-    # competing schemas in the codebase (INSTALL.sh vs migrate.py/team_data),
-    # and the team migration test creates them itself, so pre-creating them
-    # would cause "table already exists" conflicts.
+    # NOTE: team_* tables are intentionally not created here. Tests that need
+    # them create the canonical schema themselves (see test_team.py), and the
+    # legacy-schema migration test in test_admin.py needs its own variant.
 
     # The keyword-search database (problemdatabase.db) is a separate SQLite
     # file/connection used by the problem CRUD routes.
