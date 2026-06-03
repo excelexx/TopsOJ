@@ -1150,7 +1150,7 @@ def private_problem():
     if not data[0]['private']:
         return json_fail("Problem is public, please use /publicproblem path", 403)
     
-    if not check_perm(["ADMIN", "SUPERADMIN"]) and not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=data[0]["private_org"], uid=session["user_id"]):
+    if not check_perm(["ADMIN", "SUPERADMIN"]) and not is_org_member(data[0]["private_org"], session["user_id"]):
         return json_fail("You do not have permission to view this problem", 403)
     
     returns = {
@@ -1238,7 +1238,7 @@ def private_contest_problem():
                       cid=contest_id, pid=problem_id)
     if len(data) == 0 or (data[0]["draft"] and not has_perm):
         return json_fail("Problem not found", 404)
-    if not check_perm(["ADMIN", "SUPERADMIN"]) and not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=find_org_given_contest_id(data[0]["contest_id"]), uid=session["user_id"]):
+    if not check_perm(["ADMIN", "SUPERADMIN"]) and not is_org_member(find_org_given_contest_id(data[0]["contest_id"]), session["user_id"]):
         return json_fail("You do not have permission to view this contest", 403)
 
     start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)

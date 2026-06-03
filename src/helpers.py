@@ -667,6 +667,18 @@ def read_file(filename):
         return file.read()
 
 
+def is_org_member(org_id, user_id):
+    """Return True if user_id is a member of organization org_id.
+
+    Centralizes the membership existence check that was inlined across the
+    problem/contest/organization handlers.
+    """
+    from application import db  # local import avoids a circular import
+    return bool(db.execute(
+        "SELECT 1 FROM organization_members WHERE org_id=? AND user_id=?",
+        org_id, user_id))
+
+
 def read_problem_metadata(problem_id):
     """Return a problem's description/hints/editorial markdown and HTML.
 
