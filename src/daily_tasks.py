@@ -1,23 +1,48 @@
 #!/usr/bin/python3
 import datetime
 import os
+import re
 import shutil
-# Backup database if exists
-if os.path.exists('database.db'):
-    shutil.copy2('database.db', 'backups/database.db.bak')
-# backup metadata if exists
-if os.path.exists('metadata'):
-    # remove older folder
-    try:
-        shutil.rmtree('backups/metadata/')
-    except Exception:
-        pass
-    except Exception as e:
-        print(e)
-    shutil.copytree('metadata/', 'backups/metadata/')
 
-# rotate logs
-if os.path.exists('logs/application.log'):
-    timestamp = datetime.date.strftime(datetime.datetime.now(), "%d-%m-%Y")
-    shutil.copy2("logs/application.log", f"logs/{timestamp}-application.log")
-    open("logs/application.log", "w").close()
+BACKUP_DIR = 'backups'
+LOG_DIR = 'logs'
+APP_LOG = os.path.join(LOG_DIR, 'application.log')
+MAX_ROTATED_LOGS = 14
+
+
+# Backup database if exists (single rolling backup file)
+if os.path.exists('database.db'):
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    shutil.copy2('database.db', os.path.join(BACKUP_DIR, 'database.db.bak'))
+
+# Backup metadata if exists (single rolling backup directory)
+if os.path.exists('metadata'):
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    metadata_backup_path = os.path.join(BACKUP_DIR, 'metadata')
+    if os.path.exists(metadata_backup_path):
+        shutil.rmtree(metadata_backup_path)
+    shutil.copytree('metadata', metadata_backup_path)
+
+
+# rotate logs with bounded retention to avoid unbounded growth
+if os.path.exists(APP_LOG):
+    timestamp = datetime.datetime.now().strftime("%d-%m-%Y")
+    rotated_log = os.path.join(LOG_DIR, f"{timestamp}-application.log")
+
+    # daily overwrite keeps one file per day
+    shutil.copy2(APP_LOG, rotated_log)
+    open(APP_LOG, "w").close()
+
+    # Retain only the most recent MAX_ROTATED_LOGS rotated logs
+    pattern = re.compile(r'^\d{2}-\d{2}-\d{4}-application\.log$')
+    rotated_logs = [
+        filename for filename in os.listdir(LOG_DIR)
+        if pattern.match(filename)
+    ]
+    rotated_logs.sort(
+        key=lambda name: datetime.datetime.strptime(name[:10], "%d-%m-%Y"),
+        reverse=True,
+    )
+
+    for old_log in rotated_logs[MAX_ROTATED_LOGS:]:
+        os.remove(os.path.join(LOG_DIR, old_log))
