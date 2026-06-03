@@ -238,6 +238,11 @@ def problemtolist(list_id):
         if len(lists)==0:
             flash("List not exists", "danger")
             return jsonify({'status': 'success'})
+        # Authorization: only org staff may modify the org's problem lists.
+        # The GET form (addproblemtolist) gated this, but the mutating POST did
+        # not -> any logged-in user could add problems to any org's list (IDOR).
+        if not has_org_perms(lists[0]['org_id']):
+            return jsonify({'status': 'fail'}), 403
         if len(problems)==0:
             flash("invalid problem id","danger")
             return jsonify({'status': 'success'})
