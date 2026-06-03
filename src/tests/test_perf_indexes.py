@@ -15,6 +15,21 @@ def test_leaderboard_indexes_created(database):
     assert "idx_users_total_points" in indexes
     assert "idx_users_rating" in indexes
     assert "idx_contest_users_scoreboard" in indexes
+    assert "idx_submissions_correct_date" in indexes
+
+
+def test_weekly_aggregate_subquery_uses_covering_index(database):
+    ensure_performance_indexes(database)
+    raw = database._engine.raw_connection()
+    try:
+        cur = raw.cursor()
+        cur.execute(
+            "EXPLAIN QUERY PLAN SELECT DISTINCT problem_id, user_id FROM submissions "
+            "WHERE correct = 1 AND date >= datetime('now', '-7 days')")
+        detail = " ".join(str(row[-1]) for row in cur.fetchall())
+    finally:
+        raw.close()
+    assert "idx_submissions_correct_date" in detail
 
 
 def test_scoreboard_query_uses_index(database):

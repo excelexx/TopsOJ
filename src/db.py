@@ -78,6 +78,10 @@ def ensure_performance_indexes(sql):
         # Contest scoreboards: WHERE contest_id=? ORDER BY points DESC, lastAC ASC
         "CREATE INDEX IF NOT EXISTS idx_contest_users_scoreboard "
         "ON contest_users(contest_id, points DESC, lastAC ASC)",
+        # Weekly/annual aggregates: WHERE correct=1 AND date >= ... selecting
+        # DISTINCT problem_id, user_id. Covering, so no table lookups.
+        "CREATE INDEX IF NOT EXISTS idx_submissions_correct_date "
+        "ON submissions(correct, date, user_id, problem_id)",
     )
     for statement in statements:
         try:
