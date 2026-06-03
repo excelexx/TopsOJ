@@ -32,6 +32,7 @@ from helpers import *  # noqa
 from db import *
 from middlewares import ProxyFix
 from database_structure_indicator import *
+from services.cache import query_cache
 import problem_recommend
 import threading
 from curriculum import (
@@ -314,7 +315,12 @@ def index():
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
     points_all_time = db.execute("SELECT username, rating, total_points FROM users ORDER BY total_points DESC LIMIT 3")
-    points_last_week = db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
+    # The weekly top-3 is identical for every visitor and is an expensive
+    # 7-day aggregate; cache it briefly so the hottest page doesn't recompute it
+    # on every load. A few seconds of staleness on a leaderboard is acceptable.
+    points_last_week = query_cache.get_or_set(
+        "homepage_points_last_week", 60,
+        lambda: db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
                              WHERE correct = 1
@@ -324,7 +330,7 @@ def index():
                          GROUP BY u.username
                          ORDER BY total_points DESC
                          LIMIT 3;
-                         """)
+                         """))
     # select all current ongoing contests
     is_ongoing_contest = False
     if check_perm(["ADMIN", "SUPERADMIN"]):

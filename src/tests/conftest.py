@@ -31,6 +31,10 @@ from application import app, limiter  # noqa
 
 def _reset_runtime_state():
     """Remove on-disk state that tests create so it can't leak between them."""
+    # Drop cached query results so a value cached by one test (e.g. the homepage
+    # weekly leaderboard) can't bleed into another.
+    from services.cache import query_cache
+    query_cache.invalidate()
     for flag in ("maintenance_mode",):
         if os.path.exists(flag):
             os.remove(flag)
