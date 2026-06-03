@@ -348,6 +348,20 @@ def _log_slow_request(response):
                            elapsed_ms, extra={"section": "perf"})
     return response
 
+
+# One-line summary of operational config so ops can confirm what's active.
+logger.info(
+    "TOPSOJ startup config: ratelimit_storage=%s, slow_request_ms=%s, "
+    "log_max_bytes=%s, log_backups=%s, sentry=%s",
+    os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://"),
+    SLOW_REQUEST_MS,
+    os.environ.get("TOPSOJ_LOG_MAX_BYTES", 10 * 1024 * 1024),
+    os.environ.get("TOPSOJ_LOG_BACKUP_COUNT", 10),
+    "on" if SENTRY_DSN else "off",
+    extra={"section": "general"},
+)
+
+
 @app.route("/")
 def index():
     page = request.args.get("page")

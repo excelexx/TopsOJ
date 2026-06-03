@@ -159,3 +159,21 @@ problem attachments. Flask returns HTTP 413 for requests over the limit.
 """
 MAX_UPLOAD_MB = _env_int("TOPSOJ_MAX_UPLOAD_MB", 64)
 MAX_CONTENT_LENGTH = MAX_UPLOAD_MB * 1024 * 1024
+
+"""
+Operational / scaling environment variables (read directly in application.py and
+db.py rather than from this config, because they're needed before app.config is
+populated). Documented here for discoverability:
+
+  TOPSOJ_RATELIMIT_STORAGE_URI  Rate-limit backend (default "memory://", which is
+                                per-process). Set to e.g. redis://host:6379 so
+                                limits are shared across gunicorn workers.
+  TOPSOJ_SLOW_REQUEST_MS        Log a warning for requests slower than this many
+                                milliseconds (default 1500; <=0 disables).
+  TOPSOJ_LOG_MAX_BYTES          Max size of the rotating log file (default 10 MB).
+  TOPSOJ_LOG_BACKUP_COUNT       Rotated log backups to keep (default 10).
+  SENTRY_DSN                    If set (and sentry-sdk installed), enables Sentry
+                                error monitoring.
+  SENTRY_TRACES_SAMPLE_RATE     Sentry trace sample rate (default 0.0).
+  SENTRY_ENVIRONMENT            Sentry environment tag (default "production").
+"""
