@@ -1050,7 +1050,9 @@ def preview_homepage():
         "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page)
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
 
-    template_type = read_file(app.config['HOMEPAGE_FILE'])[20]
+    # The homepage file is written as "<layout_method>\n<content>" by
+    # edit_homepage, so the layout method is the first character.
+    template_type = read_file(app.config['HOMEPAGE_FILE'])[0]
     return render_template(f"home_fragment/home{template_type}.html",
                            data=data,
                            length=-(-length // 10))

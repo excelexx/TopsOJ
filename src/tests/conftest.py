@@ -18,6 +18,11 @@ Path("metadata/contests").mkdir(parents=True, exist_ok=True)
 Path("metadata/problems").mkdir(parents=True, exist_ok=True)
 Path("metadata/announcements").mkdir(parents=True, exist_ok=True)
 Path("backups").mkdir(parents=True, exist_ok=True)
+# Flask serves /static from here; provide a favicon so asset tests pass even
+# though the real static/ directory is a deploy-time symlink (gitignored).
+Path("static").mkdir(parents=True, exist_ok=True)
+if not Path("static/favicon.png").exists():
+    Path("static/favicon.png").write_bytes(b"\x89PNG\r\n\x1a\n")
 with open("secret_key.txt", "w") as file:
     file.write("testing_secret_key")
 
@@ -72,11 +77,11 @@ def database():
         db.execute("DROP TABLE IF EXISTS \"%s\"" % row["name"])
     db.execute(
         ("CREATE TABLE 'users' ('id' integer PRIMARY KEY NOT NULL, "
-         "'username' varchar(20) NOT NULL, 'password' varchar(64) NOT NULL, "
-         "'email' varchar(128), 'join_date' datetime NOT NULL DEFAULT (0), "
+         "'username' varchar(20) NOT NULL UNIQUE, 'password' varchar(64) NOT NULL, "
+         "'email' varchar(128) UNIQUE, 'join_date' datetime NOT NULL DEFAULT (0), "
          "'banned' boolean NOT NULL DEFAULT (0), "
          "'verified' boolean NOT NULL DEFAULT (0), 'twofa' boolean NOT NULL DEFAULT (0), "
-         "'api' varchar(36), 'total_points' integer NOT NULL DEFAULT(0), "
+         "'api' varchar(36) UNIQUE, 'total_points' integer NOT NULL DEFAULT(0), "
          "'contests_completed' integer NOT NULL DEFAULT(0), "
          "'problems_solved' integer NOT NULL DEFAULT(0), "
          "'team_account' boolean NOT NULL DEFAULT (0), "

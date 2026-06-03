@@ -1,15 +1,22 @@
 import json
 
+from helpers import sha256sum
+
 
 def test_api(client, database):
     '''Test to ensure api functions.'''
     database.execute(
         ("INSERT INTO 'users' (id, username, password, email, join_date, banned, verified, twofa, api, total_points, contests_completed, problems_solved) VALUES(1, 'user', 'pbkdf2:sha256:150000$XoLKRd3I$"
-         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', "
+         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e1', "
          "datetime('now'), 0, 1, 0, NULL, 0, 0, 0)"))
     client.post('/login', data={'username': 'user', 'password': 'CTFOJadmin'})
-    result = client.post('/api/getkey')
-    assert database.execute("SELECT * FROM users")[0]["api"] == result.data.decode('utf-8')  # noqa
+    # API keys are issued via /api/login and stored hashed in api_keys.
+    result = client.post('/api/login', data={
+        'username': 'user', 'password': 'CTFOJadmin', 'platform': 'Extension'})
+    assert result.status_code == 200
+    key = json.loads(result.data)['data']['key']
+    assert len(database.execute(
+        "SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))) == 1
 
     result = client.get('/api')
     assert result.status_code == 308

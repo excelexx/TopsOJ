@@ -126,7 +126,7 @@ def test_pages(client, database):
     result = client.get('/users/normal_user/profile')
     assert result.status_code == 200
     assert b'User Info' in result.data
-    assert b'0 Points' in result.data
+    assert b'<b>0</b> points' in result.data
 
     result = client.get('/rankings')
     assert result.status_code == 200

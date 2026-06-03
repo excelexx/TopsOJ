@@ -673,7 +673,7 @@ def register():
         elif db.execute("SELECT COUNT(*) AS cnt FROM users WHERE email=?", email)[0]["cnt"] > 0:
             flash('Email already exists', 'danger')
         return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
+                               site_key=app.config['HCAPTCHA_SITE']), 409
 
     flash('Your account has been created and verified.', 'success')
     logger.info((f"User {username} ({email}) has been auto-verified on registration "
