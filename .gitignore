@@ -26,6 +26,9 @@ src/problemdatabase.db
 # Flask-Session server-side session store (runtime artifact)
 /session
 src/session
+# SQLite WAL sidecar files (created when journal_mode=WAL is enabled)
+src/*.db-wal
+src/*.db-shm
 # Test artifacts
 src/test_upload.txt
 src/test_upload.zip

@@ -1,4 +1,5 @@
 from cs50 import SQL
+from sqlalchemy import event
 import sys
 import os
 
@@ -13,3 +14,39 @@ except Exception as e:  # when testing
         open("problemdatabase.db","w").close()
     problem_db = SQL("sqlite:///problemdatabase.db")
     db = SQL("sqlite:///database_test.db")
+
+
+def _tune_sqlite(sql):
+    """Apply scaling-friendly PRAGMAs to every connection of a cs50 SQL handle.
+
+    SQLite defaults to a rollback journal, where a writer takes an exclusive
+    lock that blocks all readers; under concurrent web traffic this serializes
+    requests and surfaces "database is locked" errors. These PRAGMAs fix that:
+
+      * journal_mode=WAL  - readers run concurrently with a single writer.
+      * busy_timeout=5000 - wait up to 5s for a lock instead of failing fast.
+      * synchronous=NORMAL - the safe, faster fsync level for WAL.
+
+    They're set via a SQLAlchemy "connect" listener so each pooled connection
+    (per process/worker) gets them; dispose() recycles any connection opened
+    before the listener was attached. WAL persists in the database file, so it
+    also benefits other workers immediately.
+    """
+    engine = sql._engine
+
+    @event.listens_for(engine, "connect")
+    def _set_sqlite_pragmas(dbapi_connection, connection_record):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.execute("PRAGMA synchronous=NORMAL")
+        cursor.execute("PRAGMA busy_timeout=5000")
+        cursor.close()
+
+    engine.dispose()
+
+
+for _sql in (db, problem_db):
+    try:
+        _tune_sqlite(_sql)
+    except Exception as e:  # never let connection tuning break startup
+        sys.stderr.write(f"Failed to tune SQLite pragmas: {e}\n")
