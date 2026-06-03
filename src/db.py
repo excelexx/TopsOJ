@@ -21,11 +21,16 @@ def _tune_sqlite(sql):
 
     SQLite defaults to a rollback journal, where a writer takes an exclusive
     lock that blocks all readers; under concurrent web traffic this serializes
-    requests and surfaces "database is locked" errors. These PRAGMAs fix that:
+    requests and surfaces "database is locked" errors. These PRAGMAs fix that
+    and tune read performance:
 
-      * journal_mode=WAL  - readers run concurrently with a single writer.
-      * busy_timeout=5000 - wait up to 5s for a lock instead of failing fast.
-      * synchronous=NORMAL - the safe, faster fsync level for WAL.
+      * journal_mode=WAL    - readers run concurrently with a single writer.
+      * busy_timeout=5000   - wait up to 5s for a lock instead of failing fast.
+      * synchronous=NORMAL  - the safe, faster fsync level for WAL.
+      * cache_size=-64000   - 64 MB page cache per connection (default ~2 MB),
+                              keeping hot pages (users, submissions) in memory.
+      * temp_store=MEMORY   - do ORDER BY / GROUP BY temp work in RAM.
+      * mmap_size=256 MB    - memory-map reads to cut syscall overhead.
 
     They're set via a SQLAlchemy "connect" listener so each pooled connection
     (per process/worker) gets them; dispose() recycles any connection opened
@@ -40,6 +45,9 @@ def _tune_sqlite(sql):
         cursor.execute("PRAGMA journal_mode=WAL")
         cursor.execute("PRAGMA synchronous=NORMAL")
         cursor.execute("PRAGMA busy_timeout=5000")
+        cursor.execute("PRAGMA cache_size=-64000")
+        cursor.execute("PRAGMA temp_store=MEMORY")
+        cursor.execute("PRAGMA mmap_size=268435456")
         cursor.close()
 
     engine.dispose()

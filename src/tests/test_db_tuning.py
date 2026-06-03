@@ -29,3 +29,11 @@ def test_problem_db_uses_wal_and_busy_timeout():
     assert str(_pragma(problem_db, "journal_mode")).lower() == "wal"
     assert int(_pragma(problem_db, "busy_timeout")) >= 5000
     assert int(_pragma(problem_db, "synchronous")) == 1
+
+
+def test_read_performance_pragmas_applied():
+    # 64 MB cache (negative = KiB), in-memory temp store (2), 256 MB mmap.
+    assert int(_pragma(db, "cache_size")) == -64000
+    assert int(_pragma(db, "temp_store")) == 2
+    assert int(_pragma(db, "mmap_size")) == 268435456
+
