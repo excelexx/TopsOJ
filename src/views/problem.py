@@ -12,6 +12,8 @@ UTC = timezone.utc
 
 from helpers import *  # noqa
 from db import *
+from services.problem_feedback import (
+    ensure_difficulty_votes_table, validate_difficulty, difficulty_summary)
 
 api = Blueprint("problem", __name__)
 
@@ -224,6 +226,43 @@ def bookmark_problem(problem_id):
         db.execute("DELETE FROM bookmarks WHERE uid=:uid AND pid=:pid", uid=session['user_id'],pid=problem_id)
         flash("Problem successfully unbookmarked","success")
         return redirect("/problem/"+problem_id)
+
+
+def _difficulty_payload(problem_id, your_vote=None):
+    votes = [row['difficulty'] for row in db.execute(
+        "SELECT difficulty FROM problem_difficulty_votes WHERE problem_id=?",
+        problem_id)]
+    return difficulty_summary(votes, your_vote)
+
+
+@api.route('<problem_id>/difficulty', methods=['GET'])
+def get_problem_difficulty(problem_id):
+    """Community difficulty rating for a problem (avg, count, the caller's vote)."""
+    ensure_difficulty_votes_table(db)
+    your_vote = None
+    if session.get('user_id'):
+        mine = db.execute(
+            "SELECT difficulty FROM problem_difficulty_votes WHERE problem_id=? AND user_id=?",
+            problem_id, session['user_id'])
+        your_vote = mine[0]['difficulty'] if mine else None
+    return json_success(_difficulty_payload(problem_id, your_vote))
+
+
+@api.route('<problem_id>/difficulty', methods=['POST'])
+@login_required
+def vote_problem_difficulty(problem_id):
+    """Record (or update) the logged-in user's 1-5 difficulty vote."""
+    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+        return json_fail("Problem not found", 404)
+    payload = request.get_json(silent=True) or request.form
+    difficulty = validate_difficulty(payload.get("difficulty"))
+    if difficulty is None:
+        return json_fail("Difficulty must be an integer from 1 to 5", 400)
+    ensure_difficulty_votes_table(db)
+    db.execute(
+        "INSERT INTO problem_difficulty_votes (problem_id, user_id, difficulty) "
+        "VALUES (?, ?, ?)", problem_id, session['user_id'], difficulty)
+    return json_success(_difficulty_payload(problem_id, difficulty))
 
 
 @api.route('<problem_id>/editorial')
