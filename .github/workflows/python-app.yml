@@ -32,11 +32,9 @@ jobs:
       uses: rbialon/flake8-annotations@v1
     - name: Lint with ruff
       run: |
-        # Stop the build on syntax errors or undefined names (parity with the
-        # historical flake8 gate). Config lives in pyproject.toml.
-        ruff check . --select=E9,F63,F7,F82 --output-format=full
-        # Advisory pass: surface broader style/lint findings without failing.
-        ruff check . --exit-zero --statistics
+        # The codebase is clean under ruff's full default ruleset (config and
+        # ignores live in pyproject.toml), so enforce it to prevent regressions.
+        ruff check . --output-format=full
     - name: Security scan with bandit
       if: runner.os == 'Linux'
       continue-on-error: true
