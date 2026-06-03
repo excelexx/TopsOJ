@@ -13,7 +13,8 @@ UTC = timezone.utc
 from helpers import *  # noqa
 from db import *
 from services.problem_feedback import (
-    ensure_difficulty_votes_table, validate_difficulty, difficulty_summary)
+    ensure_difficulty_votes_table, validate_difficulty, difficulty_summary,
+    ensure_issue_reports_table, validate_report_message)
 
 api = Blueprint("problem", __name__)
 
@@ -263,6 +264,28 @@ def vote_problem_difficulty(problem_id):
         "INSERT INTO problem_difficulty_votes (problem_id, user_id, difficulty) "
         "VALUES (?, ?, ?)", problem_id, session['user_id'], difficulty)
     return json_success(_difficulty_payload(problem_id, difficulty))
+
+
+@api.route('<problem_id>/report', methods=['POST'])
+@login_required
+def report_problem_issue(problem_id):
+    """Let a user flag an issue (wrong answer, typo, broken image) on a problem.
+
+    At most one open report per user per problem, to avoid duplicate spam.
+    """
+    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+        return json_fail("Problem not found", 404)
+    payload = request.get_json(silent=True) or request.form
+    message = validate_report_message(payload.get("message"))
+    if message is None:
+        return json_fail("A report message is required (max 2000 characters)", 400)
+    ensure_issue_reports_table(db)
+    if db.execute(("SELECT 1 FROM problem_issue_reports WHERE problem_id=? AND "
+                   "user_id=? AND status='open'"), problem_id, session['user_id']):
+        return json_success({"status": "already_reported"})
+    db.execute(("INSERT INTO problem_issue_reports (problem_id, user_id, message) "
+                "VALUES (?, ?, ?)"), problem_id, session['user_id'], message)
+    return json_success({"status": "reported"})
 
 
 @api.route('<problem_id>/editorial')

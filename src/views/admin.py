@@ -11,6 +11,7 @@ from werkzeug.security import generate_password_hash
 from helpers import *  # noqa
 from db import db
 from services.team import parse_team_member_form
+from services.problem_feedback import ensure_issue_reports_table, REPORT_STATUSES
 from team_data import (
     TeamSchemaError,
     fetch_team_sections,
@@ -194,6 +195,37 @@ def problem_todo():
         return redirect(url_for("admin.problem_todo"))
 
     return render_template("admin/todo.html", problems=problems, length=length, default=keywords)
+
+
+@api.route("/problemreports")
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+def problem_reports():
+    """Triage queue of user-submitted problem issue reports (JSON)."""
+    ensure_issue_reports_table(db)
+    status = request.args.get("status", "open")
+    if status not in REPORT_STATUSES:
+        status = "open"
+    reports = db.execute(
+        ("SELECT r.id, r.problem_id, r.user_id, u.username, r.message, r.status, "
+         "r.created_at FROM problem_issue_reports r "
+         "LEFT JOIN users u ON r.user_id = u.id "
+         "WHERE r.status=? ORDER BY r.created_at DESC"), status)
+    return json_success({"status": status, "reports": reports})
+
+
+@api.route("/problemreports/<int:report_id>/<new_status>", methods=["POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+def resolve_problem_report(report_id, new_status):
+    """Mark a report resolved or dismissed (or reopen it)."""
+    if new_status not in REPORT_STATUSES:
+        return json_fail("Invalid status", 400)
+    ensure_issue_reports_table(db)
+    if len(db.execute("SELECT 1 FROM problem_issue_reports WHERE id=?", report_id)) == 0:
+        return json_fail("Report not found", 404)
+    db.execute("UPDATE problem_issue_reports SET status=? WHERE id=?",
+               new_status, report_id)
+    return json_success({"id": report_id, "status": new_status})
+
 
 @api.route("/addtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])

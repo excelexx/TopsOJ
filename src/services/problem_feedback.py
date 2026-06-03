@@ -40,3 +40,31 @@ def difficulty_summary(votes, your_vote=None):
         "count": len(votes),
         "your_vote": your_vote,
     }
+
+
+# --- Issue reports -----------------------------------------------------------
+
+ISSUE_REPORT_MAX_LEN = 2000
+REPORT_STATUSES = {"open", "resolved", "dismissed"}
+
+
+def ensure_issue_reports_table(db):
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS problem_issue_reports ("
+        "id integer PRIMARY KEY AUTOINCREMENT, "
+        "problem_id varchar(64) NOT NULL, "
+        "user_id integer NOT NULL, "
+        "message varchar(2000) NOT NULL, "
+        "status varchar(16) NOT NULL DEFAULT('open'), "
+        "created_at datetime NOT NULL DEFAULT(datetime('now')))")
+
+
+def validate_report_message(message):
+    """Return the stripped message if it's non-empty and within the length cap,
+    else None."""
+    if not message:
+        return None
+    cleaned = " ".join(str(message).split())
+    if not cleaned or len(cleaned) > ISSUE_REPORT_MAX_LEN:
+        return None
+    return cleaned
