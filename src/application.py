@@ -52,8 +52,14 @@ from team_data import (
 
 app = Flask(__name__)
 
+# Rate-limit storage. Defaults to in-memory (per-process), which does NOT share
+# counters across gunicorn workers; set TOPSOJ_RATELIMIT_STORAGE_URI to a shared
+# backend (e.g. redis://host:6379) in multi-worker deployments so limits are
+# enforced globally. Read from the env here because the limiter is constructed
+# before app.config is populated.
 limiter = Limiter(get_remote_address,
-                  app = app)
+                  app=app,
+                  storage_uri=os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://"))
 
 # Load an optional deployment-specific settings.py first, then default_settings.
 # default_settings is loaded unconditionally (and last) so the app always boots
