@@ -51,6 +51,14 @@ If you enable this option, you MUST set the X-Forwarded-For header.
 USE_X_FORWARDED_FOR = False
 
 """
+NUM_PROXIES is the number of trusted reverse proxies in front of the app when
+USE_X_FORWARDED_FOR is enabled. The real client IP is taken as the Nth value
+from the end of X-Forwarded-For. Setting this too high lets clients spoof their
+IP address, so it must match your actual proxy chain (usually 1).
+"""
+NUM_PROXIES = 1
+
+"""
 CLUB_NAME should store the name of your CTF club. It will be displayed in the navbar,
 footer, and page title.
 """
@@ -103,3 +111,9 @@ ANNUAL_REPORT_RELEASE_FILE stores a flag file that indicates the feature is live
 """
 ANNUAL_REPORT_YEAR = 2025
 ANNUAL_REPORT_RELEASE_FILE = "metadata/annual_report_release.txt"
+
+"""
+API_KEY_EXPIRY_DAYS controls how long an issued API key remains valid before
+the holder must request a new one.
+"""
+API_KEY_EXPIRY_DAYS = 14

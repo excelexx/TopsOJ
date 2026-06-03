@@ -148,7 +148,7 @@ def inject_wrapped_context():
 
 # Add middlewares
 if app.config["USE_X_FORWARDED_FOR"]:
-    app.wsgi_app = ProxyFix(app.wsgi_app)
+    app.wsgi_app = ProxyFix(app.wsgi_app, num_proxies=app.config.get("NUM_PROXIES", 1))
 
 # Configure logging
 LOG_HANDLER = logging.FileHandler(app.config['LOGGING_FILE_LOCATION'])
@@ -394,7 +394,6 @@ def year_in_review():
 
 @app.route("/wrapped/dismiss", methods=["POST"])
 @login_required
-@csrf.exempt
 def wrapped_dismiss():
     session["wrapped_pending"] = False
     return json_success({"dismissed": True})
@@ -402,7 +401,6 @@ def wrapped_dismiss():
 
 @app.route("/wrapped/prompted", methods=["POST"])
 @login_required
-@csrf.exempt
 def wrapped_prompted():
     session["wrapped_pending"] = False
     return json_success({"prompted": True})

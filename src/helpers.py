@@ -431,7 +431,8 @@ def api_logged_in() -> bool:
     else:
         api_created_at = date_str
     
-    return len(user) == 1 and now - api_created_at < timedelta(days=14)
+    expiry_days = current_app.config.get("API_KEY_EXPIRY_DAYS", 14)
+    return len(user) == 1 and now - api_created_at < timedelta(days=expiry_days)
 
 def api_perm(perms) -> bool:
     """
