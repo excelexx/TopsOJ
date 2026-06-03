@@ -33,6 +33,7 @@ from db import *
 from middlewares import ProxyFix
 from database_structure_indicator import *
 from services.cache import query_cache
+from services.leaderboard import competition_rank
 import problem_recommend
 import threading
 from curriculum import (
@@ -315,22 +316,24 @@ def index():
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
     points_all_time = db.execute("SELECT username, rating, total_points FROM users ORDER BY total_points DESC LIMIT 3")
-    # The weekly top-3 is identical for every visitor and is an expensive
-    # 7-day aggregate; cache it briefly so the hottest page doesn't recompute it
-    # on every load. A few seconds of staleness on a leaderboard is acceptable.
-    points_last_week = query_cache.get_or_set(
-        "homepage_points_last_week", 60,
-        lambda: db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
+    # The weekly leaderboard is an expensive 7-day aggregate that's identical for
+    # every visitor. Compute the full ranked list once (cached briefly), then
+    # serve both the global top-3 and an individual user's rank from it in Python
+    # -- this replaces a second, per-user RANK() query that ran on every
+    # logged-in load. A few seconds of staleness on a leaderboard is acceptable.
+    weekly_leaderboard = query_cache.get_or_set(
+        "homepage_weekly_leaderboard", 60,
+        lambda: db.execute("""SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
                          JOIN (SELECT DISTINCT problem_id, user_id
                              FROM submissions
                              WHERE correct = 1
                              AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
                          JOIN problems p ON s.problem_id = p.id
                          WHERE u.banned = 0
-                         GROUP BY u.username
-                         ORDER BY total_points DESC
-                         LIMIT 3;
+                         GROUP BY u.id, u.username, u.rating, u.admin
+                         ORDER BY total_points DESC;
                          """))
+    points_last_week = weekly_leaderboard[:3]
     # select all current ongoing contests
     is_ongoing_contest = False
     if check_perm(["ADMIN", "SUPERADMIN"]):
@@ -353,21 +356,17 @@ def index():
             uid=session.get("user_id"),
         )
         next_contest = contests_happening_soon[0] if contests_happening_soon else None
-        user_points_last_week = db.execute("""WITH RankedPoints AS (
-                            SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
-                                   RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
-                            FROM users u
-                            JOIN (SELECT DISTINCT problem_id, user_id
-                                  FROM submissions
-                                  WHERE correct = 1
-                                  AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                            JOIN problems p ON s.problem_id = p.id
-                            WHERE u.banned = 0
-                            GROUP BY u.id, u.username, u.rating, u.admin
-                        )
-                        SELECT username, rating, admin, total_points, rank
-                        FROM RankedPoints
-                        WHERE id = :user_id""", user_id=session.get('user_id'))
+        # Derive the current user's weekly rank from the cached full leaderboard
+        # (RANK() semantics preserved by competition_rank) instead of a separate
+        # window-function query.
+        uid = session.get("user_id")
+        user_points_last_week = [
+            {"username": row["username"], "rating": row["rating"],
+             "admin": row["admin"], "total_points": row["total_points"],
+             "rank": row["rank"]}
+            for row in competition_rank(weekly_leaderboard)
+            if str(row["id"]) == str(uid)
+        ]
         return render_template(
             "index.html",
             yes_user=len(user_points_last_week) > 0,
