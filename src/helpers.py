@@ -338,8 +338,13 @@ def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems W
 
     if (contest_problem):
         p_number = int(data[0]['name'].split()[-1])
-        increment = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) + 1).zfill(2), s)
-        decrement = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) - 1).zfill(2), s)
+
+        def increment(s):
+            return re.sub(r'(\d+)$', lambda m: str(int(m.group()) + 1).zfill(2), s)
+
+        def decrement(s):
+            return re.sub(r'(\d+)$', lambda m: str(int(m.group()) - 1).zfill(2), s)
+
         if p_number > 1:
             can_prev = True
             prev = "/problem/"+decrement(data[0]['id'])
