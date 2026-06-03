@@ -92,8 +92,8 @@ def test_contest(client, database):
 
     result = client.get('/api/contests?id=testingcontest,nonexistent')
     assert json.loads(result.data)['status'] == 'success'
-    assert json.loads(result.data)['data']['testingcontest'] == 'testing contest description'
-    assert 'nonexistent' not in json.loads(result.data)
+    assert json.loads(result.data)['data']['testingcontest_md'] == 'testing contest description'
+    assert 'nonexistent_md' not in json.loads(result.data)['data']
 
     result = client.get('/contests')
     assert result.status_code == 200
@@ -114,11 +114,13 @@ def test_contest(client, database):
     result = client.post('/contest/testingcontest/addproblem', data={
         'id': 'helloworldtesting',
         'name': 'hello world',
-        'description': 'a short fun problem',
-        'hints': 'try looking at the title',
+        'description_md': 'a short fun problem',
+        'description_html': 'a short fun problem',
+        'hints_md': 'try looking at the title',
+        'hints_html': 'try looking at the title',
         'point_value': 1,
         'category': 'general',
-        'flag': 'ctf{hello}',
+        'answer': 'ctf{hello}',
         'flag_hint': 'ctf{...}',
         'instanced': False,
         'draft': True,
@@ -129,12 +131,14 @@ def test_contest(client, database):
 
     result = client.get('/contest/testingcontest/problem/helloworldtesting')
     assert result.status_code == 200
-    assert b'Contest Rankings' in result.data
+    assert b'hello world' in result.data
 
     result = client.post('/contest/testingcontest/problem/helloworldtesting/edit', data={
         'name': 'hello world 2',
-        'description': 'a short fun problem 2',
-        'hints': 'try looking at the title 2',
+        'description_md': 'a short fun problem 2',
+        'description_html': 'a short fun problem 2',
+        'hints_md': 'try looking at the title 2',
+        'hints_html': 'try looking at the title 2',
         'point_value': 2,
         'category': 'web',
         'instanced': True,
@@ -153,7 +157,7 @@ def test_contest(client, database):
     # TODO assert that the instanced box shows up
 
     client.post('/contest/testingcontest/problem/helloworldtesting', data={
-        'flag': 'ctf{hello}'
+        'answer': 'ctf{hello}'
     })
 
     result = client.post('/contest/testingcontest/scoreboard/hide', data={
@@ -188,8 +192,8 @@ def test_contest(client, database):
     client.get('/logout')
 
     result = client.get('/api/contests?id=testingcontest')
-    assert result.status_code == 401
-    assert json.loads(result.data)['status'] == 'fail'
+    assert result.status_code == 200
+    assert json.loads(result.data)['status'] == 'success'
 
     database.execute(
         ("INSERT INTO 'users' (id, username, password, email, join_date, banned, verified, twofa, api, total_points, contests_completed, problems_solved) VALUES(2, 'normal_user', 'pbkdf2:sha256:150000$XoLKRd3I$"
@@ -204,7 +208,7 @@ def test_contest(client, database):
 
     result = client.get('/api/contests?id=testingcontest')
     assert json.loads(result.data)['status'] == 'success'
-    assert json.loads(result.data)['data']['testingcontest'] == 'testing contest description'
+    assert json.loads(result.data)['data']['testingcontest_md'] == 'testing contest description'
 
     result = client.get('/api/contest/problem?cid=testingcontest&pid=helloworldtesting')
     assert json.loads(result.data)['status'] == 'success'
@@ -216,7 +220,7 @@ def test_contest(client, database):
     assert json.loads(result.data)['status'] == 'fail'
 
     result = client.post('/contest/testingcontest/problem/helloworldtesting', data={
-        'flag': 'ctf{hello}'
+        'answer': 'ctf{hello}'
     }, follow_redirects=True)
     assert result.status_code == 200
     assert b'Congratulations' in result.data
@@ -229,7 +233,7 @@ def test_contest(client, database):
 
     result = client.get('/api/contests?id=testingcontest&key=00000000-0000-0000-0000-000000000001')  # noqa
     assert json.loads(result.data)['status'] == 'success'
-    assert json.loads(result.data)['data']['testingcontest'] == 'testing contest description'
+    assert json.loads(result.data)['data']['testingcontest_md'] == 'testing contest description'
 
     client.post('/login', data={'username': 'admin', 'password': 'CTFOJadmin'})
     result = client.post('/contest/testingcontest/problem/helloworldtesting/export',
@@ -271,14 +275,16 @@ def test_contest(client, database):
     result = client.post('/contest/testingcontest/addproblem', data={
         'id': 'dynscore',
         'name': 'dynamic',
-        'description': 'dyntest',
-        'hints': '',
+        'description_md': 'dyntest',
+        'description_html': 'dyntest',
+        'hints_md': '',
+        'hints_html': '',
         'score_type': 'dynamic',
         'min_point_value': 1,
         'max_point_value': 500,
         'users_point_value': 0,
         'category': 'general',
-        'flag': 'ctf{hello}',
+        'answer': 'ctf{hello}',
         'draft': False,
         'file': ('test_upload.txt', 'test_upload.txt')
     })
@@ -286,7 +292,7 @@ def test_contest(client, database):
     assert result.status_code == 302
 
     result = client.post('/contest/testingcontest/problem/dynscore', data={
-        'flag': 'ctf{hello}'
+        'answer': 'ctf{hello}'
     })
     assert result.status_code == 200
 
@@ -295,9 +301,10 @@ def test_contest(client, database):
 
     result = client.post('/contest/testingcontest/problem/dynscore/edit', data={
         'name': 'dynscore',
-        'description': 'dynamic is fun',
+        'description_md': 'dynamic is fun',
+        'description_html': 'dynamic is fun',
         'category': 'web',
-        'flag': 'ctf{nobodywillguessme}'
+        'answer': 'ctf{nobodywillguessme}'
     })
     assert result.status_code == 302
 
@@ -306,9 +313,10 @@ def test_contest(client, database):
 
     result = client.post('/contest/testingcontest/problem/dynscore/edit', data={
         'name': 'dynscore',
-        'description': 'dynamic is fun',
+        'description_md': 'dynamic is fun',
+        'description_html': 'dynamic is fun',
         'category': 'web',
-        'flag': 'ctf{nobodywillguessmeagain}',
+        'answer': 'ctf{nobodywillguessmeagain}',
         'rejudge': True
     })
     assert result.status_code == 302

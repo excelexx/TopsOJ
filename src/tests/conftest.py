@@ -148,7 +148,10 @@ def database():
          "'score_max' integer NOT NULL DEFAULT(0), "
          "'score_users' integer NOT NULL DEFAULT(-1), "
          "'flag_hint' varchar(256) NOT NULL DEFAULT(''), "
-         "'instanced' boolean NOT NULL DEFAULT(0))"))
+         "'instanced' boolean NOT NULL DEFAULT(0), "
+         "'submission_limit' integer NOT NULL DEFAULT(-1), "
+         "'file_submit' boolean NOT NULL DEFAULT(0), "
+         "UNIQUE(contest_id, problem_id) ON CONFLICT ABORT)"))
     db.execute(
         ("CREATE TABLE 'problem_solved' ('user_id' integer NOT NULL, "
          "'problem_id' varchar(64) NOT NULL)"))
@@ -290,4 +293,12 @@ def database():
     # competing schemas in the codebase (INSTALL.sh vs migrate.py/team_data),
     # and the team migration test creates them itself, so pre-creating them
     # would cause "table already exists" conflicts.
+
+    # The keyword-search database (problemdatabase.db) is a separate SQLite
+    # file/connection used by the problem CRUD routes.
+    pdb = SQL("sqlite:///problemdatabase.db")
+    pdb.execute("DROP TABLE IF EXISTS problems")
+    pdb.execute(
+        ("CREATE TABLE 'problems' ('problem_id' varchar(64) NOT NULL, "
+         "'keyword' TEXT NOT NULL, UNIQUE (problem_id, keyword) ON CONFLICT IGNORE)"))
     return db

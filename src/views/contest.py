@@ -331,7 +331,7 @@ def editcontest(contest_id):
     team = bool(request.form.get("team"))
     new_rated = bool(request.form.get("rated"))
     new_export_category = request.form.get("export_category")
-    new_weight = float(str(request.form.get("weight")))
+    new_weight = float(request.form.get("weight") or 0)
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -676,13 +676,19 @@ def contest_problem(contest_id, problem_id):
             can_next = True
             nxt_id = "p01"
         else:
-            problem_number = int(problem_id[1:])
-            can_next = problem_number < total_problems
-            can_prev = problem_number > 1
-            if can_next:
-                nxt_id = "p" + str(problem_number + 1).zfill(2)
-            if can_prev:
-                prev_id = "p" + str(problem_number - 1).zfill(2)
+            # Next/prev navigation assumes the "pNN" problem-id convention;
+            # skip it gracefully for problems that don't follow it.
+            try:
+                problem_number = int(problem_id[1:])
+            except ValueError:
+                problem_number = None
+            if problem_number is not None:
+                can_next = problem_number < total_problems
+                can_prev = problem_number > 1
+                if can_next:
+                    nxt_id = "p" + str(problem_number + 1).zfill(2)
+                if can_prev:
+                    prev_id = "p" + str(problem_number - 1).zfill(2)
     elif style == "full_solution":
         problem_rows = db.execute(
             "SELECT problem_id FROM contest_problems WHERE contest_id=:cid",
@@ -758,9 +764,10 @@ def contest_problem(contest_id, problem_id):
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     started = datetime.now(timezone.utc) > datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
     if not ended and started:
-        end_t = db.execute(
+        _end_rows = db.execute(
             "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
-            cid=contest_id, uid=session["user_id"])[0]['end_time']
+            cid=contest_id, uid=session["user_id"])
+        end_t = _end_rows[0]['end_time'] if _end_rows else None
         time_left = 0
         if contest_info[0]["use_window_timer"]:
             end_time = datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
@@ -1566,7 +1573,7 @@ def contest_problem_defaults(contest_id):
 
     score_type = request.form.get("score_type")
     category = request.form.get("category")
-    submission_limit = str(request.form.get("submission_limit"))
+    submission_limit = request.form.get("submission_limit") or ""
     total_problems = request.form.get("total_problems")
     total_sets = request.form.get("total_sets")
     problems_per_set = request.form.get("problems_per_set")
@@ -1845,7 +1852,7 @@ def contest_add_problem(contest_id):
     answer = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
-    submission_limit = str(request.form.get("submission_limit"))
+    submission_limit = request.form.get("submission_limit") or ""
     filesubmission = False
     if style == "full_solution":
         filesubmission = request.form.get("filesubmission")

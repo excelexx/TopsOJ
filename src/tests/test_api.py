@@ -21,7 +21,7 @@ def test_api(client, database):
     result = client.get('/api')
     assert result.status_code == 308
 
-    result = client.get('/api/problem')
+    result = client.get('/api/publicproblem')
     assert result.status_code == 400
     assert json.loads(result.data)['status'] == 'fail'
     assert 'data' not in json.loads(result.data)
@@ -33,7 +33,7 @@ def test_api(client, database):
     assert 'data' not in json.loads(result.data)
     assert 'message' in json.loads(result.data)
 
-    result = client.get('/api/problem?id=noexist')
+    result = client.get('/api/publicproblem?id=noexist')
     assert result.status_code == 404
     assert json.loads(result.data)['status'] == 'fail'
     assert 'data' not in json.loads(result.data)
@@ -41,7 +41,7 @@ def test_api(client, database):
 
     client.get('/logout')
 
-    result = client.get('/api/problem?id=anything')
+    result = client.get('/api/privateproblem?id=anything')
     assert result.status_code == 401
     assert json.loads(result.data)['status'] == 'fail'
     assert 'data' not in json.loads(result.data)

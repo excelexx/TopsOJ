@@ -333,11 +333,12 @@ def editproblem(problem_id):
     new_description_md = new_description_md.replace('\r', '')
     if not new_hint_md:
         new_hint_md = ""
+    new_flag_hint = request.form.get("flag_hint") or ""
 
     db.execute(("UPDATE problems SET name=:name, category=:category, point_value=:pv, "
                 "flag=:flag, flag_hint=:fhint, instanced=:inst WHERE id=:problem_id"),
                name=new_name, category=new_category, pv=new_points,
-               problem_id=problem_id, flag=new_answer, fhint="",
+               problem_id=problem_id, flag=new_answer, fhint=new_flag_hint,
                inst=new_instanced)
     db.execute(
         ("UPDATE users SET total_points=total_points+:dpv WHERE id IN "

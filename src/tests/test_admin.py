@@ -121,33 +121,36 @@ def test_admin(client, database):
     
     result = client.post('/admin/updateperms?user_id=2', follow_redirects=True)
     assert result.status_code == 200
-    assert b"revoked [&#39;ADMIN&#39;]" in result.data
+    assert b"Revoked [&#39;ADMIN&#39;]" in result.data
 
     # Test announcements creation and editing
     result = client.post('/admin/createannouncement', data={
         'name': 'testing',
-        'description': 'testing announcement'
+        'description_md': 'testing announcement',
+        'description_html': 'testing announcement'
     }, follow_redirects=True)
     assert result.status_code == 200
     assert b'successfully created' in result.data
 
     result = client.post('/admin/editannouncement/1', data={
         'name': '',
-        'description': 'new testing announcement'
+        'description_md': 'new testing announcement',
+        'description_html': 'new testing announcement'
     }, follow_redirects=True)
     assert result.status_code == 400
     assert b'empty' in result.data
 
     result = client.post('/admin/editannouncement/1', data={
         'name': 'testing',
-        'description': 'new testing announcement'
+        'description_md': 'new testing announcement',
+        'description_html': 'new testing announcement'
     }, follow_redirects=True)
     assert result.status_code == 200
     assert b'successfully edited' in result.data
 
     result = client.get('/api/announcements?id=1')
     assert json.loads(result.data)['status'] == 'success'
-    assert json.loads(result.data)['data']['1'] == 'new testing announcement'
+    assert json.loads(result.data)['data']['1_md'] == 'new testing announcement'
 
     # For some reason Windows locks the announcement file, preventing it from being
     # deleted in the next test

@@ -904,8 +904,8 @@ def createannouncement():
         return render_template("admin/createannouncement.html"), 400
 
     name = request.form.get("name")
-    description_md = request.form.get("description_md").replace('\r', '')
-    description_html = request.form.get("description_html").replace('\r', '')
+    description_md = (request.form.get("description_md") or "").replace('\r', '')
+    description_html = (request.form.get("description_html") or "").replace('\r', '')
 
     db.execute("INSERT INTO announcements (name, date) VALUES (:name, datetime('now'))",
                name=name)
@@ -951,8 +951,8 @@ def editannouncement(aid):
 
     # Reached via POST
     new_name = request.form.get("name")
-    new_description_md = request.form.get("description_md").replace('\r', '')
-    new_description_html = request.form.get("description_html").replace('\r', '')
+    new_description_md = (request.form.get("description_md") or "").replace('\r', '')
+    new_description_html = (request.form.get("description_html") or "").replace('\r', '')
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
