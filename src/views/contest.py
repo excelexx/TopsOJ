@@ -12,6 +12,7 @@ from io import BytesIO
 
 from helpers import *  # noqa
 from db import db
+from services.answers import answers_match
 from services.guts import get_guts_rules
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -948,7 +949,7 @@ def contest_problem(contest_id, problem_id):
         db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
              "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
             uid=uid, pid=problem_id, cid=contest_id,
-            correct=(ans == check[0]["flag"]), flag=ans)
+            correct=answers_match(ans, check[0]["flag"]), flag=ans)
 
         # Check if answer is correct
         if ans != check[0]["flag"]:
@@ -1018,7 +1019,7 @@ def contest_preview(contest_id):
                 if not ans or not verify_flag(ans):
                     continue
                 flag_row = db.execute("SELECT flag, point_value, score_users FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=pid)[0]
-                correct = (ans == flag_row['flag'])
+                correct = answers_match(ans, flag_row['flag'])
                 db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, submitted) "
                             "VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
                            uid=uid, pid=pid, cid=contest_id, correct=correct, flag=ans)

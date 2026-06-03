@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone, date
 from functools import wraps
 
 from services.scoring import dynamic_score
+from services.answers import answers_match
 
 from flask import redirect, request, session, flash, make_response, render_template, current_app
 from flask_mail import Message
@@ -239,7 +240,7 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
                             "lock_type": MCQ_LOCK_TYPE,
                             "lock_until": lock_until.isoformat() + "Z",
                         }
-    check = data[0]["flag"] == ans
+    check = answers_match(ans, data[0]["flag"])
     db.execute(
         ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
          "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile, :zen)"),
