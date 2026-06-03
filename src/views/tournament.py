@@ -5,6 +5,7 @@ import json
 
 from helpers import *  # noqa
 from db import db
+from services.tournament import compute_tournament_scoreboard
 
 api = Blueprint("tournament", __name__)
 
@@ -85,76 +86,34 @@ def tournament(tournament_id):
     linked_contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", tournament_id)
     linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)
     linked_team_ids = {row['team_user_id'] for row in linked_teams}
-    linked_team_users = db.execute(
-        "SELECT DISTINCT team_user_id FROM tournament_team_users WHERE tournament_id=?",
+    team_user_rows = db.execute(
+        "SELECT team_user_id, user_id FROM tournament_team_users WHERE tournament_id=?",
         tournament_id
     )
-    linked_team_ids.update({row['team_user_id'] for row in linked_team_users})
-    scoreboard = []
-    for team_id in sorted(linked_team_ids):
-        row = {
-            "team_name": "",
-            "indiv_score": 0,
-            "team_score": 0,
-            "guts_score": 0,
-            "bonus_score": 0,
-            "total_score": 0,
-        }
-        team = db.execute("SELECT username FROM users WHERE id=?", team_id)
-        row['team_name'] = team[0]['username'] if team else f"Team {team_id}"
-        linked_users_raw = db.execute(
-            "SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?",
-            team_id,
-            tournament_id
-        )
-        linked_users = [user_row['user_id'] for user_row in linked_users_raw]
-        for contest in linked_contests:
-            contest_id = contest['contest_id']
-            multiplier = contest.get('score_multiplier') or 1
-            try:
-                multiplier = float(multiplier)
-            except (TypeError, ValueError):
-                multiplier = 1
-            is_bonus = "bonus" in contest_id
-            if "indiv" in contest_id:
-                avg_indiv_score = 0
-                if linked_users:
-                    avg_indiv_score = db.execute(
-                        "SELECT AVG(points) AS ap FROM contest_users WHERE contest_id=? AND user_id IN (?)",
-                        contest_id,
-                        linked_users
-                    )[0]['ap'] or 0
-                if is_bonus:
-                    row['bonus_score'] += avg_indiv_score * multiplier
-                else:
-                    row['indiv_score'] += avg_indiv_score
-                row['total_score'] += avg_indiv_score * multiplier
-            elif "team" in contest_id:
-                team_score_row = db.execute(
-                    "SELECT points FROM contest_users WHERE contest_id=? AND user_id=?",
-                    contest_id,
-                    team_id
-                )
-                team_score = team_score_row[0]['points'] if team_score_row else 0
-                if is_bonus:
-                    row['bonus_score'] += team_score * multiplier
-                else:
-                    row['team_score'] += team_score
-                row['total_score'] += team_score * multiplier
-            else:
-                guts_score_row = db.execute(
-                    "SELECT points FROM contest_users WHERE contest_id=? AND user_id=?",
-                    contest_id,
-                    team_id
-                )
-                guts_score = guts_score_row[0]['points'] if guts_score_row else 0
-                if is_bonus:
-                    row['bonus_score'] += guts_score * multiplier
-                else:
-                    row['guts_score'] += guts_score
-                row['total_score'] += guts_score * multiplier
-        scoreboard.append(row)
-    scoreboard.sort(key=lambda x: x['total_score'], reverse=True)
+    linked_team_ids.update({row['team_user_id'] for row in team_user_rows})
+    team_ids = sorted(linked_team_ids)
+
+    # Batch-fetch everything the scoreboard needs; previously this was computed
+    # with O(teams * contests) queries inside nested loops.
+    team_members = {}
+    for row in team_user_rows:
+        team_members.setdefault(row['team_user_id'], []).append(row['user_id'])
+
+    team_names = {}
+    if team_ids:
+        team_names = {r['id']: r['username'] for r in db.execute(
+            "SELECT id, username FROM users WHERE id IN (?)", team_ids)}
+
+    points = {}
+    contest_ids = [c['contest_id'] for c in linked_contests]
+    if contest_ids:
+        for r in db.execute(
+                "SELECT contest_id, user_id, points FROM contest_users WHERE contest_id IN (?)",
+                contest_ids):
+            points[(r['contest_id'], r['user_id'])] = r['points']
+
+    scoreboard = compute_tournament_scoreboard(
+        team_ids, team_names, team_members, linked_contests, points)
     return render_template("/tournament/tournament.html", data=data[0], scoreboard=scoreboard)
 
 def actually_create_tournament():
