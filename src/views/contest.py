@@ -12,6 +12,7 @@ from io import BytesIO
 
 from helpers import *  # noqa
 from db import db
+from services.guts import get_guts_rules
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from werkzeug.utils import secure_filename
@@ -19,9 +20,6 @@ from werkzeug.utils import secure_filename
 
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
-
-DEFAULT_GUTS_PROBLEM_ID_REGEX = r"^(?:basic|set_bonus|s\d+p\d+)$"
-DEFAULT_GUTS_CATEGORY_REGEX = r"^(?:Basic|Set \d+)$"
 
 
 def ensure_contest_problem_defaults_table():
@@ -82,17 +80,6 @@ def get_contest_problem_defaults(contest_id):
     )
     return defaults[0] if defaults else None
 
-
-def get_guts_rules(defaults):
-    enforce_naming = True
-    problem_id_regex = DEFAULT_GUTS_PROBLEM_ID_REGEX
-    category_regex = DEFAULT_GUTS_CATEGORY_REGEX
-    if defaults:
-        if defaults.get("guts_enforce_naming") is not None:
-            enforce_naming = bool(defaults.get("guts_enforce_naming"))
-        problem_id_regex = defaults.get("guts_problem_id_regex") or problem_id_regex
-        category_regex = defaults.get("guts_category_regex") or category_regex
-    return enforce_naming, problem_id_regex, category_regex
 
 @api.route("/<contest_id>")
 @login_required
