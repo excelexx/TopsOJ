@@ -154,7 +154,8 @@ def transfer_ownership(org_id):
     org_data = db.execute("SELECT name, id FROM organizations WHERE id=:oid", oid = org_id)
     
     current_owner_id = db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
-    if new_owner_id == current_owner_id:
+    # new_owner_id is a str from the form; owner_id is an int -> compare as str.
+    if str(new_owner_id) == str(current_owner_id):
         flash("The user you are trying to transfer ownership to is already the owner.", "danger")
         return redirect("/organization/" + org_id + "/members")
 

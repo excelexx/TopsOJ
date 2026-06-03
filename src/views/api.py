@@ -1176,7 +1176,10 @@ def public_contest_user():
         return json_fail("Must provide username", 400)
     contest_id = request.args["cid"]
     username = request.args["username"]
-    user_id = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+    user_rows = db.execute("SELECT id FROM users WHERE username=:username", username=username)
+    if not user_rows:
+        return json_fail("User not found", 404)
+    user_id = user_rows[0]['id']
     user_info = db.execute("SELECT end_time FROM contest_users WHERE user_id=:uid AND contest_id=:cid", uid=user_id, cid=contest_id)
     if not user_info:
         return json_fail("User not found", 404)
@@ -1229,7 +1232,10 @@ def profiledata():
     uid = request.args["id"] if "id" in request.args else -1
     username = request.args["username"] if "username" in request.args else None
     if username:
-        uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+        rows = db.execute("SELECT id FROM users WHERE username=:username", username=username)
+        if not rows:
+            return json_fail("User not found", 404)
+        uid = rows[0]['id']
     data = db.execute("SELECT * FROM users WHERE id=:uid", uid=uid)
     if len(data) == 0:
         return json_fail("User not found", 404)
@@ -1323,7 +1329,10 @@ def rating():
     uid = request.args["id"] if "id" in request.args else None
     username = request.args["username"] if "username" in request.args else None
     if username:
-        uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+        rows = db.execute("SELECT id FROM users WHERE username=:username", username=username)
+        if not rows:
+            return json_fail("User not found", 404)
+        uid = rows[0]['id']
     data = db.execute("SELECT rating FROM users WHERE id=:uid", uid=uid)
     if len(data) == 0:
         return json_fail("User not found", 404)
@@ -1361,12 +1370,14 @@ def query_instancer():
     contest_id = key[0] if len(key) == 2 else None
     problem_id = key[-1]
 
+    # Defined before the branch: the non-contest else-branch below also uses it
+    # (previously it was only set inside `if contest_id` -> NameError/500).
+    has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     if contest_id:
         contest = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
         if len(contest) != 1:
             return json_fail("Contest not found", 404)
         start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S")
-        has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
         if datetime.utcnow() < start and not has_perm:
             return json_fail("The contest has not started", 403)
         data = db.execute(("SELECT * FROM contest_problems WHERE "
