@@ -667,6 +667,25 @@ def read_file(filename):
         return file.read()
 
 
+def rank_window(r, total, span=3, size=7):
+    """Window bounds for showing a ranked row together with its neighbors.
+
+    Given a 1-based rank ``r`` within ``total`` rows, return
+    ``(start_rank, fetch_limit)`` for a window of up to ``size`` rows centered
+    on ``r`` and clamped to the top/bottom of the list. Used by /api/rankings
+    "username mode" and kept as a pure function so it can be unit-tested without
+    a database. ``start_rank`` is 1-based (callers pass ``start_rank - 1`` as the
+    SQL OFFSET).
+    """
+    before = r - 1
+    after = total - r
+    if before >= span and after >= span:
+        return r - span, size
+    if before < span:
+        return 1, min(size, total)
+    return total - min(size, total) + 1, min(size, total)
+
+
 def is_org_member(org_id, user_id):
     """Return True if user_id is a member of organization org_id.
 

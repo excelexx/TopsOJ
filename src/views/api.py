@@ -669,17 +669,7 @@ def rankings():
             else:
                 r = r_data[0]['ranking']
                 total = cnt[0]['cnt'] if cnt else 0
-                before = r - 1
-                after = total - r
-                if before >= 3 and after >= 3:
-                    start_rank = r - 3
-                    fetch_limit = 7
-                elif before < 3:
-                    start_rank = 1
-                    fetch_limit = min(7, total)
-                else:
-                    start_rank = total - min(7, total) + 1
-                    fetch_limit = min(7, total)
+                start_rank, fetch_limit = rank_window(r, total)
                 leaderboard = db.execute(
                     f"SELECT username, id AS uid, total_points AS points FROM users {modifier} ORDER BY total_points DESC, id ASC LIMIT ? OFFSET ?", 
                     fetch_limit, start_rank - 1)
@@ -707,17 +697,7 @@ def rankings():
             else:
                 r = r_data[0]['ranking']
                 total = cnt[0]['cnt'] if cnt else 0
-                before = r - 1
-                after = total - r
-                if before >= 3 and after >= 3:
-                    start_rank = r - 3
-                    fetch_limit = 7
-                elif before < 3:
-                    start_rank = 1
-                    fetch_limit = min(7, total)
-                else:
-                    start_rank = total - min(7, total) + 1
-                    fetch_limit = min(7, total)
+                start_rank, fetch_limit = rank_window(r, total)
                 leaderboard = db.execute(
                     f"SELECT username, id AS uid, rating AS points FROM users {modifier} ORDER BY rating DESC, id ASC LIMIT ? OFFSET ?", 
                     fetch_limit, start_rank - 1)
@@ -761,17 +741,7 @@ def rankings():
             else:
                 r = r_data[0]['ranking']
                 total = cnt[0]['cnt'] if cnt else 0
-                before = r - 1
-                after = total - r
-                if before >= 3 and after >= 3:
-                    start_rank = r - 3
-                    fetch_limit = 7
-                elif before < 3:
-                    start_rank = 1
-                    fetch_limit = min(7, total)
-                else:
-                    start_rank = total - min(7, total) + 1
-                    fetch_limit = min(7, total)
+                start_rank, fetch_limit = rank_window(r, total)
                 leaderboard = db.execute("""
                     SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
                     FROM game_leaderboard AS gl
@@ -820,17 +790,7 @@ def rankings():
             else:
                 r = r_data[0]['ranking']
                 total = cnt[0]['cnt'] if cnt else 0
-                before = r - 1
-                after = total - r
-                if before >= 3 and after >= 3:
-                    start_rank = r - 3
-                    fetch_limit = 7
-                elif before < 3:
-                    start_rank = 1
-                    fetch_limit = min(7, total)
-                else:
-                    start_rank = total - min(7, total) + 1
-                    fetch_limit = min(7, total)
+                start_rank, fetch_limit = rank_window(r, total)
                 leaderboard = db.execute("""
                     SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
                     FROM game_leaderboard AS gl
