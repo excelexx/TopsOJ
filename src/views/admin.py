@@ -10,6 +10,7 @@ from werkzeug.security import generate_password_hash
 
 from helpers import *  # noqa
 from db import db
+from services.team import parse_team_member_form
 from team_data import (
     TeamSchemaError,
     fetch_team_sections,
@@ -62,25 +63,6 @@ def admin_console():
                            release_enabled=release_enabled)
 
 
-def _parse_lines(text):
-    if not text:
-        return []
-    return [line.strip() for line in text.splitlines() if line.strip()]
-
-
-def _parse_detail_lines(text):
-    details = []
-    for line in _parse_lines(text):
-        label, separator, value = line.partition(":")
-        if not label.strip():
-            continue
-        details.append({
-            "label": label.strip(),
-            "value": value.strip() if separator else "",
-        })
-    return details
-
-
 @api.route("/team")
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def team_dashboard():
@@ -110,25 +92,24 @@ def _handle_team_member_form(member_id=None):
             member=member,
         )
 
-    full_name = request.form.get("full_name", "").strip()
-    section_id = request.form.get("section_id")
-    linkedin_url = request.form.get("linkedin_url", "").strip() or None
-    roles_text = request.form.get("roles_text", "").strip() or None
-    position = int(request.form.get("position") or 0)
-    active = bool(request.form.get("active"))
-    details = _parse_detail_lines(request.form.get("details", ""))
-    additional_info = _parse_lines(request.form.get("additional_info", ""))
-    flex_items = _parse_lines(request.form.get("flex_items", ""))
-
-    if not full_name or not section_id:
-        flash("Name and section are required.", "danger")
+    data, error = parse_team_member_form(request.form)
+    if error:
+        flash(error, "danger")
         return render_template(
             "admin/team_member_edit.html",
             sections=sections,
             member=member,
         ), 400
 
-    section_id = int(section_id)
+    full_name = data["full_name"]
+    section_id = data["section_id"]
+    linkedin_url = data["linkedin_url"]
+    roles_text = data["roles_text"]
+    position = data["position"]
+    active = data["active"]
+    details = data["details"]
+    additional_info = data["additional_info"]
+    flex_items = data["flex_items"]
 
     if member_id:
         db.execute(
