@@ -14,6 +14,7 @@ from helpers import *  # noqa
 from db import db
 from services.answers import answers_match
 from services.guts import get_guts_rules
+from services.timeutils import format_hms
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from werkzeug.utils import secure_filename
@@ -216,9 +217,6 @@ def contest(contest_id):
         duration_seconds = 0
         if contest_info[0]["use_window_timer"]:
             duration_seconds = contest_info[0]['window_time_seconds']
-            hours = duration_seconds // 3600
-            minutes = (duration_seconds % 3600) // 60
-            seconds = duration_seconds % 60
             time_left = duration_seconds
         end_time = datetime.now(timezone.utc)+timedelta(seconds=duration_seconds) if started else datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)+timedelta(seconds=duration_seconds)
         rating = db.execute("SELECT rating FROM users WHERE id=:uid", uid=session["user_id"])[0]["rating"]
@@ -235,9 +233,6 @@ def contest(contest_id):
             flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
             return redirect("/contests")
         time_remaining = (end_time-current_time).total_seconds()
-        hours = int(time_remaining // 3600)
-        minutes = int((time_remaining % 3600) // 60)
-        seconds = int(time_remaining % 60)
         time_left = time_remaining
         debug(time_left)
     if len(user_info) != 0 and user_info[0]["submitted"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
@@ -249,10 +244,7 @@ def contest(contest_id):
         if end_time:
             end_time = end_time[0]['end_time']
         if time_left:
-            hours = int(time_left // 3600)
-            minutes = int((time_left % 3600) // 60)
-            seconds = int(time_left % 60)
-            time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+            time_left = format_hms(time_left)
             if time_left[0] == '-':
                 time_left = "00:00:00"
     else:
@@ -763,17 +755,11 @@ def contest_problem(contest_id, problem_id):
                 return redirect("/contests")
             else:
                 time_remaining = (end_time-current_time).total_seconds()
-                hours = int(time_remaining // 3600)
-                minutes = int((time_remaining % 3600) // 60)
-                seconds = int(time_remaining % 60)
                 time_left = time_remaining
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
 
         if time_left:
-            hours = int(time_left // 3600)
-            minutes = int((time_left % 3600) // 60)
-            seconds = int(time_left % 60)
-            time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+            time_left = format_hms(time_left)
             if time_left[0] == '-':
                 time_left = "00:00:00"
     else:
@@ -1361,10 +1347,7 @@ def contest_scoreboard(contest_id):
             if row['lastAC']:
                 row['lastAC'] = datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
                 row['time_taken'] = [int(contest_info[0]['window_time_seconds']-(end_time[row['user_id']] - row['lastAC']).total_seconds())]
-                hours = int(row['time_taken'][0] // 3600)
-                minutes = int((row['time_taken'][0] % 3600) // 60)
-                seconds = int(row['time_taken'][0] % 60)
-                row['time_taken'].append(f"{hours:02d}:{minutes:02d}:{seconds:02d}")
+                row['time_taken'].append(format_hms(row['time_taken'][0]))
             else:
                 row['time_taken'] = [0, "00:00:00"]
             user_end_time = end_time[row['user_id']] if not ended else datetime.now(timezone.utc)
@@ -1394,17 +1377,11 @@ def contest_scoreboard(contest_id):
             end_time = datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
             current_time = datetime.now(timezone.utc)
             time_remaining = (end_time-current_time).total_seconds()
-            hours = int(time_remaining // 3600)
-            minutes = int((time_remaining % 3600) // 60)
-            seconds = int(time_remaining % 60)
             time_left = time_remaining
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
 
         if time_left:
-            hours = int(time_left // 3600)
-            minutes = int((time_left % 3600) // 60)
-            seconds = int(time_left % 60)
-            time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+            time_left = format_hms(time_left)
             if time_left[0] == '-':
                 time_left = "00:00:00"
     else:
