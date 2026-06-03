@@ -411,6 +411,10 @@ CREATE INDEX IF NOT EXISTS idx_problem_tags_problem_id ON problem_tags(problem_i
 CREATE INDEX IF NOT EXISTS idx_problem_tags_tag_id ON problem_tags(tag_id);
 CREATE INDEX IF NOT EXISTS idx_submissions_user_problem_contest ON submissions(user_id, problem_id, contest_id);
 CREATE INDEX IF NOT EXISTS idx_submissions_problem_contest_graded ON submissions(problem_id, contest_id, graded);
+CREATE INDEX IF NOT EXISTS idx_submissions_recent ON submissions(user_id, problem_id, correct, date);
+CREATE INDEX IF NOT EXISTS idx_submissions_date ON submissions(date);
+CREATE INDEX IF NOT EXISTS idx_contest_solved_contest_problem ON contest_solved(contest_id, problem_id);
+CREATE INDEX IF NOT EXISTS idx_contest_solved_user_contest ON contest_solved(user_id, contest_id);
 CREATE TABLE "team_members" (
     "id" integer PRIMARY KEY AUTOINCREMENT,
     "display_name" varchar(128) NOT NULL,

@@ -112,12 +112,10 @@ def problem(problem_id):
         db.execute("SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?",
                    session["user_id"], problem_id)) == 1 if session.get("user_id") else False
 
-    tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)]
-    tags = []
-
-    for tid in tag_ids:
-        tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
-        tags.append(tag_name)
+    # Single JOIN instead of one query per tag (was N+1).
+    tags = [row['name'] for row in db.execute(
+        ("SELECT t.name FROM tags t JOIN problem_tags pt ON t.id=pt.tag_id "
+         "WHERE pt.problem_id=:pid"), pid=problem_id)]
 
     sorted_tags = sorted(tags)
 

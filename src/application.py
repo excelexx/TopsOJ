@@ -283,8 +283,13 @@ def check_for_testing():
 @app.before_request
 def check_for_team():
     if session.get("username"):
-        team_account = db.execute("SELECT team_account AS team FROM users WHERE username=?", session.get("username"))
-        if team_account and team_account[0]['team']:
+        # Cache the team-account flag in the session so we don't query the
+        # users table on every single request (cleared on logout).
+        if "team_account" not in session:
+            row = db.execute("SELECT team_account AS team FROM users WHERE username=?",
+                             session.get("username"))
+            session["team_account"] = bool(row and row[0]['team'])
+        if session["team_account"]:
             flash("You are using a team account, most features are disabled.", "team")
 
 @app.route("/")
