@@ -7,6 +7,7 @@ def test_security_headers_present(client):
     # Legacy XSS auditor explicitly disabled (OWASP guidance); CSP replaces it.
     assert result.headers['X-XSS-Protection'] == '0'
     assert result.headers['Referrer-Policy'] == 'strict-origin-when-cross-origin'
+    assert 'camera=()' in result.headers['Permissions-Policy']
 
     csp = result.headers.get('Content-Security-Policy', '')
     assert "default-src 'self'" in csp

@@ -2774,6 +2774,11 @@ def security_policies(response):
     # recommends disabling the legacy auditor and relying on CSP instead.
     response.headers['X-XSS-Protection'] = '0'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    # Disable browser features the site does not use, limiting what injected
+    # content could request.
+    response.headers['Permissions-Policy'] = (
+        'geolocation=(), microphone=(), camera=(), payment=(), usb=(), '
+        'magnetometer=(), gyroscope=(), accelerometer=()')
     response.headers['Content-Security-Policy'] = CSP_POLICY
     return response
 

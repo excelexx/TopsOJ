@@ -13,7 +13,13 @@ from functools import wraps
 
 from flask import redirect, request, session, flash, make_response, render_template, current_app
 from flask_mail import Message
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
+
+# A valid password hash used to equalise login response timing when a username
+# does not exist, preventing timing-based username enumeration. Computed once at
+# import so the comparison does real PBKDF2 work (a malformed hash would return
+# instantly and defeat the purpose).
+_DUMMY_PW_HASH = generate_password_hash("topsoj-timing-equaliser")
 
 
 USER_PERM = {
@@ -793,9 +799,15 @@ def login_chk(rows):
     rows is a result of a db query for the user
     """
     logger = logging.getLogger("TOPSOJ")
-    # Check if username and password match db entry
-    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
-                                                 request.form.get("password")):
+    submitted = request.form.get("password") or ""
+    # Always run a hash comparison (against a dummy when the user is missing) so
+    # response timing can't reveal whether a username exists.
+    if len(rows) != 1:
+        check_password_hash(_DUMMY_PW_HASH, submitted)
+        password_ok = False
+    else:
+        password_ok = check_password_hash(rows[0]["password"], submitted)
+    if not password_ok:
         flash('Incorrect username/password', 'danger')
         logger.info(f"Incorrect login attempt from IP {request.remote_addr}",
                     extra={"section": "auth"})
@@ -826,8 +838,9 @@ def api_login_chk(rows):
     logger = logging.getLogger("TOPSOJ")
     # Check if username and password match db entry
     if len(rows) != 1:
-        #simulate the time required for password check
-        check_password_hash("dummy_hash", "dummy_password")
+        # Equalise timing with a real hash comparison (a malformed hash string
+        # would return instantly and not mask the missing-user case).
+        check_password_hash(_DUMMY_PW_HASH, request.form.get("password") or "")
         return "Incorrect username/password", 401
 
     if not check_password_hash(rows[0]["password"],
