@@ -68,3 +68,30 @@ def validate_report_message(message):
     if not cleaned or len(cleaned) > ISSUE_REPORT_MAX_LEN:
         return None
     return cleaned
+
+
+# --- Private notes -----------------------------------------------------------
+
+NOTE_MAX_LEN = 10000
+
+
+def ensure_problem_notes_table(db):
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS problem_notes ("
+        "problem_id varchar(64) NOT NULL, "
+        "user_id integer NOT NULL, "
+        "content text NOT NULL, "
+        "updated_at datetime NOT NULL DEFAULT(datetime('now')), "
+        "UNIQUE(problem_id, user_id) ON CONFLICT REPLACE)")
+
+
+def validate_note(content):
+    """Return note content (preserved as-is) if within the length cap, else None.
+
+    Empty/whitespace-only content is valid and signals 'clear the note'. Notes
+    keep their internal formatting, so only the length is enforced.
+    """
+    if content is None:
+        return ""
+    content = str(content)
+    return content if len(content) <= NOTE_MAX_LEN else None
