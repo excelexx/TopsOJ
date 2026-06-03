@@ -50,3 +50,31 @@ for _sql in (db, problem_db):
         _tune_sqlite(_sql)
     except Exception as e:  # never let connection tuning break startup
         sys.stderr.write(f"Failed to tune SQLite pragmas: {e}\n")
+
+
+def ensure_performance_indexes(sql):
+    """Best-effort indexes for the hot leaderboard queries.
+
+    The total-points and rating leaderboards (/api/rankings and the homepage
+    top-3) order the whole users table; without these indexes every load is a
+    full scan + sort. Each statement is guarded so a fresh/test database whose
+    schema isn't created until later doesn't break startup -- these are pure
+    performance helpers, never correctness-critical.
+    """
+    statements = (
+        "CREATE INDEX IF NOT EXISTS idx_users_total_points "
+        "ON users(total_points DESC, id ASC)",
+        "CREATE INDEX IF NOT EXISTS idx_users_rating "
+        "ON users(rating DESC, id ASC)",
+    )
+    for statement in statements:
+        try:
+            sql.execute(statement)
+        except Exception:
+            pass
+
+
+try:
+    ensure_performance_indexes(db)
+except Exception as e:  # never let index creation break startup
+    sys.stderr.write(f"Failed to ensure performance indexes: {e}\n")
