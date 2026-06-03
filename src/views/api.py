@@ -714,6 +714,7 @@ def rankings():
 @api.route('/newpvprecord', methods=['POST'])
 @limiter.limit("5 per minute", methods=["POST"], key_func=not_count_limit)
 @csrf.exempt
+@api_login_required
 def new_pvp_record():
     winner_id = request.form.get("winner")
     loser_id = request.form.get("loser")
@@ -726,6 +727,18 @@ def new_pvp_record():
 
     if winner_id == loser_id:
         return json_fail("Winner and loser cannot be the same person", 400)
+
+    # Only a participant (or staff) may record a match -- previously this endpoint
+    # was unauthenticated, letting anyone forge results and merge PvP groups.
+    reporter = get_user_id()
+    if (not api_perm(["ADMIN", "SUPERADMIN"])
+            and reporter not in (winner_id, loser_id)):
+        return json_fail("You can only record matches you played in", 403)
+
+    existing = {row["id"] for row in db.execute(
+        "SELECT id FROM users WHERE id IN (?)", [winner_id, loser_id])}
+    if winner_id not in existing or loser_id not in existing:
+        return json_fail("Winner and loser must be valid users", 400)
 
     try:
         db.execute("BEGIN TRANSACTION")
