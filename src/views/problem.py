@@ -5,10 +5,8 @@ import os
 import shutil
 import zipfile
 from io import BytesIO
-from datetime import datetime, timezone
-from math import floor, log
+from datetime import timezone
 import quicksort
-from application import limiter
 
 UTC = timezone.utc
 

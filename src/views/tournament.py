@@ -1,18 +1,10 @@
-from flask import (Blueprint, flash, redirect, render_template, request, session,
-                   current_app as app, url_for)
+from flask import (Blueprint, flash, redirect, render_template, request)
 import logging
-import os
 import re
-from werkzeug.security import generate_password_hash
+import json
 
 from helpers import *  # noqa
 from db import db
-
-from flask import (Blueprint, flash, redirect, render_template, request, session, jsonify, 
-                   current_app as app, url_for)
-import logging
-import os
-import json
 
 api = Blueprint("tournament", __name__)
 
