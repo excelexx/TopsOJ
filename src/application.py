@@ -36,7 +36,7 @@ from middlewares import ProxyFix
 from database_structure_indicator import *
 from services.cache import query_cache
 from services.leaderboard import competition_rank
-from services.mock import plan_mock_save
+from services.mock import plan_mock_save, ordered_answers
 from services.search import problem_ids_for_keywords
 import problem_recommend
 import threading
@@ -1748,7 +1748,8 @@ def mockgenerator():
                 pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
                 problems = [os.path.join(base_path, f"{year}/{fname}") for year, fname in zip(years,file_names)]
 
-            answers = [db.execute("SELECT flag FROM problems WHERE id=:pid", pid=pid)[0]['flag'] for pid in pids]    
+            answer_rows = db.execute("SELECT id, flag FROM problems WHERE id IN (?)", pids) if pids else []
+            answers = ordered_answers(answer_rows, pids)
         elif mock_type == "year":
             if contest_type in ["amc8", "amc10", "amc12"]:
                 raw_pnames = []
@@ -1793,8 +1794,8 @@ def mockgenerator():
                 else:
                     problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
             
-            answers_raw = db.execute("SELECT flag FROM problems WHERE id IN (?)", pids)
-            answers = [a['flag'] for a in answers_raw]
+            answer_rows = db.execute("SELECT id, flag FROM problems WHERE id IN (?)", pids) if pids else []
+            answers = ordered_answers(answer_rows, pids)
         formatted_contest_type = ""
         mx_score = 0
         contest_types = {

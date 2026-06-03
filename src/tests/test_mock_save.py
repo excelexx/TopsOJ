@@ -1,6 +1,6 @@
-"""Exhaustive unit tests for services.mock.plan_mock_save."""
+"""Exhaustive unit tests for services.mock (plan_mock_save + ordered_answers)."""
 
-from services.mock import plan_mock_save, NO_ANSWER
+from services.mock import plan_mock_save, ordered_answers, NO_ANSWER
 
 INFO = {
     "p1": {"flag": "A", "point_value": 6},
@@ -88,3 +88,37 @@ def test_mixed_realistic_scenario():
     assert p.submissions == [("p1", 1, "A"), ("p2", 0, "wrong1")]
     assert p.newly_solved == ["p1"]
     assert p.points_delta == 6
+
+
+# --- ordered_answers: aligns the answer key to pids regardless of row order ---
+
+def test_ordered_answers_realigns_db_row_order():
+    pids = ["p01", "p02", "p03"]
+    # rows come back in arbitrary (rowid) order, as SQLite's IN returns them
+    rows = [{"id": "p03", "flag": "C"},
+            {"id": "p01", "flag": "A"},
+            {"id": "p02", "flag": "B"}]
+    assert ordered_answers(rows, pids) == ["A", "B", "C"]
+
+
+def test_ordered_answers_preserves_pids_order_exactly():
+    pids = ["b", "a", "c"]
+    rows = [{"id": "a", "flag": "1"}, {"id": "b", "flag": "2"}, {"id": "c", "flag": "3"}]
+    assert ordered_answers(rows, pids) == ["2", "1", "3"]
+
+
+def test_ordered_answers_missing_id_yields_blank_without_shifting():
+    pids = ["p1", "pMISSING", "p3"]
+    rows = [{"id": "p1", "flag": "X"}, {"id": "p3", "flag": "Z"}]
+    assert ordered_answers(rows, pids) == ["X", "", "Z"]
+
+
+def test_ordered_answers_empty():
+    assert ordered_answers([], []) == []
+    assert ordered_answers([], ["p1"]) == [""]
+
+
+def test_ordered_answers_repeated_pid():
+    pids = ["p1", "p1"]
+    rows = [{"id": "p1", "flag": "A"}]
+    assert ordered_answers(rows, pids) == ["A", "A"]

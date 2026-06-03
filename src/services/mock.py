@@ -63,3 +63,18 @@ def plan_mock_save(correct_ids, wrong_ids, pid_to_user_answers, problem_info,
         submissions.append((pid, 0, answer))
 
     return MockSavePlan(submissions, newly_solved, points_delta)
+
+
+def ordered_answers(flag_rows, pids):
+    """Align a batch of ``{"id", "flag"}`` rows to ``pids`` order.
+
+    The mock grader pairs the i-th answer with the i-th problem, so the answer
+    key must follow ``pids`` order -- not the arbitrary row order a single
+    ``... WHERE id IN (...)`` query returns (SQLite yields rows by rowid, which
+    misaligns the key against the displayed problems and grades them wrong). Ids
+    missing from the batch yield "" (an ungradeable-as-correct placeholder)
+    rather than shifting every later answer.
+    """
+    flag_by_id = {row["id"]: row["flag"] for row in flag_rows}
+    return [flag_by_id.get(pid, "") for pid in pids]
+
