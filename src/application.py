@@ -895,6 +895,7 @@ def toggletimed():
     return redirect("/settings")
 
 @app.route("/forgotpassword", methods=["GET", "POST"])
+@limiter.limit("10 per hour", methods=["POST"])
 def forgotpassword():
     if request.method == "GET":
         return render_template("auth/forgotpassword.html",
@@ -938,6 +939,7 @@ def forgotpassword():
 
 
 @app.route('/resetpassword/<token>', methods=['GET', 'POST'])
+@limiter.limit("10 per hour", methods=["POST"])
 def reset_password_user(token):
     try:
         token = jwt.decode(token, app.config['SECRET_KEY'], algorithms=['HS256'])
