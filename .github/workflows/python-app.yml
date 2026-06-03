@@ -35,11 +35,17 @@ jobs:
         # The codebase is clean under ruff's full default ruleset (config and
         # ignores live in pyproject.toml), so enforce it to prevent regressions.
         ruff check . --output-format=full
-    - name: Security scan with bandit
+    - name: Security gate with bandit (high severity)
+      if: runner.os == 'Linux'
+      run: |
+        # Fail the build on HIGH severity findings (none today). -lll = high only.
+        bandit -r src -lll --exclude src/cpp,src/tests
+    - name: Security scan with bandit (advisory)
       if: runner.os == 'Linux'
       continue-on-error: true
       run: |
-        # Advisory: report medium+ severity issues; does not fail the build yet.
+        # Medium+ findings (e.g. the audited constant-string f-string SQL) are
+        # reported but don't fail the build.
         bandit -r src -ll --exclude src/cpp,src/tests
     - name: Build PvP ranking C++ extension (Linux)
       if: runner.os == 'Linux'
