@@ -1,6 +1,5 @@
 from flask import Blueprint, redirect, current_app as app, request, session
 import os
-from os.path import exists
 import uuid
 import logging
 from application import csrf
@@ -1123,22 +1122,10 @@ def public_problem():
     if data[0]['private']:
         return json_fail("Problem is private", 403)
     
-    hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")
-    hints_html = read_file(f"metadata/problems/{problem_id}/hints.html")
-    editorial_md = read_file(f"metadata/problems/{problem_id}/editorial.md")
-    editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html") if exists(f"metadata/problems/{problem_id}/editorial.html") else ""
-    description_md = read_file(f"metadata/problems/{problem_id}/description.md")
-    description_html = read_file(f"metadata/problems/{problem_id}/description.html")
-
     can_next, can_prev, nxt, prev = get_nxt_prev(data, problem_id)
 
     returns = {
-        "description_md": description_md,
-        "description_html": description_html,
-        "hints_md": hints_md,
-        "hints_html": hints_html,
-        "editorial_md": editorial_md,
-        "editorial_html": editorial_html,
+        **read_problem_metadata(problem_id),
         "flag_hint": data[0]["flag_hint"],
         "point_value": data[0]["point_value"],
         "problem_name": data[0]['name'],
@@ -1166,20 +1153,8 @@ def private_problem():
     if not check_perm(["ADMIN", "SUPERADMIN"]) and not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=data[0]["private_org"], uid=session["user_id"]):
         return json_fail("You do not have permission to view this problem", 403)
     
-    hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")
-    hints_html = read_file(f"metadata/problems/{problem_id}/hints.html")
-    editorial_md = read_file(f"metadata/problems/{problem_id}/editorial.md")
-    editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html") if exists(f"metadata/problems/{problem_id}/editorial.html") else ""
-    description_md = read_file(f"metadata/problems/{problem_id}/description.md")
-    description_html = read_file(f"metadata/problems/{problem_id}/description.html")
-
     returns = {
-        "description_md": description_md,
-        "description_html": description_html,
-        "hints_md": hints_md,
-        "hints_html": hints_html,
-        "editorial_md": editorial_md,
-        "editorial_html": editorial_html,
+        **read_problem_metadata(problem_id),
         "flag_hint": data[0]["flag_hint"],
     }
     return json_success(returns)

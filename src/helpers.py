@@ -3,6 +3,7 @@ import json
 import jwt
 import logging
 import math
+import os
 import secrets
 import re
 import requests
@@ -664,6 +665,25 @@ def is_safe_next_url(target):
 def read_file(filename):
     with open(filename, 'r', errors='ignore') as file:
         return file.read()
+
+
+def read_problem_metadata(problem_id):
+    """Return a problem's description/hints/editorial markdown and HTML.
+
+    Consolidates the block that was copy-pasted across the problem API routes.
+    editorial_html falls back to '' when the file doesn't exist.
+    """
+    base = f"metadata/problems/{problem_id}"
+    editorial_html_path = f"{base}/editorial.html"
+    return {
+        "description_md": read_file(f"{base}/description.md"),
+        "description_html": read_file(f"{base}/description.html"),
+        "hints_md": read_file(f"{base}/hints.md"),
+        "hints_html": read_file(f"{base}/hints.html"),
+        "editorial_md": read_file(f"{base}/editorial.md"),
+        "editorial_html": (read_file(editorial_html_path)
+                           if os.path.exists(editorial_html_path) else ""),
+    }
 
 
 def write_file(filename, text):
