@@ -1,5 +1,4 @@
-from flask import (Blueprint, flash, redirect, render_template, request, session, jsonify, 
-                   current_app as app, url_for)
+from flask import (Blueprint, flash, redirect, render_template, request, session, jsonify)
 import logging
 import os
 
@@ -8,7 +7,6 @@ import quicksort
 from db import *
 
 from werkzeug.security import check_password_hash, generate_password_hash
-from re import match
 
 api = Blueprint("organization", __name__)
 

@@ -3,12 +3,10 @@ import traceback
 import os
 import json
 import requests
-import shutil
 import sys
 import zipfile
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
-from io import BytesIO
 import random
 import math
 import quicksort
@@ -21,7 +19,7 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 import jwt
 from flask import (abort, Flask, flash, redirect, render_template, request,
-                   send_from_directory, send_file, session, url_for)
+                   send_from_directory, session, url_for)
 from flask_mail import Mail
 from flask_session import Session
 from flask_wtf.csrf import CSRFProtect
@@ -33,8 +31,6 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from helpers import *  # noqa
 from db import *
 from middlewares import ProxyFix
-import re
-from datetime import datetime, timedelta
 from database_structure_indicator import *
 import problem_recommend
 import threading
@@ -51,8 +47,6 @@ from team_data import (
     fetch_team_flex_items,
     require_team_schema,
 )
-
-#from fuzzywuzzy import fuzz
 
 app = Flask(__name__)
 

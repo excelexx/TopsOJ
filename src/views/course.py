@@ -1,17 +1,9 @@
-from flask import Blueprint, render_template
-
-from flask import Blueprint, flash, redirect, render_template, session, current_app as app
+from flask import Blueprint, flash, redirect, render_template, session
 from pathlib import Path
 from markupsafe import escape
 
 import json
 import logging
-import os
-from datetime import datetime, timedelta
-from pathlib import Path
-
-import urllib.parse
-from typing import Optional
 from helpers import *  # noqa
 from db import db
 

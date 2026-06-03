@@ -2,7 +2,6 @@ from flask import (Blueprint, abort, flash, redirect, render_template, request, 
                    current_app as app, url_for)
 import logging
 import os
-import re
 import shutil
 import json
 from datetime import datetime

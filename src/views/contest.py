@@ -1,4 +1,3 @@
-from click import group
 from flask import (Blueprint, flash, redirect, render_template, request,
                    send_file, session, current_app as app)
 import logging
@@ -6,8 +5,7 @@ import os
 import shutil
 import zipfile
 import quicksort
-import base64
-from math import sqrt, pow
+from math import sqrt
 import re
 from re import match, search
 from io import BytesIO
@@ -18,7 +16,6 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from werkzeug.utils import secure_filename
 
-import random, json
 
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
