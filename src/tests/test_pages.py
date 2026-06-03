@@ -31,9 +31,9 @@ def test_pages(client, database):
     assert result.status_code == 200
     assert b'Future Contests' in result.data
 
-    result = client.get('/ranking')
+    result = client.get('/rankings')
     assert result.status_code == 200
-    assert b'Regular Rankings' in result.data
+    assert b'User Rankings' in result.data
     assert b'Contest Rankings' not in result.data
 
     result = client.get('/settings/changepassword')
@@ -128,6 +128,6 @@ def test_pages(client, database):
     assert b'User Info' in result.data
     assert b'0 Points' in result.data
 
-    result = client.get('/ranking')
+    result = client.get('/rankings')
     assert result.status_code == 200
     

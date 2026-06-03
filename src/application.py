@@ -155,6 +155,21 @@ LOG_HANDLER = logging.FileHandler(app.config['LOGGING_FILE_LOCATION'])
 LOG_HANDLER.setFormatter(
     logging.Formatter(fmt="[TOPSOJ] [{section}] [{levelname}] [{asctime}] {message}",
                       style='{'))
+
+
+class _SectionDefaultFilter(logging.Filter):
+    """Ensure every record has a ``section`` attribute.
+
+    The handler format references ``{section}``; records logged without
+    ``extra={"section": ...}`` would otherwise raise during formatting.
+    """
+    def filter(self, record):
+        if not hasattr(record, "section"):
+            record.section = "general"
+        return True
+
+
+LOG_HANDLER.addFilter(_SectionDefaultFilter())
 logger = logging.getLogger("TOPSOJ")
 logger.addHandler(LOG_HANDLER)
 logger.propagate = False
@@ -1208,8 +1223,8 @@ def create_contest():
         flash('Contest cannot end before it starts!', 'danger')
         return render_template("contest/create.html"), 400
 
-    description_md = request.form.get("description_md").replace('\r', '')
-    description_html = request.form.get("description_html").replace('\r', '')
+    description_md = (request.form.get("description_md") or "").replace('\r', '')
+    description_html = (request.form.get("description_html") or "").replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     style = request.form.get("style")
     use_window_timer = bool(request.form.get("use_window_timer"))
@@ -2398,38 +2413,18 @@ def rankings():
             orgs=org_ids))
 
     if int(page) <= 1 and not query:
-        leaderboard_points[0]["image"] = "../assets/images/gold.png"
-        leaderboard_points[1]["image"] = "../assets/images/silver.png"
-        leaderboard_points[2]["image"] = "../assets/images/bronze.png"
-        leaderboard_points[3]["image"] = "../assets/images/star.png"
-        leaderboard_points[4]["image"] = "../assets/images/star.png"
-        leaderboard_points[0]["title"] = "This user is first place."
-        leaderboard_points[1]["title"] = "This user is second place."
-        leaderboard_points[2]["title"] = "This user is third place."
-        leaderboard_points[3]["title"] = "This user is fourth place."
-        leaderboard_points[4]["title"] = "This user is fifth place."
-
-        leaderboard_rating[0]["image"] = "../assets/images/gold.png"
-        leaderboard_rating[1]["image"] = "../assets/images/silver.png"
-        leaderboard_rating[2]["image"] = "../assets/images/bronze.png"
-        leaderboard_rating[3]["image"] = "../assets/images/star.png"
-        leaderboard_rating[4]["image"] = "../assets/images/star.png"
-        leaderboard_rating[0]["title"] = "This user is first place."
-        leaderboard_rating[1]["title"] = "This user is second place."
-        leaderboard_rating[2]["title"] = "This user is third place."
-        leaderboard_rating[3]["title"] = "This user is fourth place."
-        leaderboard_rating[4]["title"] = "This user is fifth place."
-
-        leaderboard_streak[0]["image"] = "../assets/images/gold.png"
-        leaderboard_streak[1]["image"] = "../assets/images/silver.png"
-        leaderboard_streak[2]["image"] = "../assets/images/bronze.png"
-        leaderboard_streak[3]["image"] = "../assets/images/star.png"
-        leaderboard_streak[4]["image"] = "../assets/images/star.png"
-        leaderboard_streak[0]["title"] = "This user is first place."
-        leaderboard_streak[1]["title"] = "This user is second place."
-        leaderboard_streak[2]["title"] = "This user is third place."
-        leaderboard_streak[3]["title"] = "This user is fourth place."
-        leaderboard_streak[4]["title"] = "This user is fifth place."
+        # Decorate the top entries with medal images/titles, guarding against
+        # leaderboards that have fewer than five users.
+        _medal_images = ["../assets/images/gold.png", "../assets/images/silver.png",
+                         "../assets/images/bronze.png", "../assets/images/star.png",
+                         "../assets/images/star.png"]
+        _medal_titles = ["This user is first place.", "This user is second place.",
+                         "This user is third place.", "This user is fourth place.",
+                         "This user is fifth place."]
+        for board in (leaderboard_points, leaderboard_rating, leaderboard_streak):
+            for rank in range(min(len(board), len(_medal_images))):
+                board[rank]["image"] = _medal_images[rank]
+                board[rank]["title"] = _medal_titles[rank]
 
     if length == 0:
         flash('No such users exist.', 'warning')
@@ -2501,8 +2496,8 @@ def create_organization():
 
     name = request.form.get("name")
     owner_id = request.form.get("owner")
-    description_md = request.form.get("description_md").replace('\r', '')
-    description_html = request.form.get("description_html").replace('\r', '')
+    description_md = (request.form.get("description_md") or "").replace('\r', '')
+    description_html = (request.form.get("description_html") or "").replace('\r', '')
     private = request.form.get("private_org")
     
     if not name or not owner_id or not description_md:

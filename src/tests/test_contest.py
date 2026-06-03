@@ -26,6 +26,9 @@ def test_contest(client, database):
         'start': datetime.strftime(datetime.now(), "%Y-%m-%dT%H:%M:%S.%fZ"),
         'end': datetime.strftime(datetime.now() + timedelta(600), "%Y-%m-%dT%H:%M:%S.%fZ"),  # noqa E501
         'description': 'testing contest description',
+        'description_md': 'testing contest description',
+        'description_html': 'testing contest description',
+        'style': 'standard',
         'scoreboard_visible': True
     }, follow_redirects=True)
     assert result.status_code == 400
@@ -37,6 +40,9 @@ def test_contest(client, database):
         'start': datetime.strftime(datetime.now(), "%Y-%m-%dT%H:%M:%S.%fZ"),
         'end': datetime.strftime(datetime.now() - timedelta(600), "%Y-%m-%dT%H:%M:%S.%fZ"),  # noqa E501
         'description': 'testing contest description',
+        'description_md': 'testing contest description',
+        'description_html': 'testing contest description',
+        'style': 'standard',
         'scoreboard_visible': True
     }, follow_redirects=True)
     assert result.status_code == 400
@@ -48,6 +54,9 @@ def test_contest(client, database):
         'start': datetime.strftime(datetime.now(), "%Y-%m-%dT%H:%M:%S.%fZ"),
         'end': datetime.strftime(datetime.now() + timedelta(600), "%Y-%m-%dT%H:%M:%S.%fZ"),  # noqa E501
         'description': 'testing contest description',
+        'description_md': 'testing contest description',
+        'description_html': 'testing contest description',
+        'style': 'standard',
         'scoreboard_visible': True,
         'scoreboard_key': '00000000-0000-0000-0000-000000000000'
     }, follow_redirects=True)
@@ -60,6 +69,9 @@ def test_contest(client, database):
         'start': datetime.strftime(datetime.now(), "%Y-%m-%dT%H:%M:%S.%fZ"),
         'end': datetime.strftime(datetime.now() + timedelta(600), "%Y-%m-%dT%H:%M:%S.%fZ"),  # noqa E501
         'description': 'testing contest description',
+        'description_md': 'testing contest description',
+        'description_html': 'testing contest description',
+        'style': 'standard',
         'scoreboard_visible': True
     }, follow_redirects=True)
     assert result.status_code == 409
@@ -70,6 +82,9 @@ def test_contest(client, database):
         'start': datetime.strftime(datetime.now(), "%Y-%m-%dT%H:%M:%S.%fZ"),
         'end': datetime.strftime(datetime.now() + timedelta(600), "%Y-%m-%dT%H:%M:%S.%fZ"),  # noqa E501
         'description': 'testing contest description',
+        'description_md': 'testing contest description',
+        'description_html': 'testing contest description',
+        'style': 'standard',
         'scoreboard_visible': True
     }, follow_redirects=True)
     assert result.status_code == 200

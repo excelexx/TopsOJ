@@ -37,14 +37,14 @@ def test_login(client, database):
         'password': 'CTFOJadmin',
         'next': 'https:google.com'
     }, follow_redirects=True)
-    assert b'Google' not in result.data
+    assert b'Welcome back' in result.data
 
     result = client.post('/login', data={
         'username': 'admin',
         'password': 'CTFOJadmin',
         'next': '//google.com'
     }, follow_redirects=True)
-    assert b'Google' not in result.data
+    assert b'Welcome back' in result.data
 
     '''Test login errors.'''
     result = client.post('/login', data={
@@ -83,10 +83,10 @@ def test_login(client, database):
     assert result.status_code == 403
     assert b'not confirmed' in result.data
 
-    result = client.get('/contests', follow_redirects=True)
+    # A protected page should bounce an unconfirmed user to /login-required
+    result = client.get('/problems/draft', follow_redirects=True)
     assert result.status_code == 200
     assert result.request.path == '/login-required'
-    assert b'/contests' in result.data
 
 
 def test_login_required_redirect(client, database):

@@ -24,21 +24,27 @@ with open("secret_key.txt", "w") as file:
 from application import app, limiter  # noqa
 
 
+def _reset_runtime_state():
+    """Remove on-disk state that tests create so it can't leak between them."""
+    for flag in ("maintenance_mode",):
+        if os.path.exists(flag):
+            os.remove(flag)
+    # Per-contest/problem metadata directories are created by create routes;
+    # leaving them behind makes os.makedirs() fail in a later test.
+    import shutil
+    for base in ("metadata/contests", "metadata/problems", "dl"):
+        if os.path.isdir(base):
+            for name in os.listdir(base):
+                path = os.path.join(base, name)
+                shutil.rmtree(path, ignore_errors=True) if os.path.isdir(path) \
+                    else os.remove(path)
+
+
 @pytest.fixture(autouse=True)
 def _clean_runtime_flags():
-    """Ensure global on-disk flags can't leak between tests.
-
-    A test that enables maintenance mode and then fails (e.g. on an
-    assertion) would otherwise leave the ``maintenance_mode`` file behind,
-    making every subsequent test return HTTP 503.
-    """
-    for flag in ("maintenance_mode",):
-        if os.path.exists(flag):
-            os.remove(flag)
+    _reset_runtime_state()
     yield
-    for flag in ("maintenance_mode",):
-        if os.path.exists(flag):
-            os.remove(flag)
+    _reset_runtime_state()
 
 
 @pytest.fixture
@@ -120,8 +126,11 @@ def database():
          "'name' varchar(256) NOT NULL, 'date' datetime NOT NULL)"))
     db.execute(
         ("CREATE TABLE 'contest_users' ('contest_id' varchar(32) NOT NULL, "
-         "'user_id' integer NOT NULL, 'points' integer NOT NULL DEFAULT(0), "
-         "'lastAC' datetime, 'hidden' integer NOT NULL DEFAULT(0), 'time_end' datetime)"))
+         "'user_id' integer NOT NULL, 'lastAC' datetime, "
+         "'hidden' integer NOT NULL DEFAULT(0), 'end_time' datetime, "
+         "'submitted' boolean NOT NULL DEFAULT(0), 'points' real NOT NULL DEFAULT(0.0), "
+         "'rating' integer, 'admin' boolean NOT NULL DEFAULT(0), "
+         "UNIQUE(contest_id, user_id) ON CONFLICT ABORT)"))
     db.execute(
         ("CREATE TABLE 'contest_solved' ('contest_id' varchar(32) NOT NULL, "
          "'user_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL)"))
@@ -231,4 +240,49 @@ def database():
     db.execute(
         ("CREATE TABLE 'interest' ('uid' integer NOT NULL, 'pid' varchar(64) NOT NULL, "
          "'interest' float, PRIMARY KEY (uid, pid))"))
+    db.execute(
+        ("CREATE TABLE 'tournaments' ('id' integer PRIMARY KEY, 'name' varchar(256), "
+         "'status' integer, 'score' real)"))
+    db.execute(
+        ("CREATE TABLE 'tournament_contests' ('id' integer PRIMARY KEY, "
+         "'contest_id' varchar(32), 'tournament_id' integer, "
+         "'score_multiplier' real NOT NULL DEFAULT(1.0))"))
+    db.execute(
+        ("CREATE TABLE 'tournament_teams' ('id' integer PRIMARY KEY, "
+         "'team_user_id' integer, 'tournament_id' integer)"))
+    db.execute(
+        ("CREATE TABLE 'tournament_team_users' ('id' integer PRIMARY KEY, "
+         "'team_user_id' integer, 'user_id' integer, 'tournament_id' integer)"))
+    db.execute(
+        ("CREATE TABLE 'game_leaderboard' ('id' integer PRIMARY KEY NOT NULL, "
+         "'user_id' integer NOT NULL, 'game_type' varchar(64) NOT NULL, "
+         "'score' integer NOT NULL DEFAULT(0))"))
+    db.execute(
+        ("CREATE TABLE 'game_times' ('id' integer PRIMARY KEY NOT NULL, "
+         "'user_id' integer NOT NULL, 'game_type' varchar(64) NOT NULL, "
+         "'last_play_time' datetime NOT NULL)"))
+    db.execute(
+        ("CREATE TABLE 'contest_lock' ('contest_id' varchar(32) NOT NULL, "
+         "'problem_id' varchar(64) NOT NULL, 'required_id' varchar(64) NOT NULL, "
+         "UNIQUE(contest_id, required_id, problem_id) ON CONFLICT IGNORE)"))
+    db.execute(
+        ("CREATE TABLE 'contest_problem_defaults' ('contest_id' varchar(32) NOT NULL PRIMARY KEY, "
+         "'score_type' varchar(16) NOT NULL DEFAULT('static'), 'point_value' integer, "
+         "'score_min' integer, 'score_max' integer, 'score_users' integer, "
+         "'category' varchar(64), 'submission_limit' integer, "
+         "'draft' boolean NOT NULL DEFAULT(0), 'file_submit' boolean NOT NULL DEFAULT(0), "
+         "'total_problems' integer, 'total_sets' integer, 'problems_per_set' integer)"))
+    db.execute(
+        ("CREATE TABLE 'messages' ('id' integer PRIMARY KEY NOT NULL, "
+         "'sender_id' integer NOT NULL, 'recipient_id' integer NOT NULL, "
+         "'date_sent' datetime NOT NULL DEFAULT(datetime('now')), "
+         "'message' varchar(1005) NOT NULL, 'read' boolean NOT NULL DEFAULT(0))"))
+    db.execute(
+        ("CREATE TABLE 'rate_limit' ('id' integer PRIMARY KEY NOT NULL, "
+         "'limit_id' string NOT NULL DEFAULT('psubmit'), 'user_id' integer NOT NULL, "
+         "'date' datetime DEFAULT(datetime('now')))"))
+    # NOTE: team_* tables are intentionally not created here. They have two
+    # competing schemas in the codebase (INSTALL.sh vs migrate.py/team_data),
+    # and the team migration test creates them itself, so pre-creating them
+    # would cause "table already exists" conflicts.
     return db

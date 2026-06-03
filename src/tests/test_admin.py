@@ -1,6 +1,6 @@
 import json
 
-from helpers import USER_PERM
+from helpers import USER_PERM, sha256sum
 
 
 def test_admin(client, database):
@@ -56,6 +56,15 @@ def test_admin(client, database):
     # Test admin-only API
     with open('metadata/homepage.html', 'w') as file:
         file.write('1\nadmin only')
+    with open('metadata/homepage.md', 'w') as file:
+        file.write('1\nadmin only')
+    # API keys are stored hashed in the api_keys table (keyed by user id).
+    database.execute(
+        "INSERT INTO api_keys VALUES(?, datetime('now'), ?, 'Extension')",
+        sha256sum('00000000-0000-0000-0000-000000000000'), 1)
+    database.execute(
+        "INSERT INTO api_keys VALUES(?, datetime('now'), ?, 'Extension')",
+        sha256sum('00000000-0000-0000-0000-000000000001'), 2)
     result = client.get('/api/homepage')
     assert result.status_code == 401
     result = client.get('/api/homepage?key=00000000-0000-0000-0000-000000000001')
