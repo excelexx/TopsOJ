@@ -2,7 +2,6 @@ import hashlib
 import json
 import jwt
 import logging
-import math
 import os
 import secrets
 import re
@@ -11,6 +10,8 @@ import urllib.parse
 from typing import Optional
 from datetime import datetime, timedelta, timezone, date
 from functools import wraps
+
+from services.scoring import dynamic_score
 
 from flask import redirect, request, session, flash, make_response, render_template, current_app
 from flask_mail import Message
@@ -795,9 +796,8 @@ def update_dyn_score(contest_id, problem_id, update_curr_user=True):
     N_min = check[0]["score_min"]
     N_max = check[0]["score_max"]
     N_users = check[0]["score_users"]
-    d = 11 * math.log(N_max - N_min) + N_users
-    old_points = min(math.ceil(math.e**((d - solves + 1) / 11) + N_min), N_max)
-    new_points = min(math.ceil(math.e**((d - solves) / 11) + N_min), N_max)
+    old_points = dynamic_score(N_min, N_max, N_users, solves - 1)
+    new_points = dynamic_score(N_min, N_max, N_users, solves)
     point_diff = new_points - old_points
 
     # Set new point value of problem
