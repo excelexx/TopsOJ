@@ -59,13 +59,16 @@ app = Flask(__name__)
 limiter = Limiter(get_remote_address,
                   app = app)
 
+# Load an optional deployment-specific settings.py first, then default_settings.
+# default_settings is loaded unconditionally (and last) so the app always boots
+# with a complete config -- even when settings.py is absent -- and so the
+# env-var-driven defaults take effect. Configure the app via environment
+# variables (preferred) or by editing default_settings.py.
 try:
     app.config.from_object('settings')
-    app.config.from_object('default_settings')
 except Exception as e:
-    sys.stderr.write(str(e))
-
-#app.config.from_object("default_settings")#the app might have imported settings.py elsewhere, so it won't trigger the except portion
+    sys.stderr.write(f"No settings.py loaded ({e}); using default_settings/env.\n")
+app.config.from_object('default_settings')
 
 app.jinja_env.globals['CLUB_NAME'] = app.config['CLUB_NAME']
 app.jinja_env.globals['USE_CAPTCHA'] = app.config['USE_CAPTCHA']
