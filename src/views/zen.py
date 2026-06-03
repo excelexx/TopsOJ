@@ -4,7 +4,6 @@ import threading
 
 from flask import Blueprint, render_template, request, session
 
-from application import csrf
 from app.zen.selector import select_next_problem
 from db import db
 from helpers import (
@@ -444,7 +443,6 @@ def zen_next():
 
 
 @zen.route("/api/zen/submit", methods=["POST"])
-@csrf.exempt
 @zen_login_required
 def zen_submit():
     token = get_zen_token()
