@@ -2396,7 +2396,35 @@ def profile(username):
     user_info[0]["streak_grace_end"] = STREAK_GRACE_END.isoformat()
     user_info[0]["streak_grace_active"] = datetime.now(UTC).date() <= STREAK_GRACE_END
     organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
-    return render_template("profile/profile.html", user_data=user_info[0], organizations=organizations)
+
+    # Category breakdown + solved-problem list. Private problems are only shown
+    # to the profile owner and admins; everyone else sees the public catalog.
+    uid = user_info[0]["id"]
+    is_self = (session.get("username") == user_info[0]["username"]
+               or check_perm(["ADMIN", "SUPERADMIN"]))
+    private_clause = "" if is_self else " AND p.private=0"
+    category_breakdown = db.execute(
+        "SELECT COALESCE(p.category, 'Uncategorized') AS category, "
+        "COUNT(*) AS solved, COALESCE(SUM(p.point_value), 0) AS points "
+        "FROM problem_solved ps JOIN problems p ON ps.problem_id=p.id "
+        "WHERE ps.user_id=:uid AND p.draft=0" + private_clause +
+        " GROUP BY p.category ORDER BY points DESC, solved DESC",
+        uid=uid)
+    solved_problems = db.execute(
+        "SELECT p.id, p.name, COALESCE(p.category, 'Uncategorized') AS category, "
+        "p.point_value, p.private FROM problem_solved ps "
+        "JOIN problems p ON ps.problem_id=p.id "
+        "WHERE ps.user_id=:uid AND p.draft=0" + private_clause +
+        " ORDER BY p.category ASC, p.point_value DESC, p.name ASC",
+        uid=uid)
+    category_points_total = sum(row["points"] for row in category_breakdown) or 0
+
+    return render_template("profile/profile.html", user_data=user_info[0],
+                           organizations=organizations,
+                           category_breakdown=category_breakdown,
+                           solved_problems=solved_problems,
+                           category_points_total=category_points_total,
+                           viewing_private=is_self)
 
 @app.route("/users/<username>/profile/userinfo")
 def userinfo(username):
