@@ -2155,11 +2155,34 @@ def problems():
         tag_map = {}
         for row in tag_rows:
             tag_map.setdefault(row['problem_id'], []).append(row['name'])
+
+        # Batch-fetch community difficulty (avg + count) and like counts for the
+        # page's rows so the listing can show/sort them without an N+1.
+        ensure_difficulty_votes_table(db)
+        ensure_problem_upvotes_table(db)
+        diff_map = {
+            r['problem_id']: (r['avg'], r['cnt']) for r in db.execute(
+                ("SELECT problem_id, AVG(difficulty) AS avg, COUNT(*) AS cnt "
+                 "FROM problem_difficulty_votes WHERE problem_id IN (?) "
+                 "GROUP BY problem_id"), problem_ids)
+        }
+        upvote_map = {
+            r['problem_id']: r['cnt'] for r in db.execute(
+                ("SELECT problem_id, COUNT(*) AS cnt FROM problem_upvotes "
+                 "WHERE problem_id IN (?) GROUP BY problem_id"), problem_ids)
+        }
         for row in data:
             row['tags'] = sorted(tag_map.get(row['id'], []))
+            avg, cnt = diff_map.get(row['id'], (None, 0))
+            row['difficulty_avg'] = round(avg, 1) if avg is not None else None
+            row['difficulty_count'] = cnt
+            row['upvotes'] = upvote_map.get(row['id'], 0)
     else:
         for row in data:
             row['tags'] = []
+            row['difficulty_avg'] = None
+            row['difficulty_count'] = 0
+            row['upvotes'] = 0
 
     categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0 OR private_org IN (?)", list(organizations))
     categories.sort(key=lambda x: x['category'])
