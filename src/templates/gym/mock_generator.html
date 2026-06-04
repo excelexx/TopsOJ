@@ -175,6 +175,109 @@
     .dark .mock-panel__hint {
         color: #c5c5c5;
     }
+
+    .mock-runner {
+        display: flex;
+        gap: 1.25rem;
+        align-items: flex-start;
+    }
+
+    .mock-runner__problems {
+        flex: 4.25;
+        overflow-x: auto;
+        min-width: 0;
+    }
+
+    .mock-runner__sidebar {
+        flex: 1.1;
+        position: sticky;
+        top: 1rem;
+        border-radius: 16px;
+    }
+
+    .problem-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .problem-card .card-img-top {
+        border-radius: 12px !important;
+        border: 1px solid rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .mock-answers__title {
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    #timer {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700 !important;
+        font-size: 1.5rem !important;
+        font-variant-numeric: tabular-nums;
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #0d6efd, #4dabf7) !important;
+        color: #fff !important;
+        box-shadow: 0 8px 18px rgba(13, 110, 253, 0.25);
+    }
+
+    #dropdowns {
+        border-radius: 12px;
+    }
+
+    #dropdowns .answer-choice {
+        min-height: 44px;
+        border-radius: 8px !important;
+    }
+
+    .flex-desktop {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.4rem;
+    }
+
+    #submit-answers-btn {
+        border-radius: 999px;
+        font-weight: 600;
+        min-height: 48px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #submit-answers-btn:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+    }
+
+    .dark .problem-card {
+        background: #1f1f1f;
+        color: #f0f3ff;
+    }
+
+    .dark .mock-runner__sidebar {
+        background: #1f1f1f !important;
+        color: #f0f3ff;
+    }
+
+    @media (max-width: 768px) {
+        .mock-runner {
+            flex-direction: column;
+        }
+
+        .mock-runner__problems,
+        .mock-runner__sidebar {
+            flex: 1 1 auto;
+            width: 100%;
+        }
+
+        .mock-runner__sidebar {
+            position: static;
+        }
+    }
 </style>
 
 <h1 id="title" style="font-weight: bold;">Mock Generator</h1>
@@ -411,22 +514,22 @@
     }
 </script>
 {% else %}
-<div class="flex">
-    <div style="flex: 4.25; overflow-x: auto">
+<div class="mock-runner">
+    <div class="mock-runner__problems">
         {% for problem in problems %}
-            <div class="card mb-4">
+            <div class="card problem-card mb-4">
                 <div class="card-body" id="problem-{{ loop.index }}">
                     <h2 class="card-title">Problem {{ loop.index }}</h2>
-                    <img src="/{{ problem }}" class="card-img-top" style="border-radius: 10px; border: 2px solid black; height: 100%;"><br><br>
+                    <img src="/{{ problem }}" class="card-img-top" style="border-radius: 12px; border: 1px solid rgba(0,0,0,0.15); height: 100%;"><br><br>
                     <p>If you find any bugs: submit this mock and send us this problem as found on TopsOJ. Report these bugs in our  <a href="https://discord.gg/zUdmCWPT3f">discord server.</a></p>
                 </div>
             </div>
         {% endfor %}
     </div>
-    <div style="flex: 0.65; margin-left: 1.5%; height: auto; right: 0;" class="card">
-        <div class="sticky">
-            <h3>Answer Choices</h3>
-            <div id="timer" style="font-weight: bold; margin-top: 10px; font-size: 24px; background-color: lightblue;">{{ time }}</div><br>
+    <div class="card mock-runner__sidebar">
+        <div class="card-body sticky">
+            <h3 class="mock-answers__title">Answer Choices</h3>
+            <div id="timer">{{ time }}</div><br>
                 {% if contest_type == "AIME" %}
                     <p>Remember to input leading zeroes.</p>
                 {% endif %}

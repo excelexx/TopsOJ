@@ -4,6 +4,96 @@
 {% block active %}Math Gym{% endblock %}
 
 {% block main %}
+<style>
+    .res-page {
+        --res-accent: #741F22;
+    }
+
+    .res-page section > .card,
+    .res-page .card.shadow-sm {
+        border-radius: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.06) !important;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .res-page h1 {
+        font-size: 2rem;
+    }
+
+    .res-page p,
+    .res-page li {
+        line-height: 1.6;
+    }
+
+    /* Topic / example tiles */
+    .res-page .bg-light.rounded-3 {
+        border: 1px solid rgba(116, 31, 34, 0.08);
+        border-radius: 12px !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .res-page .bg-light.rounded-3:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(116, 31, 34, 0.1);
+        border-color: rgba(116, 31, 34, 0.2);
+    }
+
+    .res-page .bg-light.rounded-3 h5 {
+        color: var(--res-accent);
+    }
+
+    /* Quick-link / portal chips */
+    .res-page a.badge {
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .res-page a.badge:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(13, 110, 253, 0.25);
+        filter: brightness(1.05);
+    }
+
+    .res-page a.badge:focus-visible {
+        outline: 3px solid rgba(13, 110, 253, 0.45);
+        outline-offset: 2px;
+    }
+
+    /* Readable list-group links */
+    .res-page .list-group-item a {
+        text-decoration: none;
+    }
+
+    .res-page .list-group-item a:hover {
+        text-decoration: underline;
+    }
+
+    .res-page .btn:focus-visible {
+        outline: 3px solid rgba(255, 193, 7, 0.5);
+        outline-offset: 2px;
+    }
+
+    /* Dark mode readability */
+    .dark .res-page .bg-light.rounded-3 {
+        background: var(--dark-surface-2) !important;
+        border-color: var(--dark-border);
+        color: var(--dark-text);
+    }
+
+    .dark .res-page .bg-light.rounded-3 h5 {
+        color: #ff9aa0;
+    }
+
+    .dark .res-page .bg-light.rounded-3 .text-muted {
+        color: var(--dark-muted) !important;
+    }
+
+    @media (max-width: 575px) {
+        .res-page h1 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+<div class="res-page">
 <section class="pb-4">
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
         <div>
@@ -3731,4 +3821,5 @@
         </div>
     </div>
 </section>
+</div>
 {% endblock %}
