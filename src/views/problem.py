@@ -67,6 +67,12 @@ def problem(problem_id):
     if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/problems")
 
+    # Resolve the private org name once; it was re-queried in every render
+    # branch below (6-7 identical queries per request).
+    private_org_name = db.execute(
+        "SELECT name FROM organizations WHERE id=:oid",
+        oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None
+
     #determine next problem in chosen problem list
     
     plist=request.args.get("plist",default=-1)
@@ -130,11 +136,11 @@ def problem(problem_id):
                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account,
                                timed_mode=timed_mode, bookmarked=bookmarked,
                                plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
-                               private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+                               private_org_name=private_org_name)
     
     if team_account:
         flash("You are using a team account, so you aren't allowed to submit to problems!", "danger")
-        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=private_org_name), 400
 
     # Reached via POST
     ans = request.form.get("answer")
@@ -145,11 +151,11 @@ def problem(problem_id):
 
     if not ans:
         flash('Cannot submit an empty answer', 'danger')
-        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=private_org_name), 400
 
     if not verify_flag(ans):
         flash('Invalid answer', 'danger')
-        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=private_org_name), 400
 
     check, returned = record_problem_submission(data, session['user_id'], problem_id, ans)#this function is defined in helpers.py
 
@@ -158,11 +164,11 @@ def problem(problem_id):
             flash(get_submission_lock_message(returned), 'danger')
             return render_template('problem/problem.html', data=data[0],
                                    tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
-                                   private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 429
+                                   private_org_name=private_org_name), 429
         flash('The answer you submitted was incorrect', 'danger')
         return render_template('problem/problem.html', data=data[0],
                                tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
-                               private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+                               private_org_name=private_org_name)
 
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
@@ -179,7 +185,7 @@ def problem(problem_id):
                            
                            plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
                            
-                           private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+                           private_org_name=private_org_name)
 
 
 @api.route('<problem_id>/publish', methods=["POST"])
@@ -210,7 +216,7 @@ def publish_problem(problem_id):
     
     return redirect("/problem/" + problem_id)
 
-@api.route('<problem_id>/bookmark')
+@api.route('<problem_id>/bookmark', methods=["POST"])
 @login_required
 def bookmark_problem(problem_id):
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id", problem_id=problem_id)

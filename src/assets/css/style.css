@@ -1259,6 +1259,7 @@ input[type="range"]:active::-webkit-slider-thumb{
 .card {
     padding: 16px;
     background-color: #F6F6F6!important;
+    border-radius: 15px;
 }
 
 .alert {
@@ -1505,10 +1506,6 @@ input:-webkit-autofill:active{
     padding: 50px;
 }
 
-.card {
-    background: rgb(230, 230, 230);
-    border-radius: 15px;
-}
 
 table {
     margin-top: 20px;
@@ -2179,10 +2176,6 @@ input {
     color: var(--dark-text)!important;
 }
 
-.dark ::placeholder:unfocus {
-    color: var(--dark-muted)!important;
-    opacity: 0.75;
-}
 
 .dark ::placeholder:focus {
     opacity: 1;

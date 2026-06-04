@@ -13,12 +13,15 @@
         <img class="svg-green icon" src="/assets/images/check.svg"
              alt="Solved" onerror="this.src='/assets/images/check.png'">
     {% endif %}
-    <a  href="/problem/{{data['id']}}/bookmark">
-        <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.svg"
-        class="icon svg-brand"
-        data-toggle="tooltip"
-        title="click to {% if bookmarked %}un{% endif %}bookmark">
-    </a>
+    <form method="post" action="/problem/{{data['id']}}/bookmark" style="display: inline;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <button type="submit" class="btn p-0 border-0 bg-transparent" style="vertical-align: baseline;"
+                title="click to {% if bookmarked %}un{% endif %}bookmark" data-toggle="tooltip">
+            <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.svg"
+            class="icon svg-brand"
+            alt="{% if bookmarked %}Remove bookmark{% else %}Bookmark this problem{% endif %}">
+        </button>
+    </form>
     {{ data["name"] }}
     {% if data["private"] %}<a href="/organization/{{ data["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This problem is private to the organization "{{ private_org_name }}".' data-toggle="tooltip">Private</a>{% endif %}
 </h1>

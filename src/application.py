@@ -1200,15 +1200,21 @@ def contests():
     current, current_total_pages, current_total_items, current_page = paginate_list(current_filtered, current_page)
     future, future_total_pages, future_total_items, future_page = paginate_list(future_filtered, future_page)
 
+    # One batched lookup of the viewer's window per current contest, instead of
+    # a query per contest (was N+1 over the page of current contests).
+    current_ids = [contest['id'] for contest in current]
+    user_windows = {}
+    if session.get("user_id") and current_ids:
+        user_windows = {row['contest_id']: row['end_time'] for row in db.execute(
+            "SELECT contest_id, end_time FROM contest_users WHERE user_id=:uid AND contest_id IN (:cids)",
+            uid=session['user_id'], cids=current_ids)}
     for contest in current:
-        contest['first_time'] = False
-        user_info = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest['id'], uid=session['user_id']) if session.get("user_id") else {}
-        if not user_info:
-            contest['first_time'] = True
-        else:
+        contest['first_time'] = contest['id'] not in user_windows
+        if not contest['first_time']:
             contest['window_ended'] = None
             if contest['use_window_timer']:
-                contest['window_ended'] = datetime.now(timezone.utc) > datetime.strptime(user_info[0]['end_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+                end_t = user_windows[contest['id']]
+                contest['window_ended'] = end_t is not None and datetime.now(timezone.utc) > datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
 
     filter_query_params = {}
     for key in request.args:

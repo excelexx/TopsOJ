@@ -617,10 +617,7 @@ def contest_problem(contest_id, problem_id):
         return redirect(f"/contest/{contest_id}")
 
     # check if problem is viewable if it is a guts contest
-    style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
-    if style == 'euclid':
-        style = 'full_solution'
-        contest_info[0]['style'] = 'full_solution'
+    style = contest_info[0]['style']  # already normalized (euclid -> full_solution) above
     if style == 'guts':
         raw = db.execute(("SELECT DISTINCT required_id FROM contest_lock "
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
@@ -964,13 +961,18 @@ def contest_problem(contest_id, problem_id):
                                    private_org=contest_info[0]['private_org'], ended=ended,
                                    org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
 
+        # Verdict and the recorded `correct` flag must use the SAME comparison,
+        # or a normalized-but-not-identical answer is stored correct while the
+        # user is told it's wrong (and gets no points). answers_match handles
+        # whitespace/case/format normalization.
+        is_correct = answers_match(ans, check[0]["flag"])
         db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
              "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
             uid=uid, pid=problem_id, cid=contest_id,
-            correct=answers_match(ans, check[0]["flag"]), flag=ans)
+            correct=is_correct, flag=ans)
 
         # Check if answer is correct
-        if ans != check[0]["flag"]:
+        if not is_correct:
             left = str(limit-sub_cnt)
             if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit == -1:
                 left = '\u221e' # infinity symbol
