@@ -3,48 +3,173 @@
 {% block title %}Page Not Found{% endblock %}
 
 {% block main %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-9">
-            <div class="card border-0 shadow-lg">
-                <div class="card-body p-5">
-                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
-                        <div class="rounded-circle bg-primary bg-gradient text-white d-flex align-items-center justify-content-center" style="width: 72px; height: 72px;">
-                            <i class="fa fa-map-signs fa-2x" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                            <h1 class="display-6 fw-bold mb-2">Page Not Found</h1>
-                            <p class="text-muted mb-3">
-                                We couldn’t locate <span class="fw-semibold text-dark">{{ request.path }}</span>.
-                                It may have moved, or the link may be outdated.
-                            </p>
-                            <div class="d-flex flex-wrap gap-2">
-                                <a class="btn btn-primary" href="/">Back to Home</a>
-                                <a class="btn btn-outline-secondary" href="/problems">Browse Problems</a>
-                                <a class="btn btn-outline-secondary" href="/contests">View Contests</a>
-                            </div>
-                        </div>
-                    </div>
-                    <hr class="my-4">
-                    <div class="row text-center g-3">
-                        <div class="col-md-4">
-                            <div class="fw-semibold">Need help?</div>
-                            <div class="text-muted small">Visit the About page for support.</div>
-                            <a class="text-decoration-none" href="/about">About TopsOJ</a>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="fw-semibold">Keep practicing</div>
-                            <div class="text-muted small">Jump back into your training.</div>
-                            <a class="text-decoration-none" href="/zen">Math Gym</a>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="fw-semibold">See updates</div>
-                            <div class="text-muted small">Explore what’s new on TopsOJ.</div>
-                            <a class="text-decoration-none" href="/changelog">Changelog</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<style>
+    .err-wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 16px 64px;
+        text-align: center;
+    }
+
+    .err-code {
+        font-weight: 800;
+        line-height: 1;
+        font-size: clamp(4.5rem, 18vw, 8rem);
+        letter-spacing: -0.04em;
+        background: linear-gradient(135deg, #741f22, #5b1b21);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: #741f22;
+        margin: 0;
+    }
+
+    .err-icon {
+        width: 88px;
+        height: 88px;
+        margin: 0 auto 8px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #741f22, #5b1b21);
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+    }
+
+    .err-title {
+        font-weight: 700;
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        margin: 4px 0 12px;
+    }
+
+    .err-msg {
+        font-size: 1.125rem;
+        color: #5a5a5a;
+        margin: 0 auto 28px;
+        max-width: 52ch;
+        line-height: 1.6;
+    }
+
+    .err-path {
+        font-weight: 600;
+        color: #741f22;
+        word-break: break-all;
+    }
+
+    .err-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .err-actions .btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-weight: 600;
+    }
+
+    .err-btn-primary {
+        background: #741f22;
+        border-color: #741f22;
+        color: #fff;
+    }
+
+    .err-btn-primary:hover,
+    .err-btn-primary:focus {
+        background: #5b1b21;
+        border-color: #5b1b21;
+        color: #fff;
+    }
+
+    .err-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .err-link-card {
+        border: 1px solid rgba(116, 31, 34, .15);
+        border-radius: 12px;
+        padding: 18px 14px;
+        background: #fff9f7;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .err-link-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+    }
+
+    .err-link-card .lbl {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    .err-link-card .sub {
+        font-size: .875rem;
+        color: #6b6b6b;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .err-link-card a {
+        font-weight: 600;
+        text-decoration: none;
+        color: #741f22;
+    }
+
+    .dark .err-msg { color: var(--dark-muted); }
+    .dark .err-code { color: var(--dark-text); }
+    .dark .err-path { color: var(--dark-link); }
+    .dark .err-link-card {
+        background: var(--dark-surface);
+        border-color: var(--dark-border);
+    }
+    .dark .err-link-card .sub { color: var(--dark-muted); }
+    .dark .err-link-card a { color: var(--dark-link); }
+
+    @media (max-width: 600px) {
+        .err-links { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="err-wrap">
+    <div class="err-icon"><i class="fa fa-map-signs fa-2x" aria-hidden="true"></i></div>
+    <p class="err-code">404</p>
+    <h1 class="err-title">Page Not Found</h1>
+    <p class="err-msg">
+        We couldn't locate <span class="err-path">{{ request.path }}</span>.
+        It may have moved, or the link may be outdated.
+    </p>
+    <div class="err-actions">
+        <a class="btn err-btn-primary" href="/">Back to Home</a>
+        <a class="btn btn-outline-secondary" href="/problems">Browse Problems</a>
+        <a class="btn btn-outline-secondary" href="/contests">View Contests</a>
+    </div>
+
+    <div class="err-links">
+        <div class="err-link-card">
+            <span class="lbl">Need help?</span>
+            <span class="sub">Visit the About page for support.</span>
+            <a href="/about">About TopsOJ</a>
+        </div>
+        <div class="err-link-card">
+            <span class="lbl">Keep practicing</span>
+            <span class="sub">Jump back into your training.</span>
+            <a href="/zen">Math Gym</a>
+        </div>
+        <div class="err-link-card">
+            <span class="lbl">See updates</span>
+            <span class="sub">Explore what's new on TopsOJ.</span>
+            <a href="/changelog">Changelog</a>
         </div>
     </div>
 </div>
