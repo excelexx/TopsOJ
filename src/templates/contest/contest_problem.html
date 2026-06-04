@@ -19,7 +19,7 @@
     </button>
 </div>
 {% endif %}
-{% if verdict_alert %}
+{% if not show_verdict and not ended and check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     Note that users who are not admins or content managers will not see the verdict. You are seeing this message because you are an admin or content manager.
     <button type="button"

@@ -147,6 +147,7 @@
             {% endif %}
             {% set maintenance = namespace(flag=false) %}
             {% set testing = namespace(flag=false) %}
+            {% set team = namespace(flag=false) %}
             {% with msg = get_flashed_messages(with_categories=True) %}
                 {% if msg %}
                     {% for category, message in msg %}
@@ -184,8 +185,8 @@
                                 </div>
                             {% endif %}
                         {% elif category == "team" %}
-                            {% if not testing.flag %}
-                                {% set testing.flag = true %}
+                            {% if not team.flag %}
+                                {% set team.flag = true %}
                                 <div class="alert alert-info alert-dismissible fade show"
                                     role="alert">
                                     <span>{{ message }}</span>
