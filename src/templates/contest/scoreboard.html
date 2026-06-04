@@ -50,6 +50,12 @@
     </div>
 {% endif %}
 
+{% if current_user_id %}
+<button type="button" id="jump-to-me" class="btn btn-outline-primary btn-sm mb-2" hidden>
+    Jump to my rank
+</button>
+{% endif %}
+
 <div style="overflow-x: auto;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark">
@@ -65,7 +71,7 @@
         </thead>
         <tbody>
             {% for i in range(data | length) %}
-            <tr>
+            <tr {% if data[i]["user_id"] == current_user_id %}id="my-rank-row" class="table-active fw-bold"{% endif %}>
                 <td>{{ i + 1 }}</td>
                 <td class="username" data-rating="{{ data[i]["rating"] }}" data-admin="{{data[i]['admin']}}" {% if window_time and started and check_perm(["ADMIN", "SUPERADMIN"]) %}title="Started window at {{ data[i]['start_time'] }}, {% if started and data[i]["window_ended"] and check_perm(["ADMIN", "SUPERADMIN"]) %} (window ended){% endif %}" data-toggle="tooltip"{% endif %}>
                     <a href="/users/{{ data[i]["username"] }}/profile">{{ data[i]["username"] }}</a>
@@ -232,4 +238,18 @@
         }
     </script>
 {% endif %}
+<script>
+    (function () {
+        var row = document.getElementById("my-rank-row");
+        var btn = document.getElementById("jump-to-me");
+        if (row && btn) {
+            btn.hidden = false;
+            btn.addEventListener("click", function () {
+                row.scrollIntoView({ behavior: "smooth", block: "center" });
+                row.classList.add("flash-highlight");
+                setTimeout(function () { row.classList.remove("flash-highlight"); }, 1500);
+            });
+        }
+    })();
+</script>
 {% endblock %}

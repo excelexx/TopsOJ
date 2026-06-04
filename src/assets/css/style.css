@@ -2289,3 +2289,25 @@ input {
 .dark .homepage-main .homepage-card-link h5 {
     color: var(--dark-text) !important;
 }
+
+/* --- Global polish: keyboard focus ring + reusable highlight pulse --------- */
+/* Visible focus only for keyboard users (no change to mouse interaction).    */
+:focus-visible {
+    outline: 2px solid #741f22;
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+.dark :focus-visible {
+    outline-color: rgba(123, 215, 255, 0.85);
+}
+
+/* Briefly pulses an element (e.g. the contest scoreboard "jump to my rank"). */
+@keyframes flash-highlight-pulse {
+    0% { background-color: rgba(116, 31, 34, 0.35); }
+    100% { background-color: transparent; }
+}
+
+.flash-highlight {
+    animation: flash-highlight-pulse 1.5s ease-out;
+}

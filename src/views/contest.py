@@ -1392,6 +1392,7 @@ def contest_scoreboard(contest_id):
     in_contest = len(user_data) == 1
     return render_template("contest/scoreboard.html", contest_id=contest_id,
                            title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended,
+                           current_user_id=session.get("user_id"),
                            time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"], scoreboard=True, in_contest=in_contest)
 
 @api.route("/<contest_id>/toggle_admin/<user_id>")
