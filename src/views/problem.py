@@ -386,6 +386,24 @@ def get_problem_stats(problem_id):
     })
 
 
+@api.route('notes/mine', methods=['GET'])
+@login_required
+def my_problem_notes():
+    """The caller's personal study index: every problem they've noted."""
+    ensure_problem_notes_table(db)
+    rows = db.execute(
+        ("SELECT n.problem_id, p.name AS problem_name, n.content, n.updated_at "
+         "FROM problem_notes n LEFT JOIN problems p ON n.problem_id = p.id "
+         "WHERE n.user_id=? ORDER BY n.updated_at DESC"), session['user_id'])
+    notes = [{
+        "problem_id": r["problem_id"],
+        "problem_name": r["problem_name"],
+        "snippet": (r["content"] or "")[:200],
+        "updated_at": r["updated_at"],
+    } for r in rows]
+    return json_success({"notes": notes})
+
+
 @api.route('<problem_id>/editorial')
 @login_required
 def problem_editorial(problem_id):

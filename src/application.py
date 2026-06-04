@@ -38,7 +38,8 @@ from services.cache import query_cache
 from services.leaderboard import competition_rank
 from services.mock import plan_mock_save, ordered_answers
 from services.search import problem_ids_for_keywords
-from services.problem_feedback import ensure_problem_upvotes_table
+from services.problem_feedback import (
+    ensure_problem_upvotes_table, ensure_difficulty_votes_table)
 import problem_recommend
 import threading
 from curriculum import (
@@ -2100,6 +2101,12 @@ def problems():
             ensure_problem_upvotes_table(db)
             query += (" ORDER BY (SELECT COUNT(*) FROM problem_upvotes "
                       "WHERE problem_id=p.id)")
+        elif order_type == "difficulty":
+            # Community difficulty; order=-difficulty for hardest first
+            # (unrated problems sort last under DESC).
+            ensure_difficulty_votes_table(db)
+            query += (" ORDER BY (SELECT AVG(difficulty) FROM "
+                      "problem_difficulty_votes WHERE problem_id=p.id)")
         query += " DESC" if reverse else " ASC"
     else:
         reverse=False
