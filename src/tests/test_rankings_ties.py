@@ -36,3 +36,18 @@ def test_rankings_page_renders_with_ties(client, database):
     assert resp.status_code == 200
     body = resp.data.decode()
     assert "alpha" in body and "charlie" in body
+
+
+def test_overall_rank_banner_shows_for_logged_in_user(client, database):
+    _seed(database)
+    # charlie is tied at rank 3 with 40 points.
+    client.post('/login', data={'username': 'charlie', 'password': 'CTFOJadmin'})
+    body = client.get("/rankings").data.decode()
+    assert "Your overall standing:" in body
+    assert "#3" in body
+
+
+def test_overall_rank_banner_hidden_when_anonymous(client, database):
+    _seed(database)
+    body = client.get("/rankings").data.decode()
+    assert "Your overall standing:" not in body

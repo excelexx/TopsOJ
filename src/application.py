@@ -2632,12 +2632,31 @@ def rankings():
                         WHERE id = :user_id""", user_id=session.get('user_id'))
     else:
         user_points_last_week=[]
-        
-    return render_template("rankings.html", 
+
+    # The viewer's all-time points standing, computed over the whole board so
+    # it's correct even when they're not on the current page. Tie-aware RANK().
+    user_overall_rank = None
+    if session.get('user_id'):
+        overall = db.execute(
+            """WITH Ranked AS (
+                   SELECT id, total_points,
+                          RANK() OVER (ORDER BY total_points DESC) AS rank
+                   FROM users WHERE verified=1 AND banned=0)
+               SELECT rank, total_points FROM Ranked WHERE id=:uid""",
+            uid=session.get('user_id'))
+        if overall:
+            user_overall_rank = {
+                "rank": overall[0]["rank"],
+                "total_points": overall[0]["total_points"],
+                "total_users": length,
+            }
+
+    return render_template("rankings.html",
                            active_tab="rankings",
                            leaderboard_points=leaderboard_points,
                            yes_login=session.get('username'),
                            user_points_last_week=user_points_last_week,
+                           user_overall_rank=user_overall_rank,
                            leaderboard_rating=leaderboard_rating,
                            leaderboard_streak=leaderboard_streak,
                            is_ongoing_contest=is_ongoing_contest, 
