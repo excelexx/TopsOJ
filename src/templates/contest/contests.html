@@ -4,8 +4,148 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-<span>Join our <a href="https://discord.gg/zUdmCWPT3f">discord server</a> if you want to host a free public contest!</span>
-<div class="card card-body mt-3 mb-4">
+<style>
+    .contests-intro {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: .9375rem;
+        color: rgba(33, 37, 41, .72);
+    }
+    .contest-filter-card {
+        border: 1px solid rgba(116, 31, 34, .14);
+        border-radius: 16px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .06);
+    }
+    .contest-filter-card .form-label {
+        font-size: .8125rem;
+        font-weight: 600;
+        letter-spacing: .01em;
+        color: rgba(33, 37, 41, .82);
+    }
+    .contest-filter-card .form-control,
+    .contest-filter-card .form-select {
+        border-radius: 10px;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .contest-filter-card .form-control:focus,
+    .contest-filter-card .form-select:focus {
+        border-color: #741f22;
+        box-shadow: 0 0 0 .2rem rgba(116, 31, 34, .15);
+    }
+    .contest-filter-card .btn,
+    .contest-pagination .btn {
+        border-radius: 999px;
+        min-height: 44px;
+        padding-inline: 20px;
+        font-weight: 600;
+        transition: transform .12s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease;
+    }
+    .contest-filter-card .btn-primary {
+        background-color: #741f22;
+        border-color: #741f22;
+    }
+    .contest-filter-card .btn-primary:hover,
+    .contest-filter-card .btn-primary:focus-visible {
+        background-color: #5b1b21;
+        border-color: #5b1b21;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(116, 31, 34, .25);
+    }
+    .contest-filter-card .btn-outline-secondary:hover,
+    .contest-filter-card .btn-outline-secondary:focus-visible {
+        transform: translateY(-1px);
+    }
+    .contests-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+        font-weight: 700;
+    }
+    .contests-section-heading::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(116, 31, 34, .25), transparent);
+    }
+    .contests-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        padding: 32px 20px;
+        border: 1px dashed rgba(116, 31, 34, .25);
+        border-radius: 16px;
+        background: rgba(116, 31, 34, .03);
+        color: rgba(33, 37, 41, .7);
+        margin: 16px 0 8px;
+    }
+    .contests-empty .contests-empty__icon {
+        font-size: 1.75rem;
+        line-height: 1;
+        opacity: .7;
+    }
+    .contests-empty .contests-empty__title {
+        font-weight: 700;
+        font-size: 1.0625rem;
+        color: rgba(33, 37, 41, .85);
+        margin: 0;
+    }
+    .contests-empty p {
+        margin: 0;
+        font-size: .9375rem;
+    }
+    .post-card {
+        border-radius: 16px;
+        transition: box-shadow .18s ease, transform .18s ease;
+    }
+    .post-card:hover {
+        box-shadow: 0 10px 22px rgba(0, 0, 0, .10);
+    }
+    .post-card .badge {
+        font-weight: 600;
+    }
+    .post-card h3 a {
+        font-weight: 700;
+    }
+    .post-card .dt {
+        text-decoration: none;
+        border-bottom: 1px dotted currentColor;
+    }
+    .post-card .dt:hover {
+        text-decoration: none;
+        border-bottom-style: solid;
+    }
+    .contest-pagination .text-muted {
+        font-size: .875rem;
+    }
+    /* Dark mode */
+    .dark .contests-intro,
+    .dark .contests-empty p,
+    .dark .contest-pagination .text-muted {
+        color: var(--dark-muted);
+    }
+    .dark .contest-filter-card {
+        border-color: var(--dark-border);
+    }
+    .dark .contest-filter-card .form-label {
+        color: var(--dark-text);
+    }
+    .dark .contests-section-heading::after {
+        background: linear-gradient(90deg, var(--dark-border), transparent);
+    }
+    .dark .contests-empty {
+        border-color: var(--dark-border);
+        background: var(--dark-surface-2);
+    }
+    .dark .contests-empty .contests-empty__title {
+        color: var(--dark-text);
+    }
+</style>
+<span class="contests-intro">Join our <a href="https://discord.gg/zUdmCWPT3f">discord server</a> if you want to host a free public contest!</span>
+<div class="card card-body contest-filter-card mt-3 mb-4">
     <form method="get" class="row g-3" id="contest-filter-form">
         <div class="col-12 col-md-6 col-lg-4">
             <label for="search" class="form-label mb-1">Search by title</label>
@@ -53,9 +193,13 @@
         </div>
     </form>
 </div>
-<h1 id="ongoing-contests">Ongoing Contests</h1>
+<h1 id="ongoing-contests" class="contests-section-heading">Ongoing Contests</h1>
 {% if current | length == 0 %}
-    <p><em>There are no ongoing contests.</em></p>
+    <div class="contests-empty">
+        <span class="contests-empty__icon" aria-hidden="true">&#9203;</span>
+        <p class="contests-empty__title">No ongoing contests right now</p>
+        <p>Check the future contests below or adjust your filters.</p>
+    </div>
 {% else %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     Note that you cannot change your submission after answering a problem.
@@ -125,7 +269,7 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
     </div>
 {% endfor %}
 {% if current_total_pages > 1 %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3 contest-pagination">
     <span class="text-muted">Page {{ current_page }} of {{ current_total_pages }}{% if current_total_items %} • Showing {{ (current_page - 1) * per_page + 1 }}-{{ (current_page - 1) * per_page + current|length }} of {{ current_total_items }} ongoing contests{% endif %}</span>
     <div class="btn-group" role="group" aria-label="Ongoing contests pagination">
         <a class="btn btn-outline-secondary{% if not current_links.previous %} disabled{% endif %}"
@@ -136,9 +280,13 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
 </div>
 {% endif %}
 <hr>
-<h1 id="future-contests">Future Contests</h1>
+<h1 id="future-contests" class="contests-section-heading">Future Contests</h1>
 {% if future | length == 0 %}
-	<p><em>There are no future contests.</p></em>
+    <div class="contests-empty">
+        <span class="contests-empty__icon" aria-hidden="true">&#128197;</span>
+        <p class="contests-empty__title">No future contests scheduled</p>
+        <p>New contests will appear here once they are announced.</p>
+    </div>
 {% endif %}
 {% for contest in future %}
     <div class="card post-card" style="max-height: 600px;{% if contest['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
@@ -187,7 +335,7 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
     </div>
 {% endfor %}
 {% if future_total_pages > 1 %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3 contest-pagination">
     <span class="text-muted">Page {{ future_page }} of {{ future_total_pages }}{% if future_total_items %} • Showing {{ (future_page - 1) * per_page + 1 }}-{{ (future_page - 1) * per_page + future|length }} of {{ future_total_items }} future contests{% endif %}</span>
     <div class="btn-group" role="group" aria-label="Future contests pagination">
         <a class="btn btn-outline-secondary{% if not future_links.previous %} disabled{% endif %}"
@@ -198,9 +346,13 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
 </div>
 {% endif %}
 <hr>
-<h1 id="past-contests">Past Contests</h1>
+<h1 id="past-contests" class="contests-section-heading">Past Contests</h1>
 {% if past | length == 0 %}
-	<p><em>There are no past contests.</p></em>
+    <div class="contests-empty">
+        <span class="contests-empty__icon" aria-hidden="true">&#128218;</span>
+        <p class="contests-empty__title">No past contests yet</p>
+        <p>Finished contests will be archived here.</p>
+    </div>
 {% endif %}
 {% for contest in past %}
     <div class="card post-card" style="max-height: 600px;{% if contest['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
@@ -250,7 +402,7 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
     </div>
 {% endfor %}
 {% if past_total_pages > 1 %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3 contest-pagination">
     <span class="text-muted">Page {{ past_page }} of {{ past_total_pages }}{% if past_total_items %} • Showing {{ (past_page - 1) * per_page + 1 }}-{{ (past_page - 1) * per_page + past|length }} of {{ past_total_items }} past contests{% endif %}</span>
     <div class="btn-group" role="group" aria-label="Past contests pagination">
         <a class="btn btn-outline-secondary{% if not past_links.previous %} disabled{% endif %}"

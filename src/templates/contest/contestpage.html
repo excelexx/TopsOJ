@@ -4,8 +4,57 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-<h1>Contest Page For "{{ contest_info['name'] }}"</h1>
-<div class="btn-group d-flex">
+<style>
+    .contestpage-title {
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+    .contestpage-actions {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .contestpage-actions .btn {
+        border-radius: 12px;
+        min-height: 48px;
+        font-weight: 600;
+        transition: transform .12s ease, box-shadow .15s ease;
+    }
+    .contestpage-actions .btn:not([disabled]):hover,
+    .contestpage-actions .btn:not([disabled]):focus-visible {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
+    }
+    .contestpage-actions .btn.btn-primary {
+        background-color: #741f22;
+        border-color: #741f22;
+    }
+    .contestpage-actions .btn.btn-primary:hover,
+    .contestpage-actions .btn.btn-primary:focus-visible {
+        background-color: #5b1b21;
+        border-color: #5b1b21;
+    }
+    .contestpage-meta .badge {
+        font-weight: 600;
+        font-size: .85em;
+    }
+    .contestpage-card.post-card {
+        border-radius: 16px;
+    }
+    .contestpage-card .dt {
+        text-decoration: none;
+        border-bottom: 1px dotted currentColor;
+    }
+    .contestpage-card .dt:hover {
+        border-bottom-style: solid;
+    }
+    .dark .contestpage-actions .btn.btn-secondary {
+        background-color: var(--dark-surface-2);
+        border-color: var(--dark-border);
+        color: var(--dark-text);
+    }
+</style>
+<h1 class="contestpage-title">Contest Page For "{{ contest_info['name'] }}"</h1>
+<div class="btn-group d-flex contestpage-actions">
     {% if logged_in %}
         <a href="/contest/{{ contest_info['id'] }}?fcp=True" id="join" class="btn btn-lg btn-primary flex-fill">Join Contest</a>
     {% else %}
@@ -17,7 +66,7 @@
         <a id="join" class="btn btn-lg btn-danger flex-fill" disabled>Scoreboard Hidden</a>
     {% endif %}
 </div>
-<div class="fs-3 mt-2">
+<div class="fs-3 mt-2 contestpage-meta">
     Contest Style: <span class="badge bg-primary">{{ contest_info['style']|upper }}</span><br>
     Contest Group ID: <span class="badge bg-primary">{{ contest_info['group_id'] }}</span><hr>
     {% if contest_info['group_id'] != None %}    
@@ -29,7 +78,7 @@
     </ul> <hr>-->
     {% endif %}
 </div>
-<div class="card post-card" style="max-height: 600px;{% if contest_info['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
+<div class="card post-card contestpage-card" style="max-height: 600px;{% if contest_info['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
     <div class="see-more-wrapper">
         <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
     </div>
