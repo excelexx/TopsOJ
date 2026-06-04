@@ -4,6 +4,139 @@
 {% block active %}Home{% endblock %}
 
 {% block main %}
+<style>
+    /* Unit 7 — dashboard elevation (extends style.css definitions) */
+    @media (prefers-reduced-motion: reduce) {
+        .stat-tile, .post-card, #announcement-filter .filter-pill,
+        .hero-stats .hero-header .btn-outline-primary {
+            transition: none !important;
+        }
+    }
+
+    /* Stat grid: guarantee no horizontal scroll at 375px */
+    .hero-stats .stat-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    @media (max-width: 400px) {
+        .hero-stats .stat-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+    }
+    .hero-stats .stat-tile {
+        min-width: 0;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .hero-stats .stat-tile:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(116, 31, 34, 0.12);
+    }
+    .hero-stats .stat-value { overflow-wrap: anywhere; }
+    .dark .hero-stats .stat-tile:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+
+    .hero-stats .hero-header .btn-outline-primary {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        transition: transform 0.18s ease, box-shadow 0.18s ease,
+                    background-color 0.18s ease, color 0.18s ease;
+    }
+    .hero-stats .hero-header .btn-outline-primary:hover { transform: translateY(-1px); }
+    .hero-stats .hero-header .btn-outline-primary:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.3);
+    }
+
+    /* Announcement filter pills */
+    #announcement-filter .filter-pill {
+        border-radius: 999px;
+        min-height: 38px;
+        padding: 0.35rem 0.95rem;
+        font-weight: 600;
+        transition: transform 0.15s ease, background-color 0.15s ease,
+                    color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #announcement-filter .filter-pill:hover { transform: translateY(-1px); }
+    #announcement-filter .filter-pill:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.3);
+    }
+    #announcement-filter .filter-pill.active { box-shadow: 0 4px 12px rgba(116, 31, 34, 0.22); }
+    .dark #announcement-filter .filter-pill.active { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+
+    /* Announcement post cards */
+    .post-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .post-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    }
+    .dark .post-card:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+    .post-card .see-more { text-decoration: none; font-weight: 600; }
+    .post-card .see-more:hover { text-decoration: underline; }
+
+    /* Friendly empty states */
+    .announcements-empty {
+        border: 1px dashed rgba(116, 31, 34, 0.3);
+        border-radius: 16px;
+        padding: 40px 24px;
+        text-align: center;
+        color: #6b5b5d;
+        background: #fff9f7;
+        margin: 20px 0;
+    }
+    .announcements-empty .announcements-empty__icon {
+        font-size: 2rem;
+        margin-bottom: 8px;
+        color: #741f22;
+    }
+    .upcoming-contests-empty {
+        border: 1px dashed rgba(116, 31, 34, 0.25);
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+        color: #6c757d;
+        background: #fff9f7;
+        margin-bottom: 8px;
+    }
+    .dark .announcements-empty, .dark .upcoming-contests-empty {
+        background: var(--dark-surface-2);
+        border-color: var(--dark-border);
+        color: var(--dark-muted);
+    }
+    .dark .announcements-empty .announcements-empty__icon { color: var(--dark-muted); }
+
+    /* Leaderboard tabs nav: states + touch targets */
+    .leaderboard-tabs__nav .nav-link {
+        min-height: 40px;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .leaderboard-tabs__nav .nav-link:hover {
+        color: #5b1923;
+        background-color: rgba(91, 25, 35, 0.05);
+        border-radius: 999px;
+    }
+    .leaderboard-tabs__nav .nav-link:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.3);
+        border-radius: 999px;
+    }
+    .leaderboard-tabs__link:hover { text-decoration: underline; }
+
+    /* Upcoming contests list links */
+    .upcoming-contests-list a {
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.15s ease;
+    }
+    .upcoming-contests-list a:hover { color: #741f22; text-decoration: underline; }
+    .upcoming-contests-card .view-all-link {
+        min-height: 40px;
+        align-items: center;
+        text-decoration: none;
+    }
+    .upcoming-contests-card .view-all-link:hover { text-decoration: underline; }
+    .dark .upcoming-contests-list a:hover { color: var(--dark-link, #7bd7ff); }
+</style>
 <section class="card hero-stats">
     <div class="hero-header">
         <div>
@@ -91,7 +224,7 @@
         </div>
         {% for announcement in data %}
             <div class="card post-card"
-                 style="border-radius: 15px;"
+                 style="border-radius: 16px;"
                  data-tags="{{ announcement['tags'] | join(',') | lower }}">
                 <div class="see-more-wrapper">
                     <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
@@ -117,6 +250,12 @@
                             class="icon svg-brand growable">
                     </a>
                 {% endif %}
+            </div>
+        {% else %}
+            <div class="announcements-empty">
+                <div class="announcements-empty__icon"><i class="fa fa-bullhorn" aria-hidden="true"></i></div>
+                <h4 class="mb-1">No announcements yet</h4>
+                <p class="mb-0">Check back soon &mdash; new updates and contest news land here.</p>
             </div>
         {% endfor %}
     </div>
@@ -200,7 +339,9 @@
         <div class="card upcoming-contests-card leaderboard-tabs__contests">
             <h3>Upcoming Contests</h3>
             {% if contests_happening_soon | length == 0 %}
-                <p class="text-muted mb-2"><em>No contests in the next 3 days.</em></p>
+                <div class="upcoming-contests-empty mb-2">
+                    <em>No contests in the next 3 days.</em>
+                </div>
             {% else %}
                 <ul class="upcoming-contests-list">
                     {% for contest in contests_happening_soon[:3] %}
