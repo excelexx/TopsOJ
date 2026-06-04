@@ -138,6 +138,20 @@
         return state.settings;
     }
 
+    const MAX_RECENT = 200;
+
+    // Record a served problem id so the server's anti-repeat selector won't
+    // hand it back again soon. Kept to the newest MAX_RECENT ids.
+    function recordRecent(problemId) {
+        if (!problemId) return;
+        const state = loadState();
+        const recent = state.recent_ids.filter(function(id) { return id !== problemId; });
+        recent.push(problemId);
+        while (recent.length > MAX_RECENT) recent.shift();
+        state.recent_ids = recent;
+        saveState(state);
+    }
+
     function isZenEndpoint(url) {
         if (!url) return false;
         try {
@@ -208,6 +222,7 @@
         updateState,
         getSettings,
         updateSettings,
+        recordRecent,
         clearSession,
         getSessionPayload
     };
