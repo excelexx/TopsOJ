@@ -1370,6 +1370,25 @@ def create_contest():
     flash('Contest successfully created', 'success')
     return redirect("/contest/" + contest_id)
 
+def _ongoing_contest_exists():
+    """Whether the viewer can see an in-progress contest (drives gym banners).
+
+    Site admins see any ongoing contest; everyone else sees public ones plus
+    those private to an org they belong to. Safe for anonymous callers.
+    """
+    if check_perm(["ADMIN", "SUPERADMIN"]):
+        return len(db.execute(
+            "SELECT id FROM contests WHERE end > datetime('now') "
+            "AND start <= datetime('now')")) > 0
+    org_ids = [row["org_id"] for row in db.execute(
+        "SELECT org_id FROM organization_members WHERE user_id=:uid",
+        uid=session.get("user_id", 0))]
+    return len(db.execute(
+        ("SELECT id FROM contests WHERE end > datetime('now') "
+         "AND start <= datetime('now') AND (private = 0 OR private_org IN (:orgs))"),
+        orgs=org_ids)) > 0
+
+
 @app.route("/mathgym")
 def math_gym():
     team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
@@ -1425,7 +1444,7 @@ def potd_rankings():
         }
         for row in ranking_rows
     ]
-    return render_template("gym/potd_rankings.html", rank_data=result_list)
+    return render_template("gym/potd_rankings.html", rank_data=result_list, is_ongoing_contest=_ongoing_contest_exists())
 
 def add_problem_into_pdatabase(pid):
     try:
@@ -1483,7 +1502,7 @@ def mental_math_rankings():
         WHERE gl.game_type = 'mentalmath'
         ORDER BY gl.score ASC
     """)
-    return render_template("gym/mentalmath_rankings.html", rank_data=rank_data)
+    return render_template("gym/mentalmath_rankings.html", rank_data=rank_data, is_ongoing_contest=_ongoing_contest_exists())
 
 @app.route("/add",methods=['POST'])#add problem todo
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
@@ -1639,13 +1658,14 @@ def triangulate():
 @app.route("/mathgym/triangulate/leaderboard")
 def triangulate_leaderboard():
     rank_data = db.execute("""
-        SELECT gl.user_id, gl.score, u.username, u.rating
+        SELECT gl.user_id, gl.score, u.username, u.rating, u.admin
         FROM game_leaderboard AS gl
         JOIN users AS u ON gl.user_id = u.id
         WHERE gl.game_type = 'triangulate'
         ORDER BY gl.score ASC
     """)
-    return render_template("gym/triangulate_rankings.html", rank_data=rank_data)
+    return render_template("gym/triangulate_rankings.html", rank_data=rank_data,
+                           is_ongoing_contest=_ongoing_contest_exists())
 
 @app.route("/mathgym/beperfect")
 def be_perfect():
