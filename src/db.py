@@ -1,4 +1,5 @@
 from cs50 import SQL
+from sqlalchemy import event
 import sys
 import os
 
@@ -13,3 +14,102 @@ except Exception as e:  # when testing
         open("problemdatabase.db","w").close()
     problem_db = SQL("sqlite:///problemdatabase.db")
     db = SQL("sqlite:///database_test.db")
+
+
+def _tune_sqlite(sql):
+    """Apply scaling-friendly PRAGMAs to every connection of a cs50 SQL handle.
+
+    SQLite defaults to a rollback journal, where a writer takes an exclusive
+    lock that blocks all readers; under concurrent web traffic this serializes
+    requests and surfaces "database is locked" errors. These PRAGMAs fix that
+    and tune read performance:
+
+      * journal_mode=WAL    - readers run concurrently with a single writer.
+      * busy_timeout=5000   - wait up to 5s for a lock instead of failing fast.
+      * synchronous=NORMAL  - the safe, faster fsync level for WAL.
+      * cache_size=-64000   - 64 MB page cache per connection (default ~2 MB),
+                              keeping hot pages (users, submissions) in memory.
+      * temp_store=MEMORY   - do ORDER BY / GROUP BY temp work in RAM.
+      * mmap_size=256 MB    - memory-map reads to cut syscall overhead.
+
+    They're set via a SQLAlchemy "connect" listener so each pooled connection
+    (per process/worker) gets them; dispose() recycles any connection opened
+    before the listener was attached. WAL persists in the database file, so it
+    also benefits other workers immediately.
+    """
+    engine = sql._engine
+
+    @event.listens_for(engine, "connect")
+    def _set_sqlite_pragmas(dbapi_connection, connection_record):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.execute("PRAGMA synchronous=NORMAL")
+        cursor.execute("PRAGMA busy_timeout=5000")
+        cursor.execute("PRAGMA cache_size=-64000")
+        cursor.execute("PRAGMA temp_store=MEMORY")
+        cursor.execute("PRAGMA mmap_size=268435456")
+        cursor.close()
+
+    engine.dispose()
+
+
+for _sql in (db, problem_db):
+    try:
+        _tune_sqlite(_sql)
+    except Exception as e:  # never let connection tuning break startup
+        sys.stderr.write(f"Failed to tune SQLite pragmas: {e}\n")
+
+
+def ensure_performance_indexes(sql):
+    """Best-effort indexes for hot read paths.
+
+    Covers queries that otherwise scan + sort a whole table on every request:
+    the total-points/rating leaderboards (/api/rankings, homepage top-3) order
+    the users table, and the contest scoreboards filter contest_users by
+    contest and order by points/lastAC. Each statement is guarded so a
+    fresh/test database whose schema isn't created until later doesn't break
+    startup -- these are pure performance helpers, never correctness-critical.
+    """
+    statements = (
+        "CREATE INDEX IF NOT EXISTS idx_users_total_points "
+        "ON users(total_points DESC, id ASC)",
+        "CREATE INDEX IF NOT EXISTS idx_users_rating "
+        "ON users(rating DESC, id ASC)",
+        # Contest scoreboards: WHERE contest_id=? ORDER BY points DESC, lastAC ASC
+        "CREATE INDEX IF NOT EXISTS idx_contest_users_scoreboard "
+        "ON contest_users(contest_id, points DESC, lastAC ASC)",
+        # Weekly/annual aggregates: WHERE correct=1 AND date >= ... selecting
+        # DISTINCT problem_id, user_id. Covering, so no table lookups.
+        "CREATE INDEX IF NOT EXISTS idx_submissions_correct_date "
+        "ON submissions(correct, date, user_id, problem_id)",
+        # /problems listing: LEFT JOIN problem_solved for the per-problem solve
+        # count and the nosolves filter, plus the per-user solved-set lookup.
+        "CREATE INDEX IF NOT EXISTS idx_problem_solved_problem "
+        "ON problem_solved(problem_id)",
+        "CREATE INDEX IF NOT EXISTS idx_problem_solved_user "
+        "ON problem_solved(user_id)",
+        # /problems?bookmarked=true joins bookmarks by user; profile pages read
+        # a user's bookmarks.
+        "CREATE INDEX IF NOT EXISTS idx_bookmarks_uid "
+        "ON bookmarks(uid)",
+        # Login / register / password reset look users up by email or username
+        # on every attempt; without these they full-scan the users table.
+        "CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)",
+        "CREATE INDEX IF NOT EXISTS idx_users_username ON users(username)",
+        # Admin "submissions for contest X" filter and the scoreboard-freeze
+        # recompute filter submissions by contest_id (+ correct/date); no
+        # existing index leads with contest_id.
+        "CREATE INDEX IF NOT EXISTS idx_submissions_contest "
+        "ON submissions(contest_id, correct, date)",
+    )
+    for statement in statements:
+        try:
+            sql.execute(statement)
+        except Exception:
+            pass
+
+
+try:
+    ensure_performance_indexes(db)
+except Exception as e:  # never let index creation break startup
+    sys.stderr.write(f"Failed to ensure performance indexes: {e}\n")

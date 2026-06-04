@@ -1,14 +1,14 @@
 import json
 
-from helpers import USER_PERM
+from helpers import USER_PERM, sha256sum
 
 
 def test_admin(client, database):
     '''Test that non-admins are barred from admin pages, and admins can access them.'''
     # Admins should be able to view the page
     database.execute(
-        ("INSERT INTO 'users' VALUES(1, 'admin', 'pbkdf2:sha256:150000$XoLKRd3I$"
-         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', "
+        ("INSERT INTO 'users' (id, username, password, email, join_date, banned, verified, twofa, api, total_points, contests_completed, problems_solved) VALUES(1, 'admin', 'pbkdf2:sha256:150000$XoLKRd3I$"
+         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e1', "
          "datetime('now'), 0, 1, 0, '00000000-0000-0000-0000-000000000000', 0, 0, 0)"))
     database.execute("INSERT INTO user_perms VALUES(1, 1, ?)", USER_PERM["ADMIN"])
     client.post('/login', data={'username': 'admin', 'password': 'CTFOJadmin'})
@@ -35,8 +35,8 @@ def test_admin(client, database):
 
     # Normal users should be redirected to home
     database.execute(
-        ("INSERT INTO 'users' VALUES(2, 'normal_user', 'pbkdf2:sha256:150000$XoLKRd3I$"
-         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', "
+        ("INSERT INTO 'users' (id, username, password, email, join_date, banned, verified, twofa, api, total_points, contests_completed, problems_solved) VALUES(2, 'normal_user', 'pbkdf2:sha256:150000$XoLKRd3I$"
+         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e2', "
          "datetime('now'), 0, 1, 0, '00000000-0000-0000-0000-000000000001', 0, 0, 0)"))
     result_user = client.post('/login', data={
         'username': 'normal_user',
@@ -56,6 +56,15 @@ def test_admin(client, database):
     # Test admin-only API
     with open('metadata/homepage.html', 'w') as file:
         file.write('1\nadmin only')
+    with open('metadata/homepage.md', 'w') as file:
+        file.write('1\nadmin only')
+    # API keys are stored hashed in the api_keys table (keyed by user id).
+    database.execute(
+        "INSERT INTO api_keys VALUES(?, datetime('now'), ?, 'Extension')",
+        sha256sum('00000000-0000-0000-0000-000000000000'), 1)
+    database.execute(
+        "INSERT INTO api_keys VALUES(?, datetime('now'), ?, 'Extension')",
+        sha256sum('00000000-0000-0000-0000-000000000001'), 2)
     result = client.get('/api/homepage')
     assert result.status_code == 401
     result = client.get('/api/homepage?key=00000000-0000-0000-0000-000000000001')
@@ -112,33 +121,36 @@ def test_admin(client, database):
     
     result = client.post('/admin/updateperms?user_id=2', follow_redirects=True)
     assert result.status_code == 200
-    assert b"revoked [&#39;ADMIN&#39;]" in result.data
+    assert b"Revoked [&#39;ADMIN&#39;]" in result.data
 
     # Test announcements creation and editing
     result = client.post('/admin/createannouncement', data={
         'name': 'testing',
-        'description': 'testing announcement'
+        'description_md': 'testing announcement',
+        'description_html': 'testing announcement'
     }, follow_redirects=True)
     assert result.status_code == 200
     assert b'successfully created' in result.data
 
     result = client.post('/admin/editannouncement/1', data={
         'name': '',
-        'description': 'new testing announcement'
+        'description_md': 'new testing announcement',
+        'description_html': 'new testing announcement'
     }, follow_redirects=True)
     assert result.status_code == 400
     assert b'empty' in result.data
 
     result = client.post('/admin/editannouncement/1', data={
         'name': 'testing',
-        'description': 'new testing announcement'
+        'description_md': 'new testing announcement',
+        'description_html': 'new testing announcement'
     }, follow_redirects=True)
     assert result.status_code == 200
     assert b'successfully edited' in result.data
 
     result = client.get('/api/announcements?id=1')
     assert json.loads(result.data)['status'] == 'success'
-    assert json.loads(result.data)['data']['1'] == 'new testing announcement'
+    assert json.loads(result.data)['data']['1_md'] == 'new testing announcement'
 
     # For some reason Windows locks the announcement file, preventing it from being
     # deleted in the next test
@@ -154,12 +166,12 @@ def test_admin(client, database):
 
 def test_admin_team_update_keeps_linked_user_when_blank(client, database):
     database.execute(
-        ("INSERT INTO users VALUES(1, 'admin', 'pbkdf2:sha256:150000$XoLKRd3I$"
-         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', "
+        ("INSERT INTO users (id, username, password, email, join_date, banned, verified, twofa, api, total_points, contests_completed, problems_solved) VALUES(1, 'admin', 'pbkdf2:sha256:150000$XoLKRd3I$"
+         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e3', "
          "datetime('now'), 0, 1, 0, '00000000-0000-0000-0000-000000000000', 0, 0, 0)"))
     database.execute("INSERT INTO user_perms VALUES(1, 1, ?)", USER_PERM["ADMIN"])
     database.execute(
-        ("INSERT INTO users VALUES(2, 'linked_user', 'pw', 'e2', datetime('now'), 0, 1, 0, "
+        ("INSERT INTO users (id, username, password, email, join_date, banned, verified, twofa, api, total_points, contests_completed, problems_solved) VALUES(2, 'linked_user', 'pw', 'e2', datetime('now'), 0, 1, 0, "
          "'00000000-0000-0000-0000-000000000001', 0, 0, 0)"))
 
     database.execute(
@@ -205,8 +217,8 @@ def test_admin_team_update_keeps_linked_user_when_blank(client, database):
 
 def test_admin_team_add_member_supports_legacy_required_section_column(client, database):
     database.execute(
-        ("INSERT INTO users VALUES(1, 'admin', 'pbkdf2:sha256:150000$XoLKRd3I$"
-         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e', "
+        ("INSERT INTO users (id, username, password, email, join_date, banned, verified, twofa, api, total_points, contests_completed, problems_solved) VALUES(1, 'admin', 'pbkdf2:sha256:150000$XoLKRd3I$"
+         "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e4', "
          "datetime('now'), 0, 1, 0, '00000000-0000-0000-0000-000000000000', 0, 0, 0)"))
     database.execute("INSERT INTO user_perms VALUES(1, 1, ?)", USER_PERM["ADMIN"])
     database.execute(

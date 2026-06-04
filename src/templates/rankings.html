@@ -226,6 +226,18 @@
 {% endif %}
 <div id="pagination" data-pages="{{ length }}" style="margin-top: 10px;"></div>
 
+{% if user_overall_rank %}
+<div class="alert alert-primary d-flex align-items-center justify-content-between flex-wrap" role="alert" style="margin-top: 10px;">
+    <span>
+        Your overall standing:
+        <b>#{{ user_overall_rank["rank"] }}</b>
+        of {{ user_overall_rank["total_users"] }}
+        &middot; <b>{{ user_overall_rank["total_points"] }}</b> points
+    </span>
+    <a href="/users/{{ client_username }}/profile" class="btn btn-sm btn-outline-primary">View your profile</a>
+</div>
+{% endif %}
+
 <div class="flex-desktop">
     <div style="flex: 2.5; overflow-x: auto;">
         <center style="margin-bottom: -1em;"><span class="lead fs-2">Points Leaderboard</span></center>
@@ -242,7 +254,7 @@
                     {% if not leaderboard_points[i]["banned"] %}
                         <tr class="{% if page + i + 1 <= 3 %}lb-rank-{{ page + i + 1 }}{% endif %}" {% if leaderboard_points[i]["username"] == client_username %}data-toggle="tooltip" title="This is you!"{% endif %}>
                             <td {% if leaderboard_points[i]["username"] == client_username %}class="client-username"{% endif %}>
-                                {{ page + i + 1 }}
+                                {{ leaderboard_points[i]["rank"] }}
                                 {% if leaderboard_points[i]["image"] %}
                                     <img src="{{ leaderboard_points[i]["image"] }}"
                                     class="icon growable"
@@ -277,7 +289,7 @@
                     {% if not leaderboard_rating[i]["banned"] %}
                         <tr class="{% if page + i + 1 <= 3 %}lb-rank-{{ page + i + 1 }}{% endif %}" {% if leaderboard_rating[i]["username"] == client_username %}data-toggle="tooltip" title="This is you!"{% endif %}>
                             <td {% if leaderboard_rating[i]["username"] == client_username %}class="client-username"{% endif %}>
-                                {{ page + i + 1 }}
+                                {{ leaderboard_rating[i]["rank"] }}
                                 {% if leaderboard_rating[i]["image"] %}
                                     <img src="{{ leaderboard_rating[i]["image"] }}"
                                     class="icon growable"

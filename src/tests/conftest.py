@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 import pytest
@@ -17,10 +18,42 @@ Path("metadata/contests").mkdir(parents=True, exist_ok=True)
 Path("metadata/problems").mkdir(parents=True, exist_ok=True)
 Path("metadata/announcements").mkdir(parents=True, exist_ok=True)
 Path("backups").mkdir(parents=True, exist_ok=True)
+# Flask serves /static from here; provide a favicon so asset tests pass even
+# though the real static/ directory is a deploy-time symlink (gitignored).
+Path("static").mkdir(parents=True, exist_ok=True)
+if not Path("static/favicon.png").exists():
+    Path("static/favicon.png").write_bytes(b"\x89PNG\r\n\x1a\n")
 with open("secret_key.txt", "w") as file:
     file.write("testing_secret_key")
 
 from application import app, limiter  # noqa
+
+
+def _reset_runtime_state():
+    """Remove on-disk state that tests create so it can't leak between them."""
+    # Drop cached query results so a value cached by one test (e.g. the homepage
+    # weekly leaderboard) can't bleed into another.
+    from services.cache import query_cache
+    query_cache.invalidate()
+    for flag in ("maintenance_mode",):
+        if os.path.exists(flag):
+            os.remove(flag)
+    # Per-contest/problem metadata directories are created by create routes;
+    # leaving them behind makes os.makedirs() fail in a later test.
+    import shutil
+    for base in ("metadata/contests", "metadata/problems", "dl"):
+        if os.path.isdir(base):
+            for name in os.listdir(base):
+                path = os.path.join(base, name)
+                shutil.rmtree(path, ignore_errors=True) if os.path.isdir(path) \
+                    else os.remove(path)
+
+
+@pytest.fixture(autouse=True)
+def _clean_runtime_flags():
+    _reset_runtime_state()
+    yield
+    _reset_runtime_state()
 
 
 @pytest.fixture
@@ -36,41 +69,78 @@ def client():
 
 @pytest.fixture
 def database():
-    open("database_test.db", "w").close()
+    # Reset by dropping existing tables rather than truncating the file with
+    # open("w"): the application's db connection (created at import) keeps the
+    # file open, and truncating it underneath that connection causes
+    # order-dependent "no such table" errors. Dropping tables commits cleanly
+    # and is visible to every connection.
     db = SQL("sqlite:///database_test.db")
+    existing = db.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")
+    for row in existing:
+        db.execute("DROP TABLE IF EXISTS \"%s\"" % row["name"])
     db.execute(
         ("CREATE TABLE 'users' ('id' integer PRIMARY KEY NOT NULL, "
-         "'username' varchar(20) NOT NULL, 'password' varchar(64) NOT NULL, "
-         "'email' varchar(128), 'join_date' datetime NOT NULL DEFAULT (0), "
+         "'username' varchar(20) NOT NULL UNIQUE, 'password' varchar(64) NOT NULL, "
+         "'email' varchar(128) UNIQUE, 'join_date' datetime NOT NULL DEFAULT (0), "
          "'banned' boolean NOT NULL DEFAULT (0), "
          "'verified' boolean NOT NULL DEFAULT (0), 'twofa' boolean NOT NULL DEFAULT (0), "
-         "'api' varchar(36), 'total_points' integer NOT NULL DEFAULT(0), "
+         "'api' varchar(36) UNIQUE, 'total_points' integer NOT NULL DEFAULT(0), "
          "'contests_completed' integer NOT NULL DEFAULT(0), "
-         "'problems_solved' integer NOT NULL DEFAULT(0), 'team_account' boolean NOT NULL DEFAULT (0))"))
+         "'problems_solved' integer NOT NULL DEFAULT(0), "
+         "'team_account' boolean NOT NULL DEFAULT (0), "
+         "'show_global_tags' boolean NOT NULL DEFAULT(1), "
+         "'timed_mode' boolean NOT NULL DEFAULT(0), "
+         "'streak' boolean NOT NULL DEFAULT(0), "
+         "'rating' integer, 'admin' boolean NOT NULL DEFAULT(0), "
+         "'profile_customize' integer DEFAULT(1048575), "
+         "'zen_onboarding_complete' boolean NOT NULL DEFAULT(0), "
+         "'api_key_create_date' datetime NOT NULL DEFAULT('1970-01-01 00:00:00'), "
+         "'streak_last_date' text, 'streak_restores' integer NOT NULL DEFAULT(2), "
+         "'streak_restore_month' text)"))
     db.execute(
-        ("CREATE TABLE 'submissions' ('sub_id' integer PRIMARY KEY NOT NULL, "
-         "'date' datetime NOT NULL, 'user_id' integer NOT NULL, "
+        ("CREATE TABLE 'submissions' ('id' integer PRIMARY KEY NOT NULL, "
+         "'date' datetime NOT NULL DEFAULT(datetime('now')), 'user_id' integer NOT NULL, "
          "'problem_id' varchar(32) NOT NULL, 'contest_id' varchar(32), "
-         "'correct' boolean NOT NULL, 'submitted' text NOT NULL DEFAULT(''))"))
+         "'correct' boolean NOT NULL, 'submitted' text NOT NULL DEFAULT(''), "
+         "'point_gained' integer NOT NULL DEFAULT(0), "
+         "'graded' boolean NOT NULL DEFAULT(0), 'mobile' boolean DEFAULT(0), "
+         "'zen' boolean NOT NULL DEFAULT(0))"))
     db.execute(
-        ("CREATE TABLE 'problems' ('id' varchar(64) NOT NULL, "
+        ("CREATE TABLE 'problems' ('id' varchar(64) NOT NULL UNIQUE, "
          "'name' varchar(256) NOT NULL, 'point_value' integer NOT NULL DEFAULT (0), "
          "'category' varchar(64), 'flag' varchar(256) NOT NULL, "
          "'draft' boolean NOT NULL DEFAULT(0), "
          "'flag_hint' varchar(256) NOT NULL DEFAULT(''), "
-         "'instanced' boolean NOT NULL DEFAULT(0))"))
+         "'instanced' boolean NOT NULL DEFAULT(0), "
+         "'contest_problem' boolean NOT NULL DEFAULT(0), "
+         "'contest_problem_num' integer NOT NULL DEFAULT(0), "
+         "'private_org' integer, 'private' boolean NOT NULL DEFAULT(0))"))
     db.execute(
-        ("CREATE TABLE 'contests' ('id' varchar(32) NOT NULL, "
+        ("CREATE TABLE 'contests' ('id' varchar(32) NOT NULL UNIQUE, "
          "'name' varchar(256) NOT NULL, 'start' datetime NOT NULL, "
          "'end' datetime NOT NULL, 'scoreboard_visible' boolean NOT NULL DEFAULT (1), "
-         "'scoreboard_key' varchar(36), 'duration_seconds' integer, 'use_window_timer' boolean NOT NULL DEFAULT(1))"))
+         "'scoreboard_key' varchar(36), 'duration_seconds' integer, "
+         "'window_time_seconds' integer NOT NULL DEFAULT(-1), "
+         "'use_window_timer' boolean NOT NULL DEFAULT(0), "
+         "'default_submission_limit' integer NOT NULL DEFAULT(-1), "
+         "'team_contest' boolean NOT NULL DEFAULT(0), "
+         "'show_verdict' boolean NOT NULL DEFAULT(1), 'export_category' varchar(64), "
+         "'private_org' integer, 'private' boolean NOT NULL DEFAULT(0), "
+         "'style' varchar(64) NOT NULL DEFAULT('standard'), "
+         "'rated' boolean NOT NULL DEFAULT(0), 'weight' real NOT NULL DEFAULT(0), "
+         "'freeze_seconds' integer NOT NULL DEFAULT(0), "
+         "'group_id' varchar(32))"))
     db.execute(
         ("CREATE TABLE 'announcements' ('id' integer PRIMARY KEY NOT NULL, "
          "'name' varchar(256) NOT NULL, 'date' datetime NOT NULL)"))
     db.execute(
         ("CREATE TABLE 'contest_users' ('contest_id' varchar(32) NOT NULL, "
-         "'user_id' integer NOT NULL, 'points' integer NOT NULL DEFAULT(0), "
-         "'lastAC' datetime, 'hidden' integer NOT NULL DEFAULT(0), 'time_end' datetime)"))
+         "'user_id' integer NOT NULL, 'lastAC' datetime, "
+         "'hidden' integer NOT NULL DEFAULT(0), 'end_time' datetime, "
+         "'submitted' boolean NOT NULL DEFAULT(0), 'points' real NOT NULL DEFAULT(0.0), "
+         "'rating' integer, 'admin' boolean NOT NULL DEFAULT(0), "
+         "UNIQUE(contest_id, user_id) ON CONFLICT ABORT)"))
     db.execute(
         ("CREATE TABLE 'contest_solved' ('contest_id' varchar(32) NOT NULL, "
          "'user_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL)"))
@@ -83,7 +153,10 @@ def database():
          "'score_max' integer NOT NULL DEFAULT(0), "
          "'score_users' integer NOT NULL DEFAULT(-1), "
          "'flag_hint' varchar(256) NOT NULL DEFAULT(''), "
-         "'instanced' boolean NOT NULL DEFAULT(0))"))
+         "'instanced' boolean NOT NULL DEFAULT(0), "
+         "'submission_limit' integer NOT NULL DEFAULT(-1), "
+         "'file_submit' boolean NOT NULL DEFAULT(0), "
+         "UNIQUE(contest_id, problem_id) ON CONFLICT ABORT)"))
     db.execute(
         ("CREATE TABLE 'problem_solved' ('user_id' integer NOT NULL, "
          "'problem_id' varchar(64) NOT NULL)"))
@@ -116,26 +189,6 @@ def database():
          "'date_created' datetime NOT NULL DEFAULT(datetime('now')), "
          "'date_updated' datetime, FOREIGN KEY (module_id) REFERENCES course_modules(id))"))
     db.execute(
-        ("CREATE TABLE 'course_enrollments' ('id' integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "'course_id' varchar(64) NOT NULL, 'user_id' integer NOT NULL, "
-         "'status' varchar(32) NOT NULL DEFAULT('active'), "
-         "'date_enrolled' datetime NOT NULL DEFAULT(datetime('now')), "
-         "FOREIGN KEY (course_id) REFERENCES courses(id), "
-         "FOREIGN KEY (user_id) REFERENCES users(id), "
-         "UNIQUE (course_id, user_id))"))
-    db.execute(
-        ("CREATE TABLE 'course_progress' ('id' integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "'course_id' varchar(64) NOT NULL, 'module_id' integer, "
-         "'lesson_id' integer, 'user_id' integer NOT NULL, "
-         "'status' varchar(32) NOT NULL DEFAULT('not_started'), "
-         "'progress_percent' integer NOT NULL DEFAULT(0), "
-         "'last_viewed' datetime, "
-         "'updated_at' datetime NOT NULL DEFAULT(datetime('now')), "
-         "FOREIGN KEY (course_id) REFERENCES courses(id), "
-         "FOREIGN KEY (module_id) REFERENCES course_modules(id), "
-         "FOREIGN KEY (lesson_id) REFERENCES course_lessons(id), "
-         "FOREIGN KEY (user_id) REFERENCES users(id))"))
-    db.execute(
         ("CREATE TABLE 'course_resources' ('id' integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
          "'lesson_id' integer NOT NULL, 'name' varchar(256) NOT NULL, "
          "'resource_type' varchar(64) NOT NULL DEFAULT('link'), 'url' text, "
@@ -146,6 +199,91 @@ def database():
     db.execute("CREATE INDEX idx_courses_slug ON courses(slug)")
     db.execute("CREATE INDEX idx_course_modules_slug ON course_modules(slug)")
     db.execute("CREATE INDEX idx_course_lessons_slug ON course_lessons(slug)")
-    db.execute("CREATE INDEX idx_course_progress_user_course ON course_progress(user_id, course_id)")
-    db.execute("CREATE INDEX idx_course_progress_user_lesson ON course_progress(user_id, lesson_id)")
+    # course_enrollments and course_progress are created lazily at runtime by
+    # services.course.ensure_course_tables (keyed by the JSON structure's string
+    # lesson ids), so tests exercise the same schema production builds.
+    db.execute(
+        ("CREATE TABLE 'organizations' ('id' integer PRIMARY KEY NOT NULL, "
+         "'name' varchar(256) NOT NULL, 'private' boolean NOT NULL DEFAULT(0), "
+         "'owner_id' integer NOT NULL, "
+         "'date_created' datetime NOT NULL DEFAULT(datetime('now')), "
+         "'join_code' varchar(64), UNIQUE(name) ON CONFLICT ABORT)"))
+    db.execute(
+        ("CREATE TABLE 'organization_members' ('org_id' integer NOT NULL, "
+         "'user_id' integer NOT NULL, 'admin' boolean NOT NULL DEFAULT(0), "
+         "'date_joined' datetime NOT NULL DEFAULT(datetime('now')), "
+         "UNIQUE(org_id, user_id) ON CONFLICT ABORT)"))
+    db.execute(
+        ("CREATE TABLE 'rating_updates' ('id' integer PRIMARY KEY NOT NULL, "
+         "'user_id' integer NOT NULL, 'contest_id' varchar(32) NOT NULL, "
+         "'rating' integer NOT NULL, 'date' datetime NOT NULL)"))
+    db.execute("CREATE TABLE 'bookmarks' ('uid' integer, 'pid' varchar(64))")
+    db.execute(
+        ("CREATE TABLE 'tags' ('id' integer PRIMARY KEY NOT NULL, "
+         "'name' varchar(256) NOT NULL UNIQUE)"))
+    db.execute(
+        ("CREATE TABLE 'problem_tags' ('id' integer PRIMARY KEY NOT NULL, "
+         "'tag_id' integer NOT NULL, 'problem_id' varchar(64) NOT NULL, "
+         "UNIQUE(tag_id, problem_id) ON CONFLICT IGNORE)"))
+    db.execute(
+        ("CREATE TABLE 'problem_list' ('id' integer PRIMARY KEY AUTOINCREMENT, "
+         "'org_id' integer DEFAULT(0), 'name' varchar(256))"))
+    db.execute(
+        "CREATE TABLE 'problem_in_list' ('pid' varchar(64), 'list_id' integer DEFAULT(0))")
+    db.execute("CREATE TABLE 'problem_todo' ('id' varchar(64), 'name' varchar(256))")
+    db.execute(
+        ("CREATE TABLE 'interest' ('uid' integer NOT NULL, 'pid' varchar(64) NOT NULL, "
+         "'interest' float, PRIMARY KEY (uid, pid))"))
+    db.execute(
+        ("CREATE TABLE 'tournaments' ('id' integer PRIMARY KEY, 'name' varchar(256), "
+         "'status' integer, 'score' real)"))
+    db.execute(
+        ("CREATE TABLE 'tournament_contests' ('id' integer PRIMARY KEY, "
+         "'contest_id' varchar(32), 'tournament_id' integer, "
+         "'score_multiplier' real NOT NULL DEFAULT(1.0))"))
+    db.execute(
+        ("CREATE TABLE 'tournament_teams' ('id' integer PRIMARY KEY, "
+         "'team_user_id' integer, 'tournament_id' integer)"))
+    db.execute(
+        ("CREATE TABLE 'tournament_team_users' ('id' integer PRIMARY KEY, "
+         "'team_user_id' integer, 'user_id' integer, 'tournament_id' integer)"))
+    db.execute(
+        ("CREATE TABLE 'game_leaderboard' ('id' integer PRIMARY KEY NOT NULL, "
+         "'user_id' integer NOT NULL, 'game_type' varchar(64) NOT NULL, "
+         "'score' integer NOT NULL DEFAULT(0))"))
+    db.execute(
+        ("CREATE TABLE 'game_times' ('id' integer PRIMARY KEY NOT NULL, "
+         "'user_id' integer NOT NULL, 'game_type' varchar(64) NOT NULL, "
+         "'last_play_time' datetime NOT NULL)"))
+    db.execute(
+        ("CREATE TABLE 'contest_lock' ('contest_id' varchar(32) NOT NULL, "
+         "'problem_id' varchar(64) NOT NULL, 'required_id' varchar(64) NOT NULL, "
+         "UNIQUE(contest_id, required_id, problem_id) ON CONFLICT IGNORE)"))
+    db.execute(
+        ("CREATE TABLE 'contest_problem_defaults' ('contest_id' varchar(32) NOT NULL PRIMARY KEY, "
+         "'score_type' varchar(16) NOT NULL DEFAULT('static'), 'point_value' integer, "
+         "'score_min' integer, 'score_max' integer, 'score_users' integer, "
+         "'category' varchar(64), 'submission_limit' integer, "
+         "'draft' boolean NOT NULL DEFAULT(0), 'file_submit' boolean NOT NULL DEFAULT(0), "
+         "'total_problems' integer, 'total_sets' integer, 'problems_per_set' integer)"))
+    db.execute(
+        ("CREATE TABLE 'messages' ('id' integer PRIMARY KEY NOT NULL, "
+         "'sender_id' integer NOT NULL, 'recipient_id' integer NOT NULL, "
+         "'date_sent' datetime NOT NULL DEFAULT(datetime('now')), "
+         "'message' varchar(1005) NOT NULL, 'read' boolean NOT NULL DEFAULT(0))"))
+    db.execute(
+        ("CREATE TABLE 'rate_limit' ('id' integer PRIMARY KEY NOT NULL, "
+         "'limit_id' string NOT NULL DEFAULT('psubmit'), 'user_id' integer NOT NULL, "
+         "'date' datetime DEFAULT(datetime('now')))"))
+    # NOTE: team_* tables are intentionally not created here. Tests that need
+    # them create the canonical schema themselves (see test_team.py), and the
+    # legacy-schema migration test in test_admin.py needs its own variant.
+
+    # The keyword-search database (problemdatabase.db) is a separate SQLite
+    # file/connection used by the problem CRUD routes.
+    pdb = SQL("sqlite:///problemdatabase.db")
+    pdb.execute("DROP TABLE IF EXISTS problems")
+    pdb.execute(
+        ("CREATE TABLE 'problems' ('problem_id' varchar(64) NOT NULL, "
+         "'keyword' TEXT NOT NULL, UNIQUE (problem_id, keyword) ON CONFLICT IGNORE)"))
     return db

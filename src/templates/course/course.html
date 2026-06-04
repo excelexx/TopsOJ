@@ -3,328 +3,151 @@
 {% block title %}{{ course.name }}{% endblock %}
 {% block active %}Courses{% endblock %}
 
-{% block preload %}
-<style>
-    .course-view {
-        --brand: #741f22;
-        --brand-dark: #5b1b21;
-        --rose: #F2CFD0;
-        --taupe: #DACFBE;
-        --radius-md: 12px;
-        --radius-lg: 16px;
-        --radius-pill: 999px;
-        --e1: 0 1px 2px rgba(0, 0, 0, .06);
-        --e2: 0 8px 18px rgba(0, 0, 0, .08);
-    }
-
-    .course-hero {
-        background: linear-gradient(135deg, rgba(116, 31, 34, .07), rgba(218, 207, 190, .14));
-        border: 1px solid rgba(116, 31, 34, .12);
-        border-radius: var(--radius-lg);
-        padding: 32px;
-        margin-bottom: 40px;
-    }
-    .course-hero h1 {
-        font-size: 2rem;
-        font-weight: 700;
-        letter-spacing: -.02em;
-        margin: 0 0 12px;
-        color: #1c2230;
-    }
-    .course-hero .course-lead {
-        color: #5b6271;
-        font-size: 1.0625rem;
-        line-height: 1.6;
-        margin: 0;
-    }
-    .course-hero .course-lead :last-child { margin-bottom: 0; }
-
-    .section-heading {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 1.25rem;
-        font-weight: 700;
-        letter-spacing: -.01em;
-        margin: 0 0 16px;
-        color: #1c2230;
-    }
-    .section-heading i { color: var(--brand); }
-
-    /* Resource list */
-    .resource-list { display: grid; gap: 10px; }
-    .resource-item {
-        display: flex;
-        gap: 12px;
-        justify-content: space-between;
-        align-items: center;
-        background: #fff;
-        border: 1px solid #ececf1;
-        border-radius: var(--radius-md);
-        padding: 14px 16px;
-        box-shadow: var(--e1);
-        transition: border-color .15s ease, box-shadow .15s ease;
-    }
-    .resource-item:hover { border-color: rgba(116, 31, 34, .3); box-shadow: var(--e2); }
-    .resource-item__title { font-weight: 600; color: #1c2230; }
-    .resource-item__desc { color: #6b7280; font-size: .875rem; margin-top: 2px; }
-
-    .btn-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        min-height: 44px;
-        padding: 8px 18px;
-        font-weight: 600;
-        font-size: .875rem;
-        border-radius: var(--radius-pill);
-        text-decoration: none;
-        white-space: nowrap;
-        border: 1px solid var(--brand);
-        color: var(--brand);
-        background: #fff;
-        transition: background .15s ease, color .15s ease, transform .12s ease;
-    }
-    .btn-pill:hover, .btn-pill:focus {
-        background: var(--brand);
-        color: #fff;
-    }
-    .btn-pill:active { transform: translateY(1px); }
-
-    /* Module cards */
-    .module-stack { display: grid; gap: 24px; }
-    .module-card {
-        background: #fff;
-        border: 1px solid #ececf1;
-        border-radius: var(--radius-lg);
-        box-shadow: var(--e1);
-        overflow: hidden;
-        padding: 0;
-    }
-    .module-card__header {
-        padding: 20px 24px;
-        border-bottom: 1px solid #f0f0f4;
-        background: linear-gradient(90deg, rgba(116, 31, 34, .04), transparent);
-    }
-    .module-card__title {
-        font-size: 1.125rem;
-        font-weight: 700;
-        margin: 0;
-        color: #1c2230;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-    .module-card__title .module-index {
-        flex: 0 0 auto;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        background: var(--brand);
-        color: #fff;
-        font-size: .8125rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .module-card__desc { color: #6b7280; font-size: .9375rem; margin: 8px 0 0; }
-
-    .lesson-list { list-style: none; margin: 0; padding: 8px; }
-    .lesson-row {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        justify-content: space-between;
-        padding: 12px 16px;
-        border-radius: var(--radius-md);
-        text-decoration: none;
-        transition: background .12s ease;
-        min-height: 44px;
-    }
-    .lesson-row:hover, .lesson-row:focus { background: rgba(116, 31, 34, .05); }
-    .lesson-row__main { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .lesson-row__icon {
-        flex: 0 0 auto;
-        color: var(--brand);
-        opacity: .8;
-    }
-    .lesson-row__title { font-weight: 600; color: #1c2230; }
-    .lesson-row__desc { color: #6b7280; font-size: .8125rem; margin-top: 2px; }
-    .lesson-empty { padding: 14px 16px; color: #6b7280; font-style: italic; }
-
-    .res-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-size: .75rem;
-        font-weight: 600;
-        padding: 3px 9px;
-        border-radius: var(--radius-pill);
-        background: var(--taupe);
-        color: #5a4a32;
-        white-space: nowrap;
-    }
-
-    .empty-state {
-        text-align: center;
-        padding: 48px 24px;
-        border: 1px dashed #d7d7df;
-        border-radius: var(--radius-lg);
-        background: #fafafb;
-    }
-    .empty-state__icon { font-size: 2.25rem; color: var(--brand); opacity: .6; margin-bottom: 10px; }
-    .empty-state__title { font-size: 1.0625rem; font-weight: 700; color: #1c2230; margin: 0 0 6px; }
-    .empty-state__text { color: #6b7280; margin: 0; }
-
-    /* Dark mode */
-    .dark .course-hero {
-        background: linear-gradient(135deg, rgba(242, 207, 208, .07), rgba(218, 207, 190, .05));
-        border-color: var(--dark-border);
-    }
-    .dark .course-hero h1,
-    .dark .section-heading,
-    .dark .resource-item__title,
-    .dark .module-card__title,
-    .dark .lesson-row__title,
-    .dark .empty-state__title { color: var(--dark-text); }
-    .dark .course-hero .course-lead,
-    .dark .resource-item__desc,
-    .dark .module-card__desc,
-    .dark .lesson-row__desc,
-    .dark .lesson-empty,
-    .dark .empty-state__text { color: var(--dark-muted); }
-    .dark .section-heading i,
-    .dark .lesson-row__icon,
-    .dark .empty-state__icon { color: var(--rose); }
-    .dark .resource-item,
-    .dark .module-card {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-    }
-    .dark .module-card__header { border-bottom-color: var(--dark-border); background: linear-gradient(90deg, rgba(242, 207, 208, .04), transparent); }
-    .dark .lesson-row:hover, .dark .lesson-row:focus { background: rgba(242, 207, 208, .06); }
-    .dark .btn-pill { background: transparent; border-color: var(--rose); color: var(--rose); }
-    .dark .btn-pill:hover, .dark .btn-pill:focus { background: var(--rose); color: #2a1213; }
-    .dark .empty-state { background: var(--dark-surface); border-color: var(--dark-border); }
-    .dark .module-card__title .module-index { background: var(--brand-dark); }
-
-    @media (max-width: 575.98px) {
-        .course-hero { padding: 24px 20px; }
-        .course-hero h1 { font-size: 1.5rem; }
-    }
-</style>
-{% endblock %}
-
 {% block main %}
-<div class="course-view">
-    <div class="course-hero">
-        <h1>{{ course.name }}</h1>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start mb-4 gap-2">
+    <div>
+        <h1 class="mb-2">{{ course.name }}</h1>
         {% if course.description_html %}
-        <div class="course-lead">{{ course.description_html | safe }}</div>
+        <div class="lead text-muted">{{ course.description_html | safe }}</div>
         {% elif course.description_md %}
-        <div class="course-lead">{{ course.description_md }}</div>
+        <div class="lead text-muted">{{ course.description_md }}</div>
         {% endif %}
     </div>
-
-    {% if course_resources %}
-    <div class="mb-5">
-        <h2 class="section-heading"><i class="fa fa-folder-open-o"></i> Course resources</h2>
-        <div class="resource-list">
-            {% for resource in course_resources %}
-            <div class="resource-item">
-                <div>
-                    <div class="resource-item__title">{{ resource.title or "Resource" }}</div>
-                    {% if resource.description %}
-                    <div class="resource-item__desc">{{ resource.description }}</div>
-                    {% endif %}
-                </div>
-                {% if resource.url %}
-                <a class="btn-pill" href="{{ resource.url }}" target="_blank" rel="noopener">Open <i class="fa fa-external-link"></i></a>
-                {% endif %}
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-    {% endif %}
-
-    <h2 class="section-heading"><i class="fa fa-list-ul"></i> Modules &amp; lessons</h2>
-
-    {% if modules %}
-    <div class="module-stack">
-        {% for module in modules %}
-        <div class="card module-card">
-            <div class="module-card__header">
-                <h3 class="module-card__title">
-                    <span class="module-index">{{ loop.index }}</span>
-                    {{ module.title or "Module" }}
-                </h3>
-                {% if module.description %}
-                <p class="module-card__desc">{{ module.description }}</p>
-                {% endif %}
-            </div>
-            <ul class="lesson-list">
-                {% for lesson in lessons_by_module.get(module.id, []) %}
-                <li>
-                    <a class="lesson-row" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
-                        <span class="lesson-row__main">
-                            <i class="fa fa-book lesson-row__icon"></i>
-                            <span>
-                                <span class="lesson-row__title">{{ lesson.title or "Lesson" }}</span>
-                                {% if lesson.summary or lesson.description %}
-                                <span class="lesson-row__desc d-block">{{ lesson.summary or lesson.description }}</span>
-                                {% endif %}
-                            </span>
-                        </span>
-                        {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}
-                        {% if lesson_resources %}
-                        <span class="res-pill"><i class="fa fa-paperclip"></i> {{ lesson_resources | length }}</span>
-                        {% endif %}
-                    </a>
-                </li>
-                {% else %}
-                <li class="lesson-empty">No lessons are available in this module yet.</li>
-                {% endfor %}
-            </ul>
-        </div>
-        {% endfor %}
-    </div>
-    {% endif %}
-
-    {% if unassigned_lessons %}
-    <div class="mt-4">
-        <h2 class="section-heading"><i class="fa fa-book"></i> Additional lessons</h2>
-        <div class="card module-card">
-            <ul class="lesson-list">
-                {% for lesson in unassigned_lessons %}
-                <li>
-                    <a class="lesson-row" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
-                        <span class="lesson-row__main">
-                            <i class="fa fa-book lesson-row__icon"></i>
-                            <span>
-                                <span class="lesson-row__title">{{ lesson.title or "Lesson" }}</span>
-                                {% if lesson.summary or lesson.description %}
-                                <span class="lesson-row__desc d-block">{{ lesson.summary or lesson.description }}</span>
-                                {% endif %}
-                            </span>
-                        </span>
-                        {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}
-                        {% if lesson_resources %}
-                        <span class="res-pill"><i class="fa fa-paperclip"></i> {{ lesson_resources | length }}</span>
-                        {% endif %}
-                    </a>
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
-    </div>
-    {% endif %}
-
-    {% if not modules and not unassigned_lessons %}
-    <div class="empty-state">
-        <div class="empty-state__icon"><i class="fa fa-book"></i></div>
-        <div class="empty-state__title">Lessons coming soon</div>
-        <p class="empty-state__text">This course doesn't have any lessons yet. Check back later.</p>
-    </div>
+    {% if can_edit %}
+    <a class="btn btn-outline-secondary" href="/course/{{ course.id }}/edit">Edit course</a>
     {% endif %}
 </div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        {% if logged_in %}
+            {% if enrolled %}
+                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                    <h5 class="mb-0">Your progress</h5>
+                    <span class="text-muted small">{{ progress.completed }} / {{ progress.total }} lessons</span>
+                </div>
+                <div class="progress mb-3" style="height: 20px;">
+                    <div class="progress-bar{% if progress.done %} bg-success{% endif %}" role="progressbar"
+                         style="width: {{ progress.percent }}%;" aria-valuenow="{{ progress.percent }}"
+                         aria-valuemin="0" aria-valuemax="100">{{ progress.percent }}%</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <form method="post" action="/course/{{ course.id }}/continue">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button class="btn btn-primary" type="submit">
+                            {% if progress.done %}Review course{% else %}Continue{% endif %}
+                        </button>
+                    </form>
+                    <a class="btn btn-outline-secondary" href="/my-courses">My courses</a>
+                    <form method="post" action="/course/{{ course.id }}/unenroll" class="ms-auto">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button class="btn btn-outline-danger btn-sm" type="submit">Unenroll</button>
+                    </form>
+                </div>
+            {% else %}
+                <h5 class="mb-2">Start learning</h5>
+                <p class="text-muted mb-3">Enroll to track your progress through this course.</p>
+                <form method="post" action="/course/{{ course.id }}/enroll">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button class="btn btn-success" type="submit">Enroll</button>
+                </form>
+            {% endif %}
+        {% else %}
+            <p class="text-muted mb-0">
+                <a href="/login-required?next=/course/{{ course.id }}">Log in</a> to enroll and track your progress.
+            </p>
+        {% endif %}
+    </div>
+</div>
+
+{% if course_resources %}
+<div class="mb-5">
+    <h4>Course resources</h4>
+    <ul class="list-group">
+        {% for resource in course_resources %}
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div>
+                <div class="fw-semibold">{{ resource.title or "Resource" }}</div>
+                {% if resource.description %}
+                <div class="text-muted small">{{ resource.description }}</div>
+                {% endif %}
+            </div>
+            {% if resource.url %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ resource.url }}" target="_blank">Open</a>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Modules & lessons</h3>
+</div>
+
+{% if modules %}
+<div class="d-grid gap-4">
+    {% for module in modules %}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title mb-1">{{ module.title or "Module" }}</h4>
+            {% if module.description %}
+            <p class="text-muted mb-3">{{ module.description }}</p>
+            {% endif %}
+            <ul class="list-group list-group-flush">
+                {% for lesson in lessons_by_module.get(module.id, []) %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        {% if lesson.id in completed_ids %}
+                        <span class="text-success me-1" title="Completed" data-toggle="tooltip">&#10004;</span>
+                        {% endif %}
+                        <a class="fw-semibold" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
+                            {{ lesson.title or "Lesson" }}
+                        </a>
+                        {% if not lesson.published and can_edit %}
+                        <span class="badge bg-secondary ms-1">Draft</span>
+                        {% endif %}
+                    </div>
+                    {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}
+                    {% if lesson_resources %}
+                    <span class="badge bg-secondary">{{ lesson_resources | length }} resources</span>
+                    {% endif %}
+                </li>
+                {% else %}
+                <li class="list-group-item text-muted">No lessons are available in this module yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if unassigned_lessons %}
+<div class="mt-4">
+    <h4>Additional lessons</h4>
+    <ul class="list-group">
+        {% for lesson in unassigned_lessons %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <a class="fw-semibold" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
+                    {{ lesson.title or "Lesson" }}
+                </a>
+                {% if lesson.summary or lesson.description %}
+                <div class="text-muted small">{{ lesson.summary or lesson.description }}</div>
+                {% endif %}
+            </div>
+            {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}
+            {% if lesson_resources %}
+            <span class="badge bg-secondary">{{ lesson_resources | length }} resources</span>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if not modules and not unassigned_lessons %}
+<div class="alert alert-info">Lessons will be added soon.</div>
+{% endif %}
 {% endblock %}

@@ -13,7 +13,7 @@ def test_register(client, database):
     }, follow_redirects=True)
 
     assert result.status_code == 200
-    assert b'account creation' in result.data
+    assert b'has been created' in result.data
 
     # Manually generate token to check
     exp = datetime.utcnow() + timedelta(seconds=1800)

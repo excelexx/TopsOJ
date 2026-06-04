@@ -615,12 +615,14 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             <table class="table table-hover table-full-width problems-table">
                 <thead class="table-dark" style="position: sticky; top: 0;">
                     <tr>
-                        <th scope="col" style="width: 9%;">Status</th>
-                        <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
-                        <th scope="col" style="width: 29%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
-                        <th scope="col" id="cat-col" style="width: 16%; cursor: pointer;">Category</th>
-                        <th scope="col" id="points-col" style="width: 8%; cursor: pointer;">Value</th>
-                        <th scope="col" id="solved-col" style="width: 8%; cursor: pointer;">Users</th>
+                        <th scope="col" style="width: 8%;">Status</th>
+                        <th scope="col" id="name-col" data-sort="name" style="width: 26%; cursor: pointer;">Name</th>
+                        <th scope="col" style="width: 23%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
+                        <th scope="col" id="cat-col" data-sort="category" style="width: 14%; cursor: pointer;">Category</th>
+                        <th scope="col" id="points-col" data-sort="points" style="width: 8%; cursor: pointer;">Value</th>
+                        <th scope="col" id="difficulty-col" data-sort="difficulty" style="width: 11%; cursor: pointer;" title="Community difficulty rating" data-toggle="tooltip">Rating</th>
+                        <th scope="col" id="upvotes-col" data-sort="upvotes" style="width: 8%; cursor: pointer;" title="Community likes" data-toggle="tooltip">Likes</th>
+                        <th scope="col" id="solved-col" data-sort="solves" style="width: 8%; cursor: pointer;">Users</th>
                     </tr>
                 </thead>
                 <tbody class="fs-6">
@@ -672,6 +674,22 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                         </td>
                         <td>{{ row["category"] }}</td>
                         <td>{{ row["point_value"] }}</td>
+                        <td>
+                            {% if row["difficulty_avg"] is not none %}
+                                <span title="{{ row['difficulty_count'] }} vote{{ '' if row['difficulty_count'] == 1 else 's' }}" data-toggle="tooltip">
+                                    <span style="color: #f0ad4e;">&#9733;</span> {{ row["difficulty_avg"] }}<span class="text-muted">/5</span>
+                                </span>
+                            {% else %}
+                                <span class="text-muted">&mdash;</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if row["upvotes"] %}
+                                <span title="{{ row['upvotes'] }} like{{ '' if row['upvotes'] == 1 else 's' }}" data-toggle="tooltip">&#9829; {{ row["upvotes"] }}</span>
+                            {% else %}
+                                <span class="text-muted">&mdash;</span>
+                            {% endif %}
+                        </td>
                         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                             <td><a href="/admin/submissions?problem_id={{ row["id"] }}&correct=AC">
                                 {{ row["sols"] }}
@@ -726,7 +744,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 <h5 class="filter-section-title">Category</h5>
                 <div class="dropdown mb-2">
                     <button class="btn filter-btn filter-btn--outline dropdown-toggle p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown"><b>Filter Category<span class="caret bg-white"></span></b></button>
-                    <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="dropdownMenuButton">
+                    <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="filter-cate">
                         <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
                         <li><div class="dropdown-divider mb-3" style="margin-left: 2px;"><div></li>
                         {% for category in categories %}
@@ -753,8 +771,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 <h5 class="filter-section-title">Full Text</h5>
                 <div class="filter-field-row">
                     <div class="form-floating">
-                        <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem">
-                        <label for="Search for anything in the problem description">Full Text Search</label>
+                        <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem" placeholder="Full Text Search">
+                        <label for="searchProblem">Full Text Search</label>
                     </div>
                     <button onclick="search_problems()" class="btn filter-btn filter-btn--primary" id="search-problem" type="button">Search</button>
                 </div>
@@ -935,8 +953,6 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         button.id = "prev-filter";
         button.className = "btn filter-btn filter-btn--outline w-100 fs-5 mb-1";
 
-        console.log(prev_url);
-
         button.addEventListener('click', function() {
             window.location.href = prev_url;
         });
@@ -1112,88 +1128,18 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         });
     });
 
-    document.querySelector("#name-col").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('order')) {
-            if (url.searchParams.get('order') == 'name') {
-                url.searchParams.set('order', '-name');
-            } else {
-                url.searchParams.set('order', 'name');
-            }
-        } else {
-            if (url.search) {
-                url.search += '&order=name';
-            } else {
-                url.search = '?order=name';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
-    });
-
-    document.querySelector("#cat-col").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('order')) {
-            if (url.searchParams.get('order') == 'category') {
-                url.searchParams.set('order', '-category');
-            } else {
-                url.searchParams.set('order', 'category');
-            }
-        } else {
-            if (url.search) {
-                url.search += '&order=category';
-            } else {
-                url.search = '?order=category';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
-    });
-
-    document.querySelector("#points-col").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('order')) {
-            if (url.searchParams.get('order') == 'points') {
-                url.searchParams.set('order', '-points');
-            } else {
-                url.searchParams.set('order', 'points');
-            }
-        } else {
-            if (url.search) {
-                url.search += '&order=points';
-            } else {
-                url.search = '?order=points';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
-    });
-
-    document.querySelector("#solved-col").addEventListener("click", function () {    
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('order')) {
-            if (url.searchParams.get('order') == 'solves') {
-                url.searchParams.set('order', '-solves');
-            } else {
-                url.searchParams.set('order', 'solves');
-            }
-        } else {
-            if (url.search) {
-                url.search += '&order=solves';
-            } else {
-                url.search = '?order=solves';
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        window.location.href = url.toString();
+    // One generic sort handler for every column carrying a data-sort key:
+    // first click sorts ascending, clicking the active column flips to
+    // descending (key -> -key). Replaces four near-identical handlers.
+    document.querySelectorAll("th[data-sort]").forEach(function (th) {
+        th.addEventListener("click", function () {
+            const key = th.dataset.sort;
+            const url = new URL(document.location.href);
+            const current = url.searchParams.get('order');
+            url.searchParams.set('order', current === key ? '-' + key : key);
+            url.searchParams.delete('page');
+            window.location.href = url.toString();
+        });
     });
 
     filter_btn = document.querySelector("#filter-problem-name");
@@ -1244,6 +1190,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             name: 'Name',
             category: 'Category',
             points: 'Value',
+            difficulty: 'Rating',
+            upvotes: 'Likes',
             solves: 'Users'
         };
         let sortLabel = 'Default';
@@ -1372,12 +1320,6 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         });
     }
 
-    window.addEventListener("beforeunload", function () {
-        console.log("efefef");
-        if (url.searchParams.get('page') == 'Last') {
-            alert("gleb");
-        }
-    });
     document.getElementById('get-random-item').addEventListener('click', get_random_item);
 </script>
 {% endblock %}

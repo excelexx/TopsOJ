@@ -1,18 +1,11 @@
-from flask import (Blueprint, flash, redirect, render_template, request, session,
-                   current_app as app, url_for)
+from flask import (Blueprint, flash, redirect, render_template, request)
 import logging
-import os
 import re
-from werkzeug.security import generate_password_hash
+import json
 
 from helpers import *  # noqa
 from db import db
-
-from flask import (Blueprint, flash, redirect, render_template, request, session, jsonify, 
-                   current_app as app, url_for)
-import logging
-import os
-import json
+from services.tournament import compute_tournament_scoreboard
 
 api = Blueprint("tournament", __name__)
 
@@ -93,76 +86,34 @@ def tournament(tournament_id):
     linked_contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", tournament_id)
     linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)
     linked_team_ids = {row['team_user_id'] for row in linked_teams}
-    linked_team_users = db.execute(
-        "SELECT DISTINCT team_user_id FROM tournament_team_users WHERE tournament_id=?",
+    team_user_rows = db.execute(
+        "SELECT team_user_id, user_id FROM tournament_team_users WHERE tournament_id=?",
         tournament_id
     )
-    linked_team_ids.update({row['team_user_id'] for row in linked_team_users})
-    scoreboard = []
-    for team_id in sorted(linked_team_ids):
-        row = {
-            "team_name": "",
-            "indiv_score": 0,
-            "team_score": 0,
-            "guts_score": 0,
-            "bonus_score": 0,
-            "total_score": 0,
-        }
-        team = db.execute("SELECT username FROM users WHERE id=?", team_id)
-        row['team_name'] = team[0]['username'] if team else f"Team {team_id}"
-        linked_users_raw = db.execute(
-            "SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?",
-            team_id,
-            tournament_id
-        )
-        linked_users = [user_row['user_id'] for user_row in linked_users_raw]
-        for contest in linked_contests:
-            contest_id = contest['contest_id']
-            multiplier = contest.get('score_multiplier') or 1
-            try:
-                multiplier = float(multiplier)
-            except (TypeError, ValueError):
-                multiplier = 1
-            is_bonus = "bonus" in contest_id
-            if "indiv" in contest_id:
-                avg_indiv_score = 0
-                if linked_users:
-                    avg_indiv_score = db.execute(
-                        "SELECT AVG(points) AS ap FROM contest_users WHERE contest_id=? AND user_id IN (?)",
-                        contest_id,
-                        linked_users
-                    )[0]['ap'] or 0
-                if is_bonus:
-                    row['bonus_score'] += avg_indiv_score * multiplier
-                else:
-                    row['indiv_score'] += avg_indiv_score
-                row['total_score'] += avg_indiv_score * multiplier
-            elif "team" in contest_id:
-                team_score_row = db.execute(
-                    "SELECT points FROM contest_users WHERE contest_id=? AND user_id=?",
-                    contest_id,
-                    team_id
-                )
-                team_score = team_score_row[0]['points'] if team_score_row else 0
-                if is_bonus:
-                    row['bonus_score'] += team_score * multiplier
-                else:
-                    row['team_score'] += team_score
-                row['total_score'] += team_score * multiplier
-            else:
-                guts_score_row = db.execute(
-                    "SELECT points FROM contest_users WHERE contest_id=? AND user_id=?",
-                    contest_id,
-                    team_id
-                )
-                guts_score = guts_score_row[0]['points'] if guts_score_row else 0
-                if is_bonus:
-                    row['bonus_score'] += guts_score * multiplier
-                else:
-                    row['guts_score'] += guts_score
-                row['total_score'] += guts_score * multiplier
-        scoreboard.append(row)
-    scoreboard.sort(key=lambda x: x['total_score'], reverse=True)
+    linked_team_ids.update({row['team_user_id'] for row in team_user_rows})
+    team_ids = sorted(linked_team_ids)
+
+    # Batch-fetch everything the scoreboard needs; previously this was computed
+    # with O(teams * contests) queries inside nested loops.
+    team_members = {}
+    for row in team_user_rows:
+        team_members.setdefault(row['team_user_id'], []).append(row['user_id'])
+
+    team_names = {}
+    if team_ids:
+        team_names = {r['id']: r['username'] for r in db.execute(
+            "SELECT id, username FROM users WHERE id IN (?)", team_ids)}
+
+    points = {}
+    contest_ids = [c['contest_id'] for c in linked_contests]
+    if contest_ids:
+        for r in db.execute(
+                "SELECT contest_id, user_id, points FROM contest_users WHERE contest_id IN (?)",
+                contest_ids):
+            points[(r['contest_id'], r['user_id'])] = r['points']
+
+    scoreboard = compute_tournament_scoreboard(
+        team_ids, team_names, team_members, linked_contests, points)
     return render_template("/tournament/tournament.html", data=data[0], scoreboard=scoreboard)
 
 def actually_create_tournament():
@@ -175,7 +126,6 @@ def actually_create_tournament():
 def create_tournament():
     tournaments_not_started=db.execute("""SELECT * FROM tournaments WHERE status=2""")
     tournaments_started=db.execute("SELECT * FROM tournaments WHERE status=0")
-    tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=1")
 
     if len(tournaments_started)!=0:
         #End Tournament
@@ -195,6 +145,9 @@ def create_tournament():
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def edit_tournament():
     data = db.execute("SELECT * FROM tournaments WHERE status=2 OR status=0")
+    if not data:
+        flash("There is no active tournament to edit.", "danger")
+        return redirect("/admin/console")
     linked_contests = db.execute("SELECT contest_id FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
     linked_contest_ids = [row['contest_id'] for row in linked_contests]
     linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
@@ -208,8 +161,15 @@ def edit_tournament():
     new_contests = set(json.loads(new_contests_raw[0])) if new_contests_raw else []
     new_teams_raw = request.form.getlist("tidlist[]")
     new_teams_input = json.loads(new_teams_raw[0]) if new_teams_raw else []
-    new_status = request.form.get("status")
-    
+    # status arrives as a form string ("0"/"1"/"2"); keep it an int so the
+    # status comparisons below (and the stored value) behave correctly.
+    try:
+        new_status = int(request.form.get("status"))
+    except (TypeError, ValueError):
+        new_status = data[0]["status"]
+    if new_status not in (0, 1, 2):
+        new_status = data[0]["status"]
+
     if not new_name:
         flash("Name cannot be empty", "danger")
         return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_team_ids=linked_team_ids)
@@ -265,15 +225,30 @@ def edit_tournament():
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def edit_teamusers():
     data = db.execute("SELECT * FROM tournaments WHERE status=2 OR status=0")
-    teams = db.execute("SELECT * FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
-    team_ids_raw = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
-    team_ids = [team['team_user_id'] for team in team_ids_raw]
+    if not data:
+        flash("There is no active tournament to edit.", "danger")
+        return redirect("/admin/console")
+    tournament_id = data[0]['id']
+    teams = db.execute("SELECT * FROM tournament_teams WHERE tournament_id=?", tournament_id)
+    team_ids = [team['team_user_id'] for team in teams]
+    # Pull every team's membership in one query instead of one per team, then
+    # resolve all relevant usernames in a single lookup (was an N+1 per user).
+    memberships = db.execute(
+        "SELECT team_user_id, user_id FROM tournament_team_users WHERE tournament_id=?",
+        tournament_id) if team_ids else []
+    needed_ids = set(team_ids) | {m['user_id'] for m in memberships}
+    username_map = {}
+    if needed_ids:
+        username_map = {row['id']: row['username'] for row in db.execute(
+            "SELECT id, username FROM users WHERE id IN (?)", list(needed_ids))}
+    members_by_team = {}
+    for m in memberships:
+        members_by_team.setdefault(m['team_user_id'], []).append(
+            {"id": m['user_id'], "username": username_map.get(m['user_id'])})
     for team in teams:
-        # add new key called users that links to a list of user ids and username map
-        team_users = db.execute("SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?", team['team_user_id'], data[0]['id'])
-        team['name'] = db.execute("SELECT username FROM users WHERE id=?", team['team_user_id'])[0]['username']
-        team['users'] = [{"id": user['user_id'], "username": db.execute("SELECT username FROM users WHERE id=?", user['user_id'])[0]['username']} for user in team_users]
-    
+        team['name'] = username_map.get(team['team_user_id'])
+        team['users'] = members_by_team.get(team['team_user_id'], [])
+
     if request.method == "GET":
         return render_template("/tournament/edit_teamusers.html", data=data[0], teams=teams, team_ids=team_ids)
     
@@ -293,7 +268,6 @@ def edit_teamusers():
         already_linked_users = {val["user_id"] for val in db.execute("SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?", team_id, data[0]['id'])}
         for user_id in new_users:
             if user_id not in already_linked_users:
-                pass
                 db.execute("INSERT INTO tournament_team_users (user_id, team_user_id, tournament_id) VALUES (?, ?, ?)", user_id, team_id, data[0]['id'])
     
     if missing_users:

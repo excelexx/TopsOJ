@@ -1,5 +1,4 @@
 import cs50
-import sys
 import json
 
 db = cs50.SQL("sqlite:///database.db")

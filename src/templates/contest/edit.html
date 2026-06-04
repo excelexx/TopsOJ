@@ -99,6 +99,17 @@
         <label for="show_verdict">Show Problem Verdicts?</label>
     </div>
 
+    <div class="form-floating mb-3">
+        <input class="form-control"
+               type="number"
+               min="0"
+               id="freeze_minutes"
+               name="freeze_minutes"
+               placeholder="0"
+               value="{{ (data['freeze_seconds'] or 0) // 60 }}">
+        <label for="freeze_minutes">Scoreboard freeze (minutes before end; 0 = off)</label>
+    </div>
+
     {% if data['style'] == "guts" %}
         <div class="form-floating">
             <input class="form-control mb-3"

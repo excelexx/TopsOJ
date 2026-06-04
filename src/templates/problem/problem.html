@@ -171,12 +171,15 @@
         <img class="svg-green icon" src="/assets/images/check.svg"
              alt="Solved" onerror="this.src='/assets/images/check.png'">
     {% endif %}
-    <a  href="/problem/{{data['id']}}/bookmark">
-        <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.svg"
-        class="icon svg-brand"
-        data-toggle="tooltip"
-        title="click to {% if bookmarked %}un{% endif %}bookmark">
-    </a>
+    <form method="post" action="/problem/{{data['id']}}/bookmark" style="display: inline;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <button type="submit" class="btn p-0 border-0 bg-transparent" style="vertical-align: baseline;"
+                title="click to {% if bookmarked %}un{% endif %}bookmark" data-toggle="tooltip">
+            <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.svg"
+            class="icon svg-brand"
+            alt="{% if bookmarked %}Remove bookmark{% else %}Bookmark this problem{% endif %}">
+        </button>
+    </form>
     {{ data["name"] }}
     {% if data["private"] %}<a href="/organization/{{ data["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This problem is private to the organization "{{ private_org_name }}".' data-toggle="tooltip">Private</a>{% endif %}
 </h1>
@@ -274,9 +277,48 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
 
+        <!-- Engagement panel: difficulty rating, upvotes, issue report, and
+             private notes. Backed by /problem/<id>/{stats,difficulty,upvote,
+             report,note}. -->
+        <div id="engagement-panel" class="mt-2 mb-2"
+             data-problem-id="{{ data['id'] }}"
+             data-logged-in="{% if session.user_id %}1{% else %}0{% endif %}">
+            <div class="mb-1">
+                <b>Difficulty:</b>
+                <span id="eng-diff-avg">&mdash;</span>
+                <span id="eng-diff-count" class="text-muted small"></span>
+                {% if session.user_id %}
+                <div class="btn-group btn-group-sm mt-1 w-100" role="group"
+                     aria-label="Rate difficulty 1 to 5">
+                    {% for n in range(1, 6) %}
+                    <button type="button" class="btn btn-outline-secondary eng-diff-btn"
+                            data-value="{{ n }}">{{ n }}</button>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <button type="button" id="eng-upvote-btn"
+                    class="btn btn-outline-success btn-sm w-100 mb-1">
+                &#9650; Upvote (<span id="eng-upvote-count">0</span>)
+            </button>
+            {% if session.user_id %}
+            <button type="button" id="eng-report-btn"
+                    class="btn btn-outline-warning btn-sm w-100 mb-1">Report an issue</button>
+            <details class="mb-1">
+                <summary style="cursor: pointer;">My notes</summary>
+                <textarea id="eng-note" class="form-control mt-1" rows="3"
+                          placeholder="Private notes (only you can see these)"></textarea>
+                <button type="button" id="eng-note-save"
+                        class="btn btn-outline-primary btn-sm mt-1">Save note</button>
+                <span id="eng-note-status" class="text-muted small ms-1"></span>
+            </details>
+            {% endif %}
+        </div>
+
         <div class="problem-meta-card">
             <b>Category:</b> <a href="/problems?category={{ data["category"] }}">{{ data["category"] }}</a><br>
             <b>Points:</b> {{ data["point_value"] }}<br>
+            <span id="solve-count" class="text-muted small" hidden></span>
             <b><a href="/problems">Back to practice</a></b>
             <br><a class="btn btn-outline-success mt-2 w-100" href="/zen{{ zen_tag_query }}">Train more like this</a>
             {% if session.user_id %}
@@ -307,7 +349,6 @@
 {% block script %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
 <script>
-    console.log("{{plist}}");
     const problemId = "{{ request.path.split('/')[2] }}";
     const hints = document.getElementById("hint");
     fetch("/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id=" + problemId).then(b => b.text())
@@ -458,4 +499,85 @@
     });
 </script>
 {% endif %}
+<script>
+(function () {
+    var panel = document.getElementById("engagement-panel");
+    if (!panel) return;
+    var base = "/problem/" + encodeURIComponent(panel.dataset.problemId);
+    var loggedIn = panel.dataset.loggedIn === "1";
+    var csrf = "{{ csrf_token() }}";
+
+    function post(url, body) {
+        return fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-CSRFToken": csrf },
+            body: JSON.stringify(body || {})
+        }).then(function (r) {
+            return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+        });
+    }
+    function renderDifficulty(d) {
+        document.getElementById("eng-diff-avg").textContent =
+            d.average === null ? "Not yet rated" : d.average + " / 5";
+        document.getElementById("eng-diff-count").textContent =
+            d.count ? "(" + d.count + " vote" + (d.count === 1 ? "" : "s") + ")" : "";
+        document.querySelectorAll(".eng-diff-btn").forEach(function (b) {
+            b.classList.toggle("active", parseInt(b.dataset.value, 10) === d.your_vote);
+        });
+    }
+    function renderUpvotes(u) {
+        document.getElementById("eng-upvote-count").textContent = u.count;
+        var btn = document.getElementById("eng-upvote-btn");
+        btn.classList.toggle("btn-success", !!u.upvoted);
+        btn.classList.toggle("btn-outline-success", !u.upvoted);
+    }
+
+    fetch(base + "/stats").then(function (r) { return r.json(); }).then(function (res) {
+        if (res && res.data) {
+            renderDifficulty(res.data.difficulty);
+            renderUpvotes(res.data.upvotes);
+            var sc = document.getElementById("solve-count");
+            if (sc && typeof res.data.solves === "number") {
+                sc.textContent = "Solved by " + res.data.solves +
+                    " user" + (res.data.solves === 1 ? "" : "s");
+                sc.hidden = false;
+            }
+        }
+    }).catch(function () {});
+
+    document.querySelectorAll(".eng-diff-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+            post(base + "/difficulty", { difficulty: parseInt(b.dataset.value, 10) })
+                .then(function (res) { if (res.ok && res.j.data) renderDifficulty(res.j.data); });
+        });
+    });
+    var upBtn = document.getElementById("eng-upvote-btn");
+    if (upBtn) upBtn.addEventListener("click", function () {
+        if (!loggedIn) { window.location = "/login"; return; }
+        post(base + "/upvote").then(function (res) { if (res.ok && res.j.data) renderUpvotes(res.j.data); });
+    });
+    var reportBtn = document.getElementById("eng-report-btn");
+    if (reportBtn) reportBtn.addEventListener("click", function () {
+        var msg = window.prompt("Describe the issue with this problem:");
+        if (!msg) return;
+        post(base + "/report", { message: msg }).then(function (res) {
+            alert(res.ok ? "Thanks! Your report was submitted."
+                         : (res.j.message || "Could not submit report."));
+        });
+    });
+    var noteEl = document.getElementById("eng-note");
+    if (noteEl) {
+        fetch(base + "/note").then(function (r) { return r.json(); }).then(function (res) {
+            if (res && res.data) noteEl.value = res.data.content || "";
+        }).catch(function () {});
+        document.getElementById("eng-note-save").addEventListener("click", function () {
+            post(base + "/note", { content: noteEl.value }).then(function (res) {
+                var s = document.getElementById("eng-note-status");
+                s.textContent = res.ok ? "Saved" : "Error";
+                setTimeout(function () { s.textContent = ""; }, 2000);
+            });
+        });
+    }
+})();
+</script>
 {% endblock %}

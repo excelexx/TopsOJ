@@ -5,15 +5,18 @@ import os
 import shutil
 import zipfile
 from io import BytesIO
-from datetime import datetime, timezone
-from math import floor, log
+from datetime import timezone
 import quicksort
-from application import limiter
 
 UTC = timezone.utc
 
 from helpers import *  # noqa
 from db import *
+from services.problem_feedback import (
+    ensure_difficulty_votes_table, validate_difficulty, difficulty_summary,
+    ensure_issue_reports_table, validate_report_message,
+    ensure_problem_notes_table, validate_note,
+    ensure_problem_upvotes_table)
 
 api = Blueprint("problem", __name__)
 
@@ -64,6 +67,12 @@ def problem(problem_id):
     if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/problems")
 
+    # Resolve the private org name once; it was re-queried in every render
+    # branch below (6-7 identical queries per request).
+    private_org_name = db.execute(
+        "SELECT name FROM organizations WHERE id=:oid",
+        oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None
+
     #determine next problem in chosen problem list
     
     plist=request.args.get("plist",default=-1)
@@ -112,12 +121,10 @@ def problem(problem_id):
         db.execute("SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?",
                    session["user_id"], problem_id)) == 1 if session.get("user_id") else False
 
-    tag_ids = [tag['tag_id'] for tag in db.execute("SELECT tag_id FROM problem_tags WHERE problem_id=:pid", pid=problem_id)]
-    tags = []
-
-    for tid in tag_ids:
-        tag_name = db.execute("SELECT name FROM tags WHERE id=:tid", tid=tid)[0]['name']
-        tags.append(tag_name)
+    # Single JOIN instead of one query per tag (was N+1).
+    tags = [row['name'] for row in db.execute(
+        ("SELECT t.name FROM tags t JOIN problem_tags pt ON t.id=pt.tag_id "
+         "WHERE pt.problem_id=:pid"), pid=problem_id)]
 
     sorted_tags = sorted(tags)
 
@@ -129,11 +136,11 @@ def problem(problem_id):
                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, team_account=team_account,
                                timed_mode=timed_mode, bookmarked=bookmarked,
                                plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
-                               private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+                               private_org_name=private_org_name)
     
     if team_account:
         flash("You are using a team account, so you aren't allowed to submit to problems!", "danger")
-        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=private_org_name), 400
 
     # Reached via POST
     ans = request.form.get("answer")
@@ -144,11 +151,11 @@ def problem(problem_id):
 
     if not ans:
         flash('Cannot submit an empty answer', 'danger')
-        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=private_org_name), 400
 
     if not verify_flag(ans):
         flash('Invalid answer', 'danger')
-        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 400
+        return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=private_org_name), 400
 
     check, returned = record_problem_submission(data, session['user_id'], problem_id, ans)#this function is defined in helpers.py
 
@@ -157,11 +164,11 @@ def problem(problem_id):
             flash(get_submission_lock_message(returned), 'danger')
             return render_template('problem/problem.html', data=data[0],
                                    tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
-                                   private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None), 429
+                                   private_org_name=private_org_name), 429
         flash('The answer you submitted was incorrect', 'danger')
         return render_template('problem/problem.html', data=data[0],
                                tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
-                               private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+                               private_org_name=private_org_name)
 
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
@@ -178,7 +185,7 @@ def problem(problem_id):
                            
                            plist_can_prev=plist_can_prev, plist_can_next=plist_can_next, plist_prev=plist_prev, plist_next=plist_next, plist=plist,
                            
-                           private_org_name=db.execute("SELECT name FROM organizations WHERE id=:oid", oid=data[0]["private_org"])[0]['name'] if data[0]["private"] else None)
+                           private_org_name=private_org_name)
 
 
 @api.route('<problem_id>/publish', methods=["POST"])
@@ -209,7 +216,7 @@ def publish_problem(problem_id):
     
     return redirect("/problem/" + problem_id)
 
-@api.route('<problem_id>/bookmark')
+@api.route('<problem_id>/bookmark', methods=["POST"])
 @login_required
 def bookmark_problem(problem_id):
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id", problem_id=problem_id)
@@ -230,6 +237,179 @@ def bookmark_problem(problem_id):
         return redirect("/problem/"+problem_id)
 
 
+def _difficulty_payload(problem_id, your_vote=None):
+    votes = [row['difficulty'] for row in db.execute(
+        "SELECT difficulty FROM problem_difficulty_votes WHERE problem_id=?",
+        problem_id)]
+    return difficulty_summary(votes, your_vote)
+
+
+@api.route('<problem_id>/difficulty', methods=['GET'])
+def get_problem_difficulty(problem_id):
+    """Community difficulty rating for a problem (avg, count, the caller's vote)."""
+    ensure_difficulty_votes_table(db)
+    your_vote = None
+    if session.get('user_id'):
+        mine = db.execute(
+            "SELECT difficulty FROM problem_difficulty_votes WHERE problem_id=? AND user_id=?",
+            problem_id, session['user_id'])
+        your_vote = mine[0]['difficulty'] if mine else None
+    return json_success(_difficulty_payload(problem_id, your_vote))
+
+
+@api.route('<problem_id>/difficulty', methods=['POST'])
+@login_required
+def vote_problem_difficulty(problem_id):
+    """Record (or update) the logged-in user's 1-5 difficulty vote."""
+    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+        return json_fail("Problem not found", 404)
+    payload = request.get_json(silent=True) or request.form
+    difficulty = validate_difficulty(payload.get("difficulty"))
+    if difficulty is None:
+        return json_fail("Difficulty must be an integer from 1 to 5", 400)
+    ensure_difficulty_votes_table(db)
+    db.execute(
+        "INSERT INTO problem_difficulty_votes (problem_id, user_id, difficulty) "
+        "VALUES (?, ?, ?)", problem_id, session['user_id'], difficulty)
+    return json_success(_difficulty_payload(problem_id, difficulty))
+
+
+@api.route('<problem_id>/report', methods=['POST'])
+@login_required
+def report_problem_issue(problem_id):
+    """Let a user flag an issue (wrong answer, typo, broken image) on a problem.
+
+    At most one open report per user per problem, to avoid duplicate spam.
+    """
+    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+        return json_fail("Problem not found", 404)
+    payload = request.get_json(silent=True) or request.form
+    message = validate_report_message(payload.get("message"))
+    if message is None:
+        return json_fail("A report message is required (max 2000 characters)", 400)
+    ensure_issue_reports_table(db)
+    if db.execute(("SELECT 1 FROM problem_issue_reports WHERE problem_id=? AND "
+                   "user_id=? AND status='open'"), problem_id, session['user_id']):
+        return json_success({"status": "already_reported"})
+    db.execute(("INSERT INTO problem_issue_reports (problem_id, user_id, message) "
+                "VALUES (?, ?, ?)"), problem_id, session['user_id'], message)
+    return json_success({"status": "reported"})
+
+
+@api.route('<problem_id>/note', methods=['GET'])
+@login_required
+def get_problem_note(problem_id):
+    """Return the caller's private note for a problem (empty string if none)."""
+    ensure_problem_notes_table(db)
+    rows = db.execute(
+        "SELECT content FROM problem_notes WHERE problem_id=? AND user_id=?",
+        problem_id, session['user_id'])
+    return json_success({"content": rows[0]['content'] if rows else ""})
+
+
+@api.route('<problem_id>/note', methods=['POST'])
+@login_required
+def save_problem_note(problem_id):
+    """Save (or clear) the caller's private note for a problem."""
+    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+        return json_fail("Problem not found", 404)
+    payload = request.get_json(silent=True) or request.form
+    content = validate_note(payload.get("content"))
+    if content is None:
+        return json_fail("Note is too long (max 10000 characters)", 400)
+    ensure_problem_notes_table(db)
+    if content.strip() == "":
+        db.execute("DELETE FROM problem_notes WHERE problem_id=? AND user_id=?",
+                   problem_id, session['user_id'])
+        return json_success({"content": "", "saved": False})
+    db.execute(("INSERT INTO problem_notes (problem_id, user_id, content) "
+                "VALUES (?, ?, ?)"), problem_id, session['user_id'], content)
+    return json_success({"content": content, "saved": True})
+
+
+def _upvote_payload(problem_id, user_id=None):
+    count = db.execute(
+        "SELECT COUNT(*) AS c FROM problem_upvotes WHERE problem_id=?",
+        problem_id)[0]['c']
+    upvoted = bool(user_id) and len(db.execute(
+        "SELECT 1 FROM problem_upvotes WHERE problem_id=? AND user_id=?",
+        problem_id, user_id)) > 0
+    return {"count": count, "upvoted": upvoted}
+
+
+@api.route('<problem_id>/upvote', methods=['GET'])
+def get_problem_upvotes(problem_id):
+    """Upvote count for a problem, plus whether the caller has upvoted."""
+    ensure_problem_upvotes_table(db)
+    return json_success(_upvote_payload(problem_id, session.get('user_id')))
+
+
+@api.route('<problem_id>/upvote', methods=['POST'])
+@login_required
+def toggle_problem_upvote(problem_id):
+    """Toggle the logged-in user's upvote on a problem."""
+    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+        return json_fail("Problem not found", 404)
+    ensure_problem_upvotes_table(db)
+    uid = session['user_id']
+    if db.execute("SELECT 1 FROM problem_upvotes WHERE problem_id=? AND user_id=?",
+                  problem_id, uid):
+        db.execute("DELETE FROM problem_upvotes WHERE problem_id=? AND user_id=?",
+                   problem_id, uid)
+    else:
+        db.execute("INSERT INTO problem_upvotes (problem_id, user_id) VALUES (?, ?)",
+                   problem_id, uid)
+    return json_success(_upvote_payload(problem_id, uid))
+
+
+@api.route('<problem_id>/stats', methods=['GET'])
+def get_problem_stats(problem_id):
+    """One call for a problem's engagement data: difficulty, upvotes, solves,
+    and (for a logged-in caller) whether they've noted it. Drives the problem
+    page's feedback panel without four separate requests."""
+    ensure_difficulty_votes_table(db)
+    ensure_problem_upvotes_table(db)
+    ensure_problem_notes_table(db)
+    uid = session.get('user_id')
+
+    your_vote = None
+    if uid:
+        mine = db.execute(
+            "SELECT difficulty FROM problem_difficulty_votes WHERE problem_id=? AND user_id=?",
+            problem_id, uid)
+        your_vote = mine[0]['difficulty'] if mine else None
+    solves = db.execute(
+        "SELECT COUNT(*) AS c FROM problem_solved WHERE problem_id=?",
+        problem_id)[0]['c']
+    has_note = bool(uid) and len(db.execute(
+        "SELECT 1 FROM problem_notes WHERE problem_id=? AND user_id=?",
+        problem_id, uid)) > 0
+    return json_success({
+        "difficulty": _difficulty_payload(problem_id, your_vote),
+        "upvotes": _upvote_payload(problem_id, uid),
+        "solves": solves,
+        "has_note": has_note,
+    })
+
+
+@api.route('notes/mine', methods=['GET'])
+@login_required
+def my_problem_notes():
+    """The caller's personal study index: every problem they've noted."""
+    ensure_problem_notes_table(db)
+    rows = db.execute(
+        ("SELECT n.problem_id, p.name AS problem_name, n.content, n.updated_at "
+         "FROM problem_notes n LEFT JOIN problems p ON n.problem_id = p.id "
+         "WHERE n.user_id=? ORDER BY n.updated_at DESC"), session['user_id'])
+    notes = [{
+        "problem_id": r["problem_id"],
+        "problem_name": r["problem_name"],
+        "snippet": (r["content"] or "")[:200],
+        "updated_at": r["updated_at"],
+    } for r in rows]
+    return json_success({"notes": notes})
+
+
 @api.route('<problem_id>/editorial')
 @login_required
 def problem_editorial(problem_id):
@@ -240,7 +420,8 @@ def problem_editorial(problem_id):
     if len(data) == 0:
         return render_template("problem/problem_noexist.html"), 404
 
-    if data[0]["draft"] == 1 and session["admin"] != 1:
+    if data[0]["draft"] == 1 and not check_perm(
+            ["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]):
         return render_template("problem/problem_noexist.html"), 404
 
     # Ensure user has perms to view the problem (if private)
@@ -286,9 +467,9 @@ def editproblem(problem_id):
     
     new_name = request.form.get("name")
     new_description_md = request.form.get("description_md")
-    new_description_html = request.form.get("description_html")
+    new_description_html = sanitize_html(request.form.get("description_html"))
     new_hint_md = request.form.get("hints_md")
-    new_hint_html = request.form.get("hints_html")
+    new_hint_html = sanitize_html(request.form.get("hints_html"))
     new_category = data[0]["category"] if data[0]["private"] else request.form.get("category")
     new_points = int(request.form.get("point_value"))
     new_answer = request.form.get("answer")
@@ -332,11 +513,12 @@ def editproblem(problem_id):
     new_description_md = new_description_md.replace('\r', '')
     if not new_hint_md:
         new_hint_md = ""
+    new_flag_hint = request.form.get("flag_hint") or ""
 
     db.execute(("UPDATE problems SET name=:name, category=:category, point_value=:pv, "
                 "flag=:flag, flag_hint=:fhint, instanced=:inst WHERE id=:problem_id"),
                name=new_name, category=new_category, pv=new_points,
-               problem_id=problem_id, flag=new_answer, fhint="",
+               problem_id=problem_id, flag=new_answer, fhint=new_flag_hint,
                inst=new_instanced)
     db.execute(
         ("UPDATE users SET total_points=total_points+:dpv WHERE id IN "
@@ -405,7 +587,7 @@ def problem_editeditorial(problem_id):
     new_editorial_md = request.form.get("editorial_md")
     new_editorial_md = new_editorial_md.replace('\r', '')
 
-    new_editorial_html = request.form.get("editorial_html")
+    new_editorial_html = sanitize_html(request.form.get("editorial_html"))
     new_editorial_html = new_editorial_html.replace('\r', '')
     
     if not new_editorial_md or not new_editorial_html:

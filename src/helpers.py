@@ -2,7 +2,7 @@ import hashlib
 import json
 import jwt
 import logging
-import math
+import os
 import secrets
 import re
 import requests
@@ -11,9 +11,18 @@ from typing import Optional
 from datetime import datetime, timedelta, timezone, date
 from functools import wraps
 
+from services.scoring import dynamic_score
+from services.answers import answers_match
+
 from flask import redirect, request, session, flash, make_response, render_template, current_app
 from flask_mail import Message
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
+
+# A valid password hash used to equalise login response timing when a username
+# does not exist, preventing timing-based username enumeration. Computed once at
+# import so the comparison does real PBKDF2 work (a malformed hash would return
+# instantly and defeat the purpose).
+_DUMMY_PW_HASH = generate_password_hash("topsoj-timing-equaliser")
 
 
 USER_PERM = {
@@ -231,7 +240,10 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
                             "lock_type": MCQ_LOCK_TYPE,
                             "lock_until": lock_until.isoformat() + "Z",
                         }
-    check = data[0]["flag"] == ans
+    # Single-letter A-E answers are multiple-choice selections; match those
+    # case-insensitively ('a' == 'A'). Everything else stays case-sensitive.
+    is_letter_choice = bool(re.fullmatch(r"[A-Ea-e]", str(data[0]["flag"]).strip()))
+    check = answers_match(ans, data[0]["flag"], case_insensitive=is_letter_choice)
     db.execute(
         ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
          "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile, :zen)"),
@@ -326,8 +338,13 @@ def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems W
 
     if (contest_problem):
         p_number = int(data[0]['name'].split()[-1])
-        increment = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) + 1).zfill(2), s)
-        decrement = lambda s: re.sub(r'(\d+)$', lambda match: str(int(match.group()) - 1).zfill(2), s)
+
+        def increment(s):
+            return re.sub(r'(\d+)$', lambda m: str(int(m.group()) + 1).zfill(2), s)
+
+        def decrement(s):
+            return re.sub(r'(\d+)$', lambda m: str(int(m.group()) - 1).zfill(2), s)
+
         if p_number > 1:
             can_prev = True
             prev = "/problem/"+decrement(data[0]['id'])
@@ -361,7 +378,7 @@ def json_fail(message: str, http_code: int):
     Return the fail message as a JSON response with the specified http code
     """
     resp = make_response((json.dumps({"status": "fail", "message": message}), http_code))
-    print(message)
+    logging.getLogger("TOPSOJ").debug("API fail (%s): %s", http_code, message)
     resp.headers['Content-Type'] = 'application/json; charset=utf-8'
     return resp
 
@@ -431,7 +448,8 @@ def api_logged_in() -> bool:
     else:
         api_created_at = date_str
     
-    return len(user) == 1 and now - api_created_at < timedelta(days=14)
+    expiry_days = current_app.config.get("API_KEY_EXPIRY_DAYS", 14)
+    return len(user) == 1 and now - api_created_at < timedelta(days=expiry_days)
 
 def api_perm(perms) -> bool:
     """
@@ -599,7 +617,7 @@ def generate_password():
 
 def send_email(subject, sender, recipients, text, bcc=None):
     from application import mail
-    logger = logging.getLogger("CTFOJ")
+    logger = logging.getLogger("TOPSOJ")
     message = Message(subject, sender=sender, recipients=recipients, html=text, bcc=bcc)
     try:
         mail.send(message)
@@ -609,9 +627,111 @@ def send_email(subject, sender, recipients, text, bcc=None):
     return True
 
 
+import bleach
+
+# Tags/attributes allowed in user-authored HTML (Markdown output + KaTeX
+# markup). bleach strips everything else, including <script>, event handlers,
+# inline styles, and dangerous URL schemes.
+_SANITIZE_TAGS = set(bleach.sanitizer.ALLOWED_TAGS) | {
+    'p', 'br', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'span', 'div',
+    'img', 'del', 'ins', 'sup', 'sub', 'u', 's', 'dl', 'dt', 'dd',
+    'table', 'thead', 'tbody', 'tr', 'th', 'td'}
+_SANITIZE_ATTRS = {
+    '*': ['class'],
+    'a': ['href', 'title', 'target', 'rel'],
+    'img': ['src', 'alt', 'title', 'width', 'height'],
+    'td': ['colspan', 'rowspan', 'align'],
+    'th': ['colspan', 'rowspan', 'align'],
+}
+_SANITIZE_PROTOCOLS = ['http', 'https', 'mailto']
+
+
+def sanitize_html(html):
+    """Sanitize user-supplied HTML, preserving Markdown and KaTeX markup.
+
+    Returns falsy input (None / "") unchanged so callers that expect those
+    keep working.
+    """
+    if not html:
+        return html
+    return bleach.clean(html, tags=_SANITIZE_TAGS, attributes=_SANITIZE_ATTRS,
+                        protocols=_SANITIZE_PROTOCOLS, strip=True)
+
+
+def is_safe_next_url(target):
+    """Return True only for same-site relative redirect targets.
+
+    Requires a single leading slash and rejects protocol-relative forms like
+    //host and /\\host (which browsers treat as absolute), preventing open
+    redirects.
+    """
+    if not target or not target.startswith('/'):
+        return False
+    if target.startswith('//') or target.startswith('/\\'):
+        return False
+    return True
+
+
 def read_file(filename):
     with open(filename, 'r', errors='ignore') as file:
         return file.read()
+
+
+def rank_window(r, total, span=3, size=7):
+    """Window bounds for showing a ranked row together with its neighbors.
+
+    Given a 1-based rank ``r`` within ``total`` rows, return
+    ``(start_rank, fetch_limit)`` for a window of up to ``size`` rows centered
+    on ``r`` and clamped to the top/bottom of the list. Used by /api/rankings
+    "username mode" and kept as a pure function so it can be unit-tested without
+    a database. ``start_rank`` is 1-based (callers pass ``start_rank - 1`` as the
+    SQL OFFSET).
+    """
+    before = r - 1
+    after = total - r
+    if before >= span and after >= span:
+        return r - span, size
+    if before < span:
+        return 1, min(size, total)
+    return total - min(size, total) + 1, min(size, total)
+
+
+def is_org_member(org_id, user_id):
+    """Return True if user_id is a member of organization org_id.
+
+    Centralizes the membership existence check that was inlined across the
+    problem/contest/organization handlers.
+    """
+    from application import db  # local import avoids a circular import
+    return bool(db.execute(
+        "SELECT 1 FROM organization_members WHERE org_id=? AND user_id=?",
+        org_id, user_id))
+
+
+def read_problem_metadata(problem_id):
+    """Return a problem's description/hints/editorial markdown and HTML.
+
+    Consolidates the block that was copy-pasted across the problem API routes.
+    editorial_html falls back to '' when the file doesn't exist.
+    """
+    # Defense in depth: problem_id is interpolated into a filesystem path.
+    # Current callers DB-validate it, but guard here too so a future caller
+    # can't trigger a path escape (e.g. problem_id == "..").
+    if not verify_text(str(problem_id)):
+        return {key: "" for key in (
+            "description_md", "description_html", "hints_md", "hints_html",
+            "editorial_md", "editorial_html")}
+    base = f"metadata/problems/{problem_id}"
+    editorial_html_path = f"{base}/editorial.html"
+    return {
+        "description_md": read_file(f"{base}/description.md"),
+        "description_html": read_file(f"{base}/description.html"),
+        "hints_md": read_file(f"{base}/hints.md"),
+        "hints_html": read_file(f"{base}/hints.html"),
+        "editorial_md": read_file(f"{base}/editorial.md"),
+        "editorial_html": (read_file(editorial_html_path)
+                           if os.path.exists(editorial_html_path) else ""),
+    }
 
 
 def write_file(filename, text):
@@ -641,7 +761,7 @@ def check_captcha(secret, response, sitekey):
     if not response:  # No captcha, possibly if the request is made by a naive script
         flash('CAPTCHA invalid', 'danger')
         return False
-    logger = logging.getLogger("CTFOJ")
+    logger = logging.getLogger("TOPSOJ")
     try:
         captcha = requests.post(
             'https://hcaptcha.com/siteverify',
@@ -692,9 +812,8 @@ def update_dyn_score(contest_id, problem_id, update_curr_user=True):
     N_min = check[0]["score_min"]
     N_max = check[0]["score_max"]
     N_users = check[0]["score_users"]
-    d = 11 * math.log(N_max - N_min) + N_users
-    old_points = min(math.ceil(math.e**((d - solves + 1) / 11) + N_min), N_max)
-    new_points = min(math.ceil(math.e**((d - solves) / 11) + N_min), N_max)
+    old_points = dynamic_score(N_min, N_max, N_users, solves - 1)
+    new_points = dynamic_score(N_min, N_max, N_users, solves)
     point_diff = new_points - old_points
 
     # Set new point value of problem
@@ -760,10 +879,16 @@ def login_chk(rows):
     Used by login() in application.py
     rows is a result of a db query for the user
     """
-    logger = logging.getLogger("CTFOJ")
-    # Check if username and password match db entry
-    if len(rows) != 1 or not check_password_hash(rows[0]["password"],
-                                                 request.form.get("password")):
+    logger = logging.getLogger("TOPSOJ")
+    submitted = request.form.get("password") or ""
+    # Always run a hash comparison (against a dummy when the user is missing) so
+    # response timing can't reveal whether a username exists.
+    if len(rows) != 1:
+        check_password_hash(_DUMMY_PW_HASH, submitted)
+        password_ok = False
+    else:
+        password_ok = check_password_hash(rows[0]["password"], submitted)
+    if not password_ok:
         flash('Incorrect username/password', 'danger')
         logger.info(f"Incorrect login attempt from IP {request.remote_addr}",
                     extra={"section": "auth"})
@@ -791,11 +916,12 @@ def api_login_chk(rows):
     Used in api.py
     rows is a result of a db query for the user
     """
-    logger = logging.getLogger("CTFOJ")
+    logger = logging.getLogger("TOPSOJ")
     # Check if username and password match db entry
     if len(rows) != 1:
-        #simulate the time required for password check
-        check_password_hash("dummy_hash", "dummy_password")
+        # Equalise timing with a real hash comparison (a malformed hash string
+        # would return instantly and not mask the missing-user case).
+        check_password_hash(_DUMMY_PW_HASH, request.form.get("password") or "")
         return "Incorrect username/password", 401
 
     if not check_password_hash(rows[0]["password"],

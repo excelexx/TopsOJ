@@ -359,18 +359,24 @@
                         <strong>Tag visibility</strong>
                         <div class="settings-muted">Show or hide tags in lists.</div>
                     </div>
-                    <a class="btn settings-btn" href="/settings/toggletags" role="button">
-                        Toggle <span class="badge settings-toggle-badge ms-2">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
-                    </a>
+                    <form method="post" action="/settings/toggletags" style="display: inline;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button class="btn settings-btn" type="submit">
+                            Toggle <span class="badge settings-toggle-badge ms-2">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
+                        </button>
+                    </form>
                 </div>
                 <div class="settings-action">
                     <div>
                         <strong>Timed mode</strong>
                         <div class="settings-muted">Track how long you solve problems.</div>
                     </div>
-                    <a class="btn settings-btn" href="/settings/toggletimed" id="timedmodetoggle" role="button">
-                        Toggle <span class="badge settings-toggle-badge ms-2">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
-                    </a>
+                    <form method="post" action="/settings/toggletimed" style="display: inline;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button class="btn settings-btn" type="submit" id="timedmodetoggle">
+                            Toggle <span class="badge settings-toggle-badge ms-2">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

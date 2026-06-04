@@ -1,6 +1,5 @@
 from flask import Blueprint, redirect, current_app as app, request, session
 import os
-from os.path import exists
 import uuid
 import logging
 from application import csrf
@@ -9,7 +8,7 @@ from flask_limiter.util import get_remote_address
 
 from helpers import *  # noqa
 from db import db
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 import problem_recommend
@@ -141,6 +140,10 @@ def zen_session():
 @api.route("/zen/<contest_id>")
 @api_login_required
 def zen_contest_session(contest_id):
+    # contest_id flows into os.path.join(..., contest_id, ...); reject anything
+    # outside [\w-] (e.g. "..") so it can't escape metadata/contests.
+    if not verify_text(contest_id):
+        return json_fail("Invalid contest", 400)
     pool_path = _zen_pool_path(contest_id)
     pool = zen.load_cached_eligible_pool(pool_path)
     session_state = session.get("zen_session_state", {})
@@ -571,7 +574,6 @@ def api_submit_problem():
     user_rows = db.execute("SELECT * FROM users WHERE id = ?", user_id)
     if len(user_rows) == 0:
         return json_fail("User not found", 404)
-    user_data = user_rows[0]
 
     problem_id=request.form.get("problem_id")
     if not problem_id:
@@ -630,8 +632,6 @@ def rankings():
         }
     }
     '''
-    modifier = "WHERE verified=1 AND banned=0"
-    args = []
     page = request.form.get("page")
     try:
         page = int(page)
@@ -641,221 +641,84 @@ def rankings():
     offset = (int(page) - 1) * 30
 
     leaderboard_type = request.form.get("leaderboard_type")
-    if leaderboard_type not in ["total points","rating","triangulate","mental math"]:
+    if leaderboard_type not in ["total points", "rating", "triangulate", "mental math"]:
         leaderboard_type = "total points"
-    
+
     username = request.form.get("username")
     use_username_mode = bool(username)
-    rank_offset = offset   # will be overwritten in username mode
+    rank_offset = offset   # overwritten in username mode
 
-    if leaderboard_type == "total points":
-        if not use_username_mode:
-            # Leaderboard ordered by total points
+    # Each leaderboard type maps to three queries that share one ORDER BY:
+    #   base  - SELECT the rows; the caller appends LIMIT/OFFSET
+    #   count - total number of ranked rows
+    #   rank  - 1-based rank of `username` (username mode)
+    # The verified/banned filter is a constant and game_type is bound as a
+    # parameter, so no user-controlled value is interpolated into the SQL text.
+    def user_spec(points_col):
+        order = f"{points_col} DESC, id ASC"
+        return {
+            "base": f"SELECT username, id AS uid, {points_col} AS points FROM users "
+                    f"WHERE verified=1 AND banned=0 ORDER BY {order}",
+            "count": "SELECT COUNT(*) AS cnt FROM users WHERE verified=1 AND banned=0",
+            "rank": f"SELECT ranking FROM (SELECT ROW_NUMBER() OVER (ORDER BY {order}) "
+                    "AS ranking, username FROM users WHERE verified=1 AND banned=0) "
+                    "ranked WHERE username = ?",
+            "params": [],
+            "rank_params": [username],
+        }
+
+    def game_spec(game_type):
+        order = "gl.score ASC, gl.user_id ASC"
+        src = ("FROM game_leaderboard AS gl JOIN users AS u ON gl.user_id = u.id "
+               "WHERE gl.game_type = ?")
+        return {
+            "base": f"SELECT gl.user_id AS uid, gl.score AS points, "
+                    f"u.username AS username, u.rating {src} ORDER BY {order}",
+            "count": f"SELECT COUNT(*) AS cnt {src}",
+            "rank": f"SELECT ranking FROM (SELECT ROW_NUMBER() OVER (ORDER BY {order}) "
+                    f"AS ranking, u.username {src}) ranked WHERE username = ?",
+            "params": [game_type],
+            "rank_params": [game_type, username],
+        }
+
+    spec = {
+        "total points": user_spec("total_points"),
+        "rating": user_spec("rating"),
+        "triangulate": game_spec("triangulate"),
+        "mental math": game_spec("mentalmath"),
+    }[leaderboard_type]
+
+    cnt = db.execute(spec["count"], *spec["params"])
+    if not use_username_mode:
+        leaderboard = db.execute(
+            spec["base"] + " LIMIT 30 OFFSET ?", *spec["params"], offset)
+    else:
+        # username mode: find the user's global rank, then fetch a window of
+        # neighbors centered on it.
+        r_data = db.execute(spec["rank"], *spec["rank_params"])
+        if not r_data:
+            leaderboard = []
+        else:
+            r = r_data[0]['ranking']
+            total = cnt[0]['cnt'] if cnt else 0
+            start_rank, fetch_limit = rank_window(r, total)
             leaderboard = db.execute(
-                f"SELECT username, id AS uid, total_points AS points FROM users {modifier} ORDER BY total_points DESC, id ASC LIMIT 30 OFFSET ?", *args, offset)
-            cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
-        else:
-            # username mode: first compute global ranking r
-            r_data = db.execute("""
-                SELECT ranking FROM (
-                    SELECT ROW_NUMBER() OVER (ORDER BY total_points DESC, id ASC) AS ranking, username
-                    FROM users 
-                    WHERE verified=1 AND banned=0
-                ) ranked 
-                WHERE username = ?
-            """, username)
-            cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
-            if not r_data:
-                leaderboard = []
-            else:
-                r = r_data[0]['ranking']
-                total = cnt[0]['cnt'] if cnt else 0
-                before = r - 1
-                after = total - r
-                if before >= 3 and after >= 3:
-                    start_rank = r - 3
-                    fetch_limit = 7
-                elif before < 3:
-                    start_rank = 1
-                    fetch_limit = min(7, total)
-                else:
-                    start_rank = total - min(7, total) + 1
-                    fetch_limit = min(7, total)
-                leaderboard = db.execute(
-                    f"SELECT username, id AS uid, total_points AS points FROM users {modifier} ORDER BY total_points DESC, id ASC LIMIT ? OFFSET ?", 
-                    fetch_limit, start_rank - 1)
-                rank_offset = start_rank - 1
+                spec["base"] + " LIMIT ? OFFSET ?",
+                *spec["params"], fetch_limit, start_rank - 1)
+            rank_offset = start_rank - 1
 
-    elif leaderboard_type == "rating":
-        if not use_username_mode:
-            # Leaderboard ordered by rating
-            leaderboard = db.execute(
-                f"SELECT username, id AS uid, rating AS points FROM users {modifier} ORDER BY rating DESC, id ASC LIMIT 30 OFFSET ?", *args, offset)
-            cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
-        else:
-            # username mode: first compute global ranking r
-            r_data = db.execute("""
-                SELECT ranking FROM (
-                    SELECT ROW_NUMBER() OVER (ORDER BY rating DESC, id ASC) AS ranking, username
-                    FROM users 
-                    WHERE verified=1 AND banned=0
-                ) ranked 
-                WHERE username = ?
-            """, username)
-            cnt = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)
-            if not r_data:
-                leaderboard = []
-            else:
-                r = r_data[0]['ranking']
-                total = cnt[0]['cnt'] if cnt else 0
-                before = r - 1
-                after = total - r
-                if before >= 3 and after >= 3:
-                    start_rank = r - 3
-                    fetch_limit = 7
-                elif before < 3:
-                    start_rank = 1
-                    fetch_limit = min(7, total)
-                else:
-                    start_rank = total - min(7, total) + 1
-                    fetch_limit = min(7, total)
-                leaderboard = db.execute(
-                    f"SELECT username, id AS uid, rating AS points FROM users {modifier} ORDER BY rating DESC, id ASC LIMIT ? OFFSET ?", 
-                    fetch_limit, start_rank - 1)
-                rank_offset = start_rank - 1
-
-    elif leaderboard_type == "triangulate":
-        if not use_username_mode:
-            leaderboard = db.execute("""
-                SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
-                FROM game_leaderboard AS gl
-                JOIN users AS u ON gl.user_id = u.id
-                WHERE gl.game_type = 'triangulate'
-                ORDER BY gl.score ASC, gl.user_id ASC 
-                LIMIT 30 OFFSET ?
-            """, offset)
-            cnt = db.execute("""
-                SELECT COUNT(*) AS cnt 
-                FROM game_leaderboard AS gl
-                JOIN users AS u ON gl.user_id = u.id
-                WHERE gl.game_type = 'triangulate'
-            """)
-        else:
-            # username mode: first compute global ranking r
-            r_data = db.execute("""
-                SELECT ranking FROM (
-                    SELECT ROW_NUMBER() OVER (ORDER BY gl.score ASC, gl.user_id ASC) AS ranking, u.username
-                    FROM game_leaderboard AS gl
-                    JOIN users AS u ON gl.user_id = u.id
-                    WHERE gl.game_type = 'triangulate'
-                ) ranked 
-                WHERE username = ?
-            """, username)
-            cnt = db.execute("""
-                SELECT COUNT(*) AS cnt 
-                FROM game_leaderboard AS gl
-                JOIN users AS u ON gl.user_id = u.id
-                WHERE gl.game_type = 'triangulate'
-            """)
-            if not r_data:
-                leaderboard = []
-            else:
-                r = r_data[0]['ranking']
-                total = cnt[0]['cnt'] if cnt else 0
-                before = r - 1
-                after = total - r
-                if before >= 3 and after >= 3:
-                    start_rank = r - 3
-                    fetch_limit = 7
-                elif before < 3:
-                    start_rank = 1
-                    fetch_limit = min(7, total)
-                else:
-                    start_rank = total - min(7, total) + 1
-                    fetch_limit = min(7, total)
-                leaderboard = db.execute("""
-                    SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
-                    FROM game_leaderboard AS gl
-                    JOIN users AS u ON gl.user_id = u.id
-                    WHERE gl.game_type = 'triangulate'
-                    ORDER BY gl.score ASC, gl.user_id ASC 
-                    LIMIT ? OFFSET ?
-                """, fetch_limit, start_rank - 1)
-                rank_offset = start_rank - 1
-
-    elif leaderboard_type == "mental math":
-        if not use_username_mode:
-            leaderboard = db.execute("""
-                SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
-                FROM game_leaderboard AS gl
-                JOIN users AS u ON gl.user_id = u.id
-                WHERE gl.game_type = 'mentalmath'
-                ORDER BY gl.score ASC, gl.user_id ASC
-                LIMIT 30 OFFSET ?
-            """, offset)
-            cnt = db.execute("""
-                SELECT COUNT(*) AS cnt
-                FROM game_leaderboard AS gl
-                JOIN users AS u ON gl.user_id = u.id
-                WHERE gl.game_type = 'mentalmath'
-            """)
-        else:
-            # username mode: first compute global ranking r
-            r_data = db.execute("""
-                SELECT ranking FROM (
-                    SELECT ROW_NUMBER() OVER (ORDER BY gl.score ASC, gl.user_id ASC) AS ranking, u.username
-                    FROM game_leaderboard AS gl
-                    JOIN users AS u ON gl.user_id = u.id
-                    WHERE gl.game_type = 'mentalmath'
-                ) ranked 
-                WHERE username = ?
-            """, username)
-            cnt = db.execute("""
-                SELECT COUNT(*) AS cnt
-                FROM game_leaderboard AS gl
-                JOIN users AS u ON gl.user_id = u.id
-                WHERE gl.game_type = 'mentalmath'
-            """)
-            if not r_data:
-                leaderboard = []
-            else:
-                r = r_data[0]['ranking']
-                total = cnt[0]['cnt'] if cnt else 0
-                before = r - 1
-                after = total - r
-                if before >= 3 and after >= 3:
-                    start_rank = r - 3
-                    fetch_limit = 7
-                elif before < 3:
-                    start_rank = 1
-                    fetch_limit = min(7, total)
-                else:
-                    start_rank = total - min(7, total) + 1
-                    fetch_limit = min(7, total)
-                leaderboard = db.execute("""
-                    SELECT gl.user_id AS uid, gl.score AS points, u.username AS username, u.rating
-                    FROM game_leaderboard AS gl
-                    JOIN users AS u ON gl.user_id = u.id
-                    WHERE gl.game_type = 'mentalmath'
-                    ORDER BY gl.score ASC, gl.user_id ASC
-                    LIMIT ? OFFSET ?
-                """, fetch_limit, start_rank - 1)
-                rank_offset = start_rank - 1
-
-    # assign unique global ranking to every returned user (works for both page mode and username mode)
+    # assign a unique global ranking to every returned row (both modes)
     for i, user in enumerate(leaderboard):
         user['ranking'] = rank_offset + i + 1
-    
+
     cnt = cnt[0]['cnt']
-    results = {}
-    results['users'] = leaderboard
-    results['length'] = cnt
-    return json_success(results)
+    return json_success({'users': leaderboard, 'length': cnt})
 
 
 @api.route('/newpvprecord', methods=['POST'])
 @limiter.limit("5 per minute", methods=["POST"], key_func=not_count_limit)
 @csrf.exempt
+@api_login_required
 def new_pvp_record():
     winner_id = request.form.get("winner")
     loser_id = request.form.get("loser")
@@ -868,6 +731,18 @@ def new_pvp_record():
 
     if winner_id == loser_id:
         return json_fail("Winner and loser cannot be the same person", 400)
+
+    # Only a participant (or staff) may record a match -- previously this endpoint
+    # was unauthenticated, letting anyone forge results and merge PvP groups.
+    reporter = get_user_id()
+    if (not api_perm(["ADMIN", "SUPERADMIN"])
+            and reporter not in (winner_id, loser_id)):
+        return json_fail("You can only record matches you played in", 403)
+
+    existing = {row["id"] for row in db.execute(
+        "SELECT id FROM users WHERE id IN (?)", [winner_id, loser_id])}
+    if winner_id not in existing or loser_id not in existing:
+        return json_fail("Winner and loser must be valid users", 400)
 
     try:
         db.execute("BEGIN TRANSACTION")
@@ -892,8 +767,7 @@ def new_pvp_record():
 
     except Exception as e:
         db.execute("ROLLBACK")
-        # 记录错误日志
-        print(f"Database Error: {e}") 
+        logging.getLogger("TOPSOJ").exception("Database error: %s", e)
         return json_fail("Server database error", 500)
     
 @api.route('/pvpleaderboard', methods=['GET'])
@@ -1007,7 +881,7 @@ def pvp_leaderboard():
         
 
     except Exception as e:
-        print(f"Error generating leaderboard: {e}")
+        logging.getLogger("TOPSOJ").exception("Error generating leaderboard: %s", e)
         return json_fail("Failed to generate leaderboard", 500)
 
 
@@ -1124,22 +998,10 @@ def public_problem():
     if data[0]['private']:
         return json_fail("Problem is private", 403)
     
-    hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")
-    hints_html = read_file(f"metadata/problems/{problem_id}/hints.html")
-    editorial_md = read_file(f"metadata/problems/{problem_id}/editorial.md")
-    editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html") if exists(f"metadata/problems/{problem_id}/editorial.html") else ""
-    description_md = read_file(f"metadata/problems/{problem_id}/description.md")
-    description_html = read_file(f"metadata/problems/{problem_id}/description.html")
-
     can_next, can_prev, nxt, prev = get_nxt_prev(data, problem_id)
 
     returns = {
-        "description_md": description_md,
-        "description_html": description_html,
-        "hints_md": hints_md,
-        "hints_html": hints_html,
-        "editorial_md": editorial_md,
-        "editorial_html": editorial_html,
+        **read_problem_metadata(problem_id),
         "flag_hint": data[0]["flag_hint"],
         "point_value": data[0]["point_value"],
         "problem_name": data[0]['name'],
@@ -1164,29 +1026,22 @@ def private_problem():
     if not data[0]['private']:
         return json_fail("Problem is public, please use /publicproblem path", 403)
     
-    if not check_perm(["ADMIN", "SUPERADMIN"]) and not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=data[0]["private_org"], uid=session["user_id"]):
+    if not check_perm(["ADMIN", "SUPERADMIN"]) and not is_org_member(data[0]["private_org"], session["user_id"]):
         return json_fail("You do not have permission to view this problem", 403)
     
-    hints_md = read_file(f"metadata/problems/{problem_id}/hints.md")
-    hints_html = read_file(f"metadata/problems/{problem_id}/hints.html")
-    editorial_md = read_file(f"metadata/problems/{problem_id}/editorial.md")
-    editorial_html = read_file(f"metadata/problems/{problem_id}/editorial.html") if exists(f"metadata/problems/{problem_id}/editorial.html") else ""
-    description_md = read_file(f"metadata/problems/{problem_id}/description.md")
-    description_html = read_file(f"metadata/problems/{problem_id}/description.html")
-
     returns = {
-        "description_md": description_md,
-        "description_html": description_html,
-        "hints_md": hints_md,
-        "hints_html": hints_html,
-        "editorial_md": editorial_md,
-        "editorial_html": editorial_html,
+        **read_problem_metadata(problem_id),
         "flag_hint": data[0]["flag_hint"],
     }
     return json_success(returns)
 
 @api.route("/problemanswer")
 def problem_answer():
+    # Revealing a problem's answer is privileged: require an authenticated
+    # session or API key belonging to a content/problem manager or admin.
+    if not api_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]):
+        return json_fail("Unauthorized", 401)
+
     if "id" not in request.args:
         return json_fail("Must provide problem ID", 400)
     problem_id = request.args["id"]
@@ -1259,7 +1114,7 @@ def private_contest_problem():
                       cid=contest_id, pid=problem_id)
     if len(data) == 0 or (data[0]["draft"] and not has_perm):
         return json_fail("Problem not found", 404)
-    if not check_perm(["ADMIN", "SUPERADMIN"]) and not db.execute("SELECT user_id FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=find_org_given_contest_id(data[0]["contest_id"]), uid=session["user_id"]):
+    if not check_perm(["ADMIN", "SUPERADMIN"]) and not is_org_member(find_org_given_contest_id(data[0]["contest_id"]), session["user_id"]):
         return json_fail("You do not have permission to view this contest", 403)
 
     start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
@@ -1294,18 +1149,18 @@ def contest_scoreboard(contest_id):
     if request.args.get("key") != contest_info[0]["scoreboard_key"]:
         return json_fail('Invalid token', 401)
 
+    # The JOIN already provides each row's username, so there's no need to load
+    # the entire users table to map user_id -> username on every poll.
     data = db.execute(
         ("SELECT user_id, points, lastAC, username FROM contest_users "
          "JOIN users on user_id=users.id WHERE contest_users.contest_id=:cid AND "
          "hidden=0 ORDER BY points DESC, lastAC ASC"),
         cid=contest_id)
-    teams = db.execute("SELECT id, username FROM users")
-    teams = {x["id"]: x["username"] for x in teams}
     ret = {"standings": []}
     for i in range(len(data)):
         ret["standings"].append({
             "pos": i + 1,
-            "team": teams[data[i]["user_id"]],
+            "team": data[i]["username"],
             "score": data[i]["points"],
         })
 
@@ -1321,7 +1176,10 @@ def public_contest_user():
         return json_fail("Must provide username", 400)
     contest_id = request.args["cid"]
     username = request.args["username"]
-    user_id = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+    user_rows = db.execute("SELECT id FROM users WHERE username=:username", username=username)
+    if not user_rows:
+        return json_fail("User not found", 404)
+    user_id = user_rows[0]['id']
     user_info = db.execute("SELECT end_time FROM contest_users WHERE user_id=:uid AND contest_id=:cid", uid=user_id, cid=contest_id)
     if not user_info:
         return json_fail("User not found", 404)
@@ -1331,8 +1189,10 @@ def public_contest_user():
 def contests():
     if "id" not in request.args:
         return json_fail("Must specify ids", 400)
-    ids = request.args["id"].split(",")
-    res = db.execute("SELECT * FROM contests WHERE id IN (?)", ids)
+    # Cap the number of ids so a single request can't fan out into hundreds of
+    # description-file reads below.
+    ids = [i for i in request.args["id"].split(",") if i][:25]
+    res = db.execute("SELECT * FROM contests WHERE id IN (?)", ids) if ids else []
     returns = {}
     for item in res:
         returns[str(item["id"])+"_md"] = read_file(f"metadata/contests/{item['id']}/description.md")
@@ -1357,6 +1217,8 @@ def organization():
         return json_fail("Must specify id", 400)
     org_id = request.args["id"]
     res = db.execute("SELECT * FROM organizations WHERE id=:oid", oid=org_id)
+    if len(res) == 0:
+        return json_fail("Organization not found", 404)
     description_md = read_file(f"metadata/organizations/{org_id}.md")
     description_html = read_file(f"metadata/organizations/{org_id}.html")
     returns = {
@@ -1372,7 +1234,10 @@ def profiledata():
     uid = request.args["id"] if "id" in request.args else -1
     username = request.args["username"] if "username" in request.args else None
     if username:
-        uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+        rows = db.execute("SELECT id FROM users WHERE username=:username", username=username)
+        if not rows:
+            return json_fail("User not found", 404)
+        uid = rows[0]['id']
     data = db.execute("SELECT * FROM users WHERE id=:uid", uid=uid)
     if len(data) == 0:
         return json_fail("User not found", 404)
@@ -1466,7 +1331,10 @@ def rating():
     uid = request.args["id"] if "id" in request.args else None
     username = request.args["username"] if "username" in request.args else None
     if username:
-        uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]['id']
+        rows = db.execute("SELECT id FROM users WHERE username=:username", username=username)
+        if not rows:
+            return json_fail("User not found", 404)
+        uid = rows[0]['id']
     data = db.execute("SELECT rating FROM users WHERE id=:uid", uid=uid)
     if len(data) == 0:
         return json_fail("User not found", 404)
@@ -1485,10 +1353,25 @@ def homepage():
     return _homepage()
 
 
+def _strip_layout_prefix(text):
+    """Homepage files are stored as "<layout-digit>\\n<content>"; the leading
+    digit is layout metadata, not content, so strip it before display."""
+    if text[:1] in ("1", "2") and text[1:2] == "\n":
+        return text[2:]
+    return text
+
+
+def _read_homepage_part(filename):
+    try:
+        return _strip_layout_prefix(read_file(filename))
+    except FileNotFoundError:
+        return ""
+
+
 def _homepage():
     returns = {
-	"data_md" : read_file(f"metadata/homepage.md"),
-	"data_html" : read_file(f"metadata/homepage.html")
+        "data_md": _read_homepage_part("metadata/homepage.md"),
+        "data_html": _read_homepage_part("metadata/homepage.html"),
     }
     return json_success(returns)
 
@@ -1504,12 +1387,14 @@ def query_instancer():
     contest_id = key[0] if len(key) == 2 else None
     problem_id = key[-1]
 
+    # Defined before the branch: the non-contest else-branch below also uses it
+    # (previously it was only set inside `if contest_id` -> NameError/500).
+    has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     if contest_id:
         contest = db.execute("SELECT * FROM contests WHERE id=?", contest_id)
         if len(contest) != 1:
             return json_fail("Contest not found", 404)
         start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S")
-        has_perm = api_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
         if datetime.utcnow() < start and not has_perm:
             return json_fail("The contest has not started", 403)
         data = db.execute(("SELECT * FROM contest_problems WHERE "

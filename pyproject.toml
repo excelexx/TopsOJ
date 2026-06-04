@@ -1,0 +1,20 @@
+[tool.ruff]
+line-length = 90
+target-version = "py38"
+# Don't lint the virtualenv dirs that INSTALL.sh creates in-tree.
+extend-exclude = [
+    "bin", "lib", "lib64", "include", "Include", "Scripts", "share",
+    "src/cpp", "*.json",
+]
+
+[tool.ruff.lint]
+# The blocking CI check uses an explicit critical select (E9,F63,F7,F82) to
+# stay in parity with the historical flake8 gate. These ignores keep the
+# broader, advisory `ruff check` useful without flagging intentional patterns:
+#   F403/F405 - `from helpers import *` is used throughout by design
+#   E402      - several modules import after top-of-file setup
+#   E722/E741 - pre-existing bare excepts / ambiguous names (tracked separately)
+ignore = ["F403", "F405", "E402", "E722", "E741"]
+
+[tool.ruff.format]
+quote-style = "preserve"
