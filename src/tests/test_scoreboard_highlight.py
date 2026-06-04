@@ -25,6 +25,8 @@ def test_my_row_highlighted_and_jump_button(client, database):
     body = client.get("/contest/c1/scoreboard").data.decode()
     assert 'id="my-rank-row"' in body
     assert 'id="jump-to-me"' in body
+    # Live contest exposes the auto-refresh control.
+    assert 'id="auto-refresh-toggle"' in body
 
 
 def test_no_highlight_for_non_participant(client, database):
