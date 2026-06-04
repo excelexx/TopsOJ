@@ -256,9 +256,11 @@ def contest(contest_id):
         orgid=contest_info[0]['private_org']
         has_perm=has_perm or has_org_perms(orgid)
         
-    return render_template("contest/contest.html", 
+    return render_template("contest/contest.html",
                            title=title, scoreboard_key=scoreboard_key, data=data, ended=ended,
                            username=session['username'], scoreboard=scoreboard, style=style,
+                           your_solved=len(solved_data), your_total=len(data),
+                           your_points=(user_info[0]['points'] if user_info else 0),
                            default_limit=limit, id_to_names=id_to_names, submitted=submitted,
                            show_verdict=show_verdict, time_left=time_left, end_time=end_time,
                            first_time=first_time, end_time_contest=end_time_contest,
