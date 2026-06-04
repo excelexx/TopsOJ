@@ -4,6 +4,7 @@ from markupsafe import escape
 
 import json
 import logging
+import re
 from helpers import *  # noqa
 from db import db
 from services import course as course_service
@@ -31,6 +32,7 @@ def _course_card_summary(course: dict) -> str | None:
 
 @api.route("/courses")
 def courses():
+    course_service.ensure_course_tables(db)
     can_view_private = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     if can_view_private:
         courses_data = db.execute(
@@ -44,7 +46,47 @@ def courses():
         "course/courses.html",
         courses=courses_data,
         can_view_private=can_view_private,
+        can_create=can_view_private,
     )
+
+
+@api.route("/courses/create", methods=["GET", "POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+def create_course():
+    course_service.ensure_course_tables(db)
+    if request.method == "GET":
+        return render_template("course/create.html")
+
+    course_id = (request.form.get("id") or "").strip()
+    name = (request.form.get("name") or "").strip()
+    if not course_id or not name:
+        flash("Course ID and name are required.", "danger")
+        return render_template("course/create.html"), 400
+    if not verify_text(course_id):
+        flash("Course ID may only contain letters, numbers, underscores and dashes.", "danger")
+        return render_template("course/create.html"), 400
+    if db.execute("SELECT 1 FROM courses WHERE id=?", course_id):
+        flash("A course with that ID already exists.", "danger")
+        return render_template("course/create.html"), 400
+
+    summary_md = (request.form.get("summary_md") or "").replace("\r", "")
+    summary_html = sanitize_html(request.form.get("summary_html") or "")
+    description_md = (request.form.get("description_md") or "").replace("\r", "")
+    description_html = sanitize_html(request.form.get("description_html") or "")
+    public = 1 if request.form.get("public") else 0
+
+    db.execute(
+        "INSERT INTO courses (id, name, slug, public, summary, description_md, "
+        "description_html, date_created) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'))",
+        course_id, name, course_id, public, summary_html or summary_md,
+        description_md, description_html)
+    # Seed an empty structure so the editor has something to write into.
+    _save_structure(course_id, {"modules": []})
+    logger.info((f"User #{session['user_id']} ({session['username']}) created "
+                 f"course {course_id}"), extra={"section": "course"})
+    flash(f'Course "{name}" created.', "success")
+    return redirect(f"/course/{course_id}/edit")
 
 
 def _get_visible_course(course_id):
@@ -169,6 +211,10 @@ def course_lesson(course_id, lesson_id):
     prev_lesson = ordered[index - 1][1] if index > 0 else None
     next_lesson = ordered[index + 1][1] if index < len(ordered) - 1 else None
 
+    # Practice problems attached to the lesson: fetch live details + the
+    # viewer's solved status so the lesson can double as a problem set.
+    practice_problems = _lesson_problems(lesson.get("problems"), user_id)
+
     return render_template(
         "course/lesson.html",
         course=course,
@@ -179,7 +225,34 @@ def course_lesson(course_id, lesson_id):
         completed=lesson_id in completed_ids,
         prev_lesson=prev_lesson,
         next_lesson=next_lesson,
+        practice_problems=practice_problems,
     )
+
+
+def _lesson_problems(problem_ids, user_id):
+    """Resolve a lesson's problem-id list to display rows with solved status,
+    preserving the authored order and skipping drafts/missing problems."""
+    if not problem_ids:
+        return []
+    rows = db.execute(
+        "SELECT id, name, COALESCE(category, 'Uncategorized') AS category, "
+        "point_value, private FROM problems WHERE id IN (?) AND draft=0",
+        list(problem_ids))
+    by_id = {row["id"]: row for row in rows}
+    solved = set()
+    if user_id:
+        solved = {r["problem_id"] for r in db.execute(
+            "SELECT problem_id FROM problem_solved WHERE user_id=? AND problem_id IN (?)",
+            user_id, list(problem_ids))}
+    ordered = []
+    for pid in problem_ids:
+        row = by_id.get(pid)
+        if not row:
+            continue
+        row = dict(row)
+        row["solved"] = pid in solved
+        ordered.append(row)
+    return ordered
 
 
 @api.route("/course/<course_id>/enroll", methods=["POST"])
@@ -302,6 +375,7 @@ def _load_structure(course_id: str) -> dict:
 
 
 def _save_structure(course_id: str, data: dict) -> None:
+    _course_dir(course_id).mkdir(parents=True, exist_ok=True)
     structure_path = _structure_path(course_id)
     structure_path.write_text(json.dumps(data, indent=2))
 
@@ -340,10 +414,11 @@ def _sorted_modules(structure: dict) -> list:
             lesson.setdefault("content_md", "")
             lesson.setdefault("content_html", "")
             lesson.setdefault("resources", [])
+            lesson.setdefault("problems", [])
     return sorted(modules, key=lambda item: item.get("order", 0))
 
 
-@api.route("/<course_id>/edit")
+@api.route("/course/<course_id>/edit")
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def edit_course(course_id):
     courses = db.execute("SELECT * FROM courses WHERE id=?", course_id)
@@ -356,7 +431,7 @@ def edit_course(course_id):
     return render_template("course/edit.html", course=course, modules=modules)
 
 
-@api.route("/<course_id>/status", methods=["PUT"])
+@api.route("/course/<course_id>/status", methods=["PUT"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def update_course_status(course_id):
     payload = request.get_json(silent=True) or request.form
@@ -367,7 +442,7 @@ def update_course_status(course_id):
     return json_success({"public": public})
 
 
-@api.route("/<course_id>/modules", methods=["POST"])
+@api.route("/course/<course_id>/modules", methods=["POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def create_module(course_id):
     module_id = request.form.get("module_id")
@@ -397,7 +472,7 @@ def create_module(course_id):
     return redirect(f"/course/{course_id}/edit")
 
 
-@api.route("/<course_id>/modules/<module_id>", methods=["PUT"])
+@api.route("/course/<course_id>/modules/<module_id>", methods=["PUT"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def update_module(course_id, module_id):
     payload = request.get_json(silent=True) or request.form
@@ -423,7 +498,7 @@ def update_module(course_id, module_id):
     return json_success({"module": module})
 
 
-@api.route("/<course_id>/modules/<module_id>/lessons", methods=["POST"])
+@api.route("/course/<course_id>/modules/<module_id>/lessons", methods=["POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def create_lesson(course_id, module_id):
     lesson_id = request.form.get("lesson_id")
@@ -460,7 +535,7 @@ def create_lesson(course_id, module_id):
     return redirect(f"/course/{course_id}/edit")
 
 
-@api.route("/<course_id>/modules/<module_id>/lessons/<lesson_id>", methods=["PUT"])
+@api.route("/course/<course_id>/modules/<module_id>/lessons/<lesson_id>", methods=["PUT"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def update_lesson(course_id, module_id, lesson_id):
     payload = request.get_json(silent=True) or request.form
@@ -502,6 +577,29 @@ def update_lesson(course_id, module_id, lesson_id):
                 continue
             cleaned.append({"label": label, "url": url})
         lesson["resources"] = cleaned
+
+    problems = payload.get("problems")
+    if problems is not None:
+        # Accept either a JSON array or a comma/space-separated string of ids.
+        if isinstance(problems, str):
+            try:
+                parsed_problems = json.loads(problems)
+            except json.JSONDecodeError:
+                parsed_problems = re.split(r"[,\s]+", problems)
+        else:
+            parsed_problems = problems
+        if not isinstance(parsed_problems, list):
+            return json_fail("Problems must be a list", 400)
+        # Keep only ids that exist, de-duplicated, order preserved.
+        seen, cleaned_ids = set(), []
+        for pid in parsed_problems:
+            pid = str(pid).strip()
+            if not pid or pid in seen:
+                continue
+            if db.execute("SELECT 1 FROM problems WHERE id=?", pid):
+                seen.add(pid)
+                cleaned_ids.append(pid)
+        lesson["problems"] = cleaned_ids
 
     _save_structure(course_id, structure)
     return json_success({"lesson": lesson})

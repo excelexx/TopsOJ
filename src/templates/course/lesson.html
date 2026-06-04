@@ -36,6 +36,27 @@
     </div>
 </div>
 
+{% if practice_problems %}
+<div class="mb-4">
+    <h4>Practice problems</h4>
+    <div class="list-group">
+        {% for prob in practice_problems %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                {% if prob["solved"] %}
+                <span class="text-success me-1" title="Solved" data-toggle="tooltip">&#10004;</span>
+                {% endif %}
+                <a class="fw-semibold" href="/problem/{{ prob["id"] }}">{{ prob["name"] }}</a>
+                <span class="text-muted small ms-1">{{ prob["category"] }}</span>
+                {% if prob["private"] %}<span class="badge bg-secondary ms-1">Private</span>{% endif %}
+            </div>
+            <span class="badge bg-primary rounded-pill">{{ prob["point_value"] }} pts</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
 {% if resources %}
 <div>
     <h4>Resources</h4>

@@ -11,13 +11,43 @@ un-migrated database still works (the same approach used elsewhere for newer
 feature tables).
 """
 
+def _ensure_columns(db, table, columns):
+    """Add any missing ``columns`` ({name: decl}) to ``table`` (idempotent)."""
+    # pragma_table_info() is a table-valued function, so cs50 returns rows for
+    # it (a bare PRAGMA returns a bool instead).
+    existing = {row["name"] for row in
+                db.execute("SELECT name FROM pragma_table_info(?)", table)}
+    for name, decl in columns.items():
+        if name not in existing:
+            db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {decl}")
+
+
 def ensure_course_tables(db):
-    """Create the enrollment/progress tables if they don't exist yet.
+    """Create the course tables if they don't exist yet.
 
     Cheap and idempotent (CREATE TABLE IF NOT EXISTS), so it's safe to call at
     the top of every course route -- matching the lazy-table pattern used for
-    other newer feature tables.
+    other newer feature tables. The ``courses`` table is created here too (no
+    production migration defines it), including the description/summary columns
+    the templates read.
     """
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS courses ("
+        "id varchar(64) PRIMARY KEY NOT NULL, "
+        "name varchar(256) NOT NULL, "
+        "slug varchar(128), "
+        "public boolean NOT NULL DEFAULT(0), "
+        "summary text, "
+        "description_md text, "
+        "description_html text, "
+        "date_created datetime NOT NULL DEFAULT(datetime('now')), "
+        "date_updated datetime)")
+    # A pre-existing courses table (e.g. the test schema) may lack these.
+    _ensure_columns(db, "courses", {
+        "summary": "text",
+        "description_md": "text",
+        "description_html": "text",
+    })
     db.execute(
         "CREATE TABLE IF NOT EXISTS course_enrollments ("
         "id integer PRIMARY KEY AUTOINCREMENT NOT NULL, "

@@ -13,6 +13,9 @@
         <p class="text-muted mb-0">Browse our public courses and start learning.</p>
         {% endif %}
     </div>
+    {% if can_create %}
+    <a class="btn btn-primary" href="/courses/create">Create Course</a>
+    {% endif %}
 </div>
 
 {% if courses %}

@@ -132,3 +132,91 @@ def test_completing_lesson_does_not_downgrade_on_revisit(client, database, cours
 def test_enroll_requires_login(client, database, course):
     resp = client.post(f"/course/{COURSE_ID}/enroll")
     assert resp.status_code in (302, 401)  # redirected to login
+
+
+def _login_admin(client, database):
+    database.execute(
+        "INSERT INTO users (id, username, password, email, verified, admin) "
+        "VALUES (9, 'boss', ?, 'boss@e.com', 1, 1)", PW_HASH)
+    database.execute("INSERT INTO user_perms (user_id, perm_id) VALUES (9, 1)")
+    client.post('/login', data={'username': 'boss', 'password': 'CTFOJadmin'})
+
+
+def test_create_course_inserts_and_redirects_to_edit(client, database):
+    _login_admin(client, database)
+    resp = client.post("/courses/create", data={
+        "id": "newcourse", "name": "Brand New", "public": "on",
+        "description_md": "intro", "description_html": "<p>intro</p>",
+        "summary_md": "sum", "summary_html": "<p>sum</p>",
+    })
+    assert resp.status_code == 302
+    assert resp.headers["Location"].endswith("/course/newcourse/edit")
+    row = database.execute("SELECT * FROM courses WHERE id='newcourse'")[0]
+    assert row["name"] == "Brand New"
+    assert row["public"] == 1
+    assert "intro" in row["description_html"]
+    try:
+        os.remove(os.path.join("metadata", "courses", "newcourse", "structure.json"))
+        os.rmdir(os.path.join("metadata", "courses", "newcourse"))
+    except OSError:
+        pass
+
+
+def test_create_course_rejects_bad_id(client, database):
+    _login_admin(client, database)
+    resp = client.post("/courses/create", data={"id": "bad id!", "name": "X"})
+    assert resp.status_code == 400
+    assert database.execute("SELECT COUNT(*) AS c FROM courses WHERE name='X'")[0]["c"] == 0
+
+
+def test_create_course_requires_permission(client, database):
+    database.execute(
+        "INSERT INTO users (id, username, password, email, verified) "
+        "VALUES (5, 'plain', ?, 'p@e.com', 1)", PW_HASH)
+    client.post('/login', data={'username': 'plain', 'password': 'CTFOJadmin'})
+    resp = client.post("/courses/create", data={"id": "x", "name": "X"})
+    assert resp.status_code in (302, 403)  # perm_required blocks
+    assert database.execute("SELECT COUNT(*) AS c FROM courses WHERE id='x'")[0]["c"] == 0
+
+
+def test_create_button_shown_to_admin_only(client, database):
+    # Anonymous: no create button
+    assert "/courses/create" not in client.get("/courses").data.decode()
+    _login_admin(client, database)
+    assert "/courses/create" in client.get("/courses").data.decode()
+
+
+def test_lesson_practice_problems_render_with_solved_status(client, database, course):
+    # Attach two problems to lesson l1 via the structure file.
+    database.execute(
+        "INSERT INTO problems (id, name, point_value, category, flag, draft, private) "
+        "VALUES ('cp1', 'Course Prob 1', 4, 'algebra', 'f', 0, 0)")
+    database.execute(
+        "INSERT INTO problems (id, name, point_value, category, flag, draft, private) "
+        "VALUES ('cp2', 'Course Prob 2', 6, 'algebra', 'f', 0, 0)")
+    path = os.path.join(COURSE_DIR, "structure.json")
+    with open(path) as f:
+        struct = json.load(f)
+    struct["modules"][0]["lessons"][0]["problems"] = ["cp1", "cp2"]
+    with open(path, "w") as f:
+        json.dump(struct, f)
+
+    _login(client, database)
+    database.execute("INSERT INTO problem_solved (user_id, problem_id) VALUES (1, 'cp1')")
+    body = client.get(f"/course/{COURSE_ID}/lesson/l1").data.decode()
+    assert "Practice problems" in body
+    assert "Course Prob 1" in body and "Course Prob 2" in body
+    assert "4 pts" in body and "6 pts" in body
+
+
+def test_update_lesson_filters_unknown_problem_ids(client, database, course):
+    database.execute(
+        "INSERT INTO problems (id, name, point_value, flag, draft, private) "
+        "VALUES ('real', 'Real', 5, 'f', 0, 0)")
+    _login_admin(client, database)
+    resp = client.put(
+        f"/course/{COURSE_ID}/modules/m1/lessons/l1",
+        json={"problems": ["real", "ghost", "real"]})
+    assert resp.status_code == 200
+    # Only the existing id survives, de-duplicated.
+    assert resp.get_json()["data"]["lesson"]["problems"] == ["real"]
