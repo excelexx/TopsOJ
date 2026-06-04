@@ -87,7 +87,18 @@
     }
 
     function getToken() {
-        return localStorage.getItem(TOKEN_KEY) || '';
+        // Mint and persist a session token on first access. The server
+        // namespaces zen session state by this opaque id and requires it on
+        // every /api/zen/next|submit call; nothing else ever set it, so
+        // without this the client sent an empty token and every request 400'd.
+        var token = localStorage.getItem(TOKEN_KEY);
+        if (!token) {
+            token = (window.crypto && window.crypto.randomUUID)
+                ? window.crypto.randomUUID()
+                : 'zen-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+            localStorage.setItem(TOKEN_KEY, token);
+        }
+        return token;
     }
 
     function setToken(token) {
