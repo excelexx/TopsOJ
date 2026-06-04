@@ -48,5 +48,13 @@ def test_homepage(client, database):
     result = client.post('/admin/edithomepage', follow_redirects=True)
     assert b'required fields' in result.data
 
-    result = client.post('/admin/edithomepage', follow_redirects=True, data={"content": "some content"})
-    assert b'successfully' in result.data
+    # The editor posts the rendered HTML in "html" and the markdown source in
+    # "md"; saving redirects to the preview which renders successfully.
+    result = client.post('/admin/edithomepage', follow_redirects=True,
+                         data={"method": "1", "md": "# src",
+                               "html": "<p>some content</p>"})
+    assert result.status_code == 200
+    # The preview loads content client-side; confirm the save took via the API.
+    saved = json.loads(client.get('/api/homepage').data)['data']
+    assert saved['data_html'] == "<p>some content</p>"
+    assert saved['data_md'] == "# src"

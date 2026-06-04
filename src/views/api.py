@@ -1351,10 +1351,25 @@ def homepage():
     return _homepage()
 
 
+def _strip_layout_prefix(text):
+    """Homepage files are stored as "<layout-digit>\\n<content>"; the leading
+    digit is layout metadata, not content, so strip it before display."""
+    if text[:1] in ("1", "2") and text[1:2] == "\n":
+        return text[2:]
+    return text
+
+
+def _read_homepage_part(filename):
+    try:
+        return _strip_layout_prefix(read_file(filename))
+    except FileNotFoundError:
+        return ""
+
+
 def _homepage():
     returns = {
-	"data_md" : read_file("metadata/homepage.md"),
-	"data_html" : read_file("metadata/homepage.html")
+        "data_md": _read_homepage_part("metadata/homepage.md"),
+        "data_html": _read_homepage_part("metadata/homepage.html"),
     }
     return json_success(returns)
 

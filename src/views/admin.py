@@ -1028,20 +1028,26 @@ def edit_homepage():
     if request.method == "GET":
         return render_template("admin/edithomepage.html")
 
-    # Reached via POST
-
+    # Reached via POST. The editor posts the rendered HTML in "html" and the
+    # raw markdown source in "md" (see admin/edithomepage.html); the chosen
+    # layout is in "method".
     layout_method = request.form.get("method")
-    content = request.form.get("content")
+    md = request.form.get("md") or ""
+    html = request.form.get("html")
 
-    if not content:
+    if not html:
         flash('You have not entered all required fields', 'danger')
         return render_template("admin/edithomepage.html"), 400
     if not layout_method or layout_method not in ["1", "2"]:
         layout_method = "1"
 
-    content = layout_method + "\n" + content.replace('\r', '')
-
-    write_file(app.config['HOMEPAGE_FILE'], content)
+    # Both files are stored as "<layout-digit>\n<content>" so preview_homepage
+    # can read the layout from the first character. /api/homepage strips the
+    # prefix before serving the content for display.
+    write_file(app.config['HOMEPAGE_FILE'],
+               layout_method + "\n" + html.replace('\r', ''))
+    write_file("metadata/homepage.md",
+               layout_method + "\n" + md.replace('\r', ''))
 
     logger.info(f"User #{session['user_id']} ({session['username']}) updated the homepage ",  # noqa
                 extra={"section": "announcement"})

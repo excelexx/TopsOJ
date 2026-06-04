@@ -47,9 +47,6 @@
 {% endblock %}
 {% block script %}
 <script>
-    const content = document.getElementById("content");
-    const outputDiv = document.getElementById("home");
-
     const md_raw = document.querySelector("#md_raw");
     const html = document.querySelector("#html");
     var opened = false;
@@ -77,7 +74,7 @@
             renderLatex();
         } document.querySelector("#open_description").addEventListener("click", function() {
             let inp_desc_data = md_data;
-            if (opened) inp_desc_data = md_raw_description.innerText;
+            if (opened) inp_desc_data = md_raw.innerText;
             md2html_interactive(inp_desc_data).then((result) => {
                 md_raw.innerText = result.md;
                 html.innerHTML = result.html;
