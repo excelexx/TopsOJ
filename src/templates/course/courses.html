@@ -3,88 +3,304 @@
 {% block title %}Courses{% endblock %}
 {% block active %}Courses{% endblock %}
 
+{% block preload %}
+<style>
+    .courses-page {
+        --brand: #741f22;
+        --brand-dark: #5b1b21;
+        --rose: #F2CFD0;
+        --taupe: #DACFBE;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-pill: 999px;
+        --e1: 0 1px 2px rgba(0, 0, 0, .06);
+        --e2: 0 8px 18px rgba(0, 0, 0, .08);
+    }
+
+    .courses-header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 32px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(116, 31, 34, .14);
+    }
+    .courses-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -.02em;
+        margin: 0 0 4px;
+    }
+    .courses-header .lead-sub {
+        color: #6b7280;
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .course-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .course-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border: 1px solid #ececf1;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--e1);
+        padding: 0;
+        overflow: hidden;
+        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        height: 100%;
+    }
+    .course-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--brand), var(--brand-dark));
+        opacity: .9;
+    }
+    .course-card:hover,
+    .course-card:focus-within {
+        transform: translateY(-3px);
+        box-shadow: var(--e2);
+        border-color: rgba(116, 31, 34, .35);
+    }
+    .course-card__body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        padding: 24px;
+    }
+    .course-card__title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -.01em;
+        margin: 0 0 8px;
+        color: #1c2230;
+    }
+    .course-card__summary {
+        color: #5b6271;
+        font-size: .9375rem;
+        line-height: 1.55;
+        margin: 0 0 20px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .course-card__summary :last-child { margin-bottom: 0; }
+    .course-card__footer { margin-top: auto; }
+
+    .course-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        margin-bottom: 12px;
+    }
+    .course-badge--draft {
+        background: var(--taupe);
+        color: #5a4a32;
+    }
+    .course-badge--published {
+        background: rgba(25, 135, 84, .14);
+        color: #146c43;
+    }
+
+    .btn-course {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 20px;
+        font-weight: 600;
+        border-radius: var(--radius-pill);
+        background: var(--brand);
+        border: 1px solid var(--brand);
+        color: #fff;
+        text-decoration: none;
+        transition: background .15s ease, transform .12s ease, box-shadow .15s ease;
+    }
+    .btn-course:hover,
+    .btn-course:focus {
+        background: var(--brand-dark);
+        border-color: var(--brand-dark);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(116, 31, 34, .28);
+    }
+    .btn-course:active { transform: translateY(1px); }
+
+    /* Admin manage table */
+    .manage-section { margin-top: 48px; }
+    .manage-section h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0 0 4px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 56px 24px;
+        border: 1px dashed #d7d7df;
+        border-radius: var(--radius-lg);
+        background: #fafafb;
+    }
+    .empty-state__icon {
+        font-size: 2.5rem;
+        color: var(--brand);
+        opacity: .65;
+        margin-bottom: 12px;
+    }
+    .empty-state__title {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin: 0 0 6px;
+        color: #1c2230;
+    }
+    .empty-state__text {
+        color: #6b7280;
+        margin: 0 auto;
+        max-width: 420px;
+    }
+
+    /* Dark mode */
+    .dark .courses-header { border-bottom-color: var(--dark-border); }
+    .dark .courses-header .lead-sub { color: var(--dark-muted); }
+    .dark .course-card {
+        background: var(--dark-surface);
+        border-color: var(--dark-border);
+    }
+    .dark .course-card:hover,
+    .dark .course-card:focus-within { border-color: rgba(242, 207, 208, .35); }
+    .dark .course-card__title { color: var(--dark-text); }
+    .dark .course-card__summary { color: var(--dark-muted); }
+    .dark .course-badge--published { background: rgba(43, 184, 162, .18); color: #5fe0cc; }
+    .dark .empty-state {
+        background: var(--dark-surface);
+        border-color: var(--dark-border);
+    }
+    .dark .empty-state__title { color: var(--dark-text); }
+    .dark .empty-state__text { color: var(--dark-muted); }
+    .dark .empty-state__icon { color: var(--rose); }
+
+    @media (max-width: 575.98px) {
+        .course-grid { grid-template-columns: 1fr; }
+        .courses-header h1 { font-size: 1.5rem; }
+    }
+</style>
+{% endblock %}
+
 {% block main %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h1 class="mb-1">Courses</h1>
+<div class="courses-page">
+    <div class="courses-header">
+        <div>
+            <h1>Courses</h1>
+            {% if can_view_private %}
+            <p class="lead-sub">Browse published and draft courses.</p>
+            {% else %}
+            <p class="lead-sub">Browse our public courses and start learning.</p>
+            {% endif %}
+        </div>
         {% if can_view_private %}
-        <p class="text-muted mb-0">Browse published and draft courses.</p>
-        {% else %}
-        <p class="text-muted mb-0">Browse our public courses and start learning.</p>
+        <a class="btn-course" href="/courses/create"><i class="fa fa-plus"></i> Create course</a>
         {% endif %}
     </div>
-</div>
 
-{% if courses %}
-<div class="row row-cols-1 row-cols-lg-2 g-4">
-    {% for course in courses %}
-    <div class="col">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body d-flex flex-column">
-                <h4 class="card-title mb-2">{{ course.name }}</h4>
-                {% if can_view_private and not course.public %}
-                <span class="badge bg-secondary mb-2 align-self-start">Draft</span>
-                {% endif %}
-                {% set summary = course.summary or course.short_description or course.description_html or course.description_md %}
-                {% if summary %}
-                <div class="card-text text-muted mb-3">{{ summary | safe }}</div>
-                {% endif %}
-                <div class="mt-auto">
-                    <a class="btn btn-primary" href="/course/{{ course.id }}">View course</a>
+    {% if courses %}
+    <div class="course-grid">
+        {% for course in courses %}
+        <div class="col">
+            <div class="card course-card">
+                <div class="course-card__body">
+                    {% if can_view_private and not course.public %}
+                    <span class="course-badge course-badge--draft"><i class="fa fa-pencil"></i> Draft</span>
+                    {% endif %}
+                    <h2 class="course-card__title">{{ course.name }}</h2>
+                    {% set summary = course.summary or course.short_description or course.description_html or course.description_md %}
+                    {% if summary %}
+                    <div class="course-card__summary">{{ summary | safe }}</div>
+                    {% endif %}
+                    <div class="course-card__footer">
+                        <a class="btn-course" href="/course/{{ course.id }}">View course <i class="fa fa-arrow-right"></i></a>
+                    </div>
                 </div>
             </div>
         </div>
+        {% endfor %}
     </div>
-    {% endfor %}
-</div>
-{% else %}
-{% if can_view_private %}
-<div class="alert alert-info">No courses are available yet.</div>
-<h1>Courses</h1>
-<p class="text-muted">Manage course drafts, modules, and lessons.</p>
-{% else %}
-<div class="alert alert-info">No public courses are available yet.</div>
-{% endif %}
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state__icon"><i class="fa fa-graduation-cap"></i></div>
+        {% if can_view_private %}
+        <div class="empty-state__title">No courses yet</div>
+        <p class="empty-state__text">Create your first course to start building modules and lessons.</p>
+        {% else %}
+        <div class="empty-state__title">No public courses available yet</div>
+        <p class="empty-state__text">Check back soon—new courses are on the way.</p>
+        {% endif %}
+    </div>
+    {% endif %}
 
-<div class="mb-3">
-    <a class="btn btn-primary" href="/courses/create">Create Course</a>
+    {% if can_view_private %}
+    <div class="manage-section">
+        <h2>Manage courses</h2>
+        <p class="lead-sub mb-3">Manage course drafts, modules, and lessons.</p>
+        {% if not all_courses %}
+        <div class="empty-state">
+            <div class="empty-state__icon"><i class="fa fa-folder-open-o"></i></div>
+            <div class="empty-state__title">No courses to manage</div>
+            <p class="empty-state__text">Courses you create will appear here for editing.</p>
+        </div>
+        {% else %}
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table table-striped align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Course ID</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in all_courses %}
+                        <tr>
+                            <td>{{ course['name'] }}</td>
+                            <td>{{ course['id'] }}</td>
+                            <td>
+                                {% if course['public'] %}
+                                    <span class="course-badge course-badge--published"><i class="fa fa-check-circle"></i> Published</span>
+                                {% else %}
+                                    <span class="course-badge course-badge--draft"><i class="fa fa-pencil"></i> Draft</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ course['date_created'] }}</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" href="/course/{{ course['id'] }}/edit">Edit</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
 </div>
-
-{% if not all_courses %}
-    <p>No courses yet.</p>
-{% else %}
-<div class="table-responsive">
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Course</th>
-                <th>Course ID</th>
-                <th>Status</th>
-                <th>Created</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for course in all_courses %}
-            <tr>
-                <td>{{ course['name'] }}</td>
-                <td>{{ course['id'] }}</td>
-                <td>
-                    {% if course['public'] %}
-                        <span class="badge bg-success">Published</span>
-                    {% else %}
-                        <span class="badge bg-secondary">Draft</span>
-                    {% endif %}
-                </td>
-                <td>{{ course['date_created'] }}</td>
-                <td class="text-end">
-                    <a class="btn btn-sm btn-outline-primary" href="/course/{{ course['id'] }}/edit">Edit</a>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
-{% endif %}
-{% endif %}
 {% endblock %}
