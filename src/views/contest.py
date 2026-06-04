@@ -1401,10 +1401,10 @@ def toggle_contest_admin(contest_id, user_id):
     user_info = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=user_id)
     if len(user_info)==0:
         flash("Contest or User not exists","danger")
-        return redirect(f"/{contest_id}/scoreboard")
+        return redirect(f"/contest/{contest_id}/scoreboard")
     if str(user_info[0]['user_id'])==str(session['user_id']):
         flash("You cannot change your own status","danger")
-        return redirect(f"/{contest_id}/scoreboard")
+        return redirect(f"/contest/{contest_id}/scoreboard")
     
     db.execute("UPDATE contest_users SET admin=? WHERE contest_id=? AND user_id=?", 1-int(user_info[0]['admin']), contest_id, user_id)
     flash("Successfully changed user admin status","success")
