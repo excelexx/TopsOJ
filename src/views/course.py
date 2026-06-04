@@ -42,6 +42,20 @@ def courses():
         courses_data = db.execute(
             "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
         )
+    # For a logged-in viewer, annotate each card with enrollment + progress so
+    # the catalog reflects where they stand.
+    user_id = session.get("user_id")
+    if user_id:
+        enrolled_ids = {row["id"] for row in
+                        course_service.enrolled_courses(db, user_id)}
+        for course in courses_data:
+            course["enrolled"] = course["id"] in enrolled_ids
+            if course["enrolled"]:
+                structure = _load_structure(course["id"])
+                lesson_ids = [l["id"] for _, l in _ordered_lessons(structure, can_edit=False)]
+                completed = course_service.completed_lesson_ids(db, course["id"], user_id)
+                course["progress_percent"] = course_service.progress_summary(
+                    completed, lesson_ids)["percent"]
     return render_template(
         "course/courses.html",
         courses=courses_data,

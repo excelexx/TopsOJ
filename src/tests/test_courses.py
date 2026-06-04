@@ -186,6 +186,16 @@ def test_create_button_shown_to_admin_only(client, database):
     assert "/courses/create" in client.get("/courses").data.decode()
 
 
+def test_courses_list_shows_enrolled_progress(client, database, course):
+    _login(client, database)
+    client.post(f"/course/{COURSE_ID}/enroll")
+    client.post(f"/course/{COURSE_ID}/lesson/l1/complete")
+    body = client.get("/courses").data.decode()
+    assert "Enrolled" in body
+    # 1 of 2 lessons complete -> 50% bar on the card.
+    assert "width: 50%" in body
+
+
 def test_lesson_practice_problems_render_with_solved_status(client, database, course):
     # Attach two problems to lesson l1 via the structure file.
     database.execute(

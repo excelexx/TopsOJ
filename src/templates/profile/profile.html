@@ -88,6 +88,30 @@
     <br><br>
 
     <details open>
+        <summary><u><b>Recent Activity</b></u></summary>
+        {% if recent_activity %}
+        <div class="list-group mt-2">
+            {% for act in recent_activity %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="text-success me-1">&#10004;</span>
+                    <a class="fw-semibold" href="/problem/{{ act['id'] }}">{{ act["name"] }}</a>
+                    <span class="text-muted small ms-1">{{ act["category"] }}</span>
+                </div>
+                <div class="text-end">
+                    <span class="badge bg-primary rounded-pill">{{ act["point_value"] }} pts</span>
+                    <div class="text-muted small dt">{{ act["solved_at"] }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted mt-2">No solves yet.</p>
+        {% endif %}
+    </details>
+    <br>
+
+    <details open>
         <summary><u><b>Solved by Category</b></u></summary>
         {% if category_breakdown %}
         <div class="table-responsive mt-2">

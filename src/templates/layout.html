@@ -49,6 +49,7 @@
                             <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
                             <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
+                            {% if session.user_id %}<li class="nav-li"><a class="nav-link" href="/my-courses">My Courses</a></li>{% endif %}
                             <li class="nav-li"><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             {% block contest_leaderboard %}{% endblock %}
@@ -101,6 +102,7 @@
                             <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
                             <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
+                            {% if session.user_id %}<li class="nav-li"><a class="nav-link" href="/my-courses">My Courses</a></li>{% endif %}
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li">

@@ -2419,11 +2419,22 @@ def profile(username):
         uid=uid)
     category_points_total = sum(row["points"] for row in category_breakdown) or 0
 
+    # Recent activity: the user's most recently first-solved problems with dates
+    # (problem_solved has no timestamp, so we read it from submissions).
+    recent_activity = db.execute(
+        "SELECT p.id, p.name, COALESCE(p.category, 'Uncategorized') AS category, "
+        "p.point_value, MIN(s.date) AS solved_at FROM submissions s "
+        "JOIN problems p ON s.problem_id = p.id "
+        "WHERE s.user_id=:uid AND s.correct=1 AND p.draft=0" + private_clause +
+        " GROUP BY p.id ORDER BY solved_at DESC LIMIT 10",
+        uid=uid)
+
     return render_template("profile/profile.html", user_data=user_info[0],
                            organizations=organizations,
                            category_breakdown=category_breakdown,
                            solved_problems=solved_problems,
                            category_points_total=category_points_total,
+                           recent_activity=recent_activity,
                            viewing_private=is_self)
 
 @app.route("/users/<username>/profile/userinfo")

@@ -50,3 +50,18 @@ def test_public_list_excludes_private(client, database):
     body = client.get("/users/solver/profile").data.decode()
     assert "Solved Problems (3)" in body
     assert "Linear" in body and "Triangle" in body
+
+
+def test_recent_activity_shows_latest_solves(client, database):
+    _seed(database)
+    # Correct submissions provide the solve timestamps.
+    database.execute(
+        "INSERT INTO submissions (user_id, problem_id, correct, submitted, date) "
+        "VALUES (1, 'a1', 1, 'x', datetime('now','-2 days'))")
+    database.execute(
+        "INSERT INTO submissions (user_id, problem_id, correct, submitted, date) "
+        "VALUES (1, 'g1', 1, 'x', datetime('now','-1 hour'))")
+    body = client.get("/users/solver/profile").data.decode()
+    assert "Recent Activity" in body
+    # Most recent solve (Triangle/g1) appears before the older one (Linear/a1).
+    assert body.index("Triangle") < body.index("Linear")
