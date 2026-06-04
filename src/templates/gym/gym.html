@@ -151,6 +151,25 @@
         box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.15);
     }
 
+    .gym-cta .btn:focus-visible,
+    .gym-card .btn:focus-visible,
+    .gym-chip:focus-visible {
+        outline: 3px solid rgba(116, 31, 34, 0.45);
+        outline-offset: 3px;
+    }
+
+    .gym-card .btn:active,
+    .gym-chip:active {
+        transform: translateY(0);
+    }
+
+    .gym-card .card-body .btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
     .gym-accordion .accordion-item {
         border: 0;
         border-radius: 1rem !important;
