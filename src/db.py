@@ -96,6 +96,11 @@ def ensure_performance_indexes(sql):
         # on every attempt; without these they full-scan the users table.
         "CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)",
         "CREATE INDEX IF NOT EXISTS idx_users_username ON users(username)",
+        # Admin "submissions for contest X" filter and the scoreboard-freeze
+        # recompute filter submissions by contest_id (+ correct/date); no
+        # existing index leads with contest_id.
+        "CREATE INDEX IF NOT EXISTS idx_submissions_contest "
+        "ON submissions(contest_id, correct, date)",
     )
     for statement in statements:
         try:

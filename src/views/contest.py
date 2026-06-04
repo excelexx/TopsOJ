@@ -1034,11 +1034,18 @@ def contest_preview(contest_id):
             session['drafts'][contest_id][pid] = request.form.get(pid, "").strip()
         if request.form.get('finalize'):
             uid = session["user_id"]
+            # Batch every problem's flag/scoring metadata up front (was one
+            # query per problem inside the finalize loop).
+            prob_meta = {row["problem_id"]: row for row in db.execute(
+                "SELECT problem_id, flag, point_value, score_users FROM contest_problems WHERE contest_id=:cid",
+                cid=contest_id)}
             for pid in problem_ids:
                 ans = session['drafts'][contest_id].get(pid, "")
                 if not ans or not verify_flag(ans):
                     continue
-                flag_row = db.execute("SELECT flag, point_value, score_users FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=pid)[0]
+                flag_row = prob_meta.get(pid)
+                if not flag_row:
+                    continue
                 correct = answers_match(ans, flag_row['flag'])
                 db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, submitted) "
                             "VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
@@ -1145,13 +1152,17 @@ def contest_submit(contest_id):
     user_answers, answer_key = [], []
     score = 0.0
 
+    # Pull every problem's flag in one query instead of one per problem (N+1).
+    flags = {row["problem_id"]: row["flag"] for row in db.execute(
+        "SELECT problem_id, flag FROM contest_problems WHERE contest_id=:cid", cid=contest_id)}
+
     for i in range(1, problem_count+1):
         choice = request.form.get(f"p{i}")
         if not choice:
             choice = "blank"
-        user_answers.append({"problem_id": f"p{str(i).zfill(2)}", "choice": choice})
-        correct_answer = db.execute("SELECT flag FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=f"p{str(i).zfill(2)}")[0]['flag']
-        answer_key.append({"problem_id": f"p{str(i).zfill(2)}", "choice": correct_answer})
+        pid = f"p{str(i).zfill(2)}"
+        user_answers.append({"problem_id": pid, "choice": choice})
+        answer_key.append({"problem_id": pid, "choice": flags.get(pid)})
         
     for i in range(1, problem_count+1):
         problem_id = f"p{str(i).zfill(2)}"
