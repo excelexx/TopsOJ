@@ -188,26 +188,6 @@ def database():
          "'date_created' datetime NOT NULL DEFAULT(datetime('now')), "
          "'date_updated' datetime, FOREIGN KEY (module_id) REFERENCES course_modules(id))"))
     db.execute(
-        ("CREATE TABLE 'course_enrollments' ('id' integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "'course_id' varchar(64) NOT NULL, 'user_id' integer NOT NULL, "
-         "'status' varchar(32) NOT NULL DEFAULT('active'), "
-         "'date_enrolled' datetime NOT NULL DEFAULT(datetime('now')), "
-         "FOREIGN KEY (course_id) REFERENCES courses(id), "
-         "FOREIGN KEY (user_id) REFERENCES users(id), "
-         "UNIQUE (course_id, user_id))"))
-    db.execute(
-        ("CREATE TABLE 'course_progress' ('id' integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
-         "'course_id' varchar(64) NOT NULL, 'module_id' integer, "
-         "'lesson_id' integer, 'user_id' integer NOT NULL, "
-         "'status' varchar(32) NOT NULL DEFAULT('not_started'), "
-         "'progress_percent' integer NOT NULL DEFAULT(0), "
-         "'last_viewed' datetime, "
-         "'updated_at' datetime NOT NULL DEFAULT(datetime('now')), "
-         "FOREIGN KEY (course_id) REFERENCES courses(id), "
-         "FOREIGN KEY (module_id) REFERENCES course_modules(id), "
-         "FOREIGN KEY (lesson_id) REFERENCES course_lessons(id), "
-         "FOREIGN KEY (user_id) REFERENCES users(id))"))
-    db.execute(
         ("CREATE TABLE 'course_resources' ('id' integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
          "'lesson_id' integer NOT NULL, 'name' varchar(256) NOT NULL, "
          "'resource_type' varchar(64) NOT NULL DEFAULT('link'), 'url' text, "
@@ -218,8 +198,9 @@ def database():
     db.execute("CREATE INDEX idx_courses_slug ON courses(slug)")
     db.execute("CREATE INDEX idx_course_modules_slug ON course_modules(slug)")
     db.execute("CREATE INDEX idx_course_lessons_slug ON course_lessons(slug)")
-    db.execute("CREATE INDEX idx_course_progress_user_course ON course_progress(user_id, course_id)")
-    db.execute("CREATE INDEX idx_course_progress_user_lesson ON course_progress(user_id, lesson_id)")
+    # course_enrollments and course_progress are created lazily at runtime by
+    # services.course.ensure_course_tables (keyed by the JSON structure's string
+    # lesson ids), so tests exercise the same schema production builds.
     db.execute(
         ("CREATE TABLE 'organizations' ('id' integer PRIMARY KEY NOT NULL, "
          "'name' varchar(256) NOT NULL, 'private' boolean NOT NULL DEFAULT(0), "

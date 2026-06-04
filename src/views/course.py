@@ -1,4 +1,4 @@
-from flask import Blueprint, flash, redirect, render_template, session
+from flask import Blueprint, flash, redirect, render_template, request, session
 from pathlib import Path
 from markupsafe import escape
 
@@ -6,6 +6,7 @@ import json
 import logging
 from helpers import *  # noqa
 from db import db
+from services import course as course_service
 
 api = Blueprint("course", __name__)
 
@@ -46,108 +47,235 @@ def courses():
     )
 
 
-@api.route("/course/<course_id>")
-def course_landing(course_id):
-    course_info = db.execute(
-        "SELECT * FROM courses WHERE id=:course_id",
-        course_id=course_id
-    )
+def _get_visible_course(course_id):
+    """Return the course row if it exists and is visible to the caller, else None."""
+    course_info = db.execute("SELECT * FROM courses WHERE id=:course_id",
+                             course_id=course_id)
     if len(course_info) == 0:
-        return render_template("error/404.html"), 404
+        return None
     course = course_info[0]
     if not _course_is_visible(course):
+        return None
+    return course
+
+
+def _map_resources(raw_resources):
+    """JSON resources are {label, url}; templates read .title/.url."""
+    mapped = []
+    for resource in raw_resources or []:
+        label = resource.get("label") or resource.get("title")
+        url = resource.get("url")
+        if not url:
+            continue
+        mapped.append({"title": label or "Resource", "url": url})
+    return mapped
+
+
+def _visible_modules(structure, can_edit):
+    """Ordered (module, lessons) pairs honouring published flags.
+
+    Admins/content managers (can_edit) see drafts; everyone else sees only
+    published modules and lessons.
+    """
+    result = []
+    for module in _sorted_modules(structure):
+        if not can_edit and not module.get("published"):
+            continue
+        lessons = sorted(module.get("lessons", []),
+                         key=lambda item: item.get("order", 0))
+        if not can_edit:
+            lessons = [lesson for lesson in lessons if lesson.get("published")]
+        result.append((module, lessons))
+    return result
+
+
+def _ordered_lessons(structure, can_edit):
+    """Flat, ordered list of (module, lesson) for nav / progress."""
+    ordered = []
+    for module, lessons in _visible_modules(structure, can_edit):
+        for lesson in lessons:
+            ordered.append((module, lesson))
+    return ordered
+
+
+@api.route("/course/<course_id>")
+def course_landing(course_id):
+    course = _get_visible_course(course_id)
+    if course is None:
         return render_template("error/404.html"), 404
+    course_service.ensure_course_tables(db)
 
-    modules = db.execute(
-        ("SELECT * FROM course_modules WHERE course_id=:course_id "
-         "ORDER BY position ASC, id ASC"),
-        course_id=course_id
-    )
-    lessons = db.execute(
-        ("SELECT * FROM course_lessons WHERE course_id=:course_id "
-         "ORDER BY position ASC, id ASC"),
-        course_id=course_id
-    )
-    resources = db.execute(
-        ("SELECT * FROM course_resources WHERE course_id=:course_id "
-         "ORDER BY position ASC, id ASC"),
-        course_id=course_id
-    )
+    can_edit = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    structure = _load_structure(course_id)
+    visible = _visible_modules(structure, can_edit)
 
-    lessons_by_module = {}
-    for lesson in lessons:
-        module_id = lesson.get("module_id") or None
-        lessons_by_module.setdefault(module_id, []).append(lesson)
-
-    course_resources = [resource for resource in resources if not resource.get("lesson_id")]
+    modules = [module for module, _ in visible]
+    lessons_by_module = {module["id"]: lessons for module, lessons in visible}
     resources_by_lesson = {}
-    for resource in resources:
-        lesson_id = resource.get("lesson_id")
-        if lesson_id:
-            resources_by_lesson.setdefault(lesson_id, []).append(resource)
+    for _, lessons in visible:
+        for lesson in lessons:
+            mapped = _map_resources(lesson.get("resources"))
+            if mapped:
+                resources_by_lesson[lesson["id"]] = mapped
 
-    unassigned_lessons = lessons_by_module.pop(None, [])
+    user_id = session.get("user_id")
+    enrolled = course_service.is_enrolled(db, course_id, user_id)
+    completed_ids = course_service.completed_lesson_ids(db, course_id, user_id)
+    all_lesson_ids = [lesson["id"] for _, lesson in _ordered_lessons(structure, can_edit)]
+    progress = course_service.progress_summary(completed_ids, all_lesson_ids)
 
     return render_template(
         "course/course.html",
         course=course,
         modules=modules,
         lessons_by_module=lessons_by_module,
-        unassigned_lessons=unassigned_lessons,
-        course_resources=course_resources,
-        resources_by_lesson=resources_by_lesson
+        unassigned_lessons=[],
+        course_resources=[],
+        resources_by_lesson=resources_by_lesson,
+        logged_in=bool(user_id),
+        enrolled=enrolled,
+        completed_ids=completed_ids,
+        progress=progress,
+        can_edit=can_edit,
     )
 
 
 @api.route("/course/<course_id>/lesson/<lesson_id>")
 def course_lesson(course_id, lesson_id):
-    course_info = db.execute(
-        "SELECT * FROM courses WHERE id=:course_id",
-        course_id=course_id
-    )
-    if len(course_info) == 0:
+    course = _get_visible_course(course_id)
+    if course is None:
         return render_template("error/404.html"), 404
-    course = course_info[0]
-    if not _course_is_visible(course):
+    course_service.ensure_course_tables(db)
+
+    can_edit = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    structure = _load_structure(course_id)
+    ordered = _ordered_lessons(structure, can_edit)
+
+    index = next((i for i, (_, lesson) in enumerate(ordered)
+                  if lesson["id"] == lesson_id), None)
+    if index is None:
         return render_template("error/404.html"), 404
+    module, lesson = ordered[index]
 
-    lesson_info = db.execute(
-        ("SELECT * FROM course_lessons "
-         "WHERE course_id=:course_id AND id=:lesson_id"),
-        course_id=course_id,
-        lesson_id=lesson_id
-    )
-    if len(lesson_info) == 0:
-        return render_template("error/404.html"), 404
-    lesson = lesson_info[0]
+    user_id = session.get("user_id")
+    enrolled = course_service.is_enrolled(db, course_id, user_id)
+    completed_ids = course_service.completed_lesson_ids(db, course_id, user_id)
+    # Viewing a lesson while enrolled marks it in-progress (never downgrades a
+    # completed lesson).
+    if enrolled and user_id and lesson_id not in completed_ids:
+        course_service.mark_lesson(db, course_id, user_id, lesson_id,
+                                   "in_progress", module_id=module.get("id"))
 
-    module = None
-    module_id = lesson.get("module_id")
-    if module_id:
-        module_info = db.execute(
-            ("SELECT * FROM course_modules "
-             "WHERE course_id=:course_id AND id=:module_id"),
-            course_id=course_id,
-            module_id=module_id
-        )
-        if len(module_info) > 0:
-            module = module_info[0]
-
-    resources = db.execute(
-        ("SELECT * FROM course_resources "
-         "WHERE course_id=:course_id AND lesson_id=:lesson_id "
-         "ORDER BY position ASC, id ASC"),
-        course_id=course_id,
-        lesson_id=lesson_id
-    )
+    prev_lesson = ordered[index - 1][1] if index > 0 else None
+    next_lesson = ordered[index + 1][1] if index < len(ordered) - 1 else None
 
     return render_template(
         "course/lesson.html",
         course=course,
         module=module,
         lesson=lesson,
-        resources=resources
+        resources=_map_resources(lesson.get("resources")),
+        enrolled=enrolled,
+        completed=lesson_id in completed_ids,
+        prev_lesson=prev_lesson,
+        next_lesson=next_lesson,
     )
+
+
+@api.route("/course/<course_id>/enroll", methods=["POST"])
+@login_required
+def enroll_course(course_id):
+    course = _get_visible_course(course_id)
+    if course is None:
+        return render_template("error/404.html"), 404
+    course_service.ensure_course_tables(db)
+    course_service.enroll(db, course_id, session["user_id"])
+    flash(f'You are now enrolled in "{course["name"]}".', "success")
+    return redirect(f"/course/{course_id}")
+
+
+@api.route("/course/<course_id>/unenroll", methods=["POST"])
+@login_required
+def unenroll_course(course_id):
+    course_service.ensure_course_tables(db)
+    course_service.unenroll(db, course_id, session["user_id"])
+    flash("You have unenrolled from this course.", "success")
+    return redirect(f"/course/{course_id}")
+
+
+@api.route("/course/<course_id>/lesson/<lesson_id>/complete", methods=["POST"])
+@login_required
+def complete_lesson(course_id, lesson_id):
+    course = _get_visible_course(course_id)
+    if course is None:
+        return render_template("error/404.html"), 404
+    course_service.ensure_course_tables(db)
+    user_id = session["user_id"]
+    if not course_service.is_enrolled(db, course_id, user_id):
+        course_service.enroll(db, course_id, user_id)
+    structure = _load_structure(course_id)
+    can_edit = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    ordered = _ordered_lessons(structure, can_edit)
+    match = next(((m, l) for m, l in ordered if l["id"] == lesson_id), None)
+    if match is None:
+        return render_template("error/404.html"), 404
+    module, _ = match
+    course_service.mark_lesson(db, course_id, user_id, lesson_id, "completed",
+                               module_id=module.get("id"))
+    # Advance to the next lesson if there is one, else back to the landing page.
+    idx = next(i for i, (_, l) in enumerate(ordered) if l["id"] == lesson_id)
+    if idx < len(ordered) - 1:
+        flash("Lesson complete! On to the next one.", "success")
+        return redirect(f"/course/{course_id}/lesson/{ordered[idx + 1][1]['id']}")
+    flash("Lesson complete! You've reached the end of this course.", "success")
+    return redirect(f"/course/{course_id}")
+
+
+@api.route("/course/<course_id>/continue", methods=["POST", "GET"])
+@login_required
+def continue_course(course_id):
+    course = _get_visible_course(course_id)
+    if course is None:
+        return render_template("error/404.html"), 404
+    course_service.ensure_course_tables(db)
+    user_id = session["user_id"]
+    if not course_service.is_enrolled(db, course_id, user_id):
+        course_service.enroll(db, course_id, user_id)
+    structure = _load_structure(course_id)
+    ordered = _ordered_lessons(structure, can_edit=False)
+    if not ordered:
+        flash("This course has no published lessons yet.", "info")
+        return redirect(f"/course/{course_id}")
+    completed_ids = course_service.completed_lesson_ids(db, course_id, user_id)
+    # First not-yet-completed lesson, or the first lesson if all are done.
+    target = next((l for _, l in ordered if l["id"] not in completed_ids),
+                  ordered[0][1])
+    return redirect(f"/course/{course_id}/lesson/{target['id']}")
+
+
+@api.route("/my-courses")
+@login_required
+def my_courses():
+    course_service.ensure_course_tables(db)
+    user_id = session["user_id"]
+    rows = course_service.enrolled_courses(db, user_id)
+    can_edit = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    courses_data = []
+    for row in rows:
+        structure = _load_structure(row["id"])
+        all_lesson_ids = [l["id"] for _, l in _ordered_lessons(structure, can_edit=False)]
+        completed_ids = course_service.completed_lesson_ids(db, row["id"], user_id)
+        summary = course_service.progress_summary(completed_ids, all_lesson_ids)
+        courses_data.append({
+            "id": row["id"],
+            "name": row["name"],
+            "enrolled_at": row["enrolled_at"],
+            "progress_percent": summary["percent"],
+            "completed": summary["done"],
+        })
+    return render_template("course/my_courses.html", courses=courses_data)
+
+
 logger = logging.getLogger("TOPSOJ")
 
 COURSE_METADATA_ROOT = Path("metadata/courses")
