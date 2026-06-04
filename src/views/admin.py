@@ -939,7 +939,12 @@ def delete_announcement():
         return "Must provide announcement ID", 400
 
     db.execute("DELETE FROM announcements WHERE id=:id", id=aid)
-    os.remove('metadata/announcements/' + aid + '.md')
+    # Announcements are stored as both .md and .html; remove both, and don't
+    # 500 if a file is already missing.
+    for ext in (".md", ".html"):
+        path = 'metadata/announcements/' + aid + ext
+        if os.path.exists(path):
+            os.remove(path)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) deleted "
                  f"announcement {aid}"), extra={"section": "announcement"})
