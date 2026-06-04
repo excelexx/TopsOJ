@@ -165,6 +165,251 @@
         border-color: rgba(242, 207, 208, 0.55);
         box-shadow: 0 0 0 0.2rem rgba(242, 207, 208, 0.25);
     }
+
+    /* ---------- Engagement panel ---------- */
+    #engagement-panel.engagement-card {
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: var(--radius-lg, 16px);
+        background: #fff9f7;
+        box-shadow: var(--shadow-e1, 0 8px 18px rgba(0, 0, 0, 0.06));
+        padding: 1rem 1.25rem;
+    }
+
+    .engagement-card__title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--brand, #741f22);
+        margin: 0 0 0.75rem;
+    }
+
+    .engagement-section { margin-bottom: 0.9rem; }
+    .engagement-section:last-child { margin-bottom: 0; }
+
+    .engagement-label {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        font-size: 0.85rem;
+        color: #5b5b5b;
+        margin-bottom: 0.45rem;
+    }
+
+    .engagement-label b { color: #1f2a37; }
+    #eng-diff-avg { font-weight: 700; color: var(--brand, #741f22); }
+
+    /* Segmented difficulty pills */
+    .eng-diff-group { display: flex; gap: 0.3rem; width: 100%; }
+
+    .eng-diff-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 44px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        line-height: 1;
+        color: var(--brand, #741f22);
+        background: #fff;
+        border: 1px solid rgba(116, 31, 34, 0.30);
+        border-radius: var(--radius-sm, 8px);
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease,
+                    border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .eng-diff-btn:hover {
+        background: rgba(116, 31, 34, 0.08);
+        border-color: rgba(116, 31, 34, 0.55);
+        transform: translateY(-1px);
+    }
+
+    .eng-diff-btn:active { transform: translateY(0); }
+
+    .eng-diff-btn:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
+    }
+
+    .eng-diff-btn.active {
+        background: var(--brand, #741f22);
+        border-color: var(--brand, #741f22);
+        color: #fff;
+        box-shadow: var(--shadow-e1, 0 8px 18px rgba(0, 0, 0, 0.06));
+    }
+
+    .eng-diff-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Engagement action buttons */
+    #eng-upvote-btn,
+    #eng-report-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        width: 100%;
+        min-height: 44px;
+        font-weight: 600;
+        border-radius: var(--radius-md, 12px);
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease,
+                    border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    #eng-upvote-btn:active,
+    #eng-report-btn:active { transform: translateY(0); }
+
+    #eng-upvote-btn {
+        color: #1c7c4a;
+        background: #fff;
+        border: 1px solid rgba(28, 124, 74, 0.40);
+        font-size: 0.92rem;
+        margin-bottom: 0.5rem;
+    }
+
+    #eng-upvote-btn:hover {
+        background: rgba(28, 124, 74, 0.10);
+        border-color: rgba(28, 124, 74, 0.65);
+        transform: translateY(-1px);
+    }
+
+    #eng-upvote-btn:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(28, 124, 74, 0.30);
+    }
+
+    /* Active/upvoted state (JS toggles .btn-success) */
+    #eng-upvote-btn.btn-success {
+        color: #fff;
+        background: #1c7c4a;
+        border-color: #1c7c4a;
+        box-shadow: var(--shadow-e1, 0 8px 18px rgba(0, 0, 0, 0.06));
+    }
+
+    .eng-upvote-arrow { font-size: 0.78rem; line-height: 1; }
+
+    #eng-report-btn {
+        color: #8a6d1b;
+        background: transparent;
+        border: 1px solid rgba(138, 109, 27, 0.35);
+        font-size: 0.82rem;
+        font-weight: 500;
+    }
+
+    #eng-report-btn:hover {
+        background: rgba(138, 109, 27, 0.10);
+        border-color: rgba(138, 109, 27, 0.55);
+        transform: translateY(-1px);
+    }
+
+    #eng-report-btn:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(138, 109, 27, 0.30);
+    }
+
+    /* Notes */
+    .eng-notes {
+        margin-top: 0.75rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        padding-top: 0.75rem;
+    }
+
+    .eng-notes > summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: #1f2a37;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 44px;
+        border-radius: var(--radius-sm, 8px);
+    }
+
+    .eng-notes > summary::-webkit-details-marker { display: none; }
+
+    .eng-notes > summary::before {
+        content: "\25B8";
+        font-size: 0.7rem;
+        color: var(--brand, #741f22);
+        transition: transform 0.15s ease;
+    }
+
+    .eng-notes[open] > summary::before { transform: rotate(90deg); }
+
+    .eng-notes > summary:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
+    }
+
+    #eng-note {
+        border-radius: var(--radius-md, 12px);
+        margin-top: 0.25rem;
+        font-size: 0.88rem;
+    }
+
+    #eng-note:focus {
+        border-color: rgba(116, 31, 34, 0.55);
+        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.22);
+    }
+
+    .eng-note-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+
+    #eng-note-save {
+        min-height: 44px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--brand, #741f22);
+        background: #fff;
+        border: 1px solid rgba(116, 31, 34, 0.30);
+        border-radius: var(--radius-md, 12px);
+        padding: 0 1rem;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease,
+                    border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #eng-note-save:hover {
+        background: rgba(116, 31, 34, 0.08);
+        border-color: rgba(116, 31, 34, 0.55);
+    }
+
+    #eng-note-save:active { transform: translateY(1px); }
+
+    #eng-note-save:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
+    }
+
+    #eng-note-status { font-size: 0.8rem; color: #5b5b5b; }
+
+    body.dark #engagement-panel.engagement-card {
+        background: var(--dark-surface-2);
+        border-color: var(--dark-border);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+    body.dark .engagement-card__title { color: var(--dark-text); }
+    body.dark .engagement-label { color: var(--dark-muted); }
+    body.dark .engagement-label b { color: var(--dark-text); }
+    body.dark #eng-diff-avg { color: #f2cfd0; }
+    body.dark .eng-diff-btn { color: #f2cfd0; background: var(--dark-surface); border-color: var(--dark-border); }
+    body.dark .eng-diff-btn:hover { background: rgba(242, 207, 208, 0.10); border-color: rgba(242, 207, 208, 0.45); }
+    body.dark .eng-diff-btn:focus-visible { box-shadow: 0 0 0 3px rgba(242, 207, 208, 0.30); }
+    body.dark .eng-diff-btn.active { background: var(--brand, #741f22); border-color: var(--brand, #741f22); color: #fff; }
+    body.dark #eng-upvote-btn { color: #6fd29b; background: var(--dark-surface); border-color: rgba(111, 210, 155, 0.40); }
+    body.dark #eng-upvote-btn:hover { background: rgba(111, 210, 155, 0.12); border-color: rgba(111, 210, 155, 0.65); }
+    body.dark #eng-upvote-btn.btn-success { color: #fff; background: #1c7c4a; border-color: #1c7c4a; }
+    body.dark #eng-report-btn { color: #e2c067; border-color: rgba(226, 192, 103, 0.35); }
+    body.dark #eng-report-btn:hover { background: rgba(226, 192, 103, 0.12); border-color: rgba(226, 192, 103, 0.55); }
+    body.dark .eng-notes { border-top-color: var(--dark-border); }
+    body.dark .eng-notes > summary { color: var(--dark-text); }
+    body.dark .eng-notes > summary::before { color: #f2cfd0; }
+    body.dark #eng-note { background: var(--dark-surface); border-color: var(--dark-border); color: var(--dark-text); }
+    body.dark #eng-note:focus { border-color: rgba(242, 207, 208, 0.55); box-shadow: 0 0 0 0.2rem rgba(242, 207, 208, 0.22); }
+    body.dark #eng-note-save { color: #f2cfd0; background: var(--dark-surface); border-color: var(--dark-border); }
+    body.dark #eng-note-save:hover { background: rgba(242, 207, 208, 0.10); border-color: rgba(242, 207, 208, 0.45); }
+    body.dark #eng-note-status { color: var(--dark-muted); }
 </style>
 <h1>
     {% if data["solved"] %}
@@ -280,37 +525,45 @@
         <!-- Engagement panel: difficulty rating, upvotes, issue report, and
              private notes. Backed by /problem/<id>/{stats,difficulty,upvote,
              report,note}. -->
-        <div id="engagement-panel" class="mt-2 mb-2"
+        <div id="engagement-panel" class="engagement-card mt-2 mb-2"
              data-problem-id="{{ data['id'] }}"
              data-logged-in="{% if session.user_id %}1{% else %}0{% endif %}">
-            <div class="mb-1">
-                <b>Difficulty:</b>
-                <span id="eng-diff-avg">&mdash;</span>
-                <span id="eng-diff-count" class="text-muted small"></span>
+            <p class="engagement-card__title">Problem feedback</p>
+            <div class="engagement-section">
+                <div class="engagement-label">
+                    <b>Difficulty</b>
+                    <span id="eng-diff-avg">&mdash;</span>
+                    <span id="eng-diff-count" class="text-muted small"></span>
+                </div>
                 {% if session.user_id %}
-                <div class="btn-group btn-group-sm mt-1 w-100" role="group"
+                <div class="eng-diff-group" role="group"
                      aria-label="Rate difficulty 1 to 5">
                     {% for n in range(1, 6) %}
-                    <button type="button" class="btn btn-outline-secondary eng-diff-btn"
-                            data-value="{{ n }}">{{ n }}</button>
+                    <button type="button" class="eng-diff-btn"
+                            data-value="{{ n }}"
+                            aria-label="Rate difficulty {{ n }} of 5">{{ n }}</button>
                     {% endfor %}
                 </div>
                 {% endif %}
             </div>
-            <button type="button" id="eng-upvote-btn"
-                    class="btn btn-outline-success btn-sm w-100 mb-1">
-                &#9650; Upvote (<span id="eng-upvote-count">0</span>)
-            </button>
+            <div class="engagement-section">
+                <button type="button" id="eng-upvote-btn">
+                    <span class="eng-upvote-arrow" aria-hidden="true">&#9650;</span>
+                    Upvote (<span id="eng-upvote-count">0</span>)
+                </button>
+                {% if session.user_id %}
+                <button type="button" id="eng-report-btn">Report an issue</button>
+                {% endif %}
+            </div>
             {% if session.user_id %}
-            <button type="button" id="eng-report-btn"
-                    class="btn btn-outline-warning btn-sm w-100 mb-1">Report an issue</button>
-            <details class="mb-1">
-                <summary style="cursor: pointer;">My notes</summary>
-                <textarea id="eng-note" class="form-control mt-1" rows="3"
+            <details class="eng-notes">
+                <summary>My notes</summary>
+                <textarea id="eng-note" class="form-control" rows="3"
                           placeholder="Private notes (only you can see these)"></textarea>
-                <button type="button" id="eng-note-save"
-                        class="btn btn-outline-primary btn-sm mt-1">Save note</button>
-                <span id="eng-note-status" class="text-muted small ms-1"></span>
+                <div class="eng-note-row">
+                    <button type="button" id="eng-note-save">Save note</button>
+                    <span id="eng-note-status"></span>
+                </div>
             </details>
             {% endif %}
         </div>
