@@ -27,18 +27,18 @@
 </div>
 <div class="form-floating">
     <input class="form-control mb-3" id="minNum" placeholder="Minimum Number" required>
-    <label for="numDrills">Minimum Number</label>
+    <label for="minNum">Minimum Number</label>
 </div>
 <div class="form-floating">
     <input class="form-control mb-3" id="maxNum" placeholder="Maximum Number" required>
-    <label for="numDrills">Maximum Number</label>
+    <label for="maxNum">Maximum Number</label>
 </div>
 <div class="form-floating" style="margin-bottom: -10px;">
     <input class="form-control mb-3" id="numOps" placeholder="Number of Operations" required>
-    <label for="numDrills">Number of Operations</label>
+    <label for="numOps">Number of Operations</label>
 </div>
-<a onclick="generateDrills();" class="btn btn-primary btn-lg my-2">Generate Drills</button>
-{% if ranked %}<a id="ranked" onclick= "generateDrills(true);" class="btn btn-primary btn-lg my-2 mw-2" style="margin-left: 0.6em;">Play Ranked Game </button>{% endif %}
+<button type="button" onclick="generateDrills();" class="btn btn-primary btn-lg my-2">Generate Drills</button>
+{% if ranked %}<button type="button" id="ranked" onclick="generateDrills(true);" class="btn btn-primary btn-lg my-2 mw-2" style="margin-left: 0.6em;">Play Ranked Game</button>{% endif %}
 <a>{% if not ranked %}Play Ranked Game in {{mins}} Minutes {% endif %}</a>
 <a href="/mathgym" class="btn btn-secondary btn-lg m-2">Back to Math Gym</a>
 <!--<a href="/mathgym/mentalmathrankings" class="btn btn-secondary btn-lg m-2">Rankings</a>-->

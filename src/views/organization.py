@@ -42,7 +42,8 @@ def organization(org_id):
         return render_template("organization/org_noexist.html"), 404
     
     data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    owner = db.execute("SELECT username FROM users WHERE id=:oid", oid = data[0]["owner_id"])[0]["username"]
+    owner_rows = db.execute("SELECT username FROM users WHERE id=:oid", oid = data[0]["owner_id"])
+    owner = owner_rows[0]["username"] if owner_rows else "Unknown"
     member_count = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM organization_members WHERE org_id=:oid", oid = org_id)[0]["cnt"]
     inside_organization = False
     owned = False
@@ -143,9 +144,9 @@ def set_admin(org_id):
     db.execute("UPDATE organization_members SET admin=? WHERE org_id=? AND user_id=?", not original_status, org_id, user_id)
 
     flash("Successfully changed admin status.", "success")
-    logger.info((f'User #{user_id} removed from organization {org_data[0]["name"]} ({org_data[0]["id"]}) by '
+    logger.info((f'User #{user_id} admin status changed in organization {org_data[0]["name"]} ({org_data[0]["id"]}) by '
                  f'user #{session["user_id"]} ({session["username"]})'),
-                extra={"section": "contest"})
+                extra={"section": "organization"})
     return redirect("/organization/" + org_id + "/members")
 
 @api.route("/<org_id>/members/transfer", methods=["POST"])
@@ -423,11 +424,13 @@ def leave_org(org_id):
     if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
     org_name = db.execute("SELECT name FROM organizations WHERE id=:oid", oid = org_id)[0]['name']
-    user_id = request.form.get("user_id")
-    if not user_id:
-        flash("No user ID specified, please try again.", "danger")
-        return redirect("/organization/" + org_id)
-    is_owner = user_id == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
+    # Leaving always acts on the logged-in user; using the form's user_id for the
+    # owner/membership checks but deleting session["user_id"] was inconsistent,
+    # and the owner check compared a form string to an integer owner_id (so it
+    # never matched -> an owner could leave their own org).
+    user_id = session["user_id"]
+    owner_id = db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
+    is_owner = str(user_id) == str(owner_id)
     in_org = db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = user_id)
     if not in_org:
         flash("You are not in this organization.", "danger")
@@ -435,7 +438,7 @@ def leave_org(org_id):
     if is_owner:
         flash("You can not leave an organization you own. Ask an admin to transfer ownership or delete this organization.", "danger")
         return redirect("/organization/" + org_id)
-    db.execute("DELETE FROM organization_members WHERE org_id=? AND user_id=?", org_id, session["user_id"])
+    db.execute("DELETE FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id)
     flash(f'You have left the organization \"{org_name}\".', 'success')
     logger.info((f"User #{session['user_id']} ({session['username']}) left "
                  f"organization {org_id}"), extra={"section": "organization"})
@@ -455,8 +458,8 @@ def editorganization(org_id):
         return render_template("organization/editorganization.html", data=data[0], is_owner=is_owner)
     
     new_name = data[0]["name"] if is_owner and not check_perm(["ADMIN", "SUPERADMIN"]) else request.form.get("name")
-    new_description_md = request.form.get("description_md").replace('\r', '')
-    new_description_html = sanitize_html(request.form.get("description_html")).replace('\r', '')
+    new_description_md = (request.form.get("description_md") or "").replace('\r', '')
+    new_description_html = (sanitize_html(request.form.get("description_html") or "")).replace('\r', '')
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -663,10 +666,10 @@ def change_password(org_id):
     password = request.form.get("password")
     if not password or len(password) < 8:
         flash('Password must be at least 8 characters long.', 'danger')
-        return render_template("organization/createorganization.html"), 400
+        return render_template("organization/changepassword.html", org_data=org_data[0]), 400
     if password == '12345678':
         flash('Please choose a password better than that.', 'danger')
-        return render_template("organization/createorganization.html"), 400
+        return render_template("organization/changepassword.html", org_data=org_data[0]), 400
     password_hash = generate_password_hash(password)
     db.execute("UPDATE organizations SET join_code=:password_hash WHERE id=:oid", password_hash=password_hash, oid=org_id)
     flash("Password successfully changed.", "success")

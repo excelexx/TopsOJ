@@ -1420,7 +1420,7 @@ def math_gym():
             ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
             "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
             orgs=org_ids))
-    return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1], is_ongoing_contest=is_ongoing_contest)
+    return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1] if all_potds else None, is_ongoing_contest=is_ongoing_contest)
 
 def get_problem_name(problem_id):
     name=db.execute("SELECT name FROM problems WHERE id = :problem_id",problem_id=problem_id)
