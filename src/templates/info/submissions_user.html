@@ -4,47 +4,186 @@
 {% block active %}Submissions{% endblock %}
 
 {% block main %}
-<h1>Submissions</h1> <br>
+<style>
+    .subs-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .subs-header h1 {
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+    .subs-layout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: flex-start;
+    }
+    .subs-table-wrap {
+        flex: 3 1 420px;
+        min-width: 0;
+        border: 1px solid var(--c-border, #e4e0d8);
+        border-radius: var(--radius-lg, 16px);
+        overflow: hidden;
+        box-shadow: var(--shadow-e2, 0 8px 18px rgba(0, 0, 0, .08));
+        background: #fff;
+    }
+    .subs-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .subs-table-wrap table {
+        margin: 0;
+        width: 100%;
+    }
+    .subs-table-wrap thead.table-dark th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--brand, #741f22);
+        color: #fff;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        border-bottom: none;
+    }
+    .subs-table-wrap tbody td {
+        vertical-align: middle;
+    }
+    .subs-status-cell { cursor: pointer; }
+    .subs-status-cell a { text-decoration: none; }
+
+    /* Submission status chip — falls back gracefully if Unit 1 tokens absent */
+    .status-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 26px;
+        padding: 2px 12px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        line-height: 1.4;
+        border: 1px solid transparent;
+    }
+    .status-chip::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.85;
+    }
+    .status-chip--ac { color: #0f5132; background: #d1e7dd; border-color: #badbcc; }
+    .status-chip--wa { color: #842029; background: #f8d7da; border-color: #f5c2c7; }
+    .status-chip--tle { color: #664d03; background: #fff3cd; border-color: #ffecb5; }
+    .status-chip--re { color: #41257a; background: #e6dbf7; border-color: #d6c5f0; }
+
+    .subs-filter .card {
+        border: 1px solid var(--c-border, #e4e0d8);
+        border-radius: var(--radius-lg, 16px);
+        box-shadow: var(--shadow-e2, 0 8px 18px rgba(0, 0, 0, .08));
+    }
+    .subs-filter h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+    }
+    .subs-filter .btn-primary { width: 100%; min-height: 44px; }
+
+    .subs-empty {
+        padding: 48px 24px;
+        text-align: center;
+        color: #6b5b5d;
+    }
+    .subs-empty__icon {
+        font-size: 2.4rem;
+        color: var(--brand, #741f22);
+        opacity: 0.55;
+        margin-bottom: 10px;
+    }
+    .subs-empty h4 { font-weight: 700; margin-bottom: 6px; }
+    .subs-empty p { margin: 0; }
+
+    /* Dark mode */
+    .dark .subs-table-wrap,
+    .dark .subs-filter .card {
+        background: var(--dark-surface, #141925);
+        border-color: var(--dark-border, #2a3244);
+    }
+    .dark .subs-table-wrap thead.table-dark th {
+        background: var(--dark-surface-2, #1b2232);
+        color: var(--dark-text, #f5f7ff);
+    }
+    .dark .status-chip--ac { color: #7ee2bf; background: rgba(43, 184, 162, .16); border-color: rgba(43, 184, 162, .4); }
+    .dark .status-chip--wa { color: #f5a3ac; background: rgba(240, 123, 135, .16); border-color: rgba(240, 123, 135, .4); }
+    .dark .status-chip--tle { color: #f3c969; background: rgba(243, 201, 105, .16); border-color: rgba(243, 201, 105, .4); }
+    .dark .status-chip--re { color: #c9b3f0; background: rgba(139, 61, 217, .2); border-color: rgba(139, 61, 217, .45); }
+    .dark .subs-empty { color: var(--dark-muted, #aab3c7); }
+
+    @media (max-width: 767.98px) {
+        .subs-table-wrap, .subs-filter { flex-basis: 100%; }
+    }
+</style>
+
+<div class="subs-header">
+    <h1>Submissions</h1>
+</div>
 <div id="pagination" data-pages="{{ length }}"></div>
-<div class="flex-desktop">
-    <div style="flex: 3; overflow-x: auto;">
-        <table class="table table-hover table-full-width">
-            <thead class="table-dark">
-                <tr>
-                    <th scope="col" style="width: 10%;">ID</th>
-                    <th scope="col" style="width: 20%;">Time</th>
-                    <th scope="col" style="width: 18%;">Username</th>
-                    <th scope="col" style="width: 20%;">Problem ID</th>
-                    <th scope="col" style="width: 20%;">Contest ID</th>
-                    <th scope="col" style="width: 12%;">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for row in data %}
-                <tr>
-                    <td>{{ row["id"] }}</td>
-                    <td class="dt">{{ row["date"] }}</td>
-                    <td class="username" data-rating="{{ row["rating"] }}" data-admin="{{ row["admin"] }}"><a href="/users/{{ row["username"] }}/profile">{{ row["username"] }}</a></td>
-                    {% if row["contest_id"] %}
-                        <td><a href="/contest/{{ row["contest_id"] }}-{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
-                    {% else %}
-                        <td><a href="/problem/{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
-                    {% endif %}
-                    <td>{{ row["contest_id"] }}</td>
-                    {% if row["username"] == session.username %}
-                        <td onclick='alert({{ row["submitted"] | tojson }})'><a href="#" onclick="return false;">
-                            {{ 'AC' if row["correct"] else 'WA' }}
-                        </a>
-                        </td>
-                    {% else %}
-                        <td>{{ 'AC' if row["correct"] else 'WA' }}</td>
-                    {% endif %}
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+<div class="subs-layout">
+    <div class="subs-table-wrap">
+        <div class="subs-scroll">
+            <table class="table table-hover table-full-width">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col" style="width: 10%;">ID</th>
+                        <th scope="col" style="width: 20%;">Time</th>
+                        <th scope="col" style="width: 18%;">Username</th>
+                        <th scope="col" style="width: 20%;">Problem ID</th>
+                        <th scope="col" style="width: 20%;">Contest ID</th>
+                        <th scope="col" style="width: 12%;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td>{{ row["id"] }}</td>
+                        <td class="dt">{{ row["date"] }}</td>
+                        <td class="username" data-rating="{{ row["rating"] }}" data-admin="{{ row["admin"] }}"><a href="/users/{{ row["username"] }}/profile">{{ row["username"] }}</a></td>
+                        {% if row["contest_id"] %}
+                            <td><a href="/contest/{{ row["contest_id"] }}-{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
+                        {% else %}
+                            <td><a href="/problem/{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
+                        {% endif %}
+                        <td>{{ row["contest_id"] }}</td>
+                        {% if row["username"] == session.username %}
+                            <td class="subs-status-cell" onclick='alert({{ row["submitted"] | tojson }})' title="Click to view your submission"><a href="#" onclick="return false;">
+                                <span class="status-chip status-chip--{{ 'ac' if row["correct"] else 'wa' }}">{{ 'AC' if row["correct"] else 'WA' }}</span>
+                            </a>
+                            </td>
+                        {% else %}
+                            <td><span class="status-chip status-chip--{{ 'ac' if row["correct"] else 'wa' }}">{{ 'AC' if row["correct"] else 'WA' }}</span></td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if not data %}
+        <div class="subs-empty">
+            <div class="subs-empty__icon"><i class="fa fa-inbox" aria-hidden="true"></i></div>
+            <h4>No submissions yet</h4>
+            <p>No submissions match this view. Try adjusting the filters or solve a problem to get started.</p>
+        </div>
+        {% endif %}
     </div>
-    <div style="flex: 1; margin-left: 8px;">
+    <div class="subs-filter" style="flex: 1 1 240px; min-width: 0;">
         <div class="card sticky">
             <h3>Filter Submissions</h3>
             <form>
@@ -61,7 +200,7 @@
                            name="problem_id"
                            placeholder="Filter by problem ID">
                     <label for="problem_id">Problem ID</label>
-                </div>  
+                </div>
                 <div class="form-floating">
                     <select class="form-control form-select mb-3" id="correct" name="correct">
                         <option value="">All</option>
