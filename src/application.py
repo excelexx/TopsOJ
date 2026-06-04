@@ -2530,15 +2530,18 @@ def rankings():
     page = (int(page) - 1) * 30
 
     # Leaderboard ordered by total points
+    # RANK() OVER computes the global, tie-aware rank over the whole filtered
+    # set before LIMIT/OFFSET, so paginated rows still show their true rank and
+    # equal scores share one (consistent with the weekly board / competition_rank).
     leaderboard_points = db.execute(
-        f"SELECT * FROM users {modifier} ORDER BY total_points DESC LIMIT 30 OFFSET ?", *args, page)
-    
+        f"SELECT *, RANK() OVER (ORDER BY total_points DESC) AS rank FROM users {modifier} ORDER BY total_points DESC LIMIT 30 OFFSET ?", *args, page)
+
     # Leaderboard ordered by rating
     leaderboard_rating = db.execute(
-        f"SELECT * FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?", *args, page)
+        f"SELECT *, RANK() OVER (ORDER BY rating DESC) AS rank FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?", *args, page)
 
     leaderboard_streak = db.execute(
-        f"SELECT * FROM users {modifier} ORDER BY streak DESC, streak_last_date DESC LIMIT 30 OFFSET ?", *args, page)
+        f"SELECT *, RANK() OVER (ORDER BY streak DESC) AS rank FROM users {modifier} ORDER BY streak DESC, streak_last_date DESC LIMIT 30 OFFSET ?", *args, page)
     
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
     banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
@@ -2565,9 +2568,11 @@ def rankings():
                          "This user is third place.", "This user is fourth place.",
                          "This user is fifth place."]
         for board in (leaderboard_points, leaderboard_rating, leaderboard_streak):
-            for rank in range(min(len(board), len(_medal_images))):
-                board[rank]["image"] = _medal_images[rank]
-                board[rank]["title"] = _medal_titles[rank]
+            for row in board:
+                r = row["rank"]
+                if 1 <= r <= len(_medal_images):
+                    row["image"] = _medal_images[r - 1]
+                    row["title"] = _medal_titles[r - 1]
 
     if length == 0:
         flash('No such users exist.', 'warning')
