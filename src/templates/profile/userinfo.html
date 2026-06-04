@@ -11,6 +11,165 @@
 <script src="https://unpkg.com/cal-heatmap/dist/cal-heatmap.min.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/cal-heatmap/dist/cal-heatmap.css">
 
+<style>
+    :root {
+        --ui-brand: #741f22;
+        --ui-brand-dark: #5b1b21;
+        --ui-rose: #F2CFD0;
+        --ui-rose-50: #fff9f7;
+        --ui-border: rgba(15, 23, 42, 0.1);
+        --ui-text: #1f2430;
+        --ui-muted: #5b6472;
+    }
+
+    .ui-heading {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 700;
+        margin: 8px 0 4px;
+    }
+
+    .ui-divider {
+        border: none;
+        border-top: 1px solid var(--ui-border);
+        margin: 16px 0 20px;
+    }
+
+    .ui-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: .9375rem;
+        font-weight: 600;
+        border-radius: 999px;
+        text-decoration: none;
+        background: var(--ui-rose-50);
+        color: var(--ui-brand);
+        border: 1px solid var(--ui-rose);
+        transition: background-color .15s ease, transform .15s ease;
+    }
+
+    .ui-back:hover,
+    .ui-back:focus-visible {
+        background: var(--ui-rose);
+        color: var(--ui-brand-dark);
+        transform: translateY(-1px);
+        outline: none;
+    }
+
+    .ui-back:focus-visible {
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, .25);
+    }
+
+    .ui-back svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .cardProfileDiv {
+        border: 1px solid var(--ui-border);
+        border-radius: 16px;
+        padding: clamp(18px, 3vw, 28px);
+    }
+
+    .card-profile,
+    .full-card-profie {
+        border: 1px solid var(--ui-border);
+        background: var(--ui-rose-50);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .06);
+    }
+
+    .ui-card-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1.0625rem;
+        margin-bottom: 12px;
+        color: var(--ui-text);
+    }
+
+    .ui-card-icon {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ui-rose);
+        color: var(--ui-brand);
+        font-size: 1.05rem;
+    }
+
+    .ui-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        margin-left: auto;
+        transition: background-color .15s ease;
+    }
+
+    .ui-toggle:hover,
+    .ui-toggle:focus-visible {
+        background: var(--ui-rose);
+        outline: none;
+    }
+
+    .ui-stat-line {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding: 5px 0;
+        line-height: 1.4;
+    }
+
+    .ui-stat-line .ui-emoji {
+        flex-shrink: 0;
+    }
+
+    /* Dark mode */
+    .dark .ui-heading,
+    .dark .ui-card-title {
+        color: var(--dark-text);
+    }
+
+    .dark .ui-divider,
+    .dark .cardProfileDiv,
+    .dark .card-profile,
+    .dark .full-card-profie {
+        border-color: var(--dark-border);
+    }
+
+    .dark .card-profile,
+    .dark .full-card-profie {
+        background: var(--dark-surface-2);
+    }
+
+    .dark .ui-back {
+        background: var(--dark-surface-2);
+        color: var(--dark-text);
+        border-color: var(--dark-border);
+    }
+
+    .dark .ui-back:hover,
+    .dark .ui-back:focus-visible,
+    .dark .ui-toggle:hover,
+    .dark .ui-toggle:focus-visible {
+        background: var(--ui-brand-dark);
+        color: #fff;
+    }
+
+    .dark .ui-card-icon {
+        background: var(--ui-brand-dark);
+        color: #fff;
+    }
+</style>
+
 <div class="profile-banner profile-banner--compact">
     <div class="profile-banner__content">
         <div class="profile-banner__title">{{ user_data["username"] }}</div>
@@ -23,88 +182,79 @@
         <span class="text-muted">Restores: {{ user_data["streak_restores"] }}/2</span>
     </div>
 </div>
-<h1>User Info - <span class="username" data-rating="{{ user_data["rating"] }}" data-admin="{{ user_data["admin"] }}"><a href="#">{{ user_data["username"] }}</a></span></h1>
-<hr>
-<a class="badge bg-info rounded-pill growable"
-    style="padding: 10px; font-size: 15px;"
-    href="../profile">
+<h1 class="ui-heading">User Info - <span class="username" data-rating="{{ user_data["rating"] }}" data-admin="{{ user_data["admin"] }}"><a href="#">{{ user_data["username"] }}</a></span></h1>
+<hr class="ui-divider">
+<a class="ui-back growable" href="../profile">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
     Back to profile
 </a><br><br>
 <div class="cardProfileDiv">
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
         <div class="card-profile">
-            <b>[ADMIN AND USER ONLY]</b>
-            <div><b>Email:</b> {{ user_data["email"] }}</div>
-            <div><b>Banned:</b> {{ user_data["banned"] == 1 }}</div>
-            <div><b>Verified:</b> {{ user_data["verified"] == 1 }}</div>
+            <div class="ui-card-title"><span class="ui-card-icon" aria-hidden="true">🔒</span>Account Details <span class="badge bg-secondary rounded-pill">Admin and user only</span></div>
+            <div class="ui-stat-line"><b>Email:</b> {{ user_data["email"] }}</div>
+            <div class="ui-stat-line"><b>Banned:</b> {{ user_data["banned"] == 1 }}</div>
+            <div class="ui-stat-line"><b>Verified:</b> {{ user_data["verified"] == 1 }}</div>
         </div>
     {% endif %}
-    
+
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) or customization[0] %}
         <div class="card-profile">
-            {% if session.username == user_data['username'] %}
-                <a  href="/users/{{user_data["username"]}}/profile/customize/0">
+            <div class="ui-card-title">
+                <span class="ui-card-icon" aria-hidden="true">📊</span>Basic Statistics
+                {% if session.username == user_data['username'] %}
+                <a class="ui-toggle" href="/users/{{user_data["username"]}}/profile/customize/0">
                     <img src="/assets/images/{% if not customization[0] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[0] %}hide from{% else %}show to{% endif %} public">
                 </a>
-            {% endif %}
-            <b>Basic Statistics</b><br><br>
-            ⌚ <span data-toggle="tooltip" title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
-            <br>
-            🎯 <span data-toggle="tooltip" title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
-            <br>
-            💪 <span title="The rating of {{ user_data["username"] }}.">Contest Rating: <span class="username" data-rating="{{ user_data["rating"] }}"><a>{{ user_data["rating"] }}</a></span></span>
-            <br>
-            💯 <span data-toggle="tooltip" title="The amount of problems {{ user_data["username"] }} has solved, and the corresponding percentage.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
-            <br>
-            📅 <span title="The current streak of {{ user_data["username"] }}.">Current streak: <b>{{ user_data["streak"] }}</b> {{ 'day' if user_data["streak"] == 1 else 'days' }}</span>
-            <br>
-            🏅 <span title="Rank among verified, non-banned users by current streak length.">Streak rank: <b>#{{ user_data["streak_rank"] }}</b></span>
-            <br>
-            🛟 <span title="Monthly streak restores used to protect your streak after missed days.">Streak restores: <b>{{ user_data["streak_restores"] }}</b> / 2 this month</span>
-            <br>
-            🗓️ <span title="The last day {{ user_data["username"] }} submitted a correct solution.">Last streak day: <b>{{ user_data["streak_last_date"] or "—" }}</b></span>
-            <br>
-            ✨ <span title="Grace period where streaks won't reset even if days are missed.">
-                Grace period: {% if user_data["streak_grace_active"] %}active until <b>{{ user_data["streak_grace_end"] }}</b>{% else %}ended on <b>{{ user_data["streak_grace_end"] }}</b>{% endif %}
-            </span>
+                {% endif %}
+            </div>
+            <div class="ui-stat-line"><span class="ui-emoji">⌚</span><span data-toggle="tooltip" title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">🎯</span><span data-toggle="tooltip" title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">💪</span><span title="The rating of {{ user_data["username"] }}.">Contest Rating: <span class="username" data-rating="{{ user_data["rating"] }}"><a>{{ user_data["rating"] }}</a></span></span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">💯</span><span data-toggle="tooltip" title="The amount of problems {{ user_data["username"] }} has solved, and the corresponding percentage.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">📅</span><span title="The current streak of {{ user_data["username"] }}.">Current streak: <b>{{ user_data["streak"] }}</b> {{ 'day' if user_data["streak"] == 1 else 'days' }}</span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">🏅</span><span title="Rank among verified, non-banned users by current streak length.">Streak rank: <b>#{{ user_data["streak_rank"] }}</b></span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">🛟</span><span title="Monthly streak restores used to protect your streak after missed days.">Streak restores: <b>{{ user_data["streak_restores"] }}</b> / 2 this month</span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">🗓️</span><span title="The last day {{ user_data["username"] }} submitted a correct solution.">Last streak day: <b>{{ user_data["streak_last_date"] or "—" }}</b></span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">✨</span><span title="Grace period where streaks won't reset even if days are missed.">Grace period: {% if user_data["streak_grace_active"] %}active until <b>{{ user_data["streak_grace_end"] }}</b>{% else %}ended on <b>{{ user_data["streak_grace_end"] }}</b>{% endif %}</span></div>
         </div>
     {% endif %}
 
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) or customization[1] %}
         <div class="card-profile">
-            {% if session.username == user_data['username'] %}
-                <a  href="/users/{{user_data["username"]}}/profile/customize/1">
+            <div class="ui-card-title">
+                <span class="ui-card-icon" aria-hidden="true">📈</span>Advanced Statistics
+                {% if session.username == user_data['username'] %}
+                <a class="ui-toggle" href="/users/{{user_data["username"]}}/profile/customize/1">
                     <img src="/assets/images/{% if not customization[1] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[1] %}hide from{% else %}show to{% endif %} public">
                 </a>
-            {% endif %}
-            <b>Advanced Statistics</b><br><br>
-            📜 <span data-toggle="tooltip" title="How many submissions {{ user_data["username"] }} has.">Has <b>{{ submissions }}</b> submissions</span>
-            <br>
-            💎 <span data-toggle="tooltip" title="How many submissions {{ user_data["username"] }} has per problem">Has <b>{{ "%.2f"|format(submissions/user_data["problems_solved"]) if user_data["problems_solved"] != 0 else "0.00" }}</b> submissions per problem</span>
-            <br>
-            🏆 <span data-toggle="tooltip" title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'contest' if user_data["contests_completed"] == 1 else 'contests' }}</span>
-            <br>
+                {% endif %}
+            </div>
+            <div class="ui-stat-line"><span class="ui-emoji">📜</span><span data-toggle="tooltip" title="How many submissions {{ user_data["username"] }} has.">Has <b>{{ submissions }}</b> submissions</span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">💎</span><span data-toggle="tooltip" title="How many submissions {{ user_data["username"] }} has per problem">Has <b>{{ "%.2f"|format(submissions/user_data["problems_solved"]) if user_data["problems_solved"] != 0 else "0.00" }}</b> submissions per problem</span></div>
+            <div class="ui-stat-line"><span class="ui-emoji">🏆</span><span data-toggle="tooltip" title="How many contests {{ user_data["username"] }} has participated in.">Participated in <b>{{ user_data["contests_completed"] }}</b> {{ 'contest' if user_data["contests_completed"] == 1 else 'contests' }}</span></div>
         </div>
     {% endif %}
 
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[2] %}
         <div class="card-profile">
-            <h3 class="fw-bold">
-            {% if session.username == user_data['username'] %}
-                <a  href="/users/{{user_data["username"]}}/profile/customize/2">
+            <div class="ui-card-title">
+                <span class="ui-card-icon" aria-hidden="true">🥇</span>Rankings
+                {% if session.username == user_data['username'] %}
+                <a class="ui-toggle" href="/users/{{user_data["username"]}}/profile/customize/2">
                     <img src="/assets/images/{% if not customization[2] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[2] %}hide from{% else %}show to{% endif %} public">
                 </a>
-            {% endif %}
-            Rankings</h3>
+                {% endif %}
+            </div>
             <div id="rank-by-points">
                 <span data-toggle="tooltip" title="The rank of the user by their points. Lower is better." style="font-weight: bold; font-size: 20px;{% if points_gradient %} background: {{ points_gradient }}; padding: 5px; border-radius: 10px;{% endif %}">Rank by Points: <span>{{ rank_by_points }}</span></span>
                 {% if rank_by_points == 1 %}
@@ -159,16 +309,17 @@
 
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[3] %}
         <div class="card-profile">
-            <h3 class="fw-bold">
-            {% if session.username == user_data['username'] %}
-                <a  href="/users/{{user_data["username"]}}/profile/customize/3">
+            <div class="ui-card-title">
+                <span class="ui-card-icon" aria-hidden="true">📐</span>Percentiles
+                {% if session.username == user_data['username'] %}
+                <a class="ui-toggle" href="/users/{{user_data["username"]}}/profile/customize/3">
                     <img src="/assets/images/{% if not customization[3] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[3] %}hide from{% else %}show to{% endif %} public">
                 </a>
-            {% endif %}
-            Percentiles</h3><br>
+                {% endif %}
+            </div>
             <div class="row">
                 <div class="progress" style="align-items: center;" data-value='{{ percentage_solved }}'>
                     <span class="progress-left">
@@ -203,32 +354,34 @@
 
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[4] %}
         <div class="full-card-profie">
-            <h3 class="fw-bold">
-            {% if session.username == user_data['username'] %}
-                <a  href="/users/{{user_data["username"]}}/profile/customize/4">
+            <div class="ui-card-title">
+                <span class="ui-card-icon" aria-hidden="true">📉</span>Rating Graph
+                {% if session.username == user_data['username'] %}
+                <a class="ui-toggle" href="/users/{{user_data["username"]}}/profile/customize/4">
                     <img src="/assets/images/{% if not customization[4] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[4] %}hide from{% else %}show to{% endif %} public">
                 </a>
-            {% endif %}
-            Rating Graph</h3>
+                {% endif %}
+            </div>
             <div id="rating_graph"></div>
         </div>
     {% endif %}
 
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"])  or customization[5] %}
         <div class="full-card-profie">
-            <h3 class="fw-bold">
-            {% if session.username == user_data['username'] %}
-                <a  href="/users/{{user_data["username"]}}/profile/customize/5">
+            <div class="ui-card-title">
+                <span class="ui-card-icon" aria-hidden="true">🔥</span>Submission Heatmap
+                {% if session.username == user_data['username'] %}
+                <a class="ui-toggle" href="/users/{{user_data["username"]}}/profile/customize/5">
                     <img src="/assets/images/{% if not customization[5] %}hide{% else %}show{% endif %}.svg"
                     class="icon svg-brand"
                     data-toggle="tooltip"
                     title="click to {% if customization[5] %}hide from{% else %}show to{% endif %} public">
                 </a>
-            {% endif %}
-            Submission Heatmap</h3>
+                {% endif %}
+            </div>
             <div id="cal-heatmap"></div>
         </div>
     {% endif %}
@@ -241,7 +394,7 @@
     oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
 
     var contributions = {{ contributions|safe }};
-    //console.log(contributions); 
+    //console.log(contributions);
 
     var formattedData = Object.keys(contributions).map(function(timestamp) {
         return {
@@ -251,7 +404,7 @@
     });
 
     //console.log(formattedData);
-        
+
     const cal = new CalHeatmap();
     cal.paint(
     {
