@@ -1,6 +1,36 @@
 {% extends "layout.html" %}
 {% block post_main %}
 {% if time_left and not ended %}
+<style>
+    /* Visual refinement only — JS sets position/animation, so do not change
+       layout-affecting properties the drag logic relies on. */
+    #floatingWidget.floating-widget {
+        border-radius: 14px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+        height: auto;
+        min-height: 60px;
+        padding: 12px 14px;
+        max-width: calc(100vw - 24px);
+    }
+    #floatingWidget .widget-header {
+        gap: 8px;
+        letter-spacing: .01em;
+    }
+    #floatingWidget .time-left {
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+    }
+    @media (max-width: 480px) {
+        #floatingWidget.floating-widget {
+            right: 12px;
+            bottom: 12px;
+            width: 168px;
+        }
+        #floatingWidget .widget-header {
+            font-size: 16px !important;
+        }
+    }
+</style>
 <div class="floating-widget" id="floatingWidget">
     <div class="widget-header" style="font-size: 20px;">
         <span >Time left: </span>
