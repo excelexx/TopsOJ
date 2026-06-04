@@ -82,6 +82,16 @@ def ensure_performance_indexes(sql):
         # DISTINCT problem_id, user_id. Covering, so no table lookups.
         "CREATE INDEX IF NOT EXISTS idx_submissions_correct_date "
         "ON submissions(correct, date, user_id, problem_id)",
+        # /problems listing: LEFT JOIN problem_solved for the per-problem solve
+        # count and the nosolves filter, plus the per-user solved-set lookup.
+        "CREATE INDEX IF NOT EXISTS idx_problem_solved_problem "
+        "ON problem_solved(problem_id)",
+        "CREATE INDEX IF NOT EXISTS idx_problem_solved_user "
+        "ON problem_solved(user_id)",
+        # /problems?bookmarked=true joins bookmarks by user; profile pages read
+        # a user's bookmarks.
+        "CREATE INDEX IF NOT EXISTS idx_bookmarks_uid "
+        "ON bookmarks(uid)",
     )
     for statement in statements:
         try:
