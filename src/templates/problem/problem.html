@@ -157,6 +157,7 @@
         <div>
             <b>Category:</b> <a href="/problems?category={{ data["category"] }}">{{ data["category"] }}</a><br>
             <b>Points:</b> {{ data["point_value"] }}<br>
+            <span id="solve-count" class="text-muted small" hidden></span>
             <b><a href="/problems">Back to practice</a></b>
             <br><a class="btn btn-outline-success mt-2 w-100" href="/zen{{ zen_tag_query }}">Train more like this</a>
             {% if session.user_id %}
@@ -187,7 +188,6 @@
 {% block script %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
 <script>
-    console.log("{{plist}}");
     const problemId = "{{ request.path.split('/')[2] }}";
     const hints = document.getElementById("hint");
     fetch("/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id=" + problemId).then(b => b.text())
@@ -372,7 +372,16 @@
     }
 
     fetch(base + "/stats").then(function (r) { return r.json(); }).then(function (res) {
-        if (res && res.data) { renderDifficulty(res.data.difficulty); renderUpvotes(res.data.upvotes); }
+        if (res && res.data) {
+            renderDifficulty(res.data.difficulty);
+            renderUpvotes(res.data.upvotes);
+            var sc = document.getElementById("solve-count");
+            if (sc && typeof res.data.solves === "number") {
+                sc.textContent = "Solved by " + res.data.solves +
+                    " user" + (res.data.solves === 1 ? "" : "s");
+                sc.hidden = false;
+            }
+        }
     }).catch(function () {});
 
     document.querySelectorAll(".eng-diff-btn").forEach(function (b) {

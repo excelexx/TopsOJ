@@ -598,8 +598,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 <h5 class="filter-section-title">Full Text</h5>
                 <div class="filter-field-row">
                     <div class="form-floating">
-                        <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem">
-                        <label for="Search for anything in the problem description">Full Text Search</label>
+                        <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem" placeholder="Full Text Search">
+                        <label for="searchProblem">Full Text Search</label>
                     </div>
                     <button onclick="search_problems()" class="btn filter-btn filter-btn--primary" id="search-problem" type="button">Search</button>
                 </div>
@@ -779,8 +779,6 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         button.innerText = 'Previous Filter';
         button.id = "prev-filter";
         button.className = "btn filter-btn filter-btn--outline w-100 fs-5 mb-1";
-
-        console.log(prev_url);
 
         button.addEventListener('click', function() {
             window.location.href = prev_url;
@@ -1217,12 +1215,6 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
         });
     }
 
-    window.addEventListener("beforeunload", function () {
-        console.log("efefef");
-        if (url.searchParams.get('page') == 'Last') {
-            alert("gleb");
-        }
-    });
     document.getElementById('get-random-item').addEventListener('click', get_random_item);
 </script>
 {% endblock %}
