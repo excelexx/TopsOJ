@@ -8,6 +8,164 @@
 {% endblock %}
 
 {% block main %}
+<style>
+    #problem-description {
+        font-size: 1.0625rem;
+        line-height: 1.7;
+        color: #1f2a37;
+    }
+
+    #problem-description p {
+        margin-bottom: 1rem;
+    }
+
+    #problem-description img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    #problem-description pre,
+    #problem-description code {
+        border-radius: 8px;
+    }
+
+    #hint-container {
+        margin-top: 0.75rem;
+    }
+
+    #togglehint {
+        cursor: pointer;
+        border-radius: 12px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #togglehint:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    #togglehint:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
+    }
+
+    #hint.card {
+        margin-top: 0.75rem;
+        padding: 1rem 1.25rem;
+        border-radius: 12px;
+        border: 1px solid rgba(116, 31, 34, 0.18);
+        background: #fff9f7;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .problem-detail-tags summary {
+        cursor: pointer;
+        border-radius: 12px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        list-style: none;
+        display: inline-block;
+    }
+
+    .problem-detail-tags summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .problem-detail-tags summary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .problem-detail-tags summary:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
+    }
+
+    .problem-detail-tags .badge {
+        font-size: 0.85rem;
+    }
+
+    .problem-meta-card {
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 16px;
+        background: #fff9f7;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+        padding: 1rem 1.25rem;
+        line-height: 1.9;
+    }
+
+    .problem-meta-card a {
+        text-decoration: none;
+    }
+
+    .problem-meta-card a:hover {
+        text-decoration: underline;
+    }
+
+    #answer {
+        border-radius: 12px;
+    }
+
+    #answer:focus {
+        border-color: rgba(116, 31, 34, 0.55);
+        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.22);
+    }
+
+    .problem-submit-button:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.4);
+    }
+
+    .problem-timer {
+        background: linear-gradient(135deg, #fff9f7 0%, #f6ede9 100%);
+        border: 1px solid rgba(116, 31, 34, 0.18);
+        padding: 0.4rem 1rem;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .problem-timer-controls {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .problem-timer-controls label:focus-within {
+        outline: 3px solid rgba(116, 31, 34, 0.35);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 768px) {
+        .flex {
+            flex-direction: column;
+        }
+    }
+
+    /* ---------- Dark mode ---------- */
+    .dark #problem-description {
+        color: var(--dark-text);
+    }
+
+    .dark #hint.card {
+        background: var(--dark-surface-2);
+        border-color: var(--dark-border);
+    }
+
+    .dark .problem-meta-card {
+        background: var(--dark-surface-2);
+        border-color: var(--dark-border);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .dark .problem-timer {
+        background: linear-gradient(135deg, var(--dark-surface) 0%, var(--dark-surface-2) 100%);
+        border-color: var(--dark-border);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .dark #answer:focus {
+        border-color: rgba(242, 207, 208, 0.55);
+        box-shadow: 0 0 0 0.2rem rgba(242, 207, 208, 0.25);
+    }
+</style>
 <h1>
     {% if data["solved"] %}
         <img class="svg-green icon" src="/assets/images/check.svg"
@@ -67,7 +225,7 @@
             </btn>
             <div id="hint" class="card hidden"></div>
         </div> <br>
-        <details>
+        <details class="problem-detail-tags">
             <summary class="btn btn-secondary fw-bold" style="padding: 8px; font-size: 15px;">Show/Hide Problem Tags</summary> <br><br>
             <span><b>Problem Tags:</b></span>
             {% if tags %}
@@ -116,7 +274,7 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
 
-        <div>
+        <div class="problem-meta-card">
             <b>Category:</b> <a href="/problems?category={{ data["category"] }}">{{ data["category"] }}</a><br>
             <b>Points:</b> {{ data["point_value"] }}<br>
             <b><a href="/problems">Back to practice</a></b>
