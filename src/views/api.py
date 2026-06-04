@@ -1189,8 +1189,10 @@ def public_contest_user():
 def contests():
     if "id" not in request.args:
         return json_fail("Must specify ids", 400)
-    ids = request.args["id"].split(",")
-    res = db.execute("SELECT * FROM contests WHERE id IN (?)", ids)
+    # Cap the number of ids so a single request can't fan out into hundreds of
+    # description-file reads below.
+    ids = [i for i in request.args["id"].split(",") if i][:25]
+    res = db.execute("SELECT * FROM contests WHERE id IN (?)", ids) if ids else []
     returns = {}
     for item in res:
         returns[str(item["id"])+"_md"] = read_file(f"metadata/contests/{item['id']}/description.md")

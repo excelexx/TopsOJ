@@ -480,8 +480,15 @@ def grading(contest_id, problem_id, user_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
-    user_end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=user_id)[0]['end_time']
-    window_ended = datetime.now(timezone.utc) > datetime.strptime(user_end_time, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    user_window = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=user_id)
+    if not user_window:
+        flash("That user is not a participant in this contest.", "danger")
+        return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
+    user_end_time = user_window[0]['end_time']
+    # Non-windowed contests have no end_time; treat that as "window over" so
+    # grading is allowed rather than crashing on strptime(None).
+    window_ended = (user_end_time is None
+                    or datetime.now(timezone.utc) > datetime.strptime(user_end_time, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc))
 
     if not window_ended:
         flash("You can only grade this user if their window has ended.","danger")
