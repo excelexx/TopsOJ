@@ -646,6 +646,19 @@ def contest_problem(contest_id, problem_id):
     if limit == 0:
         limit = db.execute("SELECT default_submission_limit AS sub_lim FROM contests WHERE id=:cid", cid=contest_id)[0]["sub_lim"]
 
+    # Submissions used / remaining for this problem so the page can show a
+    # persistent counter (same window math as the post-submit flash). None means
+    # unlimited (admins/content managers, or an unlimited -1 limit).
+    if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit == -1:
+        check[0]["subs_left"] = None
+    else:
+        _used = db.execute(
+            ("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
+             "AND contest_id=:cid AND problem_id=:pid AND date > :start"),
+            uid=uid, cid=contest_id, pid=problem_id, start=start)[0]["cnt"]
+        check[0]["subs_used"] = _used
+        check[0]["subs_left"] = max(limit - _used, 0)
+
     total_problems = db.execute("SELECT COUNT(problem_id) AS cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]["cnt"]
     nxt_id = prev_id = nxt_set_id = prev_set_id = None
     can_next, can_prev = False, False

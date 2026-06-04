@@ -29,6 +29,16 @@
     </button>
 </div>
 {% endif %}
+{% if not ended and data["subs_left"] is defined and data["subs_left"] is not none %}
+<div class="alert {% if data['subs_left'] == 0 %}alert-warning{% else %}alert-secondary{% endif %} alert-dismissible fade show" role="alert">
+    {% if data["subs_left"] == 0 %}
+        You have <b>no submissions left</b> for this problem.
+    {% else %}
+        You have <b>{{ data["subs_left"] }}</b> submission{{ '' if data["subs_left"] == 1 else 's' }} left for this problem.
+    {% endif %}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}
 {% if last_sub %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     Your last submission was <span style="font-weight: bold">{{ last_sub[0]['ans'] }}</span>.
