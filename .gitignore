@@ -18,6 +18,8 @@ src/static
 src/settings.py
 src/database.db
 src/database_test.db
+# Any other local SQLite database artifacts (dummy/scratch/etc.)
+src/*.db
 src/cpp/build
 src/metadata
 src/backups
