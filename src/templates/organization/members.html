@@ -41,7 +41,9 @@
                             data-toggle="tooltip">
                         {% endif %}
                     </td>
-                    <td class="username{% if user_data[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ user_data[i]["rating"] }}" data-admin="{{ user_data[i]["admin"] }}"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a></td>
+                    <td class="username{% if user_data[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ user_data[i]["rating"] }}" data-admin="{{ user_data[i]["admin"] }}"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a>
+                        {% if user_data[i]["id"] == owner_id %}<span class="badge bg-warning text-dark ms-1">Owner</span>
+                        {% elif user_data[i]["org_admin"] %}<span class="badge bg-info text-dark ms-1">Admin</span>{% endif %}</td>
                     <td>{{ user_data[i]["total_points"] }}</td>
                     <td>{{ user_data[i]["contests_completed"] }}</td>
                     <td>{{ user_data[i]["problems_solved"] }}</td>

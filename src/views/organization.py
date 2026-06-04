@@ -73,12 +73,24 @@ def org_members(org_id):
         return render_template("organization/org_noexist.html"), 404
 
     org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    user_data = db.execute("""SELECT users.id, users.username, users.total_points, users.contests_completed, users.problems_solved, users.rating, users.banned,  (users.admin OR organization_members.admin) AS admin
+    user_data = db.execute("""SELECT users.id, users.username, users.total_points, users.contests_completed, users.problems_solved, users.rating, users.banned,
+                              (users.admin OR organization_members.admin) AS admin,
+                              organization_members.admin AS org_admin
                               FROM users INNER JOIN organization_members ON users.id=organization_members.user_id WHERE organization_members.org_id=? ORDER BY total_points DESC"""
                            , org_id)
-    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+    owner_id = db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
+    is_owner = session.get("user_id") == owner_id
+    # Populate the medal icons for the top members (the template references
+    # image/title, but the route never set them -> medals were dead).
+    _medals = [("../assets/images/gold.png", "First place"),
+               ("../assets/images/silver.png", "Second place"),
+               ("../assets/images/bronze.png", "Third place")]
+    for idx in range(min(len(user_data), len(_medals))):
+        user_data[idx]["image"], user_data[idx]["title"] = _medals[idx]
 
-    return render_template("organization/members.html", org_data=org_data[0], user_data=user_data, is_owner=is_owner)
+    return render_template("organization/members.html", org_data=org_data[0],
+                           user_data=user_data, is_owner=is_owner, owner_id=owner_id,
+                           client_username=session.get("username"))
 
 @api.route("/<org_id>/members/remove", methods=["POST"])
 @org_admin_required
