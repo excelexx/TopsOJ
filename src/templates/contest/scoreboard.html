@@ -4,6 +4,13 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
+{% if frozen %}
+<div class="alert alert-primary d-flex align-items-center" role="alert">
+    <span style="font-size: 1.3rem; margin-right: 8px;">&#10052;</span>
+    <div><b>Scoreboard frozen.</b> Standings are shown as of the freeze and won't
+    update until the contest ends.</div>
+</div>
+{% endif %}
 {% if ended %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     This contest has ended, so solving a question will not contribute to your points or scoreboard.
@@ -50,6 +57,22 @@
     </div>
 {% endif %}
 
+<div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+    {% if current_user_id %}
+    <button type="button" id="jump-to-me" class="btn btn-outline-primary btn-sm" hidden>
+        Jump to my rank
+    </button>
+    {% endif %}
+    {% if not ended %}
+    <div class="form-check form-switch mb-0 ms-auto">
+        <input class="form-check-input" type="checkbox" id="auto-refresh-toggle">
+        <label class="form-check-label small" for="auto-refresh-toggle">
+            Auto-refresh <span id="auto-refresh-countdown" class="text-muted"></span>
+        </label>
+    </div>
+    {% endif %}
+</div>
+
 <div style="overflow-x: auto;">
     <table class="table table-hover table-full-width">
         <thead class="table-dark">
@@ -65,7 +88,7 @@
         </thead>
         <tbody>
             {% for i in range(data | length) %}
-            <tr>
+            <tr {% if data[i]["user_id"] == current_user_id %}id="my-rank-row" class="table-active fw-bold"{% endif %}>
                 <td>{{ i + 1 }}</td>
                 <td class="username" data-rating="{{ data[i]["rating"] }}" data-admin="{{data[i]['admin']}}" {% if window_time and started and check_perm(["ADMIN", "SUPERADMIN"]) %}title="Started window at {{ data[i]['start_time'] }}, {% if started and data[i]["window_ended"] and check_perm(["ADMIN", "SUPERADMIN"]) %} (window ended){% endif %}" data-toggle="tooltip"{% endif %}>
                     <a href="/users/{{ data[i]["username"] }}/profile">{{ data[i]["username"] }}</a>
@@ -232,4 +255,64 @@
         }
     </script>
 {% endif %}
+<script>
+    (function () {
+        var row = document.getElementById("my-rank-row");
+        var btn = document.getElementById("jump-to-me");
+        if (row && btn) {
+            btn.hidden = false;
+            btn.addEventListener("click", function () {
+                row.scrollIntoView({ behavior: "smooth", block: "center" });
+                row.classList.add("flash-highlight");
+                setTimeout(function () { row.classList.remove("flash-highlight"); }, 1500);
+            });
+        }
+    })();
+</script>
+<script>
+    // Optional live auto-refresh while the contest is running. The preference
+    // and scroll position survive the reload so the board feels live.
+    (function () {
+        var toggle = document.getElementById("auto-refresh-toggle");
+        if (!toggle) return;
+        var countdown = document.getElementById("auto-refresh-countdown");
+        var KEY = "scoreboard-auto-refresh";
+        var SCROLL_KEY = "scoreboard-scroll-" + window.location.pathname;
+        var INTERVAL = 30;
+        var timer = null, remaining = INTERVAL;
+
+        // Restore scroll position after an auto-refresh reload.
+        var savedScroll = sessionStorage.getItem(SCROLL_KEY);
+        if (savedScroll !== null) {
+            window.scrollTo(0, parseInt(savedScroll, 10));
+            sessionStorage.removeItem(SCROLL_KEY);
+        }
+
+        function tick() {
+            remaining -= 1;
+            if (remaining <= 0) {
+                sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+                window.location.reload();
+                return;
+            }
+            if (countdown) countdown.textContent = "(" + remaining + "s)";
+        }
+        function start() {
+            remaining = INTERVAL;
+            if (countdown) countdown.textContent = "(" + remaining + "s)";
+            timer = setInterval(tick, 1000);
+        }
+        function stop() {
+            if (timer) clearInterval(timer);
+            timer = null;
+            if (countdown) countdown.textContent = "";
+        }
+        toggle.checked = localStorage.getItem(KEY) === "1";
+        if (toggle.checked) start();
+        toggle.addEventListener("change", function () {
+            localStorage.setItem(KEY, toggle.checked ? "1" : "0");
+            if (toggle.checked) start(); else stop();
+        });
+    })();
+</script>
 {% endblock %}

@@ -783,6 +783,18 @@ blockquote {
     border-image-slice: 1;
 }
 
+/* Final-minute urgency: pulse the timer widget red so it's impossible to miss. */
+.floating-widget.timer-urgent {
+    background-image: linear-gradient(45deg, #5c0a0d, #b00020);
+    border-image: linear-gradient(45deg, #ff5252, #ff1744, #d50000) 1;
+    animation: timer-urgent-pulse 1s ease-in-out infinite !important;
+}
+
+@keyframes timer-urgent-pulse {
+    0%, 100% { box-shadow: 0 0 16px rgba(213, 0, 0, 0.6); transform: scale(1); }
+    50% { box-shadow: 0 0 28px rgba(213, 0, 0, 0.95); transform: scale(1.05); }
+}
+
 .time-left {
     background: linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
     background: -webkit-linear-gradient(45deg, #ffd700, #ffff00, #ffcc00, #ffe789 , #ffd700, rgb(255, 187, 0));
@@ -1247,6 +1259,7 @@ input[type="range"]:active::-webkit-slider-thumb{
 .card {
     padding: 16px;
     background-color: #F6F6F6!important;
+    border-radius: 15px;
 }
 
 .alert {
@@ -1493,10 +1506,6 @@ input:-webkit-autofill:active{
     padding: 50px;
 }
 
-.card {
-    background: rgb(230, 230, 230);
-    border-radius: 15px;
-}
 
 table {
     margin-top: 20px;
@@ -2167,10 +2176,6 @@ input {
     color: var(--dark-text)!important;
 }
 
-.dark ::placeholder:unfocus {
-    color: var(--dark-muted)!important;
-    opacity: 0.75;
-}
 
 .dark ::placeholder:focus {
     opacity: 1;
@@ -2288,4 +2293,26 @@ input {
 .dark .homepage-main .homepage-card-link,
 .dark .homepage-main .homepage-card-link h5 {
     color: var(--dark-text) !important;
+}
+
+/* --- Global polish: keyboard focus ring + reusable highlight pulse --------- */
+/* Visible focus only for keyboard users (no change to mouse interaction).    */
+:focus-visible {
+    outline: 2px solid #741f22;
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+.dark :focus-visible {
+    outline-color: rgba(123, 215, 255, 0.85);
+}
+
+/* Briefly pulses an element (e.g. the contest scoreboard "jump to my rank"). */
+@keyframes flash-highlight-pulse {
+    0% { background-color: rgba(116, 31, 34, 0.35); }
+    100% { background-color: transparent; }
+}
+
+.flash-highlight {
+    animation: flash-highlight-pulse 1.5s ease-out;
 }

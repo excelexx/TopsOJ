@@ -28,8 +28,12 @@ class ProxyFix:
     Adjust the WSGI environ based on ``X-Forwarded-For`` that proxies in
     front of the application may set.
     """
-    def __init__(self, app) -> None:
+    def __init__(self, app, num_proxies: int = 1) -> None:
         self.app = app
+        # Number of trusted proxies in front of the app. The real client IP is
+        # the Nth-from-last value in X-Forwarded-For; trusting the wrong count
+        # lets clients spoof their IP, so make it configurable per deployment.
+        self.num_proxies = max(1, int(num_proxies))
 
     def _get_real_value(self, trusted: int, value: t.Optional[str]) -> t.Optional[str]:
         """Get the real value from a list header based on the configured
@@ -52,7 +56,7 @@ class ProxyFix:
         original environ values in ``werkzeug.proxy_fix.orig_{key}``.
         """
 
-        x_for = self._get_real_value(1, environ.get("HTTP_X_FORWARDED_FOR"))
+        x_for = self._get_real_value(self.num_proxies, environ.get("HTTP_X_FORWARDED_FOR"))
         if x_for:
             environ["REMOTE_ADDR"] = x_for
         else:

@@ -4,13 +4,60 @@
 {% block active %}Courses{% endblock %}
 
 {% block main %}
-<div class="mb-4">
-    <h1 class="mb-2">{{ course.name }}</h1>
-    {% if course.description_html %}
-    <div class="lead text-muted">{{ course.description_html | safe }}</div>
-    {% elif course.description_md %}
-    <div class="lead text-muted">{{ course.description_md }}</div>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start mb-4 gap-2">
+    <div>
+        <h1 class="mb-2">{{ course.name }}</h1>
+        {% if course.description_html %}
+        <div class="lead text-muted">{{ course.description_html | safe }}</div>
+        {% elif course.description_md %}
+        <div class="lead text-muted">{{ course.description_md }}</div>
+        {% endif %}
+    </div>
+    {% if can_edit %}
+    <a class="btn btn-outline-secondary" href="/course/{{ course.id }}/edit">Edit course</a>
     {% endif %}
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        {% if logged_in %}
+            {% if enrolled %}
+                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                    <h5 class="mb-0">Your progress</h5>
+                    <span class="text-muted small">{{ progress.completed }} / {{ progress.total }} lessons</span>
+                </div>
+                <div class="progress mb-3" style="height: 20px;">
+                    <div class="progress-bar{% if progress.done %} bg-success{% endif %}" role="progressbar"
+                         style="width: {{ progress.percent }}%;" aria-valuenow="{{ progress.percent }}"
+                         aria-valuemin="0" aria-valuemax="100">{{ progress.percent }}%</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <form method="post" action="/course/{{ course.id }}/continue">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button class="btn btn-primary" type="submit">
+                            {% if progress.done %}Review course{% else %}Continue{% endif %}
+                        </button>
+                    </form>
+                    <a class="btn btn-outline-secondary" href="/my-courses">My courses</a>
+                    <form method="post" action="/course/{{ course.id }}/unenroll" class="ms-auto">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button class="btn btn-outline-danger btn-sm" type="submit">Unenroll</button>
+                    </form>
+                </div>
+            {% else %}
+                <h5 class="mb-2">Start learning</h5>
+                <p class="text-muted mb-3">Enroll to track your progress through this course.</p>
+                <form method="post" action="/course/{{ course.id }}/enroll">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button class="btn btn-success" type="submit">Enroll</button>
+                </form>
+            {% endif %}
+        {% else %}
+            <p class="text-muted mb-0">
+                <a href="/login-required?next=/course/{{ course.id }}">Log in</a> to enroll and track your progress.
+            </p>
+        {% endif %}
+    </div>
 </div>
 
 {% if course_resources %}
@@ -51,11 +98,14 @@
                 {% for lesson in lessons_by_module.get(module.id, []) %}
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                     <div>
+                        {% if lesson.id in completed_ids %}
+                        <span class="text-success me-1" title="Completed" data-toggle="tooltip">&#10004;</span>
+                        {% endif %}
                         <a class="fw-semibold" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
                             {{ lesson.title or "Lesson" }}
                         </a>
-                        {% if lesson.summary or lesson.description %}
-                        <div class="text-muted small">{{ lesson.summary or lesson.description }}</div>
+                        {% if not lesson.published and can_edit %}
+                        <span class="badge bg-secondary ms-1">Draft</span>
                         {% endif %}
                     </div>
                     {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}

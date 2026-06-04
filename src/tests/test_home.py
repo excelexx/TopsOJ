@@ -1,4 +1,4 @@
-def test_home(client):
+def test_home(client, database):
     '''Test if there are any homepage internal server errors.'''
     result = client.get('/')
     assert result.status_code != 500

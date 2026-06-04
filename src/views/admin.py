@@ -2,7 +2,6 @@ from flask import (Blueprint, abort, flash, redirect, render_template, request, 
                    current_app as app, url_for)
 import logging
 import os
-import re
 import shutil
 import json
 from datetime import datetime
@@ -11,6 +10,8 @@ from werkzeug.security import generate_password_hash
 
 from helpers import *  # noqa
 from db import db
+from services.team import parse_team_member_form
+from services.problem_feedback import ensure_issue_reports_table, REPORT_STATUSES
 from team_data import (
     TeamSchemaError,
     fetch_team_sections,
@@ -48,7 +49,6 @@ def _legacy_section_value(section_id):
 def admin_console():
     tournaments_not_started=db.execute("""SELECT * FROM tournaments WHERE status=2""")
     tournaments_started=db.execute("SELECT * FROM tournaments WHERE status=0")
-    tournaments_ended=db.execute("SELECT * FROM tournaments WHERE status=1")
 
     if len(tournaments_started)==1:
         button="Edit Tournament"
@@ -62,25 +62,6 @@ def admin_console():
     return render_template("admin/console.html", ver="v24.1.1",button=button,
                            maintenance_mode=os.path.exists('maintenance_mode'),
                            release_enabled=release_enabled)
-
-
-def _parse_lines(text):
-    if not text:
-        return []
-    return [line.strip() for line in text.splitlines() if line.strip()]
-
-
-def _parse_detail_lines(text):
-    details = []
-    for line in _parse_lines(text):
-        label, separator, value = line.partition(":")
-        if not label.strip():
-            continue
-        details.append({
-            "label": label.strip(),
-            "value": value.strip() if separator else "",
-        })
-    return details
 
 
 @api.route("/team")
@@ -112,25 +93,24 @@ def _handle_team_member_form(member_id=None):
             member=member,
         )
 
-    full_name = request.form.get("full_name", "").strip()
-    section_id = request.form.get("section_id")
-    linkedin_url = request.form.get("linkedin_url", "").strip() or None
-    roles_text = request.form.get("roles_text", "").strip() or None
-    position = int(request.form.get("position") or 0)
-    active = bool(request.form.get("active"))
-    details = _parse_detail_lines(request.form.get("details", ""))
-    additional_info = _parse_lines(request.form.get("additional_info", ""))
-    flex_items = _parse_lines(request.form.get("flex_items", ""))
-
-    if not full_name or not section_id:
-        flash("Name and section are required.", "danger")
+    data, error = parse_team_member_form(request.form)
+    if error:
+        flash(error, "danger")
         return render_template(
             "admin/team_member_edit.html",
             sections=sections,
             member=member,
         ), 400
 
-    section_id = int(section_id)
+    full_name = data["full_name"]
+    section_id = data["section_id"]
+    linkedin_url = data["linkedin_url"]
+    roles_text = data["roles_text"]
+    position = data["position"]
+    active = data["active"]
+    details = data["details"]
+    additional_info = data["additional_info"]
+    flex_items = data["flex_items"]
 
     if member_id:
         db.execute(
@@ -203,9 +183,7 @@ def problem_todo():
         args = [f'%{keywords}%', f'%{keywords}%']
 
     page = request.args.get("page")
-    print(page)
     if not page:
-        print('yes')
         page = "1"
     page = (int(page) - 1) * 50
 
@@ -217,6 +195,37 @@ def problem_todo():
         return redirect(url_for("admin.problem_todo"))
 
     return render_template("admin/todo.html", problems=problems, length=length, default=keywords)
+
+
+@api.route("/problemreports")
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+def problem_reports():
+    """Triage queue of user-submitted problem issue reports (JSON)."""
+    ensure_issue_reports_table(db)
+    status = request.args.get("status", "open")
+    if status not in REPORT_STATUSES:
+        status = "open"
+    reports = db.execute(
+        ("SELECT r.id, r.problem_id, r.user_id, u.username, r.message, r.status, "
+         "r.created_at FROM problem_issue_reports r "
+         "LEFT JOIN users u ON r.user_id = u.id "
+         "WHERE r.status=? ORDER BY r.created_at DESC"), status)
+    return json_success({"status": status, "reports": reports})
+
+
+@api.route("/problemreports/<int:report_id>/<new_status>", methods=["POST"])
+@perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+def resolve_problem_report(report_id, new_status):
+    """Mark a report resolved or dismissed (or reopen it)."""
+    if new_status not in REPORT_STATUSES:
+        return json_fail("Invalid status", 400)
+    ensure_issue_reports_table(db)
+    if len(db.execute("SELECT 1 FROM problem_issue_reports WHERE id=?", report_id)) == 0:
+        return json_fail("Report not found", 404)
+    db.execute("UPDATE problem_issue_reports SET status=? WHERE id=?",
+               new_status, report_id)
+    return json_success({"id": report_id, "status": new_status})
+
 
 @api.route("/addtodo")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
@@ -906,8 +915,8 @@ def createannouncement():
         return render_template("admin/createannouncement.html"), 400
 
     name = request.form.get("name")
-    description_md = request.form.get("description_md").replace('\r', '')
-    description_html = request.form.get("description_html").replace('\r', '')
+    description_md = (request.form.get("description_md") or "").replace('\r', '')
+    description_html = (sanitize_html(request.form.get("description_html")) or "").replace('\r', '')
 
     db.execute("INSERT INTO announcements (name, date) VALUES (:name, datetime('now'))",
                name=name)
@@ -930,7 +939,12 @@ def delete_announcement():
         return "Must provide announcement ID", 400
 
     db.execute("DELETE FROM announcements WHERE id=:id", id=aid)
-    os.remove('metadata/announcements/' + aid + '.md')
+    # Announcements are stored as both .md and .html; remove both, and don't
+    # 500 if a file is already missing.
+    for ext in (".md", ".html"):
+        path = 'metadata/announcements/' + aid + ext
+        if os.path.exists(path):
+            os.remove(path)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) deleted "
                  f"announcement {aid}"), extra={"section": "announcement"})
@@ -953,8 +967,8 @@ def editannouncement(aid):
 
     # Reached via POST
     new_name = request.form.get("name")
-    new_description_md = request.form.get("description_md").replace('\r', '')
-    new_description_html = request.form.get("description_html").replace('\r', '')
+    new_description_md = (request.form.get("description_md") or "").replace('\r', '')
+    new_description_html = (sanitize_html(request.form.get("description_html")) or "").replace('\r', '')
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -1019,20 +1033,26 @@ def edit_homepage():
     if request.method == "GET":
         return render_template("admin/edithomepage.html")
 
-    # Reached via POST
-
+    # Reached via POST. The editor posts the rendered HTML in "html" and the
+    # raw markdown source in "md" (see admin/edithomepage.html); the chosen
+    # layout is in "method".
     layout_method = request.form.get("method")
-    content = request.form.get("content")
+    md = request.form.get("md") or ""
+    html = request.form.get("html")
 
-    if not content:
+    if not html:
         flash('You have not entered all required fields', 'danger')
         return render_template("admin/edithomepage.html"), 400
     if not layout_method or layout_method not in ["1", "2"]:
         layout_method = "1"
 
-    content = layout_method + "\n" + content.replace('\r', '')
-
-    write_file(app.config['HOMEPAGE_FILE'], content)
+    # Both files are stored as "<layout-digit>\n<content>" so preview_homepage
+    # can read the layout from the first character. /api/homepage strips the
+    # prefix before serving the content for display.
+    write_file(app.config['HOMEPAGE_FILE'],
+               layout_method + "\n" + html.replace('\r', ''))
+    write_file("metadata/homepage.md",
+               layout_method + "\n" + md.replace('\r', ''))
 
     logger.info(f"User #{session['user_id']} ({session['username']}) updated the homepage ",  # noqa
                 extra={"section": "announcement"})
@@ -1052,7 +1072,9 @@ def preview_homepage():
         "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page)
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
 
-    template_type = read_file(app.config['HOMEPAGE_FILE'])[20]
+    # The homepage file is written as "<layout_method>\n<content>" by
+    # edit_homepage, so the layout method is the first character.
+    template_type = read_file(app.config['HOMEPAGE_FILE'])[0]
     return render_template(f"home_fragment/home{template_type}.html",
                            data=data,
                            length=-(-length // 10))

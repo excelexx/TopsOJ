@@ -170,6 +170,14 @@
                             <button class="btn btn-outline-secondary mt-2 add-resource" type="button">Add Resource</button>
                             <input type="hidden" class="resources-json" name="resources" value="">
                         </div>
+
+                        <div class="mt-4">
+                            <h6>Practice problems</h6>
+                            <label class="form-label small text-muted">Comma-separated problem IDs (unknown ids are dropped on save).</label>
+                            <input class="form-control lesson-problems" type="text"
+                                   value="{{ lesson['problems']|join(', ') }}"
+                                   placeholder="e.g. p01, algebra-intro, p07">
+                        </div>
                     </form>
                 </div>
             </div>
@@ -239,6 +247,10 @@
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
             const lessonCard = form.closest(".lesson-card");
+            const problemsField = lessonCard.querySelector(".lesson-problems");
+            const problems = problemsField
+                ? problemsField.value.split(",").map((s) => s.trim()).filter(Boolean)
+                : [];
             const payload = {
                 title: form.querySelector("[name='title']").value,
                 order: form.querySelector("[name='order']").value,
@@ -246,6 +258,7 @@
                 content_md: form.querySelector(".lesson-md-input").value,
                 content_html: form.querySelector(".lesson-html-input").value,
                 resources: JSON.stringify(collectResources(lessonCard)),
+                problems: JSON.stringify(problems),
             };
             const response = await fetch(form.dataset.endpoint, {
                 method: "PUT",

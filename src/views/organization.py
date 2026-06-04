@@ -1,5 +1,4 @@
-from flask import (Blueprint, flash, redirect, render_template, request, session, jsonify, 
-                   current_app as app, url_for)
+from flask import (Blueprint, flash, redirect, render_template, request, session, jsonify)
 import logging
 import os
 
@@ -8,7 +7,6 @@ import quicksort
 from db import *
 
 from werkzeug.security import check_password_hash, generate_password_hash
-from re import match
 
 api = Blueprint("organization", __name__)
 
@@ -44,7 +42,8 @@ def organization(org_id):
         return render_template("organization/org_noexist.html"), 404
     
     data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    owner = db.execute("SELECT username FROM users WHERE id=:oid", oid = data[0]["owner_id"])[0]["username"]
+    owner_rows = db.execute("SELECT username FROM users WHERE id=:oid", oid = data[0]["owner_id"])
+    owner = owner_rows[0]["username"] if owner_rows else "Unknown"
     member_count = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM organization_members WHERE org_id=:oid", oid = org_id)[0]["cnt"]
     inside_organization = False
     owned = False
@@ -75,14 +74,24 @@ def org_members(org_id):
         return render_template("organization/org_noexist.html"), 404
 
     org_data = db.execute("SELECT * FROM organizations WHERE id=:oid", oid = org_id)
-    user_data = db.execute("""SELECT users.id, users.username, users.total_points, users.contests_completed, users.problems_solved, users.rating, users.banned,  (users.admin OR organization_members.admin) AS admin
+    user_data = db.execute("""SELECT users.id, users.username, users.total_points, users.contests_completed, users.problems_solved, users.rating, users.banned,
+                              (users.admin OR organization_members.admin) AS admin,
+                              organization_members.admin AS org_admin
                               FROM users INNER JOIN organization_members ON users.id=organization_members.user_id WHERE organization_members.org_id=? ORDER BY total_points DESC"""
                            , org_id)
-    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+    owner_id = db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
+    is_owner = session.get("user_id") == owner_id
+    # Populate the medal icons for the top members (the template references
+    # image/title, but the route never set them -> medals were dead).
+    _medals = [("../assets/images/gold.png", "First place"),
+               ("../assets/images/silver.png", "Second place"),
+               ("../assets/images/bronze.png", "Third place")]
+    for idx in range(min(len(user_data), len(_medals))):
+        user_data[idx]["image"], user_data[idx]["title"] = _medals[idx]
 
-    print(user_data)
-
-    return render_template("organization/members.html", org_data=org_data[0], user_data=user_data, is_owner=is_owner)
+    return render_template("organization/members.html", org_data=org_data[0],
+                           user_data=user_data, is_owner=is_owner, owner_id=owner_id,
+                           client_username=session.get("username"))
 
 @api.route("/<org_id>/members/remove", methods=["POST"])
 @org_admin_required
@@ -96,7 +105,7 @@ def remove_user(org_id):
         flash("No user ID specified, please try again.", "danger")
         return redirect("/organization/" + org_id + "/members")
         
-    if not db.execute("SELECT * FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id):
+    if not is_org_member(org_id, user_id):
         flash("User is not in this organization.", "danger")
         return redirect("/organization/" + org_id + "/members")
     if int(user_id) == session["user_id"]:
@@ -123,7 +132,7 @@ def set_admin(org_id):
         flash("No user ID specified, please try again.", "danger")
         return redirect("/organization/" + org_id + "/members")
         
-    if not db.execute("SELECT * FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id):
+    if not is_org_member(org_id, user_id):
         flash("User is not in this organization.", "danger")
         return redirect("/organization/" + org_id + "/members")
     if int(user_id) == session["user_id"]:
@@ -135,9 +144,9 @@ def set_admin(org_id):
     db.execute("UPDATE organization_members SET admin=? WHERE org_id=? AND user_id=?", not original_status, org_id, user_id)
 
     flash("Successfully changed admin status.", "success")
-    logger.info((f'User #{user_id} removed from organization {org_data[0]["name"]} ({org_data[0]["id"]}) by '
+    logger.info((f'User #{user_id} admin status changed in organization {org_data[0]["name"]} ({org_data[0]["id"]}) by '
                  f'user #{session["user_id"]} ({session["username"]})'),
-                extra={"section": "contest"})
+                extra={"section": "organization"})
     return redirect("/organization/" + org_id + "/members")
 
 @api.route("/<org_id>/members/transfer", methods=["POST"])
@@ -151,14 +160,15 @@ def transfer_ownership(org_id):
         flash("No user ID specified, please try again.", "danger")
         return redirect("/organization/" + org_id + "/members")
     
-    if not db.execute("SELECT * FROM organization_members WHERE org_id=? AND user_id=?", org_id, new_owner_id):
+    if not is_org_member(org_id, new_owner_id):
         flash("User is not in this organization.", "danger")
         return redirect("/organization/" + org_id + "/members")
 
     org_data = db.execute("SELECT name, id FROM organizations WHERE id=:oid", oid = org_id)
     
     current_owner_id = db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
-    if new_owner_id == current_owner_id:
+    # new_owner_id is a str from the form; owner_id is an int -> compare as str.
+    if str(new_owner_id) == str(current_owner_id):
         flash("The user you are trying to transfer ownership to is already the owner.", "danger")
         return redirect("/organization/" + org_id + "/members")
 
@@ -242,6 +252,11 @@ def problemtolist(list_id):
         if len(lists)==0:
             flash("List not exists", "danger")
             return jsonify({'status': 'success'})
+        # Authorization: only org staff may modify the org's problem lists.
+        # The GET form (addproblemtolist) gated this, but the mutating POST did
+        # not -> any logged-in user could add problems to any org's list (IDOR).
+        if not has_org_perms(lists[0]['org_id']):
+            return jsonify({'status': 'fail'}), 403
         if len(problems)==0:
             flash("invalid problem id","danger")
             return jsonify({'status': 'success'})
@@ -255,7 +270,7 @@ def problemtolist(list_id):
 
         return jsonify({'status': 'success'})
     except Exception as e:
-        print(f"Error processing timeTaken: {e}")
+        logging.getLogger("TOPSOJ").warning("Error processing timeTaken: %s", e)
         return "", 400
 
 @api.route("/problemlist/<list_id>")
@@ -355,7 +370,7 @@ def addproblemlist(org_id):
 
         return jsonify({'status': 'success'})
     except Exception as e:
-        print(f"Error processing timeTaken: {e}")
+        logging.getLogger("TOPSOJ").warning("Error processing timeTaken: %s", e)
         return "", 400
 
 
@@ -367,7 +382,7 @@ def join_org(org_id):
     org_data = db.execute("SELECT private, name FROM organizations WHERE id=:oid", oid = org_id)
     if org_data[0]['private'] and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/organization/" + org_id)
-    if db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"]):
+    if is_org_member(org_id, session["user_id"]):
         flash("You are already in this organization.", 'danger'), 400
         return redirect("/organization/" + org_id)
     db.execute("INSERT INTO organization_members (org_id, user_id, admin) VALUES (?, ?, ?)", org_id, session["user_id"], check_perm(["ADMIN", "SUPERADMIN"]))
@@ -394,7 +409,7 @@ def join_private_org(org_id):
         if not check_password_hash(org_data[0]["join_code"], password):
             flash("Incorrect password.", "danger")
             return render_template("organization/joinprivate.html", org_data=org_data[0]), 400
-    if db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = session["user_id"]):
+    if is_org_member(org_id, session["user_id"]):
         flash("You are already in this organization.", 'danger'), 400
         return redirect("/organization/" + org_id)
     flash(f'You have joined the organization \"{org_data[0]["name"]}\".', 'success')
@@ -409,11 +424,13 @@ def leave_org(org_id):
     if not org_exists(org_id):
         return render_template("organization/org_noexist.html"), 404
     org_name = db.execute("SELECT name FROM organizations WHERE id=:oid", oid = org_id)[0]['name']
-    user_id = request.form.get("user_id")
-    if not user_id:
-        flash("No user ID specified, please try again.", "danger")
-        return redirect("/organization/" + org_id)
-    is_owner = user_id == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
+    # Leaving always acts on the logged-in user; using the form's user_id for the
+    # owner/membership checks but deleting session["user_id"] was inconsistent,
+    # and the owner check compared a form string to an integer owner_id (so it
+    # never matched -> an owner could leave their own org).
+    user_id = session["user_id"]
+    owner_id = db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"]
+    is_owner = str(user_id) == str(owner_id)
     in_org = db.execute("SELECT * FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid = org_id, uid = user_id)
     if not in_org:
         flash("You are not in this organization.", "danger")
@@ -421,7 +438,7 @@ def leave_org(org_id):
     if is_owner:
         flash("You can not leave an organization you own. Ask an admin to transfer ownership or delete this organization.", "danger")
         return redirect("/organization/" + org_id)
-    db.execute("DELETE FROM organization_members WHERE org_id=? AND user_id=?", org_id, session["user_id"])
+    db.execute("DELETE FROM organization_members WHERE org_id=? AND user_id=?", org_id, user_id)
     flash(f'You have left the organization \"{org_name}\".', 'success')
     logger.info((f"User #{session['user_id']} ({session['username']}) left "
                  f"organization {org_id}"), extra={"section": "organization"})
@@ -441,8 +458,8 @@ def editorganization(org_id):
         return render_template("organization/editorganization.html", data=data[0], is_owner=is_owner)
     
     new_name = data[0]["name"] if is_owner and not check_perm(["ADMIN", "SUPERADMIN"]) else request.form.get("name")
-    new_description_md = request.form.get("description_md").replace('\r', '')
-    new_description_html = request.form.get("description_html").replace('\r', '')
+    new_description_md = (request.form.get("description_md") or "").replace('\r', '')
+    new_description_html = (sanitize_html(request.form.get("description_html") or "")).replace('\r', '')
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -479,9 +496,9 @@ def createproblem(org_id):
     name = request.form.get("name")
     category = org_data[0]["name"]
     description_md = request.form.get("description_md").replace('\r', '')
-    description_html = request.form.get("description_html").replace('\r', '')
+    description_html = sanitize_html(request.form.get("description_html")).replace('\r', '')
     hints_md = request.form.get("hints_md").replace('\r', '')
-    hints_html = request.form.get("hints_html").replace('\r', '')
+    hints_html = sanitize_html(request.form.get("hints_html")).replace('\r', '')
     point_value = request.form.get("point_value")
     ans = request.form.get("answer")
     taglist = request.form.getlist("taglist[]")
@@ -585,7 +602,7 @@ def createcontest(org_id):
         return render_template("contest/create.html"), 400
 
     description_md = request.form.get("description_md").replace('\r', '')
-    description_html = request.form.get("description_html").replace('\r', '')
+    description_html = sanitize_html(request.form.get("description_html")).replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     standard = bool(request.form.get("standard"))
     if standard:
@@ -649,10 +666,10 @@ def change_password(org_id):
     password = request.form.get("password")
     if not password or len(password) < 8:
         flash('Password must be at least 8 characters long.', 'danger')
-        return render_template("organization/createorganization.html"), 400
+        return render_template("organization/changepassword.html", org_data=org_data[0]), 400
     if password == '12345678':
         flash('Please choose a password better than that.', 'danger')
-        return render_template("organization/createorganization.html"), 400
+        return render_template("organization/changepassword.html", org_data=org_data[0]), 400
     password_hash = generate_password_hash(password)
     db.execute("UPDATE organizations SET join_code=:password_hash WHERE id=:oid", password_hash=password_hash, oid=org_id)
     flash("Password successfully changed.", "success")

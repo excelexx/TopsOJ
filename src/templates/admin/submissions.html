@@ -31,10 +31,18 @@
                         <td><a href="/problem/{{ row["problem_id"] }}">{{ row["problem_id"] }}</a></td>
                     {% endif %}
                     <td>{{ row["contest_id"] }}</td>
-                    <td onclick='alert({{ row["submitted"] | tojson }})'><a href="#" onclick="return false;">
-                        {{ 'AC' if row["correct"] else 'WA' }}
-                    </a>
+                    <td>
+                        <button type="button"
+                                class="btn btn-sm {% if row['correct'] %}btn-success{% else %}btn-danger{% endif %} view-sub"
+                                data-answer="{{ row['submitted'] }}"
+                                title="Click to view the submitted answer">
+                            {{ 'AC' if row["correct"] else 'WA' }}
+                        </button>
                     </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">No submissions match these filters.</td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -80,9 +88,48 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="sub-modal" tabindex="-1" aria-labelledby="sub-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="sub-modal-title">Submitted answer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <pre id="sub-answer" style="white-space: pre-wrap; word-break: break-word; margin: 0;"></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="sub-copy">Copy</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
 {% block script %}
 <script>
+    (function () {
+        var modalEl = document.getElementById("sub-modal");
+        var answerEl = document.getElementById("sub-answer");
+        var modal = modalEl ? new bootstrap.Modal(modalEl) : null;
+        document.querySelectorAll(".view-sub").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                answerEl.textContent = btn.getAttribute("data-answer") || "(empty)";
+                if (modal) modal.show();
+            });
+        });
+        var copyBtn = document.getElementById("sub-copy");
+        if (copyBtn) {
+            copyBtn.addEventListener("click", function () {
+                navigator.clipboard.writeText(answerEl.textContent).then(function () {
+                    copyBtn.textContent = "Copied!";
+                    setTimeout(function () { copyBtn.textContent = "Copy"; }, 1200);
+                }).catch(function () {});
+            });
+        }
+    })();
+
     var queryStrings = new URL(window.location.href).searchParams;
     if (queryStrings.get("username") != null) {
         document.querySelector("#username").setAttribute("value", queryStrings.get("username"));

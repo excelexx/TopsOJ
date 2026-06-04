@@ -13,6 +13,9 @@
         <p class="text-muted mb-0">Browse our public courses and start learning.</p>
         {% endif %}
     </div>
+    {% if can_create %}
+    <a class="btn btn-primary" href="/courses/create">Create Course</a>
+    {% endif %}
 </div>
 
 {% if courses %}
@@ -24,6 +27,14 @@
                 <h4 class="card-title mb-2">{{ course.name }}</h4>
                 {% if can_view_private and not course.public %}
                 <span class="badge bg-secondary mb-2 align-self-start">Draft</span>
+                {% endif %}
+                {% if course.enrolled %}
+                <span class="badge bg-success mb-2 align-self-start">Enrolled</span>
+                <div class="progress mb-2" style="height: 12px;" title="{{ course.progress_percent }}% complete">
+                    <div class="progress-bar{% if course.progress_percent == 100 %} bg-success{% endif %}"
+                         role="progressbar" style="width: {{ course.progress_percent }}%;"
+                         aria-valuenow="{{ course.progress_percent }}" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
                 {% endif %}
                 {% set summary = course.summary or course.short_description or course.description_html or course.description_md %}
                 {% if summary %}
@@ -39,52 +50,15 @@
 </div>
 {% else %}
 {% if can_view_private %}
-<div class="alert alert-info">No courses are available yet.</div>
-<h1>Courses</h1>
-<p class="text-muted">Manage course drafts, modules, and lessons.</p>
+<div class="alert alert-info">No courses are available yet. Create one in the database, then add modules and lessons from its edit page.</div>
 {% else %}
 <div class="alert alert-info">No public courses are available yet.</div>
 {% endif %}
-
-<div class="mb-3">
-    <a class="btn btn-primary" href="/courses/create">Create Course</a>
-</div>
-
-{% if not all_courses %}
-    <p>No courses yet.</p>
-{% else %}
-<div class="table-responsive">
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Course</th>
-                <th>Course ID</th>
-                <th>Status</th>
-                <th>Created</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for course in all_courses %}
-            <tr>
-                <td>{{ course['name'] }}</td>
-                <td>{{ course['id'] }}</td>
-                <td>
-                    {% if course['public'] %}
-                        <span class="badge bg-success">Published</span>
-                    {% else %}
-                        <span class="badge bg-secondary">Draft</span>
-                    {% endif %}
-                </td>
-                <td>{{ course['date_created'] }}</td>
-                <td class="text-end">
-                    <a class="btn btn-sm btn-outline-primary" href="/course/{{ course['id'] }}/edit">Edit</a>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
 {% endif %}
+
+{% if courses and session.user_id %}
+<div class="mt-4">
+    <a class="btn btn-outline-secondary" href="/my-courses">View my enrolled courses</a>
+</div>
 {% endif %}
 {% endblock %}

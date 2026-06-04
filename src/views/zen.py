@@ -4,7 +4,6 @@ import threading
 
 from flask import Blueprint, render_template, request, session
 
-from application import csrf
 from app.zen.selector import select_next_problem
 from db import db
 from helpers import (
@@ -377,7 +376,15 @@ def zen_next():
     pool = zen_module.load_cached_eligible_pool(pool_path)
     if not pool:
         return json_fail("No problems available", 404)
-    seen_ids = list(session_state.get("seen_ids") or state.get("seen") or [])
+    # The client persists its anti-repeat history under "recent_ids" (see
+    # zen_session.js); fall back to the legacy "seen_ids" key and then to the
+    # server-side in-memory set. Without reading "recent_ids" the client's
+    # history was silently ignored and problems could repeat across reloads.
+    seen_ids = list(
+        session_state.get("recent_ids")
+        or session_state.get("seen_ids")
+        or state.get("seen")
+        or [])
     if seen_ids and "seen_ids" not in session_state:
         session_state["seen_ids"] = list(seen_ids)
     solved_ids = None
@@ -444,7 +451,6 @@ def zen_next():
 
 
 @zen.route("/api/zen/submit", methods=["POST"])
-@csrf.exempt
 @zen_login_required
 def zen_submit():
     token = get_zen_token()

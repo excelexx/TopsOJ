@@ -1,4 +1,3 @@
-from click import group
 from flask import (Blueprint, flash, redirect, render_template, request,
                    send_file, session, current_app as app)
 import logging
@@ -6,25 +5,32 @@ import os
 import shutil
 import zipfile
 import quicksort
-import base64
-from math import sqrt, pow
+from math import sqrt
 import re
 from re import match, search
 from io import BytesIO
 
 from helpers import *  # noqa
 from db import db
+from services.answers import answers_match
+from services.guts import get_guts_rules
+from services.timeutils import format_hms
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from werkzeug.utils import secure_filename
 
-import random, json
 
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
 
-DEFAULT_GUTS_PROBLEM_ID_REGEX = r"^(?:basic|set_bonus|s\d+p\d+)$"
-DEFAULT_GUTS_CATEGORY_REGEX = r"^(?:Basic|Set \d+)$"
+
+def ensure_contest_freeze_column():
+    """Lazily add contests.freeze_seconds (0 = no scoreboard freeze)."""
+    columns = {c["name"] for c in
+               db.execute("SELECT name FROM pragma_table_info('contests')")}
+    if "freeze_seconds" not in columns:
+        db.execute(
+            "ALTER TABLE contests ADD COLUMN freeze_seconds integer NOT NULL DEFAULT(0)")
 
 
 def ensure_contest_problem_defaults_table():
@@ -85,17 +91,6 @@ def get_contest_problem_defaults(contest_id):
     )
     return defaults[0] if defaults else None
 
-
-def get_guts_rules(defaults):
-    enforce_naming = True
-    problem_id_regex = DEFAULT_GUTS_PROBLEM_ID_REGEX
-    category_regex = DEFAULT_GUTS_CATEGORY_REGEX
-    if defaults:
-        if defaults.get("guts_enforce_naming") is not None:
-            enforce_naming = bool(defaults.get("guts_enforce_naming"))
-        problem_id_regex = defaults.get("guts_problem_id_regex") or problem_id_regex
-        category_regex = defaults.get("guts_category_regex") or category_regex
-    return enforce_naming, problem_id_regex, category_regex
 
 @api.route("/<contest_id>")
 @login_required
@@ -231,9 +226,6 @@ def contest(contest_id):
         duration_seconds = 0
         if contest_info[0]["use_window_timer"]:
             duration_seconds = contest_info[0]['window_time_seconds']
-            hours = duration_seconds // 3600
-            minutes = (duration_seconds % 3600) // 60
-            seconds = duration_seconds % 60
             time_left = duration_seconds
         end_time = datetime.now(timezone.utc)+timedelta(seconds=duration_seconds) if started else datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)+timedelta(seconds=duration_seconds)
         rating = db.execute("SELECT rating FROM users WHERE id=:uid", uid=session["user_id"])[0]["rating"]
@@ -250,9 +242,6 @@ def contest(contest_id):
             flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
             return redirect("/contests")
         time_remaining = (end_time-current_time).total_seconds()
-        hours = int(time_remaining // 3600)
-        minutes = int((time_remaining % 3600) // 60)
-        seconds = int(time_remaining % 60)
         time_left = time_remaining
         debug(time_left)
     if len(user_info) != 0 and user_info[0]["submitted"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
@@ -264,10 +253,7 @@ def contest(contest_id):
         if end_time:
             end_time = end_time[0]['end_time']
         if time_left:
-            hours = int(time_left // 3600)
-            minutes = int((time_left % 3600) // 60)
-            seconds = int(time_left % 60)
-            time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+            time_left = format_hms(time_left)
             if time_left[0] == '-':
                 time_left = "00:00:00"
     else:
@@ -279,9 +265,11 @@ def contest(contest_id):
         orgid=contest_info[0]['private_org']
         has_perm=has_perm or has_org_perms(orgid)
         
-    return render_template("contest/contest.html", 
+    return render_template("contest/contest.html",
                            title=title, scoreboard_key=scoreboard_key, data=data, ended=ended,
                            username=session['username'], scoreboard=scoreboard, style=style,
+                           your_solved=len(solved_data), your_total=len(data),
+                           your_points=(user_info[0]['points'] if user_info else 0),
                            default_limit=limit, id_to_names=id_to_names, submitted=submitted,
                            show_verdict=show_verdict, time_left=time_left, end_time=end_time,
                            first_time=first_time, end_time_contest=end_time_contest,
@@ -310,6 +298,7 @@ def contestpage(contest_id):
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def editcontest(contest_id):
+    ensure_contest_freeze_column()
     data = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
 
     # Ensure contest exists
@@ -323,7 +312,7 @@ def editcontest(contest_id):
     # Reached via POST
     new_name = request.form.get("name")
     new_description_md = str(request.form.get("description_md")).replace('\r', '')
-    new_description_html = str(request.form.get("description_html")).replace('\r', '')
+    new_description_html = str(sanitize_html(request.form.get("description_html"))).replace('\r', '')
     start = str(request.form.get("start"))
     end = str(request.form.get("end"))
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
@@ -331,7 +320,13 @@ def editcontest(contest_id):
     team = bool(request.form.get("team"))
     new_rated = bool(request.form.get("rated"))
     new_export_category = request.form.get("export_category")
-    new_weight = float(str(request.form.get("weight")))
+    new_weight = float(request.form.get("weight") or 0)
+    # Scoreboard freeze, entered in minutes before the end; stored as seconds.
+    try:
+        freeze_minutes = max(0, int(request.form.get("freeze_minutes") or 0))
+    except ValueError:
+        freeze_minutes = 0
+    freeze_seconds = freeze_minutes * 60
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -350,9 +345,10 @@ def editcontest(contest_id):
         flash('Contest weight must be between 0 and 1, inclusive.', 'danger')
         return render_template("contest/edit.html", data=data[0]), 400
 
+    ensure_contest_freeze_column()
     db.execute(("UPDATE contests SET name=?, start=datetime(?), end=datetime(?), "
-                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=?, rated=?, weight=? WHERE id=?"),
-               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, new_rated, new_weight, contest_id)
+                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=?, rated=?, weight=?, freeze_seconds=? WHERE id=?"),
+               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, new_rated, new_weight, freeze_seconds, contest_id)
 
     write_file(f'metadata/contests/{contest_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/description.html', new_description_html)
@@ -484,8 +480,15 @@ def grading(contest_id, problem_id, user_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
-    user_end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=user_id)[0]['end_time']
-    window_ended = datetime.now(timezone.utc) > datetime.strptime(user_end_time, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    user_window = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=user_id)
+    if not user_window:
+        flash("That user is not a participant in this contest.", "danger")
+        return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
+    user_end_time = user_window[0]['end_time']
+    # Non-windowed contests have no end_time; treat that as "window over" so
+    # grading is allowed rather than crashing on strptime(None).
+    window_ended = (user_end_time is None
+                    or datetime.now(timezone.utc) > datetime.strptime(user_end_time, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc))
 
     if not window_ended:
         flash("You can only grade this user if their window has ended.","danger")
@@ -557,7 +560,6 @@ def grading(contest_id, problem_id, user_id):
     #reached via post
     point = str(request.form.get('point'))
     feedback = str(request.form.get('feedback'))
-    print(feedback)
 
     #construct folder name
     filepath = f"dl/{contest_id}/{user_id}/{problem_id}"
@@ -622,10 +624,7 @@ def contest_problem(contest_id, problem_id):
         return redirect(f"/contest/{contest_id}")
 
     # check if problem is viewable if it is a guts contest
-    style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
-    if style == 'euclid':
-        style = 'full_solution'
-        contest_info[0]['style'] = 'full_solution'
+    style = contest_info[0]['style']  # already normalized (euclid -> full_solution) above
     if style == 'guts':
         raw = db.execute(("SELECT DISTINCT required_id FROM contest_lock "
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
@@ -668,6 +667,19 @@ def contest_problem(contest_id, problem_id):
     if limit == 0:
         limit = db.execute("SELECT default_submission_limit AS sub_lim FROM contests WHERE id=:cid", cid=contest_id)[0]["sub_lim"]
 
+    # Submissions used / remaining for this problem so the page can show a
+    # persistent counter (same window math as the post-submit flash). None means
+    # unlimited (admins/content managers, or an unlimited -1 limit).
+    if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit == -1:
+        check[0]["subs_left"] = None
+    else:
+        _used = db.execute(
+            ("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid "
+             "AND contest_id=:cid AND problem_id=:pid AND date > :start"),
+            uid=uid, cid=contest_id, pid=problem_id, start=start)[0]["cnt"]
+        check[0]["subs_used"] = _used
+        check[0]["subs_left"] = max(limit - _used, 0)
+
     total_problems = db.execute("SELECT COUNT(problem_id) AS cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]["cnt"]
     nxt_id = prev_id = nxt_set_id = prev_set_id = None
     can_next, can_prev = False, False
@@ -677,13 +689,19 @@ def contest_problem(contest_id, problem_id):
             can_next = True
             nxt_id = "p01"
         else:
-            problem_number = int(problem_id[1:])
-            can_next = problem_number < total_problems
-            can_prev = problem_number > 1
-            if can_next:
-                nxt_id = "p" + str(problem_number + 1).zfill(2)
-            if can_prev:
-                prev_id = "p" + str(problem_number - 1).zfill(2)
+            # Next/prev navigation assumes the "pNN" problem-id convention;
+            # skip it gracefully for problems that don't follow it.
+            try:
+                problem_number = int(problem_id[1:])
+            except ValueError:
+                problem_number = None
+            if problem_number is not None:
+                can_next = problem_number < total_problems
+                can_prev = problem_number > 1
+                if can_next:
+                    nxt_id = "p" + str(problem_number + 1).zfill(2)
+                if can_prev:
+                    prev_id = "p" + str(problem_number - 1).zfill(2)
     elif style == "full_solution":
         problem_rows = db.execute(
             "SELECT problem_id FROM contest_problems WHERE contest_id=:cid",
@@ -759,9 +777,10 @@ def contest_problem(contest_id, problem_id):
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     started = datetime.now(timezone.utc) > datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
     if not ended and started:
-        end_t = db.execute(
+        _end_rows = db.execute(
             "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
-            cid=contest_id, uid=session["user_id"])[0]['end_time']
+            cid=contest_id, uid=session["user_id"])
+        end_t = _end_rows[0]['end_time'] if _end_rows else None
         time_left = 0
         if contest_info[0]["use_window_timer"]:
             end_time = datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
@@ -772,17 +791,11 @@ def contest_problem(contest_id, problem_id):
                 return redirect("/contests")
             else:
                 time_remaining = (end_time-current_time).total_seconds()
-                hours = int(time_remaining // 3600)
-                minutes = int((time_remaining % 3600) // 60)
-                seconds = int(time_remaining % 60)
                 time_left = time_remaining
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
 
         if time_left:
-            hours = int(time_left // 3600)
-            minutes = int((time_left % 3600) // 60)
-            seconds = int(time_left % 60)
-            time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+            time_left = format_hms(time_left)
             if time_left[0] == '-':
                 time_left = "00:00:00"
     else:
@@ -955,13 +968,18 @@ def contest_problem(contest_id, problem_id):
                                    private_org=contest_info[0]['private_org'], ended=ended,
                                    org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
 
+        # Verdict and the recorded `correct` flag must use the SAME comparison,
+        # or a normalized-but-not-identical answer is stored correct while the
+        # user is told it's wrong (and gets no points). answers_match handles
+        # whitespace/case/format normalization.
+        is_correct = answers_match(ans, check[0]["flag"])
         db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
              "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
             uid=uid, pid=problem_id, cid=contest_id,
-            correct=(ans == check[0]["flag"]), flag=ans)
+            correct=is_correct, flag=ans)
 
         # Check if answer is correct
-        if ans != check[0]["flag"]:
+        if not is_correct:
             left = str(limit-sub_cnt)
             if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or limit == -1:
                 left = '\u221e' # infinity symbol
@@ -1023,12 +1041,19 @@ def contest_preview(contest_id):
             session['drafts'][contest_id][pid] = request.form.get(pid, "").strip()
         if request.form.get('finalize'):
             uid = session["user_id"]
+            # Batch every problem's flag/scoring metadata up front (was one
+            # query per problem inside the finalize loop).
+            prob_meta = {row["problem_id"]: row for row in db.execute(
+                "SELECT problem_id, flag, point_value, score_users FROM contest_problems WHERE contest_id=:cid",
+                cid=contest_id)}
             for pid in problem_ids:
                 ans = session['drafts'][contest_id].get(pid, "")
                 if not ans or not verify_flag(ans):
                     continue
-                flag_row = db.execute("SELECT flag, point_value FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=pid)[0]
-                correct = (ans == flag_row['flag'])
+                flag_row = prob_meta.get(pid)
+                if not flag_row:
+                    continue
+                correct = answers_match(ans, flag_row['flag'])
                 db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, submitted) "
                             "VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
                            uid=uid, pid=pid, cid=contest_id, correct=correct, flag=ans)
@@ -1036,10 +1061,13 @@ def contest_preview(contest_id):
                     check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid AND user_id=:uid AND problem_id=:pid"),
                                         cid=contest_id, uid=uid, pid=pid)
                     if len(check1) == 0:
-                        db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) VALUES(:cid, :uid, :pid)"),
-                                   cid=contest_id, uid=uid, pid=pid)
-                        db.execute(("UPDATE contest_users SET lastAC=datetime('now'), points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
-                                   cid=contest_id, points=flag_row['point_value'], uid=uid)
+                        if flag_row['score_users'] != -1:  # dynamic scoring
+                            update_dyn_score(contest_id, pid)
+                        else:  # static scoring
+                            db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) VALUES(:cid, :uid, :pid)"),
+                                       cid=contest_id, uid=uid, pid=pid)
+                            db.execute(("UPDATE contest_users SET lastAC=datetime('now'), points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
+                                       cid=contest_id, points=flag_row['point_value'], uid=uid)
             db.execute("UPDATE contest_users SET submitted=1 WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=uid)
             session['drafts'].pop(contest_id, None)
             flash('All answers submitted.', 'success')
@@ -1091,8 +1119,6 @@ def viewsub(contest_id, problem_id):
 
         submission_info=db.execute("SELECT * FROM submissions WHERE contest_id=:cid AND problem_id=:pid AND user_id=:uid", cid=contest_id, pid=problem_id, uid=uid)
 
-        print(submission_info)
-
         if not os.path.exists(filepath+"feedback.txt"):
             with open(filepath+"feedback.txt","w") as fo:
                 fo.write("NO FEEDBACK GIVEN")
@@ -1133,13 +1159,17 @@ def contest_submit(contest_id):
     user_answers, answer_key = [], []
     score = 0.0
 
+    # Pull every problem's flag in one query instead of one per problem (N+1).
+    flags = {row["problem_id"]: row["flag"] for row in db.execute(
+        "SELECT problem_id, flag FROM contest_problems WHERE contest_id=:cid", cid=contest_id)}
+
     for i in range(1, problem_count+1):
         choice = request.form.get(f"p{i}")
         if not choice:
             choice = "blank"
-        user_answers.append({"problem_id": f"p{str(i).zfill(2)}", "choice": choice})
-        correct_answer = db.execute("SELECT flag FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid", cid=contest_id, pid=f"p{str(i).zfill(2)}")[0]['flag']
-        answer_key.append({"problem_id": f"p{str(i).zfill(2)}", "choice": correct_answer})
+        pid = f"p{str(i).zfill(2)}"
+        user_answers.append({"problem_id": pid, "choice": choice})
+        answer_key.append({"problem_id": pid, "choice": flags.get(pid)})
         
     for i in range(1, problem_count+1):
         problem_id = f"p{str(i).zfill(2)}"
@@ -1248,13 +1278,18 @@ def edit_contest_problem(contest_id, problem_id):
 
     new_name = request.form.get("name")
     new_description_md = str(request.form.get("description_md"))
-    new_description_html = str(request.form.get("description_html"))
+    new_description_html = str(sanitize_html(request.form.get("description_html")))
     new_hint_md = request.form.get("hints_md")
-    new_hint_html = request.form.get("hints_html")
+    new_hint_html = sanitize_html(request.form.get("hints_html"))
     new_category = request.form.get("category")
     new_points = str(request.form.get("point_value"))
     new_flag = request.form.get("answer")
     new_instanced = bool(request.form.get("instanced"))
+    # Preserve the existing flag hint when the edit form doesn't submit one
+    # (the form has no flag_hint field today); respect an explicit value if set.
+    new_flag_hint = request.form.get("flag_hint")
+    if new_flag_hint is None:
+        new_flag_hint = data[0]["flag_hint"]
 
     if (not new_name or not new_description_md or not new_category
             or (not new_points and data[0]["score_users"] == -1)):
@@ -1269,7 +1304,6 @@ def edit_contest_problem(contest_id, problem_id):
             rejudge_contest_problem(contest_id, problem_id, new_flag)
     else:
         new_flag = data[0]["flag"]
-        new_flag_hint = data[0]["flag_hint"]
 
     new_description_md = new_description_md.replace('\r', '')
     new_description_html = new_description_html.replace('\r', '')
@@ -1278,7 +1312,8 @@ def edit_contest_problem(contest_id, problem_id):
         new_hint_html = ""
 
     # Only edit score for statically scored problems whose value has changed
-    if data[0]["point_value"] != new_points:
+    if (data[0]["score_users"] == -1 and new_points not in (None, "", "None")
+            and int(new_points) != data[0]["point_value"]):
         point_change = int(new_points) - data[0]["point_value"]
         db.execute(("UPDATE contest_users SET points=points+:point_change WHERE "
                     "contest_id=:cid AND user_id IN (SELECT user_id FROM contest_solved "
@@ -1291,7 +1326,7 @@ def edit_contest_problem(contest_id, problem_id):
     db.execute(("UPDATE contest_problems SET name=:name, category=:category, flag=:flag, "
                 "flag_hint=:fhint, instanced=:inst WHERE contest_id=:cid AND problem_id=:pid"),
                name=new_name, category=new_category, flag=new_flag, cid=contest_id,
-               pid=problem_id, fhint="", inst=new_instanced)
+               pid=problem_id, fhint=new_flag_hint, inst=new_instanced)
 
     if style == 'guts':
         required_problems = set(request.form.getlist("selected_problems[]"))
@@ -1324,6 +1359,7 @@ def edit_contest_problem(contest_id, problem_id):
 @login_required
 def contest_scoreboard(contest_id):
     # Ensure contest exists
+    ensure_contest_freeze_column()
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     if len(contest_info) != 1:
@@ -1341,15 +1377,47 @@ def contest_scoreboard(contest_id):
     if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/contests")
 
-    data = db.execute(
-        ("SELECT contest_users.user_id, contest_users.points, contest_users.lastAC, users.username, users.rating, "
-        "(contest_users.admin OR users.admin) AS admin "
-        "FROM contest_users "
-        "JOIN users ON contest_users.user_id = users.id "
-        "WHERE contest_users.contest_id = :cid AND contest_users.hidden = 0 "
-        "ORDER BY contest_users.points DESC, contest_users.lastAC ASC"),
-        cid=contest_id)
-    
+    # Scoreboard freeze: in the final freeze window, non-privileged viewers see
+    # standings computed as of the freeze time (solves after it are hidden).
+    can_see_live = (check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+                    or has_contest_perms(contest_id))
+    freeze_seconds = contest_info[0]["freeze_seconds"] or 0
+    frozen = False
+    if freeze_seconds and not ended and not can_see_live:
+        contest_end = datetime.strptime(contest_info[0]["end"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        freeze_time = contest_end - timedelta(seconds=freeze_seconds)
+        if datetime.now(timezone.utc) >= freeze_time:
+            frozen = True
+
+    if frozen:
+        freeze_str = freeze_time.strftime("%Y-%m-%d %H:%M:%S")
+        # Recompute points (sum of current problem values for problems first
+        # solved before the freeze) and lastAC as of the freeze.
+        data = db.execute(
+            ("SELECT cu.user_id, COALESCE(SUM(cp.point_value), 0) AS points, "
+             "MAX(fc.first_correct) AS lastAC, users.username, users.rating, "
+             "(cu.admin OR users.admin) AS admin "
+             "FROM contest_users cu JOIN users ON cu.user_id = users.id "
+             "LEFT JOIN (SELECT user_id, problem_id, MIN(date) AS first_correct "
+             "           FROM submissions WHERE contest_id = :cid AND correct = 1 "
+             "           AND date < :freeze GROUP BY user_id, problem_id) fc "
+             "  ON fc.user_id = cu.user_id "
+             "LEFT JOIN contest_problems cp "
+             "  ON cp.contest_id = :cid AND cp.problem_id = fc.problem_id "
+             "WHERE cu.contest_id = :cid AND cu.hidden = 0 "
+             "GROUP BY cu.user_id, users.username, users.rating, cu.admin, users.admin "
+             "ORDER BY points DESC, lastAC ASC"),
+            cid=contest_id, freeze=freeze_str)
+    else:
+        data = db.execute(
+            ("SELECT contest_users.user_id, contest_users.points, contest_users.lastAC, users.username, users.rating, "
+            "(contest_users.admin OR users.admin) AS admin "
+            "FROM contest_users "
+            "JOIN users ON contest_users.user_id = users.id "
+            "WHERE contest_users.contest_id = :cid AND contest_users.hidden = 0 "
+            "ORDER BY contest_users.points DESC, contest_users.lastAC ASC"),
+            cid=contest_id)
+
     def custom_sort(row):
         return (-row['points'], row['time_taken'][0])
 
@@ -1364,10 +1432,7 @@ def contest_scoreboard(contest_id):
             if row['lastAC']:
                 row['lastAC'] = datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
                 row['time_taken'] = [int(contest_info[0]['window_time_seconds']-(end_time[row['user_id']] - row['lastAC']).total_seconds())]
-                hours = int(row['time_taken'][0] // 3600)
-                minutes = int((row['time_taken'][0] % 3600) // 60)
-                seconds = int(row['time_taken'][0] % 60)
-                row['time_taken'].append(f"{hours:02d}:{minutes:02d}:{seconds:02d}")
+                row['time_taken'].append(format_hms(row['time_taken'][0]))
             else:
                 row['time_taken'] = [0, "00:00:00"]
             user_end_time = end_time[row['user_id']] if not ended else datetime.now(timezone.utc)
@@ -1397,17 +1462,11 @@ def contest_scoreboard(contest_id):
             end_time = datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
             current_time = datetime.now(timezone.utc)
             time_remaining = (end_time-current_time).total_seconds()
-            hours = int(time_remaining // 3600)
-            minutes = int((time_remaining % 3600) // 60)
-            seconds = int(time_remaining % 60)
             time_left = time_remaining
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
 
         if time_left:
-            hours = int(time_left // 3600)
-            minutes = int((time_left % 3600) // 60)
-            seconds = int(time_left % 60)
-            time_left = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+            time_left = format_hms(time_left)
             if time_left[0] == '-':
                 time_left = "00:00:00"
     else:
@@ -1416,6 +1475,8 @@ def contest_scoreboard(contest_id):
     in_contest = len(user_data) == 1
     return render_template("contest/scoreboard.html", contest_id=contest_id,
                            title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended,
+                           current_user_id=session.get("user_id"),
+                           frozen=frozen,
                            time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"], scoreboard=True, in_contest=in_contest)
 
 @api.route("/<contest_id>/toggle_admin/<user_id>")
@@ -1424,10 +1485,10 @@ def toggle_contest_admin(contest_id, user_id):
     user_info = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=user_id)
     if len(user_info)==0:
         flash("Contest or User not exists","danger")
-        return redirect(f"/{contest_id}/scoreboard")
+        return redirect(f"/contest/{contest_id}/scoreboard")
     if str(user_info[0]['user_id'])==str(session['user_id']):
         flash("You cannot change your own status","danger")
-        return redirect(f"/{contest_id}/scoreboard")
+        return redirect(f"/contest/{contest_id}/scoreboard")
     
     db.execute("UPDATE contest_users SET admin=? WHERE contest_id=? AND user_id=?", 1-int(user_info[0]['admin']), contest_id, user_id)
     flash("Successfully changed user admin status","success")
@@ -1569,7 +1630,7 @@ def contest_problem_defaults(contest_id):
 
     score_type = request.form.get("score_type")
     category = request.form.get("category")
-    submission_limit = str(request.form.get("submission_limit"))
+    submission_limit = request.form.get("submission_limit") or ""
     total_problems = request.form.get("total_problems")
     total_sets = request.form.get("total_sets")
     problems_per_set = request.form.get("problems_per_set")
@@ -1841,19 +1902,18 @@ def contest_add_problem(contest_id):
     problem_id = request.form.get("id")
     name = request.form.get("name")
     description_md = request.form.get("description_md")
-    description_html = request.form.get("description_html")
+    description_html = sanitize_html(request.form.get("description_html"))
     hints_md = request.form.get("hints_md")
-    hints_html = request.form.get("hints_html")
+    hints_html = sanitize_html(request.form.get("hints_html"))
     category = request.form.get("category")
     answer = request.form.get("answer")
     draft = 1 if request.form.get("draft") else 0
     flag_hint = request.form.get("flag_hint")
-    submission_limit = str(request.form.get("submission_limit"))
+    submission_limit = request.form.get("submission_limit") or ""
     filesubmission = False
     if style == "full_solution":
         filesubmission = request.form.get("filesubmission")
-        print(filesubmission)
-        if filesubmission==None:
+        if filesubmission is None:
             filesubmission=False
 
     if submission_limit == '':
@@ -2009,13 +2069,10 @@ def rate_contest(contest_id):
         while right - left > 1:
             mid = (left + right) // 2
             seed_mid = 1 + sum(prob(u['rating'], mid) for u in contestants)
-            print(seed_mid, mid)
             if seed_mid < rank:
                 right = mid
             else:
                 left = mid
-        print(rank, left)
-        # print(e)
         return left
 
     # Fetch user data

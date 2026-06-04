@@ -18,8 +18,20 @@ src/static
 src/settings.py
 src/database.db
 src/database_test.db
+# Any other local SQLite database artifacts (dummy/scratch/etc.)
+src/*.db
 src/cpp/build
 src/metadata
 src/backups
 .vscode
 src/problemdatabase.db
+# Flask-Session server-side session store (runtime artifact)
+/session
+src/session
+# SQLite WAL sidecar files (created when journal_mode=WAL is enabled)
+src/*.db-wal
+src/*.db-shm
+# Test artifacts
+src/test_upload.txt
+src/test_upload.zip
+src/maintenance_mode

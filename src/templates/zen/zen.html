@@ -375,7 +375,12 @@
             if (!response.ok || raw.status === "error") {
                 throw new Error(raw.message || "Unable to fetch a problem.");
             }
-            updateProblem(data.problem || data);
+            const loadedProblem = data.problem || data;
+            updateProblem(loadedProblem);
+            // Track the served id so the anti-repeat selector won't repeat it.
+            if (window.ZenSession && typeof window.ZenSession.recordRecent === "function") {
+                window.ZenSession.recordRecent(loadedProblem.problem_id);
+            }
             zenState.sessionStats.problems += 1;
             updateSessionStats();
             setStatus("Problem loaded.", "is-success");
@@ -419,9 +424,13 @@
             if (data.correct) {
                 zenState.sessionStats.correct += 1;
                 updateSessionStats();
+                const pts = data.points_awarded
+                    ? ` (+${data.points_awarded} points)` : "";
+                setStatus(`Correct!${pts}`, "is-success");
+                elements.answerInput.value = "";
+            } else {
+                setStatus("Not quite — try again.", "is-error");
             }
-            const message = raw.message || "Answer submitted.";
-            setStatus(message, "is-success");
         } catch (error) {
             console.error(error);
             setStatus(error.message, "is-error");

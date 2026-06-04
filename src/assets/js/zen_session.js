@@ -87,7 +87,18 @@
     }
 
     function getToken() {
-        return localStorage.getItem(TOKEN_KEY) || '';
+        // Mint and persist a session token on first access. The server
+        // namespaces zen session state by this opaque id and requires it on
+        // every /api/zen/next|submit call; nothing else ever set it, so
+        // without this the client sent an empty token and every request 400'd.
+        var token = localStorage.getItem(TOKEN_KEY);
+        if (!token) {
+            token = (window.crypto && window.crypto.randomUUID)
+                ? window.crypto.randomUUID()
+                : 'zen-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+            localStorage.setItem(TOKEN_KEY, token);
+        }
+        return token;
     }
 
     function setToken(token) {
@@ -125,6 +136,20 @@
         state.settings = normalizeSettings(Object.assign({}, state.settings, patch || {}));
         saveState(state);
         return state.settings;
+    }
+
+    const MAX_RECENT = 200;
+
+    // Record a served problem id so the server's anti-repeat selector won't
+    // hand it back again soon. Kept to the newest MAX_RECENT ids.
+    function recordRecent(problemId) {
+        if (!problemId) return;
+        const state = loadState();
+        const recent = state.recent_ids.filter(function(id) { return id !== problemId; });
+        recent.push(problemId);
+        while (recent.length > MAX_RECENT) recent.shift();
+        state.recent_ids = recent;
+        saveState(state);
     }
 
     function isZenEndpoint(url) {
@@ -197,6 +222,7 @@
         updateState,
         getSettings,
         updateSettings,
+        recordRecent,
         clearSession,
         getSessionPayload
     };
