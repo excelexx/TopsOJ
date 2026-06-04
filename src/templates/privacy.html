@@ -3,20 +3,85 @@
 {% block title %}Privacy Policy{% endblock %}
 
 {% block main %}
-<h1>Privacy Policy</h1>
-<div class="default-info-container">
-    <strong>This document describes how we process and store your information.</strong>
-    <br>
-    <p>
-        We do not collect or store any personal information as defined by
-        <a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/" target="_blank" style="color: #5BDEA7; font-weight: bold;">PIPEDA</a>.
-    </p>
-    <p>
-        However, we do collect other types of information both voluntarily provided by you or 
-        transmitted to us by your browser. Those include but are not limited to your browser's 
-        user-agent, your IP address, your submissions, and your email. We safeguard your data with 
-        industry-standard security practices, and will only analyze your data to investigate errors or 
-        abuse. We will never sell or give away your data.
-    </p>
+<style>
+    .legal-page {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 40px 4px 64px;
+    }
+
+    .legal-eyebrow {
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        font-size: .8125rem;
+        font-weight: 700;
+        color: #741f22;
+        margin-bottom: 8px;
+    }
+
+    .legal-page h1 {
+        font-weight: 800;
+        font-size: clamp(2rem, 5vw, 2.5rem);
+        margin: 0 0 8px;
+    }
+
+    .legal-lead {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.5;
+        margin: 0 0 24px;
+    }
+
+    .legal-body {
+        background: #fff9f7;
+        border: 1px solid rgba(116, 31, 34, .15);
+        border-radius: 16px;
+        padding: 32px;
+    }
+
+    .legal-body p {
+        font-size: 1.125rem;
+        line-height: 1.75;
+        color: #3d3d3d;
+        margin: 0 0 18px;
+    }
+
+    .legal-body p:last-child {
+        margin-bottom: 0;
+    }
+
+    .legal-body a {
+        color: #741f22;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .dark .legal-eyebrow { color: var(--dark-link); }
+    .dark .legal-body {
+        background: var(--dark-surface);
+        border-color: var(--dark-border);
+    }
+    .dark .legal-body p { color: var(--dark-text); }
+    .dark .legal-body a { color: var(--dark-link); }
+</style>
+
+<div class="legal-page">
+    <p class="legal-eyebrow">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="legal-lead">This document describes how we process and store your information.</p>
+    <div class="legal-body">
+        <p>
+            We do not collect or store any personal information as defined by
+            <a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/" target="_blank" rel="noopener">PIPEDA</a>.
+        </p>
+        <p>
+            However, we do collect other types of information both voluntarily provided by you or
+            transmitted to us by your browser. Those include but are not limited to your browser's
+            user-agent, your IP address, your submissions, and your email. We safeguard your data with
+            industry-standard security practices, and will only analyze your data to investigate errors or
+            abuse. We will never sell or give away your data.
+        </p>
+    </div>
 </div>
 {% endblock %}
