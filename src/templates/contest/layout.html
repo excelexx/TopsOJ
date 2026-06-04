@@ -59,6 +59,23 @@
         timerElement.textContent = `${String(Math.max(hours, 0)).padStart(2, '0')}:${String(Math.max(minutes, 0)).padStart(2, '0')}:${String(Math.max(seconds, 0)).padStart(2, '0')}`;;
     }
 
+    function showTimeUp(message) {
+        // Non-blocking, full-width overlay instead of a blocking alert(), so
+        // the page can finish any in-flight save and the redirect feels calm.
+        if (document.getElementById("time-up-overlay")) return;
+        var overlay = document.createElement("div");
+        overlay.id = "time-up-overlay";
+        overlay.setAttribute("role", "alert");
+        overlay.style.cssText =
+            "position:fixed;inset:0;z-index:100000;display:flex;align-items:center;" +
+            "justify-content:center;background:rgba(0,0,0,0.72);color:#fff;text-align:center;";
+        overlay.innerHTML =
+            '<div style="max-width:480px;padding:32px;">' +
+            '<h2 style="margin-bottom:12px;">⏱ Time’s up!</h2>' +
+            '<p style="font-size:18px;margin-bottom:0;">' + message + '</p></div>';
+        document.body.appendChild(overlay);
+    }
+
     function decrementTimer() {
         function formatDate(raw) {
             var split = raw.split(" ");
@@ -73,19 +90,27 @@
         var contest_end_time = formatDate("{{ end_time_contest }}");
         if (timeDiff <= 0 || currentTime == contest_end_time) {
             clearInterval(timerInterval);
+            timerElement.textContent = "00:00:00";
             {% if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-                alert("Time is up!");
                 {% if style == "amc" %}
+                    showTimeUp("Submitting your answers…");
                     document.querySelector("#user-responses").submit();
                 {% else %}
-                    window.location.href = '/contests';
+                    showTimeUp("Your window has ended. Taking you back to contests…");
+                    setTimeout(function () { window.location.href = '/contests'; }, 2200);
                 {% endif %}
+            {% else %}
+                showTimeUp("Window over (admins can keep viewing).");
             {% endif %}
         } else {
             hours = Math.floor(timeDiff / 3600);
             minutes = Math.floor((timeDiff % 3600) / 60);
             seconds = timeDiff % 60;
             updateTimer();
+            // Visual urgency in the final minute.
+            if (timeDiff <= 60) {
+                floatingWidget.classList.add("timer-urgent");
+            }
         }
     }
     

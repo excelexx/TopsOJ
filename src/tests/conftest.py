@@ -129,6 +129,7 @@ def database():
          "'private_org' integer, 'private' boolean NOT NULL DEFAULT(0), "
          "'style' varchar(64) NOT NULL DEFAULT('standard'), "
          "'rated' boolean NOT NULL DEFAULT(0), 'weight' real NOT NULL DEFAULT(0), "
+         "'freeze_seconds' integer NOT NULL DEFAULT(0), "
          "'group_id' varchar(32))"))
     db.execute(
         ("CREATE TABLE 'announcements' ('id' integer PRIMARY KEY NOT NULL, "

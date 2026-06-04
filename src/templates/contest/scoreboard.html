@@ -4,6 +4,13 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
+{% if frozen %}
+<div class="alert alert-primary d-flex align-items-center" role="alert">
+    <span style="font-size: 1.3rem; margin-right: 8px;">&#10052;</span>
+    <div><b>Scoreboard frozen.</b> Standings are shown as of the freeze and won't
+    update until the contest ends.</div>
+</div>
+{% endif %}
 {% if ended %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     This contest has ended, so solving a question will not contribute to your points or scoreboard.

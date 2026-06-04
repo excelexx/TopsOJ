@@ -24,6 +24,15 @@ api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
 
 
+def ensure_contest_freeze_column():
+    """Lazily add contests.freeze_seconds (0 = no scoreboard freeze)."""
+    columns = {c["name"] for c in
+               db.execute("SELECT name FROM pragma_table_info('contests')")}
+    if "freeze_seconds" not in columns:
+        db.execute(
+            "ALTER TABLE contests ADD COLUMN freeze_seconds integer NOT NULL DEFAULT(0)")
+
+
 def ensure_contest_problem_defaults_table():
     db.execute(
         ("CREATE TABLE IF NOT EXISTS contest_problem_defaults ("
@@ -289,6 +298,7 @@ def contestpage(contest_id):
 @api.route('/<contest_id>/edit', methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def editcontest(contest_id):
+    ensure_contest_freeze_column()
     data = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
 
     # Ensure contest exists
@@ -311,6 +321,12 @@ def editcontest(contest_id):
     new_rated = bool(request.form.get("rated"))
     new_export_category = request.form.get("export_category")
     new_weight = float(request.form.get("weight") or 0)
+    # Scoreboard freeze, entered in minutes before the end; stored as seconds.
+    try:
+        freeze_minutes = max(0, int(request.form.get("freeze_minutes") or 0))
+    except ValueError:
+        freeze_minutes = 0
+    freeze_seconds = freeze_minutes * 60
 
     if not new_name:
         flash('Name cannot be empty', 'danger')
@@ -329,9 +345,10 @@ def editcontest(contest_id):
         flash('Contest weight must be between 0 and 1, inclusive.', 'danger')
         return render_template("contest/edit.html", data=data[0]), 400
 
+    ensure_contest_freeze_column()
     db.execute(("UPDATE contests SET name=?, start=datetime(?), end=datetime(?), "
-                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=?, rated=?, weight=? WHERE id=?"),
-               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, new_rated, new_weight, contest_id)
+                "scoreboard_visible=?, team_contest=?, show_verdict=?, export_category=?, rated=?, weight=?, freeze_seconds=? WHERE id=?"),
+               new_name, start, end, scoreboard_visible, team, show_verdict, new_export_category, new_rated, new_weight, freeze_seconds, contest_id)
 
     write_file(f'metadata/contests/{contest_id}/description.md', new_description_md)
     write_file(f'metadata/contests/{contest_id}/description.html', new_description_html)
@@ -1322,6 +1339,7 @@ def edit_contest_problem(contest_id, problem_id):
 @login_required
 def contest_scoreboard(contest_id):
     # Ensure contest exists
+    ensure_contest_freeze_column()
     ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     if len(contest_info) != 1:
@@ -1339,15 +1357,47 @@ def contest_scoreboard(contest_id):
     if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/contests")
 
-    data = db.execute(
-        ("SELECT contest_users.user_id, contest_users.points, contest_users.lastAC, users.username, users.rating, "
-        "(contest_users.admin OR users.admin) AS admin "
-        "FROM contest_users "
-        "JOIN users ON contest_users.user_id = users.id "
-        "WHERE contest_users.contest_id = :cid AND contest_users.hidden = 0 "
-        "ORDER BY contest_users.points DESC, contest_users.lastAC ASC"),
-        cid=contest_id)
-    
+    # Scoreboard freeze: in the final freeze window, non-privileged viewers see
+    # standings computed as of the freeze time (solves after it are hidden).
+    can_see_live = (check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+                    or has_contest_perms(contest_id))
+    freeze_seconds = contest_info[0]["freeze_seconds"] or 0
+    frozen = False
+    if freeze_seconds and not ended and not can_see_live:
+        contest_end = datetime.strptime(contest_info[0]["end"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        freeze_time = contest_end - timedelta(seconds=freeze_seconds)
+        if datetime.now(timezone.utc) >= freeze_time:
+            frozen = True
+
+    if frozen:
+        freeze_str = freeze_time.strftime("%Y-%m-%d %H:%M:%S")
+        # Recompute points (sum of current problem values for problems first
+        # solved before the freeze) and lastAC as of the freeze.
+        data = db.execute(
+            ("SELECT cu.user_id, COALESCE(SUM(cp.point_value), 0) AS points, "
+             "MAX(fc.first_correct) AS lastAC, users.username, users.rating, "
+             "(cu.admin OR users.admin) AS admin "
+             "FROM contest_users cu JOIN users ON cu.user_id = users.id "
+             "LEFT JOIN (SELECT user_id, problem_id, MIN(date) AS first_correct "
+             "           FROM submissions WHERE contest_id = :cid AND correct = 1 "
+             "           AND date < :freeze GROUP BY user_id, problem_id) fc "
+             "  ON fc.user_id = cu.user_id "
+             "LEFT JOIN contest_problems cp "
+             "  ON cp.contest_id = :cid AND cp.problem_id = fc.problem_id "
+             "WHERE cu.contest_id = :cid AND cu.hidden = 0 "
+             "GROUP BY cu.user_id, users.username, users.rating, cu.admin, users.admin "
+             "ORDER BY points DESC, lastAC ASC"),
+            cid=contest_id, freeze=freeze_str)
+    else:
+        data = db.execute(
+            ("SELECT contest_users.user_id, contest_users.points, contest_users.lastAC, users.username, users.rating, "
+            "(contest_users.admin OR users.admin) AS admin "
+            "FROM contest_users "
+            "JOIN users ON contest_users.user_id = users.id "
+            "WHERE contest_users.contest_id = :cid AND contest_users.hidden = 0 "
+            "ORDER BY contest_users.points DESC, contest_users.lastAC ASC"),
+            cid=contest_id)
+
     def custom_sort(row):
         return (-row['points'], row['time_taken'][0])
 
@@ -1406,6 +1456,7 @@ def contest_scoreboard(contest_id):
     return render_template("contest/scoreboard.html", contest_id=contest_id,
                            title=contest_info[0]["name"], data=data, window_time=contest_info[0]["use_window_timer"], hidden=hidden, ended=ended,
                            current_user_id=session.get("user_id"),
+                           frozen=frozen,
                            time_left=time_left, end_time=end_time, started=started, style=contest_info[0]["style"], scoreboard=True, in_contest=in_contest)
 
 @api.route("/<contest_id>/toggle_admin/<user_id>")
