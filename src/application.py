@@ -789,8 +789,11 @@ def confirm_register(token):
         return redirect("/register")
 
     # Log user in
-    user = db.execute(
-        "SELECT * FROM users WHERE email=?", token['email'])[0]
+    user_rows = db.execute("SELECT * FROM users WHERE email=?", token['email'])
+    if not user_rows:
+        flash("Email verification link invalid", "danger")
+        return redirect("/register")
+    user = user_rows[0]
     perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
     session["user_id"] = user["id"]
     session["username"] = user["username"]
@@ -829,8 +832,6 @@ def cancel_register(token):
     if r == 0:
         flash("Email verification link invalid", "danger")
         return redirect("/register")
-    db.execute(
-        "DELETE FROM users WHERE verified=0 and email=:email", email=token['email'])
     flash("Your registration has been successfully removed from our database.", "success")
     logger.info((f"User with email {token['email']} has cancelled "
                  f"registration on IP {request.remote_addr}"), extra={"section": "auth"})
@@ -855,7 +856,12 @@ def confirm_login(token):
                                site_key=app.config['HCAPTCHA_SITE']), 401
 
     # Log user in
-    user = db.execute("SELECT * FROM users WHERE email=:email", email=token['email'])[0]
+    user_rows = db.execute("SELECT * FROM users WHERE email=:email", email=token['email'])
+    if not user_rows:
+        flash('Login verification link invalid', 'danger')
+        return render_template("auth/login.html",
+                               site_key=app.config['HCAPTCHA_SITE']), 400
+    user = user_rows[0]
     perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
 
     # Remember which user has logged in
@@ -968,7 +974,7 @@ def toggle2fa():
                 extra={"section": "auth"})
     return redirect("/settings")
 
-@app.route("/settings/toggletags")
+@app.route("/settings/toggletags", methods=["POST"])
 @login_required
 def toggletags():
     show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags']
@@ -976,7 +982,7 @@ def toggletags():
     flash("Successfully changed tag showing setting.", "success")
     return redirect("/settings")
 
-@app.route("/settings/toggletimed")
+@app.route("/settings/toggletimed", methods=["POST"])
 @login_required
 def toggletimed():
     timed_mode = db.execute("SELECT timed_mode FROM users WHERE id=:uid", uid=session["user_id"])[0]['timed_mode']

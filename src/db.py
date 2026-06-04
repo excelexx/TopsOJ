@@ -92,6 +92,10 @@ def ensure_performance_indexes(sql):
         # a user's bookmarks.
         "CREATE INDEX IF NOT EXISTS idx_bookmarks_uid "
         "ON bookmarks(uid)",
+        # Login / register / password reset look users up by email or username
+        # on every attempt; without these they full-scan the users table.
+        "CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)",
+        "CREATE INDEX IF NOT EXISTS idx_users_username ON users(username)",
     )
     for statement in statements:
         try:
