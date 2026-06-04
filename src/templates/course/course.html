@@ -3,151 +3,521 @@
 {% block title %}{{ course.name }}{% endblock %}
 {% block active %}Courses{% endblock %}
 
+{% block preload %}
+<style>
+    .course-view {
+        --brand: #741f22;
+        --brand-dark: #5b1b21;
+        --rose: #F2CFD0;
+        --taupe: #DACFBE;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-pill: 999px;
+        --e1: 0 1px 2px rgba(0, 0, 0, .06);
+        --e2: 0 8px 18px rgba(0, 0, 0, .08);
+    }
+
+    .course-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        color: #6b7280;
+        font-size: .9rem;
+        font-weight: 600;
+        text-decoration: none;
+        margin-bottom: 8px;
+    }
+    .course-back:hover, .course-back:focus-visible { color: var(--brand); }
+
+    .course-hero {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 28px;
+        padding: 26px 28px;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+        color: #fff;
+        box-shadow: var(--e2);
+    }
+    .course-hero h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -.02em;
+        margin: 0;
+        color: #fff;
+    }
+    .course-hero__lead {
+        color: rgba(255, 255, 255, .9);
+        line-height: 1.6;
+        font-size: 1.0625rem;
+        margin: 0;
+    }
+    .course-hero__lead :last-child { margin-bottom: 0; }
+    .course-hero__edit {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 18px;
+        font-weight: 600;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, .15);
+        border: 1px solid rgba(255, 255, 255, .5);
+        color: #fff;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background .15s ease, transform .12s ease;
+    }
+    .course-hero__edit:hover, .course-hero__edit:focus-visible { background: rgba(255, 255, 255, .28); color: #fff; }
+    .course-hero__edit:active { transform: translateY(1px); }
+    @media (min-width: 768px) {
+        .course-hero__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    }
+
+    .course-card-box {
+        background: #fff;
+        border: 1px solid #ececf1;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--e1);
+        padding: 24px 26px;
+        margin-bottom: 28px;
+    }
+    .course-card-box h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.1875rem;
+        font-weight: 700;
+        margin: 0 0 14px;
+        color: #1c2230;
+    }
+    .course-card-box h2 i { color: var(--brand); }
+
+    /* Enrollment / progress */
+    .enroll-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+    .enroll-head__title { font-size: 1.1875rem; font-weight: 700; margin: 0; color: #1c2230; }
+    .enroll-head__count { color: #6b7280; font-size: .875rem; }
+    .enroll-prompt { color: #5b6271; margin: 0 0 16px; }
+
+    .course-view .progress {
+        height: 14px;
+        border-radius: var(--radius-pill);
+        background: #ededf2;
+        overflow: hidden;
+        margin-bottom: 18px;
+    }
+    .course-view .progress-bar {
+        background: linear-gradient(90deg, var(--brand), var(--brand-dark));
+        border-radius: var(--radius-pill);
+        font-size: 0;
+        transition: width .4s ease;
+    }
+    .course-view .progress-bar.bg-success {
+        background: linear-gradient(90deg, #19875432, #198754) !important;
+        background-color: #198754 !important;
+    }
+
+    .enroll-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+    }
+    .enroll-actions form { margin: 0; }
+    .enroll-actions .ms-auto { margin-left: auto; }
+
+    .btn-brand,
+    .btn-brand-outline,
+    .btn-enroll,
+    .btn-ghost-danger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: var(--radius-pill);
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background .15s ease, color .15s ease, transform .12s ease, box-shadow .15s ease;
+    }
+    .btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn-brand:hover, .btn-brand:focus-visible { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; box-shadow: 0 4px 12px rgba(116, 31, 34, .28); }
+    .btn-brand-outline { background: #fff; border-color: var(--brand); color: var(--brand); }
+    .btn-brand-outline:hover, .btn-brand-outline:focus-visible { background: rgba(116, 31, 34, .07); color: var(--brand-dark); }
+    .btn-enroll { background: #198754; border-color: #198754; color: #fff; }
+    .btn-enroll:hover, .btn-enroll:focus-visible { background: #146c43; border-color: #146c43; color: #fff; box-shadow: 0 4px 12px rgba(25, 135, 84, .28); }
+    .btn-ghost-danger { background: transparent; border-color: #e0c3c4; color: #b02a37; padding: 8px 16px; }
+    .btn-ghost-danger:hover, .btn-ghost-danger:focus-visible { background: rgba(176, 42, 55, .08); border-color: #b02a37; color: #b02a37; }
+    .btn-brand:active, .btn-brand-outline:active, .btn-enroll:active, .btn-ghost-danger:active { transform: translateY(1px); }
+    .btn-brand:focus-visible, .btn-brand-outline:focus-visible, .btn-enroll:focus-visible, .btn-ghost-danger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+    .login-note { color: #5b6271; margin: 0; }
+    .login-note a { color: var(--brand); font-weight: 600; }
+
+    /* Resources */
+    .resource-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .resource-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        border: 1px solid #ececf1;
+        border-radius: var(--radius-md);
+        background: #fcfcfd;
+    }
+    .resource-item__title { font-weight: 600; color: #1c2230; }
+    .resource-item__desc { color: #6b7280; font-size: .8125rem; margin-top: 2px; }
+    .resource-open {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 7px 16px;
+        font-size: .85rem;
+        font-weight: 600;
+        border-radius: var(--radius-pill);
+        background: #fff;
+        border: 1px solid var(--brand);
+        color: var(--brand);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background .15s ease, color .15s ease;
+    }
+    .resource-open:hover, .resource-open:focus-visible { background: rgba(116, 31, 34, .07); color: var(--brand-dark); }
+
+    /* Modules & lessons */
+    .section-head { font-size: 1.375rem; font-weight: 700; margin: 0 0 16px; color: #1c2230; }
+
+    .modules-list { display: grid; gap: 18px; }
+    .module-card {
+        background: #fff;
+        border: 1px solid #ececf1;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--e1);
+        overflow: hidden;
+    }
+    .module-card__head {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 22px;
+        border-bottom: 1px solid #f0f0f4;
+    }
+    .module-num {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 700;
+        font-size: .95rem;
+    }
+    .module-card__title { font-size: 1.0625rem; font-weight: 700; margin: 0 0 2px; color: #1c2230; }
+    .module-card__desc { color: #6b7280; font-size: .875rem; margin: 0; }
+
+    .lesson-rows { list-style: none; margin: 0; padding: 0; }
+    .lesson-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 22px 13px 24px;
+        border-bottom: 1px solid #f4f4f7;
+        transition: background .12s ease;
+    }
+    .lesson-row:last-child { border-bottom: none; }
+    .lesson-row:hover { background: rgba(116, 31, 34, .035); }
+    .lesson-row__main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lesson-check {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(25, 135, 84, .14);
+        color: #146c43;
+        font-size: .7rem;
+    }
+    .lesson-dot {
+        flex: 0 0 auto;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #d7d7df;
+        margin: 0 6px;
+    }
+    .lesson-link {
+        font-weight: 600;
+        color: #1c2230;
+        text-decoration: none;
+        min-height: 24px;
+        display: inline-flex;
+        align-items: center;
+    }
+    .lesson-link:hover, .lesson-link:focus-visible { color: var(--brand); text-decoration: underline; }
+    .lesson-empty { padding: 14px 24px; color: #9a9aa6; font-size: .9rem; }
+
+    .badge-draft {
+        display: inline-flex;
+        align-items: center;
+        font-size: .68rem;
+        font-weight: 600;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+        padding: 3px 9px;
+        border-radius: var(--radius-pill);
+        background: var(--taupe);
+        color: #5a4a32;
+    }
+    .res-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex: 0 0 auto;
+        font-size: .72rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(116, 31, 34, .08);
+        color: var(--brand);
+        white-space: nowrap;
+    }
+
+    .lessons-empty {
+        text-align: center;
+        padding: 48px 24px;
+        border: 1px dashed #d7d7df;
+        border-radius: var(--radius-lg);
+        background: #fafafb;
+        color: #6b7280;
+    }
+    .lessons-empty__icon { font-size: 2.25rem; color: var(--brand); opacity: .6; margin-bottom: 10px; }
+
+    /* Dark mode */
+    .dark .course-back { color: var(--dark-muted); }
+    .dark .course-back:hover, .dark .course-back:focus-visible { color: var(--rose); }
+    .dark .course-card-box { background: var(--dark-surface); border-color: var(--dark-border); }
+    .dark .course-card-box h2,
+    .dark .enroll-head__title,
+    .dark .section-head,
+    .dark .module-card__title,
+    .dark .lesson-link,
+    .dark .resource-item__title { color: var(--dark-text); }
+    .dark .course-card-box h2 i { color: var(--rose); }
+    .dark .enroll-head__count,
+    .dark .enroll-prompt,
+    .dark .login-note,
+    .dark .module-card__desc,
+    .dark .resource-item__desc,
+    .dark .lessons-empty { color: var(--dark-muted); }
+    .dark .login-note a { color: var(--dark-link); }
+    .dark .course-view .progress { background: var(--dark-surface-2); }
+    .dark .btn-brand-outline { background: transparent; border-color: var(--rose); color: var(--rose); }
+    .dark .btn-brand-outline:hover, .dark .btn-brand-outline:focus-visible { background: rgba(242, 207, 208, .1); color: var(--rose); }
+    .dark .resource-item { background: var(--dark-surface-2); border-color: var(--dark-border); }
+    .dark .resource-open { background: transparent; border-color: var(--rose); color: var(--rose); }
+    .dark .resource-open:hover, .dark .resource-open:focus-visible { background: rgba(242, 207, 208, .1); color: var(--rose); }
+    .dark .module-card { background: var(--dark-surface); border-color: var(--dark-border); }
+    .dark .module-card__head { border-bottom-color: var(--dark-border); }
+    .dark .lesson-row { border-bottom-color: var(--dark-border); }
+    .dark .lesson-row:hover { background: rgba(242, 207, 208, .05); }
+    .dark .lesson-link:hover, .dark .lesson-link:focus-visible { color: var(--rose); }
+    .dark .lesson-empty { color: var(--dark-muted); }
+    .dark .lesson-dot { background: var(--dark-border); }
+    .dark .res-pill { background: rgba(242, 207, 208, .14); color: var(--rose); }
+    .dark .lesson-check { background: rgba(43, 184, 162, .18); color: #5fe0cc; }
+    .dark .lessons-empty { background: var(--dark-surface); border-color: var(--dark-border); }
+    .dark .lessons-empty__icon { color: var(--rose); }
+
+    @media (max-width: 575.98px) {
+        .course-hero { padding: 20px 20px; }
+        .course-hero h1 { font-size: 1.5rem; }
+        .course-card-box { padding: 20px; }
+        .lesson-row { padding-left: 18px; padding-right: 16px; }
+        .module-card__head { padding: 16px; }
+        .enroll-actions .ms-auto { margin-left: 0; }
+    }
+</style>
+{% endblock %}
+
 {% block main %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start mb-4 gap-2">
-    <div>
-        <h1 class="mb-2">{{ course.name }}</h1>
+<div class="course-view">
+    <a class="course-back" href="/courses"><i class="fa fa-arrow-left"></i> Back to courses</a>
+
+    <div class="course-hero">
+        <div class="course-hero__top">
+            <h1>{{ course.name }}</h1>
+            {% if can_edit %}
+            <a class="course-hero__edit" href="/course/{{ course.id }}/edit"><i class="fa fa-pencil"></i> Edit course</a>
+            {% endif %}
+        </div>
         {% if course.description_html %}
-        <div class="lead text-muted">{{ course.description_html | safe }}</div>
+        <div class="course-hero__lead">{{ course.description_html | safe }}</div>
         {% elif course.description_md %}
-        <div class="lead text-muted">{{ course.description_md }}</div>
+        <p class="course-hero__lead">{{ course.description_md }}</p>
         {% endif %}
     </div>
-    {% if can_edit %}
-    <a class="btn btn-outline-secondary" href="/course/{{ course.id }}/edit">Edit course</a>
-    {% endif %}
-</div>
 
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
+    <div class="course-card-box">
         {% if logged_in %}
             {% if enrolled %}
-                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                    <h5 class="mb-0">Your progress</h5>
-                    <span class="text-muted small">{{ progress.completed }} / {{ progress.total }} lessons</span>
+                <div class="enroll-head">
+                    <h2 class="enroll-head__title"><i class="fa fa-line-chart"></i> Your progress</h2>
+                    <span class="enroll-head__count">{{ progress.completed }} / {{ progress.total }} lessons</span>
                 </div>
-                <div class="progress mb-3" style="height: 20px;">
+                <div class="progress" style="height: 14px;">
                     <div class="progress-bar{% if progress.done %} bg-success{% endif %}" role="progressbar"
                          style="width: {{ progress.percent }}%;" aria-valuenow="{{ progress.percent }}"
                          aria-valuemin="0" aria-valuemax="100">{{ progress.percent }}%</div>
                 </div>
-                <div class="d-flex flex-wrap gap-2">
+                <div class="enroll-actions">
                     <form method="post" action="/course/{{ course.id }}/continue">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                        <button class="btn btn-primary" type="submit">
-                            {% if progress.done %}Review course{% else %}Continue{% endif %}
+                        <button class="btn-brand" type="submit">
+                            {% if progress.done %}<i class="fa fa-refresh"></i> Review course{% else %}<i class="fa fa-play"></i> Continue{% endif %}
                         </button>
                     </form>
-                    <a class="btn btn-outline-secondary" href="/my-courses">My courses</a>
+                    <a class="btn-brand-outline" href="/my-courses"><i class="fa fa-bookmark"></i> My courses</a>
                     <form method="post" action="/course/{{ course.id }}/unenroll" class="ms-auto">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                        <button class="btn btn-outline-danger btn-sm" type="submit">Unenroll</button>
+                        <button class="btn-ghost-danger" type="submit"><i class="fa fa-sign-out"></i> Unenroll</button>
                     </form>
                 </div>
             {% else %}
-                <h5 class="mb-2">Start learning</h5>
-                <p class="text-muted mb-3">Enroll to track your progress through this course.</p>
+                <h2 class="enroll-head__title"><i class="fa fa-graduation-cap"></i> Start learning</h2>
+                <p class="enroll-prompt">Enroll to track your progress through this course.</p>
                 <form method="post" action="/course/{{ course.id }}/enroll">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                    <button class="btn btn-success" type="submit">Enroll</button>
+                    <button class="btn-enroll" type="submit"><i class="fa fa-plus-circle"></i> Enroll</button>
                 </form>
             {% endif %}
         {% else %}
-            <p class="text-muted mb-0">
+            <p class="login-note">
                 <a href="/login-required?next=/course/{{ course.id }}">Log in</a> to enroll and track your progress.
             </p>
         {% endif %}
     </div>
-</div>
 
-{% if course_resources %}
-<div class="mb-5">
-    <h4>Course resources</h4>
-    <ul class="list-group">
-        {% for resource in course_resources %}
-        <li class="list-group-item d-flex justify-content-between align-items-start">
-            <div>
-                <div class="fw-semibold">{{ resource.title or "Resource" }}</div>
-                {% if resource.description %}
-                <div class="text-muted small">{{ resource.description }}</div>
+    {% if course_resources %}
+    <div class="course-card-box">
+        <h2><i class="fa fa-folder-open"></i> Course resources</h2>
+        <ul class="resource-list">
+            {% for resource in course_resources %}
+            <li class="resource-item">
+                <div>
+                    <div class="resource-item__title">{{ resource.title or "Resource" }}</div>
+                    {% if resource.description %}
+                    <div class="resource-item__desc">{{ resource.description }}</div>
+                    {% endif %}
+                </div>
+                {% if resource.url %}
+                <a class="resource-open" href="{{ resource.url }}" target="_blank"><i class="fa fa-external-link"></i> Open</a>
                 {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <h3 class="section-head">Modules &amp; lessons</h3>
+
+    {% if modules %}
+    <div class="modules-list">
+        {% for module in modules %}
+        <div class="module-card">
+            <div class="module-card__head">
+                <span class="module-num">{{ loop.index }}</span>
+                <div>
+                    <h4 class="module-card__title">{{ module.title or "Module" }}</h4>
+                    {% if module.description %}
+                    <p class="module-card__desc">{{ module.description }}</p>
+                    {% endif %}
+                </div>
             </div>
-            {% if resource.url %}
-            <a class="btn btn-sm btn-outline-primary" href="{{ resource.url }}" target="_blank">Open</a>
-            {% endif %}
-        </li>
-        {% endfor %}
-    </ul>
-</div>
-{% endif %}
-
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="mb-0">Modules & lessons</h3>
-</div>
-
-{% if modules %}
-<div class="d-grid gap-4">
-    {% for module in modules %}
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <h4 class="card-title mb-1">{{ module.title or "Module" }}</h4>
-            {% if module.description %}
-            <p class="text-muted mb-3">{{ module.description }}</p>
-            {% endif %}
-            <ul class="list-group list-group-flush">
+            <ul class="lesson-rows">
                 {% for lesson in lessons_by_module.get(module.id, []) %}
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <div>
+                <li class="lesson-row">
+                    <div class="lesson-row__main">
                         {% if lesson.id in completed_ids %}
-                        <span class="text-success me-1" title="Completed" data-toggle="tooltip">&#10004;</span>
+                        <span class="lesson-check" title="Completed" data-toggle="tooltip"><i class="fa fa-check"></i></span>
+                        {% else %}
+                        <span class="lesson-dot" aria-hidden="true"></span>
                         {% endif %}
-                        <a class="fw-semibold" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
+                        <a class="lesson-link" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
                             {{ lesson.title or "Lesson" }}
                         </a>
                         {% if not lesson.published and can_edit %}
-                        <span class="badge bg-secondary ms-1">Draft</span>
+                        <span class="badge-draft">Draft</span>
                         {% endif %}
                     </div>
                     {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}
                     {% if lesson_resources %}
-                    <span class="badge bg-secondary">{{ lesson_resources | length }} resources</span>
+                    <span class="res-pill"><i class="fa fa-paperclip"></i> {{ lesson_resources | length }} resources</span>
                     {% endif %}
                 </li>
                 {% else %}
-                <li class="list-group-item text-muted">No lessons are available in this module yet.</li>
+                <li class="lesson-empty">No lessons are available in this module yet.</li>
                 {% endfor %}
             </ul>
         </div>
-    </div>
-    {% endfor %}
-</div>
-{% endif %}
-
-{% if unassigned_lessons %}
-<div class="mt-4">
-    <h4>Additional lessons</h4>
-    <ul class="list-group">
-        {% for lesson in unassigned_lessons %}
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-            <div>
-                <a class="fw-semibold" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
-                    {{ lesson.title or "Lesson" }}
-                </a>
-                {% if lesson.summary or lesson.description %}
-                <div class="text-muted small">{{ lesson.summary or lesson.description }}</div>
-                {% endif %}
-            </div>
-            {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}
-            {% if lesson_resources %}
-            <span class="badge bg-secondary">{{ lesson_resources | length }} resources</span>
-            {% endif %}
-        </li>
         {% endfor %}
-    </ul>
-</div>
-{% endif %}
+    </div>
+    {% endif %}
 
-{% if not modules and not unassigned_lessons %}
-<div class="alert alert-info">Lessons will be added soon.</div>
-{% endif %}
+    {% if unassigned_lessons %}
+    <div class="module-card" style="margin-top: 18px;">
+        <div class="module-card__head">
+            <span class="module-num"><i class="fa fa-plus"></i></span>
+            <div>
+                <h4 class="module-card__title">Additional lessons</h4>
+            </div>
+        </div>
+        <ul class="lesson-rows">
+            {% for lesson in unassigned_lessons %}
+            <li class="lesson-row">
+                <div class="lesson-row__main">
+                    <span class="lesson-dot" aria-hidden="true"></span>
+                    <a class="lesson-link" href="/course/{{ course.id }}/lesson/{{ lesson.id }}">
+                        {{ lesson.title or "Lesson" }}
+                    </a>
+                    {% if lesson.summary or lesson.description %}
+                    <span class="resource-item__desc">{{ lesson.summary or lesson.description }}</span>
+                    {% endif %}
+                </div>
+                {% set lesson_resources = resources_by_lesson.get(lesson.id, []) %}
+                {% if lesson_resources %}
+                <span class="res-pill"><i class="fa fa-paperclip"></i> {{ lesson_resources | length }} resources</span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {% if not modules and not unassigned_lessons %}
+    <div class="lessons-empty">
+        <div class="lessons-empty__icon"><i class="fa fa-book"></i></div>
+        <div>Lessons will be added soon. Check back later for new material.</div>
+    </div>
+    {% endif %}
+</div>
 {% endblock %}
