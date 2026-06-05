@@ -5,6 +5,638 @@
 {% block active %}Profile{% endblock %}
 
 {% block main %}
+<style>
+    :root {
+        --pf-brand: #741f22;
+        --pf-brand-dark: #5b1b21;
+        --pf-rose: #F2CFD0;
+        --pf-rose-50: #fff9f7;
+        --pf-taupe: #DACFBE;
+        --pf-surface: #ffffff;
+        --pf-border: rgba(15, 23, 42, 0.1);
+        --pf-text: #1f2430;
+        --pf-muted: #5b6472;
+        --pf-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+    }
+
+    .profileDiv {
+        border: 1px solid var(--pf-border);
+        border-radius: 16px;
+        padding: clamp(20px, 4vw, 32px);
+        background: var(--pf-surface);
+        box-shadow: var(--pf-shadow);
+        overflow-wrap: break-word;
+    }
+
+    .pf-heading {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 8px 0 4px;
+    }
+
+    .pf-heading h1 {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .pf-edit-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        transition: background-color .15s ease, transform .15s ease;
+    }
+
+    .pf-edit-link:hover,
+    .pf-edit-link:focus-visible {
+        background: var(--pf-rose-50);
+        outline: none;
+    }
+
+    .pf-edit-link:focus-visible {
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, .25);
+    }
+
+    .pf-edit-link img {
+        width: 26px;
+        height: 26px;
+        margin: 0 !important;
+    }
+
+    .pf-divider {
+        border: none;
+        border-top: 1px solid var(--pf-border);
+        margin: 20px 0;
+    }
+
+    /* Action badges */
+    .pf-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .pf-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: .9375rem;
+        font-weight: 600;
+        border-radius: 999px;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+
+    .pf-action svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+
+    .pf-action--primary {
+        background: var(--pf-brand);
+        color: #fff;
+    }
+
+    .pf-action--primary:hover,
+    .pf-action--primary:focus-visible {
+        background: var(--pf-brand-dark);
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(116, 31, 34, .25);
+        outline: none;
+    }
+
+    .pf-action--ghost {
+        background: var(--pf-rose-50);
+        color: var(--pf-brand);
+        border-color: var(--pf-rose);
+    }
+
+    .pf-action--ghost:hover,
+    .pf-action--ghost:focus-visible {
+        background: var(--pf-rose);
+        color: var(--pf-brand-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(116, 31, 34, .15);
+        outline: none;
+    }
+
+    .pf-action:focus-visible {
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, .25);
+    }
+
+    /* Collapsible sections */
+    .pf-section {
+        margin-bottom: 12px;
+    }
+
+    .pf-section > summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        min-height: 44px;
+        border-radius: 12px;
+        background: var(--pf-rose-50);
+        border: 1px solid var(--pf-border);
+        font-weight: 700;
+        color: var(--pf-text);
+        transition: background-color .15s ease, border-color .15s ease;
+    }
+
+    .pf-section > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .pf-section > summary:hover,
+    .pf-section > summary:focus-visible {
+        background: var(--pf-rose);
+        border-color: var(--pf-rose);
+        outline: none;
+    }
+
+    .pf-section > summary:focus-visible {
+        box-shadow: 0 0 0 3px rgba(116, 31, 34, .25);
+    }
+
+    .pf-section > summary .pf-chevron {
+        margin-left: auto;
+        width: 16px;
+        height: 16px;
+        transition: transform .2s ease;
+        color: var(--pf-muted);
+    }
+
+    .pf-section[open] > summary .pf-chevron {
+        transform: rotate(180deg);
+    }
+
+    .pf-section[open] > summary {
+        background: var(--pf-rose);
+        border-color: var(--pf-rose);
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .pf-section-body {
+        border: 1px solid var(--pf-border);
+        border-top: none;
+        border-radius: 0 0 12px 12px;
+        padding: 16px;
+    }
+
+    /* Stats grid */
+    .pf-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+    }
+
+    .pf-stat {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--pf-rose-50);
+        border: 1px solid var(--pf-border);
+    }
+
+    .pf-stat__icon {
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        background: var(--pf-rose);
+    }
+
+    .pf-stat__label {
+        font-size: .8125rem;
+        color: var(--pf-muted);
+        line-height: 1.3;
+    }
+
+    .pf-stat__value {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--pf-text);
+    }
+
+    /* Admin info rows */
+    .pf-info-row {
+        display: flex;
+        gap: 8px;
+        padding: 6px 0;
+        font-size: .9375rem;
+    }
+
+    .pf-info-row + .pf-info-row {
+        border-top: 1px solid var(--pf-border);
+    }
+
+    .pf-info-row b {
+        min-width: 90px;
+        color: var(--pf-muted);
+        font-weight: 600;
+    }
+
+    .pf-orgs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+    }
+
+    .pf-org {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: var(--pf-brand);
+        color: #fff;
+        font-size: .8125rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color .15s ease, transform .15s ease;
+    }
+
+    .pf-org:hover,
+    .pf-org:focus-visible {
+        background: var(--pf-brand-dark);
+        color: #fff;
+        transform: translateY(-1px);
+        outline: none;
+    }
+
+    /* Empty state for user-written bio */
+    .pf-bio-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        padding: 28px 16px;
+        color: var(--pf-muted);
+        background: var(--pf-rose-50);
+        border: 1px dashed var(--pf-border);
+        border-radius: 12px;
+    }
+
+    .pf-bio-empty .pf-bio-empty__icon {
+        font-size: 1.75rem;
+    }
+
+    /* Dark mode */
+    .dark .profileDiv {
+        background: var(--dark-surface);
+        border-color: var(--dark-border);
+        color: var(--dark-text);
+    }
+
+    .dark .pf-heading h1,
+    .dark .pf-stat__value {
+        color: var(--dark-text);
+    }
+
+    .dark .pf-divider,
+    .dark .pf-section-body,
+    .dark .pf-info-row + .pf-info-row,
+    .dark .pf-stat {
+        border-color: var(--dark-border);
+    }
+
+    .dark .pf-edit-link:hover,
+    .dark .pf-edit-link:focus-visible {
+        background: var(--dark-surface-2);
+    }
+
+    .dark .pf-section > summary {
+        background: var(--dark-surface-2);
+        border-color: var(--dark-border);
+        color: var(--dark-text);
+    }
+
+    .dark .pf-section > summary:hover,
+    .dark .pf-section > summary:focus-visible,
+    .dark .pf-section[open] > summary {
+        background: var(--pf-brand-dark);
+        border-color: var(--pf-brand-dark);
+        color: #fff;
+    }
+
+    .dark .pf-section[open] > summary .pf-chevron,
+    .dark .pf-section > summary:hover .pf-chevron {
+        color: #fff;
+    }
+
+    .dark .pf-stat,
+    .dark .pf-bio-empty {
+        background: var(--dark-surface-2);
+        border-color: var(--dark-border);
+    }
+
+    .dark .pf-stat__label,
+    .dark .pf-bio-empty,
+    .dark .pf-info-row b {
+        color: var(--dark-muted);
+    }
+
+    .dark .pf-stat__icon {
+        background: var(--pf-brand-dark);
+    }
+
+    .dark .pf-action--ghost {
+        background: var(--dark-surface-2);
+        color: var(--dark-text);
+        border-color: var(--dark-border);
+    }
+
+    .dark .pf-action--ghost:hover,
+    .dark .pf-action--ghost:focus-visible {
+        background: var(--pf-brand-dark);
+        color: #fff;
+        border-color: var(--pf-brand-dark);
+    }
+
+    @media (max-width: 575px) {
+        .pf-action {
+            width: 100%;
+            justify-content: center;
+        }
+        .pf-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+<style>
+    /* Profile feature sections (Recent Activity, Solved by Category, Solved Problems) */
+    .pf-feat {
+        --pf-brand: #741f22;
+        --pf-brand-dark: #5b1b21;
+        --pf-rose: #F2CFD0;
+        --pf-rose-50: #fff9f7;
+        --pf-surface: #ffffff;
+        --pf-border: rgba(15, 23, 42, 0.1);
+        --pf-text: #1f2430;
+        --pf-muted: #5b6472;
+        --pf-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+        --pf-radius-md: 12px;
+        --pf-radius-lg: 16px;
+        --pf-radius-pill: 999px;
+        margin-bottom: 16px;
+        border: 1px solid var(--pf-border);
+        border-radius: var(--pf-radius-lg);
+        background: var(--pf-surface);
+        box-shadow: var(--pf-shadow);
+        overflow: hidden;
+    }
+
+    .pf-feat > summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+        min-height: 44px;
+        font-weight: 700;
+        font-size: 1.0625rem;
+        color: var(--pf-text);
+        background: var(--pf-rose-50);
+        transition: background-color .15s ease;
+    }
+
+    .pf-feat > summary::-webkit-details-marker { display: none; }
+    .pf-feat > summary:hover { background: var(--pf-rose); }
+
+    .pf-feat > summary:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 3px rgba(116, 31, 34, .25);
+    }
+
+    .pf-feat__title { display: inline-flex; align-items: center; gap: 8px; }
+
+    .pf-feat__count {
+        font-weight: 600;
+        font-size: .8125rem;
+        color: var(--pf-brand);
+        background: var(--pf-rose);
+        border-radius: var(--pf-radius-pill);
+        padding: 2px 10px;
+    }
+
+    .pf-feat__caret {
+        margin-left: auto;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--pf-muted);
+        transition: transform .2s ease;
+    }
+
+    .pf-feat[open] > summary {
+        background: var(--pf-rose);
+        border-bottom: 1px solid var(--pf-border);
+    }
+
+    .pf-feat[open] > summary .pf-feat__caret { transform: rotate(180deg); }
+    .pf-feat__body { padding: 16px 18px; }
+
+    /* Activity list */
+    .pf-activity { display: flex; flex-direction: column; gap: 8px; }
+
+    .pf-activity__item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        min-height: 44px;
+        border-radius: var(--pf-radius-md);
+        border: 1px solid var(--pf-border);
+        background: var(--pf-rose-50);
+        transition: border-color .15s ease, transform .15s ease;
+    }
+
+    .pf-activity__item:hover { border-color: var(--pf-rose); transform: translateY(-1px); }
+    .pf-activity__main { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    .pf-activity__check { color: var(--pf-brand); font-weight: 700; }
+    .pf-activity__name { font-weight: 600; color: var(--pf-brand); text-decoration: none; }
+
+    .pf-activity__name:hover,
+    .pf-activity__name:focus-visible { color: var(--pf-brand-dark); text-decoration: underline; }
+
+    .pf-activity__cat { font-size: .8125rem; color: var(--pf-muted); }
+    .pf-activity__meta { display: flex; align-items: center; gap: 10px; margin-left: auto; text-align: right; }
+
+    .pf-points-badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: .8125rem;
+        font-weight: 700;
+        color: #fff;
+        background: var(--pf-brand);
+        border-radius: var(--pf-radius-pill);
+        padding: 3px 12px;
+        white-space: nowrap;
+    }
+
+    .pf-activity__date { font-size: .8125rem; color: var(--pf-muted); white-space: nowrap; }
+
+    /* Feature tables */
+    .pf-table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--pf-border);
+        border-radius: var(--pf-radius-md);
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .pf-table-scroll--tall { max-height: 480px; overflow-y: auto; }
+
+    .pf-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+        font-size: .9375rem;
+        color: var(--pf-text);
+    }
+
+    .pf-table th,
+    .pf-table td {
+        padding: 12px 14px;
+        text-align: left;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--pf-border);
+    }
+
+    .pf-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--pf-brand);
+        color: #fff;
+        font-weight: 700;
+        font-size: .8125rem;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        white-space: nowrap;
+    }
+
+    .pf-table tbody tr:nth-child(even) { background: var(--pf-rose-50); }
+    .pf-table tbody tr:hover { background: var(--pf-rose); }
+    .pf-table tbody td a { color: var(--pf-brand); font-weight: 600; text-decoration: none; }
+
+    .pf-table tbody td a:hover,
+    .pf-table tbody td a:focus-visible { color: var(--pf-brand-dark); text-decoration: underline; }
+
+    .pf-table tfoot td {
+        font-weight: 700;
+        background: var(--pf-rose-50);
+        border-top: 2px solid var(--pf-border);
+    }
+
+    .pf-private-badge {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 6px;
+        font-size: .75rem;
+        font-weight: 600;
+        color: var(--pf-muted);
+        background: var(--pf-border);
+        border-radius: var(--pf-radius-pill);
+        padding: 2px 9px;
+    }
+
+    /* Share-of-points progress */
+    .pf-share { display: flex; align-items: center; gap: 10px; min-width: 120px; }
+
+    .pf-share__track {
+        flex: 1 1 auto;
+        min-width: 60px;
+        height: 12px;
+        border-radius: var(--pf-radius-pill);
+        background: var(--pf-rose);
+        overflow: hidden;
+    }
+
+    .pf-share__bar { height: 100%; border-radius: var(--pf-radius-pill); background: var(--pf-brand); }
+    .pf-share__pct { font-size: .8125rem; color: var(--pf-muted); white-space: nowrap; min-width: 42px; text-align: right; }
+
+    /* On-brand empty states */
+    .pf-feat-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        padding: 28px 16px;
+        color: var(--pf-muted);
+        background: var(--pf-rose-50);
+        border: 1px dashed var(--pf-border);
+        border-radius: var(--pf-radius-md);
+    }
+
+    .pf-feat-empty__icon { font-size: 1.75rem; }
+
+    /* Dark mode (global tokens defined on body.dark) */
+    .dark .pf-feat {
+        --pf-surface: var(--dark-surface);
+        --pf-rose-50: var(--dark-surface-2);
+        --pf-rose: var(--dark-surface-2);
+        --pf-border: var(--dark-border);
+        --pf-text: var(--dark-text);
+        --pf-muted: var(--dark-muted);
+        --pf-shadow: 0 8px 18px rgba(0, 0, 0, .35);
+    }
+
+    .dark .pf-feat > summary:hover,
+    .dark .pf-feat[open] > summary { background: var(--pf-brand-dark); color: #fff; }
+
+    .dark .pf-feat[open] > summary .pf-feat__caret,
+    .dark .pf-feat > summary:hover .pf-feat__caret { color: #fff; }
+
+    .dark .pf-feat__count { color: #fff; background: var(--pf-brand-dark); }
+
+    .dark .pf-activity__name,
+    .dark .pf-activity__check,
+    .dark .pf-table tbody td a { color: var(--pf-rose); }
+
+    .dark .pf-activity__name:hover,
+    .dark .pf-activity__name:focus-visible,
+    .dark .pf-table tbody td a:hover,
+    .dark .pf-table tbody td a:focus-visible { color: #fff; }
+
+    .dark .pf-table thead th { background: var(--pf-brand-dark); }
+    .dark .pf-table tbody tr:hover { background: var(--pf-brand-dark); color: #fff; }
+    .dark .pf-share__track { background: var(--dark-border); }
+    .dark .pf-private-badge { color: var(--dark-text); background: var(--dark-border); }
+
+    @media (max-width: 575px) {
+        .pf-activity__meta { margin-left: 0; }
+    }
+</style>
+
 <div class="profileDiv">
     <div class="profile-banner">
         <div class="profile-banner__content">
@@ -18,182 +650,232 @@
             <span class="text-muted">Restores: {{ user_data["streak_restores"] }}/2</span>
         </div>
     </div>
-    <div id="start" style="display: flex;">
+    <div id="start" class="pf-heading">
         <h1><span class="username" data-rating="{{ user_data["rating"] }}" data-admin="{{ user_data["admin"] }}"><a href="#">{{ user_data["username"] }}</a></span>'s Profile</h1>
         {% if session.username == user_data["username"] or check_perm(["SUPERADMIN"]) %}
-        <span><a href="./profile/edit" >
+        <a href="./profile/edit" class="pf-edit-link growable" aria-label="Edit profile">
             <img src="/assets/images/pencil.svg"
                 onerror="this.src='/assets/images/pencil.png'"
                 alt="Edit profile"
-                class="icon svg-brand growable"
-                style="width: 32px; height: 32px; margin-left: 20px; margin-top: 10px;">
-        </a></span>
+                class="icon svg-brand">
+        </a>
         {% endif %}
     </div>
-    <hr>
-    <a class="badge bg-primary rounded-pill growable"
-       style="padding: 10px; font-size: 15px; margin-right: 10px;"
-       href={% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-            "/admin/submissions?username={{ user_data["username"] }}&problem_id=&correct="
-        {% else %}
-            "/submissions?username={{ user_data["username"] }}&problem_id=&correct="
-        {% endif %}>
-        View {{ user_data["username"] }}'s submissions
-    </a>
-    <a class="badge bg-info rounded-pill growable"
-       style="padding: 10px; font-size: 15px;"
-       href="./profile/userinfo">
-       All stats
-    </a>
-    <br><br>
+    <hr class="pf-divider">
+    <div class="pf-actions">
+        <a class="pf-action pf-action--primary growable"
+           href={% if check_perm(["ADMIN", "SUPERADMIN"]) %}
+                "/admin/submissions?username={{ user_data["username"] }}&problem_id=&correct="
+            {% else %}
+                "/submissions?username={{ user_data["username"] }}&problem_id=&correct="
+            {% endif %}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+            View {{ user_data["username"] }}'s submissions
+        </a>
+        <a class="pf-action pf-action--ghost growable"
+           href="./profile/userinfo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            All stats
+        </a>
+    </div>
+    <br>
     {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
-        <details><summary href="#admin_user_info" aria-expanded="false" aria-controls="admin_user_info" data-bs-toggle="collapse" role="button"><u><b>User Info [ADMIN ONLY]</b></u></summary></details>
-        <div class="collapse" id="admin_user_info">
-            <span><b>Email:</b> {{ user_data["email"] }}</span><br>
-            <span><b>Banned:</b> {{ user_data["banned"] == 1 }}</span><br>
-            <span><b>Verified:</b> {{ user_data["verified"] == 1 }}</span>
+        <details class="pf-section"><summary href="#admin_user_info" aria-expanded="false" aria-controls="admin_user_info" data-bs-toggle="collapse" role="button"><span>User Info [ADMIN ONLY]</span><svg class="pf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary></details>
+        <div class="collapse pf-section-body" id="admin_user_info">
+            <div class="pf-info-row"><b>Email</b><span>{{ user_data["email"] }}</span></div>
+            <div class="pf-info-row"><b>Banned</b><span>{{ user_data["banned"] == 1 }}</span></div>
+            <div class="pf-info-row"><b>Verified</b><span>{{ user_data["verified"] == 1 }}</span></div>
         </div>
-        <br>
     {% endif %}
 
-    <details><summary href="#basic_stats" aria-expanded="false" aria-controls="basic_stats" data-bs-toggle="collapse" role="button"><u><b>Basic Stats</b></u></summary></details>
-    <div class="collapse" id="basic_stats">
-        ⌚ <span title="The date that {{ user_data["username"] }} joined TopsOJ.">Joined <b>{{ user_data["join_date"] }}</b></span>
-        <br>
-        🎯 <span title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">Collected <b>{{ user_data["total_points"] }}</b> {{ 'point' if user_data["total_points"] == 1 else 'points' }}</span>
-        <br>
-        💪 <span title="The rating of {{ user_data["username"] }}.">Rating: <b>{{ user_data["rating"] }}</b></span>
-        <br>
-        💯 <span title="The amount of problems {{ user_data["username"] }} has solved.">Solved <b>{{ user_data["problems_solved"] }}</b> {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</span>
-        <br>
-        📅 <span title="The current streak of {{ user_data["username"] }}.">Current streak: <b>{{ user_data["streak"] }}</b> {{ 'day' if user_data["streak"] == 1 else 'days' }}</span>
-        <br>
-        🏅 <span title="Rank among verified, non-banned users by current streak length.">Streak rank: <b>#{{ user_data["streak_rank"] }}</b></span>
-        <br>
-        🛟 <span title="Monthly streak restores used to protect your streak after missed days.">Streak restores: <b>{{ user_data["streak_restores"] }}</b> / 2 this month</span>
-        <br>
-        🗓️ <span title="The last day {{ user_data["username"] }} submitted a correct solution.">Last streak day: <b>{{ user_data["streak_last_date"] or "—" }}</b></span>
-        <br>
-        ✨ <span title="Grace period where streaks won't reset even if days are missed.">
-            Grace period: {% if user_data["streak_grace_active"] %}active until <b>{{ user_data["streak_grace_end"] }}</b>{% else %}ended on <b>{{ user_data["streak_grace_end"] }}</b>{% endif %}
-        </span>
+    <details class="pf-section"><summary href="#basic_stats" aria-expanded="false" aria-controls="basic_stats" data-bs-toggle="collapse" role="button"><span>Basic Stats</span><svg class="pf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary></details>
+    <div class="collapse pf-section-body" id="basic_stats">
+        <div class="pf-stats">
+            <div class="pf-stat">
+                <span class="pf-stat__icon" aria-hidden="true">⌚</span>
+                <div title="The date that {{ user_data["username"] }} joined TopsOJ."><div class="pf-stat__label">Joined</div><div class="pf-stat__value">{{ user_data["join_date"] }}</div></div>
+            </div>
+            <div class="pf-stat">
+                <span class="pf-stat__icon" aria-hidden="true">🎯</span>
+                <div title="The sum of the points from all the problems {{ user_data["username"]}} has solved."><div class="pf-stat__label">Points collected</div><div class="pf-stat__value">{{ user_data["total_points"] }} {{ 'point' if user_data["total_points"] == 1 else 'points' }}</div></div>
+            </div>
+            <div class="pf-stat">
+                <span class="pf-stat__icon" aria-hidden="true">💪</span>
+                <div title="The rating of {{ user_data["username"] }}."><div class="pf-stat__label">Rating</div><div class="pf-stat__value">{{ user_data["rating"] }}</div></div>
+            </div>
+            <div class="pf-stat">
+                <span class="pf-stat__icon" aria-hidden="true">💯</span>
+                <div title="The amount of problems {{ user_data["username"] }} has solved."><div class="pf-stat__label">Problems solved</div><div class="pf-stat__value">{{ user_data["problems_solved"] }} {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</div></div>
+            </div>
+            <div class="pf-stat">
+                <span class="pf-stat__icon" aria-hidden="true">📅</span>
+                <div title="The current streak of {{ user_data["username"] }}."><div class="pf-stat__label">Current streak</div><div class="pf-stat__value">{{ user_data["streak"] }} {{ 'day' if user_data["streak"] == 1 else 'days' }}</div></div>
+            </div>
+            <div class="pf-stat">
+                <span class="pf-stat__icon" aria-hidden="true">🏅</span>
+                <div title="Rank among verified, non-banned users by current streak length."><div class="pf-stat__label">Streak rank</div><div class="pf-stat__value">#{{ user_data["streak_rank"] }}</div></div>
+            </div>
+            <div class="pf-stat">
+                <span class="pf-stat__icon" aria-hidden="true">🛟</span>
+                <div title="Monthly streak restores used to protect your streak after missed days."><div class="pf-stat__label">Streak restores</div><div class="pf-stat__value">{{ user_data["streak_restores"] }} / 2 this month</div></div>
+            </div>
+            <div class="pf-stat">
+                <span class="pf-stat__icon" aria-hidden="true">🗓️</span>
+                <div title="The last day {{ user_data["username"] }} submitted a correct solution."><div class="pf-stat__label">Last streak day</div><div class="pf-stat__value">{{ user_data["streak_last_date"] or "—" }}</div></div>
+            </div>
+            <div class="pf-stat">
+                <span class="pf-stat__icon" aria-hidden="true">✨</span>
+                <div title="Grace period where streaks won't reset even if days are missed."><div class="pf-stat__label">Grace period</div><div class="pf-stat__value">{% if user_data["streak_grace_active"] %}active until {{ user_data["streak_grace_end"] }}{% else %}ended on {{ user_data["streak_grace_end"] }}{% endif %}</div></div>
+            </div>
+        </div>
     </div>
     {% if organizations %}
-        <br>
-        <b>Organizations: </b>
-        {% for org in organizations %}
-            <a href="/organization/{{ org["id"] }}" class="badge bg-primary rounded-pill growable" style="cursor: pointer; padding: 6px; margin-left: 5px;">{{ org["name"] }}</a>
-        {% endfor %}
-    {% endif %}
-    <br><br>
-
-    <details open>
-        <summary><u><b>Recent Activity</b></u></summary>
-        {% if recent_activity %}
-        <div class="list-group mt-2">
-            {% for act in recent_activity %}
-            <div class="list-group-item d-flex justify-content-between align-items-center">
-                <div>
-                    <span class="text-success me-1">&#10004;</span>
-                    <a class="fw-semibold" href="/problem/{{ act['id'] }}">{{ act["name"] }}</a>
-                    <span class="text-muted small ms-1">{{ act["category"] }}</span>
-                </div>
-                <div class="text-end">
-                    <span class="badge bg-primary rounded-pill">{{ act["point_value"] }} pts</span>
-                    <div class="text-muted small dt">{{ act["solved_at"] }}</div>
-                </div>
-            </div>
+        <div class="pf-orgs">
+            <b>Organizations:</b>
+            {% for org in organizations %}
+                <a href="/organization/{{ org["id"] }}" class="pf-org growable">{{ org["name"] }}</a>
             {% endfor %}
         </div>
-        {% else %}
-        <p class="text-muted mt-2">No solves yet.</p>
-        {% endif %}
-    </details>
-    <br>
+    {% endif %}
+    <hr class="pf-divider">
 
-    <details open>
-        <summary><u><b>Solved by Category</b></u></summary>
-        {% if category_breakdown %}
-        <div class="table-responsive mt-2">
-            <table class="table table-hover align-middle" style="border: 1px solid #dfe2e6;">
-                <thead class="table-dark">
-                    <tr>
-                        <th scope="col" style="width: 34%;">Category</th>
-                        <th scope="col" style="width: 18%;">Solved</th>
-                        <th scope="col" style="width: 18%;">Points</th>
-                        <th scope="col" style="width: 30%;">Share of points</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for row in category_breakdown %}
-                    {% set pct = (row["points"] * 100 / category_points_total) | round(1) if category_points_total else 0 %}
-                    <tr>
-                        <td>
-                            <a href='/problems?category={{ row["category"] }}'>{{ row["category"] }}</a>
-                        </td>
-                        <td>{{ row["solved"] }}</td>
-                        <td><b>{{ row["points"] }}</b></td>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="progress flex-grow-1" style="height: 14px; min-width: 80px;">
-                                    <div class="progress-bar" role="progressbar" style="width: {{ pct }}%;"
-                                         aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+    <details class="pf-feat" open>
+        <summary>
+            <span class="pf-feat__title">Recent Activity</span>
+            <svg class="pf-feat__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pf-feat__body">
+            {% if recent_activity %}
+            <div class="pf-activity">
+                {% for act in recent_activity %}
+                <div class="pf-activity__item">
+                    <div class="pf-activity__main">
+                        <span class="pf-activity__check" aria-hidden="true">&#10004;</span>
+                        <a class="pf-activity__name" href="/problem/{{ act['id'] }}">{{ act["name"] }}</a>
+                        <span class="pf-activity__cat">{{ act["category"] }}</span>
+                    </div>
+                    <div class="pf-activity__meta">
+                        <span class="pf-points-badge">{{ act["point_value"] }} pts</span>
+                        <span class="pf-activity__date dt">{{ act["solved_at"] }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="pf-feat-empty">
+                <span class="pf-feat-empty__icon" aria-hidden="true">🗒️</span>
+                <strong>No solves yet</strong>
+                <span>Solved problems will show up here.</span>
+            </div>
+            {% endif %}
+        </div>
+    </details>
+
+    <details class="pf-feat" open>
+        <summary>
+            <span class="pf-feat__title">Solved by Category</span>
+            <svg class="pf-feat__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pf-feat__body">
+            {% if category_breakdown %}
+            <div class="pf-table-scroll">
+                <table class="pf-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 34%;">Category</th>
+                            <th scope="col" style="width: 18%;">Solved</th>
+                            <th scope="col" style="width: 18%;">Points</th>
+                            <th scope="col" style="width: 30%;">Share of points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in category_breakdown %}
+                        {% set pct = (row["points"] * 100 / category_points_total) | round(1) if category_points_total else 0 %}
+                        <tr>
+                            <td>
+                                <a href='/problems?category={{ row["category"] }}'>{{ row["category"] }}</a>
+                            </td>
+                            <td>{{ row["solved"] }}</td>
+                            <td><b>{{ row["points"] }}</b></td>
+                            <td>
+                                <div class="pf-share">
+                                    <div class="progress pf-share__track" role="progressbar"
+                                         aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar pf-share__bar" style="width: {{ pct }}%;"></div>
+                                    </div>
+                                    <span class="pf-share__pct">{{ pct }}%</span>
                                 </div>
-                                <span class="text-muted small">{{ pct }}%</span>
-                            </div>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-                <tfoot>
-                    <tr class="fw-bold">
-                        <td>Total</td>
-                        <td>{{ solved_problems | length }}</td>
-                        <td>{{ category_points_total }}</td>
-                        <td></td>
-                    </tr>
-                </tfoot>
-            </table>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Total</td>
+                            <td>{{ solved_problems | length }}</td>
+                            <td>{{ category_points_total }}</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            {% else %}
+            <div class="pf-feat-empty">
+                <span class="pf-feat-empty__icon" aria-hidden="true">📊</span>
+                <strong>No problems solved yet</strong>
+                <span>Your category breakdown will appear once you solve problems.</span>
+            </div>
+            {% endif %}
         </div>
-        {% else %}
-        <p class="text-muted mt-2">No problems solved yet.</p>
-        {% endif %}
     </details>
-    <br>
 
-    <details>
-        <summary><u><b>Solved Problems ({{ solved_problems | length }})</b></u></summary>
-        {% if solved_problems %}
-        <div class="table-responsive mt-2" style="max-height: 480px; overflow-y: auto;">
-            <table class="table table-striped table-hover align-middle">
-                <thead class="table-dark" style="position: sticky; top: 0;">
-                    <tr>
-                        <th scope="col">Problem</th>
-                        <th scope="col">Category</th>
-                        <th scope="col">Points</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for prob in solved_problems %}
-                    <tr>
-                        <td>
-                            <a href="/problem/{{ prob["id"] }}">{{ prob["name"] }}</a>
-                            {% if prob["private"] %}<span class="badge bg-secondary ms-1">Private</span>{% endif %}
-                        </td>
-                        <td>{{ prob["category"] }}</td>
-                        <td>{{ prob["point_value"] }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+    <details class="pf-feat">
+        <summary>
+            <span class="pf-feat__title">Solved Problems <span class="pf-feat__count">{{ solved_problems | length }}</span></span>
+            <svg class="pf-feat__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pf-feat__body">
+            {% if solved_problems %}
+            <div class="pf-table-scroll pf-table-scroll--tall">
+                <table class="pf-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Problem</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for prob in solved_problems %}
+                        <tr>
+                            <td>
+                                <a href="/problem/{{ prob["id"] }}">{{ prob["name"] }}</a>
+                                {% if prob["private"] %}<span class="pf-private-badge">Private</span>{% endif %}
+                            </td>
+                            <td>{{ prob["category"] }}</td>
+                            <td>{{ prob["point_value"] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="pf-feat-empty">
+                <span class="pf-feat-empty__icon" aria-hidden="true">🧩</span>
+                <strong>No problems solved yet</strong>
+                <span>Solve a problem to start building your list.</span>
+            </div>
+            {% endif %}
         </div>
-        {% else %}
-        <p class="text-muted mt-2">No problems solved yet.</p>
-        {% endif %}
     </details>
 
     <hr>
     <div id="user-written"></div>
+    <div id="user-written-empty" class="pf-bio-empty" style="display: none;">
+        <span class="pf-bio-empty__icon" aria-hidden="true">📝</span>
+        <strong>No bio yet</strong>
+        <span>{{ user_data["username"] }} hasn't written a profile description.</span>
+    </div>
 </div>
 {% endblock %}
 {% block script %}
@@ -203,8 +885,14 @@
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
             return;
-        } 
-        const safeHTML = DOMPurify.sanitize(b["data"]["profile_html"]);
+        }
+        const raw = b["data"]["profile_html"];
+        const emptyState = document.getElementById('user-written-empty');
+        if (!raw || raw.trim() === "") {
+            if (emptyState) emptyState.style.display = 'flex';
+            return;
+        }
+        const safeHTML = DOMPurify.sanitize(raw);
 
         const converter = new showdown.Converter();
 

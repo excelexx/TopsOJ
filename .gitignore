@@ -25,9 +25,12 @@ src/metadata
 src/backups
 .vscode
 src/problemdatabase.db
+.claude/
 # Flask-Session server-side session store (runtime artifact)
 /session
+session/
 src/session
+src/session/
 # SQLite WAL sidecar files (created when journal_mode=WAL is enabled)
 src/*.db-wal
 src/*.db-shm

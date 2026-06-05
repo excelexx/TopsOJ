@@ -10,6 +10,39 @@
 {% endif %}
 
 {% block main %}
+<style>
+    .contest-detail-table {
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .06);
+    }
+    .contest-detail-table thead th {
+        font-size: .8125rem;
+        letter-spacing: .03em;
+        text-transform: uppercase;
+    }
+    .contest-detail-table tbody tr {
+        transition: background-color .12s ease;
+    }
+    .contest-detail-table td a {
+        font-weight: 600;
+    }
+    #contest-dropdown .dropdown-toggle {
+        background-color: #741f22;
+        border-color: #741f22;
+        border-radius: 999px;
+        min-height: 44px;
+    }
+    #contest-dropdown .dropdown-toggle:hover,
+    #contest-dropdown .dropdown-toggle:focus-visible {
+        background-color: #5b1b21;
+        border-color: #5b1b21;
+    }
+    .contest-table-wrap {
+        overflow-x: auto;
+        border-radius: 14px;
+    }
+</style>
 {% if ended %}
     <div class="alert alert-info alert-dismissible fade show" role="alert">
         <span>This contest has ended, so solving a question will not contribute to your points or scoreboard.</span>
@@ -97,8 +130,9 @@
     </span>
 </div>
 {% endif %}
-<div style="overflow-x: auto;">
-    <table class="table table-hover table-full-width">
+<div class="contest-table-wrap">
+    <table class="table table-hover table-full-width contest-detail-table">
+
         <thead class="table-dark">
             <tr>
                 <th scope="col" style="width: 10%;">Status</th>

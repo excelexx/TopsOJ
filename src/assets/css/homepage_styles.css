@@ -10737,3 +10737,132 @@ html {
   box-shadow: 0 0 4em #741f22;
   animation: glow 5s ease-in-out infinite;
 }
+
+/* =====================================================================
+   UNIT 7 — Homepage + landing elevation (light-touch)
+   Extends the existing design language. Token scale: 4 8 12 16 20 24
+   32 40 48 64; radius sm8/md12/lg16/pill999; brand #741f22.
+   Used by both the landing page (homepage.html) and the authenticated
+   dashboard (index.html, via the layout preload block).
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .growable,
+  #learnMore {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---- Landing hero: prevent horizontal scroll, tidy spacing ---- */
+.homepage-main {
+  overflow-x: hidden;
+}
+
+.homepage-main .hero-content h1.display-3 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  word-break: break-word;
+}
+
+.homepage-main .hero-content .lead {
+  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+}
+
+/* Hero CTAs: consistent hit area (>=44px) and clear states */
+.homepage-main .hero-cta__btn {
+  min-height: 44px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.homepage-main .hero-cta__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.homepage-main .hero-cta__btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.homepage-main .hero-cta__btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 575.98px) {
+  .homepage-main .hero-cta {
+    width: 100%;
+  }
+  .homepage-main .hero-cta__btn {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+/* ---- Landing feature icons / cards ---- */
+.homepage-main .feature {
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(116, 31, 34, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.homepage-main #features .col:hover .feature {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(116, 31, 34, 0.3);
+}
+
+.homepage-main #features h2 a {
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.homepage-main #features h2 a:hover,
+.homepage-main #features h2 a:focus-visible {
+  color: #741f22 !important;
+}
+
+/* ---- Sponsor / testimonial / contest cards: unified motion + focus ---- */
+.homepage-main .card.shadow-lg,
+.homepage-main .card.shadow {
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.homepage-main .card.shadow-lg:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18) !important;
+}
+
+.homepage-main .homepage-card-link:focus-visible h5 {
+  outline: 2px solid #741f22;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.homepage-main .sponsor-img:focus-visible {
+  outline: 2px solid #741f22;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ---- Landing CTA banner ---- */
+.homepage-main aside.bg-primary #button-newsletter {
+  min-height: 44px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.homepage-main aside.bg-primary #button-newsletter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.homepage-main aside.bg-primary #button-newsletter:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.4);
+}
+
+/* ---- Dark mode parity for landing feature links ---- */
+.dark .homepage-main #features h2 a:hover,
+.dark .homepage-main #features h2 a:focus-visible {
+  color: var(--dark-link, #7bd7ff) !important;
+}

@@ -4,32 +4,68 @@
 {% block active %}Changelog{% endblock %}
 
 {% block main %}
-<h1>TopsOJ Feature Changelog</h1>
-<br>
-
 <style>
+    .changelog-page {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 4px 64px;
+    }
+
+    .changelog-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .8125rem;
+      font-weight: 700;
+      color: #741f22;
+      margin-bottom: 8px;
+    }
+
+    .changelog-page > h1 {
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      margin: 0 0 8px;
+    }
+
+    .changelog-intro {
+      font-size: 1.125rem;
+      color: #5a5a5a;
+      margin: 0 0 32px;
+      max-width: 60ch;
+    }
+
     .changelog-card {
-      background-color: #ffe2e4;
-      margin-bottom: 20px;
-      border-radius: 10px;
+      background-color: #fff;
+      border: 1px solid rgba(116, 31, 34, 0.15);
+      margin-bottom: 24px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .04);
+      transition: box-shadow .2s ease, transform .2s ease;
     }
 
     .changelog-card:hover {
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
     }
 
     .card-header {
       background-color: #741f22!important;
       color: #ffffff;
-      padding: 5px;
-      font-weight: bold;
-      -moz-border-radius: 0px!important;
-      -webkit-border-radius: 10px 10px 0px 0px!important;
-      border-radius: 10px 10px 0px 0px!important; 
+      padding: 14px 24px;
+      font-weight: 700;
+      font-size: 1.125rem;
+      border-radius: 16px 16px 0px 0px!important;
     }
 
     .card-body {
-      padding: 20px;
+      padding: 24px;
+    }
+
+    .card-body > p:first-child {
+      font-size: .875rem;
+      color: #8a8a8a;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
     .version {
@@ -38,25 +74,40 @@
     }
 
     .changes {
-      margin-top: 15px;
+      margin-top: 16px;
     }
 
     .mini-release {
-      background-color: #fff4f5;
-      padding: 12px;
-      border-radius: 10px;
+      background-color: #fff9f7;
+      border: 1px solid rgba(116, 31, 34, 0.1);
+      padding: 16px 18px;
+      border-radius: 12px;
+      line-height: 1.7;
+    }
+
+    .mini-release p {
+      margin-bottom: 6px;
     }
 
     .mini-release:hover {
       transition: 0.3s ease-in-out;
-      transform: scale(1.02);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transform: scale(1.01);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
     }
 
     /* Dark Mode */
 
+    .dark .changelog-eyebrow {
+      color: var(--dark-link);
+    }
+
+    .dark .changelog-intro {
+      color: var(--dark-muted);
+    }
+
     .dark .changelog-card {
-      background-color: #1a1a1a;
+      background-color: var(--dark-surface);
+      border-color: var(--dark-border);
     }
 
     .dark .card-header {
@@ -65,31 +116,42 @@
     }
 
     .dark .card-body {
-      background-color: #1a1a1a;
-      color: #ffffff;
+      background-color: var(--dark-surface);
+      color: var(--dark-text);
+    }
+
+    .dark .card-body > p:first-child {
+      color: var(--dark-muted);
     }
 
     .dark .version {
-      color: #ffffff;
+      color: var(--dark-text);
     }
 
     .dark .mini-release {
-      background-color: #3d3d3d;
+      background-color: var(--dark-surface-2);
+      border-color: var(--dark-border);
     }
 
     .dark .mini-release:hover {
-      box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
     }
 
     h4 {
       color: #7d7d7d;
       font-style: oblique;
+      font-weight: 700;
     }
 
     .dark span {
         color: white!important;
     }
 </style>
+
+<div class="changelog-page">
+<p class="changelog-eyebrow">Release history</p>
+<h1>TopsOJ Feature Changelog</h1>
+<p class="changelog-intro">Every improvement, fix, and feature we've shipped, newest first.</p>
 
 <div class="changelog-card">
   <div class="card-header">
@@ -337,6 +399,7 @@
       <p><span style="color: #741f22!important;">➥</span> Initial private release (first domain)</p>
     </div>
   </div>
+</div>
 </div>
 
 {% endblock %}

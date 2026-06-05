@@ -3,60 +3,232 @@
 {% block title %}{{ course["name"] }}{% endblock %}
 {% block active %}Courses{% endblock %}
 
-{% block main %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
-    <div>
-        <h1 class="mb-1">{{ course["name"] }}</h1>
-        <p class="text-muted">Course ID: {{ course["id"] }}</p>
-    </div>
-    <div class="text-md-end">
-        {% if course["public"] %}
-            <span class="badge bg-success">Public</span>
-        {% else %}
-            <span class="badge bg-secondary">Private</span>
-        {% endif %}
-    </div>
-</div>
+{% block preload %}
+<style>
+    .course-detail {
+        --brand: #741f22;
+        --brand-dark: #5b1b21;
+        --rose: #F2CFD0;
+        --taupe: #DACFBE;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-pill: 999px;
+        --e1: 0 1px 2px rgba(0, 0, 0, .06);
+        --e2: 0 8px 18px rgba(0, 0, 0, .08);
+    }
 
-<div class="card mb-4 shadow-sm">
-    <div class="card-body">
+    .detail-header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 32px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(116, 31, 34, .14);
+    }
+    .detail-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -.02em;
+        margin: 0;
+        color: #1c2230;
+    }
+    .detail-header__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        color: #6b7280;
+        font-size: .875rem;
+    }
+    @media (min-width: 768px) {
+        .detail-header { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+    }
+    .status-badge--public { background: rgba(25, 135, 84, .14); color: #146c43; }
+    .status-badge--private { background: var(--taupe); color: #5a4a32; }
+
+    .detail-card {
+        background: #fff;
+        border: 1px solid #ececf1;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--e1);
+        padding: 28px;
+        margin-bottom: 24px;
+    }
+    .detail-card h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0 0 16px;
+        color: #1c2230;
+    }
+    .detail-card h2 i { color: var(--brand); }
+
+    .course-description { color: #3d4350; line-height: 1.7; }
+    .course-description :last-child { margin-bottom: 0; }
+
+    /* Progress */
+    .progress-wrap { margin-bottom: 20px; }
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 6px;
+    }
+    .progress-label__text { color: #5b6271; font-size: .9375rem; }
+    .progress-label__pct { font-weight: 700; color: var(--brand); font-size: 1.0625rem; }
+    .course-detail .progress {
+        height: 12px;
+        border-radius: var(--radius-pill);
+        background: #ededf2;
+        overflow: hidden;
+    }
+    .course-detail .progress-bar {
+        background: linear-gradient(90deg, var(--brand), var(--brand-dark));
+        border-radius: var(--radius-pill);
+        font-size: 0;
+        transition: width .4s ease;
+    }
+    .course-detail .progress-bar.bg-success {
+        background: linear-gradient(90deg, #19875432, #198754) !important;
+        background-color: #198754 !important;
+    }
+
+    .detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .btn-brand,
+    .btn-brand-outline,
+    .btn-enroll {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: var(--radius-pill);
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: background .15s ease, color .15s ease, transform .12s ease, box-shadow .15s ease;
+        cursor: pointer;
+    }
+    .btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn-brand:hover, .btn-brand:focus { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; box-shadow: 0 4px 12px rgba(116, 31, 34, .28); }
+    .btn-brand-outline { background: #fff; border-color: var(--brand); color: var(--brand); }
+    .btn-brand-outline:hover, .btn-brand-outline:focus { background: rgba(116, 31, 34, .07); color: var(--brand-dark); }
+    .btn-enroll { background: #198754; border-color: #198754; color: #fff; }
+    .btn-enroll:hover, .btn-enroll:focus { background: #146c43; border-color: #146c43; color: #fff; box-shadow: 0 4px 12px rgba(25, 135, 84, .28); }
+    .btn-brand:active, .btn-brand-outline:active, .btn-enroll:active { transform: translateY(1px); }
+
+    .enroll-prompt { color: #5b6271; margin: 0 0 16px; }
+    .completed-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #146c43;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    /* Dark mode */
+    .dark .detail-header { border-bottom-color: var(--dark-border); }
+    .dark .detail-header h1,
+    .dark .detail-card h2 { color: var(--dark-text); }
+    .dark .detail-header__meta { color: var(--dark-muted); }
+    .dark .detail-card { background: var(--dark-surface); border-color: var(--dark-border); }
+    .dark .detail-card h2 i { color: var(--rose); }
+    .dark .course-description { color: var(--dark-text); }
+    .dark .progress-label__text, .dark .enroll-prompt { color: var(--dark-muted); }
+    .dark .progress-label__pct { color: var(--rose); }
+    .dark .course-detail .progress { background: var(--dark-surface-2); }
+    .dark .status-badge--public { background: rgba(43, 184, 162, .18); color: #5fe0cc; }
+    .dark .btn-brand-outline { background: transparent; border-color: var(--rose); color: var(--rose); }
+    .dark .btn-brand-outline:hover, .dark .btn-brand-outline:focus { background: rgba(242, 207, 208, .1); color: var(--rose); }
+    .dark .completed-note { color: #5fe0cc; }
+
+    @media (max-width: 575.98px) {
+        .detail-header h1 { font-size: 1.5rem; }
+        .detail-card { padding: 20px; }
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="course-detail">
+    <div class="detail-header">
+        <div>
+            <h1>{{ course["name"] }}</h1>
+            <div class="detail-header__meta">
+                <span><i class="fa fa-hashtag"></i> Course ID: {{ course["id"] }}</span>
+            </div>
+        </div>
+        <div>
+            {% if course["public"] %}
+                <span class="status-badge status-badge--public"><i class="fa fa-globe"></i> Public</span>
+            {% else %}
+                <span class="status-badge status-badge--private"><i class="fa fa-lock"></i> Private</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card detail-card">
         <div class="course-description">
             {{ description_html | safe }}
         </div>
     </div>
-</div>
 
-<div class="card shadow-sm">
-    <div class="card-body">
-        <h4 class="card-title">Your progress</h4>
+    <div class="card detail-card">
+        <h2><i class="fa fa-line-chart"></i> Your progress</h2>
         {% if session.user_id %}
             {% if enrollment %}
-                <p class="text-muted mb-2">
-                    {% if completed %}
-                        You have completed this course.
-                    {% else %}
-                        Keep going—you're enrolled and can continue where you left off.
-                    {% endif %}
-                </p>
-                <div class="progress mb-3" style="height: 20px;">
-                    <div class="progress-bar{% if completed %} bg-success{% endif %}" role="progressbar"
-                         style="width: {{ progress_percent }}%;" aria-valuenow="{{ progress_percent }}"
-                         aria-valuemin="0" aria-valuemax="100">
-                        {{ progress_percent }}%
+                {% if completed %}
+                <div class="completed-note"><i class="fa fa-check-circle"></i> You have completed this course.</div>
+                {% else %}
+                <p class="enroll-prompt">Keep going—you're enrolled and can continue where you left off.</p>
+                {% endif %}
+                <div class="progress-wrap">
+                    <div class="progress-label">
+                        <span class="progress-label__text">Completion</span>
+                        <span class="progress-label__pct">{{ progress_percent }}%</span>
+                    </div>
+                    <div class="progress" style="height: 12px;">
+                        <div class="progress-bar{% if completed %} bg-success{% endif %}" role="progressbar"
+                             style="width: {{ progress_percent }}%;" aria-valuenow="{{ progress_percent }}"
+                             aria-valuemin="0" aria-valuemax="100">
+                            {{ progress_percent }}%
+                        </div>
                     </div>
                 </div>
-                <form method="post" action="/course/{{ course["id"] }}/continue" class="d-flex flex-wrap gap-2">
-                    <button class="btn btn-primary" type="submit">Continue</button>
-                    <a class="btn btn-outline-secondary" href="/my-courses">View my courses</a>
+                <form method="post" action="/course/{{ course["id"] }}/continue" class="detail-actions">
+                    <button class="btn-brand" type="submit">
+                        {% if completed %}<i class="fa fa-refresh"></i> Review course{% else %}<i class="fa fa-play"></i> Continue{% endif %}
+                    </button>
+                    <a class="btn-brand-outline" href="/my-courses">View my courses</a>
                 </form>
             {% else %}
-                <p class="text-muted">Enroll to start tracking your progress.</p>
+                <p class="enroll-prompt">Enroll to start tracking your progress through this course.</p>
                 <form method="post" action="/course/{{ course["id"] }}/enroll">
-                    <button class="btn btn-success" type="submit">Enroll</button>
+                    <button class="btn-enroll" type="submit"><i class="fa fa-plus-circle"></i> Enroll</button>
                 </form>
             {% endif %}
         {% else %}
-            <p class="text-muted">
+            <p class="enroll-prompt">
                 <a href="/login-required?next=/course/{{ course["id"] }}">Log in</a> to enroll and track your progress.
             </p>
         {% endif %}

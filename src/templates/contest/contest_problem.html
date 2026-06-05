@@ -8,6 +8,73 @@
 {% endblock %}
 
 {% block main %}
+<style>
+    .cproblem-layout {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    .cproblem-main {
+        flex: 3;
+        padding: 4px;
+        word-break: break-word;
+        min-width: 0;
+    }
+    .cproblem-side {
+        flex: 1;
+        padding: 4px;
+        min-width: 260px;
+    }
+    .cproblem-side-panel {
+        border: 1px solid rgba(116, 31, 34, .14);
+        border-radius: 14px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .06);
+        padding: 16px;
+    }
+    .cproblem-side-panel .form-control {
+        border-radius: 10px;
+    }
+    .cproblem-side-panel .form-control:focus {
+        border-color: #741f22;
+        box-shadow: 0 0 0 .2rem rgba(116, 31, 34, .15);
+    }
+    .cproblem-side-panel .problem-submit-button {
+        border-radius: 999px;
+        min-height: 44px;
+        width: 100%;
+        font-weight: 600;
+    }
+    .cproblem-meta {
+        margin-top: 12px;
+        line-height: 1.9;
+    }
+    #togglehint.btn {
+        border-radius: 999px;
+        min-height: 44px;
+        font-weight: 600;
+    }
+    #hint.card {
+        border-radius: 12px;
+        margin-top: 10px;
+        padding: 12px 14px;
+    }
+    .cproblem-nav-btn {
+        border-radius: 999px;
+        min-height: 44px;
+        font-weight: 600;
+    }
+    .dark .cproblem-side-panel {
+        border-color: var(--dark-border);
+        background-color: var(--dark-surface-2);
+    }
+    @media (max-width: 767px) {
+        .cproblem-side {
+            min-width: 0;
+            width: 100%;
+        }
+    }
+</style>
 {% if ended %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     This contest has ended, so solving a question will not contribute to your points or scoreboard.
@@ -77,8 +144,8 @@
         </form>
     </div>
 {% endif %}
-<div class="flex">
-    <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
+<div class="flex cproblem-layout">
+    <div class="cproblem-main">
         <div id="problem-description" class="hidden"></div>
         <hr> <b style="color: red;">Refreshing this page will not resubmit your answer.</b>
         <br> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f">Discord server</a>.</b>
@@ -90,17 +157,18 @@
         </div>
         {% if can_prev %}
             <br>
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem (Shift + Left)</a>
+            <a class="btn btn-outline-primary cproblem-nav-btn" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem (Shift + Left)</a>
         {% endif %}
         {% if can_next %}
             {% if not can_prev %}
                 <br>
             {% endif %}
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem (Shift + Right)</a>
+            <a class="btn btn-outline-primary cproblem-nav-btn" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem (Shift + Right)</a>
         {% endif %}
 
     </div>
-    <div style="flex: 1; padding: 4px;">
+    <div class="cproblem-side">
+      <div class="cproblem-side-panel">
         <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;" enctype="multipart/form-data">
             {% if data['file_submit'] %}
                 <a href="/contest/{{data['contest_id']}}/viewsub/{{data['problem_id']}}">View Your Most Recent Submission</a>
@@ -124,7 +192,7 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
 
-        <div>
+        <div class="cproblem-meta">
             <b>Category:</b> {{ data["category"] }}<br>
             <b>Points:</b> {{ data["point_value"] }}<br>
             <a href="/contest/{{ request.path.split("/")[2] }}"><b style="color: #50c879!important;">Back to contest</b></a>
@@ -155,6 +223,7 @@
                 {% endif %}
             {% endif %}
         </div>
+      </div>
     </div>
 </div>
 {% endblock %}

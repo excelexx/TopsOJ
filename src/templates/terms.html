@@ -2,17 +2,82 @@
 
 {% block title %}Terms of Service{% endblock %}
 {% block main %}
-<h1>Terms of Service</h1>
-<div class="default-info-container">
-    <strong>This document describes the terms you agree to be bound by when you use this website.</strong>
-    <br>
-    <p>
-        These Terms of Service are governed by the laws of Canada, as well as the laws of Ontario, 
-        Canada. The information and events on this website are provided on an as-is basis, and we are
-        not responsible for any damages that may result from. We require you to provide accurate
-        account information when registering. You may not attack the server infrastructure or the
-        website code, except when clearly given permission to by us. We reserve the right to ban your
-        account at any time for abuse, misuse, or any other reason.
-    </p>
+<style>
+    .legal-page {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 40px 4px 64px;
+    }
+
+    .legal-eyebrow {
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        font-size: .8125rem;
+        font-weight: 700;
+        color: #741f22;
+        margin-bottom: 8px;
+    }
+
+    .legal-page h1 {
+        font-weight: 800;
+        font-size: clamp(2rem, 5vw, 2.5rem);
+        margin: 0 0 8px;
+    }
+
+    .legal-lead {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.5;
+        margin: 0 0 24px;
+    }
+
+    .legal-body {
+        background: #fff9f7;
+        border: 1px solid rgba(116, 31, 34, .15);
+        border-radius: 16px;
+        padding: 32px;
+    }
+
+    .legal-body p {
+        font-size: 1.125rem;
+        line-height: 1.75;
+        color: #3d3d3d;
+        margin: 0 0 18px;
+    }
+
+    .legal-body p:last-child {
+        margin-bottom: 0;
+    }
+
+    .legal-body a {
+        color: #741f22;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .dark .legal-eyebrow { color: var(--dark-link); }
+    .dark .legal-body {
+        background: var(--dark-surface);
+        border-color: var(--dark-border);
+    }
+    .dark .legal-body p { color: var(--dark-text); }
+    .dark .legal-body a { color: var(--dark-link); }
+</style>
+
+<div class="legal-page">
+    <p class="legal-eyebrow">Legal</p>
+    <h1>Terms of Service</h1>
+    <p class="legal-lead">This document describes the terms you agree to be bound by when you use this website.</p>
+    <div class="legal-body">
+        <p>
+            These Terms of Service are governed by the laws of Canada, as well as the laws of Ontario,
+            Canada. The information and events on this website are provided on an as-is basis, and we are
+            not responsible for any damages that may result from. We require you to provide accurate
+            account information when registering. You may not attack the server infrastructure or the
+            website code, except when clearly given permission to by us. We reserve the right to ban your
+            account at any time for abuse, misuse, or any other reason.
+        </p>
+    </div>
 </div>
 {% endblock %}
