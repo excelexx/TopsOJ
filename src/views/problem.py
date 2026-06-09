@@ -118,7 +118,7 @@ def problem(problem_id):
 
     data[0]["editorial"] = read_file(f"metadata/problems/{problem_id}/editorial.md")
     data[0]["solved"] = len(
-        db.execute("SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?",
+        db.execute("SELECT 1 FROM problem_solved WHERE user_id=? AND problem_id=? LIMIT 1",
                    session["user_id"], problem_id)) == 1 if session.get("user_id") else False
 
     # Single JOIN instead of one query per tag (was N+1).
