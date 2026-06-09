@@ -5,6 +5,7 @@ import os
 from helpers import *  # noqa
 import quicksort
 from db import *
+from services.search import index_problem_keywords
 
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -12,29 +13,11 @@ api = Blueprint("organization", __name__)
 
 logger = logging.getLogger("TOPSOJ")
 
+
 def add_problem_into_pdatabase(pid):
-    try:
-        with open("metadata/problems/"+pid+"/description.md") as file:
-            content=file.readlines()
-            file.close()
-    except:
-        print("problem markdown file missing:",pid)
-        print("please delete problemdatabase.db, restore the old version of database.db and rerun this program")
-        raise RuntimeError("problem markdown file missing")
-        #continue
-
-    words=[]
-    for j in content:
-        cache=j.split(' ')
-        for k in cache:
-            words.append(k)
-
-    for j in words:
-        try:
-            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
-                                pid=pid,word=j)
-        except:
-            pass
+    """Index a problem's description words for keyword search
+    (see services.search.index_problem_keywords)."""
+    index_problem_keywords(problem_db, pid)
 
 @api.route("/<org_id>")
 def organization(org_id):

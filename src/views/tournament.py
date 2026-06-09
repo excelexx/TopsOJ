@@ -13,6 +13,27 @@ logger = logging.getLogger("TOPSOJ")
 
 TEAM_USERNAME_PREFIX = "[team]-"
 
+# Scoring categories an admin can pin a tournament contest to. NULL/absent
+# means "infer from the contest id" (the historical substring behaviour), kept
+# so existing tournaments configured purely by naming convention still work.
+TOURNAMENT_CATEGORIES = ("indiv", "team", "guts")
+
+
+def ensure_tournament_contest_columns():
+    """Lazily add explicit category/is_bonus columns to tournament_contests.
+
+    These replace the fragile "does the contest id contain 'team'/'bonus'?"
+    inference with an admin-controlled value. Both are nullable with no default
+    so existing rows read back as NULL, which services.tournament treats as
+    "infer from the id" -- preserving current scoreboards until an admin opts in.
+    """
+    columns = {c["name"] for c in
+               db.execute("SELECT name FROM pragma_table_info('tournament_contests')")}
+    if "category" not in columns:
+        db.execute("ALTER TABLE tournament_contests ADD COLUMN category varchar(16)")
+    if "is_bonus" not in columns:
+        db.execute("ALTER TABLE tournament_contests ADD COLUMN is_bonus integer")
+
 def normalize_identifier(value):
     return re.sub(r"\s+", "", value or "").lower()
 
@@ -83,6 +104,7 @@ def tournament(tournament_id):
     if data[0]['status']!=1 and not check_perm(["ADMIN", "SUPERADMIN","CONTENT_MANAGER", "SITE_TESTER"]):
         flash("Tournament has not ended, you do not have permission to view","danger")
         return redirect("/")
+    ensure_tournament_contest_columns()
     linked_contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", tournament_id)
     linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)
     linked_team_ids = {row['team_user_id'] for row in linked_teams}
@@ -280,18 +302,43 @@ def edit_teamusers():
 @api.route("/edit/multipliers", methods=["GET", "POST"])
 @perm_required(["ADMIN","SUPERADMIN","CONTENT_MANAGER"])
 def edit_multipliers():
+    ensure_tournament_contest_columns()
     data = db.execute("SELECT * FROM tournaments WHERE status=2 OR status=0")
     contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
 
     if request.method == "GET":
-        return render_template("/tournament/edit_multipliers.html", data=data[0], contests=contests)
-    
+        return render_template("/tournament/edit_multipliers.html", data=data[0],
+                               contests=contests, categories=TOURNAMENT_CATEGORIES)
+
     for contest in contests:
         new_multiplier = request.form.get(f"multiplier-{contest['contest_id']}")
         if not new_multiplier:
             flash(f"Multiplier for contest {contest['contest_id']} cannot be empty.", "danger")
-            return render_template("/tournament/edit_multipliers.html", data=data[0], contests=contests)
-        db.execute("UPDATE tournament_contests SET score_multiplier=? WHERE contest_id=? AND tournament_id=?", new_multiplier, contest['contest_id'], data[0]['id'])
-    
+            return render_template("/tournament/edit_multipliers.html", data=data[0],
+                                   contests=contests, categories=TOURNAMENT_CATEGORIES)
+        try:
+            float(new_multiplier)
+        except ValueError:
+            flash(f"Multiplier for contest {contest['contest_id']} must be a number.", "danger")
+            return render_template("/tournament/edit_multipliers.html", data=data[0],
+                                   contests=contests, categories=TOURNAMENT_CATEGORIES)
+
+        # "auto" (the default) stores NULL so scoring keeps inferring from the
+        # contest id; an explicit choice pins the category/bonus routing.
+        category = request.form.get(f"category-{contest['contest_id']}")
+        if category not in TOURNAMENT_CATEGORIES:
+            category = None
+        bonus_raw = request.form.get(f"bonus-{contest['contest_id']}")
+        if bonus_raw == "yes":
+            is_bonus = 1
+        elif bonus_raw == "no":
+            is_bonus = 0
+        else:
+            is_bonus = None
+
+        db.execute(("UPDATE tournament_contests SET score_multiplier=?, category=?, "
+                    "is_bonus=? WHERE contest_id=? AND tournament_id=?"),
+                   new_multiplier, category, is_bonus, contest['contest_id'], data[0]['id'])
+
     flash("Multipliers successfully updated!", "success")
     return redirect("/admin/console")

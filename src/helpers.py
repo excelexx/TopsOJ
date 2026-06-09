@@ -874,9 +874,36 @@ def has_org_perms(org_id):
     is_owner=is_owner or ans
     return is_owner or check_perm(["ADMIN", "SUPERADMIN"])
 
+def can_view_private_entity(private, private_org, extra_perms=None):
+    """Whether the current session user may view a private problem/contest.
+
+    Centralises the visibility rule that was copy-pasted ~14 times across the
+    problem and contest views (fetch the user's orgs, then check
+    ``private and private_org not in orgs and not admin``). Public entities are
+    always visible; private ones require membership in the owning org, a
+    site admin/superadmin, or one of ``extra_perms`` if given.
+
+    Returns ``True`` when access is allowed. Uses a single membership lookup
+    instead of fetching every org the user belongs to.
+    """
+    from application import db
+    if not private:
+        return True
+    perms = ["ADMIN", "SUPERADMIN"]
+    if extra_perms:
+        perms = list(dict.fromkeys(perms + list(extra_perms)))
+    if check_perm(perms):
+        return True
+    if not session.get("user_id"):
+        return False
+    return len(db.execute(
+        "SELECT 1 FROM organization_members WHERE user_id=:uid AND org_id=:oid",
+        uid=session["user_id"], oid=private_org)) > 0
+
+
 def has_contest_perms(contest_id) -> bool:
     from application import db
-    
+
     #checks if the user has admin perms in a contest
 
     is_owner = db.execute("SELECT * FROM contest_users WHERE contest_id=? AND user_id=?", contest_id, session['user_id'])

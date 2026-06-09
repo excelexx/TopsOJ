@@ -21,7 +21,7 @@
         <tbody>
             {% for i in range(scoreboard | length) %}
             <tr>
-                <td>{{ i+1 }}</td>
+                <td>{{ scoreboard[i]['rank'] }}</td>
                 <td>{{ scoreboard[i]['team_name'] }}</td>
                 <td>{{ scoreboard[i]['indiv_score'] }}</td>
                 <td>{{ scoreboard[i]['team_score'] }}</td>
