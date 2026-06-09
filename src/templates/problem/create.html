@@ -3,9 +3,13 @@
 {% block title %}Create Problem{% endblock %}
 {% block active %}Practice{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/problems.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Create Problem</h1> <br>
-<form autocomplete="off" method="post" id="create" name="create" enctype="multipart/form-data">
+<h1>Create Problem</h1>
+<form autocomplete="off" method="post" id="create" name="create" class="editor-form" enctype="multipart/form-data">
     <div class="form-floating">
         <input class="form-control mb-3" type="text" id="id" name="id" placeholder="Problem ID" required>
         <label for="id">Problem ID</label>
@@ -17,13 +21,13 @@
     </div>
 
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
-    <div class="row" id="description" style="margin-top: 7px;">
-        <div class="col-sm">
-            <h4><u>Raw Markdown - Description</u></h4>
+    <div class="row md-editor-row" id="description">
+        <div class="col-sm md-pane">
+            <h4 class="md-pane-title">Raw Markdown - Description</h4>
             <div id="description_md_raw"></div>
         </div>
-        <div class="col-sm">
-            <h4><u>Resulting HTML - Description</u></h4>
+        <div class="col-sm md-pane">
+            <h4 class="md-pane-title">Resulting HTML - Description</h4>
             <div id="description_html"></div>
         </div>
     </div> <hr>
@@ -31,20 +35,20 @@
     <input type="hidden" id="html_inp_desc" name="description_html">
 
     <button class="btn btn-secondary fw-bold" id="open_hint" type="button">Open Markdown Editor</button>
-    <div class="row" id="hint" style="margin-top: 7px;">
-        <div class="col-sm">
-            <h4><u>Raw Markdown - Hints</u></h4>
+    <div class="row md-editor-row" id="hint">
+        <div class="col-sm md-pane">
+            <h4 class="md-pane-title">Raw Markdown - Hints</h4>
             <div id="hint_md_raw"></div>
         </div>
-        <div class="col-sm">
-            <h4><u>Resulting HTML - Hints</u></h4>
+        <div class="col-sm md-pane">
+            <h4 class="md-pane-title">Resulting HTML - Hints</h4>
             <div id="hint_html" class="md-preview"></div>
         </div>
     </div> <hr>
     <input type="hidden" id="md_inp_hint" name="hints_md">
     <input type="hidden" id="html_inp_hint" name="hints_html">
 
-    <span>Refer <a href="https://artofproblemsolving.com/wiki/index.php/AoPS_Wiki:Competition_ratings" target="_blank">here</a> for point value scales</span>
+    <span class="editor-help">Refer <a href="https://artofproblemsolving.com/wiki/index.php/AoPS_Wiki:Competition_ratings" target="_blank">here</a> for point value scales</span>
     <div class="form-floating">
         <input class="form-control mb-3"
                type="number"
@@ -61,27 +65,25 @@
     </div>
     <div class="form-floating">
         <input class="form-control mb-3" type="text" name="answer" id="answer" placeholder="Answer" required>
-        <label for="category">Answer</label>
+        <label for="answer">Answer</label>
     </div>
     <input class="form-control mb-3" type="file" name="file" accept=".zip">
 
-    <h3>Problem Tags</h3>
+    <h3 class="editor-section-title">Problem Tags</h3>
     <div class="form-floating" id="tag-form">
         <div class="input-group mb-3">
-            <input id="userinput" type="text" class="form-control" placeholder="Add a tag..." aria-label="Add a tag" aria-describedby="basic-addon2">
-            <div class="input-group-append">
-                <button class="btn btn-outline-info" id="enter" type="button">Add</button>
-            </div>
+            <input id="userinput" type="text" class="form-control" placeholder="Add a tag..." aria-label="Add a tag">
+            <button class="btn btn-outline-secondary" id="enter" type="button">Add</button>
         </div>
         <ul id="taglist" class="list-group"></ul> <br>
     </div>
 
-    <div class="form-control mb-3 border-0">
-        <input type="checkbox" id="draft" name="draft">
-        <label for="draft">Draft?</label>
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="draft" name="draft">
+        <label class="form-check-label" for="draft">Draft?</label>
     </div>
 
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
+    <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

@@ -5,62 +5,10 @@
 
 {% block preload %}
 <link rel="preload" href="/api/problem?id={{ request.path.split('/')[2] }}" as="fetch" crossorigin="anonymous">
+<link href="/assets/css/pages/problems.css" rel="stylesheet">
 {% endblock %}
 
 {% block main %}
-<style>
-    .editorial-head {
-        margin-bottom: 0.5rem;
-    }
-
-    .editorial-head a {
-        text-decoration: none;
-    }
-
-    .editorial-head a:hover {
-        text-decoration: underline;
-    }
-
-    .editorial-surface {
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 16px;
-        background: #fff;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
-        padding: 1.5rem 1.75rem;
-        font-size: 1.0625rem;
-        line-height: 1.7;
-        color: #1f2a37;
-    }
-
-    .editorial-surface p {
-        margin-bottom: 1rem;
-    }
-
-    .editorial-surface img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    .editorial-surface pre,
-    .editorial-surface code {
-        border-radius: 8px;
-    }
-
-    .editorial-surface a {
-        color: #741f22;
-    }
-
-    .dark .editorial-surface {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-        color: var(--dark-text);
-    }
-
-    .dark .editorial-surface a {
-        color: var(--dark-link);
-    }
-</style>
 <h1 class="editorial-head"><a href="{{ request.path[:-10] }}">{{ data["name"] }}</a> Editorial</h1>
 <div id="editorial" class="editorial-surface"></div>
 {% endblock %}

@@ -3,93 +3,11 @@
 {% block title %}POTD Rankings{% endblock %}
 {% block active %}Math Gym{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/problems.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<style>
-    .rankings-back {
-        text-decoration: none;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .rankings-back:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
-    }
-
-    .rankings-back:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.35);
-    }
-
-    .rankings-table tbody td {
-        vertical-align: middle;
-    }
-
-    .rank-pill {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 2rem;
-        height: 2rem;
-        padding: 0 0.5rem;
-        border-radius: 999px;
-        font-weight: 700;
-        background: rgba(116, 31, 34, 0.08);
-        color: #741f22;
-    }
-
-    .rank-pill--1 {
-        background: #f6d976;
-        color: #6b4e07;
-    }
-
-    .rank-pill--2 {
-        background: #d8dde3;
-        color: #3a4149;
-    }
-
-    .rank-pill--3 {
-        background: #e3b07e;
-        color: #5a3411;
-    }
-
-    .rankings-empty-state {
-        border-radius: 20px;
-        border: 1px solid rgba(116, 31, 34, 0.18);
-        background: linear-gradient(180deg, #fffaf8 0%, #f7ece9 100%);
-        box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
-        padding: 2.5rem 1.5rem;
-        text-align: center;
-    }
-
-    .rankings-empty-state__icon {
-        width: 64px;
-        height: 64px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 999px;
-        background: rgba(116, 31, 34, 0.1);
-        color: #741f22;
-        font-size: 1.75rem;
-        margin-bottom: 0.75rem;
-    }
-
-    .dark .rank-pill {
-        background: rgba(242, 207, 208, 0.14);
-        color: #f0c6c8;
-    }
-
-    .dark .rankings-empty-state {
-        background: linear-gradient(180deg, var(--dark-surface) 0%, var(--dark-surface-2) 100%);
-        border-color: var(--dark-border);
-        box-shadow: 0 18px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .dark .rankings-empty-state__icon {
-        background: rgba(242, 207, 208, 0.14);
-        color: #f0c6c8;
-    }
-</style>
 <h1>{{problem_name}} Rankings</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
@@ -101,15 +19,15 @@
                 aria-label="Close"></button>
 </div>
 {% endif %}
-<a href="/problem/{{problem_id}}" class="badge bg-info rounded-pill growable rankings-back" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Go back to problem</a>
+<a href="/problem/{{problem_id}}" class="badge tag-pill tag-pill--action growable rankings-back">Go back to problem</a>
 {% if rank_data and rank_data | length > 0 %}
-<div style="overflow-x: auto; margin-top: 15px;">
+<div class="table-scroll">
     <table class="table table-hover table-full-width rankings-table">
         <thead class="table-dark">
             <tr>
-                <th scope="col" style="width: 10%;">Rank</th>
-                <th scope="col" style="width: 35%;">Username</th>
-                <th scope="col" style="width: 25%;">Time taken to do this question (sec)</th>
+                <th scope="col" class="col-rank">Rank</th>
+                <th scope="col" class="col-user">Username</th>
+                <th scope="col" class="col-time cell-num">Time taken to do this question (sec)</th>
             </tr>
         </thead>
         <tbody>
@@ -117,14 +35,14 @@
             <tr>
                 <td><span class="rank-pill{% if i < 3 %} rank-pill--{{ i + 1 }}{% endif %}">{{ i + 1 }}</span></td>
                 <td class="username"><a href="/users/{{ rank_data[i]["username"] }}/profile">{{ rank_data[i]["username"] }}</a></td>
-                <td>{{ rank_data[i]["potd_points"] }}</td>
+                <td class="cell-num">{{ rank_data[i]["potd_points"] }}</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
 {% else %}
-<div class="rankings-empty-state" style="margin-top: 15px;">
+<div class="rankings-empty-state">
     <span class="rankings-empty-state__icon" aria-hidden="true"><i class="fa fa-trophy"></i></span>
     <h3 class="mb-2">No rankings yet</h3>
     <p class="text-muted mb-0">Be the first to solve this problem and claim the top spot.</p>

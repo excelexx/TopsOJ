@@ -5,6 +5,7 @@
 
 {% block preload %}
 <link rel="preload" href="/api/problem?id={{ request.path.split('/')[2] }}" as="fetch" crossorigin="anonymous">
+<link href="/assets/css/pages/problems.css" rel="stylesheet">
 {% endblock %}
 
 {% block main %}
@@ -14,14 +15,14 @@
     <input type="hidden" id="html_inp" name="editorial_html">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
-<div class="button-box col-lg-12" style="margin-top: 15px;">
+<div class="button-box col-lg-12 editor-actions">
     <button class="btn btn-secondary fw-bold" id="open">Open Markdown Editor</button>
-    <input type="submit" class="btn btn-primary fw-bold" id="submit" style="margin-left: 5px; font-weight: bold;" form="editorialForm" value="Submit"/>
+    <input type="submit" class="btn btn-brand fw-bold" id="submit" form="editorialForm" value="Submit"/>
 </div>
-<h4 style="margin-top: 15px;"><u>Raw Markdown Content</u></h4>
-<pre><code id="rawMD"></code></pre>
-<h4 style="margin-top: 15px;"><u>Resulting HTML</u></h4>
-<div id="resultHTML"></div>
+<h4 class="md-pane-title editor-subhead">Raw Markdown Content</h4>
+<pre class="editorial-md-preview"><code id="rawMD"></code></pre>
+<h4 class="md-pane-title editor-subhead">Resulting HTML</h4>
+<div id="resultHTML" class="editorial-html-preview"></div>
 {% endblock %}
 
 {% block script %}
