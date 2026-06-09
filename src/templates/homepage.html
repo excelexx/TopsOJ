@@ -12,7 +12,6 @@
         <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
         <link href="/assets/css/style.css" rel="stylesheet">
         <link href="assets/css/homepage_styles.css" rel="stylesheet" />
-        <link href="assets/css/bubbles.css" rel="stylesheet" />
         <link href="assets/css/roboto.css" rel="stylesheet">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,42 +107,24 @@
                 </div>
             </div>
         </nav>
+        <div class="con-stripe" aria-hidden="true"></div>
         <main class="flex-shrink-0 homepage-main">
             <!-- Hero -->
-            <header class="hero-header">
-                <div class="hero-header__base" aria-hidden="true"></div>
-                <div class="gradient-bg" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <filter id="goo">
-                                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-                                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
-                                    result="goo" />
-                                <feBlend in="SourceGraphic" in2="goo" />
-                            </filter>
-                        </defs>
-                    </svg>
-                    <div class="gradients-container">
-                        <div class="g1"></div>
-                        <div class="g2"></div>
-                        <div class="g3"></div>
-                        <div class="g4"></div>
-                        <div class="g5"></div>
-                        <div class="interactive"></div>
-                    </div>
-                </div>
+            <header class="hero-header con-diagonal-b">
+                <div class="hero-header__accent" aria-hidden="true"></div>
                 <div class="container position-relative">
                     <div class="row gx-5 align-items-center justify-content-center">
                         <div class="col-lg-8 col-xl-7 col-xxl-6">
                             <div class="hero-content text-center text-xl-start">
-                                <h1 class="hero-title">TopsOJ</h1>
+                                <span class="con-eyebrow hero-eyebrow">Online Math Judge</span>
+                                <h1 class="hero-title display-heading">TopsOJ</h1>
                                 <p class="hero-lead">Welcome to <b>TopsOJ</b> - a robust, lightweight, and powerful online math solving platform with thousands of problems for anyone who is interested. Track your progress and rise the ranks! We are an <b>official registered Not-for-Profit Organization</b>.</p>
 
                                 <p class="hero-typing"><span id="ojIs">TopsOJ is a </span><span id="typingText"></span><span id="flashCursor" aria-hidden="true">|</span></p>
 
                                 <div class="hero-cta">
                                     <a class="btn btn-lg hero-cta__btn hero-cta__btn--solid" href="/register">Register</a>
-                                    <a class="btn btn-lg btn-outline-light hero-cta__btn" href="/login">Log In</a>
+                                    <a class="btn btn-lg hero-cta__btn hero-cta__btn--outline" href="/login">Log In</a>
                                     <a id="learnMore" class="hero-more" href="#features">
                                         <span>Learn More</span>
                                         <img src="assets/images/down.svg" class="hero-more__icon" alt=""/>
@@ -161,6 +142,7 @@
                 <div class="container px-4 px-lg-5">
                     <div class="row gx-5">
                         <div class="col-lg-4 mb-5 mb-lg-0">
+                            <span class="con-eyebrow">Why TopsOJ</span>
                             <h2 class="features-heading">The Modern Way to Practice Math.</h2>
                         </div>
                         <div class="col-lg-8">
@@ -206,7 +188,8 @@
             <section class="home-section home-section--divided">
                 <div class="container px-4 px-lg-5">
                     <div class="section-head">
-                        <h2 class="section-title">Our Sponsors / Partners</h2>
+                        <span class="con-eyebrow">Backed By</span>
+                        <h2 class="section-title display-heading">Our Sponsors / Partners</h2>
                         <p class="section-sub">We are deeply grateful for their invaluable support and collaboration.</p>
                     </div>
 
@@ -246,7 +229,8 @@
             <section class="home-section home-section--divided">
                 <div class="container px-4 px-lg-5">
                     <div class="section-head">
-                        <h2 class="section-title">Testimonials</h2>
+                        <span class="con-eyebrow">Word On The Street</span>
+                        <h2 class="section-title display-heading">Testimonials</h2>
                         <p class="section-sub">Our reputation speaks for itself.</p>
                     </div>
                     <div class="row gx-5 justify-content-center">
@@ -308,53 +292,54 @@
             <section class="home-section">
                 <div class="container px-4 px-lg-5">
                     <div class="section-head">
-                        <h2 class="section-title">Latest Contests</h2>
+                        <span class="con-eyebrow">Compete</span>
+                        <h2 class="section-title display-heading">Latest Contests</h2>
                         <p class="section-sub">Join our exciting global contests and win amazing prizes!</p>
                     </div>
                     <div class="row gx-5">
                         <div class="col-lg-4 mb-5">
-                            <div class="card h-100 contest-card">
+                            <div class="card h-100 contest-card con-card con-card--interactive">
                                 <img class="card-img-top" src="assets/images/defaultcontest.png" alt="" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary rounded-pill mb-2">Mock Contest</div>
+                                    <div class="badge contest-badge mb-2">Mock Contest</div>
                                     <a class="text-decoration-none homepage-card-link stretched-link" href="https://topsoj.com/contests"><h5 class="card-title mb-3">2025 Mock Euclid</h5></a>
                                     <p class="card-text mb-0">A GRADED mock full solution contest to help students prepare for the CEMC Euclid Contest.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-center">
-                                        <img class="rounded-circle me-3" src="assets/images/favicon.png" alt="" width="40" height="40" />
+                                        <img class="contest-avatar me-3" src="assets/images/favicon.png" alt="" width="40" height="40" />
                                         <div class="small contest-dates">March 21, 2025<br>To April 1, 2025</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 mb-5">
-                            <div class="card h-100 contest-card">
+                            <div class="card h-100 contest-card con-card con-card--interactive">
                                 <img class="card-img-top" src="assets/images/defaultcontest.png" alt="" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary rounded-pill mb-2">Prize Contest</div>
+                                    <div class="badge contest-badge mb-2">Prize Contest</div>
                                     <a class="text-decoration-none homepage-card-link stretched-link" href="https://topsoj.com/contest/marchbreak2024"><h5 class="card-title mb-3">Holiday Contest</h5></a>
                                     <p class="card-text mb-0">A live team christmas-themed contest with huge prizes!</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-center">
-                                        <img class="rounded-circle me-3" src="assets/images/favicon.png" alt="" width="40" height="40" />
+                                        <img class="contest-avatar me-3" src="assets/images/favicon.png" alt="" width="40" height="40" />
                                         <div class="small contest-dates">January 4, 2025</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 mb-5">
-                            <div class="card h-100 contest-card">
+                            <div class="card h-100 contest-card con-card con-card--interactive">
                                 <img class="card-img-top" src="assets/images/defaultcontest.png" alt="" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary rounded-pill mb-2">Mock Contest</div>
+                                    <div class="badge contest-badge mb-2">Mock Contest</div>
                                     <a class="text-decoration-none homepage-card-link stretched-link" href="https://topsoj.com/contest/canadamath2"><h5 class="card-title mb-3">2024 Mock AMC 10/12</h5></a>
                                     <p class="card-text mb-0">A mock AMC 10/12 to help students prepare for the MAA AMC contests.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-center">
-                                        <img class="rounded-circle me-3" src="assets/images/favicon.png" alt="" width="40" height="40" />
+                                        <img class="contest-avatar me-3" src="assets/images/favicon.png" alt="" width="40" height="40" />
                                         <div class="small contest-dates">January 30, 2024<br>To February 05, 2024</div>
                                     </div>
                                 </div>
@@ -362,10 +347,11 @@
                         </div>
                     </div>
                     <!-- Call to action-->
-                    <aside class="home-cta">
+                    <aside class="home-cta con-band">
                         <div class="d-flex align-items-center justify-content-between flex-column flex-xl-row text-center text-xl-start">
                             <div class="mb-4 mb-xl-0">
-                                <div class="home-cta__title">The new way to grind math, delivered to you.</div>
+                                <span class="con-eyebrow home-cta__eyebrow">Get Started</span>
+                                <div class="home-cta__title display-heading">The new way to grind math, delivered to you.</div>
                                 <div class="home-cta__sub">Sign up and create a FREE account!</div>
                             </div>
                             <div class="ms-xl-4 home-cta__action">
@@ -428,7 +414,6 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/showdown/dist/showdown.min.js"></script>
         <script src="assets/js/homepage_scripts.js"></script>
-        <script src="assets/js/bubbles.js"></script>
         <script>
             $(function () {
                 $('[data-toggle="tooltip"]').tooltip()

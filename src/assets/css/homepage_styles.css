@@ -33,7 +33,11 @@ body {
 }
 
 .home-section--divided {
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--border-heavy) solid var(--structure);
+}
+
+.dark .homepage-main .home-section--divided {
+    border-bottom-color: var(--structure);
 }
 
 /* style.css forces 4rem!important on #features; keep it on the shared scale */
@@ -58,12 +62,23 @@ body {
     text-align: center;
 }
 
+/* The eyebrow sits centered above the title inside .section-head. */
+.section-head .con-eyebrow {
+    margin-bottom: var(--sp-3);
+}
+
+/* .display-heading (style.css) supplies the 900-weight uppercase display
+   face; keep the brand color and dial the size down from the hero scale. */
 .section-title {
     color: var(--brand);
-    font-size: var(--fs-200);
-    font-weight: 800;
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    line-height: 1;
     letter-spacing: -0.01em;
-    margin-bottom: var(--sp-2);
+    margin-bottom: var(--sp-3);
+}
+
+.dark .homepage-main .section-title {
+    color: var(--rose);
 }
 
 .section-sub {
@@ -103,16 +118,49 @@ body {
 }
 
 /* ---------------------------------------------------------------------
-   4. Hero
-   The dark maroon canvas and animated background come from style.css and
-   bubbles.css; here we flatten the old glass card into plain typography.
+   4. Hero — Constructivist flat maroon color block
+   The animated "goo" blob background was removed (bubbles.css/js are now
+   empty): Constructivism favors a flat solid field. The hero is a deliberate
+   maroon block with a single static geometric accent (a large off-canvas
+   circle outline) and a diagonal bottom edge (.con-diagonal-b) biting into
+   the features section below.
    --------------------------------------------------------------------- */
 .homepage-main .hero-header {
-    padding: var(--sp-16) 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--brand);
+    /* .con-diagonal-b clips the bottom edge; no border-bottom (it would be
+       clipped away). The diagonal cut is the structural bottom treatment. */
+    padding: var(--sp-16) 0 calc(var(--sp-16) + 48px);
 }
 
-.homepage-main .hero-header .gradient-bg {
-    opacity: 0.3; /* keep the blob background a quiet texture, not a feature */
+.dark .homepage-main .hero-header {
+    background: var(--brand-darker);
+}
+
+/* Single static geometric move: a large off-canvas ink circle outline,
+   the lone non-flat element in the field. No animation, no blur. */
+.hero-header__accent {
+    position: absolute;
+    top: 50%;
+    right: -14vw;
+    width: 46vw;
+    height: 46vw;
+    max-width: 620px;
+    max-height: 620px;
+    transform: translateY(-50%);
+    border: var(--border-bold) solid rgba(244, 241, 234, 0.18);
+    border-radius: 50%; /* deliberate counterpoint geometry, not a card */
+    pointer-events: none;
+}
+
+@media (max-width: 991.98px) {
+    .hero-header__accent {
+        top: auto;
+        bottom: -24vw;
+        right: -28vw;
+        transform: none;
+    }
 }
 
 .homepage-main .hero-content,
@@ -125,12 +173,21 @@ body {
     padding: var(--sp-8) 0;
 }
 
+.hero-eyebrow,
+.dark .homepage-main .hero-eyebrow {
+    color: var(--rose);
+    margin-bottom: var(--sp-4);
+}
+
+.hero-eyebrow::before {
+    background: var(--taupe);
+}
+
 .hero-title {
-    color: #fff;
-    font-size: clamp(2.75rem, 7vw, 4rem);
-    font-weight: 800;
-    letter-spacing: -0.015em;
-    line-height: 1.05;
+    color: #f4f1ea;
+    font-size: var(--fs-400);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
     margin-bottom: var(--sp-4);
 }
 
@@ -199,43 +256,61 @@ body {
     55%, 100% { opacity: 0; }
 }
 
-/* Hero call-to-action row (overrides style.css's oversized clamp sizing) */
+/* Hero call-to-action row — square buttons with ink edge + hard cream
+   shadow that the button presses into on hover. */
 .homepage-main .hero-cta {
-    gap: var(--sp-3);
+    gap: var(--sp-4);
     margin-top: var(--sp-8);
+    flex-wrap: wrap;
 }
 
 .homepage-main .hero-cta__btn {
     font-size: var(--fs-100);
-    font-weight: 600;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     min-width: 0;
     min-height: 44px;
-    padding: 0.65rem 1.5rem;
-    border-radius: var(--radius-sm);
+    padding: 0.65rem 1.75rem;
+    border-radius: 0;
     gap: var(--sp-2);
-    transition: background-color 0.18s ease, border-color 0.18s ease,
-                color 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.16s ease, box-shadow 0.16s ease,
+                background-color 0.16s ease, color 0.16s ease;
 }
 
 .hero-cta__btn--solid {
-    background-color: #fff;
-    border: 1px solid #fff;
+    background-color: #f4f1ea;
+    border: var(--border-thick) solid var(--structure);
     color: var(--brand-darker);
+    box-shadow: 5px 5px 0 var(--structure);
 }
 
 .hero-cta__btn--solid:hover,
 .hero-cta__btn--solid:focus {
     background-color: var(--rose);
-    border-color: var(--rose);
     color: var(--brand-darker);
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--structure);
 }
 
-.hero-cta__btn--solid:focus-visible {
-    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.4);
+.hero-cta__btn--outline {
+    background-color: transparent;
+    border: var(--border-thick) solid #f4f1ea;
+    color: #f4f1ea;
+    box-shadow: 5px 5px 0 rgba(244, 241, 234, 0.35);
 }
 
-.homepage-main .hero-cta__btn.btn-outline-light {
-    border-width: 1px;
+.hero-cta__btn--outline:hover,
+.hero-cta__btn--outline:focus {
+    background-color: #f4f1ea;
+    color: var(--brand-darker);
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 rgba(244, 241, 234, 0.35);
+}
+
+.homepage-main .hero-cta__btn:focus-visible {
+    outline: 3px solid var(--rose);
+    outline-offset: 3px;
 }
 
 /* "Learn More" link with down arrow */
@@ -257,9 +332,9 @@ body {
 }
 
 .hero-more:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.7);
+    outline: 2px solid var(--rose);
     outline-offset: 2px;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
 }
 
 .hero-more__icon {
@@ -281,23 +356,28 @@ body {
    --------------------------------------------------------------------- */
 .features-heading {
     color: var(--brand);
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
-    font-weight: 800;
+    font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+    line-height: 1.05;
     letter-spacing: -0.01em;
-    line-height: 1.2;
-    margin: 0;
+    margin: var(--sp-3) 0 0;
 }
 
+.dark .homepage-main .features-heading {
+    color: var(--rose);
+}
+
+/* Square ink-edged icon block with a hard maroon shadow. */
 .feature {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
+    width: 56px;
+    height: 56px;
     background-color: var(--brand);
     color: #fff;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
     margin-bottom: var(--sp-4);
 }
 
@@ -340,50 +420,60 @@ body {
    --------------------------------------------------------------------- */
 .homepage-main .homepage-highlight {
     background-color: var(--brand-dark);
-    border-top: 1px solid rgba(0, 0, 0, 0.15);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    border-top: var(--border-bold) solid var(--structure);
+    border-bottom: var(--border-bold) solid var(--structure);
     margin: 0;
     padding: var(--sp-10) 0;
 }
 
 .homepage-highlight__img {
     width: min(220px, 55%);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e2);
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
 }
 
 .dark .homepage-main .homepage-highlight {
     background-color: #2a1217;
-    border-color: var(--dark-border);
+    border-color: var(--structure);
 }
 
 /* ---------------------------------------------------------------------
    7. Cards (sponsors / testimonials / contests)
-   Quiet borders and the shared elevation scale instead of heavy shadows.
-   style.css paints .card with !important backgrounds, hence the matching
-   !important here and in the dark variants below.
+   Flat, square, thick ink border + hard offset shadow. No rounded corners,
+   no soft elevation. style.css paints .card with !important backgrounds,
+   hence the matching !important here and in the dark variants below.
    --------------------------------------------------------------------- */
 .homepage-main .sponsor-card,
 .homepage-main .testimonial-card,
 .homepage-main .contest-card {
     background-color: var(--surface) !important;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
     padding: 0;
+}
+
+/* Testimonials get a bold maroon leading edge as their one accent. */
+.homepage-main .testimonial-card {
+    border-left: var(--border-bold) solid var(--brand);
 }
 
 .dark .homepage-main .sponsor-card,
 .dark .homepage-main .testimonial-card,
 .dark .homepage-main .contest-card {
     background-color: var(--dark-surface) !important;
-    border-color: var(--dark-border);
+    border-color: var(--structure);
+}
+
+.dark .homepage-main .testimonial-card {
+    border-left-color: var(--brand);
 }
 
 /* Sponsors */
 .sponsor-img {
     display: inline-block;
-    border-radius: var(--radius-md);
+    border-radius: 0;
     transition: transform 0.2s ease;
 }
 
@@ -392,7 +482,7 @@ body {
 }
 
 .sponsor-img:focus-visible {
-    outline: 2px solid var(--brand);
+    outline: 3px solid var(--brand);
     outline-offset: 4px;
 }
 
@@ -403,7 +493,7 @@ body {
 .sponsor-logo {
     max-height: 140px;
     width: auto;
-    border-radius: var(--radius-md);
+    border-radius: 0;
     margin-bottom: var(--sp-4);
 }
 
@@ -461,24 +551,37 @@ body {
     color: var(--dark-muted) !important;
 }
 
-/* Latest contests */
+/* Latest contests — the con-card / con-card--interactive utilities from
+   style.css supply the thick ink border, hard shadow, and hover lift. */
 .homepage-main .contest-card {
-    overflow: hidden; /* clip card-img-top to the rounded corners */
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden; /* clip card-img-top to the square edges */
 }
 
-.homepage-main .contest-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-e2);
+/* The contest image meets the ink frame with its own dividing rule. */
+.contest-card .card-img-top {
+    border-bottom: var(--border-thick) solid var(--structure);
 }
 
 .contest-card .card-title {
-    font-weight: 700;
+    font-weight: 800;
 }
 
-.contest-card .badge {
+/* Square solid maroon block badge (replaces the rounded-pill badge). */
+.contest-card .contest-badge {
+    background-color: var(--brand);
+    color: #f4f1ea;
+    border-radius: 0;
     font-size: var(--fs-75);
-    padding: 0.35em 0.9em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.4em 0.85em;
+}
+
+/* Square ink-edged avatar (replaces rounded-circle). */
+.contest-avatar {
+    border: var(--border-thin) solid var(--structure);
+    border-radius: 0;
 }
 
 .contest-dates {
@@ -488,9 +591,9 @@ body {
 }
 
 .homepage-card-link:focus-visible h5 {
-    outline: 2px solid var(--brand);
+    outline: 3px solid var(--brand);
     outline-offset: 2px;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
 }
 
 .dark .homepage-card-link:focus-visible h5 {
@@ -498,64 +601,80 @@ body {
 }
 
 /* ---------------------------------------------------------------------
-   8. Sign-up call to action
+   8. Sign-up call to action — a solid maroon .con-band color block.
+   .con-band (style.css) supplies the maroon field, cream text, and ink
+   top/bottom rules; here we add inner padding and the square CTA button.
    --------------------------------------------------------------------- */
-.home-cta {
-    background-color: var(--brand);
-    border-radius: var(--radius-lg);
-    padding: var(--sp-8);
-    margin-top: var(--sp-6);
+.home-cta.con-band {
+    margin-top: var(--sp-10);
+    padding-left: var(--sp-8);
+    padding-right: var(--sp-8);
+    border-radius: 0;
 }
 
 @media (max-width: 575.98px) {
-    .home-cta {
-        padding: var(--sp-6);
+    .home-cta.con-band {
+        padding-left: var(--sp-5);
+        padding-right: var(--sp-5);
     }
 }
 
+.home-cta__eyebrow,
+.dark .homepage-main .home-cta__eyebrow {
+    color: var(--rose);
+    margin-bottom: var(--sp-3);
+}
+
+.home-cta__eyebrow::before {
+    background: var(--taupe);
+}
+
 .home-cta__title {
-    color: #fff;
-    font-size: var(--fs-150);
-    font-weight: 700;
+    color: #f4f1ea;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.05;
+    max-width: 22ch;
 }
 
 .home-cta__sub {
-    color: rgba(255, 255, 255, 0.8);
-    margin-top: var(--sp-1);
+    color: rgba(244, 241, 234, 0.85);
+    margin-top: var(--sp-2);
 }
 
+/* Square cream button with a hard ink shadow it presses into on hover. */
 .home-cta__btn {
-    background-color: #fff;
-    border: 1px solid #fff;
+    background-color: #f4f1ea;
+    border: var(--border-thick) solid var(--structure);
     color: var(--brand-darker);
-    font-weight: 600;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     font-size: var(--fs-100);
     min-height: 44px;
-    padding: 0.65rem 1.5rem;
-    border-radius: var(--radius-sm);
-    transition: background-color 0.18s ease, border-color 0.18s ease,
-                color 0.18s ease, box-shadow 0.18s ease;
+    padding: 0.65rem 1.75rem;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 var(--structure);
+    transition: transform 0.16s ease, box-shadow 0.16s ease,
+                background-color 0.16s ease, color 0.16s ease;
 }
 
 .home-cta__btn:hover,
 .home-cta__btn:focus {
     background-color: var(--rose);
-    border-color: var(--rose);
     color: var(--brand-darker);
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--structure);
 }
 
 .home-cta__btn:focus-visible {
-    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.4);
+    outline: 3px solid var(--rose);
+    outline-offset: 3px;
 }
 
 .home-cta__note {
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(244, 241, 234, 0.78);
     font-size: var(--fs-875);
     margin-top: var(--sp-2);
-}
-
-.dark .homepage-main .home-cta {
-    border: 1px solid var(--dark-border);
 }
 
 /* ---------------------------------------------------------------------
@@ -585,7 +704,7 @@ body {
     width: 40px;
     height: 40px;
     color: rgba(255, 255, 255, 0.8);
-    border-radius: var(--radius-sm);
+    border-radius: 0;
     text-decoration: none;
     transition: color 0.15s ease, background-color 0.15s ease;
 }
@@ -627,7 +746,8 @@ body {
     .sponsor-img,
     .hero-more__icon,
     .homepage-main .contest-card,
-    .homepage-main .hero-cta__btn {
+    .homepage-main .hero-cta__btn,
+    .home-cta__btn {
         transition: none !important;
     }
 
@@ -635,8 +755,13 @@ body {
         animation: none !important;
     }
 
+    /* Keep the hard shadows but drop the translate "press" on hover. */
     .sponsor-img:hover,
-    .homepage-main .contest-card:hover {
+    .homepage-main .contest-card:hover,
+    .homepage-main .hero-cta__btn:hover,
+    .homepage-main .hero-cta__btn:focus,
+    .home-cta__btn:hover,
+    .home-cta__btn:focus {
         transform: none;
     }
 }
