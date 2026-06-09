@@ -3,37 +3,43 @@
 {% block title %}Login{% endblock %}
 {% block active %}Log In{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/account.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-{% include "auth/_auth_styles.html" %}
 <div class="auth-wrap">
     <div class="auth-card">
-        <h1 class="text-center">Log In</h1>
+        <h1>Log In</h1>
         <p class="auth-sub">You can still view most of our features without logging in!</p>
         <form method="post">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
             <div class="form-floating">
                 <input autofocus
-                       class="form-control mb-3"
+                       class="form-control"
                        name="username"
                        id="username"
                        placeholder="Username"
+                       autocomplete="username"
                        required>
                 <label for="username">Username</label>
             </div>
             <div class="form-floating">
-                <input class="form-control mb-3"
+                <input class="form-control"
                        name="password"
                        id="password"
                        placeholder="Password"
                        type="password"
+                       autocomplete="current-password"
                        required>
                 <label for="password">Password</label>
             </div>
             <div class="auth-actions">
-                <button class="btn btn-primary btn-block" type="submit" id="log-in-button" style="margin-top: 0px;">Log In</button>
-                <div class="auth-secondary-row">
-                    <a href="/forgotpassword" class="btn btn-secondary white">Forgot Password</a>
-                    <a href="/register" class="btn btn-info white">Register</a>
+                <button class="btn btn-brand auth-submit" type="submit" id="log-in-button">Log In</button>
+                <div class="auth-links">
+                    <a href="/forgotpassword" class="auth-link">Forgot Password</a>
+                    <span class="auth-links__sep" aria-hidden="true">&middot;</span>
+                    <a href="/register" class="auth-link">Register</a>
                 </div>
             </div>
             {% if USE_CAPTCHA %}
@@ -52,26 +58,8 @@
 {% endblock %}
 {% block script %}
 <script>
-        var usernameInput = document.getElementById("username");
-        var passwordInput = document.getElementById("password");
-        var logInButton = document.getElementById("log-in-button");
-
-        // Function to update the button style based on input values
-        function updateButtonStyle() {
-            if (usernameInput.value.trim() !== "" && passwordInput.value.trim() !== "") {
-                logInButton.style.transition = "background-color 0.5s";
-                logInButton.style.backgroundColor = "#741F22";
-            } else {
-                logInButton.style.transition = "background-color 0.5s";
-                logInButton.style.backgroundColor = "";
-            }
-        }
-
-        // Add input event listeners to both fields
-        usernameInput.addEventListener("input", updateButtonStyle);
-        passwordInput.addEventListener("input", updateButtonStyle);
-
         // Loading state on submit when fields are valid
+        var logInButton = document.getElementById("log-in-button");
         document.querySelector("form").addEventListener("submit", function () {
             if (logInButton.form.checkValidity()) {
                 logInButton.classList.add("is-loading");

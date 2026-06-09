@@ -3,307 +3,11 @@
 {% block title %}Settings{% endblock %}
 {% block active %}Settings{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/account.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<style>
-    :root {
-        --settings-primary: #2563eb;
-        --settings-secondary: #4f46e5;
-        --settings-accent: #0ea5e9;
-        --settings-ink: #0f172a;
-        --settings-muted: #64748b;
-    }
-
-    .settings-hero {
-        position: relative;
-        overflow: hidden;
-        background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.22), transparent 55%),
-            linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(79, 70, 229, 0.18));
-        border: 1px solid rgba(37, 99, 235, 0.18);
-        border-radius: 20px;
-        padding: clamp(22px, 4vw, 32px);
-        box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
-    }
-
-    .settings-hero h1 {
-        font-size: clamp(2rem, 3vw, 2.6rem);
-        font-weight: 700;
-    }
-
-    .settings-card {
-        transition: transform .15s ease, box-shadow .15s ease;
-    }
-
-    .settings-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
-    }
-
-    .settings-section-title {
-        font-weight: 700;
-        margin-bottom: 0.25rem;
-    }
-
-    .settings-card {
-        border: 1px solid rgba(15, 23, 42, 0.1);
-        border-radius: 18px;
-        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
-        background: #ffffff;
-        height: 100%;
-    }
-
-    .settings-card .card-header {
-        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-        background: rgba(248, 250, 252, 0.8);
-        padding: 18px 20px;
-        border-top-left-radius: 18px;
-        border-top-right-radius: 18px;
-    }
-
-    .settings-card .card-body {
-        padding: 20px;
-    }
-
-    .settings-pill {
-        font-size: 0.75rem;
-        font-weight: 600;
-        padding: 0.35rem 0.6rem;
-        border-radius: 999px;
-        background: linear-gradient(135deg, var(--settings-primary), var(--settings-secondary));
-        color: #fff;
-        border: 1px solid rgba(37, 99, 235, 0.4);
-    }
-
-    .settings-action {
-        border-radius: 14px;
-        padding: 14px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        background: rgba(248, 250, 252, 0.9);
-        border: 1px solid rgba(148, 163, 184, 0.3);
-        transition: border-color .15s ease, background-color .15s ease;
-    }
-
-    .settings-action:hover {
-        border-color: rgba(37, 99, 235, 0.35);
-        background: rgba(241, 245, 255, 0.95);
-    }
-
-    .settings-action + .settings-action {
-        margin-top: 12px;
-    }
-
-    .settings-action strong {
-        font-size: 1rem;
-    }
-
-    .settings-highlight {
-        border-color: rgba(37, 99, 235, 0.6);
-        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
-    }
-
-    .settings-icon {
-        flex-shrink: 0;
-        width: 42px;
-        height: 42px;
-        border-radius: 14px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-        color: var(--settings-primary);
-        background: rgba(37, 99, 235, 0.12);
-    }
-
-    .settings-muted {
-        color: var(--settings-muted);
-        font-size: 0.9rem;
-    }
-
-    .settings-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px;
-        border-radius: 12px;
-        padding: 0.45rem 1rem;
-        font-weight: 600;
-        background: linear-gradient(135deg, var(--settings-primary), var(--settings-secondary));
-        border: 1px solid rgba(37, 99, 235, 0.5);
-        color: #fff;
-        box-shadow: 0 10px 18px rgba(37, 99, 235, 0.18);
-        transition: background .15s ease, box-shadow .15s ease, transform .15s ease;
-    }
-
-    .settings-btn:hover,
-    .settings-btn:focus {
-        color: #fff;
-        background: linear-gradient(135deg, #1d4ed8, #4338ca);
-        border-color: rgba(29, 78, 216, 0.6);
-        box-shadow: 0 12px 20px rgba(37, 99, 235, 0.24);
-        transform: translateY(-1px);
-    }
-
-    .settings-btn:focus-visible,
-    .settings-btn-outline:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
-    }
-
-    .settings-btn-outline {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px;
-        border-radius: 12px;
-        padding: 0.45rem 1rem;
-        font-weight: 600;
-        background: #fff;
-        border: 1px solid rgba(37, 99, 235, 0.35);
-        color: var(--settings-primary);
-        transition: background .15s ease, border-color .15s ease, transform .15s ease;
-    }
-
-    .settings-btn-outline:hover,
-    .settings-btn-outline:focus {
-        background: rgba(37, 99, 235, 0.08);
-        border-color: rgba(37, 99, 235, 0.6);
-        color: var(--settings-primary);
-        transform: translateY(-1px);
-    }
-
-    .settings-toggle-badge {
-        font-size: 0.7rem;
-        letter-spacing: 0.04em;
-        background: rgba(15, 23, 42, 0.85);
-        color: #fff;
-        padding: 0.25rem 0.5rem;
-        border-radius: 999px;
-    }
-
-    .settings-table thead th {
-        background: var(--settings-primary);
-        color: #fff;
-        border-bottom: none;
-    }
-
-    .settings-table tbody tr {
-        background: #fff;
-    }
-
-    .settings-table tbody tr:nth-child(even) {
-        background: #f8fafc;
-    }
-
-    .settings-tip {
-        border-radius: 16px;
-        padding: 18px 20px;
-        background: rgba(15, 23, 42, 0.04);
-    }
-
-    .settings-empty {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 6px;
-        padding: 22px 16px;
-        border: 1px dashed rgba(148, 163, 184, 0.5);
-        border-radius: 14px;
-        color: var(--settings-muted);
-        background: rgba(248, 250, 252, 0.6);
-    }
-
-    .settings-empty .settings-empty__icon {
-        font-size: 1.6rem;
-    }
-
-    /* Dark mode */
-    .dark .settings-hero {
-        background: radial-gradient(circle at top left, rgba(91, 27, 33, 0.35), transparent 55%),
-            linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(79, 70, 229, 0.22));
-        border-color: var(--dark-border);
-        color: var(--dark-text);
-    }
-
-    .dark .settings-card {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-        color: var(--dark-text);
-    }
-
-    .dark .settings-card .card-header {
-        background: var(--dark-surface-2);
-        border-bottom-color: var(--dark-border);
-    }
-
-    .dark .settings-section-title {
-        color: var(--dark-text);
-    }
-
-    .dark .settings-muted {
-        color: var(--dark-muted);
-    }
-
-    .dark .settings-action {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-    }
-
-    .dark .settings-action:hover {
-        background: var(--dark-bg);
-        border-color: rgba(127, 208, 255, 0.4);
-    }
-
-    .dark .settings-action strong {
-        color: var(--dark-text);
-    }
-
-    .dark .settings-tip {
-        background: var(--dark-surface-2);
-        color: var(--dark-text);
-    }
-
-    .dark .settings-btn-outline {
-        background: var(--dark-surface-2);
-        color: var(--dark-info);
-        border-color: var(--dark-border);
-    }
-
-    .dark .settings-btn-outline:hover,
-    .dark .settings-btn-outline:focus {
-        background: var(--dark-bg);
-        color: var(--dark-info);
-    }
-
-    .dark .settings-empty {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-        color: var(--dark-muted);
-    }
-
-    .dark .settings-table tbody tr {
-        background: var(--dark-surface);
-        color: var(--dark-text);
-    }
-
-    .dark .settings-table tbody tr:nth-child(even) {
-        background: var(--dark-surface-2);
-    }
-
-    @media (max-width: 575px) {
-        .settings-action {
-            flex-direction: column;
-            align-items: stretch;
-        }
-        .settings-action .settings-btn,
-        .settings-action .settings-btn-outline {
-            width: 100%;
-        }
-    }
-</style>
-
 <div class="settings-hero mb-4">
     <div class="row align-items-center g-3">
         <div class="col-lg-8">
@@ -359,7 +63,7 @@
                         <strong>Tag visibility</strong>
                         <div class="settings-muted">Show or hide tags in lists.</div>
                     </div>
-                    <form method="post" action="/settings/toggletags" style="display: inline;">
+                    <form method="post" action="/settings/toggletags" class="d-inline">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                         <button class="btn settings-btn" type="submit">
                             Toggle <span class="badge settings-toggle-badge ms-2">{% if show_tags %}ON{% else %}OFF{% endif %}</span>
@@ -371,7 +75,7 @@
                         <strong>Timed mode</strong>
                         <div class="settings-muted">Track how long you solve problems.</div>
                     </div>
-                    <form method="post" action="/settings/toggletimed" style="display: inline;">
+                    <form method="post" action="/settings/toggletimed" class="d-inline">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                         <button class="btn settings-btn" type="submit" id="timedmodetoggle">
                             Toggle <span class="badge settings-toggle-badge ms-2">{% if timed_mode %}ON{% else %}OFF{% endif %}</span>
@@ -467,7 +171,6 @@
             const empty = document.createElement("div");
             empty.className = "settings-empty mt-2";
             empty.innerHTML = `
-                <span class="settings-empty__icon" aria-hidden="true">🔑</span>
                 <strong>No API keys</strong>
                 <span>You don't have any active API keys right now.</span>
             `;
@@ -496,14 +199,14 @@
                 row.innerHTML = `
                     <td><span class="badge bg-primary rounded-pill growable mx-1" title='expired' data-toggle="tooltip">${key.platform || 'N/A'}</span></td>
                     <td>${new Date(key.apikeycreationdate).toLocaleDateString()}</td>
-                    <td><a class="btn btn-outline-primary btn-sm" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
+                    <td><a class="btn btn-outline-danger btn-sm" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
                 `;
             }
             else{
                 row.innerHTML = `
                     <td><span class="badge bg-secondary rounded-pill growable mx-1">${key.platform || 'N/A'}</span></td>
                     <td>${new Date(key.apikeycreationdate).toLocaleDateString()}</td>
-                    <td><a class="btn btn-outline-primary btn-sm" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
+                    <td><a class="btn btn-outline-danger btn-sm" href='#' onclick="handleclick('${key.apikey}')">delete</a></td>
                 `;
             }
 
