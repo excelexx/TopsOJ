@@ -298,7 +298,9 @@ CREATE TABLE "tournament_contests" (
     "id" integer PRIMARY KEY,
     "contest_id" varchar(32),
     "tournament_id" integer,
-    "score_multiplier" real NOT NULL DEFAULT(1.0)
+    "score_multiplier" real NOT NULL DEFAULT(1.0),
+    "category" varchar(16),
+    "is_bonus" integer
 );
 CREATE TABLE "tournament_team_users" (
     "id" integer PRIMARY KEY,

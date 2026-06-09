@@ -7,11 +7,14 @@
 <link href="/assets/css/pages/admin-org.css" rel="stylesheet">
 {% endblock %}
 
-{% block main %}
-<div class="ao-head">
-    <h1>Edit Tournament: {{ data['name'] }} - Multipliers</h1>
-    <p class="ao-sub">The default multiplier for a contest is <b>1.0</b>. Note that the multiplier can have decimals. It is recommended to have only 1 decimal place.</p>
-</div>
+The default multiplier for a contest is <b>1.0</b>. Note that the multiplier can have decimals. It is recommended to have only 1 decimal place.
+<p class="mt-2">
+    <b>Category</b> controls which column a contest scores into. Leave it on
+    <i>Auto (from ID)</i> to keep inferring from the contest id
+    (<code>indiv</code>/<code>team</code> in the id, otherwise guts).
+    <b>Bonus</b> reroutes a contest's weighted score into the Bonus column;
+    <i>Auto</i> infers it from the id containing <code>bonus</code>.
+</p>
 
 <form autocomplete="off" method="post">
     <div class="row mt-3">
@@ -28,6 +31,25 @@
                                placeholder="Multiplier"
                                required>
                         <label for="multiplier-{{ contest.contest_id }}">Multiplier</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <select class="form-select" name="category-{{ contest.contest_id }}"
+                                id="category-{{ contest.contest_id }}">
+                            <option value="auto" {% if not contest.category %}selected{% endif %}>Auto (from ID)</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat }}" {% if contest.category == cat %}selected{% endif %}>{{ cat | capitalize }}</option>
+                            {% endfor %}
+                        </select>
+                        <label for="category-{{ contest.contest_id }}">Category</label>
+                    </div>
+                    <div class="form-floating">
+                        <select class="form-select" name="bonus-{{ contest.contest_id }}"
+                                id="bonus-{{ contest.contest_id }}">
+                            <option value="auto" {% if contest.is_bonus is none %}selected{% endif %}>Auto (from ID)</option>
+                            <option value="yes" {% if contest.is_bonus == 1 %}selected{% endif %}>Yes</option>
+                            <option value="no" {% if contest.is_bonus == 0 %}selected{% endif %}>No</option>
+                        </select>
+                        <label for="bonus-{{ contest.contest_id }}">Bonus</label>
                     </div>
                 </div>
             </div>
