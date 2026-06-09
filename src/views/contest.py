@@ -129,9 +129,7 @@ def contest(contest_id):
         if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and len(in_contest) == 0:
             return redirect(f"/contest/{contest_id}/contestpage")
 
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set([row["org_id"] for row in org_data])
-    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"]):
         return redirect("/contests")
 
     title = contest_info[0]["name"]
@@ -245,7 +243,7 @@ def contest(contest_id):
     if len(user_info) != 0 and user_info[0]["submitted"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         flash("You have already submitted to this contest. You may no longer view this contest until it ends.", "danger")
         return redirect("/contests")
-    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+    ended = contest_ended(contest_info)
     if (not ended and started) or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER","SITE_TESTER"]):
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id']) if contest_info[0]["use_window_timer"] else None
         if end_time:
@@ -281,9 +279,7 @@ def contestpage(contest_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
     
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set([row["org_id"] for row in org_data])
-    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"]):
         return redirect("/contests")
     
     in_contest = len(db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session["user_id"])) == 1 if session.get("user_id") else False
@@ -601,12 +597,10 @@ def contest_problem(contest_id, problem_id):
     uid = session["user_id"]
     
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set([row["org_id"] for row in org_data])
     contest_info[0]["style"] = normalize_style(contest_info[0]["style"])
-    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"]):
         return redirect("/contests")
-    
+
     if contest_info[0]["style"] in ["amc", "aime"]:
         return redirect(f"/contest/{contest_id}")
 
@@ -640,7 +634,7 @@ def contest_problem(contest_id, problem_id):
     if len(check) != 1 or (check[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
         return render_template("contest/contest_problem_noexist.html"), 404
 
-    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+    ended = contest_ended(contest_info)
     show_verdict = bool(db.execute("SELECT show_verdict FROM contests WHERE id=:id", id=contest_id)[0]['show_verdict'])
 
     # Check if problem is solved
@@ -761,7 +755,7 @@ def contest_problem(contest_id, problem_id):
     prev = build_problem_url(prev_id)
     nxt_set = build_problem_url(nxt_set_id)
     prev_set = build_problem_url(prev_set_id)
-    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+    ended = contest_ended(contest_info)
     started = datetime.now(timezone.utc) > datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
     if not ended and started:
         _end_rows = db.execute(
@@ -790,21 +784,44 @@ def contest_problem(contest_id, problem_id):
         end_time = ""
     last_sub = db.execute("SELECT submitted AS ans FROM submissions WHERE user_id=:uid AND contest_id=:cid AND problem_id=:pid ORDER BY date DESC LIMIT 1", uid=uid, cid=contest_id, pid=problem_id)
 
+    # Resolve the private-org name once instead of re-running this subquery in
+    # each of the handler's render branches below.
+    private = bool(contest_info[0]['private'])
+    private_org = contest_info[0]['private_org']
+    org_name = db.execute("SELECT name FROM organizations WHERE id=:id",
+                          id=private_org)[0]["name"] if private else ""
+    saved_answer = session.get('drafts', {}).get(contest_id, {}).get(problem_id, "")
+
+    def render_problem(status=None, **extra):
+        """Render the contest problem page with this handler's shared context.
+
+        Every branch below differs only by a preceding flash and (rarely) a
+        status code; the long, identical kwargs list previously appeared inline
+        ~8 times. ``extra`` overrides any shared kwarg.
+        """
+        kwargs = dict(
+            has_contest_perms=has_contest_perms, data=check[0], ended=ended,
+            username=session['username'], sub_lim=limit, show_verdict=show_verdict,
+            can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev,
+            can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set,
+            prev_set=prev_set, time_left=time_left, end_time=end_time,
+            last_sub=last_sub, saved_answer=saved_answer, private=private,
+            style=contest_info[0]['style'], private_org=private_org, org_name=org_name)
+        kwargs.update(extra)
+        page = render_template("contest/contest_problem.html", **kwargs)
+        return (page, status) if status else page
+
     # Check if user is disqualified and in the contest
     user = db.execute(
         "SELECT * FROM contest_users WHERE user_id=:uid AND contest_id=:cid",
         uid=uid, cid=contest_id)
     if len(user) > 0 and user[0]["points"] == -999999:
         flash('You are disqualified from this contest', 'danger')
-        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict,
-                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set,
-                               nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                               private_org=contest_info[0]['private_org'], org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+        return render_problem()
     if len(user) == 0 and not ended:
         db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
                    cid=contest_id, uid=uid)
 
-    saved_answer = session.get('drafts', {}).get(contest_id, {}).get(problem_id, "")
     if contest_info[0]['style'] == 'standard' and not check[0]['file_submit']:
         if request.method == "POST":
             ans = request.form.get("answer")
@@ -814,23 +831,10 @@ def contest_problem(contest_id, problem_id):
                 session.setdefault('drafts', {}).setdefault(contest_id, {})[problem_id] = ans
                 saved_answer = ans
                 flash('Answer saved for preview. Use the preview page to submit all answers.', 'success')
-        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms,
-                               data=check[0], ended=ended, username=session['username'], sub_lim=limit,
-                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict,
-                               can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
-                               time_left=time_left, end_time=end_time, last_sub=last_sub, saved_answer=saved_answer,
-                               private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                               private_org=contest_info[0]['private_org'],
-                               org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+        return render_problem()
 
     if request.method == "GET":
-        return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms,
-                               data=check[0], ended=ended, username=session['username'], sub_lim=limit,
-                               can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, show_verdict=show_verdict,
-                               can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set,
-                               time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                               private_org=contest_info[0]['private_org'],
-                               org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+        return render_problem()
 
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
     MAX_SIZE_MB = {'png': 10, 'jpg': 10, 'jpeg': 10, 'pdf': 10}
@@ -849,41 +853,20 @@ def contest_problem(contest_id, problem_id):
         file = request.files.get("file")
         if not file or file.filename == '':
             flash('No file selected', 'danger')
-            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
-                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
-                                can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
-                                end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
-                                style=contest_info[0]['style'], private_org=contest_info[0]['private_org'],
-                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
-                                                    id=contest_info[0]["private_org"])[0]["name"]
-                                if bool(contest_info[0]['private']) else "")
+            return render_problem()
 
         filename = secure_filename(str(file.filename))
         if not allowed_file(filename):
             flash("Invalid file type. Only PNG, JPEG, and PDF files are allowed.", 'danger')
-            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict, ended=ended,
-                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set,
-                                can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
-                                end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
-                                style=contest_info[0]['style'], private_org=contest_info[0]['private_org'],
-                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
-                                                    id=contest_info[0]["private_org"])[0]["name"]
-                                if bool(contest_info[0]['private']) else "")
+            return render_problem()
 
         file_extension = filename.rsplit('.', 1)[1].lower()
         file_size = get_file_size(file)
         max_size = MAX_SIZE_MB[file_extension] * 1024 * 1024
         if file_size > max_size:
             flash(f"File is too large. Maximum size for {file_extension.upper()} files is {MAX_SIZE_MB[file_extension]} MB.", 'danger')
-            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict,
-                                can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, ended=ended,
-                                can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left,
-                                end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']),
-                                style=contest_info[0]['style'], private_org=contest_info[0]['private_org'],
-                                org_name=db.execute("SELECT name FROM organizations WHERE id=:id",
-                                                    id=contest_info[0]["private_org"])[0]["name"]
-                                if bool(contest_info[0]['private']) else "")
-        
+            return render_problem()
+
         # Ensure a single submission record per user per problem.
         submissions = db.execute(
             "SELECT * FROM submissions WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
@@ -917,11 +900,7 @@ def contest_problem(contest_id, problem_id):
         ans = request.form.get("answer")
         if not ans or not verify_flag(ans):
             flash('Invalid answer', 'danger')
-            return render_template("contest/contest_problem.html", has_contest_perms=has_contest_perms, data=check[0], sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt,
-                                   prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, ended=ended,
-                                   end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                                   private_org=contest_info[0]['private_org'],
-                                   org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else ""), 400
+            return render_problem(status=400)
 
         # Ensure contest hasn't ended
         if ended:
@@ -949,11 +928,7 @@ def contest_problem(contest_id, problem_id):
         # if user is not admin or limit is infinite
         if (sub_cnt > limit and limit != -1 and started) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
             flash(f'You have reached your submission limit of {limit} for this question. You may no longer submit.', 'warning')
-            return render_template("contest/contest_problem.html", data=check[0], has_contest_perms=has_contest_perms,
-                                   sub_lim=limit, show_verdict=show_verdict, can_next=can_next, can_prev=can_prev, nxt=nxt, prev=prev, can_next_set=can_next_set, can_prev_set=can_prev_set,
-                                   nxt_set=nxt_set, prev_set=prev_set, time_left=time_left, end_time=end_time, last_sub=last_sub, private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                                   private_org=contest_info[0]['private_org'], ended=ended,
-                                   org_name=db.execute("SELECT name FROM organizations WHERE id=:id", id=contest_info[0]["private_org"])[0]["name"] if bool(contest_info[0]['private']) else "")
+            return render_problem()
 
         # Verdict and the recorded `correct` flag must use the SAME comparison,
         # or a normalized-but-not-identical answer is stored correct while the
@@ -1013,9 +988,8 @@ def contest_preview(contest_id):
     if contest_info[0]['style'] != 'standard':
         return redirect(f"/contest/{contest_id}")
 
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set([row["org_id"] for row in org_data])
-    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
+    if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"],
+                                   extra_perms=["CONTENT_MANAGER", "SITE_TESTER"]):
         return redirect("/contests")
 
     problems = db.execute("SELECT problem_id FROM contest_problems WHERE contest_id=:cid AND draft=0 ORDER BY problem_id ASC", cid=contest_id)
@@ -1076,9 +1050,7 @@ def viewsub(contest_id, problem_id):
     uid = session["user_id"]
     
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set([row["org_id"] for row in org_data])
-    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"]):
         return redirect("/contests")
 
     check = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
@@ -1128,9 +1100,7 @@ def contest_submit(contest_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set([row["org_id"] for row in org_data])
-    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"]):
         return redirect("/contests")
     
     if contest_info[0]['style'] not in ["amc", "aime"]:
@@ -1339,11 +1309,12 @@ def edit_contest_problem(contest_id, problem_id):
 def contest_scoreboard(contest_id):
     # Ensure contest exists
     ensure_contest_freeze_column()
-    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
-    
+    # Compute after the existence check; contest_ended([]) would IndexError.
+    ended = contest_ended(contest_info)
+
     started = datetime.now(timezone.utc) > datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
 
     # Ensure proper permissions
@@ -1351,9 +1322,7 @@ def contest_scoreboard(contest_id):
         flash('You are not allowed to view the scoreboard!', 'danger')
         return redirect(request.referrer)
 
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set([row["org_id"] for row in org_data])
-    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"]):
         return redirect("/contests")
 
     # Scoreboard freeze: in the final freeze window, non-privileged viewers see

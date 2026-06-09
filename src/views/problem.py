@@ -62,9 +62,7 @@ def problem(problem_id):
         return render_template("problem/problem_noexist.html"), 404
 
     # Ensure user has perms to view the problem (if private)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set([row["org_id"] for row in org_data])
-    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(data[0]["private"], data[0]["private_org"]):
         return redirect("/problems")
 
     # Resolve the private org name once; it was re-queried in every render
@@ -199,11 +197,7 @@ def publish_problem(problem_id):
         return render_template("problem/problem_noexist.html"), 404
 
     # Ensure user has perms to view the problem (if private)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set()
-    for row in org_data:
-        organizations.add(row["org_id"])
-    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(data[0]["private"], data[0]["private_org"]):
         return redirect("/problems")
 
     db.execute("UPDATE problems SET draft=0 WHERE id=:problem_id", problem_id=problem_id)
@@ -425,11 +419,7 @@ def problem_editorial(problem_id):
         return render_template("problem/problem_noexist.html"), 404
 
     # Ensure user has perms to view the problem (if private)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set()
-    for row in org_data:
-        organizations.add(row["org_id"])
-    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(data[0]["private"], data[0]["private_org"]):
         return redirect("/problems")
 
     return render_template('problem/problemeditorial.html', data=data[0])
@@ -441,6 +431,11 @@ def editproblem(problem_id):
     data = db.execute("SELECT * FROM problems WHERE id=:problem_id",
                       problem_id=problem_id)
 
+    # Ensure problem exists (before touching data[0], which previously raised
+    # an IndexError -> 500 for a nonexistent id instead of returning 404).
+    if len(data) == 0:
+        return render_template("problem/problem_noexist.html"), 404
+
     tags = db.execute(("SELECT t.name FROM tags t JOIN "
                        "problem_tags pt ON t.id=pt.tag_id "
                        "WHERE pt.problem_id=:pid"), pid=problem_id)
@@ -449,16 +444,8 @@ def editproblem(problem_id):
     tag_names = [tag['name'] for tag in tags]
 
     # Ensure user has perms to view the problem (if private)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set()
-    for row in org_data:
-        organizations.add(row["org_id"])
-    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(data[0]["private"], data[0]["private_org"]):
         return redirect("/problems")
-
-    # Ensure problem exists
-    if len(data) == 0:
-        return render_template("problem/problem_noexist.html"), 404
 
     if request.method == "GET":
         return render_template('problem/edit_problem.html', data=data[0], tags=sorted(tag_names))
@@ -572,11 +559,7 @@ def problem_editeditorial(problem_id):
         return render_template("problem/problem_noexist.html"), 404
 
     # Ensure user has perms to view the problem (if private)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set()
-    for row in org_data:
-        organizations.add(row["org_id"])
-    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(data[0]["private"], data[0]["private_org"]):
         return redirect("/problems")
 
     if request.method == "GET":
@@ -613,11 +596,7 @@ def delete_problem(problem_id):
         return render_template("problem/problem_noexist.html"), 404
 
     # Ensure user has perms to view the problem (if private)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set()
-    for row in org_data:
-        organizations.add(row["org_id"])
-    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(data[0]["private"], data[0]["private_org"]):
         return redirect("/problems")
 
     db.execute("BEGIN")
@@ -652,11 +631,7 @@ def download_problem(problem_id):
         return render_template("problem/problem_noexist.html"), 404
 
     # Ensure user has perms to view the problem (if private)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    organizations = set()
-    for row in org_data:
-        organizations.add(row["org_id"])
-    if data[0]["private"] and data[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not can_view_private_entity(data[0]["private"], data[0]["private_org"]):
         return render_template("problem/problem_noexist.html"), 404
 
     temp_zipfile = BytesIO()
