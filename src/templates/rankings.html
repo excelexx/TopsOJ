@@ -10,45 +10,45 @@
         justify-content: flex-end;
     }
 
+    /* Constructivist segmented tabs: square blocks, ink edges, the
+       active tab is a solid maroon block. No gradients, no pills. */
     .active-tab {
-        background: linear-gradient(135deg, rgba(116, 31, 34, 0.15), rgba(116, 31, 34, 0.05))!important;
-        border: 1px solid rgba(116, 31, 34, 0.55)!important;
-        box-shadow: 0 6px 14px rgba(116, 31, 34, 0.12);
-        color: #5a1115!important;
-        font-weight: 600;
+        background: var(--brand)!important;
+        border: 0!important;
+        color: #f4f1ea!important;
+        font-weight: 700;
     }
 
     .tab {
-        color: black!important;
-        font-weight: 500;
+        color: var(--structure)!important;
+        font-weight: 600;
         padding: 8px 18px;
-        border-radius: 999px;
-        transition: all 0.2s ease;
+        border-radius: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        transition: background-color 0.18s ease, color 0.18s ease;
     }
 
     .dark .active-tab {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(116, 31, 34, 0.2))!important;
-        border: 1px solid rgba(236, 191, 194, 0.7)!important;
-        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
-        color: #f8d7da!important;
+        background: var(--brand)!important;
+        color: #f4f1ea!important;
     }
 
     .dark .tab {
-        color: white!important;
+        color: var(--dark-text)!important;
     }
 
     .tab:hover,
     .tab:focus {
-        background: rgba(116, 31, 34, 0.08);
-        color: #5a1115!important;
+        background: var(--structure-2);
+        color: var(--brand)!important;
         text-decoration: none;
-        transform: translateY(-1px);
     }
 
     .dark .tab:hover,
     .dark .tab:focus {
         background: rgba(236, 191, 194, 0.12);
-        color: #f8d7da!important;
+        color: var(--rose)!important;
     }
 
     .tab-toolbar {
@@ -60,39 +60,40 @@
     }
 
     .tab-group {
-        background: linear-gradient(180deg, #ffffff 0%, #f7f7f8 100%);
-        border: 1px solid #e5e7eb;
-        border-radius: 999px;
-        padding: 6px;
-        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+        background: var(--surface);
+        border: var(--border-thick) solid var(--structure);
+        border-radius: 0;
+        padding: 0;
+        box-shadow: var(--shadow-e1);
+        overflow: hidden;
     }
 
     .dark .tab-group {
-        background: linear-gradient(180deg, #1f1f1f 0%, #1a1a1a 100%);
-        border-color: #2f2f2f;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        background: var(--dark-surface);
+        border-color: var(--structure);
+        box-shadow: var(--shadow-e1);
     }
 
     .tab-group .nav-link {
-        border-radius: 999px;
+        border-radius: 0;
         border: 0!important;
-        margin: 0 2px;
+        margin: 0;
     }
 
-    .tab-group .active-tab {
-        border: 1px solid rgba(116, 31, 34, 0.6)!important;
+    .tab-group .nav-item + .nav-item .nav-link {
+        border-left: var(--border-thin) solid var(--surface-border)!important;
     }
 
     .tab:focus-visible,
     .active-tab:focus-visible {
-        outline: 2px solid #741f22;
-        outline-offset: 2px;
+        outline: 2px solid var(--brand);
+        outline-offset: -2px;
     }
 
     /* ===== Shared leaderboard table polish ===== */
     .lb-table {
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
+        border: var(--border-thick) solid var(--structure);
+        border-radius: 0;
         overflow: hidden;
         margin-bottom: 0;
     }
@@ -196,7 +197,10 @@
 </style>
 
 <div class="flex-desktop">
-    <h1 class="rankings-heading">{% if active_tab == "organizations" %}Organizations{% else %}User Rankings{% endif %}</h1>
+    <div class="rankings-heading">
+        <span class="con-eyebrow">Leaderboard</span>
+        <h1 class="display-heading" style="font-size: var(--fs-300); margin: var(--sp-1) 0 0;">{% if active_tab == "organizations" %}Organizations{% else %}User Rankings{% endif %}</h1>
+    </div>
     <div class="tab-toolbar">
         <ul class="nav nav-tabs tab-group">
             <li class="nav-item">

@@ -10,7 +10,11 @@
 <div class="card home2" id="home-container">
     <div id="home" class="hidden"></div>
 </div>
-<h2>Announcements</h2>
+<div class="home-section-head" style="margin-top: var(--sp-8);">
+    <span class="con-eyebrow">Latest</span>
+    <h2 class="display-heading" style="font-size: var(--fs-300);">Announcements</h2>
+</div>
+<hr class="con-rule con-rule--thin">
 {% for announcement in data %}
     <div class="card post-card">
         <div class="see-more-wrapper">

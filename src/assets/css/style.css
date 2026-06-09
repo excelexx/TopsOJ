@@ -54,24 +54,62 @@
     --sp-12: 48px;
     --sp-16: 64px;
 
-    /* Radius scale */
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-pill: 999px;
+    /* ---------------------------------------------------------------
+       CONSTRUCTIVIST DESIGN LANGUAGE
+       Hard geometry: zero radii, thick structural rules, hard-offset
+       shadows, near-black "ink" structure color, and an oversized
+       display type scale. The site is framed by sharp maroon/ink/cream
+       geometry; content areas (problem text, tables, forms) stay clean.
+       --------------------------------------------------------------- */
 
-    /* Shadow scale */
-    --shadow-e1: 0 1px 2px rgba(0, 0, 0, 0.06);
-    --shadow-e2: 0 8px 18px rgba(0, 0, 0, 0.08);
-    --shadow-e3: 0 24px 60px rgba(0, 0, 0, 0.35);
+    /* Radius scale — Constructivism is angular. Everything is square. */
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-pill: 0;
+
+    /* Drive Bootstrap's component radii to 0 in one shot (btns, cards,
+       inputs, alerts, dropdowns, badges, pagination, modals). */
+    --bs-border-radius: 0;
+    --bs-border-radius-sm: 0;
+    --bs-border-radius-lg: 0;
+    --bs-border-radius-xl: 0;
+    --bs-border-radius-2xl: 0;
+    --bs-border-radius-pill: 0;
+
+    /* Structure — the near-black "ink" used for thick borders, hard
+       shadows and geometric blocks. Flips bright in dark mode. */
+    --structure: #1c1a17;
+    --structure-2: rgba(28, 26, 23, 0.16);
+
+    /* Border weight scale */
+    --border-thin: 1px;
+    --border-thick: 2px;
+    --border-heavy: 3px;
+    --border-bold: 5px;
+
+    /* Shadow scale — hard offsets, no blur. e1/e2 are restrained inky
+       offsets; e3 is the bold near-black slab. Two opt-in dramatic
+       tokens carry the strongest Constructivist statement. */
+    --shadow-e1: 2px 2px 0 rgba(28, 26, 23, 0.10);
+    --shadow-e2: 4px 4px 0 rgba(28, 26, 23, 0.12);
+    --shadow-e3: 6px 6px 0 rgba(28, 26, 23, 0.85);
+    --shadow-hard: 4px 4px 0 var(--structure);
+    --shadow-hard-brand: 5px 5px 0 var(--brand);
+
+    /* Display type — bold oversized numerals/headings as geometry. */
+    --fs-300: 3rem;
+    --fs-400: clamp(2.5rem, 6vw, 4rem);
+    --fs-display: clamp(3rem, 9vw, 6.5rem);
+    --fw-display: 900;
 
     /* Semantic surfaces (light) */
     --surface: #ffffff;
-    --surface-2: #f6f6f6;
-    --surface-border: rgba(0, 0, 0, 0.08);
-    --text-strong: #1d1f24;
-    --text-muted: #6b6b6b;
-    --focus-ring: rgba(115, 31, 34, 0.30);
+    --surface-2: #f4f1ea;
+    --surface-border: rgba(28, 26, 23, 0.22);
+    --text-strong: #1c1a17;
+    --text-muted: #5d574c;
+    --focus-ring: rgba(115, 31, 34, 0.35);
 }
 
 .dark {
@@ -83,6 +121,16 @@
     --text-muted: var(--dark-muted);
     --focus-ring: var(--dark-focus, rgba(123, 215, 255, 0.35));
     --rose-50: #1a1320;
+
+    /* Structure flips bright so thick rules / hard shadows read on the
+       dark navy ground. */
+    --structure: #eef1f8;
+    --structure-2: rgba(238, 241, 248, 0.14);
+    --shadow-e1: 2px 2px 0 rgba(0, 0, 0, 0.55);
+    --shadow-e2: 4px 4px 0 rgba(0, 0, 0, 0.55);
+    --shadow-e3: 6px 6px 0 rgba(0, 0, 0, 0.7);
+    --shadow-hard: 4px 4px 0 rgba(123, 215, 255, 0.65);
+    --shadow-hard-brand: 5px 5px 0 var(--brand);
 }
 
 /* =====================================================================
@@ -104,18 +152,23 @@ a.nav-link:focus-visible,
     box-shadow: 0 0 0 0.2rem var(--focus-ring);
 }
 
-/* ---- Buttons: shared elevation/motion ---- */
+/* ---- Buttons: shared elevation/motion ----
+   Constructivist press: a button lifts onto a hard offset shadow on
+   hover, then drives down into it on press (translate == shadow size). */
 .btn {
-    transition: background-color 0.18s ease, border-color 0.18s ease,
-                color 0.18s ease, box-shadow 0.18s ease, transform 0.08s ease;
+    border-radius: 0;
+    transition: background-color 0.16s ease, border-color 0.16s ease,
+                color 0.16s ease, box-shadow 0.16s ease, transform 0.08s ease;
 }
 
 .btn:not(:disabled):hover {
-    box-shadow: var(--shadow-e1);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hard);
 }
 
 .btn:not(:disabled):active {
-    transform: translateY(1px);
+    transform: translate(0, 0);
+    box-shadow: 0 0 0 var(--structure);
 }
 
 .btn:disabled,
@@ -125,11 +178,20 @@ a.nav-link:focus-visible,
     box-shadow: none;
 }
 
-/* Brand button variant (matches the #741f22 used on auth pages) */
+/* Brand button variant (matches the #741f22 used on auth pages).
+   Primary actions read as bold geometric blocks: square, heavy weight,
+   uppercase with tracking, thick ink edge. */
 .btn-brand {
     background-color: var(--brand);
-    border: 1px solid var(--brand);
+    border: var(--border-thick) solid var(--structure);
     color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.dark .btn-brand {
+    border-color: var(--structure);
 }
 
 .btn-brand:hover,
@@ -219,12 +281,12 @@ a.nav-link:focus-visible,
     border-color: rgba(123, 215, 255, 0.5);
 }
 
-/* ---- Cards: elevation + hover lift ---- */
+/* ---- Cards: thick ink edge + hard offset shadow ---- */
 .card {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-e2);
+    transition: box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 /* ---- Tables ---- */
@@ -241,9 +303,12 @@ a.nav-link:focus-visible,
     vertical-align: middle;
 }
 
+/* Table headers read as solid blocks: uppercase, tracked, heavy. */
 thead.table-dark th {
-    font-weight: 600;
+    font-weight: 700;
     font-size: var(--fs-875);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 /* Numeric column utility: right-aligned, lining figures */
@@ -258,11 +323,12 @@ thead.table-dark th {
     letter-spacing: 0.01em;
 }
 
-/* ---- Alerts (flash messages) ---- */
+/* ---- Alerts (flash messages): flat blocks with a bold left rule ---- */
 .alert {
-    border-radius: var(--radius-lg);
+    border-radius: 0;
     box-shadow: var(--shadow-e1);
     border-width: 1px;
+    border-left-width: var(--border-bold);
 }
 
 .alert .btn-close {
@@ -311,10 +377,11 @@ thead.table-dark th {
 /* ---- Unified dropdown look (custom .dropdown-content + Bootstrap .dropdown-menu) ---- */
 .dropdown-content,
 .dropdown-menu {
-    border-radius: var(--radius-md);
+    border-radius: 0;
     overflow: hidden;
     padding: var(--sp-1) 0;
-    box-shadow: var(--shadow-e2);
+    box-shadow: var(--shadow-e3);
+    border: var(--border-thick) solid var(--structure);
 }
 
 .dropdown-content a,
@@ -453,7 +520,7 @@ thead.table-dark th {
 
 .homepage-main .hero-content {
     background: rgba(18, 9, 12, 0.6);
-    border-radius: 28px;
+    border-radius: 0;
     padding: 2.1rem 2.4rem;
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
@@ -655,7 +722,7 @@ thead.table-dark th {
 .leaderboard-tabs__nav .nav-link.active {
     color: #5b1923;
     background-color: rgba(91, 25, 35, 0.08);
-    border-radius: 999px;
+    border-radius: 0;
     border: none;
 }
 
@@ -673,7 +740,7 @@ thead.table-dark th {
 .leaderboard-tabs__scroll {
     max-height: clamp(220px, 35vh, 340px);
     overflow: auto;
-    border-radius: 12px;
+    border-radius: 0;
     border: 1px solid rgba(0, 0, 0, 0.08);
     background: #fff;
 }
@@ -712,7 +779,7 @@ thead.table-dark th {
 
 .hero-stats {
     margin: 16px 0 24px;
-    border-radius: 18px;
+    border-radius: 0;
     padding: 1.5rem;
     background: #ffffff;
     border: 1px solid rgba(115, 26, 30, 0.08);
@@ -727,7 +794,7 @@ thead.table-dark th {
 
 .hero-stats .hero-header {
     padding: 1.25rem 1.5rem;
-    border-radius: 16px;
+    border-radius: 0;
     background: linear-gradient(135deg, #f9f4f4, #f1dfe0);
     align-items: flex-start;
     justify-content: space-between;
@@ -766,7 +833,7 @@ thead.table-dark th {
 
 .stat-tile {
     background: #fff;
-    border-radius: 16px;
+    border-radius: 0;
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -1192,7 +1259,7 @@ blockquote {
     background-image: -webkit-linear-gradient(45deg, black, #741f22);
     background-image: -moz-linear-gradient(45deg, black, #741f22);
     color: #fff;
-    border-radius: 5px;
+    border-radius: 0;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.75);
     width: 200px;
     padding: 10px;
@@ -1252,7 +1319,7 @@ blockquote {
     width: 95vmin;
     background-color: #ffffff;
     padding: 50px 40px 20px 40px;
-    border-radius: 10px;
+    border-radius: 0;
 }
 input[type="range"]{
     -webkit-appearance: none;
@@ -1274,7 +1341,7 @@ input[type="range"]{
     margin: auto;
     top: 0;
     bottom: 0;
-    border-radius: 5px;
+    border-radius: 0;
 }
 .slider-container{
     position: relative;
@@ -1337,7 +1404,7 @@ input[type="range"]:active::-webkit-slider-thumb{
     width: 30%;
     margin: auto;
     padding: 3px;
-    border-radius: 5px;
+    border-radius: 0;
     text-align: center;
     font-weight: 500;
     font-size: 20px;
@@ -1382,7 +1449,7 @@ input[type="range"]:active::-webkit-slider-thumb{
     background: linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(196,61,61,1) 100%);
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#df8d3c",endColorstr="#c43d3d",GradientType=1);
     padding: 20px;
-    border-radius: 10px;
+    border-radius: 0;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.75);
     width: 60%;
 }
@@ -1435,7 +1502,7 @@ input[type="range"]:active::-webkit-slider-thumb{
     border-style: solid;
     border-width: 1px;
     padding: 30px;
-    border-radius: 5px;
+    border-radius: 0;
     border-color: lightgray;
     overflow-wrap: break-word;
 }
@@ -1444,7 +1511,7 @@ input[type="range"]:active::-webkit-slider-thumb{
     border-style: solid;
     border-width: 1px;
     padding: 30px;
-    border-radius: 5px;
+    border-radius: 0;
     border-color: lightgray;
     overflow-wrap: break-word;
 
@@ -1457,7 +1524,7 @@ input[type="range"]:active::-webkit-slider-thumb{
 .card-profile {
     width: 45%;
     padding: 20px;
-    border-radius: 15px;
+    border-radius: 0;
     background: transparent;
     box-shadow: 5px 5px 15px var(--card-shadow); /* 默认浅色模式下的阴影 */
 }
@@ -1465,7 +1532,7 @@ input[type="range"]:active::-webkit-slider-thumb{
 .full-card-profie {
     width: 100%;
     padding: 20px;
-    border-radius: 15px;
+    border-radius: 0;
     box-shadow: 5px 5px 15px var(--card-shadow);
     background: transparent;
 }
@@ -1538,11 +1605,11 @@ input[type="range"]:active::-webkit-slider-thumb{
 .card {
     padding: 16px;
     background-color: #F6F6F6!important;
-    border-radius: 15px;
+    border-radius: 0;
 }
 
 .alert {
-    border-radius: 15px;
+    border-radius: 0;
 }
 
 .flex {
@@ -1645,7 +1712,7 @@ body {
     border: double 20px solid;
     padding: 10px;
     border-image-slice: 1;
-    border-radius: 50px;
+    border-radius: 0;
 }
 
 input:-webkit-autofill,
@@ -1666,7 +1733,7 @@ input:-webkit-autofill:active{
 .dropdown-menu {
     background-color: #741f22;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    border-radius: 15px;
+    border-radius: 0;
     right: 0;
 }
 
@@ -1776,7 +1843,7 @@ input:-webkit-autofill:active{
     background-color: rgb(230, 230, 230);
     color: black;
     padding: 40px;
-    border-radius: 20px;
+    border-radius: 0;
     margin-top: 30px;
 }
 
@@ -1802,7 +1869,7 @@ input {
 
 .drill-input {
     border: 1px solid black;
-    border-radius: 5px;
+    border-radius: 0;
     padding: 6px;
 }
 
@@ -1936,7 +2003,7 @@ input {
 .problem-timer {
     overflow: hidden;
     display: inline-block;
-    border-radius: 10px;
+    border-radius: 0;
     font-size: 1.5em;
 }
 
@@ -2525,9 +2592,15 @@ input {
    UNIT 1 — NAVBAR / FOOTER / DARK TOGGLE POLISH (layout.html)
    ===================================================================== */
 
-/* Subtle navbar elevation + safe-area gutters; prevent horizontal overflow */
+/* Navbar reads as a solid maroon bar anchored by a heavy ink rule and a
+   thin geometric stripe — the site's structural masthead. */
 .navbar.bg-primary {
-    box-shadow: var(--shadow-e1);
+    box-shadow: none;
+    border-bottom: var(--border-bold) solid var(--structure);
+}
+
+.dark .navbar.bg-primary {
+    border-bottom-color: var(--structure);
 }
 
 .navbar .container-fluid {
@@ -2700,7 +2773,7 @@ footer {
 :focus-visible {
     outline: 2px solid #741f22;
     outline-offset: 2px;
-    border-radius: 3px;
+    border-radius: 0;
 }
 
 .dark :focus-visible {
@@ -2728,23 +2801,24 @@ footer {
 }
 
 .err-icon {
-    width: 88px;
-    height: 88px;
-    margin: 0 auto var(--sp-2);
-    border-radius: var(--radius-pill);
+    width: 84px;
+    height: 84px;
+    margin: 0 auto var(--sp-3);
+    border-radius: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     background-color: var(--brand);
     color: #fff;
-    box-shadow: var(--shadow-e1);
+    border: var(--border-heavy) solid var(--structure);
+    box-shadow: var(--shadow-hard);
 }
 
 .err-code {
-    font-weight: 800;
-    line-height: 1;
-    font-size: clamp(4.5rem, 18vw, 8rem);
-    letter-spacing: -0.04em;
+    font-weight: var(--fw-display);
+    line-height: 0.85;
+    font-size: clamp(5rem, 20vw, 9rem);
+    letter-spacing: -0.05em;
     color: var(--brand);
     margin: 0;
 }
@@ -2822,15 +2896,17 @@ footer {
 }
 
 .err-link-card {
-    border: 1px solid rgba(116, 31, 34, 0.15);
-    border-radius: var(--radius-md);
+    border: var(--border-thick) solid var(--structure);
+    border-top: var(--border-bold) solid var(--brand);
+    border-radius: 0;
     padding: 18px 14px;
     background: var(--rose-50);
-    transition: box-shadow 0.2s ease;
+    transition: box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .err-link-card:hover {
-    box-shadow: var(--shadow-e2);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hard);
 }
 
 .err-link-card .lbl {
@@ -2929,4 +3005,131 @@ footer {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* =====================================================================
+   UNIT 9 — CONSTRUCTIVIST COMPONENT LAYER
+   Reusable geometric vocabulary shared across every page. The rule of
+   thumb: this geometry frames the CHROME (headers, section breaks,
+   stat displays, eyebrows, dividers). Content surfaces — problem text,
+   tables, forms — stay clean and legible. Square corners, thick ink
+   rules, hard offset shadows, solid color blocks, bold display type.
+   ===================================================================== */
+
+/* Thick structural divider — replaces timid <hr> between sections. */
+.con-rule {
+    height: var(--border-bold);
+    border: 0;
+    background: var(--structure);
+    margin: var(--sp-10) 0;
+    opacity: 1;
+}
+
+.con-rule--brand { background: var(--brand); }
+
+.con-rule--thin { height: var(--border-heavy); }
+
+/* Signature motif: a diagonal maroon/ink hazard-stripe bar. Use sparingly
+   as a brand accent (section tops, band edges, the navbar underline). */
+.con-stripe {
+    height: 10px;
+    border: 0;
+    margin: 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--brand) 0,
+        var(--brand) 14px,
+        var(--structure) 14px,
+        var(--structure) 28px
+    );
+}
+
+/* Color-blocked band — a solid maroon field with cream content. The
+   backbone of Constructivist layout. */
+.con-band {
+    background: var(--brand);
+    color: #f4f1ea;
+    border-top: var(--border-bold) solid var(--structure);
+    border-bottom: var(--border-bold) solid var(--structure);
+    padding: var(--sp-12) 0;
+}
+
+.con-band h1, .con-band h2, .con-band h3,
+.con-band p, .con-band .con-eyebrow { color: #f4f1ea; }
+
+/* Diagonal section edges via clip-path. Pair -b (cut bottom) with the
+   following section's natural top, or -t to bite into the top. */
+.con-diagonal-b { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), 0 100%); }
+.con-diagonal-t { clip-path: polygon(0 48px, 100% 0, 100% 100%, 0 100%); }
+
+@media (max-width: 767.98px) {
+    .con-diagonal-b { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), 0 100%); }
+    .con-diagonal-t { clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%); }
+}
+
+/* Eyebrow label: small uppercase kicker led by a solid maroon square. */
+.con-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-75);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+}
+
+.con-eyebrow::before {
+    content: "";
+    width: 0.7em;
+    height: 0.7em;
+    background: var(--brand);
+    flex: 0 0 auto;
+}
+
+/* Oversized display heading/number treated as a geometric object. */
+.display-number {
+    font-weight: var(--fw-display);
+    font-size: var(--fs-display);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+}
+
+.display-heading {
+    font-weight: var(--fw-display);
+    font-size: var(--fs-400);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+}
+
+/* Constructivist card: thick ink edge + hard offset shadow, optional
+   lift on hover (drives toward the shadow). Use for clickable tiles. */
+.con-card {
+    background: var(--surface);
+    border: var(--border-thick) solid var(--structure);
+    box-shadow: var(--shadow-hard);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+a.con-card:hover,
+.con-card--interactive:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--structure);
+}
+
+/* A bold maroon accent bar pinned to a card/panel's leading edge. */
+.con-accent-l { border-left: var(--border-bold) solid var(--brand); }
+.con-accent-t { border-top: var(--border-bold) solid var(--brand); }
+
+/* Hard-shadow opt-in utilities for one-off elements. */
+.shadow-hard { box-shadow: var(--shadow-hard); }
+.shadow-hard-brand { box-shadow: var(--shadow-hard-brand); }
+
+/* Honor reduced-motion: kill the translate lifts (shadows remain). */
+@media (prefers-reduced-motion: reduce) {
+    .btn:not(:disabled):hover,
+    a.con-card:hover,
+    .con-card--interactive:hover { transform: none; }
 }

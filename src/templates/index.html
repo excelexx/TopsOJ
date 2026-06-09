@@ -5,113 +5,103 @@
 
 {% block main %}
 <style>
-    /* Unit 7 — dashboard elevation (extends style.css definitions) */
+    /* Unit 7 — dashboard, Constructivist: square tiles, ink edges, hard
+       offset shadows, display numerals. Extends style.css definitions. */
     @media (prefers-reduced-motion: reduce) {
         .stat-tile, .post-card, #announcement-filter .filter-pill,
-        .hero-stats .hero-header .btn-outline-primary {
-            transition: none !important;
-        }
+        .hero-stats .hero-header .btn-outline-primary { transition: none !important; }
+        .hero-stats .stat-tile:hover { transform: none; }
     }
 
-    /* Stat grid: guarantee no horizontal scroll at 375px */
-    .hero-stats .stat-grid {
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    /* The hero is a solid maroon color block anchored by an ink rule. */
+    .hero-stats {
+        background: var(--brand) !important;
+        border: var(--border-thick) solid var(--structure);
+        box-shadow: var(--shadow-e3);
+        color: #f4f1ea;
     }
+    .hero-stats .hero-header { background: transparent; border: 0; padding: 0; margin-bottom: var(--sp-6); }
+    .hero-stats .hero-title { color: #f4f1ea; font-weight: var(--fw-display); text-transform: uppercase; letter-spacing: -0.01em; }
+    .hero-stats .hero-title__name { color: var(--taupe); }
+    .hero-stats .hero-lead { color: rgba(244, 241, 234, 0.82) !important; }
+    .hero-stats .hero-header .btn {
+        min-height: 44px; display: inline-flex; align-items: center;
+        background: #f4f1ea; color: var(--brand); border: var(--border-thick) solid var(--structure);
+        font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .hero-stats .hero-header .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); color: var(--brand-darker); }
+
+    /* Stat grid: guarantee no horizontal scroll at 375px */
+    .hero-stats .stat-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
     @media (max-width: 400px) {
-        .hero-stats .stat-grid {
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
+        .hero-stats .stat-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
     }
     .hero-stats .stat-tile {
         min-width: 0;
-        transition: transform 0.18s ease, box-shadow 0.18s ease;
+        background: #f4f1ea;
+        border: var(--border-thick) solid var(--structure);
+        box-shadow: none;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .hero-stats .stat-tile:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(116, 31, 34, 0.12);
-    }
-    .hero-stats .stat-value { overflow-wrap: anywhere; }
-    .dark .hero-stats .stat-tile:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    .hero-stats .stat-tile:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-hard); }
+    .hero-stats .stat-label { color: var(--brand); }
+    .hero-stats .stat-value { overflow-wrap: anywhere; color: var(--structure); font-weight: var(--fw-display); font-size: var(--fs-200); line-height: 1; }
+    .hero-stats .stat-value.stat-value--sm { font-size: var(--fs-125); font-weight: 800; }
+    .hero-stats .stat-value a { color: var(--structure); }
+    .hero-stats .stat-sub { color: var(--text-muted); }
+    .dark .hero-stats .stat-tile { background: var(--dark-surface); }
+    .dark .hero-stats .stat-label { color: var(--rose); }
+    .dark .hero-stats .stat-value, .dark .hero-stats .stat-value a { color: var(--dark-text); }
 
-    .hero-stats .hero-header .btn-outline-primary {
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-        transition: transform 0.18s ease, box-shadow 0.18s ease,
-                    background-color 0.18s ease, color 0.18s ease;
-    }
-    .hero-stats .hero-header .btn-outline-primary:hover { transform: translateY(-1px); }
-    .hero-stats .hero-header .btn-outline-primary:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.3);
-    }
+    /* Section heading: eyebrow + display + rule */
+    .home-section-head { margin: var(--sp-10) 0 var(--sp-5); }
+    .home-section-head .display-heading { font-size: var(--fs-300); margin: var(--sp-1) 0 0; }
 
-    /* Announcement filter pills */
+    /* Announcement filter: square block buttons */
     #announcement-filter .filter-pill {
-        border-radius: 999px;
+        border-radius: 0;
         min-height: 38px;
         padding: 0.35rem 0.95rem;
-        font-weight: 600;
-        transition: transform 0.15s ease, background-color 0.15s ease,
-                    color 0.15s ease, box-shadow 0.15s ease;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
-    #announcement-filter .filter-pill:hover { transform: translateY(-1px); }
-    #announcement-filter .filter-pill:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.3);
-    }
-    #announcement-filter .filter-pill.active { box-shadow: 0 4px 12px rgba(116, 31, 34, 0.22); }
-    .dark #announcement-filter .filter-pill.active { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+    #announcement-filter .filter-pill:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-e1); }
+    #announcement-filter .filter-pill:focus-visible { outline: none; box-shadow: 0 0 0 0.2rem var(--focus-ring); }
+    #announcement-filter .filter-pill.active { box-shadow: var(--shadow-e1); }
 
-    /* Announcement post cards */
-    .post-card { transition: box-shadow 0.18s ease; }
-    .post-card:hover { box-shadow: var(--shadow-e2); }
-    .dark .post-card:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
-    .post-card .see-more { text-decoration: none; font-weight: 600; }
+    /* Announcement post cards: ink edge + hard shadow on hover */
+    .post-card { transition: box-shadow 0.16s ease, transform 0.16s ease; }
+    .post-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); }
+    .post-card .see-more { text-decoration: none; font-weight: 700; }
     .post-card .see-more:hover { text-decoration: underline; }
 
     /* Admin edit/delete actions pinned to the card corner */
     .post-card-action {
-        position: absolute;
-        top: 12px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 28px;
-        height: 28px;
+        position: absolute; top: 12px;
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 28px; height: 28px;
     }
     .post-card-action--edit { right: 40px; }
     .post-card-action--delete { right: 12px; }
 
-    /* Friendly empty states */
+    /* Empty states: square, ink-dashed */
     .announcements-empty {
-        border: 1px dashed rgba(116, 31, 34, 0.3);
-        border-radius: 16px;
-        padding: 40px 24px;
-        text-align: center;
-        color: #6b5b5d;
-        background: #fff9f7;
+        border: var(--border-thick) dashed var(--surface-border);
+        padding: 40px 24px; text-align: center;
+        color: var(--text-muted); background: var(--rose-50);
         margin: 20px 0;
     }
-    .announcements-empty .announcements-empty__icon {
-        font-size: 2rem;
-        margin-bottom: 8px;
-        color: #741f22;
-    }
+    .announcements-empty .announcements-empty__icon { font-size: 2rem; margin-bottom: 8px; color: var(--brand); }
     .upcoming-contests-empty {
-        border: 1px dashed rgba(116, 31, 34, 0.25);
-        border-radius: 12px;
-        padding: 16px;
-        text-align: center;
-        color: #6c757d;
-        background: #fff9f7;
+        border: var(--border-thin) dashed var(--surface-border);
+        padding: 16px; text-align: center;
+        color: var(--text-muted); background: var(--rose-50);
         margin-bottom: 8px;
     }
     .dark .announcements-empty, .dark .upcoming-contests-empty {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-        color: var(--dark-muted);
+        background: var(--dark-surface-2); border-color: var(--dark-border); color: var(--dark-muted);
     }
     .dark .announcements-empty .announcements-empty__icon { color: var(--dark-muted); }
 
@@ -120,45 +110,27 @@
     .leaderboard-tabs__scroll th:nth-child(2) { width: 53%; }
     .leaderboard-tabs__scroll th:nth-child(3) { width: 25%; }
 
-    /* Leaderboard tabs nav: states + touch targets */
-    .leaderboard-tabs__nav .nav-link {
-        min-height: 40px;
-        transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    .leaderboard-tabs__nav .nav-link:hover {
-        color: #5b1923;
-        background-color: rgba(91, 25, 35, 0.05);
-        border-radius: 999px;
-    }
-    .leaderboard-tabs__nav .nav-link:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.3);
-        border-radius: 999px;
-    }
+    /* Leaderboard tabs nav: square states + touch targets */
+    .leaderboard-tabs__nav .nav-link { min-height: 40px; transition: background-color 0.15s ease, color 0.15s ease; }
+    .leaderboard-tabs__nav .nav-link:hover { color: #5b1923; background-color: rgba(91, 25, 35, 0.05); border-radius: 0; }
+    .leaderboard-tabs__nav .nav-link:focus-visible { outline: none; box-shadow: 0 0 0 0.2rem var(--focus-ring); border-radius: 0; }
     .leaderboard-tabs__link:hover { text-decoration: underline; }
 
     /* Upcoming contests list links */
-    .upcoming-contests-list a {
-        text-decoration: none;
-        font-weight: 600;
-        transition: color 0.15s ease;
-    }
+    .upcoming-contests-list a { text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
     .upcoming-contests-list a:hover { color: #741f22; text-decoration: underline; }
-    .upcoming-contests-card .view-all-link {
-        min-height: 40px;
-        align-items: center;
-        text-decoration: none;
-    }
+    .upcoming-contests-card .view-all-link { min-height: 40px; align-items: center; text-decoration: none; }
     .upcoming-contests-card .view-all-link:hover { text-decoration: underline; }
     .dark .upcoming-contests-list a:hover { color: var(--dark-link, #7bd7ff); }
 </style>
 <section class="card hero-stats">
     <div class="hero-header">
         <div>
-            <h1 class="hero-title">Welcome back{% if session.get("username") %}, {{ session.get("username") }}{% endif %}.</h1>
-            <p class="text-muted mb-0">Track your momentum and keep an eye on the next contest.</p>
+            <span class="con-eyebrow" style="color: var(--taupe);">Dashboard</span>
+            <h1 class="hero-title">Welcome back{% if session.get("username") %}, <span class="hero-title__name">{{ session.get("username") }}</span>{% endif %}.</h1>
+            <p class="hero-lead mb-0">Track your momentum and keep an eye on the next contest.</p>
         </div>
-        <a class="btn btn-outline-primary" href="/contests">View contests</a>
+        <a class="btn" href="/contests">View contests</a>
     </div>
     <div class="stat-grid">
         <div class="stat-tile">
@@ -183,7 +155,7 @@
         </div>
         <div class="stat-tile">
             <span class="stat-label">Next contest</span>
-            <span class="stat-value">
+            <span class="stat-value stat-value--sm">
                 {% if next_contest %}
                     {{ next_contest["name"] }}
                 {% else %}
@@ -200,7 +172,11 @@
         </div>
     </div>
 </section>
-<h1>Announcements</h1>
+<div class="home-section-head">
+    <span class="con-eyebrow">Latest</span>
+    <h1 class="display-heading">Announcements</h1>
+</div>
+<hr class="con-rule con-rule--thin">
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.
