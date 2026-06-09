@@ -8,7 +8,9 @@
 {% endblock %}
 
 {% block main %}
-<h1>{{problem_name}} Rankings</h1>
+<p class="con-eyebrow">Rankings</p>
+<h1 class="display-heading">{{problem_name}} Rankings</h1>
+<div class="con-rule con-rule--brand rankings-head-rule"></div>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.

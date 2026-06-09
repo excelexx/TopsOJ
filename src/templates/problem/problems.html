@@ -8,7 +8,11 @@
 {% endblock %}
 
 {% block main %}
-<h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
+<header class="problems-page-head">
+    <p class="con-eyebrow">Practice</p>
+    <h1 class="display-heading">{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
+    <div class="con-rule con-rule--brand"></div>
+</header>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         <span>There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.</span><br>
@@ -192,7 +196,7 @@
                 </tbody>
             </table>
         {% else %}
-            <div class="card problems-empty-state border-0">
+            <div class="card problems-empty-state">
                 <div class="card-body d-flex flex-column align-items-center justify-content-center text-center p-4">
                     <span class="problems-empty-state__icon" aria-hidden="true">
                         <i class="fa fa-search"></i>

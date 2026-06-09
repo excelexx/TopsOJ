@@ -9,7 +9,8 @@
 {% endblock %}
 
 {% block main %}
-<h1>
+<p class="con-eyebrow">Problem</p>
+<h1 class="problem-detail-title">
     {% if data["solved"] %}
         <img class="svg-green icon" src="/assets/images/check.svg"
              alt="Solved" onerror="this.src='/assets/images/check.png'">
@@ -49,7 +50,7 @@
         </div>
     </div>
 {% endif %}
-<hr>
+<div class="con-rule con-rule--brand problem-detail-rule"></div>
 {% set zen_tag_query = "" %}
 {% if tags %}
     {% set zen_tag_query = "?tags=" ~ (tags|join(",")) %}
