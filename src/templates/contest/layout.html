@@ -1,39 +1,12 @@
 {% extends "layout.html" %}
+{% block preload %}
+<link href="/assets/css/pages/contest.css" rel="stylesheet">
+{% endblock %}
 {% block post_main %}
 {% if time_left and not ended %}
-<style>
-    /* Visual refinement only — JS sets position/animation, so do not change
-       layout-affecting properties the drag logic relies on. */
-    #floatingWidget.floating-widget {
-        border-radius: 14px;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
-        height: auto;
-        min-height: 60px;
-        padding: 12px 14px;
-        max-width: calc(100vw - 24px);
-    }
-    #floatingWidget .widget-header {
-        gap: 8px;
-        letter-spacing: .01em;
-    }
-    #floatingWidget .time-left {
-        font-variant-numeric: tabular-nums;
-        font-weight: 700;
-    }
-    @media (max-width: 480px) {
-        #floatingWidget.floating-widget {
-            right: 12px;
-            bottom: 12px;
-            width: 168px;
-        }
-        #floatingWidget .widget-header {
-            font-size: 16px !important;
-        }
-    }
-</style>
 <div class="floating-widget" id="floatingWidget">
-    <div class="widget-header" style="font-size: 20px;">
-        <span >Time left: </span>
+    <div class="widget-header">
+        <span>Time left: </span>
         <strong><strong><span class="time-left" id="timer"></span></strong></strong>
     </div>
 </div>
@@ -79,7 +52,6 @@
     let minutes = 0;
     let seconds = 0;
     timerElement.textContent = '{{ time_left }}';
-    document.querySelector("#floatingWidget").style.animation = "grow-shrink ease-in-out 2s infinite";
     {% if first_time %}
         windowAlert();
     {% endif %}
@@ -101,7 +73,7 @@
             "justify-content:center;background:rgba(0,0,0,0.72);color:#fff;text-align:center;";
         overlay.innerHTML =
             '<div style="max-width:480px;padding:32px;">' +
-            '<h2 style="margin-bottom:12px;">⏱ Time’s up!</h2>' +
+            '<h2 style="margin-bottom:12px;">Time’s up!</h2>' +
             '<p style="font-size:18px;margin-bottom:0;">' + message + '</p></div>';
         document.body.appendChild(overlay);
     }

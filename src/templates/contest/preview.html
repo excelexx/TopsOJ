@@ -4,18 +4,17 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-<h1>Preview Answers</h1>
+<h1 class="mb-4">Preview Answers</h1>
 <form method="post">
     {% for pid in problems %}
-        <div class="mb-3">
+        <div class="preview-problem">
             <div id="problem-{{ pid }}" class="mb-2"></div>
             <input class="form-control" type="text" name="{{ pid }}" value="{{ answers.get(pid, '') }}" placeholder="Answer for {{ pid }}">
         </div>
-        <hr>
     {% endfor %}
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-    <button class="btn btn-secondary" type="submit" name="save">Save Changes</button>
-    <button class="btn btn-primary" type="submit" name="finalize" value="1">Submit All</button>
+    <button class="btn btn-outline-brand" type="submit" name="save">Save Changes</button>
+    <button class="btn btn-brand" type="submit" name="finalize" value="1">Submit All</button>
 </form>
 {% endblock %}
 

@@ -4,72 +4,23 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-<style>
-    .contestpage-title {
-        font-weight: 700;
-        margin-bottom: 16px;
-    }
-    .contestpage-actions {
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-    .contestpage-actions .btn {
-        border-radius: 12px;
-        min-height: 48px;
-        font-weight: 600;
-        transition: transform .12s ease, box-shadow .15s ease;
-    }
-    .contestpage-actions .btn:not([disabled]):hover,
-    .contestpage-actions .btn:not([disabled]):focus-visible {
-        transform: translateY(-1px);
-        box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
-    }
-    .contestpage-actions .btn.btn-primary {
-        background-color: #741f22;
-        border-color: #741f22;
-    }
-    .contestpage-actions .btn.btn-primary:hover,
-    .contestpage-actions .btn.btn-primary:focus-visible {
-        background-color: #5b1b21;
-        border-color: #5b1b21;
-    }
-    .contestpage-meta .badge {
-        font-weight: 600;
-        font-size: .85em;
-    }
-    .contestpage-card.post-card {
-        border-radius: 16px;
-    }
-    .contestpage-card .dt {
-        text-decoration: none;
-        border-bottom: 1px dotted currentColor;
-    }
-    .contestpage-card .dt:hover {
-        border-bottom-style: solid;
-    }
-    .dark .contestpage-actions .btn.btn-secondary {
-        background-color: var(--dark-surface-2);
-        border-color: var(--dark-border);
-        color: var(--dark-text);
-    }
-</style>
 <h1 class="contestpage-title">Contest Page For "{{ contest_info['name'] }}"</h1>
 <div class="btn-group d-flex contestpage-actions">
     {% if logged_in %}
-        <a href="/contest/{{ contest_info['id'] }}?fcp=True" id="join" class="btn btn-lg btn-primary flex-fill">Join Contest</a>
+        <a href="/contest/{{ contest_info['id'] }}?fcp=True" id="join" class="btn btn-lg btn-brand flex-fill">Join Contest</a>
     {% else %}
-        <a id="join" class="btn btn-lg btn-danger flex-fill" disabled>Log in to Participate!</a>
+        <a id="join" class="btn btn-lg btn-secondary flex-fill disabled" disabled>Log in to Participate!</a>
     {% endif %}
     {% if contest_info['scoreboard_visible'] %}
-        <a href="/contest/{{ contest_info['id'] }}/scoreboard" class="btn btn-lg btn-secondary flex-fill">View Scoreboard</a>
+        <a href="/contest/{{ contest_info['id'] }}/scoreboard" class="btn btn-lg btn-outline-brand flex-fill">View Scoreboard</a>
     {% else %}
-        <a id="join" class="btn btn-lg btn-danger flex-fill" disabled>Scoreboard Hidden</a>
+        <a class="btn btn-lg btn-secondary flex-fill disabled" disabled>Scoreboard Hidden</a>
     {% endif %}
 </div>
-<div class="fs-3 mt-2 contestpage-meta">
-    Contest Style: <span class="badge bg-primary">{{ contest_info['style']|upper }}</span><br>
-    Contest Group ID: <span class="badge bg-primary">{{ contest_info['group_id'] }}</span><hr>
-    {% if contest_info['group_id'] != None %}    
+<div class="contestpage-meta">
+    <span>Contest Style: <span class="contest-chip contest-chip--brand">{{ contest_info['style']|upper }}</span></span>
+    <span>Contest Group ID: <span class="contest-chip contest-chip--muted">{{ contest_info['group_id'] }}</span></span>
+    {% if contest_info['group_id'] != None %}
 <!--<span class="fs-5">If you participate in this contest, you will <b>NOT</b> be able to participate in the following contest(s):</span>
     <ul style="max-height: 600px; overflow: auto;">
         {% for contest in group_contests %}
@@ -78,36 +29,42 @@
     </ul> <hr>-->
     {% endif %}
 </div>
-<div class="card post-card contestpage-card" style="max-height: 600px;{% if contest_info['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
+<div class="card post-card contest-card contestpage-card{% if contest_info['rated'] %} contest-card--rated{% endif %}" style="max-height: 600px;">
     <div class="see-more-wrapper">
-        <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
+        <a href="#" class="see-more">See More</a>
     </div>
-    {% if contest_info['rated'] %}
-        <p style="margin-bottom: 0; font-size: 20px; background: linear-gradient(90deg, #00bcd4, #8e44ad); -webkit-background-clip: text; color: transparent!important;"><b>Rated</b></p>
-    {% else %}
-        <p style="margin-bottom: 0; font-size: 20px; color: gray!important;"><b>Unrated</b></p>
-    {% endif %}
-    <p style="margin-bottom: 0; font-size: 20px;"><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest_info["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest_info["start"].split(' ')[0]+'T'+contest_info["start"].split(' ')[1] }}">{{ contest_info["start"] }} Eastern</a></p>
-    <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest_info["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest_info["end"].split(' ')[0]+'T'+contest_info["end"].split(' ')[1] }}">{{ contest_info["end"] }} Eastern</a></p>
-    {% if contest_info['use_window_timer'] %}
-        <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest_info['window_time_seconds'] }}</p>
-    {% endif %}<br>
+    <div class="contest-card__head">
+        <span class="contest-card__chips">
+            {% if contest_info['rated'] %}
+                <span class="contest-chip contest-chip--rated">Rated</span>
+            {% else %}
+                <span class="contest-chip contest-chip--muted">Unrated</span>
+            {% endif %}
+        </span>
+    </div>
+    <div class="contest-card__meta">
+        <p><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest_info["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest_info["start"].split(' ')[0]+'T'+contest_info["start"].split(' ')[1] }}">{{ contest_info["start"] }} Eastern</a></p>
+        <p><b>End (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest_info["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest_info["end"].split(' ')[0]+'T'+contest_info["end"].split(' ')[1] }}">{{ contest_info["end"] }} Eastern</a></p>
+        {% if contest_info['use_window_timer'] %}
+            <p><b>Window Time (Seconds):</b> {{ contest_info['window_time_seconds'] }}</p>
+        {% endif %}
+    </div>
     <div id="contest-desc" class="hidden smarkdown"></div>
     {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-        <a href="/contest/{{ contest_info['id'] }}/edit"
-        style="position: absolute; top: 12px; right: 36px;">
-            <img src="/assets/images/pencil.svg"
-                onerror="this.src='/assets/images/pencil.png'"
-                alt="Edit contest"
-                class="icon svg-brand growable">
-        </a>
-        <a href="/contest/{{ contest_info['id'] }}/delete"
-        style="position: absolute; top: 12px; right: 16px;">
-            <img src="/assets/images/trash.svg"
-                onerror="this.src='/assets/images/trash.png'"
-                alt="Delete contest"
-                class="icon svg-brand growable">
-        </a>
+        <div class="contest-card__tools">
+            <a href="/contest/{{ contest_info['id'] }}/edit">
+                <img src="/assets/images/pencil.svg"
+                    onerror="this.src='/assets/images/pencil.png'"
+                    alt="Edit contest"
+                    class="icon svg-brand">
+            </a>
+            <a href="/contest/{{ contest_info['id'] }}/delete">
+                <img src="/assets/images/trash.svg"
+                    onerror="this.src='/assets/images/trash.png'"
+                    alt="Delete contest"
+                    class="icon svg-brand">
+            </a>
+        </div>
     {% endif %}
 </div>
 {% endblock %}

@@ -4,100 +4,10 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-<style>
-    .lb-table {
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        overflow: hidden;
-    }
-
-    .lb-table thead th {
-        position: sticky;
-        top: 0;
-        z-index: 2;
-        font-size: .8125rem;
-        letter-spacing: .03em;
-        text-transform: uppercase;
-        white-space: nowrap;
-    }
-
-    .lb-table tbody tr:nth-of-type(even) > * {
-        background-color: rgba(15, 23, 42, 0.025);
-    }
-
-    .lb-table tbody td {
-        vertical-align: middle;
-    }
-
-    .lb-table tbody tr.lb-rank-1 > td:first-child,
-    .lb-table tbody tr.lb-rank-2 > td:first-child,
-    .lb-table tbody tr.lb-rank-3 > td:first-child {
-        border-left: 4px solid transparent;
-        font-weight: 700;
-    }
-
-    .lb-table tbody tr.lb-rank-1 > td:first-child { border-left-color: #D6BD38; }
-    .lb-table tbody tr.lb-rank-2 > td:first-child { border-left-color: #9aa3b2; }
-    .lb-table tbody tr.lb-rank-3 > td:first-child { border-left-color: #CD7F32; }
-
-    /* admin action icons: comfortable touch targets + interactive states */
-    .lb-table td a img.icon {
-        width: 20px;
-        height: 20px;
-        padding: 4px;
-        box-sizing: content-box;
-        border-radius: 8px;
-        transition: background-color .15s ease, transform .15s ease;
-        cursor: pointer;
-    }
-
-    .lb-table td a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 28px;
-        min-height: 28px;
-    }
-
-    .lb-table td a:hover img.icon {
-        background-color: rgba(116, 31, 34, 0.1);
-        transform: translateY(-1px);
-    }
-
-    .lb-table td a:hover .scoreboard-dq {
-        background-color: rgba(220, 53, 69, 0.14);
-    }
-
-    .lb-empty {
-        text-align: center;
-        padding: 40px 16px;
-        color: #6b7280;
-    }
-
-    .lb-empty .lb-empty-icon {
-        font-size: 2rem;
-        opacity: .5;
-        margin-bottom: 8px;
-        display: block;
-    }
-
-    .dark .lb-table {
-        border-color: var(--dark-border);
-    }
-
-    .dark .lb-table tbody tr:nth-of-type(even) > * {
-        background-color: rgba(255, 255, 255, 0.03);
-    }
-
-    .dark .lb-empty {
-        color: var(--dark-muted);
-    }
-</style>
 {% if frozen %}
-<div class="alert alert-primary d-flex align-items-center" role="alert">
-    <span style="font-size: 1.3rem; margin-right: 8px;">&#10052;</span>
-    <div><b>Scoreboard frozen.</b> Standings are shown as of the freeze and won't
-    update until the contest ends.</div>
+<div class="alert alert-primary" role="alert">
+    <b>Scoreboard frozen.</b> Standings are shown as of the freeze and won't
+    update until the contest ends.
 </div>
 {% endif %}
 {% if ended %}
@@ -111,11 +21,11 @@
     </button>
 </div>
 {% endif %}
-<div style="display: flex; align-items: center;">
+<div class="contest-heading">
     <h1><a href="{{ request.path[:-11] }}">{{ title }}</a></h1>
     {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-        <div class="dropdown" id="contest-dropdown" style="display: inline-block; margin-left: 15px;">
-            <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
+        <div class="dropdown contest-heading__actions" id="contest-dropdown">
+            <button class="btn btn-brand dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
             <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">
                     <li><a class="dropdown-item" href="{{ request.path[:-11] }}">Back to Contest</a></li>
                 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
@@ -128,8 +38,8 @@
             </ul>
         </div>
     {% elif ended or in_contest %}
-        <div class="dropdown" id="contest-dropdown" style="display: inline-block; margin-left: 15px;">
-            <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
+        <div class="dropdown contest-heading__actions" id="contest-dropdown">
+            <button class="btn btn-brand dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
             <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">
                 <li><a class="dropdown-item" href="{{ request.path[:-11] }}">Back to Contest</a></li>
             </ul>
@@ -162,13 +72,13 @@
     {% endif %}
 </div>
 
-<div style="overflow-x: auto;">
+<div class="lb-table-wrap">
     <table class="table table-hover table-full-width lb-table">
         <thead class="table-dark">
             <tr>
                 <th scope="col" style="width: 12%;">Rank</th>
                 <th scope="col" style="width: 45%;">Username</th>
-                <th scope="col" style="width: 18%;">Points</th>
+                <th scope="col" class="lb-num" style="width: 18%;">Points</th>
                 <th scope="col" style="width: 25%;">{% if window_time %}Time Taken (HH:MM:SS){% else %}Latest AC{% endif %}</th>
                 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                     <th scope="col" style="width: 10%">Actions</th>
@@ -182,7 +92,7 @@
                 <td class="username" data-rating="{{ data[i]["rating"] }}" data-admin="{{data[i]['admin']}}" {% if window_time and started and check_perm(["ADMIN", "SUPERADMIN"]) %}title="Started window at {{ data[i]['start_time'] }}, {% if started and data[i]["window_ended"] and check_perm(["ADMIN", "SUPERADMIN"]) %} (window ended){% endif %}" data-toggle="tooltip"{% endif %}>
                     <a href="/users/{{ data[i]["username"] }}/profile">{{ data[i]["username"] }}</a>
                 </td>
-                <td>{% if style == "amc" %}<b>{{ data[i]["points"] }}</b>/150{% else %}{{ data[i]["points"] }}{% endif %}</td>
+                <td class="lb-num">{% if style == "amc" %}<b>{{ data[i]["points"] }}</b>/150{% else %}{{ data[i]["points"] }}{% endif %}</td>
                 {% if data[i]["lastAC"] %}
                     {% if window_time %}
                         <td><code>{% if started %}{{ data[i]["time_taken"][1] }} ({{ data[i]["time_taken"][0] }} seconds){% endif %}</code></td>
@@ -228,20 +138,20 @@
             </tr>
             {% endfor %}
             {% if not data %}
-                <tr><td colspan="{% if check_perm(['ADMIN', 'SUPERADMIN']) %}5{% else %}4{% endif %}"><div class="lb-empty"><span class="lb-empty-icon">&#127942;</span>No one has scored yet. Be the first on the board!</div></td></tr>
+                <tr><td colspan="{% if check_perm(['ADMIN', 'SUPERADMIN']) %}5{% else %}4{% endif %}"><div class="lb-empty">No one has scored yet. Be the first on the board!</div></td></tr>
             {% endif %}
         </tbody>
     </table>
 </div>
 {% if hidden %}
-    <h1>Hidden Users</h1>
-    <div style="overflow-x: auto;">
+    <h1 class="contest-section-title">Hidden Users</h1>
+    <div class="lb-table-wrap">
         <table class="table table-hover table-full-width lb-table">
             <thead class="table-dark">
                 <tr>
                     <th scope="col" style="width: 12%;">Rank</th>
                     <th scope="col" style="width: 40%;">Username</th>
-                    <th scope="col" style="width: 18%;">Points</th>
+                    <th scope="col" class="lb-num" style="width: 18%;">Points</th>
                     <th scope="col" style="width: 30%;">{% if window_time %}Time Taken HH:MM:SS{% else %}Latest AC{% endif %}</th>
                     {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
                         <th scope="col" style="width: 10%">Actions</th>
@@ -253,7 +163,7 @@
                 <tr class="{% if i + 1 <= 3 %}lb-rank-{{ i + 1 }}{% endif %}">
                     <td>{{ i + 1 }}</td>
                     <td class="username">{{ hidden[i]["username"] }}</td>
-                    <td>{{ hidden[i]["points"] }}</td>
+                    <td class="lb-num">{{ hidden[i]["points"] }}</td>
                     {% if hidden[i]["lastAC"] %}
                         <td class="dt">{{ hidden[i]["lastAC"] }}</td>
                     {% else %}

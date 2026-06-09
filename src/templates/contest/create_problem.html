@@ -5,6 +5,7 @@
 
 {% block main %}
 {% set default_score_type = defaults.get('score_type') %}
+<div class="contest-form-page">
 <h1>Create Problem</h1>
 <form autocomplete="off" method="post" enctype="multipart/form-data">
     <div class="form-floating">
@@ -154,9 +155,10 @@
             <label for="filesubmission">File Submission?</label>
         </div>
     {% endif %}
-    <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Create">
+    <input class="btn btn-brand" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
+</div>
 {% endblock %}
 {% block script %}
 <script>

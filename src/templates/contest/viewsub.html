@@ -4,77 +4,13 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-    <style>
-        .viewsub-head {
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            margin-bottom: 18px;
-        }
-        .viewsub-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .viewsub-nav .badge {
-            font-size: 0.95rem;
-            padding: 10px 16px;
-            min-height: 44px;
-            display: inline-flex;
-            align-items: center;
-            border-radius: 999px;
-            transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
-        }
-        .viewsub-nav .badge:hover { filter: brightness(1.05); box-shadow: var(--shadow-e2, 0 8px 18px rgba(0, 0, 0, .12)); }
-        .viewsub-nav .badge:focus-visible { outline: 3px solid rgba(116, 31, 34, .35); outline-offset: 2px; }
-
-        .viewsub-card {
-            border: 1px solid var(--c-border, #e4e0d8);
-            border-radius: var(--radius-lg, 16px);
-            box-shadow: var(--shadow-e2, 0 8px 18px rgba(0, 0, 0, .08));
-            background: #fff;
-            padding: 22px 24px;
-            margin-bottom: 22px;
-        }
-        .viewsub-card h2 { font-weight: 700; }
-        .viewsub-score {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: var(--brand, #741f22);
-            margin-bottom: 6px;
-        }
-        .viewsub-pending {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #664d03;
-            background: #fff3cd;
-            border: 1px solid #ffecb5;
-            border-radius: 999px;
-            padding: 8px 16px;
-            font-weight: 700;
-        }
-        .submission-preview {
-            border: 1px solid var(--c-border, #e4e0d8);
-            border-radius: var(--radius-lg, 16px);
-            overflow: hidden;
-            background: #faf7f5;
-        }
-        .submission-preview img, .submission-preview iframe { display: block; }
-
-        .dark .viewsub-card { background: var(--dark-surface, #141925); border-color: var(--dark-border, #2a3244); }
-        .dark .viewsub-score { color: #f0a8ad; }
-        .dark .viewsub-pending { color: #f3c969; background: rgba(243, 201, 105, .14); border-color: rgba(243, 201, 105, .4); }
-        .dark .submission-preview { background: var(--dark-surface-2, #1b2232); border-color: var(--dark-border, #2a3244); }
-    </style>
-
     <h1 class="viewsub-head">
         Your Most Recent Submission for "{{ contest_info['name'] }}" - {{ problem_info['name'] }}
     </h1>
 
-    <div class="viewsub-nav">
-        <a href="/contest/{{contest_info['id']}}/problem/{{problem_info['problem_id']}}" class="badge bg-info rounded-pill growable">Back to Problem</a>
-        <a href="/contest/{{contest_info['id']}}" class="badge bg-secondary rounded-pill growable">Back to Contest</a>
+    <div class="contest-backlinks">
+        <a href="/contest/{{contest_info['id']}}/problem/{{problem_info['problem_id']}}" class="btn btn-outline-brand">Back to Problem</a>
+        <a href="/contest/{{contest_info['id']}}" class="btn btn-outline-brand">Back to Contest</a>
     </div>
 
     <div class="viewsub-card">

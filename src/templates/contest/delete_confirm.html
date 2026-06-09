@@ -3,14 +3,20 @@
 {% block title %}Delete {{ data }}{% endblock %}
 {% block active %}Contests{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/contest.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1 >Delete {{ data }}</h1>
-<p style="color: red;">
+<div class="contest-form-page">
+<h1>Delete {{ data }}</h1>
+<p class="contest-danger-note">
     Are you sure you want to delete the contest {{ data }}?
     This action is irreversible.
 </p>
 <form method="post">
-    <input class="btn btn-primary problem-submit-button" type="submit" value="Confirm">
+    <input class="btn btn-danger problem-submit-button" type="submit" value="Confirm">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
+</div>
 {% endblock %}

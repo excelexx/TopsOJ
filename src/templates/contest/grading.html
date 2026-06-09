@@ -6,41 +6,43 @@
 {% block main %}
 <h1>{{contest_info['name']}} {{problem_info['name']}} submission by {{ username }} ({{ user_id}})</h1>
 
-<a href="/contest/{{contest_info['id']}}/gradepage/{{problem_info['problem_id']}}" class="badge bg-info rounded-pill growable" style="font-size: 20px; padding: 10px;">Back to Grade Page</a>
-<a href="/contest/{{contest_info['id']}}" class="badge bg-secondary rounded-pill growable" style="font-size: 20px; padding: 10px; margin-left: 8px;">Back to Contest</a><br>
-<br>
-<div class="flex">
-    <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
-        {% if ext=='.pdf' %}
-            <iframe src="{{encoded}}" width="100%" height="600px"></iframe>
-        {% else %}
-            <img src="{{ encoded }}" width="100%">
-        {% endif %}
+<div class="contest-backlinks">
+    <a href="/contest/{{contest_info['id']}}/gradepage/{{problem_info['problem_id']}}" class="btn btn-outline-brand">Back to Grade Page</a>
+    <a href="/contest/{{contest_info['id']}}" class="btn btn-outline-brand">Back to Contest</a>
+</div>
+<div class="flex cproblem-layout">
+    <div class="cproblem-main">
+        <div class="submission-preview">
+            {% if ext=='.pdf' %}
+                <iframe src="{{encoded}}" width="100%" height="600px" style="border: none;"></iframe>
+            {% else %}
+                <img src="{{ encoded }}" width="100%">
+            {% endif %}
+        </div>
     </div>
 
-    <div style="flex: 1; padding: 6px;">
-        Assign an integer point value from <b>0</b> to <b>{{ problem_info['point_value'] }}</b> for this submission.
-        <form autocomplete="off" method="post" style="margin-bottom: 0.5rem; margin-top: 0.5rem;">
-            <input class="form-control"
-                name="point"
-                id="point"
-                placeholder="Point (integer)"
-                style="margin-bottom: 0.5rem;"
-                {% if curr_points != -1 %} value="{{ curr_points }}" {% endif %}
-                required>
-            <textarea class="form-control"
-                name="feedback"
-                id="feedback"
-                placeholder="Feedback"
-                style="margin-bottom: 0.5rem; height: 120px; resize: vertical;"
-                required>{% if feedback != "" %}{{ feedback }} {% endif %}</textarea>
-            <input class="btn btn-primary problem-submit-button" type="submit" id="submit" value="Submit">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-        </form>
+    <div class="cproblem-side">
+        <div class="grading-panel">
+            Assign an integer point value from <b>0</b> to <b>{{ problem_info['point_value'] }}</b> for this submission.
+            <form autocomplete="off" method="post" style="margin-bottom: 0.5rem; margin-top: 0.5rem;">
+                <input class="form-control"
+                    name="point"
+                    id="point"
+                    placeholder="Point (integer)"
+                    style="margin-bottom: 0.5rem;"
+                    {% if curr_points != -1 %} value="{{ curr_points }}" {% endif %}
+                    required>
+                <textarea class="form-control"
+                    name="feedback"
+                    id="feedback"
+                    placeholder="Feedback"
+                    style="margin-bottom: 0.5rem; height: 120px; resize: vertical;"
+                    required>{% if feedback != "" %}{{ feedback }} {% endif %}</textarea>
+                <input class="btn btn-brand problem-submit-button" type="submit" id="submit" value="Submit">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            </form>
+        </div>
     </div>
 
 </div>
-
-
-
 {% endblock %}
