@@ -47,3 +47,19 @@ def test_editeditorial_nonexistent_problem_returns_404(client, database):
     _login_admin(client, database)
     result = client.get('/problem/idontexist/editeditorial')
     assert result.status_code == 404
+
+
+def test_edit_problem_missing_point_value_is_400_not_500(client, database):
+    """A missing/blank point value used to raise int(None)/int('') -> 500.
+
+    It should now fall through to the required-fields validation (400).
+    """
+    _login_admin(client, database)
+    database.execute(
+        "INSERT INTO problems (id, name, point_value, category, flag) "
+        "VALUES ('p_pv', 'P', 10, 'general', 'ctf{x}')")
+    result = client.post('/problem/p_pv/edit', data={
+        'name': 'P', 'description_md': 'd', 'description_html': 'd',
+        'category': 'general', 'answer': 'ctf{x}'})  # no point_value
+    assert result.status_code == 400
+    assert b'required' in result.data
