@@ -5,6 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta name="theme-color" content="#741f22">
 
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
         <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
         <link href="/assets/css/style.css" rel="stylesheet">
         <link href="/static/favicon.png" rel="icon">
@@ -14,16 +17,17 @@
         <title>{% block title %}{% endblock %} &middot; TopsOJ</title>
 
         {% block preload %}{% endblock %}
-    </head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YR1ZCFGEG2"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
 
-    gtag('config', 'G-YR1ZCFGEG2');
-    </script>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-YR1ZCFGEG2"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-YR1ZCFGEG2');
+        </script>
+    </head>
     <body data-wrapped-pending="{{ 1 if wrapped_pending else 0 }}"
           data-wrapped-available="{{ 1 if wrapped_available else 0 }}"
           data-wrapped-seen="{{ 1 if wrapped_seen else 0 }}"
@@ -226,7 +230,8 @@
         <script src="/assets/js/bootstrap.bundle.min.js"></script>
         <script src="/assets/js/listformhandler.js"></script>
         <script src="/assets/js/jquery.min.js"></script>
-        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+        {# Plotly (~3.5MB) is only used by pages that include it themselves
+           (e.g. the profile rating graph) — it is deliberately not loaded here. #}
         <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/showdown/dist/showdown.min.js"></script>
         {% block script %}{% endblock %}

@@ -126,12 +126,15 @@ def update_interest():
 
 
     #calc the similarity between each user
-    users_similarity = numpy.zeros((users+1, users+1), dtype = float)
-
-    for i in range(1,users+1):
-        for j in range(i+1,users+1):
-            cache=cosine_similarity(users_wrongs[i],users_wrongs[j])
-            users_similarity[i][j]=users_similarity[j][i]=cache
+    #vectorized cosine similarity: normalize each row, then one matrix multiply
+    #replaces the previous O(users^2) Python loop of per-pair dot products
+    norms = numpy.linalg.norm(users_wrongs, axis=1)
+    safe_norms = numpy.where(norms == 0, 1, norms)
+    normalized = users_wrongs / safe_norms[:, None]
+    users_similarity = normalized @ normalized.T
+    #match the old loop's behavior: self-similarity stays 0 so argpartition
+    #doesn't pick the user themself as a nearest neighbor
+    numpy.fill_diagonal(users_similarity, 0)
 
 
     #this indicates a user's interest to a problem

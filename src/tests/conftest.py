@@ -35,6 +35,10 @@ def _reset_runtime_state():
     # weekly leaderboard) can't bleed into another.
     from services.cache import query_cache
     query_cache.invalidate()
+    # The submission_locks DDL runs once per process, but the database fixture
+    # drops every table between tests, so force re-creation for each test.
+    import helpers
+    helpers._SUBMISSION_LOCKS_READY = False
     for flag in ("maintenance_mode",):
         if os.path.exists(flag):
             os.remove(flag)

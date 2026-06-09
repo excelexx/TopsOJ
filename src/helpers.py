@@ -34,6 +34,7 @@ USER_PERM = {
 }
 
 _STREAK_COLUMNS_READY = False
+_SUBMISSION_LOCKS_READY = False
 STREAK_RESTORES_PER_MONTH = 2
 STREAK_GRACE_END = date(2026, 1, 27)
 MCQ_MAX_INCORRECT = 2
@@ -109,6 +110,28 @@ def ensure_streak_columns(db):
     _STREAK_COLUMNS_READY = True
 
 
+def ensure_submission_locks_table(db):
+    # Run the DDL once per process instead of on every submission; CREATE
+    # TABLE/INDEX IF NOT EXISTS still hits the schema on each call otherwise.
+    global _SUBMISSION_LOCKS_READY
+    if _SUBMISSION_LOCKS_READY:
+        return
+    db.execute(
+        ("CREATE TABLE IF NOT EXISTS submission_locks ("
+         "user_id integer NOT NULL, "
+         "problem_id text NOT NULL, "
+         "lock_type text NOT NULL, "
+         "lock_until text NOT NULL, "
+         "created_at text NOT NULL DEFAULT (datetime('now')), "
+         "PRIMARY KEY (user_id, problem_id, lock_type))")
+    )
+    db.execute(
+        ("CREATE INDEX IF NOT EXISTS idx_submission_locks_lookup "
+         "ON submission_locks(user_id, problem_id, lock_type, lock_until)")
+    )
+    _SUBMISSION_LOCKS_READY = True
+
+
 def refresh_streak_restores(db, user_id, today=None):
     ensure_streak_columns(db)
     if today is None:
@@ -144,19 +167,7 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
 ):
     from application import db
     ensure_streak_columns(db)
-    db.execute(
-        ("CREATE TABLE IF NOT EXISTS submission_locks ("
-         "user_id integer NOT NULL, "
-         "problem_id text NOT NULL, "
-         "lock_type text NOT NULL, "
-         "lock_until text NOT NULL, "
-         "created_at text NOT NULL DEFAULT (datetime('now')), "
-         "PRIMARY KEY (user_id, problem_id, lock_type))")
-    )
-    db.execute(
-        ("CREATE INDEX IF NOT EXISTS idx_submission_locks_lookup "
-         "ON submission_locks(user_id, problem_id, lock_type, lock_until)")
-    )
+    ensure_submission_locks_table(db)
     problem_data = data[0]
     contest_problem = bool(problem_data.get("contest_problem"))
     is_mcq = bool(problem_data.get("mcq")) or problem_data.get("problem_type") == "mcq"
