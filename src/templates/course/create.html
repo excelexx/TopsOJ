@@ -4,7 +4,8 @@
 {% block active %}Courses{% endblock %}
 
 {% block main %}
-<h1>Create Course</h1> <br>
+<span class="con-eyebrow">Learn</span>
+<h1 class="display-heading">Create Course</h1> <br>
 <form autocomplete="off" method="post" id="create" name="create" enctype="multipart/form-data">
     <div class="form-floating">
         <input class="form-control mb-3" type="text" id="id" name="id" placeholder="Course ID" required>
@@ -46,10 +47,10 @@
 
     <div class="form-control mb-3 border-0">
         <input type="checkbox" id="public" name="public">
-        <label for="pulbic">Public?</label>
+        <label for="public">Public?</label>
     </div>
 
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
+    <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

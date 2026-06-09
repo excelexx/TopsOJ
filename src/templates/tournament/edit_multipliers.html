@@ -3,8 +3,9 @@
 {% block title %}Edit Tournament Multipliers{% endblock %}
 {% block active %}Admin Console{% endblock %}
 
-{% block main %}
-<h1>Edit Tournament: {{ data['name'] }} - Multipliers</h1>
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
 
 The default multiplier for a contest is <b>1.0</b>. Note that the multiplier can have decimals. It is recommended to have only 1 decimal place.
 <p class="mt-2">
@@ -19,7 +20,7 @@ The default multiplier for a contest is <b>1.0</b>. Note that the multiplier can
     <div class="row mt-3">
         {% for contest in contests %}
         <div class="form-floating col-lg" id="{{ contest.contest_id }}-form">
-            <div class="card mb-3 team-card" id="team-{{ contest.contest_id }}" style="border: 2px solid #ddd;">
+            <div class="card mb-3 team-card ao-team-card" id="team-{{ contest.contest_id }}">
                 <div class="card-header">
                     <h5 class="card-title">Contest <b class="badge bg-secondary">{{ contest.contest_id }}</b></h5>
                     <div class="form-floating">
@@ -56,12 +57,7 @@ The default multiplier for a contest is <b>1.0</b>. Note that the multiplier can
         {% endfor %}
     </div>
 
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Submit">
+    <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
-{% endblock %}
-{% block script %}
-<script>
-
-</script>
 {% endblock %}

@@ -3,99 +3,114 @@
 {% block title %}Users{% endblock %}
 {% block active %}Admin Console{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Users</h1><br>
+<div class="ao-head">
+    <span class="con-eyebrow">Administration</span>
+    <h1>Users</h1>
+    <p class="ao-sub">Manage accounts, permissions, and bans.</p>
+    <hr class="con-rule con-rule--thin">
+</div>
 <div id="pagination" data-pages="{{ length }}"></div>
 <div id="confirm" style="display: none;">
-    <form method="post" style="margin-bottom: 1rem;">
+    <form method="post" class="mb-3">
         <input class="btn btn-danger" type="submit">
         <input type="hidden" name="user_id">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
     </form>
 </div>
 <div class="flex-desktop">
-    <div style="flex: 3.5; overflow-x: auto;">
-        <table class="table table-hover table-full-width">
-            <thead class="table-dark">
-                <tr>
-                    <th scope="col" style="width: 10%;">ID</th>
-                    <th scope="col" style="width: 20%;">Username</th>
-                    <th scope="col" style="width: 20%;">Email</th>
-                    <th scope="col" style="width: 20%;">Join Date</th>
-                    <th scope="col" style="width: 15%;">Perms</th>
-                    <th scope="col" style="width: 15%;">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for row in data %}
-                <tr>
-                    <td class="userid">{{ row["id"] }}</td>
-                    <td class="username
-                               {{ 'user-ban' if row['banned'] }}" data-rating="{{ row['rating'] }}"
-                                data-admin="{{ row['admin'] }}">
-                        <a href="/users/{{ row['username'] }}/profile"
-                               class="{{ 'user-ban' if row['banned'] }}"
-                                {% if row["banned"] %}
-                                    title="This user is banned"
-                                    data-toggle="tooltip"
-                                {% endif %}>
-                                {{ row["username"] }}
-                        </a>
-                    </td>
-                    <td>{{ row["email"] }}</td>
-                    <td class="dt">{{ row["join_date"] }}</td>
-                    <td>
-                        <form method="POST" action="/admin/updateperms?user_id={{ row['id'] }}" class="perm-select">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                            <select multiple name="perms" style="height: 0px; visibility: hidden;"
-                                multiselect-hide-x = "false">
-                                {% for name, id in perm_list.items() %}
-                                    <option value="{{ id }}"
-                                            {{ 'selected' if disp_perms.get(row['id']) and disp_perms[row['id']].get(id) }}>
-                                        {{ name }}
-                                    </option>
-                                {% endfor %}
-                            </select>
-                            <input type="submit" value="Update">
-                        </form>
-                    </td>
-                    <td data-id="{{ row['id'] }}" data-username="{{ row['username'] }}">
-                        <a href="#">
-                            <img src="/assets/images/restrict.svg"
-                                 onerror="this.src='/assets/images/restrict.png'"
-                                 class="svg-red icon users-ban"
-                                 alt="Ban/Unban user"
-                                 title="Ban/Unban user">
-                        </a>
-                        <a href="#">
-                            <img src="/assets/images/key.svg"
-                                 onerror="this.src='/assets/images/key.png'"
-                                 class="icon users-resetpass"
-                                 alt="Reset password"
-                                 title="Reset password">
-                        </a>
-                        <a href="#">
-                            <img src="/assets/images/star.png"
-                                 onerror="this.src='/assets/images/star.png'"
-                                 class="icon users-toggleadmcolor"
-                                 alt="toggle admin color"
-                                 title="toggle admin color">
-                        </a>
-                        <a href="#">
-                            <img src="/assets/images/trash.svg"
-                                 onerror="this.src='/assets/images/trash.png'"
-                                 class="icon svg-red users-delete"
-                                 alt="Delete user"
-                                 title="Delete user">
-                        </a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="ao-split-main">
+        <div class="ao-table-card">
+            <div class="ao-table-scroll">
+                <table class="table table-hover table-full-width">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col" class="num" style="width: 8%;">ID</th>
+                            <th scope="col" style="width: 20%;">Username</th>
+                            <th scope="col" style="width: 22%;">Email</th>
+                            <th scope="col" style="width: 18%;">Join Date</th>
+                            <th scope="col" style="width: 17%;">Perms</th>
+                            <th scope="col" style="width: 15%;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                        <tr>
+                            <td class="userid num font-mono">{{ row["id"] }}</td>
+                            <td class="username
+                                       {{ 'user-ban' if row['banned'] }}" data-rating="{{ row['rating'] }}"
+                                        data-admin="{{ row['admin'] }}">
+                                <a href="/users/{{ row['username'] }}/profile"
+                                       class="{{ 'user-ban' if row['banned'] }}"
+                                        {% if row["banned"] %}
+                                            title="This user is banned"
+                                            data-toggle="tooltip"
+                                        {% endif %}>
+                                        {{ row["username"] }}
+                                </a>
+                            </td>
+                            <td>{{ row["email"] }}</td>
+                            <td class="dt">{{ row["join_date"] }}</td>
+                            <td>
+                                <form method="POST" action="/admin/updateperms?user_id={{ row['id'] }}" class="perm-select">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                    <select multiple name="perms" aria-label="Permissions for {{ row['username'] }}" style="height: 0px; visibility: hidden;"
+                                        multiselect-hide-x = "false">
+                                        {% for name, id in perm_list.items() %}
+                                            <option value="{{ id }}"
+                                                    {{ 'selected' if disp_perms.get(row['id']) and disp_perms[row['id']].get(id) }}>
+                                                {{ name }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    <input type="submit" class="btn btn-sm btn-outline-brand mt-1" value="Update">
+                                </form>
+                            </td>
+                            <td data-id="{{ row['id'] }}" data-username="{{ row['username'] }}">
+                                <span class="ao-icon-actions" data-id="{{ row['id'] }}" data-username="{{ row['username'] }}">
+                                <a href="#">
+                                    <img src="/assets/images/restrict.svg"
+                                         onerror="this.src='/assets/images/restrict.png'"
+                                         class="svg-red icon users-ban"
+                                         alt="Ban/Unban user"
+                                         title="Ban/Unban user">
+                                </a>
+                                <a href="#">
+                                    <img src="/assets/images/key.svg"
+                                         onerror="this.src='/assets/images/key.png'"
+                                         class="icon users-resetpass"
+                                         alt="Reset password"
+                                         title="Reset password">
+                                </a>
+                                <a href="#">
+                                    <img src="/assets/images/star.png"
+                                         onerror="this.src='/assets/images/star.png'"
+                                         class="icon users-toggleadmcolor"
+                                         alt="toggle admin color"
+                                         title="toggle admin color">
+                                </a>
+                                <a href="#">
+                                    <img src="/assets/images/trash.svg"
+                                         onerror="this.src='/assets/images/trash.png'"
+                                         class="icon svg-red users-delete"
+                                         alt="Delete user"
+                                         title="Delete user">
+                                </a>
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-    <div style="flex: 1; margin-left: 12px;">
-        <div class="card sticky">
+    <div class="ao-split-side">
+        <div class="card sticky ao-side-card">
             <h3>Search Users</h3>
             <form>
                 <div class="form-floating">
@@ -105,7 +120,7 @@
                            placeholder="Username / Email">
                     <label for="search-q">Username / Email</label>
                 </div>
-                <input class="btn btn-outline-success" type="submit" value="Search">
+                <input class="btn btn-outline-brand" type="submit" value="Search">
             </form>
         </div>
     </div>

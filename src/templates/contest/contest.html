@@ -5,44 +5,11 @@
 
 {% if style in ["amc", "aime"] %}
 {% block preload %}
-
+{{ super() }}
 {% endblock %}
 {% endif %}
 
 {% block main %}
-<style>
-    .contest-detail-table {
-        border-radius: 14px;
-        overflow: hidden;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, .06);
-    }
-    .contest-detail-table thead th {
-        font-size: .8125rem;
-        letter-spacing: .03em;
-        text-transform: uppercase;
-    }
-    .contest-detail-table tbody tr {
-        transition: background-color .12s ease;
-    }
-    .contest-detail-table td a {
-        font-weight: 600;
-    }
-    #contest-dropdown .dropdown-toggle {
-        background-color: #741f22;
-        border-color: #741f22;
-        border-radius: 999px;
-        min-height: 44px;
-    }
-    #contest-dropdown .dropdown-toggle:hover,
-    #contest-dropdown .dropdown-toggle:focus-visible {
-        background-color: #5b1b21;
-        border-color: #5b1b21;
-    }
-    .contest-table-wrap {
-        overflow-x: auto;
-        border-radius: 14px;
-    }
-</style>
 {% if ended %}
     <div class="alert alert-info alert-dismissible fade show" role="alert">
         <span>This contest has ended, so solving a question will not contribute to your points or scoreboard.</span>
@@ -71,16 +38,16 @@
     </div>
 {% endif %}
 {% set style_display = {"standard": "Standard", "guts": "Guts", "amc": "AMC Style", "aime": "AIME Style", "full_solution": "Full Solution"} %}
-<div style="position: relative; margin-bottom: 0.5rem;">
-    <h1 style="display: inline;">{{ title }}</h1>
-        <span data-toggle="tooltip" title="This is a(n) {{ style_display.get(style, style|title) }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ style_display.get(style, style|title)|upper }}</span>
-        {% if private %}<a href="/organization/{{ private_org }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ org_name }}"' data-toggle="tooltip">Private</a>{% endif %}
+<div class="contest-heading">
+    <h1>{{ title }}</h1>
+    <span data-toggle="tooltip" title="This is a(n) {{ style_display.get(style, style|title) }} contest." class="contest-chip contest-chip--brand growable">{{ style_display.get(style, style|title)|upper }}</span>
+    {% if private %}<a href="/organization/{{ private_org }}" class="contest-chip contest-chip--muted growable" title='This contest is private to the organization "{{ org_name }}"' data-toggle="tooltip">Private</a>{% endif %}
+    <div class="contest-heading__actions">
         {% if style == 'standard' %}
-            <a class="btn btn-secondary ms-3" href="{{ request.path }}/preview">Preview/Submit Answers</a>
+            <a class="btn btn-outline-brand" href="{{ request.path }}/preview">Preview/Submit Answers</a>
         {% endif %}
-
-        <span class="dropdown" id="contest-dropdown" style="display: inline-flex; margin-left: 15px;">
-       	    <button class="btn btn-primary dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
+        <div class="dropdown" id="contest-dropdown">
+            <button class="btn btn-brand dropdown-toggle" data-bs-hover="dropdown"><b>Contest Actions</b><span class="caret"></span></button>
             <ul class="dropdown-menu dropdown-menu-end animate" id="contest-dropdown-menu" style="width: 200px;">
                 {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
                     <a class="dropdown-item" href="/admin/submissions?contest_id={{ request.path[9:] }}">All Submissions</a>
@@ -105,7 +72,7 @@
                         {% endif %}
                     {% endif %}
                 {% endif %}
-	    </ul>
+            </ul>
         </div>
     </div>
 </div>
@@ -121,11 +88,11 @@
 {% endif %}
 {% if style in ["guts", "standard", "full_solution"] %}
 {% if your_total %}
-<div class="alert alert-secondary py-2 d-flex flex-wrap justify-content-between align-items-center" role="status">
+<div class="contest-progress" role="status">
     <span><b>Your progress:</b> {{ your_solved }} / {{ your_total }} problem{{ '' if your_total == 1 else 's' }} solved
         &middot; <b>{{ your_points }}</b> point{{ '' if your_points == 1 else 's' }}</span>
-    <span class="progress" style="width: 180px; height: 10px;" aria-hidden="true">
-        <span class="progress-bar bg-success" role="progressbar"
+    <span class="contest-progress__track" aria-hidden="true">
+        <span class="contest-progress__fill"
               style="width: {{ ((your_solved / your_total) * 100) | round(0, 'floor') }}%;"></span>
     </span>
 </div>
@@ -201,12 +168,12 @@
                             <span data-toggle="tooltip" title="You have completed this set, you may no longer view it." style="cursor: not-allowed;">{{ row["name"] }}</span>
                         {% else %}
                             <span data-toggle="tooltip" title="You have not made all the required submissions to view this problem." style="cursor: not-allowed;">{{ row["name"] }}</span>
-                            <span class="badge bg-primary rounded-pill growable" style="padding: 7px; margin-left: 10px; cursor: pointer" id="req-view-{{ loop.index }}">Show/hide requirements</span> <br>
-                            <div style="display: none;" id="req-{{ loop.index }}">
-                                <span style="margin-top: 10px; margin-right: 10px; color: #741F22; font-size: 20px;"><b>Requirements:</b></span>
+                            <span class="contest-chip contest-chip--brand contest-req-toggle growable ms-2" id="req-view-{{ loop.index }}">Show/hide requirements</span> <br>
+                            <div style="display: none;" id="req-{{ loop.index }}" class="contest-req-list">
+                                <span class="contest-req-list__label">Requirements:</span>
                                 {% for req in row["required"] %}
 
-                                    <span data-toggle="tooltip" title="{% if submitted[req] %}Nice! {% endif %}You{% if submitted[req] %} have made a submission to {% else %} must submit to{% endif %} '{{ id_to_names[req] }}'{% if not submitted[req] %} to view this problem{% endif %}" class="badge {% if submitted[req] %}bg-secondary text-decoration-line-through{% else %}bg-info{% endif %} rounded-pill growable" style="padding: 7px; margin-right: 10px; margin-top: 10px; cursor: pointer;">{{ id_to_names[req] }}</span>
+                                    <span data-toggle="tooltip" title="{% if submitted[req] %}Nice! {% endif %}You{% if submitted[req] %} have made a submission to {% else %} must submit to{% endif %} '{{ id_to_names[req] }}'{% if not submitted[req] %} to view this problem{% endif %}" class="contest-chip {% if submitted[req] %}contest-chip--muted text-decoration-line-through{% else %}contest-chip--brand{% endif %} growable">{{ id_to_names[req] }}</span>
 
                                 {% endfor %}
                             </div>
@@ -233,19 +200,6 @@
     </table>
 </div>
 {% elif style == "amc" %}
-<style>
-    .dark .contest-problem p {
-        color: black !important;
-    }
-
-    .dark .contest-problem span {
-        color: black !important;
-    }
-
-    .dark .contest-problem div {
-        color: black !important;
-    }
-</style>
 {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
 <div id="confirm" class="hidden">
     <form method="post" style="margin-bottom: 1rem;" id="form-problem-delete">
@@ -260,13 +214,13 @@ Your progress is saved even if you leave the page.
 <div id="problems" class="hidden">
     <hr>
     {% for i in range(problem_cnt) %}
-        <div class="d-flex">
-            <span class="fw-bold fs-2 mb-1"><b><u>Problem {{ i + 1 }}</u></b></span>
+        <div class="amc-problem-head">
+            <span class="amc-problem-title">Problem {{ i + 1 }}</span>
             <span><a href="./{{ contest_id }}/problem/p{{ "%02d" % (i + 1) }}/edit" >
                 <img src="/assets/images/pencil.svg"
                     onerror="this.src='/assets/images/pencil.png'"
                     alt="Edit problem {{ i+1 }}"
-                    class="icon svg-brand growable mx-3 mt-3"
+                    class="icon svg-brand growable"
                     style="width: 16px; height: 16px;">
             </a></span>
             <span><a data-id="{{ contest_id }}"
@@ -277,21 +231,21 @@ Your progress is saved even if you leave the page.
                 <img src="/assets/images/trash.svg"
                     onerror="this.src='/assets/images/trash.png'"
                     alt="Delete announcement"
-                    class="icon svg-brand growable mt-3">
+                    class="icon svg-brand growable">
             </a></span>
         </div>
-        <div style="padding: 0.75em 1em 0; border: 1.5px solid #741f22; border-radius: 1em; background-color: #FCF5E5;" class="mb-3">
+        <div class="amc-problem-frame">
             <div id="problem-{{i}}" class="contest-problem"></div>
         </div>
-        <div class="d-flex">
-            <span style="flex: 0.5;" class="fw-bold">Select your option [P{{ i+1 }}]:</span>
-            <select class="form-select form-select-lg answer-choices lead fs-3" aria-label="Select option" id="select-{{ i+1 }}" style="flex: 3.5;">
-                <option class="lead fs-3" value="blank" selected>Blank</option>
-                <option class="lead fs-3" value="A">A</option>
-                <option class="lead fs-3" value="B">B</option>
-                <option class="lead fs-3" value="C">C</option>
-                <option class="lead fs-3" value="D">D</option>
-                <option class="lead fs-3" value="E">E</option>
+        <div class="amc-answer-row">
+            <span class="fw-bold">Select your option [P{{ i+1 }}]:</span>
+            <select class="form-select form-select-lg answer-choices" aria-label="Select option" id="select-{{ i+1 }}">
+                <option value="blank" selected>Blank</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
             </select>
         </div>
         <hr style="width: 100%;">
@@ -301,7 +255,7 @@ Your progress is saved even if you leave the page.
             <input type="hidden" name="p{{ i + 1 }}" value="blank">
         {% endfor %}
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-        <input class="btn btn-primary btn-lg" id="submit-btn" type="submit" value="Submit Answers" style="width: 100%;">
+        <input class="btn btn-brand btn-lg" id="submit-btn" type="submit" value="Submit Answers" style="width: 100%;">
     </form>
 </div>
 {% endif %}

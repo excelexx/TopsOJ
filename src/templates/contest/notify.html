@@ -4,8 +4,9 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
+<div class="contest-form-page">
 <h1>Notify Participants</h1>
-<p>This will send an email to all participants in your contest. Use this feature with caution.</p>
+<p class="text-muted">This will send an email to all participants in your contest. Use this feature with caution.</p>
 <form autocomplete="off" method="post" id="create" name="create">
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -21,7 +22,8 @@
               rows="20"
               placeholder="Message"
               required></textarea>
-    <input class="btn btn-primary" type="submit" name="submit" value="Notify">
+    <input class="btn btn-brand" type="submit" name="submit" value="Notify">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
+</div>
 {% endblock %}

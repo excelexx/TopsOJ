@@ -3,157 +3,62 @@
 {% block title %}Triangulate - Play{% endblock %}
 {% block active %}Math Gym{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/gym.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<style>
-    .tri-header {
-        margin-bottom: 1.25rem;
-    }
-
-    .tri-header h1 {
-        font-weight: 700;
-        font-size: 2rem;
-        margin-bottom: 0.25rem;
-    }
-
-    .tri-header .tri-sub {
-        color: #6c757d;
-        margin-bottom: 0;
-    }
-
-    .tri-launch {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        align-items: center;
-        margin: 1rem 0 1.5rem;
-    }
-
-    .dark .instructions {
-        background-color: var(--dark-surface-2)!important;
-        border-color: var(--dark-border)!important;
-        color: var(--dark-text)!important;
-    }
-
-    .dark .info-section {
-        background-color: var(--dark-surface)!important;
-    }
-
-    canvas {
-        cursor: crosshair;
-    }
-
-    .triangulate-time-left {
-        display: inline-block;
-        font-family: "Courier New", Courier, monospace;
-        font-size: 1.25rem;
-        font-weight: bold;
-        color: #1abc9c!important;
-        background-color: #496684;
-        padding: 6px 12px;
-        border-radius: 999px;
-        letter-spacing: 0.04em;
-    }
-
-    .gradient-button {
-        background: linear-gradient(to right, #741f22, #ff4242, #741f22);
-        background-size: 200% auto;
-        border: none;
-        color: white;
-        padding: 14px 30px;
-        text-align: center;
-        text-decoration: none;
-        display: inline-block;
-        font-size: 1.5rem;
-        font-weight: 600;
-        cursor: pointer;
-        border-radius: 14px;
-        box-shadow: 0 10px 24px rgba(116, 31, 34, 0.3);
-        transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.4s ease;
-    }
-
-    .gradient-button:hover {
-        background-position: right center;
-        transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 16px 32px rgba(116, 31, 34, 0.4);
-        color: white;
-    }
-
-    .gradient-button:focus-visible {
-        outline: 3px solid rgba(255, 66, 66, 0.5);
-        outline-offset: 3px;
-    }
-
-    #start-game.btn {
-        font-weight: 600;
-        border-radius: 14px;
-        padding: 14px 30px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    #start-game.btn:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 24px rgba(13, 110, 253, 0.25);
-    }
-
-    .info-section {
-        border-radius: 16px !important;
-        box-shadow: 0 12px 30px rgba(116, 31, 34, 0.18) !important;
-    }
-
-    .instructions {
-        border-radius: 16px !important;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-    }
-
-    #submit {
-        border-radius: 999px;
-        font-weight: 600;
-        margin-top: 0.5rem;
-    }
-
-    #game {
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-        max-width: 100%;
-    }
-</style>
-<div class="tri-header">
+<div class="gym-head">
+    <span class="con-eyebrow">Math Gym &middot; Game</span>
     <h1>Triangulate</h1>
-    <p class="tri-sub">Play this fun math game involving speed and accuracy!</p>
+    <p class="gym-head__sub">Play this fun math game involving speed and accuracy!</p>
 </div>
 {% if no_account %}
     <p>Create an account to play rated games!</p>
 {% else %}
     {% if not rated %}
-        <p id="countdown" style="font-size: 1.25rem; margin-bottom: 10px;">Next rated game in <span class="triangulate-time-left">{{ time_left }}</span></p>
+        <p id="countdown" class="tri-countdown">Next rated game in <span class="triangulate-time-left">{{ time_left }}</span></p>
     {% endif %}
 {% endif %}
 <div class="tri-launch">
-    <div class="{% if rated %}gradient-button{% else %}btn btn-outline-primary{% endif %}" id="start-game" style="font-size: 1.75rem">{% if rated %}Play <b>Rated</b> Game{% else %}Play Unrated Game{% endif %}</div>
-    <a href="/mathgym/triangulate/leaderboard" id="lb-btn" class="gradient-button" style="font-size: 1.75rem">Leaderboard</a>
+    <div class="btn {% if rated %}btn-brand{% else %}btn-outline-primary{% endif %}" id="start-game" role="button" tabindex="0">{% if rated %}Play <b>Rated</b> Game{% else %}Play Unrated Game{% endif %}</div>
+    <a href="/mathgym/triangulate/leaderboard" id="lb-btn" class="btn btn-outline-secondary">Leaderboard</a>
 </div>
 <div id="game-div" class="hidden">
     <div class="row g-3">
-        <div class="info-section col-sm" style="top: 0; background-color: white; padding: 1.25rem; border: 2px solid #741f22; border-radius: 16px; box-shadow: 0 0 10px rgba(116, 31, 34, 0.5); text-align: center;">
-            <h1 style="font-size: 2.5rem; margin-bottom: 10px; color: #741f22!important; text-shadow: 2px 2px 4px rgba(116, 31, 34, 0.5);">Triangulate</h1>
-            <p id="best" style="font-size: 1.5rem; margin-bottom: 5px; color: #741f22!important; text-shadow: 1px 1px 2px rgba(116, 31, 34, 0.5);">Your best score (lower is better): {{ best_score }}</p>
-            <p id="current" style="font-size: 1.5rem; margin-bottom: 5px; color: #741f22!important; text-shadow: 1px 1px 2px rgba(116, 31, 34, 0.5);">Your current score (lower is better): 0</p>
+        <div class="col-sm">
+            <div class="tri-panel tri-panel--score h-100">
+                <h2>Triangulate</h2>
+                <p id="best">Your best score (lower is better): {{ best_score }}</p>
+                <p id="current">Your current score (lower is better): 0</p>
+            </div>
         </div>
-        <div class="instructions col-sm" style="background-color: #f2f2f2; padding: 1.25rem; border-radius: 16px; z-index: 9999; border: 2px solid black;">
-            <p id="text" style="font-size: 2rem; margin-bottom: 10px; font-weight: bold;">Find the location of the centroid!</p>
-            <p id="explanation" style="font-size: 1.5rem; margin-top: 10px;">The centroid is the intersection of the medians of the triangle. It can be seen as an average of the vertices of the triangle.</p>
-            <hr>
-            <p id="stats" style="font-size: 1.5rem; font-weight: bold; color: blue; margin-bottom: 5px;"></p>
-            <button class="btn btn-lg btn-success hidden" id="submit" style="font-size: 1.5rem;">Play Again (unrated)</button>
+        <div class="col-sm">
+            <div class="tri-panel tri-panel--guide h-100">
+                <p id="text">Find the location of the centroid!</p>
+                <p id="explanation">The centroid is the intersection of the medians of the triangle. It can be seen as an average of the vertices of the triangle.</p>
+                <hr>
+                <p id="stats"></p>
+                <button class="btn btn-lg btn-success hidden" id="submit">Play Again (unrated)</button>
+            </div>
         </div>
     </div>
-    <br>
-    <canvas id="game" width="250" height="250" style="display: block; background-color: #f2f2f2; margin: 0 auto;border: 1px solid black; border-radius: 10px;"></canvas>
+    <canvas id="game" width="250" height="250"></canvas>
 </div>
 <form method="post" id="game-submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 <script src="/assets/js/triangulate.js"></script>
 <script>
+    // #start-game is a <div> the game script binds a click handler to;
+    // mirror activation for keyboard users.
+    document.querySelector('#start-game').addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            this.click();
+        }
+    });
+
     let timerInterval = setInterval(decrementTimer, 500);
     let timerElement = document.querySelector('.triangulate-time-left');
 

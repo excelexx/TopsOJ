@@ -5,43 +5,43 @@
 
 {% block preload %}
 <link rel="preload" href="/api/homepage" as="fetch" crossorigin="anonymous">
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
 {% endblock %}
 
 {% block main %}
-<h1>Edit Homepage</h1> <br>
+<div class="ao-head">
+    <h1>Edit Homepage</h1>
+</div>
 <form method="post">
-    <div class="mb-3 form-control flex">
-        <div style="flex: 1; min-width: 0">
-            <div>
-                <input id="method1" type="radio" name="method" value="1" checked required>
-                <label for="method1"><b>Layout 1</b> - just the home page info</label>
-            </div>
+    <fieldset class="mb-3">
+        <legend class="md-pane-title">Homepage layout</legend>
+        <div class="form-check">
+            <input class="form-check-input" id="method1" type="radio" name="method" value="1" checked required>
+            <label class="form-check-label" for="method1"><b>Layout 1</b> - just the home page info</label>
         </div>
-        <div style="flex: 1; min-width: 0">
-            <div>
-                <input id="method2" type="radio" name="method" value="2" required>
-                <label for="method2"><b>Layout 2</b> - home page info &amp; announcements</label>
-            </div>
+        <div class="form-check">
+            <input class="form-check-input" id="method2" type="radio" name="method" value="2" required>
+            <label class="form-check-label" for="method2"><b>Layout 2</b> - home page info &amp; announcements</label>
         </div>
-    </div>
+    </fieldset>
     <hr>
 
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
-    <div class="row" id="description" style="margin-top: 7px;">
+    <div class="row g-3 md-editor-row" id="description">
         <div class="col-sm">
-            <h4><u>Raw Markdown</u></h4>
-            <div id="md_raw"></div>
+            <p class="md-pane-title">Raw Markdown</p>
+            <div id="md_raw" class="md-pane-body"></div>
         </div>
-	<h4><u>Resulting HTML</u></h4>
+        <p class="md-pane-title mb-0">Resulting HTML</p>
         <div class="card" id="home-container">
-	    <div id="html"></div>
-    	</div>
+            <div id="html"></div>
+        </div>
     </div>
 
     <input type="hidden" id="md_inp" name="md">
     <input type="hidden" id="html_inp" name="html">
 
-    <input class="btn btn-primary fw-bold" type="submit" value="Edit">
+    <input class="btn btn-brand fw-bold mt-3" type="submit" value="Edit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

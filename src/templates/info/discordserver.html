@@ -22,7 +22,9 @@
     }
 
     .discord-page h1 {
-        font-weight: 800;
+        font-weight: var(--fw-display);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
         font-size: clamp(2rem, 5vw, 2.5rem);
         margin: 0 0 12px;
     }
@@ -40,22 +42,34 @@
         align-items: center;
         gap: 10px;
         min-height: 44px;
-        border-radius: 999px;
+        border-radius: 0;
+        border: var(--border-thick) solid var(--structure);
         padding: 12px 26px;
         font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
         text-decoration: none;
         background: #5865F2;
         color: #fff;
-        box-shadow: 0 8px 18px rgba(88, 101, 242, .25);
+        box-shadow: var(--shadow-hard);
         transition: transform .2s ease, box-shadow .2s ease;
         margin-bottom: 32px;
     }
 
     .discord-cta:hover,
     .discord-cta:focus {
-        transform: translateY(-2px);
+        transform: translate(-3px, -3px);
         color: #fff;
-        box-shadow: 0 12px 24px rgba(88, 101, 242, .35);
+        box-shadow: 7px 7px 0 var(--structure);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .discord-cta,
+        .discord-cta:hover,
+        .discord-cta:focus {
+            transition: none;
+            transform: none;
+        }
     }
 
     .discord-widget-wrap {
@@ -64,15 +78,15 @@
     }
 
     .discord-widget-wrap iframe {
-        border: 1px solid rgba(116, 31, 34, .15);
-        border-radius: 16px;
+        border: var(--border-thick) solid var(--structure);
+        border-radius: 0;
         max-width: 100%;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+        box-shadow: var(--shadow-hard);
     }
 
     .dark .discord-eyebrow { color: var(--dark-link); }
     .dark .discord-lead { color: var(--dark-muted); }
-    .dark .discord-widget-wrap iframe { border-color: var(--dark-border); }
+    .dark .discord-widget-wrap iframe { border-color: var(--structure); }
 </style>
 
 <div class="discord-page">

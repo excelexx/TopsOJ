@@ -9,10 +9,7 @@
     :root {
         --team-burgundy: #741f22;
         --team-burgundy-dark: #4d1012;
-        --team-gold: #f5c542;
-        --team-gold-light: #ffe19b;
         --team-ivory: #fdf7ef;
-        --team-shadow: 0 18px 40px rgba(36, 18, 10, 0.18);
     }
 
     .team-page {
@@ -21,7 +18,9 @@
 
     .team-title {
         font-size: clamp(2.2rem, 2.4vw, 3rem);
-        font-weight: 700;
+        font-weight: var(--fw-display);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
         margin-bottom: 8px;
     }
 
@@ -33,25 +32,34 @@
     .team-tabs {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 0;
         margin-bottom: 20px;
+        border: var(--border-thick) solid var(--structure);
+        box-shadow: var(--shadow-hard);
+        width: fit-content;
     }
 
     .team-tabs .btn {
-        border-radius: 999px;
-        border: 1px solid rgba(116, 31, 34, 0.25);
+        border-radius: 0;
+        border: 0;
+        border-right: var(--border-thick) solid var(--structure);
         background: #fff;
         color: var(--team-burgundy);
-        padding: 8px 18px;
-        font-weight: 600;
-        transition: all 0.2s ease;
+        padding: 8px 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .team-tabs .btn:last-child {
+        border-right: 0;
     }
 
     .team-tabs .btn.active,
     .team-tabs .btn:hover {
         background: var(--team-burgundy);
         color: #fff;
-        box-shadow: 0 10px 22px rgba(116, 31, 34, 0.25);
     }
 
     .team-member {
@@ -61,21 +69,31 @@
     }
 
     .team-card {
-        border: 1px solid rgba(116, 31, 34, 0.2);
-        border-radius: 18px;
+        border: var(--border-thick) solid var(--structure);
         overflow: hidden;
         background: #fff;
-        box-shadow: var(--team-shadow);
+        box-shadow: var(--shadow-hard);
         display: grid;
         grid-template-columns: minmax(240px, 1fr) minmax(220px, 1fr);
         gap: 16px;
         padding: 18px 20px;
-        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .team-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 24px 48px rgba(36, 18, 10, 0.25);
+        transform: translate(-3px, -3px);
+        box-shadow: 7px 7px 0 var(--structure);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .team-card,
+        .team-tabs .btn {
+            transition: none;
+        }
+
+        .team-card:hover {
+            transform: none;
+        }
     }
 
     .member-header {
@@ -85,13 +103,15 @@
         justify-content: space-between;
         gap: 12px;
         padding: 12px 16px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, var(--team-burgundy), var(--team-burgundy-dark));
+        background: var(--team-burgundy);
         color: #fff;
     }
 
     .member-header h4 {
         margin: 0;
+        font-weight: var(--fw-display);
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
     }
 
     .member-meta {
@@ -106,7 +126,7 @@
         border: 1px solid rgba(255, 255, 255, 0.4);
         color: #fff;
         padding: 4px 10px;
-        border-radius: 999px;
+        border-radius: 0;
         font-size: 0.85rem;
         font-weight: 600;
     }
@@ -118,9 +138,10 @@
 
     .info-block {
         padding: 12px 14px;
-        border-radius: 12px;
+        border-radius: 0;
         background: var(--team-ivory);
-        border: 1px solid rgba(116, 31, 34, 0.12);
+        border: var(--border-thin) solid var(--structure);
+        border-left: var(--border-heavy) solid var(--team-burgundy);
     }
 
     .info-block p {
@@ -141,21 +162,30 @@
     }
 
     .flex-zone {
-        background: radial-gradient(circle at top, rgba(255, 225, 155, 0.2), rgba(0, 0, 0, 0.85)),
-            linear-gradient(180deg, #141414 0%, #050505 100%);
-        border: 2px solid rgba(245, 197, 66, 0.5);
-        border-radius: 16px;
-        color: #fefaf1;
+        background: #fff9f7;
+        border: var(--border-thin) solid var(--structure);
+        border-left: var(--border-bold) solid var(--team-burgundy);
+        border-radius: 0;
+        color: #2c2024;
         padding: 14px 16px;
         display: grid;
         gap: 12px;
     }
 
+    /* Reset the legacy global .flex-zone-header (gold gradient text) */
     .flex-zone-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+        padding: 0;
+        border: 0;
+        font-size: 1rem;
+        font-weight: 400;
+        text-align: left;
+        background: none;
+        -webkit-background-clip: border-box;
+        -webkit-text-fill-color: currentColor;
     }
 
     .flex-zone-title {
@@ -166,17 +196,18 @@
 
     .flex-zone-subtitle {
         font-size: 0.85rem;
-        color: rgba(255, 225, 155, 0.8);
+        color: #8a6e72;
         margin: 0;
     }
 
     .flex-zone-badge {
         padding: 4px 10px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, var(--team-gold), var(--team-gold-light));
-        color: #1b120a;
+        border-radius: 0;
+        background: var(--team-burgundy);
+        color: #fff;
         font-weight: 700;
         font-size: 0.75rem;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
     }
 
@@ -196,13 +227,10 @@
     }
 
     .flex-list-item::before {
-        content: "★";
-        color: var(--team-gold);
-        margin-top: 2px;
-    }
-
-    p, h4, .badge, .flex-zone, .flex-list-item, .flex-zone-title {
-        font-family: 'Montserrat', sans-serif;
+        content: "\2022";
+        color: var(--team-burgundy);
+        font-weight: 700;
+        margin-top: 1px;
     }
 
     h4 {
@@ -210,12 +238,8 @@
         margin: 0;
     }
 
-    .silver-badge {
-        font-size: 0.9rem !important;
-        font-weight: bold;
-        padding: 8px 12px !important;
-        border: 2px solid black !important;
-        background-image: linear-gradient(45deg, #F0F0F0, #D9D9D9, #C0C0C0, #E6E6E6, #D9D9D9, #C0C0C0);
+    .team-linkedin-link {
+        color: #fff !important;
     }
 
     .team-admin-link {
@@ -255,9 +279,13 @@
         color: var(--dark-muted);
     }
 
+    .dark .team-tabs {
+        border-color: var(--structure);
+    }
+
     .dark .team-tabs .btn {
         background: var(--dark-surface-2);
-        border-color: var(--dark-border);
+        border-right-color: var(--structure);
         color: var(--dark-text);
     }
 
@@ -269,12 +297,17 @@
 
     .dark .team-card {
         background: var(--dark-surface);
-        border-color: var(--dark-border);
+        border-color: var(--structure);
+    }
+
+    .dark .team-card:hover {
+        box-shadow: 7px 7px 0 var(--structure);
     }
 
     .dark .info-block {
         background: var(--dark-surface-2);
-        border-color: var(--dark-border);
+        border-color: var(--structure);
+        border-left-color: var(--team-burgundy);
     }
 
     .dark .member-bio {
@@ -284,10 +317,30 @@
     .dark .member-roles {
         color: var(--dark-muted);
     }
+
+    .dark .flex-zone {
+        background: var(--dark-surface-2);
+        border-color: var(--structure);
+        border-left-color: var(--team-burgundy);
+        color: var(--dark-text);
+    }
+
+    .dark .flex-zone-subtitle {
+        color: var(--dark-muted);
+    }
+
+    .dark .flex-zone-badge {
+        background: var(--team-burgundy);
+        color: #fff !important;
+    }
+
+    .dark .flex-list-item::before {
+        color: var(--dark-link);
+    }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 
 <div class="team-page">
+    <span class="con-eyebrow">Who We Are</span>
     <h1 class="team-title">Our Team</h1>
     <p class="team-subtitle">Meet the people building and supporting TopsOJ.</p>
 
@@ -298,9 +351,8 @@
         {% for section in sections %}
             <button
                 type="button"
-                class="btn btn-lg btn-outline-primary growable {% if loop.first %}active{% endif %}"
+                class="btn {% if loop.first %}active{% endif %}"
                 data-team-tab="{{ section.slug }}"
-                style="border-width: 0px; {% if not loop.first %}margin-left: 5px;{% endif %}"
             >
                 {{ section.name }}
             </button>
@@ -338,7 +390,7 @@
                                     <p class="member-roles">{{ member.roles }}</p>
                                 {% endif %}
                                 {% if member.linkedin_url %}
-                                    <a class="badge bg-primary rounded-pill growable" href="{{ member.linkedin_url }}" target="_blank" rel="noopener" style="color: black !important;">LinkedIn Profile</a>
+                                    <a class="badge bg-primary rounded-pill growable team-linkedin-link" href="{{ member.linkedin_url }}" target="_blank" rel="noopener">LinkedIn Profile</a>
                                 {% endif %}
                             </div>
                         </div>

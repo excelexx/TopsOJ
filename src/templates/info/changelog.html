@@ -21,7 +21,9 @@
     }
 
     .changelog-page > h1 {
-      font-weight: 800;
+      font-weight: var(--fw-display);
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
       font-size: clamp(2rem, 5vw, 2.5rem);
       margin: 0 0 8px;
     }
@@ -35,26 +37,29 @@
 
     .changelog-card {
       background-color: #fff;
-      border: 1px solid rgba(116, 31, 34, 0.15);
+      border: var(--border-thick) solid var(--structure);
       margin-bottom: 24px;
-      border-radius: 16px;
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, .04);
+      box-shadow: var(--shadow-hard);
       transition: box-shadow .2s ease, transform .2s ease;
     }
 
     .changelog-card:hover {
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-      transform: translateY(-2px);
+      box-shadow: 7px 7px 0 var(--structure);
+      transform: translate(-3px, -3px);
     }
 
     .card-header {
       background-color: #741f22!important;
       color: #ffffff;
       padding: 14px 24px;
-      font-weight: 700;
+      font-weight: var(--fw-display);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
       font-size: 1.125rem;
-      border-radius: 16px 16px 0px 0px!important;
+      border-radius: 0!important;
+      border-bottom: var(--border-thick) solid var(--structure);
     }
 
     .card-body {
@@ -79,9 +84,10 @@
 
     .mini-release {
       background-color: #fff9f7;
-      border: 1px solid rgba(116, 31, 34, 0.1);
+      border: var(--border-thin) solid var(--structure);
+      border-left: var(--border-bold) solid #741f22;
       padding: 16px 18px;
-      border-radius: 12px;
+      border-radius: 0;
       line-height: 1.7;
     }
 
@@ -91,8 +97,7 @@
 
     .mini-release:hover {
       transition: 0.3s ease-in-out;
-      transform: scale(1.01);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      box-shadow: var(--shadow-hard);
     }
 
     /* Dark Mode */
@@ -107,7 +112,15 @@
 
     .dark .changelog-card {
       background-color: var(--dark-surface);
-      border-color: var(--dark-border);
+      border-color: var(--structure);
+    }
+
+    .dark .changelog-card:hover {
+      box-shadow: 7px 7px 0 var(--structure);
+    }
+
+    .dark .card-header {
+      border-bottom-color: var(--structure);
     }
 
     .dark .card-header {
@@ -130,11 +143,12 @@
 
     .dark .mini-release {
       background-color: var(--dark-surface-2);
-      border-color: var(--dark-border);
+      border-color: var(--structure);
+      border-left-color: #741f22;
     }
 
     .dark .mini-release:hover {
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--shadow-hard);
     }
 
     h4 {
@@ -143,8 +157,41 @@
       font-weight: 700;
     }
 
+    .cl-arrow {
+      color: #741f22 !important;
+    }
+
+    .cl-subnote {
+      color: #888888;
+      font-style: oblique;
+    }
+
+    .cl-subarrow {
+      color: #741f22 !important;
+      font-style: normal;
+    }
+
+    .dark .cl-arrow,
+    .dark .cl-subarrow {
+      color: var(--dark-link) !important;
+    }
+
+    .dark .cl-subnote {
+      color: var(--dark-muted) !important;
+    }
+
     .dark span {
         color: white!important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .changelog-card,
+      .changelog-card:hover,
+      .mini-release,
+      .mini-release:hover {
+        transition: none;
+        transform: none;
+      }
     }
 </style>
 
@@ -155,30 +202,30 @@
 
 <div class="changelog-card">
   <div class="card-header">
-    Version 24.3 (TopsOJ April Version)
+    Version 24.4 (TopsOJ April Version)
   </div>
   <div class="card-body">
     <p>Published on April 6, 2024</p>
     <div class="changes">
       <div class="mini-release">
         <h4>24.4.1</h4>
-        <p><span style="color: #741f22!important;">➥</span> Added search by points (upper and lower bound supported).</p>
-        <p><span style="color: #741f22!important;">➥</span> Made several limited features public (for users who aren't logged in).</p>
-        <p><span style="color: #741f22!important;">➥</span> Patched/balanced some triangulate features.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added ranking for most points in the last 7 days.</p>
-        <p><span style="color: #741f22!important;">➥</span> Fixed positioning errors.</p>
-        <p><span style="color: #741f22!important;">➥</span> Improved attributions &amp; added recent AMC 8/10/12 problems.</p>
+        <p><span class="cl-arrow">➥</span> Added search by points (upper and lower bound supported).</p>
+        <p><span class="cl-arrow">➥</span> Made several limited features public (for users who aren't logged in).</p>
+        <p><span class="cl-arrow">➥</span> Patched/balanced some triangulate features.</p>
+        <p><span class="cl-arrow">➥</span> Added ranking for most points in the last 7 days.</p>
+        <p><span class="cl-arrow">➥</span> Fixed positioning errors.</p>
+        <p><span class="cl-arrow">➥</span> Improved attributions &amp; added recent AMC 8/10/12 problems.</p>
       </div><br>
       <div class="mini-release">
         <h4>24.4.2</h4>
-        <span><span style="color: #741f22!important;">➥</span> Added the option for users to hide problem tags.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> The option to view this can be toggled in user settings.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Problem lists will now display whether tags are hidden or not.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> This setting is overridden in the problem itself, where a temporary button can show/hide tags at will (default hidden)</span><br><br>
-        <p><span style="color: #741f22!important;">➥</span> Fixed dark mode in changelog.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added a filter so you can hide problems you have solved.</p>
-        <p><span style="color: #741f22!important;">➥</span> You can now sort problems by category/name/solves/point value by clicking the corresponding title in the problems table.</p>
-        <p><span style="color: #741f22!important;">➥</span> Fixed security bugs involving user submissions.</p>
+        <span><span class="cl-arrow">➥</span> Added the option for users to hide problem tags.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> The option to view this can be toggled in user settings.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Problem lists will now display whether tags are hidden or not.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> This setting is overridden in the problem itself, where a temporary button can show/hide tags at will (default hidden)</span><br><br>
+        <p><span class="cl-arrow">➥</span> Fixed dark mode in changelog.</p>
+        <p><span class="cl-arrow">➥</span> Added a filter so you can hide problems you have solved.</p>
+        <p><span class="cl-arrow">➥</span> You can now sort problems by category/name/solves/point value by clicking the corresponding title in the problems table.</p>
+        <p><span class="cl-arrow">➥</span> Fixed security bugs involving user submissions.</p>
       </div><br>
     </div>
   </div>
@@ -193,10 +240,10 @@
     <div class="changes">
       <div class="mini-release">
         <h4>24.3.1</h4>
-        <p><span style="color: #741f22!important;">➥</span> Added triangulate.</p>
-        <p><span style="color: #741f22!important;">➥</span> Balanced and fixed triangulate.</p>
-        <p><span style="color: #741f22!important;">➥</span> Fixed bugs involving post contest.</p>
-        <p><span style="color: #741f22!important;">➥</span> Contest display fixes.</p>
+        <p><span class="cl-arrow">➥</span> Added triangulate.</p>
+        <p><span class="cl-arrow">➥</span> Balanced and fixed triangulate.</p>
+        <p><span class="cl-arrow">➥</span> Fixed bugs involving post contest.</p>
+        <p><span class="cl-arrow">➥</span> Contest display fixes.</p>
       </div><br>
     </div>
   </div>
@@ -211,10 +258,10 @@
     <div class="changes">
       <div class="mini-release">
         <h4>24.2.1</h4>
-        <p><span style="color: #741f22!important;">➥</span> Enlarged all problems.</p>
-        <p><span style="color: #741f22!important;">➥</span> Began tag adding to problems.</p>
-        <p><span style="color: #741f22!important;">➥</span> Highlights user in rankings.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added contest join confirmations.</p>
+        <p><span class="cl-arrow">➥</span> Enlarged all problems.</p>
+        <p><span class="cl-arrow">➥</span> Began tag adding to problems.</p>
+        <p><span class="cl-arrow">➥</span> Highlights user in rankings.</p>
+        <p><span class="cl-arrow">➥</span> Added contest join confirmations.</p>
       </div><br>
     </div>
   </div>
@@ -229,27 +276,27 @@
     <div class="changes">
       <div class="mini-release">
         <h4>24.1.1</h4>
-        <p><span style="color: #741f22!important;">➥</span> Fixed admin backend bugs and displays.</p>
-        <p><span style="color: #741f22!important;">➥</span> Fixed a variety of team contest bugs.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added next set/problem for live contests.</p>
-        <p><span style="color: #741f22!important;">➥</span> Massive contest query optimizations.</p>
-        <p><span style="color: #741f22!important;">➥</span> Changed "efficiency" stat to "general rating".</p>
-        <p><span style="color: #741f22!important;">➥</span> Changed ranking icons/gradient.</p>
+        <p><span class="cl-arrow">➥</span> Fixed admin backend bugs and displays.</p>
+        <p><span class="cl-arrow">➥</span> Fixed a variety of team contest bugs.</p>
+        <p><span class="cl-arrow">➥</span> Added next set/problem for live contests.</p>
+        <p><span class="cl-arrow">➥</span> Massive contest query optimizations.</p>
+        <p><span class="cl-arrow">➥</span> Changed "efficiency" stat to "general rating".</p>
+        <p><span class="cl-arrow">➥</span> Changed ranking icons/gradient.</p>
       </div><br>
       <div class="mini-release">
         <h4>24.1.2</h4>
-        <p><span style="color: #741f22!important;">➥</span> Officially released dark mode as beta.</p>
-        <p><span style="color: #741f22!important;">➥</span> Fixed email sending bugs.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added time zone aware URL's in contest start and end times.</p>
-        <p><span style="color: #741f22!important;">➥</span> Finished "Our Team", "Uptime", and "Changelog" in the info section.</p>
+        <p><span class="cl-arrow">➥</span> Officially released dark mode as beta.</p>
+        <p><span class="cl-arrow">➥</span> Fixed email sending bugs.</p>
+        <p><span class="cl-arrow">➥</span> Added time zone aware URL's in contest start and end times.</p>
+        <p><span class="cl-arrow">➥</span> Finished "Our Team", "Uptime", and "Changelog" in the info section.</p>
       </div><br>
       <div class="mini-release">
         <h4>24.1.3</h4>
-        <p><span style="color: #741f22!important;">➥</span> Implemented and released the Mock Generator.</p>
-        <p><span style="color: #741f22!important;">➥</span> Improved rating algorithm (releasing next month)</p>
-        <p><span style="color: #741f22!important;">➥</span> Implemented and added contest timed windows.</p>
-        <p><span style="color: #741f22!important;">➥</span> Repaired some more broken problems.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added discord section in "Info" using a discord widget.</p>
+        <p><span class="cl-arrow">➥</span> Implemented and released the Mock Generator.</p>
+        <p><span class="cl-arrow">➥</span> Improved rating algorithm (releasing next month)</p>
+        <p><span class="cl-arrow">➥</span> Implemented and added contest timed windows.</p>
+        <p><span class="cl-arrow">➥</span> Repaired some more broken problems.</p>
+        <p><span class="cl-arrow">➥</span> Added discord section in "Info" using a discord widget.</p>
       </div><br>
     </div>
   </div>
@@ -264,36 +311,36 @@
     <div class="changes">
       <div class="mini-release">
         <h4>23.12.1</h4>
-        <p><span style="color: #741f22!important;">➥</span> Added guts contest features.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added problem tags.</p>
-        <p><span style="color: #741f22!important;">➥</span> Started contest rating algorithm.</p>
-        <p><span style="color: #741f22!important;">➥</span> Minor color modifications.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added hover-growable elements (CSS)</p>
-        <p><span style="color: #741f22!important;">➥</span> Problem edit/create quality of life updates.</p>
-        <p><span style="color: #741f22!important;">➥</span> Fixed bug with "Filter by category".</p>
+        <p><span class="cl-arrow">➥</span> Added guts contest features.</p>
+        <p><span class="cl-arrow">➥</span> Added problem tags.</p>
+        <p><span class="cl-arrow">➥</span> Started contest rating algorithm.</p>
+        <p><span class="cl-arrow">➥</span> Minor color modifications.</p>
+        <p><span class="cl-arrow">➥</span> Added hover-growable elements (CSS)</p>
+        <p><span class="cl-arrow">➥</span> Problem edit/create quality of life updates.</p>
+        <p><span class="cl-arrow">➥</span> Fixed bug with "Filter by category".</p>
       </div><br>
       <div class="mini-release">
         <h4>23.12.2</h4>
-        <span><span style="color: #741f22!important;">➥</span>Start making math gym, added colorful gradients.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Global Problems</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> POTD Lists</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> POTD Leaderboard</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Mental math practice</span><p></p>
-        <p><span style="color: #741f22!important;">➥</span> Improved problem icons, added an "attempted" icon.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added a "search by problem title" feature with fuzzy search.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added ranking medals beside top five users.</p>
-        <p><span style="color: #741f22!important;">➥</span> Split user profiles into "user-info" and "quick stats".</p>
+        <span><span class="cl-arrow">➥</span>Start making math gym, added colorful gradients.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Global Problems</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> POTD Lists</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> POTD Leaderboard</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Mental math practice</span><p></p>
+        <p><span class="cl-arrow">➥</span> Improved problem icons, added an "attempted" icon.</p>
+        <p><span class="cl-arrow">➥</span> Added a "search by problem title" feature with fuzzy search.</p>
+        <p><span class="cl-arrow">➥</span> Added ranking medals beside top five users.</p>
+        <p><span class="cl-arrow">➥</span> Split user profiles into "user-info" and "quick stats".</p>
       </div><br>
       <div class="mini-release">
         <h4>23.12.3</h4>
-        <p><span style="color: #741f22!important;">➥</span> Added a gradient asthetic for top five users in user-info</p>
-        <p><span style="color: #741f22!important;">➥</span> Added a multi-select "search by tags" featrure for problems.</p>
-        <p><span style="color: #741f22!important;">➥</span> Improved problem search UI</p>
-        <p><span style="color: #741f22!important;">➥</span> Vastly improved account email confirmation UI</p>
-        <p><span style="color: #741f22!important;">➥</span> Added all CEMC PCF problems</p>
-        <p><span style="color: #741f22!important;">➥</span> Added next/prev button for problems in a contest (such as AMC).</p>
-        <p><span style="color: #741f22!important;">➥</span> Added search by users and rankings page by 50.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added site tester perm, improved team algorithms, added team features.</p>
+        <p><span class="cl-arrow">➥</span> Added a gradient aesthetic for top five users in user-info</p>
+        <p><span class="cl-arrow">➥</span> Added a multi-select "search by tags" feature for problems.</p>
+        <p><span class="cl-arrow">➥</span> Improved problem search UI</p>
+        <p><span class="cl-arrow">➥</span> Vastly improved account email confirmation UI</p>
+        <p><span class="cl-arrow">➥</span> Added all CEMC PCF problems</p>
+        <p><span class="cl-arrow">➥</span> Added next/prev button for problems in a contest (such as AMC).</p>
+        <p><span class="cl-arrow">➥</span> Added search by users and rankings page by 50.</p>
+        <p><span class="cl-arrow">➥</span> Added site tester perm, improved team algorithms, added team features.</p>
       </div>
     </div>
   </div>
@@ -308,39 +355,39 @@
     <div class="changes">
       <div class="mini-release">
         <h4>23.11.1</h4>
-        <p><span style="color: #741f22!important;">➥</span> Performance updates on redirects.</p>
-        <p><span style="color: #741f22!important;">➥</span> Repaired broken AIME problems.</p>
-        <p><span style="color: #741f22!important;">➥</span> Backend NGINX/server optimizations.</p>
+        <p><span class="cl-arrow">➥</span> Performance updates on redirects.</p>
+        <p><span class="cl-arrow">➥</span> Repaired broken AIME problems.</p>
+        <p><span class="cl-arrow">➥</span> Backend NGINX/server optimizations.</p>
       </div><br>
       <div class="mini-release">
         <h4>23.11.2</h4>
-        <p><span style="color: #741f22!important;">➥</span> Balanced out the efficiency statistic by adding weightings and more factors.</p>
-        <span><span style="color: #741f22!important; margin-bottom: 10px;">➥</span> Added basic and advanced user statistics.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Basic stats: join date, problems solved and points.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Advanced stats: everything else, such as total submissions.</span><p></p>
+        <p><span class="cl-arrow">➥</span> Balanced out the efficiency statistic by adding weightings and more factors.</p>
+        <span><span class="cl-arrow">➥</span> Added basic and advanced user statistics.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Basic stats: join date, problems solved and points.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Advanced stats: everything else, such as total submissions.</span><p></p>
       </div><br>
       <div class="mini-release">
         <h4>23.11.3</h4>
-        <span><span style="color: #741f22!important;">➥</span> Quality of life updates</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Seperate contest rankings.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Minor positioning fixes.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Color modifications.</span><p></p>
-        <span><span style="color: #741f22!important;">➥</span> Bug fixes</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Fixed installer bugs.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Fixed contest related bugs.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Fixed backend bugs.</span><p></p>
-        <span><span style="color: #741f22!important;">➥</span>Security updates</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Updated <code style="font-size: 16px;">requirements.txt</code></span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Updated module versions.</span>
-        <br>&emsp;&emsp;<span style="color: #888888; font-style: oblique"><span style="color: #741f22!important; font-style: normal">➜</span> Improved helper functions.</span><p></p>
-        <p><span style="color: #741f22!important;">➥</span> Added global/public submission viewing.</p>
+        <span><span class="cl-arrow">➥</span> Quality of life updates</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Separate contest rankings.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Minor positioning fixes.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Color modifications.</span><p></p>
+        <span><span class="cl-arrow">➥</span> Bug fixes</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Fixed installer bugs.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Fixed contest related bugs.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Fixed backend bugs.</span><p></p>
+        <span><span class="cl-arrow">➥</span>Security updates</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Updated <code>requirements.txt</code></span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Updated module versions.</span>
+        <br>&emsp;&emsp;<span class="cl-subnote"><span class="cl-subarrow">➜</span> Improved helper functions.</span><p></p>
+        <p><span class="cl-arrow">➥</span> Added global/public submission viewing.</p>
       </div><br>
       <div class="mini-release">
         <h4>23.11.4</h4>
-        <p><span style="color: #741f22!important;">➥</span> Huge performance update with SQL query optimizations.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added specific submission viewing for problems and contests.</p>
-        <p><span style="color: #741f22!important;">➥</span> Minor UI fix with login page, register page, and problems page.</p>
-        <p><span style="color: #741f22!important;">➥</span> Admin related updates involving submissions.</p>
+        <p><span class="cl-arrow">➥</span> Huge performance update with SQL query optimizations.</p>
+        <p><span class="cl-arrow">➥</span> Added specific submission viewing for problems and contests.</p>
+        <p><span class="cl-arrow">➥</span> Minor UI fix with login page, register page, and problems page.</p>
+        <p><span class="cl-arrow">➥</span> Admin related updates involving submissions.</p>
       </div><br>
     </div>
   </div>
@@ -355,23 +402,23 @@
     <div class="changes">
       <div class="mini-release">
         <h4>23.10.1</h4>
-        <p><span style="color: #741f22!important;">➥</span> Fixed contest system and API.</p>
-        <p><span style="color: #741f22!important;">➥</span> General UI Improvements.</p>
-        <p><span style="color: #741f22!important;">➥</span> Performance Updates.</p>
-        <p><span style="color: #741f22!important;">➥</span> Formatting and alert/warning design changes.</p>
+        <p><span class="cl-arrow">➥</span> Fixed contest system and API.</p>
+        <p><span class="cl-arrow">➥</span> General UI Improvements.</p>
+        <p><span class="cl-arrow">➥</span> Performance Updates.</p>
+        <p><span class="cl-arrow">➥</span> Formatting and alert/warning design changes.</p>
       </div><br>
       <div class="mini-release">
         <h4>23.10.2</h4>
-        <p><span style="color: #741f22!important;">➥</span> Edited alerts and cards related to contest.</p>
-        <p><span style="color: #741f22!important;">➥</span> Permanently changed domain to <a href="https://www.topsoj.com">https://www.topsoj.com/</a>.</p>
-        <p><span style="color: #741f22!important;">➥</span> Repaired broken problems.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added virtual/post-contest solving.</p>
+        <p><span class="cl-arrow">➥</span> Edited alerts and cards related to contest.</p>
+        <p><span class="cl-arrow">➥</span> Permanently changed domain to <a href="https://www.topsoj.com">https://www.topsoj.com/</a>.</p>
+        <p><span class="cl-arrow">➥</span> Repaired broken problems.</p>
+        <p><span class="cl-arrow">➥</span> Added virtual/post-contest solving.</p>
       </div><br>
       <div class="mini-release">
         <h4>23.10.3</h4>
-        <p><span style="color: #741f22!important;">➥</span> Added a submission limit to current contests, past contests do not have this limit.</p>
-        <p><span style="color: #741f22!important;">➥</span> Added an efficiency statistic for users (this was renamed to "General Rating" in version 24.1).</p>
-        <p><span style="color: #741f22!important;">➥</span> UX and UI improvements related to rankings and scoreboard.</p>
+        <p><span class="cl-arrow">➥</span> Added a submission limit to current contests, past contests do not have this limit.</p>
+        <p><span class="cl-arrow">➥</span> Added an efficiency statistic for users (this was renamed to "General Rating" in version 24.1).</p>
+        <p><span class="cl-arrow">➥</span> UX and UI improvements related to rankings and scoreboard.</p>
       </div>
     </div>
   </div>
@@ -384,7 +431,7 @@
   <div class="card-body">
     <p>Published on September 16, 2023</p>
     <div class="changes">
-      <p><span style="color: #741f22!important;">➥</span> Initial public release</p>
+      <p><span class="cl-arrow">➥</span> Initial public release</p>
     </div>
   </div>
 </div>
@@ -396,7 +443,7 @@
   <div class="card-body">
     <p>Published on July 27, 2023</p>
     <div class="changes">
-      <p><span style="color: #741f22!important;">➥</span> Initial private release (first domain)</p>
+      <p><span class="cl-arrow">➥</span> Initial private release (first domain)</p>
     </div>
   </div>
 </div>

@@ -3,16 +3,22 @@
 {% block title %}Draft Problems{% endblock %}
 {% block active %}Practice{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/problems.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Draft Problems</h1> <br>
+<p class="con-eyebrow">Author</p>
+<h1 class="display-heading">Draft Problems</h1>
+<div class="con-rule con-rule--brand rankings-head-rule"></div>
 <div id="pagination" data-pages="{{ length }}"></div>
-<div style="overflow-x: auto;">
-    <table class="table table-hover table-full-width">
+<div class="table-scroll">
+    <table class="table table-hover table-full-width problems-table draft-table">
         <thead class="table-dark">
             <tr>
-                <th scope="col" style="width: 65%;">Name</th>
-                <th scope="col" style="width: 22%;">Category</th>
-                <th scope="col" style="width: 13%;">Value</th>
+                <th scope="col" class="draft-col-name">Name</th>
+                <th scope="col" class="draft-col-cat">Category</th>
+                <th scope="col" class="draft-col-value cell-num">Value</th>
             </tr>
         </thead>
         <tbody>
@@ -20,7 +26,7 @@
             <tr>
                 <td><a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a></td>
                 <td>{{ row["category"] }}</td>
-                <td>{{ row["point_value"] }}</td>
+                <td class="cell-num">{{ row["point_value"] }}</td>
             </tr>
             {% endfor %}
         </tbody>

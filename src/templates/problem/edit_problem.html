@@ -5,11 +5,13 @@
 
 {% block preload %}
     <link rel="preload" href="/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id={{ request.path.split('/')[2] }}" as="fetch" crossorigin="anonymous">
+    <link href="/assets/css/pages/problems.css" rel="stylesheet">
 {% endblock %}
 
 {% block main %}
-<h1>Edit {{ data["name"] }}</h1> <br>
-<form autocomplete="off" method="post">
+<p class="con-eyebrow">Author</p>
+<h1>Edit {{ data["name"] }}</h1>
+<form autocomplete="off" method="post" class="editor-form">
     <div class="form-floating">
         <input class="form-control mb-3"
                name="name"
@@ -21,13 +23,13 @@
     </div> <hr>
 
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
-    <div class="row" id="description" style="margin-top: 7px;">
-        <div class="col-sm">
-            <h4><u>Raw Markdown - Description</u></h4>
+    <div class="row md-editor-row" id="description">
+        <div class="col-sm md-pane">
+            <h4 class="md-pane-title">Raw Markdown - Description</h4>
             <div id="description_md_raw"></div>
         </div>
-        <div class="col-sm">
-            <h4><u>Resulting HTML - Description</u></h4>
+        <div class="col-sm md-pane">
+            <h4 class="md-pane-title">Resulting HTML - Description</h4>
             <div id="description_html"></div>
         </div>
     </div> <hr>
@@ -35,13 +37,13 @@
     <input type="hidden" id="html_inp_desc" name="description_html">
 
     <button class="btn btn-secondary fw-bold" id="open_hint" type="button">Open Markdown Editor</button>
-    <div class="row" id="hint" style="margin-top: 7px;">
-        <div class="col-sm">
-            <h4><u>Raw Markdown - Hints</u></h4>
+    <div class="row md-editor-row" id="hint">
+        <div class="col-sm md-pane">
+            <h4 class="md-pane-title">Raw Markdown - Hints</h4>
             <div id="hint_md_raw"></div>
         </div>
-        <div class="col-sm">
-            <h4><u>Resulting HTML - Hints</u></h4>
+        <div class="col-sm md-pane">
+            <h4 class="md-pane-title">Resulting HTML - Hints</h4>
             <div id="hint_html" class="md-preview"></div>
         </div>
     </div> <hr>
@@ -60,12 +62,12 @@
         </div>
     {% endif %}
 
-    <div style="position: relative;">
+    <div class="answer-rejudge-row">
         <div class="form-floating">
             <input class="form-control mb-3" id="ans" name="answer" placeholder="New Answer (optional)">
-            <label for="flag">New Answer (optional)</label>
+            <label for="ans">New Answer (optional)</label>
         </div>
-        <div style="position: absolute; right: 0; top: 0; width: initial;" class="form-control">
+        <div class="form-control rejudge-box">
             <input type="checkbox" id="rejudge" name="rejudge">
             <label for="rejudge">Rejudge?</label>
         </div>
@@ -82,25 +84,23 @@
         <label for="point_value">Point Value</label>
     </div>
 
-    <h3>Problem Tags</h3>
+    <h3 class="editor-section-title">Problem Tags</h3>
     <div class="form-floating" id="tag-form">
         <div class="input-group mb-3">
-            <input id="userinput" type="text" class="form-control" placeholder="Add a tag...">
-            <div class="input-group-append">
-                <button class="btn btn-outline-info" id="enter" type="button" style="margin-top: 0px;">Add</button>
-            </div>
+            <input id="userinput" type="text" class="form-control" placeholder="Add a tag..." aria-label="Add a tag">
+            <button class="btn btn-outline-secondary" id="enter" type="button">Add</button>
         </div>
         <ul id="taglist" class="list-group">
             {% for tag in tags %}
                 <li class="list-group-item d-flex justify-content-between align-items-center tag-list-item" id="tag-{{ loop.index }}">
                     {{ tag }}
-                    <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand" id="tag-{{ loop.index }}-del">
+                    <img src="../../assets/images/trash.svg" alt="Remove" class="svg-brand tag-remove-icon" id="tag-{{ loop.index }}-del">
                 </li>
             {% endfor %}
         </ul> <br>
     </div>
 
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Submit">
+    <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

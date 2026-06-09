@@ -5,6 +5,7 @@
 
 {% block main %}
 {% set default_score_type = defaults.get('score_type') %}
+<div class="contest-form-page">
 <h1>Problem Defaults</h1>
 <p class="text-muted">
     These settings are used to prefill new contest problems and will overwrite matching settings
@@ -159,9 +160,10 @@
         </div>
     {% endif %}
 
-    <input class="btn btn-primary" type="submit" value="Save Defaults">
+    <input class="btn btn-brand" type="submit" value="Save Defaults">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
+</div>
 {% endblock %}
 
 {% block script %}

@@ -3,9 +3,15 @@
 {% block title %}Create Organization{% endblock %}
 {% block active %}Organizations{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Create Organization</h1> <br>
-<form autocomplete="off" method="post" id="create" name="create">
+<div class="ao-head">
+    <h1>Create Organization</h1>
+</div>
+<form autocomplete="off" method="post" id="create" name="create" class="ao-form">
     <div class="form-floating">
         <input autofocus
                class="form-control mb-3"
@@ -26,25 +32,24 @@
         <label for="owner">Owner (ID)</label>
     </div>
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
-    <div class="row" id="description" style="margin-top: 7px;">
+    <div class="row g-3 md-editor-row" id="description">
         <div class="col-sm">
-            <h4><u>Raw Markdown</u></h4>
-            <div id="description_md_raw"></div>
+            <p class="md-pane-title">Raw Markdown</p>
+            <div id="description_md_raw" class="md-pane-body"></div>
         </div>
         <div class="col-sm">
-            <h4><u>Resulting HTML</u></h4>
-            <div id="description_html"></div>
+            <p class="md-pane-title">Resulting HTML</p>
+            <div id="description_html" class="md-pane-body"></div>
         </div>
     </div> <hr>
     <input type="hidden" id="md_inp_desc" name="description_md">
     <input type="hidden" id="html_inp_desc" name="description_html">
-    <div>
-        <input type="checkbox" id="private_org" name="private_org">
-        <label for="private_org">Private Organization</label>
+    <div class="form-check ao-check">
+        <input class="form-check-input" type="checkbox" id="private_org" name="private_org">
+        <label class="form-check-label" for="private_org">Private Organization</label>
     </div>
     <div id="private_org_fields"></div>
-    <br>
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
+    <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

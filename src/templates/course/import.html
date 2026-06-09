@@ -4,7 +4,8 @@
 {% block active %}Courses{% endblock %}
 
 {% block main %}
-<h1>Import Curriculum Package</h1>
+<span class="con-eyebrow">Learn &middot; Manage</span>
+<h1 class="display-heading">Import Curriculum Package</h1>
 <p class="lead">
     Upload a JSON curriculum package or a ZIP containing <code>curriculum.json</code>.
 </p>
@@ -28,7 +29,7 @@
             <code>difficulty</code>.</li>
     </ul>
     <p class="text-muted mb-2">Minimal example:</p>
-    <pre class="bg-light border rounded p-3 mb-0"><code>{
+    <pre class="bg-light border p-3 mb-0"><code>{
   "schema_version": 1,
   "course": {
     "id": "intro_algorithms",
@@ -86,7 +87,7 @@
             Overwrite existing courses
         </label>
     </div>
-    <button class="btn btn-primary fw-bold" type="submit">Import Curriculum</button>
+    <button class="btn btn-brand fw-bold" type="submit">Import Curriculum</button>
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

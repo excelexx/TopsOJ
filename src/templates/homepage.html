@@ -3,29 +3,25 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
+        <meta name="description" content="TopsOJ is a robust, lightweight, and powerful online math solving platform with thousands of problems. An official registered Not-for-Profit Organization." />
+        <meta name="author" content="TopsOJ" />
         <title>TopsOJ</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/images/favicon.png" />
-        <!-- Bootstrap icons-->
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
         <link href="/assets/css/style.css" rel="stylesheet">
         <link href="assets/css/homepage_styles.css" rel="stylesheet" />
-        <link href="assets/css/bubbles.css" rel="stylesheet" />
         <link href="assets/css/roboto.css" rel="stylesheet">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-
+        <!-- Bootstrap icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
-
     </head>
     <body class="d-flex flex-column h-100">
         <nav class="navbar navbar-expand-md navbar-dark bg-primary sticky-top">
             <div class="container-fluid">
-                <a class="navbar-brand growable" href="/" style="cursor: pointer;"><img src="/static/favicon.png" style="width:40px; height: 40px;" data-toggle="tooltip" title="Our logo is cool, right?"></a>
+                <a class="navbar-brand growable" href="/"><img src="/static/favicon.png" width="40" height="40" alt="TopsOJ home" data-toggle="tooltip" title="Our logo is cool, right?"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbar" aria-controls="navbarText" aria-expanded="false"
                         aria-label="Toggle navigation">
@@ -43,7 +39,7 @@
                             {% block contest_leaderboard %}{% endblock %}
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li">
-                                <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
+                                <a id="help-dropdown-release" class="nav-link dropdown-toggle">Info</a>
                                 <div id="help-dropdown" class="dropdown-content">
                                     <a class="nav-link" href="/about">About</a>
                                     <a class="nav-link" href="/team">Our Team</a>
@@ -59,20 +55,20 @@
                         </ul>
                         <ul class="navbar-nav">
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
-                            <li class="nav-li"><a class="nav-link" href="/admin/console" style="margin-top: 5%;">Admin Console</a></li>
+                            <li class="nav-li"><a class="nav-link" href="/admin/console">Admin Console</a></li>
                             {% endif %}
                             <div class="form-check form-switch nav-link">
                                 <input class="form-check-input dark-toggle"
-                                       type="checkbox" style="margin-top: 12px;">
+                                       type="checkbox" aria-label="Toggle dark mode">
                             </div>
-                            <div class="dropdown" style="top: 7%;">
-                                <button class="btn dropdown-toggle" data-bs-toggle="dropdown" style="background: transparent; border-color: #DACFBE!important; color: white;"> Hello, <b>{{ session.username }}</b>.<span class="caret"></span></button>
+                            <div class="dropdown navbar-user-dropdown">
+                                <button class="btn dropdown-toggle navbar-user-toggle" data-bs-toggle="dropdown"> Hello, <b>{{ session.username }}</b>.<span class="caret"></span></button>
                                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
-                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile">Profile</a></li>
-                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/my-courses">My Courses</a></li>
-                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" style="margin-bottom: 5px;" href="/users/{{ session.username }}/profile/edit">Edit Profile</a></li>
+                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/users/{{ session.username }}/profile">Profile</a></li>
+                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/my-courses">My Courses</a></li>
+                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/users/{{ session.username }}/profile/edit">Edit Profile</a></li>
                                     <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/settings">Settings</a></li>
-                                    <li class="nav-li"><div class="dropdown-divider" style="margin-bottom: 16px;"></div></li>
+                                    <li class="nav-li"><div class="dropdown-divider"></div></li>
                                     <li class="nav-li"><a class="dropdown-item logout" href="/logout">Log Out</a></li>
                                 </ul>
                             </div>
@@ -86,8 +82,8 @@
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li">
-                            <a id="help-dropdown-release" class="nav-link dropdown-toggle" style="cursor: pointer;">Info</a>
-                                <div id="help-dropdown" class="dropdown-content" style="z-index: 9999;">
+                            <a id="help-dropdown-release" class="nav-link dropdown-toggle">Info</a>
+                                <div id="help-dropdown" class="dropdown-content">
                                     <a class="nav-link" href="/team">Our Team</a>
                                     <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
                                     <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
@@ -102,7 +98,7 @@
                         <ul class="navbar-nav ms-auto">
                             <div class="form-check form-switch nav-link">
                                 <input class="form-check-input dark-toggle"
-                                       type="checkbox">
+                                       type="checkbox" aria-label="Toggle dark mode">
                             </div>
                             <li class="nav-li"><a class="nav-link" href="/register">Register</a></li>
                             <li class="nav-li"><a class="nav-link" href="/login">Log In</a></li>
@@ -111,99 +107,69 @@
                 </div>
             </div>
         </nav>
-        <style>
-            .sponsor-img {
-                transition: 0.3s transform ease-in-out!important;
-            }
-
-            .sponsor-img:hover {
-                transform: scale(1.03)!important;
-            }
-        </style>
+        <div class="con-stripe" aria-hidden="true"></div>
         <main class="flex-shrink-0 homepage-main">
-            <!-- Header-->
-
-            <header class="hero-header">
-                <div class="hero-header__base" aria-hidden="true"></div>
-                <div class="gradient-bg" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <filter id="goo">
-                                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-                                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
-                                    result="goo" />
-                                <feBlend in="SourceGraphic" in2="goo" />
-                            </filter>
-                        </defs>
-                    </svg>
-                    <div class="gradients-container">
-                        <div class="g1"></div>
-                        <div class="g2"></div>
-                        <div class="g3"></div>
-                        <div class="g4"></div>
-                        <div class="g5"></div>
-                        <div class="interactive"></div>
-                    </div>
-                </div>
+            <!-- Hero -->
+            <header class="hero-header con-diagonal-b">
+                <div class="hero-header__accent" aria-hidden="true"></div>
                 <div class="container position-relative">
                     <div class="row gx-5 align-items-center justify-content-center">
-                        <div class="col-lg-8 col-xl-7 col-xxl-6 mt-3">
-                            <div class="my-5 text-center text-xl-start hero-content">
-                                <h1 class="display-3 fw-bolder text-white mb-2"><b>TopsOJ</b></h1>
-                                <p class="lead fw-normal text-white-50 fs-4" style="margin-top: 15px; margin-bottom: 25px;">Welcome to <b style="background: -webkit-linear-gradient(45deg, #f06292, #8e44ad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" class="fw-bold"><b>TopsOJ</b></b> - a robust, lightweight, and powerful online math solving platform with thousands of problems for anyone who is interested. Track your progress and rise the ranks! We are an <b>official registered Not-for-Profit Organization</b>.</p>
+                        <div class="col-lg-8 col-xl-7 col-xxl-6">
+                            <div class="hero-content text-center text-xl-start">
+                                <span class="con-eyebrow hero-eyebrow">Online Math Judge</span>
+                                <h1 class="hero-title display-heading">TopsOJ</h1>
+                                <p class="hero-lead">Welcome to <b>TopsOJ</b> - a robust, lightweight, and powerful online math solving platform with thousands of problems for anyone who is interested. Track your progress and rise the ranks! We are an <b>official registered Not-for-Profit Organization</b>.</p>
 
-                                <div>
-                                    <p id="ojIs">TopsOJ is a </p><p id="typingText"></p><p id="flashCursor">|</p>
-                                </div>
-                                
+                                <p class="hero-typing"><span id="ojIs">TopsOJ is a </span><span id="typingText"></span><span id="flashCursor" aria-hidden="true">|</span></p>
+
                                 <div class="hero-cta">
-                                    <a class="btn btn-primary btn-lg fw-bold hero-cta__btn" href="/register">Register</a>
-                                    <a class="btn btn-outline-light btn-lg fw-bold hero-cta__btn" href="/login">Log In</a>
-                                    <a id="learnMore" class="btn btn-ghost-light btn-lg fw-bold hero-cta__btn" href="#features">
+                                    <a class="btn btn-lg hero-cta__btn hero-cta__btn--solid" href="/register">Register</a>
+                                    <a class="btn btn-lg hero-cta__btn hero-cta__btn--outline" href="/login">Log In</a>
+                                    <a id="learnMore" class="hero-more" href="#features">
                                         <span>Learn More</span>
-                                        <img src="assets/images/down.svg" class="hero-cta__icon" alt=""/>
+                                        <img src="assets/images/down.svg" class="hero-more__icon" alt=""/>
                                     </a>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xl-4 d-none d-xl-block text-center"><img class="img-fluid my-5" src="assets/images/favicon.png" alt="TopsOJ Logo"/></div>
+                        <div class="col-xl-4 d-none d-xl-block text-center"><img class="img-fluid hero-logo" src="assets/images/favicon.png" alt="TopsOJ logo"/></div>
                     </div>
                 </div>
-
             </header>
 
             <!-- Features section-->
-            <section class="py-5" id="features">
-                <div class="container px-5 my-5">
+            <section class="home-section" id="features">
+                <div class="container px-4 px-lg-5">
                     <div class="row gx-5">
                         <div class="col-lg-4 mb-5 mb-lg-0">
-                            <h2 class="fw-bolder mb-0" style="background: linear-gradient(90deg, #5e191b, #741f22ac); -webkit-background-clip: text;background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.25em;"><b>The Modern Way to Practice Math.</b></h2>
+                            <span class="con-eyebrow">Why TopsOJ</span>
+                            <h2 class="features-heading">The Modern Way to Practice Math.</h2>
                         </div>
                         <div class="col-lg-8">
-                            <div class="row gx-5 row-cols-1 row-cols-md-2">
-                                <div class="col mb-5 h-100">
-                                    <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><img src="assets/images/problems.svg" width="26" height="26"></div>
-                                    <h2 class="h3"><a style="font-weight: bold; color: inherit;" href="/problems">Problem Collection</a></h2>
-                                    <p class="mb-0 lead fs-4">Explore our extensive collection of over 8000 problems, featuring contests such as AMC and AIME, and our own unique challenges.</p>
+                            <div class="row gx-5 gy-5 row-cols-1 row-cols-md-2">
+                                <div class="col">
+                                    <div class="feature" aria-hidden="true"><img src="assets/images/problems.svg" width="26" height="26" alt=""></div>
+                                    <h3 class="feature-title"><a href="/problems">Problem Collection</a></h3>
+                                    <p class="feature-text">Explore our extensive collection of over 8000 problems, featuring contests such as AMC and AIME, and our own unique challenges.</p>
                                 </div>
-                                <div class="col mb-5 h-100">
-                                    <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><img src="assets/images/contests.svg" width="34" height="34"></div>
-                                    <h2 class="h3"><a style="font-weight: bold; color: inherit;" href="/contests">High-Quality Contests</a></h2>
-                                    <p class="mb-0 lead fs-4">Participate in our high-quality contests authored by our expert problem committee.</p>
+                                <div class="col">
+                                    <div class="feature" aria-hidden="true"><img src="assets/images/contests.svg" width="30" height="30" alt=""></div>
+                                    <h3 class="feature-title"><a href="/contests">High-Quality Contests</a></h3>
+                                    <p class="feature-text">Participate in our high-quality contests authored by our expert problem committee.</p>
                                 </div>
-                                <div class="col mb-5 h-100 mt-4">
-                                    <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><img src="assets/images/triangulate.svg" width="34" height="34"></div>
-                                    <h2 class="h3"><a style="font-weight: bold; color: inherit;" href="/mathgym/triangulate">Triangulate</a></h2>
-                                    <p class="mb-0 lead fs-4">An engaging math game testing your intuition for triangle centers.</p>
+                                <div class="col">
+                                    <div class="feature" aria-hidden="true"><img src="assets/images/triangulate.svg" width="30" height="30" alt=""></div>
+                                    <h3 class="feature-title"><a href="/mathgym/triangulate">Triangulate</a></h3>
+                                    <p class="feature-text">An engaging math game testing your intuition for triangle centers.</p>
                                 </div>
-                                <div class="col mb-5 h-100 mt-4">
-                                    <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="mx-1" viewBox="0 0 16 16">
+                                <div class="col">
+                                    <div class="feature" aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16">
                                         <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
                                       </svg>
                                     </div>
-                                    <h2 class="h3"><a style="font-weight: bold; color: inherit;" href="https://discord.gg/zUdmCWPT3f">Supportive Community</a></h2>
-                                    <p class="mb-0 lead fs-4">We have a thriving and large community focused on math and TopsOJ.</p>
+                                    <h3 class="feature-title"><a href="https://discord.gg/zUdmCWPT3f">Supportive Community</a></h3>
+                                    <p class="feature-text">We have a thriving and large community focused on math and TopsOJ.</p>
                                 </div>
                             </div>
                         </div>
@@ -212,77 +178,73 @@
             </section>
 
             <!-- Custom spot for animated logo-->
-            <section class="py-1 glowing-border homepage-highlight">
-                <div class="text-center">
-                    <img class="img-fluid col-xl-4 d-xl-block" src="assets/images/topsoj_rounded_animated.gif" alt="TopsOJ Logo" loading="lazy" decoding="async" />
+            <section class="homepage-highlight">
+                <div class="container text-center">
+                    <img class="homepage-highlight__img" src="assets/images/topsoj_rounded_animated.gif" alt="TopsOJ animated logo" loading="lazy" decoding="async" />
+                </div>
+            </section>
+
+            <!-- Sponsors / partners section-->
+            <section class="home-section home-section--divided">
+                <div class="container px-4 px-lg-5">
+                    <div class="section-head">
+                        <span class="con-eyebrow">Backed By</span>
+                        <h2 class="section-title display-heading">Our Sponsors / Partners</h2>
+                        <p class="section-sub">We are deeply grateful for their invaluable support and collaboration.</p>
+                    </div>
+
+                    <div class="row gx-5 justify-content-center">
+                        <div class="col-lg mb-4">
+                            <div class="card sponsor-card">
+                                <div class="card-body text-center p-4 p-lg-5">
+                                    <a class="sponsor-img" target="_blank" href="https://www.leadingaces.com/"><img src="/static/laa.png" alt="Leading Aces Academy logo" class="img-fluid sponsor-logo" loading="lazy" decoding="async"></a>
+                                    <h5 class="sponsor-name">Leading Aces Academy</h5>
+                                    <p class="sponsor-desc">Leading Aces prefers to let experience and past results speak for itself. Having trained some of the recent Canadian IMO and most of the Canadian EGMO teams, LAA's head coach, Eddy Liu, knows how to bring out the full mathematical potential of every student. Whether you're aiming to make the IMO team or simply to get ahead in day school, LAA has got a class for you. Visit their website, <a href="https://www.leadingaces.com/">leadingaces.com</a>, to learn more!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row gx-5 justify-content-center">
+                        <div class="col-lg mb-4">
+                            <div class="card sponsor-card h-100">
+                                <div class="card-body text-center p-4">
+                                    <a class="sponsor-img" target="_blank" href="https://www.3blue1brown.com/"><img src="https://yt3.googleusercontent.com/ytc/AIdro_nFzZFPLxPZRHcE3SSwzdrbuWqfoWYwLAu0_2iO6blQYAU=s900-c-k-c0x00ffffff-no-rj" alt="3Blue1Brown logo" class="img-fluid sponsor-logo" loading="lazy" decoding="async"></a>
+                                    <h5 class="sponsor-name mb-0">3Blue1Brown</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg mb-4">
+                            <div class="card sponsor-card h-100">
+                                <div class="card-body text-center p-4">
+                                    <a class="sponsor-img" target="_blank" href="https://www.ontariocmc.ca/"><img src="https://media.licdn.com/dms/image/v2/D4E0BAQFLJz4ktxFNBw/company-logo_200_200/company-logo_200_200/0/1705205818570/ontario_competitive_mathematics_committee_logo?e=2147483647&v=beta&t=s0ptYNZAAa2zn_yVNkYfGgnmhc7EvbKff995JSTg13A" alt="Ontario Competitive Mathematics Committee logo" class="img-fluid sponsor-logo" loading="lazy" decoding="async"></a>
+                                    <h5 class="sponsor-name mb-0">Ontario Competitive Mathematics Committee</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
             <!-- Testimonial section-->
-            <section class="py-5 border-bottom">
-                <div class="container px-5 my-5">
-                    <div class="text-center mb-5">
-                        <h1 class="fw-bolder py-2 px-4 d-inline-block" 
-                            style="color: #741f22;">
-                            <b>Our Sponsors / Partners</b>
-                        </h1>
-                        <h3 class="text-muted mt-3">We are deeply grateful for their invaluable support and collaboration.</h3>
-                    </div>
-                    
-                    <div class="row gx-5 justify-content-center">
-                        <div class="col-lg mb-4">
-                            <div class="card shadow-lg border-0" style="border-radius: 16px;">
-                                <div class="card-body text-center p-4">
-                                    <a class="sponsor-img" target="_blank" href="https://www.leadingaces.com/"><img src="/static/laa.png" alt="Sponsor Logo" class="img-fluid mb-2" style="max-height: 200px;" loading="lazy" decoding="async"></a>
-                                    <h5 class="fw-bold">Leading Aces Academy</h5>
-                                    <p class="text-muted fs-6">Leading Aces prefers to let experience and past results speak for itself. Having trained some of the recent Canadian IMO and most of the Canadian EGMO teams, LAA's head coach, Eddy Liu, knows how to bring out the full mathematical potential of every student. Whether you're aiming to make the IMO team or simply to get ahead in day school, LAA has got a class for you. Visit their website, <a href="https://www.leadingaces.com/">leadingaces.com</a>, to learn more!</p>
-                                </div>
-                            </div>
-                        </div>
+            <section class="home-section home-section--divided">
+                <div class="container px-4 px-lg-5">
+                    <div class="section-head">
+                        <span class="con-eyebrow">Word On The Street</span>
+                        <h2 class="section-title display-heading">Testimonials</h2>
+                        <p class="section-sub">Our reputation speaks for itself.</p>
                     </div>
                     <div class="row gx-5 justify-content-center">
-                        <div class="col-lg mb-4">
-                            <div class="card shadow-lg border-0" style="border-radius: 16px;">
-                                <div class="card-body text-center p-4">
-                                    <a class="sponsor-img" target="_blank" href="https://www.3blue1brown.com/"><img src="https://yt3.googleusercontent.com/ytc/AIdro_nFzZFPLxPZRHcE3SSwzdrbuWqfoWYwLAu0_2iO6blQYAU=s900-c-k-c0x00ffffff-no-rj" alt="Sponsor Logo" class="img-fluid mb-2" style="max-height: 200px;" loading="lazy" decoding="async"></a>
-                                    <h5 class="fw-bold mb-0">3Blue1Brown</h5>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg mb-4">
-                            <div class="card shadow-lg border-0" style="border-radius: 16px;">
-                                <div class="card-body text-center p-4">
-                                    <a class="sponsor-img" target="_blank" href="https://www.ontariocmc.ca/"><img src="https://media.licdn.com/dms/image/v2/D4E0BAQFLJz4ktxFNBw/company-logo_200_200/company-logo_200_200/0/1705205818570/ontario_competitive_mathematics_committee_logo?e=2147483647&v=beta&t=s0ptYNZAAa2zn_yVNkYfGgnmhc7EvbKff995JSTg13A" alt="Sponsor Logo" class="img-fluid mb-2" style="max-height: 200px;" loading="lazy" decoding="async"></a>
-                                    <h5 class="fw-bold mb-0">Ontario Competitive Mathematics Committee</h5>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <!-- Testimonial section-->
-            <section class="py-5 border-bottom">
-                <div class="container px-5 my-5">
-                    <div class="text-center mb-5">
-                        <h1 class="fw-bolder py-2 px-4 d-inline-block" 
-                            style="color: #741f22;">
-                            <b>Testimonials</b>
-                        </h1>
-                        <h3 class="text-muted mt-3">Our reputation speaks for itself.</h3>
-                    </div>
-                    <div class="row gx-5 justify-content-center">
-                        <div class="col-lg-6">
+                        <div class="col-lg-8 col-xl-7">
                             <!-- Testimonial 1-->
-                            <div class="card mb-4 shadow-lg border-0" style="border-radius: 16px;">
-                                <div class="card-body p-5">
+                            <div class="card testimonial-card mb-4">
+                                <div class="card-body p-4 p-lg-5">
                                     <div class="d-flex">
-                                        <div class="flex-shrink-0"><i class="bi bi-chat-right-quote-fill text-primary fs-1"></i></div>
+                                        <div class="flex-shrink-0"><i class="bi bi-chat-right-quote-fill testimonial-icon" aria-hidden="true"></i></div>
                                         <div class="ms-4">
-                                            <p class="mb-4 fst-italic fs-6">"Instead of boringly grinding problems away on your own, TopsOJ lets you rise the ranks and track your progress — so that you never lose motivation! Also, games like Triangulate will ensure that your freehand geometry diagrams are near-perfect. Take that, IMO 2023 P2!"</p>
-                                            <div class="fw-bold fs-6">
+                                            <p class="testimonial-quote">"Instead of boringly grinding problems away on your own, TopsOJ lets you rise the ranks and track your progress &mdash; so that you never lose motivation! Also, games like Triangulate will ensure that your freehand geometry diagrams are near-perfect. Take that, IMO 2023 P2!"</p>
+                                            <div class="testimonial-attrib">
                                                 &mdash; Ming Yang
-                                                <span class="fw-bold text-primary mx-1">/</span>
+                                                <span class="testimonial-sep">/</span>
                                                 2x IMO Silver Medalist
                                             </div>
                                         </div>
@@ -290,15 +252,15 @@
                                 </div>
                             </div>
                             <!-- Testimonial 2-->
-                            <div class="card mb-4 shadow-lg border-0" style="border-radius: 16px;">
-                                <div class="card-body p-5">
+                            <div class="card testimonial-card mb-4">
+                                <div class="card-body p-4 p-lg-5">
                                     <div class="d-flex">
-                                        <div class="flex-shrink-0"><i class="bi bi-chat-right-quote-fill text-primary fs-1"></i></div>
+                                        <div class="flex-shrink-0"><i class="bi bi-chat-right-quote-fill testimonial-icon" aria-hidden="true"></i></div>
                                         <div class="ms-4">
-                                            <p class="mb-4 fst-italic fs-6">"In addition to TopsOJ's innovative way of practicing multiple choice and numerical answer math problems, they also provide daily challenges and seasonal contests/events to help students stay competitive throughout the year."</p>
-                                            <div class="fw-bold fs-6">
+                                            <p class="testimonial-quote">"In addition to TopsOJ's innovative way of practicing multiple choice and numerical answer math problems, they also provide daily challenges and seasonal contests/events to help students stay competitive throughout the year."</p>
+                                            <div class="testimonial-attrib">
                                                 &mdash; Eddy Liu
-                                                <span class="fw-bold text-primary mx-1">/</span>
+                                                <span class="testimonial-sep">/</span>
                                                 Coached 2/6 members of the 2024 Canada IMO team and 4/4 members of the 2024 Canada EGMO Team
                                             </div>
                                         </div>
@@ -306,15 +268,15 @@
                                 </div>
                             </div>
                             <!-- Testimonial 3-->
-                            <div class="card mb-4 shadow-lg border-0" style="border-radius: 16px;">
-                                <div class="card-body p-5">
+                            <div class="card testimonial-card mb-4">
+                                <div class="card-body p-4 p-lg-5">
                                     <div class="d-flex">
-                                        <div class="flex-shrink-0"><i class="bi bi-chat-right-quote-fill text-primary fs-1"></i></div>
+                                        <div class="flex-shrink-0"><i class="bi bi-chat-right-quote-fill testimonial-icon" aria-hidden="true"></i></div>
                                         <div class="ms-4">
-                                            <p class="mb-4 fst-italic fs-6">"In my opinion, TopsOJ is one of those few ways to practice math that deliver both enjoyment AND results. Whether you're preparing for AMC, AIME, or even MOs, TopsOJ has got something for you! As a staff member at TopsOJ, it's also safe to say that our original contests are unique and high quality, so sign-up for the next one!"</p>
-                                            <div class="fw-bold fs-6">
+                                            <p class="testimonial-quote">"In my opinion, TopsOJ is one of those few ways to practice math that deliver both enjoyment AND results. Whether you're preparing for AMC, AIME, or even MOs, TopsOJ has got something for you! As a staff member at TopsOJ, it's also safe to say that our original contests are unique and high quality, so sign-up for the next one!"</p>
+                                            <div class="testimonial-attrib">
                                                 &mdash; Joshua Liu
-                                                <span class="fw-bold text-primary mx-1">/</span>
+                                                <span class="testimonial-sep">/</span>
                                                 280 USAJMO index and perfect scorer on the AMC 10, USAJMO HM
                                             </div>
                                         </div>
@@ -326,90 +288,75 @@
                 </div>
             </section>
 
-            <!-- Blog preview section-->
-            <section class="py-5">
-                <div class="container px-5 my-5">
-                    <div class="text-center mb-5">
-                        <h1 class="fw-bolder py-2 px-4 d-inline-block" 
-                            style="color: #741f22;">
-                            <b>Latest Contests</b>
-                        </h1>
-                        <h3 class="text-muted mt-3">Join our exciting global contests and win amazing prizes!</h3>
+            <!-- Latest contests section-->
+            <section class="home-section">
+                <div class="container px-4 px-lg-5">
+                    <div class="section-head">
+                        <span class="con-eyebrow">Compete</span>
+                        <h2 class="section-title display-heading">Latest Contests</h2>
+                        <p class="section-sub">Join our exciting global contests and win amazing prizes!</p>
                     </div>
                     <div class="row gx-5">
                         <div class="col-lg-4 mb-5">
-                            <div class="card h-100 shadow border-0 growable">
-                                <img class="card-img-top" src="assets/images/defaultcontest.png" alt="..." loading="lazy" decoding="async" />
+                            <div class="card h-100 contest-card con-card con-card--interactive">
+                                <img class="card-img-top" src="assets/images/defaultcontest.png" alt="" loading="lazy" decoding="async" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Mock Contest</div>
+                                    <div class="badge contest-badge mb-2">Mock Contest</div>
                                     <a class="text-decoration-none homepage-card-link stretched-link" href="https://topsoj.com/contests"><h5 class="card-title mb-3">2025 Mock Euclid</h5></a>
                                     <p class="card-text mb-0">A GRADED mock full solution contest to help students prepare for the CEMC Euclid Contest.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
-                                    <div class="d-flex align-items-end justify-content-between">
-                                        <div class="d-flex align-items-center">
-                                            <img class="rounded-circle me-3" src="assets/images/favicon.png" alt="..." width="40" height="40" loading="lazy" decoding="async" />
-                                            <div class="small">
-                                                <div class="text-muted fw-bold">March 21, 2025<br>To April 1, 2025</div>
-                                            </div>
-                                        </div>
+                                    <div class="d-flex align-items-center">
+                                        <img class="contest-avatar me-3" src="assets/images/favicon.png" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                                        <div class="small contest-dates">March 21, 2025<br>To April 1, 2025</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 mb-5">
-                            <div class="card h-100 shadow border-0 growable">
-                                <img class="card-img-top" src="assets/images/defaultcontest.png" alt="..." loading="lazy" decoding="async" />
+                            <div class="card h-100 contest-card con-card con-card--interactive">
+                                <img class="card-img-top" src="assets/images/defaultcontest.png" alt="" loading="lazy" decoding="async" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Prize Contest</div>
+                                    <div class="badge contest-badge mb-2">Prize Contest</div>
                                     <a class="text-decoration-none homepage-card-link stretched-link" href="https://topsoj.com/contest/marchbreak2024"><h5 class="card-title mb-3">Holiday Contest</h5></a>
                                     <p class="card-text mb-0">A live team christmas-themed contest with huge prizes!</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
-                                    <div class="d-flex align-items-end justify-content-between">
-                                        <div class="d-flex align-items-center">
-                                            <img class="rounded-circle me-3" src="assets/images/favicon.png" alt="..." width="40" height="40" loading="lazy" decoding="async" />
-                                            <div class="small">
-                                                <div class="text-muted fw-bold">January 4, 2025</div>
-                                            </div>
-                                        </div>
+                                    <div class="d-flex align-items-center">
+                                        <img class="contest-avatar me-3" src="assets/images/favicon.png" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                                        <div class="small contest-dates">January 4, 2025</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 mb-5">
-                            <div class="card h-100 shadow border-0 growable">
-                                <img class="card-img-top" src="assets/images/defaultcontest.png" alt="..." loading="lazy" decoding="async" />
+                            <div class="card h-100 contest-card con-card con-card--interactive">
+                                <img class="card-img-top" src="assets/images/defaultcontest.png" alt="" loading="lazy" decoding="async" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Mock Contest</div>
+                                    <div class="badge contest-badge mb-2">Mock Contest</div>
                                     <a class="text-decoration-none homepage-card-link stretched-link" href="https://topsoj.com/contest/canadamath2"><h5 class="card-title mb-3">2024 Mock AMC 10/12</h5></a>
                                     <p class="card-text mb-0">A mock AMC 10/12 to help students prepare for the MAA AMC contests.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
-                                    <div class="d-flex align-items-end justify-content-between">
-                                        <div class="d-flex align-items-center">
-                                            <img class="rounded-circle me-3" src="assets/images/favicon.png" alt="..." width="40" height="40" loading="lazy" decoding="async" />
-                                            <div class="small">
-                                                <div class="text-muted fw-bold">January 30, 2024<br>To February 05, 2024</div>
-                                            </div>
-                                        </div>
+                                    <div class="d-flex align-items-center">
+                                        <img class="contest-avatar me-3" src="assets/images/favicon.png" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                                        <div class="small contest-dates">January 30, 2024<br>To February 05, 2024</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- Call to action-->
-                    <aside class="bg-primary bg-gradient rounded-3 p-4 p-sm-5 mt-5">
+                    <aside class="home-cta con-band">
                         <div class="d-flex align-items-center justify-content-between flex-column flex-xl-row text-center text-xl-start">
                             <div class="mb-4 mb-xl-0">
-                                <div class="fs-4 fw-bold text-white">The new way to grind math, delivered to you.</div>
-                                <div class="text-white-50">Sign up and create a FREE account!</div>
+                                <span class="con-eyebrow home-cta__eyebrow">Get Started</span>
+                                <div class="home-cta__title display-heading">The new way to grind math, delivered to you.</div>
+                                <div class="home-cta__sub">Sign up and create a FREE account!</div>
                             </div>
-                            <div class="ms-xl-4">
-                                <div class="input-group mb-2">
-                                    <a class="btn btn-outline-light btn-lg fs-3" id="button-newsletter" type="button" href="/register">Sign Up Today!</a>
-                                </div>
-                                <div class="medium text-white-50">We care about privacy, and will never share your data.</div>
+                            <div class="ms-xl-4 home-cta__action">
+                                <a class="btn btn-lg home-cta__btn" id="button-newsletter" href="/register">Sign Up Today!</a>
+                                <div class="home-cta__note">We care about privacy, and will never share your data.</div>
                             </div>
                         </div>
                     </aside>
@@ -417,42 +364,43 @@
             </section>
         </main>
         <!-- Footer-->
-        <footer class="py-4 mt-auto" style="background-color: #292121">
-            <div class="container px-5">
-                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0 text-white">Copyright &copy; TopsOJ 2023-2026</div></div>
-                    <div class="col-auto">
-                        <a href="https://www.youtube.com/@TopsOJ" style="color: white;" class="text-decoration-none" target="_blank">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-youtube mx-1" viewBox="0 0 16 16">
+        <footer class="home-footer py-4 mt-auto">
+            <div class="container px-4 px-lg-5">
+                <div class="row align-items-center justify-content-between flex-column flex-sm-row gy-3">
+                    <div class="col-auto"><div class="small home-footer__copy">Copyright &copy; TopsOJ 2023-2026</div></div>
+                    <div class="col-auto home-footer__social">
+                        <a href="https://www.youtube.com/@TopsOJ" target="_blank" aria-label="TopsOJ on YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16" aria-hidden="true">
                                 <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/>
                             </svg>
                         </a>
-                        <a href="https://www.instagram.com/topsonlinejudge/" style="color: white;" class="text-decoration-none" target="_blank">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram mx-1" viewBox="0 0 16 16">
+                        <a href="https://www.instagram.com/topsonlinejudge/" target="_blank" aria-label="TopsOJ on Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16" aria-hidden="true">
                                 <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
                               </svg>
                         </a>
-                        <a href="https://www.linkedin.com/company/99297736" style="color: white;" class="text-decoration-none" target="_blank">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin mx-1" viewBox="0 0 16 16">
+                        <a href="https://www.linkedin.com/company/99297736" target="_blank" aria-label="TopsOJ on LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16" aria-hidden="true">
                                 <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
                               </svg>
                         </a>
-                        <a href="https://discord.gg/zUdmCWPT3f" style="color: white;" class="text-decoration-none" target="_blank">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mx-1" viewBox="0 0 16 16">
+                        <a href="https://discord.gg/zUdmCWPT3f" target="_blank" aria-label="TopsOJ Discord server">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                                 <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
                               </svg>
                         </a>
                     </div>
-                    <div class="col-auto">
-                        <a class="link-light small" href="/privacy">Privacy</a>
-                        <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="/terms">Terms</a>
-                        <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="mailto: general@topsoj.com">Contact</a>
+                    <div class="col-auto home-footer__legal">
+                        <a class="small" href="/privacy">Privacy</a>
+                        <span aria-hidden="true">&middot;</span>
+                        <a class="small" href="/terms">Terms</a>
+                        <span aria-hidden="true">&middot;</span>
+                        <a class="small" href="mailto: general@topsoj.com">Contact</a>
                     </div>
                 </div>
             </div>
         </footer>
+        <script src="/assets/js/nav.js"></script>
         <script src="/assets/js/renderKatex.js"></script>
         <script src="/assets/js/convertMD.js"></script>
         <script src="/assets/js/seeMore.js"></script>
@@ -465,7 +413,6 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/showdown/dist/showdown.min.js"></script>
         <script src="assets/js/homepage_scripts.js"></script>
-        <script src="assets/js/bubbles.js"></script>
         <script>
             $(function () {
                 $('[data-toggle="tooltip"]').tooltip()
@@ -488,21 +435,25 @@
                 });
             });
 
-            // Hide dropdown when clicking anywhere outside of it
-            function hideDropdown() {
-                dropdownContent.style.display = 'none';
-            }
-
-            dropdownRelease.addEventListener('click', function() {
-                dropdownContent.style.display = 'block';
-            });
-            dropdownContent.style.zIndex='99999';
-            document.addEventListener('click', function(event) {
-                var target = event.target;
-                if (target !== dropdownRelease && !dropdownContent.contains(target)) {
-                    hideDropdown();
+            // Hide dropdown when clicking anywhere outside of it.
+            // dropdownRelease/dropdownContent are auto-globals derived from
+            // element ids; guard so the block is a no-op when they are absent.
+            if (window.dropdownRelease && window.dropdownContent) {
+                function hideDropdown() {
+                    dropdownContent.style.display = 'none';
                 }
-            });
+
+                dropdownRelease.addEventListener('click', function() {
+                    dropdownContent.style.display = 'block';
+                });
+                dropdownContent.style.zIndex='99999';
+                document.addEventListener('click', function(event) {
+                    var target = event.target;
+                    if (target !== dropdownRelease && !dropdownContent.contains(target)) {
+                        hideDropdown();
+                    }
+                });
+            }
         </script>
     </body>
 </html>

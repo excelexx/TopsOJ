@@ -3,10 +3,17 @@
 {% block title %}Nonexistent Organization{% endblock %}
 {% block active %}Organizations{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Nonexistent Organization</h1>
-<div>
-    The organization with id <code>{{ request.path.split('/')[2] }}</code> does not exist.
+<div class="ao-head">
+    <h1>Nonexistent Organization</h1>
+    <p class="ao-sub">The organization with id <code>{{ request.path.split('/')[2] }}</code> does not exist.</p>
 </div>
-<a href="/">Back to home</a>
+<div class="ao-actions">
+    <a class="btn btn-outline-brand" href="/organizations">Back to all organizations</a>
+    <a href="/" class="btn btn-outline-secondary">Back to home</a>
+</div>
 {% endblock %}

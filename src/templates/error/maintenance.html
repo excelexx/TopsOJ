@@ -11,86 +11,11 @@
         <link href="/static/favicon.png" rel="icon">
 
         <title>Maintenance | {{ CLUB_NAME }}</title>
-
-        <style>
-            .maint-wrap {
-                max-width: 680px;
-                margin: 0 auto;
-                padding: 56px 16px 64px;
-                text-align: center;
-            }
-
-            .maint-icon {
-                width: 96px;
-                height: 96px;
-                margin: 0 auto 20px;
-                border-radius: 999px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background: linear-gradient(135deg, #741f22, #5b1b21);
-                color: #fff;
-                font-size: 2.5rem;
-                box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
-            }
-
-            .maint-title {
-                font-weight: 800;
-                font-size: clamp(1.75rem, 5vw, 2.5rem);
-                margin: 0 0 14px;
-            }
-
-            .maint-msg {
-                font-size: 1.125rem;
-                color: #5a5a5a;
-                max-width: 52ch;
-                margin: 0 auto 28px;
-                line-height: 1.6;
-            }
-
-            .maint-actions {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 12px;
-                justify-content: center;
-            }
-
-            .maint-actions .btn {
-                min-height: 44px;
-                display: inline-flex;
-                align-items: center;
-                border-radius: 999px;
-                padding: 10px 22px;
-                font-weight: 600;
-            }
-
-            .maint-btn-primary {
-                background: #741f22;
-                border-color: #741f22;
-                color: #fff;
-            }
-
-            .maint-btn-primary:hover,
-            .maint-btn-primary:focus {
-                background: #5b1b21;
-                border-color: #5b1b21;
-                color: #fff;
-            }
-
-            .maint-tip {
-                margin-top: 32px;
-                font-size: .9375rem;
-                color: #6b6b6b;
-            }
-
-            .dark .maint-msg { color: var(--dark-muted); }
-            .dark .maint-tip { color: var(--dark-muted); }
-        </style>
     </head>
     <body>
         <nav class="navbar navbar-expand-md navbar-dark bg-primary">
             <div class="container-fluid">
-                <a class="navbar-brand" href="/" style="cursor: pointer;">TopsOJ</a>
+                <a class="navbar-brand" href="/">TopsOJ</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbar" aria-controls="navbarText"
                         aria-expanded="false" aria-label="Toggle navigation">
@@ -109,25 +34,25 @@
         </nav>
 
         <main class="container">
-            <div class="maint-wrap">
-                <div class="maint-icon"><i class="fa fa-cog fa-spin" aria-hidden="true"></i></div>
-                <h1 class="maint-title">Under Maintenance</h1>
-                <p class="maint-msg">
+            <div class="err-wrap">
+                <div class="err-icon"><i class="fa fa-cog fa-spin fa-2x" aria-hidden="true"></i></div>
+                <h1 class="err-title">Under Maintenance</h1>
+                <p class="err-msg">
                     We're performing scheduled maintenance to keep TopsOJ fast and reliable.
                     Thanks for your patience &mdash; we'll be back soon.
                 </p>
-                <div class="maint-actions">
-                    <a class="btn maint-btn-primary" href="/uptime">Server Uptime</a>
+                <div class="err-actions">
+                    <a class="btn err-btn-primary" href="/uptime">Server Uptime</a>
                     <a class="btn btn-outline-secondary" href="/discordserver">Discord Updates</a>
                 </div>
-                <p class="maint-tip">
+                <p class="err-note">
                     Tip: Try refreshing in a few minutes or follow the Discord server for live updates.
                 </p>
             </div>
         </main>
         <footer>
             <hr>
-            <p class="text-center">
+            <p class="text-center" id="footer-text">
                 &copy; 2023, {{ CLUB_NAME }} v23.11.3
                 <!--<a href="https://github.com/fireheartjerry/TopsOJ">Source Code</a> - -->
                 <a href="/terms">Terms of Service</a> -

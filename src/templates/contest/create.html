@@ -3,8 +3,13 @@
 {% block title %}Create Contest{% endblock %}
 {% block active %}Contests{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/contest.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Create Contest</h1> <br>
+<div class="contest-form-page">
+<h1>Create Contest</h1>
 <form autocomplete="off" method="post">
 
     <div class="form-floating">
@@ -169,9 +174,10 @@
         <label for="show_verdicts">Show Problem Verdicts? (False for Full Solution style contests)</label>
     </div><hr>
 
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create Contest">
+    <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Create Contest">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
+</div>
 {% endblock %}
 
 {% block script %}

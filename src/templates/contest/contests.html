@@ -3,147 +3,15 @@
 {% block title %}Contests{% endblock %}
 {% block active %}Contests{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/contest.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<style>
-    .contests-intro {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: .9375rem;
-        color: rgba(33, 37, 41, .72);
-    }
-    .contest-filter-card {
-        border: 1px solid rgba(116, 31, 34, .14);
-        border-radius: 16px;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, .06);
-    }
-    .contest-filter-card .form-label {
-        font-size: .8125rem;
-        font-weight: 600;
-        letter-spacing: .01em;
-        color: rgba(33, 37, 41, .82);
-    }
-    .contest-filter-card .form-control,
-    .contest-filter-card .form-select {
-        border-radius: 10px;
-        transition: border-color .15s ease, box-shadow .15s ease;
-    }
-    .contest-filter-card .form-control:focus,
-    .contest-filter-card .form-select:focus {
-        border-color: #741f22;
-        box-shadow: 0 0 0 .2rem rgba(116, 31, 34, .15);
-    }
-    .contest-filter-card .btn,
-    .contest-pagination .btn {
-        border-radius: 999px;
-        min-height: 44px;
-        padding-inline: 20px;
-        font-weight: 600;
-        transition: transform .12s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease;
-    }
-    .contest-filter-card .btn-primary {
-        background-color: #741f22;
-        border-color: #741f22;
-    }
-    .contest-filter-card .btn-primary:hover,
-    .contest-filter-card .btn-primary:focus-visible {
-        background-color: #5b1b21;
-        border-color: #5b1b21;
-        transform: translateY(-1px);
-        box-shadow: 0 6px 14px rgba(116, 31, 34, .25);
-    }
-    .contest-filter-card .btn-outline-secondary:hover,
-    .contest-filter-card .btn-outline-secondary:focus-visible {
-        transform: translateY(-1px);
-    }
-    .contests-section-heading {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 8px;
-        font-weight: 700;
-    }
-    .contests-section-heading::after {
-        content: "";
-        flex: 1;
-        height: 1px;
-        background: linear-gradient(90deg, rgba(116, 31, 34, .25), transparent);
-    }
-    .contests-empty {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 6px;
-        padding: 32px 20px;
-        border: 1px dashed rgba(116, 31, 34, .25);
-        border-radius: 16px;
-        background: rgba(116, 31, 34, .03);
-        color: rgba(33, 37, 41, .7);
-        margin: 16px 0 8px;
-    }
-    .contests-empty .contests-empty__icon {
-        font-size: 1.75rem;
-        line-height: 1;
-        opacity: .7;
-    }
-    .contests-empty .contests-empty__title {
-        font-weight: 700;
-        font-size: 1.0625rem;
-        color: rgba(33, 37, 41, .85);
-        margin: 0;
-    }
-    .contests-empty p {
-        margin: 0;
-        font-size: .9375rem;
-    }
-    .post-card {
-        border-radius: 16px;
-        transition: box-shadow .18s ease, transform .18s ease;
-    }
-    .post-card:hover {
-        box-shadow: 0 10px 22px rgba(0, 0, 0, .10);
-    }
-    .post-card .badge {
-        font-weight: 600;
-    }
-    .post-card h3 a {
-        font-weight: 700;
-    }
-    .post-card .dt {
-        text-decoration: none;
-        border-bottom: 1px dotted currentColor;
-    }
-    .post-card .dt:hover {
-        text-decoration: none;
-        border-bottom-style: solid;
-    }
-    .contest-pagination .text-muted {
-        font-size: .875rem;
-    }
-    /* Dark mode */
-    .dark .contests-intro,
-    .dark .contests-empty p,
-    .dark .contest-pagination .text-muted {
-        color: var(--dark-muted);
-    }
-    .dark .contest-filter-card {
-        border-color: var(--dark-border);
-    }
-    .dark .contest-filter-card .form-label {
-        color: var(--dark-text);
-    }
-    .dark .contests-section-heading::after {
-        background: linear-gradient(90deg, var(--dark-border), transparent);
-    }
-    .dark .contests-empty {
-        border-color: var(--dark-border);
-        background: var(--dark-surface-2);
-    }
-    .dark .contests-empty .contests-empty__title {
-        color: var(--dark-text);
-    }
-</style>
+<div class="contests-page-header">
+    <span class="con-eyebrow">Contests</span>
+    <h1 class="display-heading">Compete &amp; Climb</h1>
+</div>
 <span class="contests-intro">Join our <a href="https://discord.gg/zUdmCWPT3f">discord server</a> if you want to host a free public contest!</span>
 <div class="card card-body contest-filter-card mt-3 mb-4">
     <form method="get" class="row g-3" id="contest-filter-form">
@@ -188,15 +56,14 @@
             <input type="date" class="form-control" id="end_to" name="end_to" value="{{ end_to }}">
         </div>
         <div class="col-12 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Apply filters</button>
+            <button type="submit" class="btn btn-brand">Apply filters</button>
             <a href="{{ url_for('contests') }}" class="btn btn-outline-secondary">Clear filters</a>
         </div>
     </form>
 </div>
-<h1 id="ongoing-contests" class="contests-section-heading">Ongoing Contests</h1>
+<h1 id="ongoing-contests" class="contests-section-heading">Ongoing Contests <span class="contests-section-count">{{ current_total_items|default(current|length, true) }}</span></h1>
 {% if current | length == 0 %}
     <div class="contests-empty">
-        <span class="contests-empty__icon" aria-hidden="true">&#9203;</span>
         <p class="contests-empty__title">No ongoing contests right now</p>
         <p>Check the future contests below or adjust your filters.</p>
     </div>
@@ -216,55 +83,61 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
 {% if running_contests %}
 {% endif %}
 {% for contest in current %}
-    <div class="card post-card" style="max-height: 600px;{% if contest['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
+    <div class="card post-card contest-card{% if contest['rated'] %} contest-card--rated{% endif %}" style="max-height: 600px;">
         <div class="see-more-wrapper">
-            <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
+            <a href="#" class="see-more">See More</a>
         </div>
-        <h3 id="{{ contest['id'] }}">
-            <a href="/contest/{{ contest['id'] }}/contestpage" id="contest-{{ contest['id'] }}-link">{{ contest["name"] }}</a>
-            <span data-toggle="tooltip" title="This is a(n) {{ contest['style'] }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ contest['style']|upper }}</span>
-            <span data-toggle="tooltip" title="{% if contest['first_time'] %}You have not joined this contest yet{% else %}{% if contest['window_ended'] %}Your window has ended for this contest. You can view it after the contest ends.{% else %}You are currently participating in this contest.{% endif %}{% endif %}" class="badge bg-{% if contest['first_time'] %}secondary{% else %}{% if contest['window_ended'] %}danger{% else %}success{% endif %}{% endif %} rounded-pill growable ml-2">{% if contest['first_time'] %}Not Participating{% else %}{% if contest['window_ended'] %}<s style="color: #666; font-weight: normal;">Participating</s>{% else %}Participating{% endif %}{% endif %}</span>
-            {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}
-            <br>
-            <a class="badge bg-secondary" href="/contest/{{ contest['id'] }}/contestpage">More Details!</a>
-            {% if contest['scoreboard_visible'] %}
-                <br>
-                <a class="badge bg-secondary" href="/contest/{{ contest['id'] }}/scoreboard">View Scoreboard</a>
+        <div class="contest-card__head">
+            <h3 id="{{ contest['id'] }}" class="contest-card__title">
+                <a href="/contest/{{ contest['id'] }}/contestpage" id="contest-{{ contest['id'] }}-link">{{ contest["name"] }}</a>
+            </h3>
+            <span class="contest-card__chips">
+                <span data-toggle="tooltip" title="This is a(n) {{ contest['style'] }} contest." class="contest-chip contest-chip--brand growable">{{ contest['style']|upper }}</span>
+                <span data-toggle="tooltip" title="{% if contest['first_time'] %}You have not joined this contest yet{% else %}{% if contest['window_ended'] %}Your window has ended for this contest. You can view it after the contest ends.{% else %}You are currently participating in this contest.{% endif %}{% endif %}" class="contest-chip {% if contest['first_time'] %}contest-chip--muted{% else %}{% if contest['window_ended'] %}contest-chip--ended{% else %}contest-chip--ok{% endif %}{% endif %} growable">{% if contest['first_time'] %}Not Participating{% else %}{% if contest['window_ended'] %}<s>Participating</s>{% else %}Participating{% endif %}{% endif %}</span>
+                {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="contest-chip contest-chip--muted growable" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}
+                {% if contest['rated'] %}
+                    <span class="contest-chip contest-chip--rated">Rated</span>
+                {% else %}
+                    <span class="contest-chip contest-chip--muted">Unrated</span>
+                {% endif %}
+            </span>
+        </div>
+        <div class="contest-card__meta">
+            <p><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
+            <p><b>End (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p>
+            {% if contest['use_window_timer'] %}
+                <p><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
             {% endif %}
-        </h3>
-        {% if contest['rated'] %}
-            <p style="margin-bottom: 0; font-size: 20px; background: linear-gradient(90deg, #00bcd4, #8e44ad); -webkit-background-clip: text; color: transparent!important;"><b>Rated</b></p>
-        {% else %}
-            <p style="margin-bottom: 0; font-size: 20px; color: gray!important;"><b>Unrated</b></p>
-        {% endif %}
-        <p style="margin-bottom: 0; font-size: 20px;"><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
-        <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p>
-        {% if contest['use_window_timer'] %}
-            <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
-        {% endif %}<br>
+        </div>
+        <div class="contest-card__links">
+            <a class="btn btn-outline-brand" href="/contest/{{ contest['id'] }}/contestpage">More Details!</a>
+            {% if contest['scoreboard_visible'] %}
+                <a class="btn btn-outline-brand" href="/contest/{{ contest['id'] }}/scoreboard">View Scoreboard</a>
+            {% endif %}
+        </div>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if contest['tags'] %}
-            <div class="mt-2">
+            <div class="contest-card__tags">
                 {% for tag in contest['tags'] %}
-                    <span class="badge bg-info text-dark me-1">{{ tag }}</span>
+                    <span class="contest-chip contest-chip--tag">{{ tag }}</span>
                 {% endfor %}
             </div>
         {% endif %}
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-            <a href="/contest/{{ contest['id'] }}/edit"
-            style="position: absolute; top: 12px; right: 36px;">
-                <img src="/assets/images/pencil.svg"
-                    onerror="this.src='/assets/images/pencil.png'"
-                    alt="Edit contest"
-                    class="icon svg-brand growable">
-            </a>
-            <a href="/contest/{{ contest['id'] }}/delete"
-            style="position: absolute; top: 12px; right: 16px;">
-                <img src="/assets/images/trash.svg"
-                    onerror="this.src='/assets/images/trash.png'"
-                    alt="Delete contest"
-                    class="icon svg-brand growable">
-            </a>
+            <div class="contest-card__tools">
+                <a href="/contest/{{ contest['id'] }}/edit">
+                    <img src="/assets/images/pencil.svg"
+                        onerror="this.src='/assets/images/pencil.png'"
+                        alt="Edit contest"
+                        class="icon svg-brand">
+                </a>
+                <a href="/contest/{{ contest['id'] }}/delete">
+                    <img src="/assets/images/trash.svg"
+                        onerror="this.src='/assets/images/trash.png'"
+                        alt="Delete contest"
+                        class="icon svg-brand">
+                </a>
+            </div>
         {% endif %}
     </div>
 {% endfor %}
@@ -279,58 +152,62 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
     </div>
 </div>
 {% endif %}
-<hr>
-<h1 id="future-contests" class="contests-section-heading">Future Contests</h1>
+<h1 id="future-contests" class="contests-section-heading">Future Contests <span class="contests-section-count">{{ future_total_items|default(future|length, true) }}</span></h1>
 {% if future | length == 0 %}
     <div class="contests-empty">
-        <span class="contests-empty__icon" aria-hidden="true">&#128197;</span>
         <p class="contests-empty__title">No future contests scheduled</p>
         <p>New contests will appear here once they are announced.</p>
     </div>
 {% endif %}
 {% for contest in future %}
-    <div class="card post-card" style="max-height: 600px;{% if contest['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
+    <div class="card post-card contest-card{% if contest['rated'] %} contest-card--rated{% endif %}" style="max-height: 600px;">
         <div class="see-more-wrapper">
-            <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
+            <a href="#" class="see-more">See More</a>
         </div>
-        <h3 id="{{ contest['id'] }}">
-            <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
-            <span data-toggle="tooltip" title="This will be a(n) {{ contest['style'] }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ contest['style']|upper }}</span>
-            {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}
-        </h3>
-        {% if contest['rated'] %}
-            <p style="margin-bottom: 0; font-size: 20px; background: linear-gradient(90deg, #00bcd4, #8e44ad); -webkit-background-clip: text; color: transparent!important;"><b>Rated</b></p>
-        {% else %}
-            <p style="margin-bottom: 0; font-size: 20px; color: gray!important;"><b>Unrated</b></p>
-        {% endif %}
-        <p style="margin-bottom: 0; font-size: 20px;"><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
-        <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET)</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p>
-        {% if contest['use_window_timer'] %}
-            <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
-        {% endif %}<br>
+        <div class="contest-card__head">
+            <h3 id="{{ contest['id'] }}" class="contest-card__title">
+                <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
+            </h3>
+            <span class="contest-card__chips">
+                <span data-toggle="tooltip" title="This will be a(n) {{ contest['style'] }} contest." class="contest-chip contest-chip--brand growable">{{ contest['style']|upper }}</span>
+                {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="contest-chip contest-chip--muted growable" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}
+                {% if contest['rated'] %}
+                    <span class="contest-chip contest-chip--rated">Rated</span>
+                {% else %}
+                    <span class="contest-chip contest-chip--muted">Unrated</span>
+                {% endif %}
+            </span>
+        </div>
+        <div class="contest-card__meta">
+            <p><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
+            <p><b>End (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p>
+            {% if contest['use_window_timer'] %}
+                <p><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
+            {% endif %}
+        </div>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if contest['tags'] %}
-            <div class="mt-2">
+            <div class="contest-card__tags">
                 {% for tag in contest['tags'] %}
-                    <span class="badge bg-info text-dark me-1">{{ tag }}</span>
+                    <span class="contest-chip contest-chip--tag">{{ tag }}</span>
                 {% endfor %}
             </div>
         {% endif %}
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-            <a href="/contest/{{ contest['id'] }}/edit"
-            style="position: absolute; top: 12px; right: 36px;">
-                <img src="/assets/images/pencil.svg"
-                    onerror="this.src='/assets/images/pencil.png'"
-                    alt="Edit contest"
-                    class="icon svg-brand growable">
-            </a>
-            <a href="/contest/{{ contest['id'] }}/delete"
-            style="position: absolute; top: 12px; right: 16px;">
-                <img src="/assets/images/trash.svg"
-                    onerror="this.src='/assets/images/trash.png'"
-                    alt="Delete contest"
-                    class="icon svg-brand growable">
-            </a>
+            <div class="contest-card__tools">
+                <a href="/contest/{{ contest['id'] }}/edit">
+                    <img src="/assets/images/pencil.svg"
+                        onerror="this.src='/assets/images/pencil.png'"
+                        alt="Edit contest"
+                        class="icon svg-brand">
+                </a>
+                <a href="/contest/{{ contest['id'] }}/delete">
+                    <img src="/assets/images/trash.svg"
+                        onerror="this.src='/assets/images/trash.png'"
+                        alt="Delete contest"
+                        class="icon svg-brand">
+                </a>
+            </div>
         {% endif %}
     </div>
 {% endfor %}
@@ -345,59 +222,65 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
     </div>
 </div>
 {% endif %}
-<hr>
-<h1 id="past-contests" class="contests-section-heading">Past Contests</h1>
+<h1 id="past-contests" class="contests-section-heading">Past Contests <span class="contests-section-count">{{ past_total_items|default(past|length, true) }}</span></h1>
 {% if past | length == 0 %}
     <div class="contests-empty">
-        <span class="contests-empty__icon" aria-hidden="true">&#128218;</span>
         <p class="contests-empty__title">No past contests yet</p>
         <p>Finished contests will be archived here.</p>
     </div>
 {% endif %}
 {% for contest in past %}
-    <div class="card post-card" style="max-height: 600px;{% if contest['rated'] %} border: 2px solid #00bcd4!important; box-shadow: 0 0 3px #00bcd4, 0 0 6px #00bcd4, 0 0 9px #00bcd4!important;{% endif %}">
+    <div class="card post-card contest-card{% if contest['rated'] %} contest-card--rated{% endif %}" style="max-height: 600px;">
         <div class="see-more-wrapper">
-            <a href="#" class="see-more" style="margin-left: 8px;">See More</a>
+            <a href="#" class="see-more">See More</a>
         </div>
-        <h3 id="{{ contest['id'] }}">
-            <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
-            <span data-toggle="tooltip" title="This was a(n) {{ contest['style'] }} contest." class="badge bg-primary rounded-pill growable ml-2">{{ contest['style']|upper }}</span>
-            {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="badge bg-secondary rounded-pill growable mx-1" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}<br>
-            <a class="badge bg-secondary" href="/contest/{{ contest['id'] }}/scoreboard">View Scoreboard</a>
-        </h3>
-        {% if contest['rated'] %}
-            <p style="margin-bottom: 0; font-size: 20px; background: linear-gradient(90deg, #00bcd4, #8e44ad); -webkit-background-clip: text; color: transparent!important;"><b>Rated</b></p>
-        {% else %}
-            <p style="margin-bottom: 0; font-size: 20px; color: gray!important;"><b>Unrated</b></p>
-        {% endif %}
-        <p style="margin-bottom: 0; font-size: 20px;"><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
-        <p style="margin-bottom: 0; font-size: 20px;"><b>End (ET)</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p>
-        {% if contest['use_window_timer'] %}
-            <p style="margin-bottom: 0; font-size: 20px"><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
-        {% endif %}<br>
+        <div class="contest-card__head">
+            <h3 id="{{ contest['id'] }}" class="contest-card__title">
+                <a href="/contest/{{ contest['id'] }}">{{ contest["name"] }}</a>
+            </h3>
+            <span class="contest-card__chips">
+                <span data-toggle="tooltip" title="This was a(n) {{ contest['style'] }} contest." class="contest-chip contest-chip--brand growable">{{ contest['style']|upper }}</span>
+                {% if contest["private"] %}<a href="/organization/{{ contest["private_org"] }}" class="contest-chip contest-chip--muted growable" title='This contest is private to the organization "{{ contest["organization_name"] }}"' data-toggle="tooltip">Private</a>{% endif %}
+                {% if contest['rated'] %}
+                    <span class="contest-chip contest-chip--rated">Rated</span>
+                {% else %}
+                    <span class="contest-chip contest-chip--muted">Unrated</span>
+                {% endif %}
+            </span>
+        </div>
+        <div class="contest-card__meta">
+            <p><b>Start (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • Start Time • TopsOJ")|urlencode }}&iso={{ contest["start"].split(' ')[0]+'T'+contest["start"].split(' ')[1] }}">{{ contest["start"] }} Eastern</a></p>
+            <p><b>End (ET):</b> <a class="dt" href="https://www.timeanddate.com/worldclock/fixedtime.html?msg={{ (contest["name"]+" • End Time • TopsOJ")|urlencode }}&iso={{ contest["end"].split(' ')[0]+'T'+contest["end"].split(' ')[1] }}">{{ contest["end"] }} Eastern</a></p>
+            {% if contest['use_window_timer'] %}
+                <p><b>Window Time (Seconds):</b> {{ contest['window_time_seconds'] }}</p>
+            {% endif %}
+        </div>
+        <div class="contest-card__links">
+            <a class="btn btn-outline-brand" href="/contest/{{ contest['id'] }}/scoreboard">View Scoreboard</a>
+        </div>
         <div id="contest-{{ contest['id'] }}" class="hidden smarkdown"></div>
         {% if contest['tags'] %}
-            <div class="mt-2">
+            <div class="contest-card__tags">
                 {% for tag in contest['tags'] %}
-                    <span class="badge bg-info text-dark me-1">{{ tag }}</span>
+                    <span class="contest-chip contest-chip--tag">{{ tag }}</span>
                 {% endfor %}
             </div>
         {% endif %}
         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-            <a href="/contest/{{ contest['id'] }}/edit"
-            style="position: absolute; top: 12px; right: 36px;">
-                <img src="/assets/images/pencil.svg"
-                    onerror="this.src='/assets/images/pencil.png'"
-                    alt="Edit contest"
-                    class="icon svg-brand growable">
-            </a>
-            <a href="/contest/{{ contest['id'] }}/delete"
-            style="position: absolute; top: 12px; right: 16px;">
-                <img src="/assets/images/trash.svg"
-                    onerror="this.src='/assets/images/trash.png'"
-                    alt="Delete contest"
-                    class="icon svg-brand growable">
-            </a>
+            <div class="contest-card__tools">
+                <a href="/contest/{{ contest['id'] }}/edit">
+                    <img src="/assets/images/pencil.svg"
+                        onerror="this.src='/assets/images/pencil.png'"
+                        alt="Edit contest"
+                        class="icon svg-brand">
+                </a>
+                <a href="/contest/{{ contest['id'] }}/delete">
+                    <img src="/assets/images/trash.svg"
+                        onerror="this.src='/assets/images/trash.png'"
+                        alt="Delete contest"
+                        class="icon svg-brand">
+                </a>
+            </div>
         {% endif %}
     </div>
 {% endfor %}

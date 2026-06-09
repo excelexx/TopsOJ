@@ -3,26 +3,32 @@
 {% block title %}Toggle 2FA{% endblock %}
 {% block active %}Settings{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/account.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-{% include "auth/_auth_styles.html" %}
 <div class="auth-wrap">
     <div class="auth-card">
-        <h1 class="text-center">Toggle 2FA</h1>
+        <h1>Toggle 2FA</h1>
         <p class="auth-sub">Please enter your current password to confirm this action.</p>
         <form method="post">
             <div class="form-floating">
-                <input class="form-control mb-3"
-                        name="password"
-                        id="password"
-                        placeholder="Current Password"
-                        type="password"
-                        autocomplete="current-password"
-                        required>
+                <input class="form-control"
+                       name="password"
+                       id="password"
+                       placeholder="Current Password"
+                       type="password"
+                       autocomplete="current-password"
+                       required>
                 <label for="password">Current Password</label>
             </div>
-            <button class="btn btn-primary btn-block" type="submit">
+            <button class="btn auth-submit {{ 'btn-danger' if status else 'btn-brand' }}" type="submit">
                 {{ 'Disable' if status else 'Enable' }} 2FA
             </button>
+            <div class="auth-links">
+                <a href="/settings" class="auth-link">Back to Settings</a>
+            </div>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
     </div>

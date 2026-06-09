@@ -5,6 +5,7 @@
 
 {% block main %}
 {% set default_score_type = defaults.get('score_type') %}
+<div class="contest-form-page">
 <h1>Create Problem</h1>
 <form autocomplete="off" method="post" enctype="multipart/form-data">
     <div class="form-floating">
@@ -131,7 +132,7 @@
                 must be solved before viewing this problem. Multiple can be selected. Naming rules are configurable in
                 Problem Defaults.
             </p>
-            <div style="padding: 10px; border: 1px solid #DEE2E6; border-radius: 5px; height: 300px; overflow-y: scroll;">
+            <div style="padding: 10px; border: 2px solid var(--structure); border-radius: 0; height: 300px; overflow-y: scroll;">
                 {% for problem in prob_list %}
                     <label class="check-container">
                         <input type="checkbox" name="selected_problems[]" value="{{ problem.split('(')[1].split(')')[0] }}" {{ 'checked' if selected_items and problem.split('(')[1].split(')')[0] in selected_items }}>
@@ -154,9 +155,10 @@
             <label for="filesubmission">File Submission?</label>
         </div>
     {% endif %}
-    <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Create">
+    <input class="btn btn-brand" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
+</div>
 {% endblock %}
 {% block script %}
 <script>

@@ -11,13 +11,9 @@
 
     .res-page section > .card,
     .res-page .card.shadow-sm {
-        border-radius: 16px;
-        border: 1px solid rgba(0, 0, 0, 0.06) !important;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06) !important;
-    }
-
-    .res-page h1 {
-        font-size: 2rem;
+        border-radius: 0 !important;
+        border: var(--border-thick) solid var(--structure) !important;
+        box-shadow: var(--shadow-hard) !important;
     }
 
     .res-page p,
@@ -27,34 +23,36 @@
 
     /* Topic / example tiles */
     .res-page .bg-light.rounded-3 {
-        border: 1px solid rgba(116, 31, 34, 0.08);
-        border-radius: 12px !important;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        border: var(--border-thick) solid var(--structure);
+        border-top: var(--border-bold) solid var(--res-accent);
+        border-radius: 0 !important;
+        box-shadow: var(--shadow-hard);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .res-page .bg-light.rounded-3:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 24px rgba(116, 31, 34, 0.1);
-        border-color: rgba(116, 31, 34, 0.2);
+        transform: translate(-3px, -3px);
+        box-shadow: 7px 7px 0 var(--structure);
     }
 
     .res-page .bg-light.rounded-3 h5 {
         color: var(--res-accent);
+        font-weight: 800;
     }
 
     /* Quick-link / portal chips */
     .res-page a.badge {
-        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        border: var(--border-thin) solid var(--structure);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .res-page a.badge:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 16px rgba(13, 110, 253, 0.25);
-        filter: brightness(1.05);
+        transform: translate(-2px, -2px);
+        box-shadow: 3px 3px 0 var(--structure);
     }
 
     .res-page a.badge:focus-visible {
-        outline: 3px solid rgba(13, 110, 253, 0.45);
+        outline: 3px solid rgba(116, 31, 34, 0.45);
         outline-offset: 2px;
     }
 
@@ -68,14 +66,15 @@
     }
 
     .res-page .btn:focus-visible {
-        outline: 3px solid rgba(255, 193, 7, 0.5);
+        outline: 3px solid var(--focus-ring);
         outline-offset: 2px;
     }
 
     /* Dark mode readability */
     .dark .res-page .bg-light.rounded-3 {
         background: var(--dark-surface-2) !important;
-        border-color: var(--dark-border);
+        border-color: var(--structure);
+        border-top-color: var(--res-accent);
         color: var(--dark-text);
     }
 
@@ -87,25 +86,30 @@
         color: var(--dark-muted) !important;
     }
 
-    @media (max-width: 575px) {
-        .res-page h1 {
-            font-size: 1.5rem;
-        }
+    .dark .res-page a.badge {
+        border-color: var(--structure);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .res-page .bg-light.rounded-3,
+        .res-page a.badge { transition: none; }
+        .res-page .bg-light.rounded-3:hover,
+        .res-page a.badge:hover { transform: none; }
     }
 </style>
 <div class="res-page">
 <section class="pb-4">
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
         <div>
-            <p class="text-uppercase text-muted fw-semibold mb-1">Math Gym</p>
-            <h1 class="fw-bold mb-2">Resources Library</h1>
+            <span class="con-eyebrow mb-1">Math Gym</span>
+            <h1 class="display-heading mb-2">Resources Library</h1>
             <p class="text-muted mb-0">
                 Curated references, roadmaps, and training materials for both foundational mathematics and elite competitive math.
                 Explore quick-start links, structured study paths, and deep dives into olympiad-level problem solving.
             </p>
         </div>
         <div>
-            <a class="btn btn-lg btn-warning text-dark fw-bold rounded-pill px-4" href="/problems">
+            <a class="btn btn-lg btn-brand fw-bold rounded-pill px-4" href="/problems">
                 Start Solving
             </a>
         </div>

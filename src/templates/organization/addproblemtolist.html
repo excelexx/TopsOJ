@@ -2,19 +2,28 @@
 
 {% block title %}Add Problem to List{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Add Problem to {{list_name}}</h1>
+<div class="ao-head">
+    <h1>Add Problem to {{list_name}}</h1>
+</div>
 <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
 
-<button onclick="window.location.href='/organization/{{ org_id }}'" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Back to Organization</button>
+<div class="ao-actions">
+    <a href="/organization/{{ org_id }}" class="btn btn-sm btn-outline-secondary">Back to Organization</a>
+</div>
 
+<div class="ao-form-narrow">
+    <label class="form-label" for="ListName">Problem ID</label>
+    <input class="form-control mb-3" type="text" id="ListName" placeholder="Problem ID">
 
-<label for="ListName">Problem ID</label>
-<input class="form-control mb-3" type="text" id="ListName" placeholder="Problem ID">
-
-<button onclick="add_todo()" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Add problem to list</button>
+    <button onclick="add_todo()" class="btn btn-brand fw-bold" id="add-todo" type="button">Add problem to list</button>
+</div>
 {% endblock %}
 {% block script %}
 <script>

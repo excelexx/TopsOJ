@@ -3,111 +3,55 @@
 {% block title %}Organizations{% endblock %}
 {% block active %}Organizations{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<style>
-    .nav-tab {
-        margin-left: auto;
-        justify-content: flex-end;
-    }
-
-    .active-tab {
-        background: linear-gradient(135deg, rgba(116, 31, 34, 0.15), rgba(116, 31, 34, 0.05))!important;
-        border: 1px solid rgba(116, 31, 34, 0.55)!important;
-        box-shadow: 0 6px 14px rgba(116, 31, 34, 0.12);
-        color: #5a1115!important;
-        font-weight: 600;
-    }
-
-    .tab {
-        color: black!important;
-        font-weight: 500;
-        padding: 8px 18px;
-        border-radius: 999px;
-        transition: all 0.2s ease;
-    }
-
-    .dark .active-tab {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(116, 31, 34, 0.2))!important;
-        border: 1px solid rgba(236, 191, 194, 0.7)!important;
-        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
-        color: #f8d7da!important;
-    }
-
-    .dark .tab {
-        color: white!important;
-    }
-
-    .tab:hover,
-    .tab:focus {
-        background: rgba(116, 31, 34, 0.08);
-        color: #5a1115!important;
-        text-decoration: none;
-        transform: translateY(-1px);
-    }
-
-    .dark .tab:hover,
-    .dark .tab:focus {
-        background: rgba(236, 191, 194, 0.12);
-        color: #f8d7da!important;
-    }
-
-    .tab-group {
-        background: linear-gradient(180deg, #ffffff 0%, #f7f7f8 100%);
-        border: 1px solid #e5e7eb;
-        border-radius: 999px;
-        padding: 6px;
-        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
-    }
-
-    .dark .tab-group {
-        background: linear-gradient(180deg, #1f1f1f 0%, #1a1a1a 100%);
-        border-color: #2f2f2f;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .tab-group .nav-link {
-        border-radius: 999px;
-        border: 0!important;
-        margin: 0 2px;
-    }
-</style>
-
-<div class="flex-desktop">
-    <h1 style="flex: 3.5">Organizations</h1>
-    <ul class="nav nav-tabs tab-group" style="flex: 1">
+<div class="ao-head-row">
+    <div>
+        <span class="con-eyebrow">Directory</span>
+        <h1>Organizations</h1>
+    </div>
+    <ul class="nav org-tabs">
         <li class="nav-item"><a class="tab nav-link {% if not private %}active-tab{% endif %}" aria-current="page" href="/organizations/public">Public</a></li>
         <li class="nav-item"><a class="tab nav-link {% if private %}active-tab{% endif %}" aria-current="page" href="/organizations/private">Private</a></li>
-
     </ul>
 </div>
 
-
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-    <a class="btn btn-outline-success" href="/organizations/create" role="button" style="margin-top: 10px;">Create Organization</a>
+    <div class="ao-actions">
+        <a class="btn btn-outline-brand" href="/organizations/create" role="button">Create Organization</a>
+    </div>
 {% else %}
-    <br>
-    <p>If you would like to create an organization, please contact us in our <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a>. School clubs get free private organizations!</p>
+    <p class="ao-form-note">If you would like to create an organization, please contact us in our <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a>. School clubs get free private organizations!</p>
 {% endif %}
-<div style="overflow-x: auto;">
-    <table class="table table-hover table-full-width">
-        <thead class="table-dark">
-            <tr>
-                <th scope="col" style="width: 35%;">Name</th>
-                <th scope="col" style="width: 25%;">Owner</th>
-                <th scope="col" style="width: 20%;">Members</th>
-                <th scope="col" style="width: 20%;">Private</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for row in data %}
-                <tr {% if row['id'] in owned %}data-toggle="tooltip" title="You own this organization."{% endif %}>
-                    <td {% if row['id'] in owned %}class="client-username"{% endif %}><a href="/organization/{{ row["id"] }}">{{ row["name"] }}</a></td>
-                    <td class="username{% if row['id'] in owned %} client-username{% endif %}" data-rating="{{ row['rating'] }}" data-admin="{{ row['admin'] }}"><a href="/users/{{ row['owner_username'] }}/profile">{{ row["owner_username"] }}</a></td>
-                    <td {% if row['id'] in owned %}class="client-username"{% endif %}><a href="/organization/{{ row["id"] }}/members">{{ row["users"] }}</a></td>
-                    <td {% if row['id'] in owned %}class="client-username"{% endif %}>{{ 'Yes' if row["private"]  else 'No' }}</td>
+<div class="ao-table-card">
+    <div class="ao-table-scroll">
+        <table class="table table-hover table-full-width">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col" style="width: 35%;">Name</th>
+                    <th scope="col" style="width: 25%;">Owner</th>
+                    <th scope="col" class="num" style="width: 20%;">Members</th>
+                    <th scope="col" style="width: 20%;">Private</th>
                 </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                    <tr {% if row['id'] in owned %}data-toggle="tooltip" title="You own this organization."{% endif %}>
+                        <td {% if row['id'] in owned %}class="client-username"{% endif %}><a href="/organization/{{ row["id"] }}">{{ row["name"] }}</a></td>
+                        <td class="username{% if row['id'] in owned %} client-username{% endif %}" data-rating="{{ row['rating'] }}" data-admin="{{ row['admin'] }}"><a href="/users/{{ row['owner_username'] }}/profile">{{ row["owner_username"] }}</a></td>
+                        <td class="num{% if row['id'] in owned %} client-username{% endif %}"><a href="/organization/{{ row["id"] }}/members">{{ row["users"] }}</a></td>
+                        <td {% if row['id'] in owned %}class="client-username"{% endif %}>{{ 'Yes' if row["private"]  else 'No' }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="ao-empty">No organizations to show here yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}

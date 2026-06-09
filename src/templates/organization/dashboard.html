@@ -3,62 +3,68 @@
 {% block title %}Dashboard - {{ data['name'] }}{% endblock %}
 {% block active %}Organizations{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Dashboard - {{ data['name'] }}</h1>
+<div class="ao-head">
+    <span class="con-eyebrow">Organization</span>
+    <h1>Dashboard - {{ data['name'] }}</h1>
+    <p class="ao-sub">Manage this organization's members, content, and settings.</p>
+    <hr class="con-rule con-rule--thin">
+</div>
 <div id="confirm" style="display: none;">
-    <form method="post" style="margin-bottom: 1rem;">
+    <form method="post" class="mb-3">
         <input class="btn btn-danger" type="submit">
         <input type="hidden" name="org_id">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
     </form>
 </div>
-<a class="badge bg-primary rounded-pill growable p-2 fs-6" href="/organization/{{ data['id'] }}">Back to organization</a>
-<div class="row">
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-green">
-            <div class="card-body">
-                <h5 class="card-title"><b>Members &amp; Security</b></h5>
-                <p class="card-text">Manage the organization description and members.</p>
-                <div class="btn-group btn-group d-flex" role="group" aria-label="Manage Members &amp; Description">
-                    <a class="btn btn-outline-primary flex-fill" href="/organization/{{ data['id'] }}/members" role="button">Manage Members</a>
-                    <a class="btn btn-outline-primary flex-fill" href="/organization/{{ data['id'] }}/edit" role="button">Edit Organization</a>
-                    {% if data['private'] %}
-                    <a class="btn btn-outline-primary" href="/organization/{{ data['id'] }}/changepassword" role="button">Change Join Password</a>
-                {% endif %}
-                </div>
-            </div>
+<div class="ao-actions">
+    <a class="btn btn-sm btn-outline-brand" href="/organization/{{ data['id'] }}">Back to organization</a>
+</div>
+<div class="ao-grid">
+    <section class="ao-tile">
+        <h2 class="ao-tile-title">Members &amp; Security</h2>
+        <p class="ao-tile-desc">Manage the organization description and members.</p>
+        <div class="ao-tile-actions">
+            <a class="btn btn-sm btn-outline-brand" href="/organization/{{ data['id'] }}/members" role="button">Manage Members</a>
+            <a class="btn btn-sm btn-outline-brand" href="/organization/{{ data['id'] }}/edit" role="button">Edit Organization</a>
+            {% if data['private'] %}
+            <a class="btn btn-sm btn-outline-brand" href="/organization/{{ data['id'] }}/changepassword" role="button">Change Join Password</a>
+        {% endif %}
         </div>
-    </div>
-    <div class="col-sm-6 admin-card">
-        <div class="card bg-ld-red">
-            <div class="card-body">
-                <h5 class="card-title"><b>Data Management</b></h5>
-                <p class="card-text">Manage the organization data, including problems, contests, and content.</p>
-                {% if data['private'] %}
-                    <div class="btn-group btn-group-sm d-flex" role="group" aria-label="Contests &amp; Problems">
-                        <a class="btn btn-outline-primary flex-fill" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
-                        <a class="btn btn-outline-primary flex-fill" href="/contests" role="button">View Private Contests</a>
-                    </div>
-                    <div class="btn-group btn-group-sm d-flex mt-2" role="group" aria-label="Contests &amp; Problems">
-                        <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createproblem" role="button">Create Private Problem</a>
-                        <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createcontest" role="button">Create Private Contest</a>
-                        <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createproblemlist" role="button">Create Problem List</a>
-                    </div>
-                {% else %}
-                    <div class="btn-group btn-group-sm d-flex mt-2" role="group" aria-label="Contests &amp; Problems"></div>
-                        <a class="btn btn-outline-secondary flex-fill" href="/organization/{{ data['id'] }}/createproblemlist" role="button">Create Problem List</a>
-                    </div>
-                {% endif %}
-                <a class="btn btn-danger org-resetpass mt-2" href="#" role="button">Reset Password</a>
-                {% if check_perm(['ADMIN','SUPERADMIN']) %}
-                <hr>
-                <span><b style="color: red!important;">WARNING:</b> Deleting an organization is <b>irreversible</b>.</span>
-                <br>
-                <a class="btn btn-outline-danger mt-1" href="/organization/{{ data['id'] }}/delete" role="button">Delete</a>
-                {% endif %}
+    </section>
+    <section class="ao-tile">
+        <h2 class="ao-tile-title">Data Management</h2>
+        <p class="ao-tile-desc">Manage the organization data, including problems, contests, and content.</p>
+        {% if data['private'] %}
+            <div class="ao-tile-actions">
+                <a class="btn btn-sm btn-outline-brand" href="/problems?category={{ data['name'] }}" role="button">View Private Problems</a>
+                <a class="btn btn-sm btn-outline-brand" href="/contests" role="button">View Private Contests</a>
             </div>
+            <div class="ao-tile-actions">
+                <a class="btn btn-sm btn-outline-brand" href="/organization/{{ data['id'] }}/createproblem" role="button">Create Private Problem</a>
+                <a class="btn btn-sm btn-outline-brand" href="/organization/{{ data['id'] }}/createcontest" role="button">Create Private Contest</a>
+                <a class="btn btn-sm btn-outline-brand" href="/organization/{{ data['id'] }}/createproblemlist" role="button">Create Problem List</a>
+            </div>
+        {% else %}
+            <div class="ao-tile-actions">
+                <a class="btn btn-sm btn-outline-brand" href="/organization/{{ data['id'] }}/createproblemlist" role="button">Create Problem List</a>
+            </div>
+        {% endif %}
+        <div class="ao-tile-actions">
+            <a class="btn btn-sm btn-outline-danger org-resetpass" href="#" role="button">Reset Password</a>
         </div>
-    </div>
+        {% if check_perm(['ADMIN','SUPERADMIN']) %}
+        <div class="ao-danger-zone">
+            <span><b class="ao-danger-text">WARNING:</b> Deleting an organization is <b>irreversible</b>.</span>
+            <br>
+            <a class="btn btn-sm btn-outline-danger mt-2" href="/organization/{{ data['id'] }}/delete" role="button">Delete</a>
+        </div>
+        {% endif %}
+    </section>
 </div>
 {% endblock %}
 {% block script %}

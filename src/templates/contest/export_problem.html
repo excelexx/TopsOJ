@@ -4,6 +4,7 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
+<div class="contest-form-page">
 <h1>Export <a href="{{ request.path[:-7] }}">{{ data["name"] }}</a></h1>
 <p>
 	Are you sure you want to export {{ data["name"] }} to the Practice tab?
@@ -13,7 +14,8 @@
         <input class="form-control mb-3" id="pv" type="number" name="point_value" placeholder="New Point Value: (Empty to Keep Original)">
         <label for="pv">New Point Value: (Empty to Keep Original)</label>
     </div>
-    <input class="btn btn-primary" type="submit" value="Confirm">
+    <input class="btn btn-brand" type="submit" value="Confirm">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
+</div>
 {% endblock %}

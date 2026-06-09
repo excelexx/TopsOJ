@@ -3,25 +3,33 @@
 {% block title %}Members - {{ org_data['name'] }}{% endblock %}
 {% block active %}Organizations{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Members of "{{ org_data['name'] }}"</h1>
+<div class="ao-head">
+    <h1>Members of "{{ org_data['name'] }}"</h1>
+</div>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) or is_owner %}
     <div id="confirm" class="hidden">
-        <form method="post" style="margin-bottom: 1rem;">
+        <form method="post" class="mb-3">
             <input type="hidden" name="user_id">
             <input class="btn btn-danger" type="submit">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
     </div>
 {% endif %}
+<div class="ao-table-card">
+<div class="ao-table-scroll">
 <table class="table table-hover table-full-width">
     <thead class="table-dark">
         <tr>
-            <th scope="col" style="width: 13%;">Rank</th>
+            <th scope="col" class="num" style="width: 10%;">Rank</th>
             <th scope="col" style="width: 25%;">Username</th>
-            <th scope="col" style="width: 19%;">Points</th>
-            <th scope="col" style="width: 19%;">Contests Participated</th>
-            <th scope="col" style="width: 19%;">Problems Solved</th>
+            <th scope="col" class="num" style="width: 15%;">Points</th>
+            <th scope="col" class="num" style="width: 18%;">Contests Participated</th>
+            <th scope="col" class="num" style="width: 17%;">Problems Solved</th>
             {% if check_perm(["ADMIN", "SUPERADMIN"]) or is_owner %}
                 <th scope="col" style="width: 15%;">Actions</th>
             {% endif %}
@@ -31,12 +39,12 @@
         {% for i in range(user_data | length) %}
             {% if not user_data[i]["banned"] %}
                 <tr {% if user_data[i]["username"] == client_username %}data-toggle="tooltip" title="This is you!"{% endif %}>
-                    <td {% if user_data[i]["username"] == client_username %}class="client-username"{% endif %}>
+                    <td class="num{% if user_data[i]["username"] == client_username %} client-username{% endif %}">
                         {{ i+1 }}
                         {% if user_data[i]["image"] %}
                             <img src="{{ user_data[i]["image"] }}"
-                            class="icon growable"
-                            style="width: 24px; margin-left: 10px;"
+                            class="icon growable ms-2"
+                            style="width: 24px;"
                             title="{{ user_data[i]["title"] }}"
                             data-toggle="tooltip">
                         {% endif %}
@@ -44,11 +52,12 @@
                     <td class="username{% if user_data[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ user_data[i]["rating"] }}" data-admin="{{ user_data[i]["admin"] }}"><a href="/users/{{ user_data[i]["username"] }}/profile">{{ user_data[i]["username"] }}</a>
                         {% if user_data[i]["id"] == owner_id %}<span class="badge bg-warning text-dark ms-1">Owner</span>
                         {% elif user_data[i]["org_admin"] %}<span class="badge bg-info text-dark ms-1">Admin</span>{% endif %}</td>
-                    <td>{{ user_data[i]["total_points"] }}</td>
-                    <td>{{ user_data[i]["contests_completed"] }}</td>
-                    <td>{{ user_data[i]["problems_solved"] }}</td>
+                    <td class="num">{{ user_data[i]["total_points"] }}</td>
+                    <td class="num">{{ user_data[i]["contests_completed"] }}</td>
+                    <td class="num">{{ user_data[i]["problems_solved"] }}</td>
                     {% if check_perm(["ADMIN", "SUPERADMIN"]) or is_owner %}
                         <td>
+                            <span class="ao-icon-actions">
                             <a href="#" data-id="{{ user_data[i]['id'] }}" data-username="{{ user_data[i]['username'] }}">
                                 <img src="/assets/images/remove.png"
                                      onerror="this.src='/assets/images/restrict.png'"
@@ -71,6 +80,7 @@
                                      alt="Set admin"
                                      title="Set admin">
                             </a>
+                            </span>
                         </td>
                     {% endif %}
                 </tr>
@@ -78,6 +88,8 @@
         {% endfor %}
     </tbody>
 </table>
+</div>
+</div>
 {% endblock %}
 {% block script %}
 <script>

@@ -4,10 +4,12 @@
 {% block active %}Contests{% endblock %}
 
 {% block preload %}
+<link href="/assets/css/pages/contest.css" rel="stylesheet">
 <link rel="preload" href="/api/contests?id={{ data['id'] }}" as="fetch" crossorigin="anonymous">
 {% endblock %}
 
 {% block main %}
+<div class="contest-form-page">
 <h1>Edit Contest</h1>
 <form autocomplete="off" method="post">
     <div class="form-floating">
@@ -126,9 +128,10 @@
 
     <hr>
 
-    <input class="btn btn-primary" type="submit" id="submit" name="submit" value="Edit">
+    <input class="btn btn-brand" type="submit" id="submit" name="submit" value="Edit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
+</div>
 {% endblock %}
 {% block script %}
 <script>

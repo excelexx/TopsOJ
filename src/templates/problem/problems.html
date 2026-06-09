@@ -3,520 +3,16 @@
 {% block title %}Problems{% endblock %}
 {% block active %}Practice{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/problems.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<style>
-    .smart-suggestions-banner {
-        background: linear-gradient(135deg, rgba(116, 31, 34, 0.14), rgba(92, 25, 29, 0.08));
-        border: 1px solid rgba(116, 31, 34, 0.25);
-        border-radius: 18px;
-        padding: 18px 22px;
-    }
-
-    .smart-suggestions-banner .btn {
-        box-shadow: 0 12px 24px rgba(116, 31, 34, 0.18);
-    }
-
-    .smart-suggestions-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 1rem;
-    }
-
-    .smart-widget {
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 16px;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    .smart-widget .list-group-item {
-        border: none;
-        padding-left: 0;
-        padding-right: 0;
-    }
-
-    .smart-widget__meta {
-        font-size: 0.85rem;
-        color: #6c757d;
-    }
-
-    .smart-widget__actions .btn {
-        text-align: left;
-    }
-
-    .filter-chips-panel {
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 16px;
-        background: #fff9f7;
-        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
-        padding: 0.75rem 1rem;
-        margin-bottom: 1.25rem;
-    }
-
-    .filter-chips-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .filter-chips-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        margin-bottom: 0;
-    }
-
-    .filter-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.35rem 0.85rem;
-        border: 1px solid rgba(116, 31, 34, 0.25);
-        border-radius: 999px;
-        background: rgba(116, 31, 34, 0.08);
-        font-size: 0.9rem;
-        color: #1f2a37;
-    }
-
-    .filter-chip__label {
-        font-weight: 600;
-        color: #6c757d;
-        margin-right: 0.1rem;
-    }
-
-    .filter-chip__clear {
-        margin-left: 0.2rem;
-        padding: 0.25rem;
-        opacity: 0.7;
-    }
-
-    .filter-chip__clear:hover {
-        opacity: 1;
-    }
-
-    .problems-table tbody tr:nth-child(odd) {
-        background-color: #f8f9fb;
-    }
-
-    .problems-table tbody tr:nth-child(even) {
-        background-color: #ffffff;
-    }
-
-    .problems-table tbody tr:hover {
-        background-color: #f6e8e5;
-    }
-
-    .problem-filter-card {
-        border-radius: 20px;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
-        background: linear-gradient(180deg, #ffffff 0%, #f9f0ee 100%);
-    }
-
-    .problem-filter-card .card-header {
-        background: transparent;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-        padding: 1rem 1.25rem 0.5rem;
-    }
-
-    .filter-section {
-        padding: 0.75rem 0;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .filter-section:last-of-type {
-        border-bottom: none;
-    }
-
-    .filter-section-title {
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: #6c4a4d;
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-    }
-
-    .filter-advanced {
-        background: rgba(116, 31, 34, 0.08);
-        border-radius: 14px;
-        padding: 0.75rem 0.9rem;
-        margin-bottom: 1rem;
-    }
-
-    .filter-advanced .form-check-label {
-        font-weight: 600;
-        color: #0f172a;
-    }
-
-    .filter-advanced .btn {
-        box-shadow: 0 10px 22px rgba(116, 31, 34, 0.2);
-    }
-
-    .filter-btn {
-        position: relative;
-        border-radius: 14px;
-        border: 1px solid rgba(15, 23, 42, 0.12);
-        background: linear-gradient(135deg, #ffffff 0%, #f6ede9 100%);
-        color: #0f172a;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
-        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-
-    .filter-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.2);
-        border-color: rgba(116, 31, 34, 0.35);
-    }
-
-    .filter-btn:active {
-        transform: translateY(0);
-        box-shadow: 0 10px 18px rgba(15, 23, 42, 0.18);
-    }
-
-    .filter-btn:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.28), 0 16px 32px rgba(15, 23, 42, 0.2);
-    }
-
-    .filter-btn--primary {
-        border: none;
-        background: linear-gradient(135deg, #7a2429 0%, #9a4b35 100%);
-        color: #ffffff;
-        text-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
-    }
-
-    .filter-btn--primary:hover {
-        background: linear-gradient(135deg, #651d22 0%, #864030 100%);
-    }
-
-    .filter-btn--outline {
-        background: rgba(255, 255, 255, 0.92);
-        border: 1px solid rgba(116, 31, 34, 0.45);
-        color: #7a2429;
-    }
-
-    .filter-btn--outline:hover {
-        background: rgba(116, 31, 34, 0.1);
-        border-color: rgba(116, 31, 34, 0.6);
-        color: #5c1a1f;
-    }
-
-    .filter-btn--danger {
-        border: none;
-        background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-        color: #ffffff;
-        text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
-    }
-
-    .filter-btn--danger:hover {
-        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-    }
-
-    .quick-filter {
-        border-radius: 999px;
-    }
-
-    .quick-filter.filter-btn {
-        padding: 0.4rem 1.2rem;
-    }
-
-    .problem-layout {
-        align-items: flex-start;
-        gap: 1.5rem;
-    }
-
-    .problem-table-wrap {
-        flex: 3.1;
-        min-width: 0;
-        overflow-x: auto;
-    }
-
-    .problem-sidebar {
-        flex: 1.4;
-        min-width: 260px;
-    }
-
-    .filter-field-row {
-        display: flex;
-        gap: 0.6rem;
-        align-items: flex-start;
-    }
-
-    .filter-field-row .form-floating {
-        flex: 1;
-    }
-
-    .filter-field-row .filter-btn {
-        height: 100%;
-        min-width: 6.5rem;
-    }
-
-    .filter-badge {
-        background: #741f22 !important;
-    }
-
-    .problems-table .badge.bg-primary,
-    .problems-table .badge.bg-info {
-        background-color: #7a2429 !important;
-        color: #fff;
-    }
-
-    #tag-search .tag-list-panel {
-        height: 250px;
-        overflow-y: auto;
-        border: 1px solid rgba(15, 23, 42, 0.12);
-        border-radius: 16px;
-        padding: 0.6rem;
-        background: #ffffff;
-        box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
-
-    #tag-search #taglist {
-        display: flex;
-        flex-direction: column;
-        gap: 0.55rem;
-    }
-
-    #tag-search #taglist .list-group-item {
-        border: 1px solid rgba(15, 23, 42, 0.1);
-        border-radius: 14px;
-        padding: 0.6rem 0.75rem;
-        background: #ffffff;
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
-        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    #tag-search #taglist .list-group-item:hover {
-        transform: translateY(-1px);
-        border-color: rgba(116, 31, 34, 0.35);
-        background: #fff7f5;
-        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
-    }
-
-    #tag-search .check-container {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding-left: 0;
-        font-size: 0.98rem;
-        font-weight: 600;
-        color: #0f172a;
-    }
-
-    #tag-search .checkmark {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: 18px;
-        height: 18px;
-        flex: 0 0 18px;
-        border-radius: 6px;
-        border: 1px solid #cbd5e1;
-        background: #f1f5f9;
-        box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
-    }
-
-    #tag-search .check-container input:focus-visible + .checkmark {
-        outline: none;
-        border-color: rgba(116, 31, 34, 0.55);
-        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.22);
-    }
-
-    #tag-search .check-container input:checked + .checkmark {
-        border-color: rgba(116, 31, 34, 0.7);
-        background: linear-gradient(135deg, #7a2429 0%, #9a4b35 100%);
-    }
-
-    #tag-search .check-container .checkmark:after {
-        left: 6px;
-        top: 2px;
-        width: 5px;
-        height: 9px;
-        border: solid #ffffff;
-        border-width: 0 2px 2px 0;
-    }
-
-    #tag-search .tag-label {
-        color: #0f172a;
-    }
-
-    .quick-filter.active,
-    .quick-filter[aria-pressed="true"] {
-        background: linear-gradient(135deg, #7a2429 0%, #9a4b35 100%);
-        color: #fff;
-        border-color: transparent;
-    }
-
-    .problems-empty-state {
-        border-radius: 20px;
-        border: 1px solid rgba(116, 31, 34, 0.18);
-        background: linear-gradient(180deg, #fffaf8 0%, #f7ece9 100%);
-        box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
-    }
-
-    .problems-empty-state__icon {
-        width: 64px;
-        height: 64px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 999px;
-        background: rgba(116, 31, 34, 0.1);
-        color: #741f22;
-        font-size: 1.75rem;
-        margin-bottom: 0.75rem;
-    }
-
-    @media (max-width: 990.98px) {
-        .flex-desktop {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .problem-filter {
-            margin-left: 0;
-            width: 100%;
-        }
-
-        .problem-filter-card {
-            height: auto;
-            max-height: none;
-            overflow-y: visible;
-        }
-    }
-
-    /* ---------- Dark mode ---------- */
-    .dark .smart-suggestions-banner {
-        background: linear-gradient(135deg, rgba(116, 31, 34, 0.4), rgba(92, 25, 29, 0.22));
-        border-color: rgba(242, 207, 208, 0.22);
-    }
-
-    .dark .smart-suggestions-banner .text-muted,
-    .dark .smart-widget__meta {
-        color: var(--dark-muted) !important;
-    }
-
-    .dark .smart-widget {
-        background: var(--dark-surface-2) !important;
-        border-color: var(--dark-border);
-    }
-
-    .dark .filter-chips-panel {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-    }
-
-    .dark .filter-chip {
-        background: rgba(242, 207, 208, 0.12);
-        border-color: rgba(242, 207, 208, 0.28);
-        color: var(--dark-text);
-    }
-
-    .dark .filter-chip__label {
-        color: var(--dark-muted);
-    }
-
-    .dark .problem-filter-card {
-        background: linear-gradient(180deg, var(--dark-surface) 0%, var(--dark-surface-2) 100%) !important;
-        border-color: var(--dark-border);
-    }
-
-    .dark .problem-filter-card .card-header {
-        border-bottom-color: var(--dark-border);
-    }
-
-    .dark .filter-section {
-        border-bottom-color: var(--dark-border);
-    }
-
-    .dark .filter-section-title {
-        color: #e2b9bb;
-    }
-
-    .dark .filter-advanced {
-        background: rgba(242, 207, 208, 0.08);
-    }
-
-    .dark .filter-advanced .form-check-label {
-        color: var(--dark-text);
-    }
-
-    .dark .filter-btn {
-        background: linear-gradient(135deg, var(--dark-surface-2) 0%, #232c3f 100%);
-        border-color: var(--dark-border);
-        color: var(--dark-text);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .dark .filter-btn--primary {
-        background: linear-gradient(135deg, #8a2a30 0%, #a8543c 100%);
-        color: #fff;
-    }
-
-    .dark .filter-btn--outline {
-        background: rgba(20, 25, 37, 0.85);
-        border-color: rgba(242, 207, 208, 0.4);
-        color: #f0c6c8;
-    }
-
-    .dark .filter-btn--outline:hover {
-        background: rgba(242, 207, 208, 0.12);
-        color: #fff;
-    }
-
-    .dark .problems-table tbody tr:nth-child(odd),
-    .dark .problems-table tbody tr:nth-child(even) {
-        background-color: transparent;
-    }
-
-    .dark .problems-table tbody tr:hover {
-        background-color: var(--dark-surface-2);
-    }
-
-    .dark #tag-search .tag-list-panel {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
-    }
-
-    .dark #tag-search #taglist .list-group-item {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
-    }
-
-    .dark #tag-search #taglist .list-group-item:hover {
-        background: #232c3f;
-        border-color: rgba(242, 207, 208, 0.35);
-    }
-
-    .dark #tag-search .check-container,
-    .dark #tag-search .tag-label {
-        color: var(--dark-text);
-    }
-
-    .dark #tag-search .checkmark {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-    }
-
-    .dark .problems-empty-state {
-        background: linear-gradient(180deg, var(--dark-surface) 0%, var(--dark-surface-2) 100%);
-        border-color: var(--dark-border);
-    }
-
-    .dark .problems-empty-state__icon {
-        background: rgba(242, 207, 208, 0.14);
-        color: #f0c6c8;
-    }
-</style>
-<h1>{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
+<header class="problems-page-head">
+    <p class="con-eyebrow">Practice</p>
+    <h1 class="display-heading">{% if selected %}"{{ selected }}"{% else %}All{% endif %} Problems</h1>
+    <div class="con-rule con-rule--brand"></div>
+</header>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
         <span>There is currently an ongoing contest. To view it, go to the <a href="/contests">Contests</a> page.</span><br>
@@ -527,27 +23,26 @@
                 aria-label="Close"></button>
 </div>
 {% endif %}
-There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_problems }}</b> problems, <b>{{mobile_submit_count}}</b> submissions come from <a href = "https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">mobile platforms</a>, while <b style="color: #741f22;">{{ empty_problems }}</b> problems wait for one solve!
-<br><br>
+<p class="problems-intro">There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_problems }}</b> problems, <b>{{mobile_submit_count}}</b> submissions come from <a href = "https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">mobile platforms</a>, while <b class="text-brand">{{ empty_problems }}</b> problems wait for one solve!</p>
 <div class="smart-suggestions-banner mb-3">
     <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
         <div>
             <h4 class="mb-1">Smart Suggestions</h4>
             <p class="mb-0 text-muted">Personalized picks, trendsetters, and fresh additions for your next session.</p>
         </div>
-        <button class="btn filter-btn filter-btn--primary btn-lg" data-bs-toggle="modal" data-bs-target="#smartSuggestionsModal">
+        <button class="btn filter-btn filter-btn--primary" data-bs-toggle="modal" data-bs-target="#smartSuggestionsModal">
             Open Smart Suggestions
         </button>
     </div>
 </div>
-<div id="pagination" style="display: inline-block; min-height: 42px" data-pages="{{ length }}"></div><br>
+<div id="pagination" class="pagination-slot" data-pages="{{ length }}"></div>
 <div class="text-muted small mt-1" id="pagination-meta" data-total="{{ total_problems }}"></div>
 <div class="d-flex flex-wrap gap-2 mb-3">
     <button class="btn filter-btn filter-btn--outline quick-filter" type="button" data-param="clienthidesolves" data-value="true">Unsolved</button>
     <button class="btn filter-btn filter-btn--outline quick-filter" type="button" data-param="nosolves" data-value="true">Zero solves</button>
     <button class="btn filter-btn filter-btn--outline quick-filter" type="button" data-order="-points">High value</button>
-</div><br>
-<span class="lead">Click on a column title to sort by that column.</span>
+</div>
+<span class="sort-hint">Click on a column title to sort by that column.</span>
 {% set has_category_filter = selected %}
 {% set has_title_filter = title %}
 {% set has_text_filter = default %}
@@ -613,16 +108,16 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
     <div class="problem-table-wrap">
         {% if data %}
             <table class="table table-hover table-full-width problems-table">
-                <thead class="table-dark" style="position: sticky; top: 0;">
+                <thead class="table-dark">
                     <tr>
-                        <th scope="col" style="width: 8%;">Status</th>
-                        <th scope="col" id="name-col" data-sort="name" style="width: 26%; cursor: pointer;">Name</th>
-                        <th scope="col" style="width: 23%;">Tags <a class="badge bg-info rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center; margin-left: 5px;">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</span></th>
-                        <th scope="col" id="cat-col" data-sort="category" style="width: 14%; cursor: pointer;">Category</th>
-                        <th scope="col" id="points-col" data-sort="points" style="width: 8%; cursor: pointer;">Value</th>
-                        <th scope="col" id="difficulty-col" data-sort="difficulty" style="width: 11%; cursor: pointer;" title="Community difficulty rating" data-toggle="tooltip">Rating</th>
-                        <th scope="col" id="upvotes-col" data-sort="upvotes" style="width: 8%; cursor: pointer;" title="Community likes" data-toggle="tooltip">Likes</th>
-                        <th scope="col" id="solved-col" data-sort="solves" style="width: 8%; cursor: pointer;">Users</th>
+                        <th scope="col" class="col-status">Status</th>
+                        <th scope="col" id="name-col" data-sort="name" class="col-name">Name</th>
+                        <th scope="col" class="col-tags">Tags <a class="badge tag-pill tag-pill--action growable" target="_blank" href="/settings?&highlight_tags=1">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</a></th>
+                        <th scope="col" id="cat-col" data-sort="category" class="col-cat">Category</th>
+                        <th scope="col" id="points-col" data-sort="points" class="col-value cell-num">Value</th>
+                        <th scope="col" id="difficulty-col" data-sort="difficulty" class="col-rating cell-num" title="Community difficulty rating" data-toggle="tooltip">Rating</th>
+                        <th scope="col" id="upvotes-col" data-sort="upvotes" class="col-likes cell-num" title="Community likes" data-toggle="tooltip">Likes</th>
+                        <th scope="col" id="solved-col" data-sort="solves" class="col-users cell-num">Users</th>
                     </tr>
                 </thead>
                 <tbody class="fs-6">
@@ -630,28 +125,25 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                     <tr>
                         <td>
                             {% if row["id"] in solved %}
-                                <img class="icon growable"
+                                <img class="icon growable solve-status-icon"
                                     src="/assets/images/checkmark.png"
                                     data-toggle="tooltip"
                                     alt="Solved"
                                     title="You have solved this problem."
-                                    style="width: 24px; height: 24px;"
                                     onerror="this.src='/assets/images/check.png'">
                             {% elif row["id"] in incorrect %}
-                                <img class="icon growable"
+                                <img class="icon growable solve-status-icon"
                                     src="/assets/images/blank.png"
                                     data-toggle="tooltip"
                                     alt="Attempted"
                                     title="You have attempted this problem."
-                                    style="width: 24px; height: 24px;"
                                     onerror="this.src='/assets/images/blank.png'">
                             {% else %}
-                                <img class="icon growable"
+                                <img class="icon growable solve-status-icon"
                                     src="/assets/images/wrong.png"
                                     data-toggle="tooltip"
                                     alt="Did not attempt"
                                     title="You have not attempted this problem."
-                                    style="width: 24px; height: 24px;"
                                     onerror="this.src='/assets/images/times.png'">
                             {% endif %}
                         </td>
@@ -663,27 +155,27 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                             {% if show_tags %}
                                 {% if row["tags"] %}
                                     {% for tag in row["tags"] %}
-                                        <a href='/problems?tags=["{{ tag }}"]' class="badge bg-primary rounded-pill growable" style="padding: 6px; text-align: center; margin-top: 5px;">{{ tag }}</a>
+                                        <a href='/problems?tags=["{{ tag }}"]' class="badge tag-pill growable">{{ tag }}</a>
                                     {% endfor %}
                                 {% else %}
-                                    <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center;">No tags</span>
+                                    <span class="badge tag-pill tag-pill--empty">No tags</span>
                                 {% endif %}
                             {% else %}
-                                <a class="badge bg-danger rounded-pill growable" target="_blank" href="/settings?&highlight_tags=1" style="padding: 6px; text-align: center;">Hidden</span>
+                                <a class="badge tag-pill tag-pill--action growable" target="_blank" href="/settings?&highlight_tags=1">Hidden</a>
                             {% endif %}
                         </td>
                         <td>{{ row["category"] }}</td>
-                        <td>{{ row["point_value"] }}</td>
-                        <td>
+                        <td class="cell-num">{{ row["point_value"] }}</td>
+                        <td class="cell-num">
                             {% if row["difficulty_avg"] is not none %}
                                 <span title="{{ row['difficulty_count'] }} vote{{ '' if row['difficulty_count'] == 1 else 's' }}" data-toggle="tooltip">
-                                    <span style="color: #f0ad4e;">&#9733;</span> {{ row["difficulty_avg"] }}<span class="text-muted">/5</span>
+                                    <span class="rating-star">&#9733;</span> {{ row["difficulty_avg"] }}<span class="text-muted">/5</span>
                                 </span>
                             {% else %}
                                 <span class="text-muted">&mdash;</span>
                             {% endif %}
                         </td>
-                        <td>
+                        <td class="cell-num">
                             {% if row["upvotes"] %}
                                 <span title="{{ row['upvotes'] }} like{{ '' if row['upvotes'] == 1 else 's' }}" data-toggle="tooltip">&#9829; {{ row["upvotes"] }}</span>
                             {% else %}
@@ -691,11 +183,11 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                             {% endif %}
                         </td>
                         {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
-                            <td><a href="/admin/submissions?problem_id={{ row["id"] }}&correct=AC">
+                            <td class="cell-num"><a href="/admin/submissions?problem_id={{ row["id"] }}&correct=AC">
                                 {{ row["sols"] }}
                             </a></td>
                         {% else %}
-                            <td><a href="/submissions?problem_id={{ row["id"] }}&correct=AC">
+                            <td class="cell-num"><a href="/submissions?problem_id={{ row["id"] }}&correct=AC">
                                 {{ row["sols"] }}
                             </a></td>
                         {% endif %}
@@ -704,7 +196,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                 </tbody>
             </table>
         {% else %}
-            <div class="card problems-empty-state border-0" style="min-height: 280px;">
+            <div class="card problems-empty-state">
                 <div class="card-body d-flex flex-column align-items-center justify-content-center text-center p-4">
                     <span class="problems-empty-state__icon" aria-hidden="true">
                         <i class="fa fa-search"></i>
@@ -718,19 +210,19 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                             <li>Try fewer tags or a different category.</li>
                         </ul>
                     </div>
-                    <a class="btn filter-btn filter-btn--danger btn-lg px-4" href="/problems">Reset Filters</a>
+                    <a class="btn filter-btn filter-btn--danger px-4" href="/problems">Reset Filters</a>
                 </div>
             </div>
         {% endif %}
     </div>
     <div class="problem-sidebar">
-        <div class="card sticky problem-filter-card" style="overflow-y: auto; height: calc(100vh - 140px); max-height: calc(100vh - 140px); margin-bottom: 1rem;">
+        <div class="card sticky problem-filter-card">
             <div class="card-header text-center">
                 <h2 class="fw-bold mb-1">Filter Problems</h2>
                 <p class="text-muted small mb-0">Refine your practice set with precision controls.</p>
             </div>
             <div class="card-body pt-2">
-                <button class="btn filter-btn filter-btn--outline w-100 fs-5 mb-2" id="save-filter">Save Filter</button>
+                <button class="btn filter-btn filter-btn--outline w-100 mb-2" id="save-filter">Save Filter</button>
                 <div class="filter-advanced">
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" id="stack-filters-toggle">
@@ -743,15 +235,15 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             <div class="filter-section">
                 <h5 class="filter-section-title">Category</h5>
                 <div class="dropdown mb-2">
-                    <button class="btn filter-btn filter-btn--outline dropdown-toggle p-2 w-100 fs-5" id="filter-cate" data-toggle="dropdown"><b>Filter Category<span class="caret bg-white"></span></b></button>
-                    <div class="dropdown-menu w-100" style="max-height: 250px; overflow-y: auto; z-index: 9999;" aria-labelledby="filter-cate">
+                    <button class="btn filter-btn filter-btn--outline dropdown-toggle p-2 w-100" id="filter-cate" data-toggle="dropdown"><b>Filter Category<span class="caret bg-white"></span></b></button>
+                    <div class="dropdown-menu w-100 category-menu" aria-labelledby="filter-cate">
                         <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
-                        <li><div class="dropdown-divider mb-3" style="margin-left: 2px;"><div></li>
+                        <li><div class="dropdown-divider"></div></li>
                         {% for category in categories %}
                             {% if selected == category['category'] %}
-                                <a title="You are currently filtering this category." class="dropdown-item"><option disabled style="background-color: lightgray; cursor: not-allowed;">{{ category['category'] }}</option></a>
+                                <a title="You are currently filtering this category." class="dropdown-item"><option disabled class="category-option--current">{{ category['category'] }}</option></a>
                             {% else %}
-                                <a class="dropdown-item category-select" style="color: white!important; z-index: 9999!important;"><option>{{ category['category'] }}</option></a>
+                                <a class="dropdown-item category-select"><option>{{ category['category'] }}</option></a>
                             {% endif %}
                         {% endfor %}
                     </div>
@@ -779,27 +271,27 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </div>
             <div class="filter-section" id="points-search">
                 <h5 class="filter-section-title">Points</h5>
-                <button class="btn filter-btn filter-btn--primary w-100 d-block mb-3 fs-4" id="filter-points" type="button" style="cursor: pointer;">Filter by Points</button>
-                <div style="display: flex; align-items: center; justify-content: space-between;">
-                    <b style="font-size: 23px;">Points Range:</b>
-                    <span class="values" style="margin-left: 10px; display: block;">
+                <button class="btn filter-btn filter-btn--primary w-100 d-block mb-3" id="filter-points" type="button">Filter by Points</button>
+                <div class="points-range-row">
+                    <span class="points-range-label">Points Range:</span>
+                    <span class="values">
                         <span id="range1">1</span>
                         <span>&dash;</span>
                         <span id="range2">10</span>
                     </span>
-                </div> <br>
+                </div>
                 <div class="slider-container">
                     <div class="slider-track"></div>
                     <div class="slider-container">
-                        <input type="range" style="display: block; transform: translateY(-350%);" min="1" max="10" value="{{ plb }}" id="slider-1" oninput="slideOne()">
-                        <input type="range" style="display: block; transform: translateY(-450%);" min="1" max="10" value="{{ pub }}" id="slider-2" oninput="slideTwo()">
+                        <input type="range" min="1" max="10" value="{{ plb }}" id="slider-1" oninput="slideOne()">
+                        <input type="range" min="1" max="10" value="{{ pub }}" id="slider-2" oninput="slideTwo()">
                         <div class="slider-track"></div>
                     </div>
                 </div>
             </div>
             <div class="filter-section" id="tag-search">
                 <h5 class="filter-section-title">Tags</h5>
-                <button class="btn filter-btn filter-btn--primary w-100 d-block mb-3 fs-4" id="filter-tags" style="cursor: pointer;">Filter by Tags</button> 
+                <button class="btn filter-btn filter-btn--primary w-100 d-block mb-3" id="filter-tags">Filter by Tags</button> 
                 <div id="tags" class="tag-list-panel">
                     <ul id="taglist" class="list-group">
                         {% for tag in tags %}
@@ -808,7 +300,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
                                     <input type="checkbox" {{ 'checked' if selected_tags and tag in selected_tags }} id="{{ tag }}">
                                     <span class="checkmark"></span>
                                     <span class="tag-label">{{ tag }}</span>
-                                </label><br>
+                                </label>
                             </li>
                         {% endfor %}
                     </ul>
@@ -817,8 +309,8 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
             </div>
             <div class="filter-section">
                 <h5 class="filter-section-title">Random &amp; Reset</h5>
-                <button class="btn filter-btn filter-btn--outline w-100 fs-5 mb-2" id="get-random-item">Get Random Problem</button>
-                <a href="/problems" class="btn filter-btn filter-btn--danger w-100 fs-5" id="reset-filters">Reset Filters</a>
+                <button class="btn filter-btn filter-btn--outline w-100 mb-2" id="get-random-item">Get Random Problem</button>
+                <a href="/problems" class="btn filter-btn filter-btn--danger w-100" id="reset-filters">Reset Filters</a>
             </div>
             </div>
         </div>
@@ -951,7 +443,7 @@ There have been a total of <b>{{ subs }}</b> submissions to <b>{{ submitted_prob
 
         button.innerText = 'Previous Filter';
         button.id = "prev-filter";
-        button.className = "btn filter-btn filter-btn--outline w-100 fs-5 mb-1";
+        button.className = "btn filter-btn filter-btn--outline w-100 mb-1";
 
         button.addEventListener('click', function() {
             window.location.href = prev_url;

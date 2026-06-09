@@ -10,45 +10,45 @@
         justify-content: flex-end;
     }
 
+    /* Constructivist segmented tabs: square blocks, ink edges, the
+       active tab is a solid maroon block. No gradients, no pills. */
     .active-tab {
-        background: linear-gradient(135deg, rgba(116, 31, 34, 0.15), rgba(116, 31, 34, 0.05))!important;
-        border: 1px solid rgba(116, 31, 34, 0.55)!important;
-        box-shadow: 0 6px 14px rgba(116, 31, 34, 0.12);
-        color: #5a1115!important;
-        font-weight: 600;
+        background: var(--brand)!important;
+        border: 0!important;
+        color: #f4f1ea!important;
+        font-weight: 700;
     }
 
     .tab {
-        color: black!important;
-        font-weight: 500;
+        color: var(--structure)!important;
+        font-weight: 600;
         padding: 8px 18px;
-        border-radius: 999px;
-        transition: all 0.2s ease;
+        border-radius: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        transition: background-color 0.18s ease, color 0.18s ease;
     }
 
     .dark .active-tab {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(116, 31, 34, 0.2))!important;
-        border: 1px solid rgba(236, 191, 194, 0.7)!important;
-        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
-        color: #f8d7da!important;
+        background: var(--brand)!important;
+        color: #f4f1ea!important;
     }
 
     .dark .tab {
-        color: white!important;
+        color: var(--dark-text)!important;
     }
 
     .tab:hover,
     .tab:focus {
-        background: rgba(116, 31, 34, 0.08);
-        color: #5a1115!important;
+        background: var(--structure-2);
+        color: var(--brand)!important;
         text-decoration: none;
-        transform: translateY(-1px);
     }
 
     .dark .tab:hover,
     .dark .tab:focus {
         background: rgba(236, 191, 194, 0.12);
-        color: #f8d7da!important;
+        color: var(--rose)!important;
     }
 
     .tab-toolbar {
@@ -60,39 +60,40 @@
     }
 
     .tab-group {
-        background: linear-gradient(180deg, #ffffff 0%, #f7f7f8 100%);
-        border: 1px solid #e5e7eb;
-        border-radius: 999px;
-        padding: 6px;
-        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+        background: var(--surface);
+        border: var(--border-thick) solid var(--structure);
+        border-radius: 0;
+        padding: 0;
+        box-shadow: var(--shadow-e1);
+        overflow: hidden;
     }
 
     .dark .tab-group {
-        background: linear-gradient(180deg, #1f1f1f 0%, #1a1a1a 100%);
-        border-color: #2f2f2f;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        background: var(--dark-surface);
+        border-color: var(--structure);
+        box-shadow: var(--shadow-e1);
     }
 
     .tab-group .nav-link {
-        border-radius: 999px;
+        border-radius: 0;
         border: 0!important;
-        margin: 0 2px;
+        margin: 0;
     }
 
-    .tab-group .active-tab {
-        border: 1px solid rgba(116, 31, 34, 0.6)!important;
+    .tab-group .nav-item + .nav-item .nav-link {
+        border-left: var(--border-thin) solid var(--surface-border)!important;
     }
 
     .tab:focus-visible,
     .active-tab:focus-visible {
-        outline: 2px solid #741f22;
-        outline-offset: 2px;
+        outline: 2px solid var(--brand);
+        outline-offset: -2px;
     }
 
     /* ===== Shared leaderboard table polish ===== */
     .lb-table {
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
+        border: var(--border-thick) solid var(--structure);
+        border-radius: 0;
         overflow: hidden;
         margin-bottom: 0;
     }
@@ -155,10 +156,51 @@
     .dark .lb-empty {
         color: var(--dark-muted);
     }
+
+    .lb-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        text-align: center;
+        margin: 0 0 12px;
+    }
+
+    /* Page columns */
+    .rankings-heading { flex: 3.5; }
+    .rankings-col { flex: 2.5; overflow-x: auto; }
+    .rankings-col + .rankings-col { margin-left: 0.7em; }
+    .rankings-side { flex: 1.5; margin-left: 12px; }
+    #recent-points-lb { max-height: 450px; overflow-y: auto; }
+
+    /* Achievement badge icons beside ranks */
+    .lb-badge-icon {
+        width: 24px;
+        margin-left: 10px;
+    }
+
+    /* Banned users (admin view): soft danger rows instead of solid red */
+    .banned-table td {
+        background-color: rgba(220, 53, 69, 0.12) !important;
+    }
+
+    .banned-table .username a {
+        font-weight: 700;
+        color: #b02a37;
+    }
+
+    .dark .banned-table td {
+        background-color: rgba(240, 123, 135, 0.14) !important;
+    }
+
+    .dark .banned-table .username a {
+        color: var(--dark-danger);
+    }
 </style>
 
 <div class="flex-desktop">
-    <h1 style="flex: 3.5;">{% if active_tab == "organizations" %}Organizations{% else %}User Rankings{% endif %}</h1>
+    <div class="rankings-heading">
+        <span class="con-eyebrow">Leaderboard</span>
+        <h1 class="display-heading" style="font-size: var(--fs-300); margin: var(--sp-1) 0 0;">{% if active_tab == "organizations" %}Organizations{% else %}User Rankings{% endif %}</h1>
+    </div>
     <div class="tab-toolbar">
         <ul class="nav nav-tabs tab-group">
             <li class="nav-item">
@@ -183,7 +225,7 @@
 
 {% if active_tab == "organizations" %}
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-    <a class="btn btn-outline-success" href="/organizations/create" role="button" style="margin-top: 10px;">Create Organization</a>
+    <a class="btn btn-outline-success mt-2" href="/organizations/create" role="button">Create Organization</a>
 {% else %}
     <br>
     <p>If you would like to create an organization, please contact us in our <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a>. School clubs get free private organizations!</p>
@@ -224,10 +266,10 @@
                 aria-label="Close"></button>
 </div>
 {% endif %}
-<div id="pagination" data-pages="{{ length }}" style="margin-top: 10px;"></div>
+<div id="pagination" data-pages="{{ length }}" class="mt-2"></div>
 
 {% if user_overall_rank %}
-<div class="alert alert-primary d-flex align-items-center justify-content-between flex-wrap" role="alert" style="margin-top: 10px;">
+<div class="alert alert-primary d-flex align-items-center justify-content-between flex-wrap mt-2" role="alert">
     <span>
         Your overall standing:
         <b>#{{ user_overall_rank["rank"] }}</b>
@@ -239,14 +281,14 @@
 {% endif %}
 
 <div class="flex-desktop">
-    <div style="flex: 2.5; overflow-x: auto;">
-        <center style="margin-bottom: -1em;"><span class="lead fs-2">Points Leaderboard</span></center>
+    <div class="rankings-col">
+        <h2 class="lb-title">Points Leaderboard</h2>
         <table class="table table-hover lb-table">
             <thead class="table-dark">
                 <tr>
                     <th scope="col" style="width: 20%;">Rank</th>
                     <th scope="col" style="width: 60%;">Username</th>
-                    <th scope="col" style="width: 20%;">Points</th>
+                    <th scope="col" style="width: 20%;" class="cell-num">Points</th>
                 </tr>
             </thead>
             <tbody>
@@ -257,31 +299,30 @@
                                 {{ leaderboard_points[i]["rank"] }}
                                 {% if leaderboard_points[i]["image"] %}
                                     <img src="{{ leaderboard_points[i]["image"] }}"
-                                    class="icon growable"
-                                    style="width: 24px; margin-left: 10px;"
+                                    class="icon growable lb-badge-icon"
                                     title="{{ leaderboard_points[i]["title"] }}"
                                     data-toggle="tooltip">
                                 {% endif %}
                             </td>
                             <td class="username{% if leaderboard_points[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_points[i]["rating"] }}" data-admin="{{ leaderboard_points[i]["admin"] }}"><a href="/users/{{ leaderboard_points[i]["username"] }}/profile">{{ leaderboard_points[i]["username"] }}</a></td>
-                            <td {% if leaderboard_points[i]["username"] == client_username %}class="client-username"{% endif %}><b>{{ leaderboard_points[i]["total_points"] }}</b></td>
+                            <td class="cell-num{% if leaderboard_points[i]["username"] == client_username %} client-username{% endif %}"><b>{{ leaderboard_points[i]["total_points"] }}</b></td>
                         </tr>
                     {% endif %}
                 {% endfor %}
                 {% if not leaderboard_points %}
-                    <tr><td colspan="3"><div class="lb-empty"><span class="lb-empty-icon">&#127942;</span>No ranked users yet. Solve some problems to claim the top spot!</div></td></tr>
+                    <tr><td colspan="3"><div class="lb-empty"><span class="lb-empty-icon"><i class="fa fa-trophy" aria-hidden="true"></i></span>No ranked users yet. Solve some problems to claim the top spot!</div></td></tr>
                 {% endif %}
             </tbody>
         </table>
     </div>
-    <div style="flex: 2.5; overflow-x: auto; margin-left: 0.7em;">
-        <center style="margin-bottom: -1em;"><span class="lead fs-2">Rating Leaderboard</span></center>
+    <div class="rankings-col">
+        <h2 class="lb-title">Rating Leaderboard</h2>
         <table class="table table-hover lb-table">
             <thead class="table-dark">
                 <tr>
                     <th scope="col" style="width: 20%;">Rank</th>
                     <th scope="col" style="width: 60%;">Username</th>
-                    <th scope="col" style="width: 20%;">Rating</th>
+                    <th scope="col" style="width: 20%;" class="cell-num">Rating</th>
                 </tr>
             </thead>
             <tbody>
@@ -292,32 +333,31 @@
                                 {{ leaderboard_rating[i]["rank"] }}
                                 {% if leaderboard_rating[i]["image"] %}
                                     <img src="{{ leaderboard_rating[i]["image"] }}"
-                                    class="icon growable"
-                                    style="width: 24px; margin-left: 10px;"
+                                    class="icon growable lb-badge-icon"
                                     title="{{ leaderboard_rating[i]["title"] }}"
                                     data-toggle="tooltip">
                                 {% endif %}
                             </td>
                             <td class="username{% if leaderboard_rating[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_rating[i]["rating"] }}" data-admin="{{ leaderboard_rating[i]["admin"] }}"><a href="/users/{{ leaderboard_rating[i]["username"] }}/profile">{{ leaderboard_rating[i]["username"] }}</a></td>
-                            <td {% if leaderboard_rating[i]["username"] == client_username %}class="client-username"{% endif %}><b>{% if leaderboard_rating[i]["rating"] %}{{ leaderboard_rating[i]["rating"] }}{% else %}Unrated{% endif %}</b></td>
+                            <td class="cell-num{% if leaderboard_rating[i]["username"] == client_username %} client-username{% endif %}"><b>{% if leaderboard_rating[i]["rating"] %}{{ leaderboard_rating[i]["rating"] }}{% else %}Unrated{% endif %}</b></td>
                         </tr>
                     {% endif %}
                 {% endfor %}
                 {% if not leaderboard_rating %}
-                    <tr><td colspan="3"><div class="lb-empty"><span class="lb-empty-icon">&#11088;</span>No rated users yet. Compete in a contest to earn a rating!</div></td></tr>
+                    <tr><td colspan="3"><div class="lb-empty"><span class="lb-empty-icon"><i class="fa fa-star-o" aria-hidden="true"></i></span>No rated users yet. Compete in a contest to earn a rating!</div></td></tr>
                 {% endif %}
             </tbody>
         </table>
     </div>
-    <div style="flex: 1.5; margin-left: 12px;">
-        <div class="card sticky" style="max-height: 450px; overflow-y: auto;" id="recent-points-lb">
+    <div class="rankings-side">
+        <div class="card sticky" id="recent-points-lb">
             <h3 id="points-date" data-toggle="tooltip">Most Points (Last 7 Days)</h3>
             <table class="table table-hover lb-table">
                 <thead class="table-dark">
                     <tr>
-                        <th scope="col" style="width: 20%; font-size: 15px;">#</th>
-                        <th scope="col" style="width: 57%; font-size: 15px;">Username</th>
-                        <th scope="col" style="width: 23%; font-size: 15px;">Pts</th>
+                        <th scope="col" style="width: 20%;">#</th>
+                        <th scope="col" style="width: 57%;">Username</th>
+                        <th scope="col" style="width: 23%;" class="cell-num">Pts</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -325,7 +365,7 @@
                         <tr class="{% if i + 1 <= 3 %}lb-rank-{{ i + 1 }}{% endif %}">
                             <td>{{ i + 1 }}</td>
                             <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
-                            <td>{{ points_last_week[i]["total_points"] }}</td>
+                            <td class="cell-num">{{ points_last_week[i]["total_points"] }}</td>
                         </tr>
                     {% endfor %}
                     {% if not points_last_week %}
@@ -335,20 +375,20 @@
                     <tr>
                         <td>--</td>
                         <td>--</td>
-                        <td>--</td>
+                        <td class="cell-num">--</td>
                     </tr>
 
                     <tr>
                         <td>{{ user_points_last_week[0]['rank']}}</td>
                         <td class="username" data-rating="{{ user_points_last_week[0]["rating"] }}" data-admin="{{ user_points_last_week[0]["admin"] }}"><a href="/users/{{ user_points_last_week[0]['username'] }}/profile">{{ user_points_last_week[0]["username"] }}</a></td>
-                        <td>{{ user_points_last_week[0]["total_points"] }}</td>
+                        <td class="cell-num">{{ user_points_last_week[0]["total_points"] }}</td>
                     </tr>
 
                     {% endif %}
                 </tbody>
             </table>
         </div>
-        <div class="card sticky" style="margin-top: 10px;" id="users-search">
+        <div class="card sticky mt-2" id="users-search">
             <h3>Search Users</h3>
             <form>
                 <div class="form-floating">
@@ -365,22 +405,22 @@
 </div>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
 <hr> <h2>Banned Users</h2>
-<table class="table table-hover table-full-width">
+<table class="table table-hover table-full-width banned-table">
     <thead class="table-dark">
         <tr>
             <th scope="col" style="width: 40%;">Username</th>
-            <th scope="col" style="width: 23%;">Points</th>
-            <th scope="col" style="width: 23%;">Contests Participated</th>
-            <th scope="col" style="width: 24%">Problems Solved</th>
+            <th scope="col" style="width: 23%;" class="cell-num">Points</th>
+            <th scope="col" style="width: 23%;" class="cell-num">Contests Participated</th>
+            <th scope="col" style="width: 24%" class="cell-num">Problems Solved</th>
         </tr>
     </thead>
     <tbody>
         {% for i in range(banned_users | length) %}
             <tr>
-                <td class="username" style="background-color: #f0b4b4;"><a href="/users/{{ banned_users[i]["username"] }}/profile" style="font-weight: bold; color: red;">{{ banned_users[i]["username"] }}</a></td>
-                <td style="background-color: red;">{{ banned_users[i]["total_points"] }}</td>
-                <td style="background-color: red;">{{ banned_users[i]["contests_completed"] }}</td>
-                <td style="background-color: red;">{{ banned_users[i]["problems_solved"] }}</td>
+                <td class="username"><a href="/users/{{ banned_users[i]["username"] }}/profile">{{ banned_users[i]["username"] }}</a></td>
+                <td class="cell-num">{{ banned_users[i]["total_points"] }}</td>
+                <td class="cell-num">{{ banned_users[i]["contests_completed"] }}</td>
+                <td class="cell-num">{{ banned_users[i]["problems_solved"] }}</td>
             </tr>
         {% endfor %}
    </tbody>
@@ -400,7 +440,7 @@
                         <tr>
                             <th scope="col" style="width: 20%;">Rank</th>
                             <th scope="col" style="width: 60%;">Username</th>
-                            <th scope="col" style="width: 20%;">Streak</th>
+                            <th scope="col" style="width: 20%;" class="cell-num">Streak</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -411,19 +451,18 @@
                                         {{ i + 1 }}
                                         {% if leaderboard_streak[i]["image"] %}
                                             <img src="{{ leaderboard_streak[i]["image"] }}"
-                                            class="icon growable"
-                                            style="width: 24px; margin-left: 10px;"
+                                            class="icon growable lb-badge-icon"
                                             title="{{ leaderboard_streak[i]["title"] }}"
                                             data-toggle="tooltip">
                                         {% endif %}
                                     </td>
                                     <td class="username{% if leaderboard_streak[i]["username"] == client_username %} client-username{% endif %}" data-rating="{{ leaderboard_streak[i]["rating"] }}" data-admin="{{ leaderboard_streak[i]["admin"] }}"><a href="/users/{{ leaderboard_streak[i]["username"] }}/profile">{{ leaderboard_streak[i]["username"] }}</a></td>
-                                    <td {% if leaderboard_streak[i]["username"] == client_username %}class="client-username"{% endif %}><b>{{ leaderboard_streak[i]["streak"] }}</b></td>
+                                    <td class="cell-num{% if leaderboard_streak[i]["username"] == client_username %} client-username{% endif %}"><b>{{ leaderboard_streak[i]["streak"] }}</b></td>
                                 </tr>
                             {% endif %}
                         {% endfor %}
                         {% if not leaderboard_streak %}
-                            <tr><td colspan="3"><div class="lb-empty"><span class="lb-empty-icon">&#128293;</span>No streaks going yet. Start one today!</div></td></tr>
+                            <tr><td colspan="3"><div class="lb-empty"><span class="lb-empty-icon"><i class="fa fa-calendar-check-o" aria-hidden="true"></i></span>No streaks going yet. Start one today!</div></td></tr>
                         {% endif %}
                     </tbody>
                 </table>

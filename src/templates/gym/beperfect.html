@@ -3,199 +3,46 @@
 {% block title %}Be Perfect{% endblock %}
 {% block active %}Math Gym{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/gym.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<style>
-    .bp-header {
-        margin-bottom: 1.25rem;
-    }
-
-    .bp-header h1 {
-        font-weight: 700;
-        font-size: 2rem;
-        margin-bottom: 0.25rem;
-    }
-
-    .bp-header .bp-sub {
-        color: #6c757d;
-        margin-bottom: 0;
-    }
-
-    #elapsed-time.bp-timer {
-        display: inline-flex !important;
-        align-items: center;
-        font-size: 1.5rem !important;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        padding: 0.6rem 1.1rem;
-        border-radius: 999px;
-        background: linear-gradient(135deg, #741F22, #B87A1F);
-        color: #fff;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    #score {
-        background: linear-gradient(180deg, rgba(116, 31, 34, 0.06), rgba(116, 31, 34, 0.02));
-        border: 1px solid rgba(116, 31, 34, 0.12);
-        border-radius: 16px;
-        padding: 1.25rem 1.5rem;
-        margin-bottom: 1rem;
-    }
-
-    #drills {
-        border: 1px solid rgba(116, 31, 34, 0.15);
-        border-radius: 16px;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 240, 0.85));
-        box-shadow: 0 12px 30px rgba(116, 31, 34, 0.1);
-        padding: 1.75rem;
-        margin-bottom: 1.25rem;
-        text-align: center;
-    }
-
-    #drills #answer {
-        border: 2px solid #ced4da;
-        border-radius: 12px;
-        min-height: 60px;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    #drills #answer:focus {
-        outline: none;
-        border-color: #741F22;
-        box-shadow: 0 0 0 0.25rem rgba(116, 31, 34, 0.2);
-    }
-
-    .bp-config {
-        background: #fff;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 16px;
-        padding: 1.5rem;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
-        margin-bottom: 1.25rem;
-    }
-
-    .bp-config .form-control,
-    .bp-config .form-select {
-        min-height: 56px;
-    }
-
-    .bp-config .form-control:focus,
-    .bp-config .form-select:focus {
-        border-color: #741F22;
-        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.18);
-    }
-
-    .bp-actions .btn {
-        border-radius: 999px;
-        font-weight: 600;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .bp-actions .btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    #info {
-        border: 1px solid rgba(116, 31, 34, 0.12);
-        border-radius: 16px;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 240, 0.85));
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
-        padding: 1.5rem;
-    }
-
-    #info h3 {
-        font-size: 1.25rem;
-    }
-
-    #info span {
-        display: block;
-        line-height: 1.6;
-    }
-
-    #info span + span {
-        margin-top: 0.2rem;
-    }
-
-    .dark #drills {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-        color: var(--dark-text);
-    }
-
-    .dark #drills #answer {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-        color: var(--dark-text);
-    }
-
-    .dark .bp-config {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-    }
-
-    .dark #info {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-        color: var(--dark-text);
-    }
-
-    .dark #info h3 {
-        color: #ff9aa0 !important;
-    }
-
-    .dark #score {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-    }
-
-    @media (max-width: 575px) {
-        .bp-header h1 {
-            font-size: 1.5rem;
-        }
-
-        .bp-actions .btn {
-            width: 100%;
-        }
-
-        #drills #answer {
-            font-size: 2em !important;
-        }
-    }
-</style>
-    <div class="bp-header">
+    <div class="gym-head">
+        <span class="con-eyebrow">Math Gym &middot; Game</span>
         <h1>Be Perfect<span class="katex--inline">^2</span></h1>
-        <p class="bp-sub">Recall perfect squares as fast and accurately as you can &mdash; answers advance automatically when correct.</p>
+        <p class="gym-head__sub">Recall perfect squares as fast and accurately as you can &mdash; answers advance automatically when correct.</p>
     </div>
-    <div id="score" style="display: none;"></div>
-    <h2 id="elapsed-time" class="bp-timer hidden"></h2>
-    <div class="container-fluid card hidden" id="drills"></div>
-    <div class="bp-config">
+    <div id="score" class="gym-score" style="display: none;"></div>
+    <h2 id="elapsed-time" class="gym-timer hidden"></h2>
+    <div class="gym-panel bp-stage hidden" id="drills"></div>
+    <div class="gym-panel gym-config">
         <div class="form-floating">
             <input class="form-control mb-3" id="numDrills" placeholder="Number of Drills" required>
             <label for="numDrills">Number of Drills</label>
         </div>
         <div class="form-floating">
             <input class="form-control mb-3" id="minNum" placeholder="Minimum Number" required>
-            <label for="numDrills">Minimum Number</label>
+            <label for="minNum">Minimum Number</label>
         </div>
         <div class="form-floating">
             <input class="form-control mb-3" id="maxNum" placeholder="Maximum Number" required>
-            <label for="numDrills">Maximum Number</label>
+            <label for="maxNum">Maximum Number</label>
         </div>
         <div class="form-floating">
             <select class="form-select" id="numOps" required>
                 <option value="standard">Standard</option>
                 <option value="reversed">Reversed</option>
             </select>
-            <label for="numDrills">Game Mode</label>
+            <label for="numOps">Game Mode</label>
         </div>
     </div>
-    <div class="bp-actions d-flex flex-wrap gap-2 align-items-center mb-3">
-        <button type="button" class="btn btn-primary btn-lg" id="create-game">Create Game</button>
-        <a href="/mathgym" class="btn btn-secondary btn-lg">Back to Math Gym</a>
+    <div class="gym-actions">
+        <button type="button" class="btn btn-brand btn-lg" id="create-game">Create Game</button>
+        <a href="/mathgym" class="btn btn-outline-secondary btn-lg">Back to Math Gym</a>
     </div>
-    <div id="info" class="card">
-        <h3 style="font-weight: bold; color: #741F22">What is this Drill?</h3>
+    <div id="info" class="gym-panel gym-panel--explain">
+        <h3 class="gym-panel__title">What is this Drill?</h3>
         <span>Train your ability to memorize perfect squares! The objective of this drill is to recall and state perfect squares as quickly and accurately as possible, without using any paper. Being able to swiftly and correctly identify perfect squares is very beneficial in math contests. Focus on memorizing squares of numbers to enhance your mental math skills.</span>
         <br>
         <span><b>Number of drills:</b> how many questions/drills to generate.</span>
@@ -289,8 +136,7 @@
         drillsContainer.innerHTML = '';
 
         const flexContainer = document.createElement('div');
-        flexContainer.style.display = "flex";
-        flexContainer.style.alignItems = "center";
+        flexContainer.className = "bp-question";
 
         const questionElement = document.createElement('h1');
         questionElement.style.display = "inline";
@@ -300,11 +146,10 @@
         answerInput.type = "text";
         answerInput.id = "answer";
         answerInput.className = "form-control font-mono mx-2";
-        answerInput.style = "width: 100%; padding: 10px; font-size: 3em;";
         answerInput.autofocus = true;
 
         const drillNumberElement = document.createElement('h3');
-        drillNumberElement.className = 'badge bg-info rounded-pill mb-1 fs-2';
+        drillNumberElement.className = 'bp-drill-count';
         drillNumberElement.innerHTML = `Drill ${currentDrillIndex + 1} of ${drills.length}<br>`;
 
         flexContainer.appendChild(questionElement);
@@ -333,7 +178,7 @@
     function startTimer() {
         const elapsedTimeDiv = document.getElementById('elapsed-time');
         startTime = Date.now();
-        elapsedTimeDiv.style.display = 'block';
+        elapsedTimeDiv.style.display = 'inline-flex';
         timerInterval = setInterval(() => {
             const elapsedTime = Date.now() - startTime;
             const hours = Math.floor((elapsedTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));

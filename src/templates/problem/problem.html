@@ -5,420 +5,19 @@
 
 {% block preload %}
     <link rel="preload" href="/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id={{ request.path.split('/')[2] }}" as="fetch" crossorigin="anonymous">
+    <link href="/assets/css/pages/problems.css" rel="stylesheet">
 {% endblock %}
 
 {% block main %}
-<style>
-    #problem-description {
-        font-size: 1.0625rem;
-        line-height: 1.7;
-        color: #1f2a37;
-    }
-
-    #problem-description p {
-        margin-bottom: 1rem;
-    }
-
-    #problem-description img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    #problem-description pre,
-    #problem-description code {
-        border-radius: 8px;
-    }
-
-    #hint-container {
-        margin-top: 0.75rem;
-    }
-
-    #togglehint {
-        cursor: pointer;
-        border-radius: 12px;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    #togglehint:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-    }
-
-    #togglehint:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
-    }
-
-    #hint.card {
-        margin-top: 0.75rem;
-        padding: 1rem 1.25rem;
-        border-radius: 12px;
-        border: 1px solid rgba(116, 31, 34, 0.18);
-        background: #fff9f7;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
-    }
-
-    .problem-detail-tags summary {
-        cursor: pointer;
-        border-radius: 12px;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-        list-style: none;
-        display: inline-block;
-    }
-
-    .problem-detail-tags summary::-webkit-details-marker {
-        display: none;
-    }
-
-    .problem-detail-tags summary:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-    }
-
-    .problem-detail-tags summary:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
-    }
-
-    .problem-detail-tags .badge {
-        font-size: 0.85rem;
-    }
-
-    .problem-meta-card {
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 16px;
-        background: #fff9f7;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
-        padding: 1rem 1.25rem;
-        line-height: 1.9;
-    }
-
-    .problem-meta-card a {
-        text-decoration: none;
-    }
-
-    .problem-meta-card a:hover {
-        text-decoration: underline;
-    }
-
-    #answer {
-        border-radius: 12px;
-    }
-
-    #answer:focus {
-        border-color: rgba(116, 31, 34, 0.55);
-        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.22);
-    }
-
-    .problem-submit-button:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.4);
-    }
-
-    .problem-timer {
-        background: linear-gradient(135deg, #fff9f7 0%, #f6ede9 100%);
-        border: 1px solid rgba(116, 31, 34, 0.18);
-        padding: 0.4rem 1rem;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
-    }
-
-    .problem-timer-controls {
-        display: flex;
-        gap: 0.5rem;
-        margin-top: 0.5rem;
-    }
-
-    .problem-timer-controls label:focus-within {
-        outline: 3px solid rgba(116, 31, 34, 0.35);
-        outline-offset: 2px;
-    }
-
-    @media (max-width: 768px) {
-        .flex {
-            flex-direction: column;
-        }
-    }
-
-    /* ---------- Dark mode ---------- */
-    .dark #problem-description {
-        color: var(--dark-text);
-    }
-
-    .dark #hint.card {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-    }
-
-    .dark .problem-meta-card {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .dark .problem-timer {
-        background: linear-gradient(135deg, var(--dark-surface) 0%, var(--dark-surface-2) 100%);
-        border-color: var(--dark-border);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .dark #answer:focus {
-        border-color: rgba(242, 207, 208, 0.55);
-        box-shadow: 0 0 0 0.2rem rgba(242, 207, 208, 0.25);
-    }
-
-    /* ---------- Engagement panel ---------- */
-    #engagement-panel.engagement-card {
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: var(--radius-lg, 16px);
-        background: #fff9f7;
-        box-shadow: var(--shadow-e1, 0 8px 18px rgba(0, 0, 0, 0.06));
-        padding: 1rem 1.25rem;
-    }
-
-    .engagement-card__title {
-        font-size: 0.95rem;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        color: var(--brand, #741f22);
-        margin: 0 0 0.75rem;
-    }
-
-    .engagement-section { margin-bottom: 0.9rem; }
-    .engagement-section:last-child { margin-bottom: 0; }
-
-    .engagement-label {
-        display: flex;
-        align-items: baseline;
-        flex-wrap: wrap;
-        gap: 0.35rem;
-        font-size: 0.85rem;
-        color: #5b5b5b;
-        margin-bottom: 0.45rem;
-    }
-
-    .engagement-label b { color: #1f2a37; }
-    #eng-diff-avg { font-weight: 700; color: var(--brand, #741f22); }
-
-    /* Segmented difficulty pills */
-    .eng-diff-group { display: flex; gap: 0.3rem; width: 100%; }
-
-    .eng-diff-btn {
-        flex: 1 1 0;
-        min-width: 0;
-        min-height: 44px;
-        font-weight: 600;
-        font-size: 0.95rem;
-        line-height: 1;
-        color: var(--brand, #741f22);
-        background: #fff;
-        border: 1px solid rgba(116, 31, 34, 0.30);
-        border-radius: var(--radius-sm, 8px);
-        cursor: pointer;
-        transition: background 0.15s ease, color 0.15s ease,
-                    border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
-    }
-
-    .eng-diff-btn:hover {
-        background: rgba(116, 31, 34, 0.08);
-        border-color: rgba(116, 31, 34, 0.55);
-        transform: translateY(-1px);
-    }
-
-    .eng-diff-btn:active { transform: translateY(0); }
-
-    .eng-diff-btn:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
-    }
-
-    .eng-diff-btn.active {
-        background: var(--brand, #741f22);
-        border-color: var(--brand, #741f22);
-        color: #fff;
-        box-shadow: var(--shadow-e1, 0 8px 18px rgba(0, 0, 0, 0.06));
-    }
-
-    .eng-diff-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-    /* Engagement action buttons */
-    #eng-upvote-btn,
-    #eng-report-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-        width: 100%;
-        min-height: 44px;
-        font-weight: 600;
-        border-radius: var(--radius-md, 12px);
-        cursor: pointer;
-        transition: background 0.15s ease, color 0.15s ease,
-                    border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
-    }
-
-    #eng-upvote-btn:active,
-    #eng-report-btn:active { transform: translateY(0); }
-
-    #eng-upvote-btn {
-        color: #1c7c4a;
-        background: #fff;
-        border: 1px solid rgba(28, 124, 74, 0.40);
-        font-size: 0.92rem;
-        margin-bottom: 0.5rem;
-    }
-
-    #eng-upvote-btn:hover {
-        background: rgba(28, 124, 74, 0.10);
-        border-color: rgba(28, 124, 74, 0.65);
-        transform: translateY(-1px);
-    }
-
-    #eng-upvote-btn:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(28, 124, 74, 0.30);
-    }
-
-    /* Active/upvoted state (JS toggles .btn-success) */
-    #eng-upvote-btn.btn-success {
-        color: #fff;
-        background: #1c7c4a;
-        border-color: #1c7c4a;
-        box-shadow: var(--shadow-e1, 0 8px 18px rgba(0, 0, 0, 0.06));
-    }
-
-    .eng-upvote-arrow { font-size: 0.78rem; line-height: 1; }
-
-    #eng-report-btn {
-        color: #8a6d1b;
-        background: transparent;
-        border: 1px solid rgba(138, 109, 27, 0.35);
-        font-size: 0.82rem;
-        font-weight: 500;
-    }
-
-    #eng-report-btn:hover {
-        background: rgba(138, 109, 27, 0.10);
-        border-color: rgba(138, 109, 27, 0.55);
-        transform: translateY(-1px);
-    }
-
-    #eng-report-btn:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(138, 109, 27, 0.30);
-    }
-
-    /* Notes */
-    .eng-notes {
-        margin-top: 0.75rem;
-        border-top: 1px solid rgba(0, 0, 0, 0.08);
-        padding-top: 0.75rem;
-    }
-
-    .eng-notes > summary {
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 0.88rem;
-        color: #1f2a37;
-        list-style: none;
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        min-height: 44px;
-        border-radius: var(--radius-sm, 8px);
-    }
-
-    .eng-notes > summary::-webkit-details-marker { display: none; }
-
-    .eng-notes > summary::before {
-        content: "\25B8";
-        font-size: 0.7rem;
-        color: var(--brand, #741f22);
-        transition: transform 0.15s ease;
-    }
-
-    .eng-notes[open] > summary::before { transform: rotate(90deg); }
-
-    .eng-notes > summary:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
-    }
-
-    #eng-note {
-        border-radius: var(--radius-md, 12px);
-        margin-top: 0.25rem;
-        font-size: 0.88rem;
-    }
-
-    #eng-note:focus {
-        border-color: rgba(116, 31, 34, 0.55);
-        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.22);
-    }
-
-    .eng-note-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
-
-    #eng-note-save {
-        min-height: 44px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        color: var(--brand, #741f22);
-        background: #fff;
-        border: 1px solid rgba(116, 31, 34, 0.30);
-        border-radius: var(--radius-md, 12px);
-        padding: 0 1rem;
-        cursor: pointer;
-        transition: background 0.15s ease, color 0.15s ease,
-                    border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    #eng-note-save:hover {
-        background: rgba(116, 31, 34, 0.08);
-        border-color: rgba(116, 31, 34, 0.55);
-    }
-
-    #eng-note-save:active { transform: translateY(1px); }
-
-    #eng-note-save:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(116, 31, 34, 0.3);
-    }
-
-    #eng-note-status { font-size: 0.8rem; color: #5b5b5b; }
-
-    body.dark #engagement-panel.engagement-card {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-    }
-    body.dark .engagement-card__title { color: var(--dark-text); }
-    body.dark .engagement-label { color: var(--dark-muted); }
-    body.dark .engagement-label b { color: var(--dark-text); }
-    body.dark #eng-diff-avg { color: #f2cfd0; }
-    body.dark .eng-diff-btn { color: #f2cfd0; background: var(--dark-surface); border-color: var(--dark-border); }
-    body.dark .eng-diff-btn:hover { background: rgba(242, 207, 208, 0.10); border-color: rgba(242, 207, 208, 0.45); }
-    body.dark .eng-diff-btn:focus-visible { box-shadow: 0 0 0 3px rgba(242, 207, 208, 0.30); }
-    body.dark .eng-diff-btn.active { background: var(--brand, #741f22); border-color: var(--brand, #741f22); color: #fff; }
-    body.dark #eng-upvote-btn { color: #6fd29b; background: var(--dark-surface); border-color: rgba(111, 210, 155, 0.40); }
-    body.dark #eng-upvote-btn:hover { background: rgba(111, 210, 155, 0.12); border-color: rgba(111, 210, 155, 0.65); }
-    body.dark #eng-upvote-btn.btn-success { color: #fff; background: #1c7c4a; border-color: #1c7c4a; }
-    body.dark #eng-report-btn { color: #e2c067; border-color: rgba(226, 192, 103, 0.35); }
-    body.dark #eng-report-btn:hover { background: rgba(226, 192, 103, 0.12); border-color: rgba(226, 192, 103, 0.55); }
-    body.dark .eng-notes { border-top-color: var(--dark-border); }
-    body.dark .eng-notes > summary { color: var(--dark-text); }
-    body.dark .eng-notes > summary::before { color: #f2cfd0; }
-    body.dark #eng-note { background: var(--dark-surface); border-color: var(--dark-border); color: var(--dark-text); }
-    body.dark #eng-note:focus { border-color: rgba(242, 207, 208, 0.55); box-shadow: 0 0 0 0.2rem rgba(242, 207, 208, 0.22); }
-    body.dark #eng-note-save { color: #f2cfd0; background: var(--dark-surface); border-color: var(--dark-border); }
-    body.dark #eng-note-save:hover { background: rgba(242, 207, 208, 0.10); border-color: rgba(242, 207, 208, 0.45); }
-    body.dark #eng-note-status { color: var(--dark-muted); }
-</style>
-<h1>
+<p class="con-eyebrow">Problem</p>
+<h1 class="problem-detail-title">
     {% if data["solved"] %}
         <img class="svg-green icon" src="/assets/images/check.svg"
              alt="Solved" onerror="this.src='/assets/images/check.png'">
     {% endif %}
-    <form method="post" action="/problem/{{data['id']}}/bookmark" style="display: inline;">
+    <form method="post" action="/problem/{{data['id']}}/bookmark" class="bookmark-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-        <button type="submit" class="btn p-0 border-0 bg-transparent" style="vertical-align: baseline;"
+        <button type="submit" class="btn p-0 border-0 bg-transparent bookmark-btn"
                 title="click to {% if bookmarked %}un{% endif %}bookmark" data-toggle="tooltip">
             <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.svg"
             class="icon svg-brand"
@@ -435,7 +34,7 @@
         <input id="reset" name="controls" type="radio" class="hidden">
         
             <div class="problem-timer">
-                <span>Time Passed: <b style="font-family: monospace;">00:00:00.00</b></span>
+                <span>Time Passed: <b class="timer-value">00:00:00.00</b></span>
             </div>
         
         <div class="problem-timer-controls">
@@ -451,74 +50,73 @@
         </div>
     </div>
 {% endif %}
-<hr>
+<div class="con-rule con-rule--brand problem-detail-rule"></div>
 {% set zen_tag_query = "" %}
 {% if tags %}
     {% set zen_tag_query = "?tags=" ~ (tags|join(",")) %}
 {% endif %}
 {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
     <div id="confirm" style="display: none;">
-        <form method="post" style="margin-bottom: 1rem;" action="">
+        <form method="post" action="">
             <input class="btn btn-danger" type="submit" value="">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
     </div>
 {% endif %}
 <div class="flex">
-    <div style="flex: 3; padding: 4px; word-break: break-word; min-width: 0px;">
+    <div class="problem-main">
         <div id="problem-description"></div>
         <div id="hint-container">
-            <btn class="btn btn-secondary fw-bold" id="togglehint">
+            <button type="button" class="btn btn-secondary fw-bold" id="togglehint">
                 Show/Hide Hints
-            </btn>
+            </button>
             <div id="hint" class="card hidden"></div>
         </div> <br>
         <details class="problem-detail-tags">
-            <summary class="btn btn-secondary fw-bold" style="padding: 8px; font-size: 15px;">Show/Hide Problem Tags</summary> <br><br>
+            <summary class="btn btn-secondary fw-bold">Show/Hide Problem Tags</summary> <br><br>
             <span><b>Problem Tags:</b></span>
             {% if tags %}
                 {% for tag in tags %}
-                    <span class="badge bg-primary rounded-pill" style="padding: 6px; text-align: center; margin-left: 3px; margin-bottom: 5px;">{{ tag }}</span>
+                    <span class="badge tag-pill">{{ tag }}</span>
                 {% endfor %}
             {% else %}
-                <span class="badge bg-secondary rounded-pill" style="padding: 6px; text-align: center; margin-left: 3px; margin-bottom: 5px;">No tags</span>
+                <span class="badge tag-pill tag-pill--empty">No tags</span>
             {% endif %}
         </details>
         <hr>
         Want to contribute problems and receive full credit? Click <a href="https://forms.gle/c1BXUn197i4wtrCy9"><b>here</b></a> to add your problem!
-        <br> <b style="color: red;">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f">Discord server</a></b>
+        <br> <b class="problem-report-note">Please report any issues to us in our <a href="https://discord.com/invite/zUdmCWPT3f">Discord server</a></b>
         {% if can_prev %}
             <br>
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="{{ prev }}">Go to previous contest problem (SHIFT + Left Arrow)</a>
+            <a class="btn btn-outline-primary problem-nav-btn" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the previous corresponding problem." href="{{ prev }}">Go to previous contest problem (SHIFT + Left Arrow)</a>
         {% endif %}
         {% if can_next %}
             {% if not can_prev %}
                 <br>
             {% endif %}
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="{{ nxt }}">Go to next contest problem (SHIFT + Right Arrow)</a>
+            <a class="btn btn-outline-primary problem-nav-btn" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a contest, click this button to go to the next corresponding problem." href="{{ nxt }}">Go to next contest problem (SHIFT + Right Arrow)</a>
         {% endif %}
 
         {% if plist_can_prev and plist!=-1 %}
             <br>
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the previous corresponding problem." style="margin-top: 10px; margin-right: 5px;" href="/problem/{{ plist_prev }}?plist={{plist}}">Go to previous problem list problem</a>
+            <a class="btn btn-outline-primary problem-nav-btn" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the previous corresponding problem." href="/problem/{{ plist_prev }}?plist={{plist}}">Go to previous problem list problem</a>
         {% endif %}
         {% if plist_can_next and plist!=-1 %}
             {% if not plist_can_prev and plist!=-1 %}
                 <br>
             {% endif %}
-            <a class="btn btn-outline-primary" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the next corresponding problem." style="margin-top: 10px;" href="/problem/{{ plist_next }}?plist={{plist}}">Go to next problem list problem</a>
+            <a class="btn btn-outline-primary problem-nav-btn" data-toggle="tooltip" data-placement="bottom" title="This problem is part of a problem list, click this button to go to the next corresponding problem." href="/problem/{{ plist_next }}?plist={{plist}}">Go to next problem list problem</a>
         {% endif %}
 
     </div>
-    <div style="flex: 1; padding: 4px;">
-        <form autocomplete="off" method="post" style="margin-bottom: 0.5rem;">
+    <div class="problem-side">
+        <form autocomplete="off" method="post" class="problem-answer-form">
             <input class="form-control"
                    name="answer"
                    id="answer"
                    placeholder="Answer"
-                   style="margin-bottom: 0.5rem;"
                    required>
-            <input {% if not team_account %}class="btn btn-primary problem-submit-button growable" type="submit" id="submit" value="Submit"{% endif %} {% if team_account %}class="btn btn-primary problem-submit-button growable" type="button" style="cursor: not-allowed;" title="You cannot submit as you are using a team account" data-toggle="tooltip" value="Cannot Submit"{% endif %}>
+            <input {% if not team_account %}class="btn btn-brand problem-submit-button growable" type="submit" id="submit" value="Submit"{% endif %} {% if team_account %}class="btn btn-brand problem-submit-button growable problem-submit-button--disabled" type="button" title="You cannot submit as you are using a team account" data-toggle="tooltip" value="Cannot Submit"{% endif %}>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         </form>
 
@@ -651,7 +249,7 @@
             if (startRadio.checked) {
                 timerInterval = setInterval(function() {
                     current_time_milliseconds += 10;
-                    timerDisplay.innerHTML = `<span>Time Passed: <b style="font-family: monospace;">${formatTime(current_time_milliseconds)}</b></span>`;
+                    timerDisplay.innerHTML = `<span>Time Passed: <b class="timer-value">${formatTime(current_time_milliseconds)}</b></span>`;
                 }, 10);
             }
         });
@@ -670,7 +268,7 @@
                 // Reset the timer
                 clearInterval(timerInterval);
                 current_time_milliseconds = 0;
-                timerDisplay.innerHTML = '<span>Time Passed: <b style="font-family: monospace;">00:00:00.00</b></span>';
+                timerDisplay.innerHTML = '<span>Time Passed: <b class="timer-value">00:00:00.00</b></span>';
             }
         });
     {% endif %}

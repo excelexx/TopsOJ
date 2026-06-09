@@ -3,28 +3,37 @@
 {% block title %}Add Problem Todo{% endblock %}
 {% block active %}Admin Console{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Add Problem Todo</h1>
+<div class="ao-head">
+    <h1>Add Problem Todo</h1>
+</div>
 <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
 
-<button onclick="window.location.href='/admin/problemtodo'" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Go to problem todo</button>
+<div class="ao-actions">
+    <a href="/admin/problemtodo" class="btn btn-sm btn-outline-brand">Go to problem todo</a>
+</div>
 
+<div class="ao-form-narrow">
+    <label class="form-label" for="ContestName">Contest Name</label>
+    <input class="form-control mb-3" type="text" id="ContestName" placeholder="Contest Name">
 
-<label for="ContestName">Contest Name</label>
-<input class="form-control mb-3" type="text" id="ContestName" placeholder="Contest Name">
+    <label class="form-label" for="StartYear">Start year</label>
+    <input class="form-control mb-3" type="number" step=1 id="StartYear" placeholder="Start Year">
 
-<label for="StartYear">Start year</label>
-<input class="form-control mb-3" type="number" step=1 id="StartYear" placeholder="Start Year">
+    <label class="form-label" for="EndYear">End year</label>
+    <input class="form-control mb-3" type="number" step=1 id="EndYear" placeholder="End Year">
 
-<label for="EndYear">End year</label>
-<input class="form-control mb-3" type="number" step=1 id="EndYear" placeholder="End Year">
+    <label class="form-label" for="cnt">Problem Count</label>
+    <input class="form-control mb-3" type="number" step=1 id="cnt" placeholder="Problem Count">
 
-<label for="cnt">Problem Count</label>
-<input class="form-control mb-3" type="number" step=1 id="cnt" placeholder="Problem Count">
-
-<button onclick="add_todo()" class="btn btn-outline-info" id="add-todo" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Add todo</button>
+    <button onclick="add_todo()" class="btn btn-brand fw-bold" id="add-todo" type="button">Add todo</button>
+</div>
 
 <script>
     function getCSRFToken() {

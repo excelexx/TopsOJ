@@ -3,9 +3,17 @@
 {% block title %}Team Admin{% endblock %}
 {% block active %}Admin Console{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Team Management</h1>
-<p class="text-muted">Manage team sections, member profiles, and flex-zone highlights.</p>
+<div class="ao-head">
+    <span class="con-eyebrow">Administration</span>
+    <h1>Team Management</h1>
+    <p class="ao-sub">Manage team sections, member profiles, and flex-zone highlights.</p>
+    <hr class="con-rule con-rule--thin">
+</div>
 
 {% if is_admin %}
     <div class="card mb-4">
@@ -60,8 +68,8 @@
                     <ul class="list-group flex-items-list" data-flex-list="new">
                         <li class="list-group-item d-flex align-items-center">
                             <input type="text" class="form-control flex-item-input me-2" name="flex_items[]" placeholder="Flex item">
-                            <button type="button" class="btn btn-sm btn-outline-secondary flex-up me-1">↑</button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary flex-down me-1">↓</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary flex-up me-1" aria-label="Move up">↑</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary flex-down me-1" aria-label="Move down">↓</button>
                             <button type="button" class="btn btn-sm btn-outline-danger flex-remove">Remove</button>
                         </li>
                     </ul>
@@ -102,8 +110,8 @@
                     {% for member in section.members %}
                         <li class="list-group-item d-flex align-items-center" data-member-id="{{ member.id }}">
                             <span class="me-auto">{{ member.display_name }}</span>
-                            <button type="button" class="btn btn-sm btn-outline-secondary move-up me-1">↑</button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary move-down">↓</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary move-up me-1" aria-label="Move up">↑</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary move-down" aria-label="Move down">↓</button>
                         </li>
                     {% endfor %}
                 </ul>
@@ -187,16 +195,16 @@
                                     {% for item in member.flex_items %}
                                         <li class="list-group-item d-flex align-items-center">
                                             <input type="text" class="form-control flex-item-input me-2" name="flex_items[]" value="{{ item.content }}">
-                                            <button type="button" class="btn btn-sm btn-outline-secondary flex-up me-1">↑</button>
-                                            <button type="button" class="btn btn-sm btn-outline-secondary flex-down me-1">↓</button>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary flex-up me-1" aria-label="Move up">↑</button>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary flex-down me-1" aria-label="Move down">↓</button>
                                             <button type="button" class="btn btn-sm btn-outline-danger flex-remove">Remove</button>
                                         </li>
                                     {% endfor %}
                                 {% else %}
                                     <li class="list-group-item d-flex align-items-center">
                                         <input type="text" class="form-control flex-item-input me-2" name="flex_items[]" placeholder="Flex item">
-                                        <button type="button" class="btn btn-sm btn-outline-secondary flex-up me-1">↑</button>
-                                        <button type="button" class="btn btn-sm btn-outline-secondary flex-down me-1">↓</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary flex-up me-1" aria-label="Move up">↑</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary flex-down me-1" aria-label="Move down">↓</button>
                                         <button type="button" class="btn btn-sm btn-outline-danger flex-remove">Remove</button>
                                     </li>
                                 {% endif %}
@@ -254,8 +262,8 @@
         listItem.className = "list-group-item d-flex align-items-center";
         listItem.innerHTML = `
             <input type="text" class="form-control flex-item-input me-2" name="flex_items[]" placeholder="Flex item">
-            <button type="button" class="btn btn-sm btn-outline-secondary flex-up me-1">↑</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary flex-down me-1">↓</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary flex-up me-1" aria-label="Move up">↑</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary flex-down me-1" aria-label="Move down">↓</button>
             <button type="button" class="btn btn-sm btn-outline-danger flex-remove">Remove</button>
         `;
         return listItem;

@@ -3,50 +3,60 @@
 {% block title %}Problems Todo{% endblock %}
 {% block active %}Admin Console{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Problems to be Published ({{length}})</h1>
+<div class="ao-head">
+    <h1>Problems to be Published ({{length}})</h1>
+</div>
 <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
-<a href="/admin/addtodo" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Add Problems</a>
-<a href="/admin/console" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px; margin-left: 10px;">Back to Admin Console</a>
+<div class="ao-actions">
+    <a href="/admin/addtodo" class="btn btn-sm btn-outline-brand">Add Problems</a>
+    <a href="/admin/console" class="btn btn-sm btn-outline-brand">Back to Admin Console</a>
+</div>
 
 <div id="pagination" data-pages="{{ length }}"></div>
 <div class="flex-desktop">
-    <div style="flex: 3.1; margin-left: 1.5%; height: auto;">
-    <table class="table table-hover table-full-width">
-        <thead class="table-dark">
-            <tr>
-                <th scope="col" style="width: 10%;">ID</th>
-                <th scope="col" style="width: 35%;">Problem Name</th>
-                <th scope="col" style="width: 25%;">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for i in range(problems | length) %}
-            <tr>
-                <td>{{ problems[i]['id'] }}</td>
-                <td>{{ problems[i]["name"] }}</td>
-                <td><button class="badge bg-info rounded-pill growable" onclick="sendTimeToServer('{{problems[i]["id"] | urlencode}}')">Added</button></td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
-<div style="flex: 1.4; margin-left: 1.5%; height: auto;">
-    <div class="card sticky" style="overflow-y: auto; max-height: 30vh;">
-        <center><h2 style="font-weight: bold;">Filter Problems</h2></center>
-        <div id="search" class="mt-3">
-            <div class="form-floating" style="display: flex; margin-bottom: -10px;">
-                <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem">
-                <label for="Search for anything in the problem name or id">Title/ID Search</label>
-                <div class="input-group-append">
-                    <button onclick="search_problems()" class="btn btn-outline-info" id="search-problem" type="button" style="margin-top: 0px; padding: 7px; font-size: 20px; cursor: pointer; margin-left: 5px; width: 100%; height: 80%;">Search</button>
-                </div>
+    <div class="ao-split-main">
+        <div class="ao-table-card">
+            <div class="ao-table-scroll">
+                <table class="table table-hover table-full-width">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col" style="width: 25%;">ID</th>
+                            <th scope="col" style="width: 50%;">Problem Name</th>
+                            <th scope="col" style="width: 25%;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in range(problems | length) %}
+                        <tr>
+                            <td class="font-mono">{{ problems[i]['id'] }}</td>
+                            <td>{{ problems[i]["name"] }}</td>
+                            <td><button class="btn btn-sm btn-outline-success" onclick="sendTimeToServer('{{problems[i]["id"] | urlencode}}')">Added</button></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
-</div>
+    <div class="ao-split-side">
+        <div class="card sticky ao-side-card">
+            <h3>Filter Problems</h3>
+            <div id="search">
+                <div class="form-floating">
+                    <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem" placeholder="Title/ID Search">
+                    <label for="searchProblem">Title/ID Search</label>
+                </div>
+                <button onclick="search_problems()" class="btn btn-outline-brand" id="search-problem" type="button">Search</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -63,7 +73,7 @@
                 url.search = '?keywords='+inputText;
             }
         }
-    
+
         window.location.href = url.toString();
     }
 
