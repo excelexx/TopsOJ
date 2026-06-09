@@ -3,10 +3,16 @@
 {% block title %}Create Private Contest{% endblock %}
 {% block active %}Organizations{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Create Private Contest For "{{ org_data['name'] }}"</h1> <br>
-<form autocomplete="off" method="post">
-    <span>The string <code>org-{{ org_data['id'] }}-</code> will be prepended to the contest ID.</span>
+<div class="ao-head">
+    <h1>Create Private Contest For "{{ org_data['name'] }}"</h1>
+</div>
+<form autocomplete="off" method="post" class="ao-form">
+    <span class="ao-form-note">The string <code>org-{{ org_data['id'] }}-</code> will be prepended to the contest ID.</span>
     <hr>
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -27,14 +33,14 @@
     </div>
 
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
-    <div class="row" id="description" style="margin-top: 7px;">
+    <div class="row g-3 md-editor-row" id="description">
         <div class="col-sm">
-            <h4><u>Raw Markdown - Description</u></h4>
-            <div id="description_md_raw"></div>
+            <p class="md-pane-title">Raw Markdown - Description</p>
+            <div id="description_md_raw" class="md-pane-body"></div>
         </div>
         <div class="col-sm">
-            <h4><u>Resulting HTML - Description</u></h4>
-            <div id="description_html"></div>
+            <p class="md-pane-title">Resulting HTML - Description</p>
+            <div id="description_html" class="md-pane-body"></div>
         </div>
     </div> <hr>
     <input type="hidden" id="md_inp_desc" name="description_md">
@@ -60,12 +66,12 @@
                required>
     </div>
 
-    <div style="margin-bottom: 7px; margin-top: 15px;">
-        <input type="checkbox" id="scoreboard_visible" name="scoreboard_visible">
-        <label for="scoreboard_visible">Scoreboard Visible?</label>
+    <div class="form-check ao-check">
+        <input class="form-check-input" type="checkbox" id="scoreboard_visible" name="scoreboard_visible">
+        <label class="form-check-label" for="scoreboard_visible">Scoreboard Visible?</label>
     </div> <hr>
 
-    <h4 style="margin-bottom: 15px;">The Below Values <b style="color: #741F22;">CANNOT BE CHANGED</b></h4>
+    <h4 class="mb-3">The Below Values <b class="ao-danger-text">CANNOT BE CHANGED</b></h4>
 
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -76,9 +82,9 @@
         <label for="submission_limit">Submission Limit (-1 for none)</label>
     </div>
 
-    <div style="margin-bottom: 7px; margin-top: 15px;">
-        <input type="checkbox" id="use_window_timer" name="use_window_timer">
-        <label for="use_window_timer">Use Timed Window?</label>
+    <div class="form-check ao-check">
+        <input class="form-check-input" type="checkbox" id="use_window_timer" name="use_window_timer">
+        <label class="form-check-label" for="use_window_timer">Use Timed Window?</label>
     </div>
 
     <div id="window_time" style="display: none">
@@ -92,9 +98,9 @@
         </div>
     </div>
 
-    <div style="margin-bottom: 7px; margin-top: 15px;">
-        <input type="checkbox" id="standard" name="standard" checked>
-        <label for="standard">Standard Contest? (Blank for Guts)</label>
+    <div class="form-check ao-check">
+        <input class="form-check-input" type="checkbox" id="standard" name="standard" checked>
+        <label class="form-check-label" for="standard">Standard Contest? (Blank for Guts)</label>
     </div>
 
     <div id="guts_fields"></div>
@@ -123,17 +129,17 @@
         </div>
     </div>
 
-    <div style="margin-bottom: 7px; margin-top: 15px;">
-        <input type="checkbox" id="team" name="team">
-        <label for="team">Is this contest for a team?</label>
+    <div class="form-check ao-check">
+        <input class="form-check-input" type="checkbox" id="team" name="team">
+        <label class="form-check-label" for="team">Is this contest for a team?</label>
     </div>
 
-    <div style="margin-bottom: 7px; margin-top: 15px;">
-        <input type="checkbox" id="show_verdicts" name="show_verdicts">
-        <label for="show_verdicts">Show Problem Verdicts?</label>
+    <div class="form-check ao-check">
+        <input class="form-check-input" type="checkbox" id="show_verdicts" name="show_verdicts">
+        <label class="form-check-label" for="show_verdicts">Show Problem Verdicts?</label>
     </div><hr>
 
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create Contest">
+    <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Create Contest">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

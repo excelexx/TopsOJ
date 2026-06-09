@@ -9,10 +9,8 @@
     :root {
         --team-burgundy: #741f22;
         --team-burgundy-dark: #4d1012;
-        --team-gold: #f5c542;
-        --team-gold-light: #ffe19b;
         --team-ivory: #fdf7ef;
-        --team-shadow: 0 18px 40px rgba(36, 18, 10, 0.18);
+        --team-shadow: 0 8px 18px rgba(36, 18, 10, 0.08);
     }
 
     .team-page {
@@ -62,7 +60,7 @@
 
     .team-card {
         border: 1px solid rgba(116, 31, 34, 0.2);
-        border-radius: 18px;
+        border-radius: 16px;
         overflow: hidden;
         background: #fff;
         box-shadow: var(--team-shadow);
@@ -70,12 +68,18 @@
         grid-template-columns: minmax(240px, 1fr) minmax(220px, 1fr);
         gap: 16px;
         padding: 18px 20px;
-        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+        transition: box-shadow 0.2s ease;
     }
 
     .team-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 24px 48px rgba(36, 18, 10, 0.25);
+        box-shadow: 0 12px 28px rgba(36, 18, 10, 0.14);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .team-card,
+        .team-tabs .btn {
+            transition: none;
+        }
     }
 
     .member-header {
@@ -141,21 +145,30 @@
     }
 
     .flex-zone {
-        background: radial-gradient(circle at top, rgba(255, 225, 155, 0.2), rgba(0, 0, 0, 0.85)),
-            linear-gradient(180deg, #141414 0%, #050505 100%);
-        border: 2px solid rgba(245, 197, 66, 0.5);
-        border-radius: 16px;
-        color: #fefaf1;
+        background: #fff9f7;
+        border: 1px solid rgba(116, 31, 34, 0.18);
+        border-left: 3px solid var(--team-burgundy);
+        border-radius: 12px;
+        color: #2c2024;
         padding: 14px 16px;
         display: grid;
         gap: 12px;
     }
 
+    /* Reset the legacy global .flex-zone-header (gold gradient text) */
     .flex-zone-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+        padding: 0;
+        border: 0;
+        font-size: 1rem;
+        font-weight: 400;
+        text-align: left;
+        background: none;
+        -webkit-background-clip: border-box;
+        -webkit-text-fill-color: currentColor;
     }
 
     .flex-zone-title {
@@ -166,17 +179,18 @@
 
     .flex-zone-subtitle {
         font-size: 0.85rem;
-        color: rgba(255, 225, 155, 0.8);
+        color: #8a6e72;
         margin: 0;
     }
 
     .flex-zone-badge {
         padding: 4px 10px;
         border-radius: 999px;
-        background: linear-gradient(135deg, var(--team-gold), var(--team-gold-light));
-        color: #1b120a;
+        background: var(--team-burgundy);
+        color: #fff;
         font-weight: 700;
         font-size: 0.75rem;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
     }
 
@@ -196,13 +210,10 @@
     }
 
     .flex-list-item::before {
-        content: "★";
-        color: var(--team-gold);
-        margin-top: 2px;
-    }
-
-    p, h4, .badge, .flex-zone, .flex-list-item, .flex-zone-title {
-        font-family: 'Montserrat', sans-serif;
+        content: "\2022";
+        color: var(--team-burgundy);
+        font-weight: 700;
+        margin-top: 1px;
     }
 
     h4 {
@@ -210,12 +221,8 @@
         margin: 0;
     }
 
-    .silver-badge {
-        font-size: 0.9rem !important;
-        font-weight: bold;
-        padding: 8px 12px !important;
-        border: 2px solid black !important;
-        background-image: linear-gradient(45deg, #F0F0F0, #D9D9D9, #C0C0C0, #E6E6E6, #D9D9D9, #C0C0C0);
+    .team-linkedin-link {
+        color: #fff !important;
     }
 
     .team-admin-link {
@@ -284,8 +291,27 @@
     .dark .member-roles {
         color: var(--dark-muted);
     }
+
+    .dark .flex-zone {
+        background: var(--dark-surface-2);
+        border-color: var(--dark-border);
+        border-left-color: var(--dark-link);
+        color: var(--dark-text);
+    }
+
+    .dark .flex-zone-subtitle {
+        color: var(--dark-muted);
+    }
+
+    .dark .flex-zone-badge {
+        background: var(--team-burgundy);
+        color: #fff !important;
+    }
+
+    .dark .flex-list-item::before {
+        color: var(--dark-link);
+    }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 
 <div class="team-page">
     <h1 class="team-title">Our Team</h1>
@@ -298,9 +324,8 @@
         {% for section in sections %}
             <button
                 type="button"
-                class="btn btn-lg btn-outline-primary growable {% if loop.first %}active{% endif %}"
+                class="btn {% if loop.first %}active{% endif %}"
                 data-team-tab="{{ section.slug }}"
-                style="border-width: 0px; {% if not loop.first %}margin-left: 5px;{% endif %}"
             >
                 {{ section.name }}
             </button>
@@ -338,7 +363,7 @@
                                     <p class="member-roles">{{ member.roles }}</p>
                                 {% endif %}
                                 {% if member.linkedin_url %}
-                                    <a class="badge bg-primary rounded-pill growable" href="{{ member.linkedin_url }}" target="_blank" rel="noopener" style="color: black !important;">LinkedIn Profile</a>
+                                    <a class="badge bg-primary rounded-pill growable team-linkedin-link" href="{{ member.linkedin_url }}" target="_blank" rel="noopener">LinkedIn Profile</a>
                                 {% endif %}
                             </div>
                         </div>

@@ -3,25 +3,33 @@
 {% block title %}{{ list['name'] }}{% endblock %}
 {% block active %}Organization{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Problem List: {{ list['name'] }}</h1>
+<div class="ao-head">
+    <h1>Problem List: {{ list['name'] }}</h1>
+</div>
 
-{% if is_admin %}
-<a href="/organization/addproblemtolist/{{list['id']}}" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Add Problem</a><br>
-{% endif %}
-<a href="/organization/problemlist/{{list['id']}}/leaderboard" class="badge bg-info rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Go to Leaderboard</a>
-<a href="/organization/{{org['id']}}" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Back to Organization</a><br>
+<div class="ao-actions">
+    {% if is_admin %}
+        <a href="/organization/addproblemtolist/{{list['id']}}" class="btn btn-sm btn-outline-brand">Add Problem</a>
+    {% endif %}
+    <a href="/organization/problemlist/{{list['id']}}/leaderboard" class="btn btn-sm btn-outline-brand">Go to Leaderboard</a>
+    <a href="/organization/{{org['id']}}" class="btn btn-sm btn-outline-secondary">Back to Organization</a>
+</div>
 
-<div class="flex-desktop">
-    <div style="flex: 3.1; overflow-x: auto;">
+<div class="ao-table-card">
+    <div class="ao-table-scroll">
         <table class="table table-hover table-full-width">
-            <thead class="table-dark" style="position: sticky; top: 0;">
+            <thead class="table-dark">
                 <tr>
-                    <th scope="col" style="width: 9%;">Status</th>
-                    <th scope="col" id="name-col" style="width: 30%; cursor: pointer;">Name</th>
+                    <th scope="col" style="width: 12%;">Status</th>
+                    <th scope="col" id="name-col" style="width: 88%;">Name</th>
                 </tr>
             </thead>
-            <tbody class="lead">
+            <tbody>
                 {% for problem in problems %}
                 <tr>
                     <td>
@@ -47,6 +55,10 @@
                         <a href="/problem/{{ problem["pid"] }}?plist={{list['id']}}">{{ problem["name"] }}</a>
                         {% if problem["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
                     </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2" class="ao-empty">This problem list is empty.</td>
                 </tr>
                 {% endfor %}
             </tbody>

@@ -3,9 +3,15 @@
 {% block title %}Edit Tournament{% endblock %}
 {% block active %}Admin Console{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Edit Tournament: {{ data['name'] }} (id: {{data['id']}})</h1>
-<form autocomplete="off" method="post">
+<div class="ao-head">
+    <h1>Edit Tournament: {{ data['name'] }} <span class="ao-form-note">(id: {{data['id']}})</span></h1>
+</div>
+<form autocomplete="off" method="post" class="ao-form">
     <div class="form-floating">
         <input class="form-control mb-3"
                name="name"
@@ -16,7 +22,7 @@
         <label for="name">Tournament Name</label>
     </div>
 
-    <b>IMPORTANT: </b>You will not be able to edit the tournament anymore if you end it
+    <p class="ao-form-note mb-2"><b>IMPORTANT: </b>You will not be able to edit the tournament anymore if you end it</p>
     <div class="form-floating">
         <select class="form-select mb-3" name="status" id="status" required>
             <option value="0" {% if data['status'] == 0 %}selected{% endif %}>0 - Ongoing</option>
@@ -26,52 +32,52 @@
         <label for="status">Status</label>
     </div>
 
-    <h2>Link Contests (Put contest IDs)</h2>
-    <b>IMPORTANT: </b>Make sure you input the contest ID correctly.
+    <h2 class="ao-section-title">Link Contests (Put contest IDs)</h2>
+    <p class="ao-form-note mb-2"><b>IMPORTANT: </b>Make sure you input the contest ID correctly.</p>
 
     <div class="form-floating" id="cid-form">
         <div class="input-group mb-3">
             <input id="userinput-cid" type="text" class="form-control" placeholder="Add a contest ID..." autocorrect="off" autocapitalize="none" spellcheck="false">
             <div class="input-group-append">
-                <button class="btn btn-outline-info" id="enter-cid" type="button" style="margin-top: 0px;">Add</button>
+                <button class="btn btn-outline-brand" id="enter-cid" type="button">Add</button>
             </div>
         </div>
         <ul id="cidlist" class="list-group">
             {% for cid in linked_contest_ids %}
                 <li class="list-group-item d-flex justify-content-between align-items-center cid-list-item" id="cid-{{ loop.index }}">
                     {{ cid }}
-                    <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand" id="cid-{{ loop.index }}-del">
+                    <img src="../../assets/images/trash.svg" class="svg-brand ao-trash-icon" alt="Remove" id="cid-{{ loop.index }}-del">
                 </li>
             {% endfor %}
         </ul> <br>
     </div>
 
-    <a href="/tournament/edit/multipliers" class="btn btn-outline-primary mb-3">Edit Contest Multipliers</a>
+    <a href="/tournament/edit/multipliers" class="btn btn-outline-brand mb-3">Edit Contest Multipliers</a>
 
-    <h2>Link Teams (Put user/team IDs or usernames)</h2>
-    <b>IMPORTANT: </b>Make sure you input the team ID or [TEAM]-username correctly.
+    <h2 class="ao-section-title">Link Teams (Put user/team IDs or usernames)</h2>
+    <p class="ao-form-note mb-2"><b>IMPORTANT: </b>Make sure you input the team ID or [TEAM]-username correctly.</p>
 
     <div class="form-floating" id="tid-form">
         <div class="input-group mb-3">
             <input id="userinput-tid" type="text" class="form-control" placeholder="Add a team ID or [TEAM]-username..." autocorrect="off" autocapitalize="none">
             <div class="input-group-append">
-                <button class="btn btn-outline-info" id="enter-tid" type="button" style="margin-top: 0px;">Add</button>
+                <button class="btn btn-outline-brand" id="enter-tid" type="button">Add</button>
             </div>
         </div>
         <ul id="tidlist" class="list-group">
             {% for tid in linked_team_ids %}
                 <li class="list-group-item d-flex justify-content-between align-items-center tid-list-item" id="tid-{{ loop.index }}">
                     {{ tid }}
-                    <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand" id="tid-{{ loop.index }}-del">
+                    <img src="../../assets/images/trash.svg" class="svg-brand ao-trash-icon" alt="Remove" id="tid-{{ loop.index }}-del">
                 </li>
             {% endfor %}
         </ul> <br>
     </div>
 
-    <a href="/tournament/edit/teamusers" class="btn btn-outline-primary">Edit Team Users</a>
+    <a href="/tournament/edit/teamusers" class="btn btn-outline-brand">Edit Team Users</a>
     <br>
 
-    <input class="btn btn-primary fw-bold mt-2" type="submit" id="submit" name="submit" value="Submit">
+    <input class="btn btn-brand fw-bold mt-2" type="submit" id="submit" name="submit" value="Submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

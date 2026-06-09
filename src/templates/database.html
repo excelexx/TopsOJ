@@ -3,8 +3,16 @@
 {% block title %}About TopsOJ{% endblock %}
 {% block active %}About{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Database</h1>
-<p>{{database|safe}}</p>
-<p>{{problemdatabase|safe}}</p>
+<div class="ao-head">
+    <h1>Database</h1>
+</div>
+<div class="ao-table-scroll">
+    <p>{{database|safe}}</p>
+    <p>{{problemdatabase|safe}}</p>
+</div>
 {% endblock %}

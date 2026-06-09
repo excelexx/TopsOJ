@@ -3,9 +3,15 @@
 {% block title %}Create Announcement{% endblock %}
 {% block active %}Admin Console{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Create Announcement</h1> <br>
-<form autocomplete="off" method="post" id="create" name="create">
+<div class="ao-head">
+    <h1>Create Announcement</h1>
+</div>
+<form autocomplete="off" method="post" id="create" name="create" class="ao-form">
     <div class="form-floating">
         <input autofocus
                class="form-control mb-3"
@@ -17,20 +23,20 @@
     </div>
 
     <button class="btn btn-secondary fw-bold" id="open_description" type="button">Open Markdown Editor</button>
-    <div class="row" id="description" style="margin-top: 7px;">
+    <div class="row g-3 md-editor-row" id="description">
         <div class="col-sm">
-            <h4><u>Raw Markdown</u></h4>
-            <div id="description_md_raw"></div>
+            <p class="md-pane-title">Raw Markdown</p>
+            <div id="description_md_raw" class="md-pane-body"></div>
         </div>
         <div class="col-sm">
-            <h4><u>Resulting HTML</u></h4>
-            <div id="description_html"></div>
+            <p class="md-pane-title">Resulting HTML</p>
+            <div id="description_html" class="md-pane-body"></div>
         </div>
     </div> <hr>
     <input type="hidden" id="md_inp_desc" name="description_md">
     <input type="hidden" id="html_inp_desc" name="description_html">
 
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Create">
+    <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Create">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}

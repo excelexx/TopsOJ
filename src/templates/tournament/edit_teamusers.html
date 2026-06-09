@@ -3,34 +3,28 @@
 {% block title %}Edit Tournament Team Users{% endblock %}
 {% block active %}Admin Console{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<h1>Edit Tournament: {{ data['name'] }} - Team-User Associations</h1>
-
-<style>
-    .team-card {
-        opacity: 0.35;
-        transition: opacity 0.3s ease, transform 0.3s ease-in;
-    }
-
-    .team-card:hover {
-        opacity: 1;
-        transform: scale(1.015);
-    }
-</style>
+<div class="ao-head">
+    <h1>Edit Tournament: {{ data['name'] }} - Team-User Associations</h1>
+</div>
 
 <!-- Form for managing team-user linkages -->
 <form autocomplete="off" method="post">
-    <b>IMPORTANT: </b>Ensure you input the correct user ID or username.
+    <p class="ao-form-note mb-0"><b>IMPORTANT: </b>Ensure you input the correct user ID or username.</p>
     <div class="row mt-3">
             {% for team in teams %}
             <div class="form-floating col-md-4" id="{{ team.team_user_id }}-form">
-                <div class="card mb-3 team-card" id="team-{{ team.team_user_id }}" style="border: 2px solid #ddd;">
+                <div class="card mb-3 team-card ao-team-card" id="team-{{ team.team_user_id }}">
                     <div class="card-header">
                         <h5 class="card-title">Members of Team <b class="badge bg-secondary">{{ team.name }}</b></h5>
                         <div class="input-group">
                             <input id="userinput-{{ team.team_user_id }}" type="text" class="form-control" placeholder="Add a user ID or username...">
                             <div class="input-group-append">
-                                <button class="btn btn-outline-success" id="enter-{{ team.team_user_id }}" type="button" style="margin-top: 0px;">Add User</button>
+                                <button class="btn btn-outline-brand" id="enter-{{ team.team_user_id }}" type="button">Add User</button>
                             </div>
                         </div>
                     </div>
@@ -38,16 +32,16 @@
                         {% for user in team.users %}
                             <li class="list-group-item d-flex justify-content-between align-items-center" id="users-{{ team.team_user_id }}">
                                 {{ user.username }} ({{ user.id }})
-                                <img src="../../assets/images/trash.svg" style="height: 16px; width: 16px; cursor: pointer;" alt="Remove" class="svg-brand remove-user" id="{{ team.team_user_id }}-del">
+                                <img src="../../assets/images/trash.svg" class="svg-brand remove-user ao-trash-icon" alt="Remove" id="{{ team.team_user_id }}-del">
                             </li>
                         {% endfor %}
                     </ul>
                 </div>
             </div>
-            {% endfor %}        
+            {% endfor %}
     </div>
 
-    <input class="btn btn-primary fw-bold" type="submit" id="submit" name="submit" value="Submit">
+    <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
 {% endblock %}
