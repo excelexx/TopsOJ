@@ -91,7 +91,7 @@
                 must be solved before viewing this problem. Multiple can be selected. Naming rules are configurable in
                 Problem Defaults.
             </p>
-            <div style="padding: 10px; border: 1px solid #DEE2E6; border-radius: 5px; height: 300px; overflow-y: scroll;">
+            <div style="padding: 10px; border: 2px solid var(--structure); border-radius: 0; height: 300px; overflow-y: scroll;">
                 {% for problem in prob_list %}
                     <label class="check-container">
                         <input type="checkbox" name="selected_problems[]" value="{{ problem.split('(')[1].split(')')[0] }}" {{ 'checked' if problem.split('(')[1].split(')')[0] in requirements }}>

@@ -8,6 +8,10 @@
 {% endblock %}
 
 {% block main %}
+<div class="contests-page-header">
+    <span class="con-eyebrow">Contests</span>
+    <h1 class="display-heading">Compete &amp; Climb</h1>
+</div>
 <span class="contests-intro">Join our <a href="https://discord.gg/zUdmCWPT3f">discord server</a> if you want to host a free public contest!</span>
 <div class="card card-body contest-filter-card mt-3 mb-4">
     <form method="get" class="row g-3" id="contest-filter-form">
@@ -148,7 +152,6 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
     </div>
 </div>
 {% endif %}
-<hr>
 <h1 id="future-contests" class="contests-section-heading">Future Contests <span class="contests-section-count">{{ future_total_items|default(future|length, true) }}</span></h1>
 {% if future | length == 0 %}
     <div class="contests-empty">
@@ -219,7 +222,6 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
     </div>
 </div>
 {% endif %}
-<hr>
 <h1 id="past-contests" class="contests-section-heading">Past Contests <span class="contests-section-count">{{ past_total_items|default(past|length, true) }}</span></h1>
 {% if past | length == 0 %}
     <div class="contests-empty">

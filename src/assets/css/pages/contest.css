@@ -1,8 +1,10 @@
 /* =====================================================================
-   CONTESTS AREA — page stylesheet
+   CONTESTS AREA — page stylesheet  (CONSTRUCTIVIST)
    Loaded after style.css; consumes its design tokens (--brand, --sp-*,
-   --radius-*, --shadow-*, --surface*, --text-*). Every rule has .dark
-   parity. One accent only: a calm teal reserved for "Rated".
+   --structure, --border-*, --shadow-hard*, --surface*, --text-*). Square
+   corners, thick ink borders, hard offset shadows, solid color blocks.
+   Every rule has .dark parity. Palette unchanged: maroon / taupe / rose /
+   cream, plus ONE calm reserved accent (teal) for the "Rated" marker.
    ===================================================================== */
 
 :root {
@@ -18,18 +20,19 @@
 }
 
 /* ---------------------------------------------------------------------
-   Floating contest timer — calm, branded. Overrides the gold gradient
+   Floating contest timer — a solid maroon block, square, thick ink edge,
+   hard offset shadow, tabular digits. Overrides the gold gradient
    treatment from style.css (.floating-widget / .time-left). The JS drag
    logic and .timer-urgent pulse hooks are untouched.
    --------------------------------------------------------------------- */
 .floating-widget {
     background-image: none;
-    background-color: var(--brand-darker);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: var(--brand);
+    color: #f4f1ea;
+    border: var(--border-thick) solid var(--structure);
     border-image: none;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-e2);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
     width: auto;
     min-width: 176px;
     max-width: calc(100vw - 24px);
@@ -40,29 +43,35 @@
 
 .floating-widget .widget-header {
     gap: var(--sp-2);
-    font-size: var(--fs-875) !important; /* beats the legacy inline size */
-    letter-spacing: 0.01em;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--fs-75) !important; /* beats the legacy inline size */
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.82);
 }
 
 .floating-widget .time-left {
     background: none;
     -webkit-background-clip: initial;
     -webkit-text-fill-color: currentColor;
-    color: #fff !important;
-    font-size: var(--fs-125);
-    font-weight: 700;
+    color: #f4f1ea !important;
+    font-size: var(--fs-150);
+    font-weight: var(--fw-display);
+    letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
 }
 
 /* Final-minute urgency: keep the pulse from style.css, swap the loud
-   gradient fills for a solid alarm red. */
+   gradient fills for a solid alarm red and a bright ink edge. */
 .floating-widget.timer-urgent {
     background-image: none;
     background-color: #8f1d24;
-    border: 1px solid rgba(255, 120, 120, 0.85);
+    border: var(--border-thick) solid var(--structure);
     border-image: none;
 }
+
+/* In dark mode --structure flips bright; keep the ink edge legible. */
+.dark .floating-widget { border-color: var(--structure); }
 
 .dark .floating-widget .widget-header span,
 .dark .floating-widget .time-left {
@@ -82,7 +91,8 @@
 
 .contest-heading h1 {
     margin: 0;
-    font-weight: 700;
+    font-weight: var(--fw-display);
+    letter-spacing: -0.01em;
 }
 
 .contest-heading__actions {
@@ -100,15 +110,15 @@
     display: inline-flex;
     align-items: center;
     gap: var(--sp-1);
-    padding: 0.2rem 0.65rem;
-    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.6rem;
+    border-radius: 0;
     font-size: var(--fs-75);
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     line-height: 1.5;
     white-space: nowrap;
-    border: 1px solid transparent;
+    border: var(--border-thin) solid transparent;
     vertical-align: middle;
     transition: transform 0.15s ease; /* grow.js hover scale */
 }
@@ -211,7 +221,7 @@ a.contest-chip:focus-visible {
 .btn-outline-brand {
     color: var(--brand);
     background-color: transparent;
-    border: 1px solid rgba(116, 31, 34, 0.45);
+    border: var(--border-thick) solid var(--brand);
 }
 
 .btn-outline-brand:hover,
@@ -229,7 +239,7 @@ a.contest-chip:focus-visible {
 
 .dark .btn-outline-brand {
     color: var(--dark-link);
-    border-color: rgba(123, 215, 255, 0.45);
+    border-color: var(--dark-link);
 }
 
 .dark .btn-outline-brand:hover,
@@ -242,6 +252,18 @@ a.contest-chip:focus-visible {
 /* ---------------------------------------------------------------------
    Contests listing (contests.html)
    --------------------------------------------------------------------- */
+.contests-page-header {
+    margin-bottom: var(--sp-3);
+}
+
+.contests-page-header .con-eyebrow {
+    margin-bottom: var(--sp-2);
+}
+
+.contests-page-header .display-heading {
+    margin: 0;
+}
+
 .contests-intro {
     display: inline-flex;
     align-items: center;
@@ -251,57 +273,65 @@ a.contest-chip:focus-visible {
 }
 
 .contest-filter-card {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
 }
 
 .contest-filter-card .form-label {
     font-size: var(--fs-75);
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
 }
 
 .contest-filter-card .form-control,
 .contest-filter-card .form-select {
-    border-radius: var(--radius-sm);
+    border-radius: 0;
 }
 
+/* Section labels: a heavy uppercase display block led by a thick ink rule
+   above it (the rule is drawn by the preceding ::before bar). */
 .contests-section-heading {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--sp-3);
-    margin-top: var(--sp-2);
-    font-size: var(--fs-150);
-    font-weight: 700;
+    margin-top: var(--sp-4);
+    font-weight: var(--fw-display);
+    font-size: var(--fs-400);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
     color: var(--text-strong);
+    border-top: var(--border-bold) solid var(--structure);
+    padding-top: var(--sp-3);
 }
 
 .contests-section-heading::after {
     content: "";
     flex: 1;
-    height: 1px;
+    height: var(--border-thin);
     align-self: center;
     background: var(--surface-border);
 }
 
 .contests-section-heading .contests-section-count {
-    font-size: var(--fs-875);
-    font-weight: 600;
-    color: var(--text-muted);
+    font-size: var(--fs-150);
+    font-weight: var(--fw-display);
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
 }
 
-.dark .contests-section-heading { color: var(--dark-text); }
+.dark .contests-section-heading { color: var(--dark-text); border-top-color: var(--structure); }
 .dark .contests-section-heading::after { background: var(--dark-border); }
-.dark .contests-section-heading .contests-section-count { color: var(--dark-muted) !important; }
+.dark .contests-section-heading .contests-section-count { color: #f0a8ad !important; }
 
 .contests-empty {
     padding: var(--sp-8) var(--sp-5);
     text-align: center;
-    border: 1px dashed var(--surface-border);
-    border-radius: var(--radius-lg);
+    border: var(--border-thick) dashed var(--surface-border);
+    border-radius: 0;
     background: var(--surface-2);
     color: var(--text-muted);
     margin: var(--sp-4) 0 var(--sp-2);
@@ -327,15 +357,19 @@ a.contest-chip:focus-visible {
 .dark .contests-empty .contests-empty__title { color: var(--dark-text); }
 .dark .contests-empty p { color: var(--dark-muted); }
 
-/* --- Contest card --- */
+/* --- Contest card: thick ink edge + hard offset shadow, lifts toward the
+   shadow on hover (Constructivist tile). --- */
 .contest-card.post-card {
     padding: var(--sp-5) var(--sp-6) var(--sp-6);
-    border-radius: var(--radius-lg);
-    transition: box-shadow 0.2s ease;
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .contest-card.post-card:hover {
-    box-shadow: var(--shadow-e2);
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--structure);
 }
 
 /* keep the "See More" fade strip aligned with the new padding */
@@ -345,8 +379,9 @@ a.contest-chip:focus-visible {
     padding: var(--sp-1) var(--sp-6);
 }
 
+/* Rated marker: one calm, bold maroon block on the leading edge. */
 .contest-card--rated {
-    border-left: 3px solid var(--contest-accent) !important;
+    border-left: var(--border-bold) solid var(--brand) !important;
 }
 
 .contest-card__head {
@@ -430,7 +465,7 @@ a.contest-chip:focus-visible {
     font-size: var(--fs-875);
     font-weight: 600;
     padding: 0.25rem 0.85rem;
-    border-radius: var(--radius-pill);
+    border-radius: 0;
 }
 
 .contest-card__tags {
@@ -454,7 +489,7 @@ a.contest-chip:focus-visible {
     justify-content: center;
     width: 28px;
     height: 28px;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
     transition: background-color 0.15s ease;
 }
 
@@ -496,25 +531,28 @@ a.contest-chip:focus-visible {
     gap: var(--sp-2) var(--sp-4);
     padding: var(--sp-3) var(--sp-4);
     margin-bottom: var(--sp-4);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md);
+    border: var(--border-thick) solid var(--structure);
+    border-left: var(--border-bold) solid var(--brand);
+    border-radius: 0;
     background: var(--surface-2);
     font-size: var(--fs-875);
     color: var(--text-strong);
 }
 
+/* Square, hard-edged progress track — a flat ink-framed bar. */
 .contest-progress__track {
     flex: 0 0 180px;
-    height: 8px;
-    border-radius: var(--radius-pill);
-    background: rgba(116, 31, 34, 0.12);
+    height: 12px;
+    border: var(--border-thin) solid var(--structure);
+    border-radius: 0;
+    background: var(--surface);
     overflow: hidden;
 }
 
 .contest-progress__fill {
     display: block;
     height: 100%;
-    border-radius: var(--radius-pill);
+    border-radius: 0;
     background: var(--brand);
 }
 
@@ -524,14 +562,15 @@ a.contest-chip:focus-visible {
     color: var(--dark-text);
 }
 
-.dark .contest-progress__track { background: rgba(123, 215, 255, 0.15); }
+.dark .contest-progress { border-left-color: var(--brand); }
+.dark .contest-progress__track { background: var(--dark-surface); border-color: var(--structure); }
 .dark .contest-progress__fill { background: var(--dark-link); }
 
 .contest-table-wrap {
     overflow-x: auto;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
 }
 
 .dark .contest-table-wrap { border-color: var(--dark-border); }
@@ -605,8 +644,9 @@ a.contest-chip:focus-visible {
 
 .amc-problem-frame {
     padding: var(--sp-4) var(--sp-4) var(--sp-2);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md);
+    border: var(--border-thick) solid var(--structure);
+    border-left: var(--border-bold) solid var(--brand);
+    border-radius: 0;
     background-color: var(--rose-50);
     margin-bottom: var(--sp-4);
 }
@@ -636,7 +676,8 @@ a.contest-chip:focus-visible {
    Contest landing page (contestpage.html)
    --------------------------------------------------------------------- */
 .contestpage-title {
-    font-weight: 700;
+    font-weight: var(--fw-display);
+    letter-spacing: -0.01em;
     margin-bottom: var(--sp-4);
 }
 
@@ -648,9 +689,9 @@ a.contest-chip:focus-visible {
 .contestpage-actions .btn,
 .btn-group.contestpage-actions > .btn:not(:first-child),
 .btn-group.contestpage-actions > .btn:not(:last-child) {
-    border-radius: var(--radius-md);
+    border-radius: 0;
     min-height: 48px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .contestpage-meta {
@@ -666,7 +707,7 @@ a.contest-chip:focus-visible {
 .dark .contestpage-meta { color: var(--dark-muted); }
 
 .contestpage-card.post-card {
-    border-radius: var(--radius-lg);
+    border-radius: 0;
 }
 
 /* ---------------------------------------------------------------------
@@ -674,9 +715,9 @@ a.contest-chip:focus-visible {
    --------------------------------------------------------------------- */
 .lb-table-wrap {
     overflow-x: auto;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
 }
 
 .dark .lb-table-wrap { border-color: var(--dark-border); }
@@ -722,22 +763,33 @@ a.contest-chip:focus-visible {
     font-variant-numeric: tabular-nums;
 }
 
-/* top-3 medal markers: a quiet left bar, no fills */
+/* top-3: bold geometric treatment. A heavy maroon ink bar on the leading
+   edge and an oversized tabular rank number that reads as a display object.
+   Rank 1 gets the boldest bar; 2 and 3 step down through the medal hues. */
 .lb-table tbody tr.lb-rank-1 > td:first-child,
 .lb-table tbody tr.lb-rank-2 > td:first-child,
 .lb-table tbody tr.lb-rank-3 > td:first-child {
-    border-left: 4px solid transparent;
-    font-weight: 700;
+    border-left: var(--border-bold) solid transparent;
+    font-weight: var(--fw-display);
+    font-size: var(--fs-150);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
 
-.lb-table tbody tr.lb-rank-1 > td:first-child { border-left-color: var(--rank-gold); }
-.lb-table tbody tr.lb-rank-2 > td:first-child { border-left-color: #9aa3b2; }
+.lb-table tbody tr.lb-rank-1 > td:first-child { border-left-color: var(--brand); color: var(--brand); }
+.lb-table tbody tr.lb-rank-2 > td:first-child { border-left-color: #6f7682; }
 .lb-table tbody tr.lb-rank-3 > td:first-child { border-left-color: var(--rank-bronze); }
 
-/* my row: soft brand wash on top of .table-active */
+.dark .lb-table tbody tr.lb-rank-1 > td:first-child { color: #f0a8ad; }
+
+/* my row: soft brand wash on top of .table-active, plus a leading ink bar */
 .lb-table tbody tr#my-rank-row > td {
     background-color: rgba(116, 31, 34, 0.07);
     box-shadow: inset 0 0 0 9999px rgba(116, 31, 34, 0.04);
+}
+
+.lb-table tbody tr#my-rank-row > td:first-child {
+    box-shadow: inset 4px 0 0 var(--brand), inset 0 0 0 9999px rgba(116, 31, 34, 0.04);
 }
 
 .dark .lb-table tbody tr#my-rank-row > td {
@@ -751,7 +803,7 @@ a.contest-chip:focus-visible {
     height: 20px;
     padding: var(--sp-1);
     box-sizing: content-box;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
     transition: background-color 0.15s ease;
     cursor: pointer;
 }
@@ -811,15 +863,15 @@ a.contest-chip:focus-visible {
 }
 
 .cproblem-side-panel {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
     background: var(--surface);
     padding: var(--sp-4);
 }
 
 .cproblem-side-panel .form-control {
-    border-radius: var(--radius-sm);
+    border-radius: 0;
 }
 
 .cproblem-side-panel .problem-submit-button {
@@ -841,9 +893,9 @@ a.contest-chip:focus-visible {
 .cproblem-note {
     margin: var(--sp-3) 0;
     padding: var(--sp-2) var(--sp-3);
-    border-left: 3px solid var(--brand);
+    border-left: var(--border-bold) solid var(--brand);
     background: var(--surface-2);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-radius: 0;
     font-size: var(--fs-875);
     color: var(--text-strong);
 }
@@ -869,7 +921,7 @@ a.contest-chip:focus-visible {
 }
 
 #hint.card {
-    border-radius: var(--radius-md);
+    border-radius: 0;
     margin-top: var(--sp-2);
     padding: var(--sp-3) var(--sp-4);
 }
@@ -903,15 +955,22 @@ a.contest-chip:focus-visible {
 }
 
 .contest-section-title {
-    font-size: var(--fs-125);
-    font-weight: 700;
+    font-size: var(--fs-150);
+    font-weight: var(--fw-display);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    border-top: var(--border-bold) solid var(--structure);
+    padding-top: var(--sp-3);
     margin: var(--sp-5) 0 var(--sp-3);
 }
 
+.dark .contest-section-title { border-top-color: var(--structure); }
+
 .preview-problem {
     padding: var(--sp-4);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md);
+    border: var(--border-thick) solid var(--structure);
+    border-left: var(--border-bold) solid var(--brand);
+    border-radius: 0;
     background: var(--surface);
     margin-bottom: var(--sp-4);
 }
@@ -922,8 +981,9 @@ a.contest-chip:focus-visible {
 }
 
 .grading-panel {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md);
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
     background: var(--surface);
     padding: var(--sp-4);
 }
@@ -937,15 +997,16 @@ a.contest-chip:focus-visible {
    View submission (viewsub.html)
    --------------------------------------------------------------------- */
 .viewsub-head {
-    font-weight: 700;
+    font-weight: var(--fw-display);
     letter-spacing: -0.01em;
     margin-bottom: var(--sp-4);
 }
 
 .viewsub-card {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-left: var(--border-bold) solid var(--brand);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
     background: var(--surface);
     padding: var(--sp-5) var(--sp-6);
     margin-bottom: var(--sp-5);
@@ -958,9 +1019,10 @@ a.contest-chip:focus-visible {
 
 .viewsub-score {
     font-size: var(--fs-150);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     color: var(--brand);
     margin-bottom: var(--sp-2);
+    font-variant-numeric: tabular-nums;
 }
 
 .viewsub-pending {
@@ -969,15 +1031,18 @@ a.contest-chip:focus-visible {
     gap: var(--sp-2);
     color: #664d03;
     background: rgba(255, 193, 7, 0.18);
-    border: 1px solid rgba(255, 193, 7, 0.45);
-    border-radius: var(--radius-pill);
+    border: var(--border-thick) solid rgba(255, 193, 7, 0.55);
+    border-radius: 0;
     padding: var(--sp-2) var(--sp-4);
-    font-weight: 600;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: var(--fs-75);
 }
 
 .submission-preview {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
+    border: var(--border-thick) solid var(--structure);
+    border-radius: 0;
     overflow: hidden;
     background: var(--surface-2);
 }
@@ -1013,14 +1078,17 @@ a.contest-chip:focus-visible {
     margin: var(--sp-12) auto;
     padding: var(--sp-10) var(--sp-8);
     text-align: center;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-top: var(--border-bold) solid var(--brand);
+    border-radius: 0;
+    box-shadow: var(--shadow-hard);
 }
 
 .notfound-card h1 {
-    font-weight: 700;
-    font-size: var(--fs-150);
+    font-weight: var(--fw-display);
+    font-size: var(--fs-400);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
     margin-bottom: var(--sp-3);
 }
 
@@ -1033,7 +1101,7 @@ a.contest-chip:focus-visible {
     background: rgba(116, 31, 34, 0.08);
     color: var(--brand);
     padding: 2px 8px;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
 }
 
 .dark .notfound-card { border-color: var(--dark-border); }
@@ -1048,7 +1116,8 @@ a.contest-chip:focus-visible {
    Contest forms (create / edit / problem forms / notify / export)
    --------------------------------------------------------------------- */
 .contest-form-page h1 {
-    font-weight: 700;
+    font-weight: var(--fw-display);
+    letter-spacing: -0.01em;
     margin-bottom: var(--sp-5);
 }
 
@@ -1088,5 +1157,10 @@ a.contest-chip:focus-visible {
     .lb-table td a img.icon,
     .contest-detail-table tbody tr {
         transition: none !important;
+    }
+    /* Kill the hover lift; the hard shadow stays as the static frame. */
+    .contest-card.post-card:hover {
+        transform: none;
+        box-shadow: var(--shadow-hard);
     }
 }
