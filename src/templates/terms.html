@@ -19,7 +19,9 @@
     }
 
     .legal-page h1 {
-        font-weight: 800;
+        font-weight: var(--fw-display);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
         font-size: clamp(2rem, 5vw, 2.5rem);
         margin: 0 0 8px;
     }
@@ -33,8 +35,10 @@
 
     .legal-body {
         background: #fff9f7;
-        border: 1px solid rgba(116, 31, 34, .15);
-        border-radius: 16px;
+        border: var(--border-thick) solid var(--structure);
+        border-left: var(--border-bold) solid #741f22;
+        border-radius: 0;
+        box-shadow: var(--shadow-hard);
         padding: 32px;
     }
 
@@ -59,7 +63,8 @@
     .dark .legal-eyebrow { color: var(--dark-link); }
     .dark .legal-body {
         background: var(--dark-surface);
-        border-color: var(--dark-border);
+        border-color: var(--structure);
+        border-left-color: #741f22;
     }
     .dark .legal-body p { color: var(--dark-text); }
     .dark .legal-body a { color: var(--dark-link); }

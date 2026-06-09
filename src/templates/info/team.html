@@ -10,7 +10,6 @@
         --team-burgundy: #741f22;
         --team-burgundy-dark: #4d1012;
         --team-ivory: #fdf7ef;
-        --team-shadow: 0 8px 18px rgba(36, 18, 10, 0.08);
     }
 
     .team-page {
@@ -19,7 +18,9 @@
 
     .team-title {
         font-size: clamp(2.2rem, 2.4vw, 3rem);
-        font-weight: 700;
+        font-weight: var(--fw-display);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
         margin-bottom: 8px;
     }
 
@@ -31,25 +32,34 @@
     .team-tabs {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 0;
         margin-bottom: 20px;
+        border: var(--border-thick) solid var(--structure);
+        box-shadow: var(--shadow-hard);
+        width: fit-content;
     }
 
     .team-tabs .btn {
-        border-radius: 999px;
-        border: 1px solid rgba(116, 31, 34, 0.25);
+        border-radius: 0;
+        border: 0;
+        border-right: var(--border-thick) solid var(--structure);
         background: #fff;
         color: var(--team-burgundy);
-        padding: 8px 18px;
-        font-weight: 600;
-        transition: all 0.2s ease;
+        padding: 8px 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .team-tabs .btn:last-child {
+        border-right: 0;
     }
 
     .team-tabs .btn.active,
     .team-tabs .btn:hover {
         background: var(--team-burgundy);
         color: #fff;
-        box-shadow: 0 10px 22px rgba(116, 31, 34, 0.25);
     }
 
     .team-member {
@@ -59,26 +69,30 @@
     }
 
     .team-card {
-        border: 1px solid rgba(116, 31, 34, 0.2);
-        border-radius: 16px;
+        border: var(--border-thick) solid var(--structure);
         overflow: hidden;
         background: #fff;
-        box-shadow: var(--team-shadow);
+        box-shadow: var(--shadow-hard);
         display: grid;
         grid-template-columns: minmax(240px, 1fr) minmax(220px, 1fr);
         gap: 16px;
         padding: 18px 20px;
-        transition: box-shadow 0.2s ease;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .team-card:hover {
-        box-shadow: 0 12px 28px rgba(36, 18, 10, 0.14);
+        transform: translate(-3px, -3px);
+        box-shadow: 7px 7px 0 var(--structure);
     }
 
     @media (prefers-reduced-motion: reduce) {
         .team-card,
         .team-tabs .btn {
             transition: none;
+        }
+
+        .team-card:hover {
+            transform: none;
         }
     }
 
@@ -89,13 +103,15 @@
         justify-content: space-between;
         gap: 12px;
         padding: 12px 16px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, var(--team-burgundy), var(--team-burgundy-dark));
+        background: var(--team-burgundy);
         color: #fff;
     }
 
     .member-header h4 {
         margin: 0;
+        font-weight: var(--fw-display);
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
     }
 
     .member-meta {
@@ -110,7 +126,7 @@
         border: 1px solid rgba(255, 255, 255, 0.4);
         color: #fff;
         padding: 4px 10px;
-        border-radius: 999px;
+        border-radius: 0;
         font-size: 0.85rem;
         font-weight: 600;
     }
@@ -122,9 +138,10 @@
 
     .info-block {
         padding: 12px 14px;
-        border-radius: 12px;
+        border-radius: 0;
         background: var(--team-ivory);
-        border: 1px solid rgba(116, 31, 34, 0.12);
+        border: var(--border-thin) solid var(--structure);
+        border-left: var(--border-heavy) solid var(--team-burgundy);
     }
 
     .info-block p {
@@ -146,9 +163,9 @@
 
     .flex-zone {
         background: #fff9f7;
-        border: 1px solid rgba(116, 31, 34, 0.18);
-        border-left: 3px solid var(--team-burgundy);
-        border-radius: 12px;
+        border: var(--border-thin) solid var(--structure);
+        border-left: var(--border-bold) solid var(--team-burgundy);
+        border-radius: 0;
         color: #2c2024;
         padding: 14px 16px;
         display: grid;
@@ -185,7 +202,7 @@
 
     .flex-zone-badge {
         padding: 4px 10px;
-        border-radius: 999px;
+        border-radius: 0;
         background: var(--team-burgundy);
         color: #fff;
         font-weight: 700;
@@ -262,9 +279,13 @@
         color: var(--dark-muted);
     }
 
+    .dark .team-tabs {
+        border-color: var(--structure);
+    }
+
     .dark .team-tabs .btn {
         background: var(--dark-surface-2);
-        border-color: var(--dark-border);
+        border-right-color: var(--structure);
         color: var(--dark-text);
     }
 
@@ -276,12 +297,17 @@
 
     .dark .team-card {
         background: var(--dark-surface);
-        border-color: var(--dark-border);
+        border-color: var(--structure);
+    }
+
+    .dark .team-card:hover {
+        box-shadow: 7px 7px 0 var(--structure);
     }
 
     .dark .info-block {
         background: var(--dark-surface-2);
-        border-color: var(--dark-border);
+        border-color: var(--structure);
+        border-left-color: var(--team-burgundy);
     }
 
     .dark .member-bio {
@@ -294,8 +320,8 @@
 
     .dark .flex-zone {
         background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-        border-left-color: var(--dark-link);
+        border-color: var(--structure);
+        border-left-color: var(--team-burgundy);
         color: var(--dark-text);
     }
 
@@ -314,6 +340,7 @@
 </style>
 
 <div class="team-page">
+    <span class="con-eyebrow">Who We Are</span>
     <h1 class="team-title">Our Team</h1>
     <p class="team-subtitle">Meet the people building and supporting TopsOJ.</p>
 

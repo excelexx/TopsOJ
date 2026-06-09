@@ -21,7 +21,9 @@
     }
 
     .changelog-page > h1 {
-      font-weight: 800;
+      font-weight: var(--fw-display);
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
       font-size: clamp(2rem, 5vw, 2.5rem);
       margin: 0 0 8px;
     }
@@ -35,26 +37,29 @@
 
     .changelog-card {
       background-color: #fff;
-      border: 1px solid rgba(116, 31, 34, 0.15);
+      border: var(--border-thick) solid var(--structure);
       margin-bottom: 24px;
-      border-radius: 16px;
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, .04);
+      box-shadow: var(--shadow-hard);
       transition: box-shadow .2s ease, transform .2s ease;
     }
 
     .changelog-card:hover {
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-      transform: translateY(-2px);
+      box-shadow: 7px 7px 0 var(--structure);
+      transform: translate(-3px, -3px);
     }
 
     .card-header {
       background-color: #741f22!important;
       color: #ffffff;
       padding: 14px 24px;
-      font-weight: 700;
+      font-weight: var(--fw-display);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
       font-size: 1.125rem;
-      border-radius: 16px 16px 0px 0px!important;
+      border-radius: 0!important;
+      border-bottom: var(--border-thick) solid var(--structure);
     }
 
     .card-body {
@@ -79,9 +84,10 @@
 
     .mini-release {
       background-color: #fff9f7;
-      border: 1px solid rgba(116, 31, 34, 0.1);
+      border: var(--border-thin) solid var(--structure);
+      border-left: var(--border-bold) solid #741f22;
       padding: 16px 18px;
-      border-radius: 12px;
+      border-radius: 0;
       line-height: 1.7;
     }
 
@@ -91,8 +97,7 @@
 
     .mini-release:hover {
       transition: 0.3s ease-in-out;
-      transform: scale(1.01);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      box-shadow: var(--shadow-hard);
     }
 
     /* Dark Mode */
@@ -107,7 +112,15 @@
 
     .dark .changelog-card {
       background-color: var(--dark-surface);
-      border-color: var(--dark-border);
+      border-color: var(--structure);
+    }
+
+    .dark .changelog-card:hover {
+      box-shadow: 7px 7px 0 var(--structure);
+    }
+
+    .dark .card-header {
+      border-bottom-color: var(--structure);
     }
 
     .dark .card-header {
@@ -130,11 +143,12 @@
 
     .dark .mini-release {
       background-color: var(--dark-surface-2);
-      border-color: var(--dark-border);
+      border-color: var(--structure);
+      border-left-color: #741f22;
     }
 
     .dark .mini-release:hover {
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--shadow-hard);
     }
 
     h4 {

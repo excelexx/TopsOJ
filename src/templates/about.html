@@ -23,17 +23,19 @@
     .section-heading {
         margin-top: 32px;
         margin-bottom: 16px;
-        font-weight: bold;
-        padding-left: 12px;
-        border-left: 4px solid #741f22;
+        font-weight: var(--fw-display);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        padding-left: 14px;
+        border-left: var(--border-bold) solid #741f22;
     }
 
     .dark .section-heading {
-        border-left-color: #5795ff;
+        border-left-color: #741f22;
     }
 
     .about-wrap .list-group-item {
-        border-radius: 8px;
+        border-radius: 0;
         margin-bottom: 8px;
     }
 
@@ -54,13 +56,13 @@
 </style>
 
 <div class="mt-3 about-wrap">
-    <h1 class="text-center">About <b><b>TopsOJ</b></b></h1>
+    <h1 class="text-center display-heading">About TopsOJ</h1>
 
     <p class="text-center">
         Welcome to <span class="highlight">TopsOJ</span> &mdash; where competitive math meets innovation!
     </p>
 
-    <hr>
+    <hr class="con-rule con-rule--thin">
 
     <p class="text-justify">
         At TopsOJ, we believe that math is not just a subject, but a powerful tool that sharpens the mind, builds problem-solving skills, and fuels creativity. TopsOJ is a not-for-profit organization with a mission to make competitive math practice more accessible, engaging, and fun for everyone.

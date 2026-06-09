@@ -9,8 +9,10 @@
 
 {% block main %}
 <div class="ao-head">
+    <span class="con-eyebrow">Control</span>
     <h1>Admin Console</h1>
     <p class="ao-sub">Site management tools. What you see here depends on your permissions.</p>
+    <hr class="con-rule con-rule--thin">
 </div>
 <div class="ao-grid">
     {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
@@ -96,7 +98,7 @@
 </div>
 {% if check_perm(["ADMIN", "SUPERADMIN"]) %}
 <div class="ao-danger-zone ao-form">
-    <h3 class="ao-tile-title mb-2">Maintenance Mode</h3>
+    <h3 class="ao-danger-title">Maintenance Mode</h3>
     <p class="ao-form-note">
         The only thing maintenance mode should be used for is to make significant changes to the
         database that requires nobody writes to it during that time, as well as 5 minutes before a

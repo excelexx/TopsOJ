@@ -9,7 +9,10 @@
 
 {% block main %}
 <div class="ao-head-row">
-    <h1>Organizations</h1>
+    <div>
+        <span class="con-eyebrow">Directory</span>
+        <h1>Organizations</h1>
+    </div>
     <ul class="nav org-tabs">
         <li class="nav-item"><a class="tab nav-link {% if not private %}active-tab{% endif %}" aria-current="page" href="/organizations/public">Public</a></li>
         <li class="nav-item"><a class="tab nav-link {% if private %}active-tab{% endif %}" aria-current="page" href="/organizations/private">Private</a></li>
