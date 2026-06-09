@@ -240,7 +240,8 @@ def database():
     db.execute(
         ("CREATE TABLE 'tournament_contests' ('id' integer PRIMARY KEY, "
          "'contest_id' varchar(32), 'tournament_id' integer, "
-         "'score_multiplier' real NOT NULL DEFAULT(1.0))"))
+         "'score_multiplier' real NOT NULL DEFAULT(1.0), "
+         "'category' varchar(16), 'is_bonus' integer)"))
     db.execute(
         ("CREATE TABLE 'tournament_teams' ('id' integer PRIMARY KEY, "
          "'team_user_id' integer, 'tournament_id' integer)"))

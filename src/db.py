@@ -101,6 +101,19 @@ def ensure_performance_indexes(sql):
         # existing index leads with contest_id.
         "CREATE INDEX IF NOT EXISTS idx_submissions_contest "
         "ON submissions(contest_id, correct, date)",
+        # Contest problem pages count a user's submissions to one problem to
+        # enforce per-problem submission limits and show the remaining counter:
+        # WHERE user_id=? AND contest_id=? AND problem_id=? AND date > ?. The
+        # contest-led index above can't satisfy this user-led lookup.
+        "CREATE INDEX IF NOT EXISTS idx_submissions_user_contest_problem "
+        "ON submissions(user_id, contest_id, problem_id, date)",
+        # Contest pages compute per-problem solve counts (GROUP BY problem_id)
+        # and a user's solved set; contest_solved only has a composite UNIQUE
+        # constraint that doesn't lead with contest_id alone.
+        "CREATE INDEX IF NOT EXISTS idx_contest_solved_contest "
+        "ON contest_solved(contest_id, problem_id)",
+        "CREATE INDEX IF NOT EXISTS idx_contest_solved_user "
+        "ON contest_solved(contest_id, user_id, problem_id)",
     )
     for statement in statements:
         try:

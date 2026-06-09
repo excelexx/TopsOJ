@@ -14,6 +14,8 @@ from helpers import *  # noqa
 from db import db
 from services.answers import answers_match
 from services.guts import get_guts_rules
+from services.scoring import amc_score
+from services.styles import normalize_style
 from services.timeutils import format_hms
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -134,13 +136,9 @@ def contest(contest_id):
 
     title = contest_info[0]["name"]
     scoreboard_key = contest_info[0]["scoreboard_key"]
-    style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
-    if style == 'euclid':
-        style = 'full_solution'
-    if style == 'euclid':
-        style = 'full_solution'
-        contest_info[0]['style'] = 'full_solution'
-    
+    style = normalize_style(contest_info[0]['style'])
+    contest_info[0]['style'] = style
+
     solved_info = db.execute(
         "SELECT problem_id FROM contest_solved WHERE contest_id=:cid AND user_id=:uid",
         cid=contest_id, uid=session["user_id"])
@@ -439,16 +437,8 @@ def gradepage(contest_id, problem_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
-    style = contest_info[0]['style']
-    if style == 'euclid':
-        style = 'full_solution'
-        contest_info[0]['style'] = 'full_solution'
-    if style == 'euclid':
-        style = 'full_solution'
-        contest_info[0]['style'] = 'full_solution'
-    if style == 'euclid':
-        style = 'full_solution'
-        contest_info[0]['style'] = 'full_solution'
+    style = normalize_style(contest_info[0]['style'])
+    contest_info[0]['style'] = style
     if style != 'full_solution':
         flash("You can only grade a Full Solution style contest","danger")
         return redirect("/contests")
@@ -493,10 +483,8 @@ def grading(contest_id, problem_id, user_id):
     if not window_ended:
         flash("You can only grade this user if their window has ended.","danger")
         return redirect(f'/contest/{contest_id}/gradepage/{problem_id}')
-    style = contest_info[0]['style']
-    if style == 'euclid':
-        style = 'full_solution'
-        contest_info[0]['style'] = 'full_solution'
+    style = normalize_style(contest_info[0]['style'])
+    contest_info[0]['style'] = style
     if style != 'full_solution':
         flash("You can only grade a Full Solution style contest","danger")
         return redirect("/contests")
@@ -615,8 +603,7 @@ def contest_problem(contest_id, problem_id):
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
     organizations = set([row["org_id"] for row in org_data])
-    if contest_info[0]["style"] == 'euclid':
-        contest_info[0]["style"] = 'full_solution'
+    contest_info[0]["style"] = normalize_style(contest_info[0]["style"])
     if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect("/contests")
     
@@ -1156,31 +1143,25 @@ def contest_submit(contest_id):
         return redirect("/contest/" + contest_id)
     
     problem_count = db.execute("SELECT COUNT(*) as cnt FROM contest_problems WHERE contest_id=:cid", cid=contest_id)[0]['cnt']
-    user_answers, answer_key = [], []
-    score = 0.0
 
     # Pull every problem's flag in one query instead of one per problem (N+1).
     flags = {row["problem_id"]: row["flag"] for row in db.execute(
         "SELECT problem_id, flag FROM contest_problems WHERE contest_id=:cid", cid=contest_id)}
 
-    for i in range(1, problem_count+1):
-        choice = request.form.get(f"p{i}")
-        if not choice:
-            choice = "blank"
-        pid = f"p{str(i).zfill(2)}"
-        user_answers.append({"problem_id": pid, "choice": choice})
-        answer_key.append({"problem_id": pid, "choice": flags.get(pid)})
-        
-    for i in range(1, problem_count+1):
-        problem_id = f"p{str(i).zfill(2)}"
+    problem_ids = [f"p{str(i).zfill(2)}" for i in range(1, problem_count + 1)]
+    choices = [request.form.get(f"p{i}") or "blank" for i in range(1, problem_count + 1)]
+    answer_key = [flags.get(pid) for pid in problem_ids]
+
+    # Scoring (6 correct / 1.5 blank / 0 wrong) lives in the scoring service so
+    # the formula is unit-tested and shared rather than inlined here.
+    score, results = amc_score(choices, answer_key)
+
+    for problem_id, choice, result in zip(problem_ids, choices, results):
         db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
             "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
             uid=session["user_id"], pid=problem_id, cid=contest_id,
-            correct=(user_answers[i-1]["choice"] == answer_key[i-1]["choice"]), flag=user_answers[i-1]["choice"])
-        if user_answers[i-1]["choice"] == "blank":
-            score += 1.5
-        elif user_answers[i-1]["choice"] == answer_key[i-1]["choice"]:
-            score += 6.0
+            correct=(result == "correct"), flag=choice)
+        if result == "correct":
             db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
                         "VALUES(:cid, :uid, :pid)"),
                        cid=contest_id, pid=problem_id, uid=session["user_id"])
@@ -1262,9 +1243,7 @@ def edit_contest_problem(contest_id, problem_id):
     if len(data) != 1:
         return render_template("contest/contest_problem_noexist.html"), 404
 
-    style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
-    if style == 'euclid':
-        style = 'full_solution'
+    style = normalize_style(db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style'])
     names = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
     ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
@@ -1613,10 +1592,8 @@ def contest_problem_defaults(contest_id):
         flash('This contest has already ended', 'danger')
         return redirect('/contest/' + contest_id)
 
-    style = contest_info[0]['style']
-    if style == 'euclid':
-        style = 'full_solution'
-        contest_info[0]['style'] = 'full_solution'
+    style = normalize_style(contest_info[0]['style'])
+    contest_info[0]['style'] = style
 
     defaults = get_contest_problem_defaults(contest_id)
 
@@ -1856,10 +1833,8 @@ def contest_add_problem(contest_id):
         flash('This contest has already ended', 'danger')
         return redirect('/contest/' + contest_id)
     
-    style = contest_info[0]['style']
-    if style == 'euclid':
-        style = 'full_solution'
-        contest_info[0]['style'] = 'full_solution'
+    style = normalize_style(contest_info[0]['style'])
+    contest_info[0]['style'] = style
     names = db.execute("SELECT name FROM contest_problems where contest_id=:cid", cid=contest_id)
     ids = db.execute("SELECT problem_id FROM contest_problems where contest_id=:cid", cid=contest_id)
     prob_list = [f"{name['name']} ({problem['problem_id']})" for name, problem in zip(names, ids)]
