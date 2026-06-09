@@ -10,26 +10,23 @@
         --brand-dark: #5b1b21;
         --rose: #F2CFD0;
         --taupe: #DACFBE;
-        --radius-md: 12px;
-        --radius-lg: 16px;
-        --radius-pill: 999px;
-        --e1: 0 1px 2px rgba(0, 0, 0, .06);
-        --e2: 0 8px 18px rgba(0, 0, 0, .08);
     }
 
     .my-courses-header {
         margin-bottom: 28px;
         padding-bottom: 18px;
-        border-bottom: 1px solid rgba(116, 31, 34, .14);
+        border-bottom: var(--border-bold) solid var(--structure);
     }
     .my-courses-header h1 {
-        font-size: 2rem;
-        font-weight: 700;
-        letter-spacing: -.02em;
+        font-size: var(--fs-400);
+        font-weight: var(--fw-display);
+        line-height: 0.95;
+        letter-spacing: -.01em;
+        text-transform: uppercase;
         margin: 0 0 4px;
-        color: #1c2230;
+        color: var(--text-strong);
     }
-    .my-courses-header p { color: #6b7280; margin: 0; }
+    .my-courses-header p { color: var(--text-muted); margin: 0; }
 
     .enroll-grid {
         display: grid;
@@ -40,17 +37,16 @@
     .enroll-card {
         display: flex;
         flex-direction: column;
-        background: #fff;
-        border: 1px solid #ececf1;
-        border-radius: var(--radius-lg);
-        box-shadow: var(--e1);
+        background: var(--surface);
+        border: var(--border-thick) solid var(--structure);
+        border-top: var(--border-bold) solid var(--brand);
+        box-shadow: var(--shadow-hard);
         padding: 22px 24px;
-        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        transition: transform .16s ease, box-shadow .16s ease;
     }
     .enroll-card:hover, .enroll-card:focus-within {
-        transform: translateY(-3px);
-        box-shadow: var(--e2);
-        border-color: rgba(116, 31, 34, .35);
+        transform: translate(-3px, -3px);
+        box-shadow: 7px 7px 0 var(--structure);
     }
     .enroll-card__top {
         display: flex;
@@ -61,13 +57,13 @@
     }
     .enroll-card__title {
         font-size: 1.125rem;
-        font-weight: 700;
+        font-weight: 800;
         margin: 0 0 4px;
         line-height: 1.3;
     }
-    .enroll-card__title a { color: #1c2230; text-decoration: none; }
+    .enroll-card__title a { color: var(--text-strong); text-decoration: none; }
     .enroll-card__title a:hover { color: var(--brand); }
-    .enroll-card__meta { color: #6b7280; font-size: .8125rem; }
+    .enroll-card__meta { color: var(--text-muted); font-size: .8125rem; }
 
     .status-chip {
         display: inline-flex;
@@ -75,11 +71,11 @@
         gap: 5px;
         flex: 0 0 auto;
         font-size: .7rem;
-        font-weight: 600;
-        letter-spacing: .02em;
+        font-weight: 700;
+        letter-spacing: .04em;
         text-transform: uppercase;
         padding: 4px 10px;
-        border-radius: var(--radius-pill);
+        border: var(--border-thin) solid var(--structure);
         white-space: nowrap;
     }
     .status-chip--done { background: rgba(25, 135, 84, .14); color: #146c43; }
@@ -93,23 +89,21 @@
         align-items: baseline;
         margin-bottom: 6px;
         font-size: .8125rem;
-        color: #6b7280;
+        color: var(--text-muted);
     }
-    .enroll-progress__pct { font-weight: 700; color: var(--brand); }
+    .enroll-progress__pct { font-weight: 800; color: var(--brand); }
     .my-courses .progress {
         height: 10px;
-        border-radius: var(--radius-pill);
-        background: #ededf2;
+        border: var(--border-thin) solid var(--structure);
+        background: var(--surface-2);
         overflow: hidden;
     }
     .my-courses .progress-bar {
-        background: linear-gradient(90deg, var(--brand), var(--brand-dark));
-        border-radius: var(--radius-pill);
+        background: var(--brand);
         font-size: 0;
         transition: width .4s ease;
     }
     .my-courses .progress-bar.bg-success {
-        background: linear-gradient(90deg, #19875432, #198754) !important;
         background-color: #198754 !important;
     }
 
@@ -122,50 +116,53 @@
         width: 100%;
         min-height: 44px;
         padding: 10px 18px;
-        font-weight: 600;
-        border-radius: var(--radius-pill);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
         background: var(--brand);
-        border: 1px solid var(--brand);
-        color: #fff;
+        border: var(--border-thick) solid var(--structure);
+        box-shadow: var(--shadow-hard);
+        color: #f4f1ea;
         cursor: pointer;
-        transition: background .15s ease, transform .12s ease, box-shadow .15s ease;
+        transition: background .15s ease, transform .14s ease, box-shadow .14s ease;
     }
     .btn-continue:hover, .btn-continue:focus {
         background: var(--brand-dark);
-        border-color: var(--brand-dark);
-        color: #fff;
-        box-shadow: 0 4px 12px rgba(116, 31, 34, .28);
+        color: #f4f1ea;
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--structure);
     }
-    .btn-continue:active { transform: translateY(1px); }
+    .btn-continue:active { transform: translate(0, 0); box-shadow: 2px 2px 0 var(--structure); }
 
     .empty-state {
         text-align: center;
         padding: 56px 24px;
-        border: 1px dashed #d7d7df;
-        border-radius: var(--radius-lg);
-        background: #fafafb;
+        border: var(--border-heavy) solid var(--structure);
+        background: var(--surface-2);
     }
-    .empty-state__icon { font-size: 2.5rem; color: var(--brand); opacity: .65; margin-bottom: 12px; }
-    .empty-state__title { font-size: 1.125rem; font-weight: 700; color: #1c2230; margin: 0 0 6px; }
-    .empty-state__text { color: #6b7280; margin: 0 auto 20px; max-width: 420px; }
+    .empty-state__icon { font-size: 2.5rem; color: var(--brand); opacity: .8; margin-bottom: 12px; }
+    .empty-state__title { font-size: 1.125rem; font-weight: 800; text-transform: uppercase; color: var(--text-strong); margin: 0 0 6px; }
+    .empty-state__text { color: var(--text-muted); margin: 0 auto 20px; max-width: 420px; }
     .btn-browse {
         display: inline-flex;
         align-items: center;
         gap: 8px;
         min-height: 44px;
         padding: 10px 22px;
-        font-weight: 600;
-        border-radius: var(--radius-pill);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
         background: var(--brand);
-        border: 1px solid var(--brand);
-        color: #fff;
+        border: var(--border-thick) solid var(--structure);
+        box-shadow: var(--shadow-hard);
+        color: #f4f1ea;
         text-decoration: none;
-        transition: background .15s ease;
+        transition: background .15s ease, transform .14s ease, box-shadow .14s ease;
     }
-    .btn-browse:hover, .btn-browse:focus { background: var(--brand-dark); color: #fff; }
+    .btn-browse:hover, .btn-browse:focus { background: var(--brand-dark); color: #f4f1ea; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--structure); }
 
     /* Dark mode */
-    .dark .my-courses-header { border-bottom-color: var(--dark-border); }
+    .dark .my-courses-header { border-bottom-color: var(--structure); }
     .dark .my-courses-header h1,
     .dark .enroll-card__title a,
     .dark .empty-state__title { color: var(--dark-text); }
@@ -173,19 +170,25 @@
     .dark .enroll-card__meta,
     .dark .enroll-progress__label,
     .dark .empty-state__text { color: var(--dark-muted); }
-    .dark .enroll-card { background: var(--dark-surface); border-color: var(--dark-border); }
-    .dark .enroll-card:hover, .dark .enroll-card:focus-within { border-color: rgba(242, 207, 208, .35); }
+    .dark .enroll-card { background: var(--dark-surface); border-color: var(--structure); border-top-color: var(--brand); }
     .dark .enroll-card__title a:hover { color: var(--rose); }
     .dark .enroll-progress__pct { color: var(--rose); }
-    .dark .my-courses .progress { background: var(--dark-surface-2); }
+    .dark .my-courses .progress { background: var(--dark-surface-2); border-color: var(--structure); }
+    .dark .my-courses .progress-bar { background: var(--brand); }
+    .dark .status-chip { border-color: var(--structure); }
     .dark .status-chip--done { background: rgba(43, 184, 162, .18); color: #5fe0cc; }
     .dark .status-chip--progress { background: rgba(242, 207, 208, .14); color: var(--rose); }
-    .dark .empty-state { background: var(--dark-surface); border-color: var(--dark-border); }
+    .dark .empty-state { background: var(--dark-surface); border-color: var(--structure); }
     .dark .empty-state__icon { color: var(--rose); }
 
     @media (max-width: 575.98px) {
-        .my-courses-header h1 { font-size: 1.5rem; }
         .enroll-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .enroll-card, .btn-continue, .btn-browse { transition: none; }
+        .enroll-card:hover, .enroll-card:focus-within,
+        .btn-continue:hover, .btn-browse:hover { transform: none; }
     }
 </style>
 {% endblock %}
@@ -193,6 +196,7 @@
 {% block main %}
 <div class="my-courses">
     <div class="my-courses-header">
+        <span class="con-eyebrow">Learn</span>
         <h1>My Courses</h1>
         <p>Track your progress and pick up where you left off.</p>
     </div>

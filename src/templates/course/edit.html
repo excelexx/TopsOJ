@@ -4,7 +4,8 @@
 {% block active %}Courses{% endblock %}
 
 {% block main %}
-<h1>Edit Course: {{ course['name'] }}</h1>
+<span class="con-eyebrow">Learn &middot; Manage</span>
+<h1 class="display-heading">Edit Course: {{ course['name'] }}</h1>
 <p class="text-muted">Course ID: {{ course['id'] }}</p>
 
 <div class="card mb-4">
@@ -15,7 +16,7 @@
                 <input class="form-check-input" type="checkbox" id="course_public" name="public" {% if course['public'] %}checked{% endif %}>
                 <label class="form-check-label" for="course_public">Published</label>
             </div>
-            <button class="btn btn-primary" type="submit">Save Status</button>
+            <button class="btn btn-brand" type="submit">Save Status</button>
         </form>
     </div>
 </div>

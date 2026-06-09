@@ -27,35 +27,50 @@
 
 /* =====================================================================
    HUB — /mathgym
+   Maroon Constructivist hero band: solid brand field, ink edges, hard
+   shadow, oversized display heading + numeric stat slabs.
    ===================================================================== */
 .gym-hero {
-    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e2);
-    color: #fff;
+    background: var(--brand);
+    border: var(--border-bold) solid var(--structure);
+    box-shadow: var(--shadow-e3);
+    color: #f4f1ea;
     padding: var(--sp-8);
     margin-bottom: var(--sp-8);
 }
 
 .gym-hero__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
     font-size: var(--fs-75);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: var(--sp-2);
-}
-
-.gym-hero h1 {
-    color: #fff;
-    font-size: var(--fs-250);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.82);
     margin-bottom: var(--sp-3);
 }
 
+.gym-hero__kicker::before {
+    content: "";
+    width: 0.7em;
+    height: 0.7em;
+    background: #f4f1ea;
+    flex: 0 0 auto;
+}
+
+.gym-hero h1 {
+    color: #f4f1ea;
+    font-size: var(--fs-400);
+    font-weight: var(--fw-display);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: var(--sp-4);
+}
+
 .gym-hero__lead {
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(244, 241, 234, 0.9);
     font-size: var(--fs-1125);
     line-height: var(--line-base);
     max-width: 56ch;
@@ -70,8 +85,7 @@
 
 .gym-hero__cta .btn {
     min-height: 44px;
-    border-radius: var(--radius-pill);
-    font-weight: 600;
+    font-weight: 700;
     padding: var(--sp-2) var(--sp-6);
     display: inline-flex;
     align-items: center;
@@ -80,6 +94,7 @@
 
 .gym-hero__cta .btn-light {
     color: var(--brand);
+    border: var(--border-thick) solid var(--structure);
 }
 
 .gym-hero__stats {
@@ -88,28 +103,46 @@
 }
 
 .gym-stat {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: var(--radius-md);
+    background: #f4f1ea;
+    border: var(--border-thick) solid var(--structure);
+    box-shadow: var(--shadow-hard);
     padding: var(--sp-4) var(--sp-5);
 }
 
 .gym-stat__value {
     display: block;
-    font-size: var(--fs-200);
-    font-weight: 700;
-    line-height: 1.15;
+    font-size: var(--fs-400);
+    font-weight: var(--fw-display);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
+    color: var(--brand);
 }
 
 .gym-stat__label {
-    color: rgba(255, 255, 255, 0.78);
+    display: block;
+    color: var(--structure);
     font-size: var(--fs-875);
+    font-weight: 600;
+    margin-top: var(--sp-1);
 }
 
 .dark .gym-hero {
-    background: linear-gradient(135deg, #4a1a1e, #2a1316);
-    border: 1px solid var(--dark-border);
+    background: var(--brand);
+    border-color: var(--structure);
+}
+
+.dark .gym-stat {
+    background: var(--dark-surface);
+    border-color: var(--structure);
+}
+
+.dark .gym-stat__value {
+    color: var(--dark-link) !important;
+}
+
+.dark .gym-stat__label {
+    color: var(--dark-text) !important;
 }
 
 /* ---- Activity tiles -------------------------------------------------- */
@@ -124,18 +157,17 @@
     display: flex;
     flex-direction: column;
     background: var(--surface);
-    border: 1px solid var(--surface-border);
-    border-left: 3px solid var(--tile-accent);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-top: var(--border-bold) solid var(--tile-accent);
+    box-shadow: var(--shadow-hard);
     padding: var(--sp-6);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    transition: box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .gym-tile:hover,
 .gym-tile:focus-within {
-    box-shadow: var(--shadow-e2);
-    transform: translateY(-2px);
+    box-shadow: 7px 7px 0 var(--structure);
+    transform: translate(-3px, -3px);
 }
 
 .gym-tile--practice  { --tile-accent: var(--accent-practice); }
@@ -157,12 +189,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
-    background: color-mix(in srgb, var(--tile-accent) 12%, transparent);
+    width: 44px;
+    height: 44px;
+    border: var(--border-thick) solid var(--structure);
+    background: color-mix(in srgb, var(--tile-accent) 14%, var(--surface));
     color: var(--tile-accent);
-    font-size: var(--fs-1125);
+    font-size: var(--fs-150);
 }
 
 /* Fallback where color-mix is unavailable */
@@ -174,7 +206,9 @@
 
 .gym-tile__title {
     font-size: var(--fs-125);
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     margin: 0;
     color: var(--text-strong);
 }
@@ -205,12 +239,11 @@
     align-items: center;
     min-height: 36px;
     padding: var(--sp-1) var(--sp-4);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-pill);
+    border: var(--border-thick) solid var(--structure);
     background: var(--surface);
     color: var(--text-strong);
     font-size: var(--fs-875);
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
     transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
@@ -229,8 +262,8 @@
 
 .dark .gym-chip:hover,
 .dark .gym-chip:focus-visible {
-    border-color: rgba(123, 215, 255, 0.5);
-    background: rgba(123, 215, 255, 0.08);
+    border-color: var(--structure);
+    background: var(--dark-surface);
     color: var(--dark-link) !important;
 }
 
@@ -245,13 +278,13 @@
     display: inline-flex;
     align-items: center;
     padding: 2px var(--sp-3);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-pill);
+    border: var(--border-thin) solid var(--structure);
     background: var(--surface-2);
     color: var(--text-muted);
     font-size: var(--fs-75);
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 .dark .gym-tag {
@@ -286,8 +319,7 @@
 
 /* Category accordion inside the practice tile */
 .gym-accordion .accordion-item {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md) !important;
+    border: var(--border-thick) solid var(--structure);
     overflow: hidden;
     background: var(--surface);
 }
@@ -340,10 +372,15 @@
     margin-bottom: var(--sp-6);
 }
 
+.gym-head .con-eyebrow {
+    margin-bottom: var(--sp-2);
+}
+
 .gym-head h1 {
-    font-size: var(--fs-200);
-    font-weight: 700;
+    font-size: var(--fs-300);
+    font-weight: var(--fw-display);
     letter-spacing: -0.01em;
+    text-transform: uppercase;
     margin-bottom: var(--sp-1);
 }
 
@@ -357,37 +394,38 @@
 .gym-timer {
     align-items: center;
     width: fit-content;
-    font-size: var(--fs-150) !important;
-    font-weight: 700;
+    font-size: var(--fs-200) !important;
+    font-weight: var(--fw-display);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.02em;
     padding: var(--sp-2) var(--sp-5);
-    border-radius: var(--radius-pill);
+    border: var(--border-thick) solid var(--structure);
     background: var(--brand);
-    color: #fff;
-    box-shadow: var(--shadow-e1);
+    color: #f4f1ea;
+    box-shadow: var(--shadow-hard);
     margin-bottom: var(--sp-4);
 }
 
 .dark .gym-timer {
-    background: var(--dark-surface-2);
-    border: 1px solid var(--dark-border);
-    color: var(--dark-text);
+    background: var(--brand);
+    border-color: var(--structure);
+    color: #f4f1ea;
 }
 
 /* Generic surface panel (config forms, explanations) */
 .gym-panel {
     background: var(--surface);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    box-shadow: var(--shadow-hard);
     padding: var(--sp-6);
     margin-bottom: var(--sp-5);
 }
 
 .gym-panel__title {
     font-size: var(--fs-125);
-    font-weight: 700;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--brand);
     margin-bottom: var(--sp-3);
 }
@@ -427,8 +465,7 @@
 
 .gym-actions .btn {
     min-height: 44px;
-    font-weight: 600;
-    border-radius: var(--radius-pill);
+    font-weight: 700;
     padding-left: var(--sp-6);
     padding-right: var(--sp-6);
 }
@@ -441,9 +478,8 @@
 /* Quiet informational note (replaces gradient boxes) */
 .gym-note {
     background: var(--surface-2);
-    border: 1px solid var(--surface-border);
-    border-left: 3px solid var(--brand);
-    border-radius: var(--radius-md);
+    border: var(--border-thin) solid var(--structure);
+    border-left: var(--border-bold) solid var(--brand);
     padding: var(--sp-4) var(--sp-5);
     margin-bottom: var(--sp-5);
     max-width: 70ch;
@@ -452,24 +488,27 @@
 
 .dark .gym-note {
     background: var(--dark-surface-2);
-    border-color: var(--dark-border);
-    border-left-color: var(--dark-link);
+    border-color: var(--structure);
+    border-left-color: var(--brand);
     color: var(--dark-text);
 }
 
 /* Score / result summary */
 .gym-score {
     background: var(--rose-50);
-    border: 1px solid rgba(116, 31, 34, 0.16);
-    border-radius: var(--radius-lg);
+    border: var(--border-thick) solid var(--structure);
+    border-left: var(--border-bold) solid var(--brand);
+    box-shadow: var(--shadow-hard);
     padding: var(--sp-5) var(--sp-6);
     margin-bottom: var(--sp-4);
 }
 
 .gym-score__headline {
     display: block;
-    font-size: var(--fs-150);
-    font-weight: 700;
+    font-size: var(--fs-200);
+    font-weight: var(--fw-display);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
     margin-bottom: var(--sp-2);
     color: var(--text-strong);
 }
@@ -510,20 +549,19 @@
 }
 
 table#drills {
-    border-radius: var(--radius-md);
     overflow: hidden;
     margin-top: 0;
     margin-bottom: var(--sp-4);
-    border: 1px solid var(--surface-border);
+    border: var(--border-thick) solid var(--structure);
 }
 
 table#drills th {
-    background: var(--surface-2);
-    color: var(--text-muted);
+    background: var(--structure);
+    color: var(--surface);
     font-size: var(--fs-75);
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     padding: var(--sp-3) var(--sp-4);
 }
 
@@ -534,8 +572,8 @@ table#drills td {
 }
 
 .dark table#drills th {
-    background: var(--dark-surface-2);
-    color: var(--dark-muted);
+    background: var(--structure);
+    color: var(--dark-bg);
 }
 
 .drill-input {
@@ -543,8 +581,7 @@ table#drills td {
     min-height: 44px;
     padding: var(--sp-2) var(--sp-3);
     margin-bottom: 0;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-sm);
+    border: var(--border-thick) solid var(--structure);
     font-size: var(--fs-1125);
     font-variant-numeric: tabular-nums;
     background: var(--surface);
@@ -555,7 +592,7 @@ table#drills td {
 .drill-input:focus {
     outline: none;
     background: var(--surface);
-    border: 1px solid var(--brand);
+    border: var(--border-thick) solid var(--brand);
     box-shadow: 0 0 0 0.2rem var(--focus-ring);
 }
 
@@ -603,8 +640,8 @@ table#drills td {
     width: 100%;
     padding: var(--sp-3);
     font-size: 2.5em;
-    border: 2px solid var(--surface-border);
-    border-radius: var(--radius-md);
+    font-weight: 800;
+    border: var(--border-heavy) solid var(--structure);
     min-height: 60px;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -625,12 +662,13 @@ table#drills td {
     display: inline-block;
     margin-top: var(--sp-4);
     padding: var(--sp-1) var(--sp-4);
-    border-radius: var(--radius-pill);
     background: var(--surface-2);
-    border: 1px solid var(--surface-border);
+    border: var(--border-thick) solid var(--structure);
     color: var(--text-muted);
     font-size: var(--fs-875);
-    font-weight: 600;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .dark .bp-drill-count {
@@ -655,16 +693,15 @@ table#drills td {
     font-variant-numeric: tabular-nums;
     color: var(--brand);
     background-color: var(--rose-50);
-    border: 1px solid rgba(116, 31, 34, 0.25);
+    border: var(--border-thick) solid var(--structure);
     padding: var(--sp-1) var(--sp-3);
-    border-radius: var(--radius-pill);
     letter-spacing: 0.04em;
 }
 
 .dark .triangulate-time-left {
     color: var(--dark-link) !important;
     background-color: var(--dark-surface-2);
-    border-color: var(--dark-border);
+    border-color: var(--structure);
 }
 
 .tri-launch {
@@ -678,33 +715,32 @@ table#drills td {
 .tri-launch .btn {
     min-height: 48px;
     font-size: var(--fs-125);
-    font-weight: 600;
-    border-radius: var(--radius-pill);
+    font-weight: 700;
     padding: var(--sp-3) var(--sp-8);
 }
 
 .tri-panel {
     background: var(--surface);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    box-shadow: var(--shadow-hard);
     padding: var(--sp-5);
 }
 
 .dark .tri-panel {
     background: var(--dark-surface) !important;
-    border-color: var(--dark-border) !important;
+    border-color: var(--structure) !important;
     color: var(--dark-text) !important;
 }
 
 .tri-panel--score {
     text-align: center;
-    border-left: 3px solid var(--brand);
+    border-left: var(--border-bold) solid var(--brand);
 }
 
 .tri-panel--score h2 {
-    font-size: var(--fs-150);
-    font-weight: 700;
+    font-size: var(--fs-200);
+    font-weight: var(--fw-display);
+    text-transform: uppercase;
     color: var(--brand);
     margin-bottom: var(--sp-3);
 }
@@ -744,20 +780,18 @@ table#drills td {
 }
 
 #submit {
-    border-radius: var(--radius-pill);
-    font-weight: 600;
+    font-weight: 700;
     margin-top: var(--sp-2);
 }
 
 /* Canvas keeps a light background in both modes: the game draws
-   black strokes directly on it. */
+   black strokes directly on it. Square ink frame + hard shadow. */
 canvas#game {
     display: block;
     margin: var(--sp-5) auto 0;
     background-color: #f4f4f4;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-heavy) solid var(--structure);
+    box-shadow: var(--shadow-hard);
     cursor: crosshair;
     max-width: 100%;
 }
@@ -767,17 +801,18 @@ canvas#game {
    ===================================================================== */
 .mock-hero {
     background: var(--surface);
-    border: 1px solid var(--surface-border);
-    border-left: 3px solid var(--brand);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-left: var(--border-bold) solid var(--brand);
+    box-shadow: var(--shadow-hard);
     padding: var(--sp-6);
     margin-bottom: var(--sp-6);
 }
 
 .mock-hero__title {
-    font-weight: 700;
-    font-size: var(--fs-150);
+    font-weight: var(--fw-display);
+    font-size: var(--fs-250);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
     margin-bottom: var(--sp-2);
 }
 
@@ -836,17 +871,17 @@ canvas#game {
 
 .mock-step {
     background: var(--surface);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    border-top: var(--border-bold) solid var(--brand);
+    box-shadow: var(--shadow-hard);
     height: 100%;
 }
 
 .mock-step__counter {
-    font-weight: 600;
+    font-weight: 800;
     color: var(--brand) !important;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     font-size: var(--fs-75);
 }
 
@@ -877,9 +912,8 @@ canvas#game {
 
 .mock-panel {
     background: var(--surface);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    box-shadow: var(--shadow-hard);
     height: 100%;
 }
 
@@ -953,18 +987,15 @@ canvas#game {
     flex: 1.1;
     position: sticky;
     top: var(--sp-4);
-    border-radius: var(--radius-lg);
 }
 
 .problem-card {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-e1);
+    border: var(--border-thick) solid var(--structure);
+    box-shadow: var(--shadow-hard);
 }
 
 .problem-card .card-img-top {
-    border-radius: var(--radius-md) !important;
-    border: 1px solid var(--surface-border) !important;
+    border: var(--border-thin) solid var(--structure) !important;
     background: #fff;
     height: 100%;
 }
@@ -988,32 +1019,30 @@ canvas#game {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    font-weight: 700 !important;
-    font-size: var(--fs-150) !important;
+    font-weight: 900 !important;
+    font-size: var(--fs-200) !important;
     font-variant-numeric: tabular-nums;
     padding: var(--sp-2) var(--sp-4);
-    border-radius: var(--radius-pill);
+    border: var(--border-thick) solid var(--structure);
     background: var(--brand) !important;
-    color: #fff !important;
-    box-shadow: var(--shadow-e1);
+    color: #f4f1ea !important;
+    box-shadow: var(--shadow-hard);
     margin-bottom: var(--sp-2);
 }
 
 .dark #timer {
-    background: var(--dark-surface-2) !important;
-    border: 1px solid var(--dark-border);
-    color: var(--dark-text) !important;
+    background: var(--brand) !important;
+    border-color: var(--structure);
+    color: #f4f1ea !important;
 }
 
 #dropdowns {
     height: 500px;
     overflow-y: auto;
-    border-radius: var(--radius-md);
 }
 
 #dropdowns .answer-choice {
     min-height: 44px;
-    border-radius: var(--radius-sm) !important;
     margin-bottom: 2px;
 }
 
@@ -1037,8 +1066,7 @@ canvas#game {
 #submit-answers-btn {
     width: 100%;
     margin-top: var(--sp-5);
-    border-radius: var(--radius-pill);
-    font-weight: 600;
+    font-weight: 700;
     min-height: 48px;
 }
 
@@ -1054,8 +1082,7 @@ canvas#game {
 
 .gym-toolbar .btn {
     min-height: 44px;
-    font-weight: 600;
-    border-radius: var(--radius-pill);
+    font-weight: 700;
     padding-left: var(--sp-5);
     padding-right: var(--sp-5);
 }
@@ -1065,8 +1092,7 @@ canvas#game {
 }
 
 .lb-table {
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md);
+    border: var(--border-thick) solid var(--structure);
     overflow: hidden;
     margin-top: 0;
 }
@@ -1075,11 +1101,12 @@ canvas#game {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: var(--surface-2);
-    color: var(--text-muted);
-    border-bottom: 1px solid var(--surface-border);
+    background: var(--structure);
+    color: var(--surface);
+    border-bottom: var(--border-thick) solid var(--structure);
     font-size: var(--fs-75);
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
     padding: var(--sp-3) var(--sp-4);
@@ -1102,8 +1129,8 @@ canvas#game {
 .lb-table tbody tr.lb-rank-1 > td:first-child,
 .lb-table tbody tr.lb-rank-2 > td:first-child,
 .lb-table tbody tr.lb-rank-3 > td:first-child {
-    border-left: 4px solid transparent;
-    font-weight: 700;
+    border-left: var(--border-bold) solid transparent;
+    font-weight: 800;
 }
 
 .lb-table tbody tr.lb-rank-1 > td:first-child { border-left-color: var(--rank-gold); }
@@ -1124,13 +1151,13 @@ canvas#game {
 }
 
 .dark .lb-table {
-    border-color: var(--dark-border);
+    border-color: var(--structure);
 }
 
 .dark .lb-table thead th {
-    background: var(--dark-surface-2);
-    color: var(--dark-muted);
-    border-bottom-color: var(--dark-border);
+    background: var(--structure);
+    color: var(--dark-bg);
+    border-bottom-color: var(--structure);
 }
 
 .dark .lb-table tbody tr:nth-of-type(even) > * {

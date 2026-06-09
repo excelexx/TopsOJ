@@ -10,6 +10,7 @@
 {% block main %}
 
 <div class="gym-head">
+    <span class="con-eyebrow">Math Gym &middot; Mock Generator</span>
     <h1 id="title">Mock Generator</h1>
     <p class="gym-head__sub">{{ title }}</p>
 </div>
@@ -301,8 +302,9 @@
         var alertBox = document.createElement("div");
         alertBox.style.backgroundColor = "white";
         alertBox.style.padding = "40px";
-        alertBox.style.borderRadius = "5px";
-        alertBox.style.boxShadow = "0 2px 5px rgba(0, 0, 0, 0.3)";
+        alertBox.style.borderRadius = "0";
+        alertBox.style.border = "3px solid #1c1a17";
+        alertBox.style.boxShadow = "6px 6px 0 #1c1a17";
         alertBox.style.textAlign = "center";
         alertBox.style.position = "relative";
         alertBox.style.overflowY = "scroll";
@@ -343,7 +345,7 @@
             }
 
             var problemsText = document.createElement("strong");
-            problemsText.innerHTML = `Problem ${(i + 1)} <a href="/problem/${ordered_problems[i]}" target="_blank" class="badge bg-primary rounded-pill">${ordered_problems[i]}</a> &rarr; ${user_answers[i]}`;
+            problemsText.innerHTML = `Problem ${(i + 1)} <a href="/problem/${ordered_problems[i]}" target="_blank" class="badge" style="background-color:#741f22;color:#f4f1ea;">${ordered_problems[i]}</a> &rarr; ${user_answers[i]}`;
             listItem.appendChild(problemsText);
             listItem.style.textAlign = "left"; // Add this line to align the text to the left
             scrollDiv.appendChild(listItem);
@@ -408,8 +410,8 @@
             saveConfirmation.textContent = "Save this mock? (Click after reading)";
             saveConfirmation.style.backgroundColor = "#f8f9fa";
             saveConfirmation.style.padding = "10px";
-            saveConfirmation.style.border = "2px solid black";
-            saveConfirmation.style.borderRadius = "5px";
+            saveConfirmation.style.border = "2px solid #1c1a17";
+            saveConfirmation.style.borderRadius = "0";
             saveConfirmation.style.marginBottom = "20px";
             saveConfirmation.style.textAlign = "center";
             saveConfirmation.style.fontSize = "18px";
@@ -422,7 +424,7 @@
             var saveButton = document.createElement("button");
             saveButton.type = "submit"; // Change the button type to "submit"
             saveButton.textContent = "Save";
-            saveButton.classList.add("btn", "btn-info", "btn-lg", "mr-2");
+            saveButton.classList.add("btn", "btn-brand", "btn-lg", "mr-2");
             saveButton.style.marginRight = "10px";
             saveButton.style.marginLeft = "10px";
             saveButton.addEventListener("click", function() {

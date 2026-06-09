@@ -424,7 +424,8 @@
     }
 
     .zen-problem {
-        border: 1px solid rgba(0, 0, 0, 0.1);
+        border: var(--border-thick) solid var(--structure);
+        box-shadow: var(--shadow-hard);
     }
 
     .zen-problem-meta {
@@ -445,7 +446,7 @@
 
     .zen-problem-image img {
         max-width: 100%;
-        border-radius: 8px;
+        border: var(--border-thin) solid var(--structure);
         margin-bottom: 16px;
     }
 
@@ -464,10 +465,9 @@
     .zen-feedback {
         font-size: 0.85rem;
         padding: 6px 10px;
-        border-radius: 999px;
         background: rgba(116, 31, 34, 0.07);
         color: #741f22;
-        border: 1px solid rgba(116, 31, 34, 0.2);
+        border: var(--border-thin) solid var(--structure);
         white-space: nowrap;
     }
 
@@ -496,10 +496,10 @@
     }
 
     .zen-panel {
-        border: 1px solid rgba(0, 0, 0, 0.1);
-        border-radius: 12px;
+        border: var(--border-thick) solid var(--structure);
+        box-shadow: var(--shadow-hard);
         padding: 16px;
-        background: #fff;
+        background: var(--surface);
     }
 
     .zen-panel h3 {
@@ -514,8 +514,7 @@
     }
 
     .zen-chip {
-        border: 1px solid rgba(116, 31, 34, 0.3);
-        border-radius: 999px;
+        border: var(--border-thick) solid var(--structure);
         padding: 6px 12px;
         background: var(--rose-50, #fff9f7);
         color: #741f22;
@@ -560,13 +559,13 @@
     .dark .zen-problem,
     .dark .zen-panel {
         background: var(--dark-surface);
-        border-color: var(--dark-border);
+        border-color: var(--structure);
         color: var(--dark-text);
     }
 
     .dark .zen-chip {
         background: var(--dark-surface-2);
-        border-color: var(--dark-border);
+        border-color: var(--structure);
         color: var(--dark-link) !important;
     }
 
@@ -578,7 +577,7 @@
 
     .dark .zen-feedback {
         background: var(--dark-surface-2);
-        border-color: var(--dark-border);
+        border-color: var(--structure);
         color: var(--dark-text) !important;
     }
 
