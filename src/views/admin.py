@@ -188,7 +188,7 @@ def problem_todo():
     page = (int(page) - 1) * 50
 
     problems = db.execute(f"SELECT * FROM problem_todo {modifier} ORDER BY id ASC LIMIT 50 OFFSET ?", *args, page)
-    length = int(len(db.execute(f"SELECT * FROM problem_todo {modifier}", *args))/50)
+    length = int(db.execute(f"SELECT COUNT(*) AS cnt FROM problem_todo {modifier}", *args)[0]["cnt"]/50)
     
     if len(problems) == 0:
         flash('No such problems exist.', 'warning')

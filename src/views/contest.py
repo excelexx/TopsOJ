@@ -134,9 +134,7 @@ def contest(contest_id):
 
     title = contest_info[0]["name"]
     scoreboard_key = contest_info[0]["scoreboard_key"]
-    style = db.execute("SELECT style FROM contests WHERE id=:cid", cid=contest_id)[0]['style']
-    if style == 'euclid':
-        style = 'full_solution'
+    style = contest_info[0]['style']
     if style == 'euclid':
         style = 'full_solution'
         contest_info[0]['style'] = 'full_solution'
@@ -168,14 +166,14 @@ def contest(contest_id):
     contest_lock_data = db.execute("SELECT DISTINCT problem_id, required_id FROM contest_lock WHERE contest_id=:cid",
                                 cid=contest_id)
     contest_user_submissions = set(val["problem_id"] for val in db.execute("SELECT DISTINCT problem_id FROM submissions WHERE user_id=:uid AND contest_id=:cid", uid=session["user_id"], cid=contest_id))
-    problems_with_reqs = set(row['problem_id'] for row in contest_lock_data)
+    requirements_by_problem = {}
+    for req in contest_lock_data:
+        requirements_by_problem.setdefault(req['problem_id'], []).append(req['required_id'])
 
     for row in info:
         problem_id = row["problem_id"]
-        requirements, required_subs = [], 0
-        if problem_id in problems_with_reqs:
-            requirements = [req["required_id"] for req in contest_lock_data if req["problem_id"] == problem_id]
-            required_subs = sum(1 for req in requirements if req in contest_user_submissions)
+        requirements = requirements_by_problem.get(problem_id, [])
+        required_subs = sum(1 for req in requirements if req in contest_user_submissions)
         keys = {
             "name": row["name"],
             "category": row["category"],
@@ -206,14 +204,11 @@ def contest(contest_id):
                 if int(row['category'].split(' ')[-1]) == highest_set:
                     break
                 row['viewable'] = 2
-    end_time_contest = db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id)
-    ended = contest_ended(end_time_contest)
-    end_time_contest = end_time_contest[0]['end']
+    ended = contest_ended(contest_info)
+    end_time_contest = contest_info[0]['end']
     scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_contest_perms(contest_id)
-    limit = db.execute(("SELECT default_submission_limit AS sub_lim FROM contests "
-                        "WHERE id=:cid"),
-                        cid=contest_id)[0]["sub_lim"]
-    show_verdict = bool(db.execute("SELECT show_verdict FROM contests WHERE id=:id", id=contest_id)[0]['show_verdict'])
+    limit = contest_info[0]["default_submission_limit"]
+    show_verdict = bool(contest_info[0]['show_verdict'])
     id_to_names = {row['problem_id']: row['name'] for row in data}
     submitted = {row['problem_id']: row['submitted'] for row in data}
 
@@ -247,7 +242,7 @@ def contest(contest_id):
     if len(user_info) != 0 and user_info[0]["submitted"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         flash("You have already submitted to this contest. You may no longer view this contest until it ends.", "danger")
         return redirect("/contests")
-    ended = contest_ended(db.execute("SELECT end FROM contests WHERE id=:id", id=contest_id))
+    ended = contest_ended(contest_info)
     if (not ended and started) or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER","SITE_TESTER"]):
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id']) if contest_info[0]["use_window_timer"] else None
         if end_time:

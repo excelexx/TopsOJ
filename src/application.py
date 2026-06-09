@@ -521,6 +521,16 @@ def get_asset(filename):
     resp.headers['Cache-Control'] = 'max-age=604800, must-revalidate'
     return resp
 
+
+@app.after_request
+def cache_static_files(resp):
+    # Flask 3 serves /static without a max-age, so browsers re-fetched images
+    # like the 280KB favicon on every page load. Mirror the 7-day policy that
+    # /assets/ already uses. Other routes (downloads, pages) are unaffected.
+    if request.path.startswith('/static/') and resp.status_code == 200:
+        resp.headers['Cache-Control'] = 'max-age=604800, must-revalidate'
+    return resp
+
 def update_pr_calc():
     #put simultaneous running restrictions here
     problem_recommend.update_interest()
@@ -596,7 +606,7 @@ def sub_file(problem_id, contest_id, uid):
     files=os.listdir(filepath)
     quicksort.quicksort(files,0,len(files)-1)
 
-    if len(os.listdir(filepath)) >= 1 and os.path.isfile(os.path.join(filepath,os.listdir(filepath)[-1])):
+    if len(files) >= 1 and os.path.isfile(os.path.join(filepath,files[-1])):
         return send_from_directory(filepath, files[-1])
     else:
         return abort(404)
