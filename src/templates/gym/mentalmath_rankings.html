@@ -3,68 +3,11 @@
 {% block title %}Mental Math Rankings{% endblock %}
 {% block active %}Math Gym{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/gym.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<style>
-    .lb-table {
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        overflow: hidden;
-    }
-
-    .lb-table thead th {
-        position: sticky;
-        top: 0;
-        z-index: 2;
-        font-size: .8125rem;
-        letter-spacing: .03em;
-        text-transform: uppercase;
-        white-space: nowrap;
-    }
-
-    .lb-table tbody tr:nth-of-type(even) > * {
-        background-color: rgba(15, 23, 42, 0.025);
-    }
-
-    .lb-table tbody td {
-        vertical-align: middle;
-    }
-
-    .lb-table tbody tr.lb-rank-1 > td:first-child,
-    .lb-table tbody tr.lb-rank-2 > td:first-child,
-    .lb-table tbody tr.lb-rank-3 > td:first-child {
-        border-left: 4px solid transparent;
-        font-weight: 700;
-    }
-
-    .lb-table tbody tr.lb-rank-1 > td:first-child { border-left-color: #D6BD38; }
-    .lb-table tbody tr.lb-rank-2 > td:first-child { border-left-color: #9aa3b2; }
-    .lb-table tbody tr.lb-rank-3 > td:first-child { border-left-color: #CD7F32; }
-
-    .lb-empty {
-        text-align: center;
-        padding: 40px 16px;
-        color: #6b7280;
-    }
-
-    .lb-empty .lb-empty-icon {
-        font-size: 2rem;
-        opacity: .5;
-        margin-bottom: 8px;
-        display: block;
-    }
-
-    .dark .lb-table {
-        border-color: var(--dark-border);
-    }
-
-    .dark .lb-table tbody tr:nth-of-type(even) > * {
-        background-color: rgba(255, 255, 255, 0.03);
-    }
-
-    .dark .lb-empty {
-        color: var(--dark-muted);
-    }
-</style>
 <h1>Mental Math Rankings</h1>
 {% if is_ongoing_contest %}
 <div class="alert alert-info alert-dismissible fade show" role="alert">
@@ -76,21 +19,23 @@
                 aria-label="Close"></button>
 </div>
 {% endif %}
-<a href="/mathgym/mentalmath" class="badge bg-info rounded-pill growable" style="margin-bottom: 10px; font-size: 20px; padding: 10px;">Go to Mental Math</a>
-<a href="/mathgym" class="badge bg-secondary rounded-pill growable" style="margin-bottom: 15px; font-size: 20px; padding: 10px; margin-left: 15px;">Back to Math Gym</a><br>
-<div id="point-info" style="border: 2px transparent; border-radius: 10px; display: block; padding: 10px; overflow-x: auto; background: linear-gradient(135deg, #a7e9ff, #91a9fa);">
+<div class="gym-toolbar">
+    <a href="/mathgym/mentalmath" class="btn btn-brand">Go to Mental Math</a>
+    <a href="/mathgym" class="btn btn-outline-secondary">Back to Math Gym</a>
+</div>
+<div id="point-info" class="gym-note">
     Every time you complete a new ranked mental math exercise, your new time is calculated as:
     <br> <b>(original time * 2 + time in the most recent exercise) / 3</b><br><br>
-    Every wrong question get <b>30</b> secs of penalty<br>
-    Every question left blank get <b>500</b> secs of penalty
+    Every wrong question gets <b>30</b> secs of penalty<br>
+    Every question left blank gets <b>500</b> secs of penalty
 </div>
-<div style="overflow-x: auto; margin-top: 15px;">
+<div class="lb-wrap">
     <table class="table table-hover table-full-width lb-table">
-        <thead class="table-dark">
+        <thead>
             <tr>
                 <th scope="col" style="width: 10%;">Rank</th>
                 <th scope="col" style="width: 35%;">Username</th>
-                <th scope="col" style="width: 25%;">Time to do each ranked round (ms)</th>
+                <th scope="col" class="lb-num" style="width: 25%;">Time to do each ranked round (ms)</th>
             </tr>
         </thead>
         <tbody>
@@ -98,15 +43,13 @@
             <tr class="{% if i + 1 <= 3 %}lb-rank-{{ i + 1 }}{% endif %}">
                 <td>{{ i + 1 }}</td>
                 <td class="username" data-rating="{{ rank_data[i]["rating"] }}" data-admin="{{ rank_data[i]["admin"] }}"><a href="/users/{{ rank_data[i]["username"] }}/profile">{{ rank_data[i]["username"] }}</a></td>
-                <td>{{ rank_data[i]["score"] }}</td>
+                <td class="lb-num">{{ rank_data[i]["score"] }}</td>
             </tr>
             {% endfor %}
             {% if not rank_data %}
-            <tr><td colspan="3"><div class="lb-empty"><span class="lb-empty-icon">&#129518;</span>No ranked rounds yet. Complete a ranked round to appear here!</div></td></tr>
+            <tr><td colspan="3"><div class="lb-empty"><span class="lb-empty-icon" aria-hidden="true"><i class="fa fa-calculator"></i></span>No ranked rounds yet. Complete a ranked round to appear here!</div></td></tr>
             {% endif %}
         </tbody>
     </table>
 </div>
-
-
 {% endblock %}

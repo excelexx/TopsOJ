@@ -3,217 +3,24 @@
 {% block title %}Mental Math{% endblock %}
 {% block active %}Math Gym{% endblock %}
 
+{% block preload %}
+<link href="/assets/css/pages/gym.css" rel="stylesheet">
+{% endblock %}
+
 {% block main %}
-<style>
-    .mm-header {
-        margin-bottom: 1.5rem;
-    }
-
-    .mm-header h1 {
-        font-weight: 700;
-        font-size: 2rem;
-        margin-bottom: 0.25rem;
-    }
-
-    .mm-header .mm-sub {
-        color: #6c757d;
-        margin-bottom: 0;
-    }
-
-    .mm-timer {
-        display: inline-flex;
-        align-items: center;
-        font-size: 1.5rem !important;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        padding: 0.6rem 1.1rem;
-        border-radius: 999px;
-        background: linear-gradient(135deg, #741F22, #B87A1F);
-        color: #fff;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    #score {
-        background: linear-gradient(180deg, rgba(116, 31, 34, 0.06), rgba(116, 31, 34, 0.02));
-        border: 1px solid rgba(116, 31, 34, 0.12);
-        border-radius: 16px;
-        padding: 1.25rem 1.5rem;
-        margin-bottom: 1rem;
-    }
-
-    #drills:empty {
-        display: none;
-    }
-
-    #drills {
-        border-radius: 12px;
-        overflow: hidden;
-        margin-bottom: 1rem;
-    }
-
-    #drills th {
-        background: rgba(116, 31, 34, 0.08);
-        color: #741F22;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        font-size: 0.8rem;
-        padding: 0.85rem 1rem;
-    }
-
-    #drills td {
-        vertical-align: middle;
-        padding: 0.75rem 1rem;
-        font-size: 1.05rem;
-    }
-
-    .drill-input {
-        width: 100%;
-        min-height: 44px;
-        padding: 0.5rem 0.75rem;
-        border: 1px solid #ced4da;
-        border-radius: 8px;
-        font-size: 1.05rem;
-        font-variant-numeric: tabular-nums;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .drill-input:focus {
-        outline: none;
-        border-color: #741F22;
-        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.2);
-    }
-
-    .growable {
-        border: none;
-        cursor: pointer;
-        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-    }
-
-    .growable:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(13, 110, 253, 0.25);
-        filter: brightness(1.05);
-    }
-
-    .growable:active {
-        transform: translateY(0);
-    }
-
-    .growable:focus-visible {
-        outline: 3px solid rgba(13, 110, 253, 0.4);
-        outline-offset: 2px;
-    }
-
-    #info {
-        border: 1px solid rgba(116, 31, 34, 0.12);
-        border-radius: 16px;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 240, 0.85));
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
-        padding: 1.5rem;
-        margin-bottom: 1.25rem;
-    }
-
-    #info h3 {
-        font-size: 1.25rem;
-    }
-
-    #info span {
-        display: block;
-        line-height: 1.6;
-    }
-
-    #info span + span {
-        margin-top: 0.2rem;
-    }
-
-    .mm-config {
-        background: #fff;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 16px;
-        padding: 1.5rem;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
-        margin-bottom: 1.25rem;
-    }
-
-    .mm-config .form-control {
-        min-height: 56px;
-    }
-
-    .mm-config .form-control:focus {
-        border-color: #741F22;
-        box-shadow: 0 0 0 0.2rem rgba(116, 31, 34, 0.18);
-    }
-
-    .mm-actions .btn {
-        border-radius: 999px;
-        font-weight: 600;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .mm-actions .btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    .mm-ranked-note {
-        color: #6c757d;
-        font-size: 0.95rem;
-    }
-
-    .dark #info {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-        color: var(--dark-text);
-    }
-
-    .dark #info h3 {
-        color: #ff9aa0 !important;
-    }
-
-    .dark .mm-config {
-        background: var(--dark-surface);
-        border-color: var(--dark-border);
-    }
-
-    .dark #score {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-    }
-
-    .dark #drills th {
-        background: rgba(255, 255, 255, 0.06);
-        color: #ff9aa0;
-    }
-
-    .dark .drill-input {
-        background: var(--dark-surface-2);
-        border-color: var(--dark-border);
-        color: var(--dark-text);
-    }
-
-    @media (max-width: 575px) {
-        .mm-header h1 {
-            font-size: 1.5rem;
-        }
-
-        .mm-actions .btn {
-            width: 100%;
-        }
-    }
-</style>
-<div class="mm-header">
+<div class="gym-head">
     <h1>Mental Math Practice</h1>
-    <p class="mm-sub">Answer randomly generated drills as fast and accurately as you can &mdash; no paper allowed.</p>
+    <p class="gym-head__sub">Answer randomly generated drills as fast and accurately as you can &mdash; no paper allowed.</p>
 </div>
-<div id="score" style="display: none;"></div>
+<div id="score" class="gym-score" style="display: none;"></div>
 <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
-<h2 id="elapsed-time" class="mm-timer hidden"></h2>
-<div id="mentalmath"><table id="drills" class="table table-bordered table-hover"></table></div>
-<button onclick="clearDrills();" class="badge bg-primary rounded-pill growable" id="clear-drills" style="display: none; padding: 10px; font-size: 20px;">Clear Drills</button>
-<div id="info" class="card">
-    <h3 style="font-weight: bold; color: #741F22">What is this Drill?</h3>
+<h2 id="elapsed-time" class="gym-timer hidden"></h2>
+<div id="mentalmath"><table id="drills" class="table table-hover"></table></div>
+<button onclick="clearDrills();" class="btn btn-outline-secondary" id="clear-drills" style="display: none;">Clear Drills</button>
+<div id="info" class="gym-panel gym-panel--explain">
+    <h3 class="gym-panel__title">What is this Drill?</h3>
     <span>Train your mental math skills! The objective of the drill is to answer questions you generate as fast and accurately as you can, without using any paper. Being able to quickly and correctly calculate mathematical expressions is very helpful in math contests. The drills are generated randomly, so the chance of identical drills is very slim. Drills will contain brackets so use order of operations properly.</span>
     <br>
     <span><b>Number of drills:</b> how many questions/drills to generate.</span>
@@ -221,29 +28,29 @@
     <span><b>Maximum number:</b> the maximum number to be used in each drill.</span>
     <span><b>Number of operations:</b> how many operations to use, for example if this was <span class="katex--inline">4</span>, a possible drill would be <span class="katex--inline">3 - 6 \times (5 + 2).</span></span>
 </div>
-<div class="mm-config">
+<div class="gym-panel gym-config">
     <div class="form-floating">
         <input class="form-control mb-3" id="numDrills" placeholder="Number of Drills" required>
         <label for="numDrills">Number of Drills</label>
     </div>
     <div class="form-floating">
         <input class="form-control mb-3" id="minNum" placeholder="Minimum Number" required>
-        <label for="numDrills">Minimum Number</label>
+        <label for="minNum">Minimum Number</label>
     </div>
     <div class="form-floating">
         <input class="form-control mb-3" id="maxNum" placeholder="Maximum Number" required>
-        <label for="numDrills">Maximum Number</label>
+        <label for="maxNum">Maximum Number</label>
     </div>
     <div class="form-floating">
         <input class="form-control" id="numOps" placeholder="Number of Operations" required>
-        <label for="numDrills">Number of Operations</label>
+        <label for="numOps">Number of Operations</label>
     </div>
 </div>
-<div class="mm-actions d-flex flex-wrap gap-2 align-items-center">
-    <a onclick="generateDrills();" class="btn btn-primary btn-lg">Generate Drills</a>
-    {% if ranked %}<a id="ranked" onclick="generateDrills(true);" class="btn btn-primary btn-lg">Play Ranked Game</a>{% endif %}
-    {% if not ranked %}<span class="mm-ranked-note">Play Ranked Game in {{mins}} Minutes</span>{% endif %}
-    <a href="/mathgym" class="btn btn-secondary btn-lg">Back to Math Gym</a>
+<div class="gym-actions">
+    <a onclick="generateDrills();" class="btn btn-brand btn-lg">Generate Drills</a>
+    {% if ranked %}<a id="ranked" onclick="generateDrills(true);" class="btn btn-outline-primary btn-lg">Play Ranked Game</a>{% endif %}
+    {% if not ranked %}<span class="gym-actions__note">Play Ranked Game in {{mins}} Minutes</span>{% endif %}
+    <a href="/mathgym" class="btn btn-outline-secondary btn-lg">Back to Math Gym</a>
 </div>
 <!--<a href="/mathgym/mentalmathrankings" class="btn btn-secondary btn-lg m-2">Rankings</a>-->
 {% endblock %}
@@ -261,7 +68,7 @@
         var generated = false, submitted = false;
 
         var startTime, endTime;
-    
+
         function updateElapsedTime() {
             var currentTime = new Date();
             var elapsedTimeInSeconds = Math.floor((currentTime - startTime) / 1000);
@@ -392,9 +199,7 @@
             var submit_btn = document.createElement("button");
             submit_btn.id = "submit-answers-btn";
             submit_btn.textContent = "Submit Answers";
-            submit_btn.className = "badge bg-primary rounded-pill growable";
-            submit_btn.style.fontSize = "20px";
-            submit_btn.style.padding = "10px";
+            submit_btn.className = "btn btn-brand btn-lg";
 
             submit_btn.onclick = function () {
                 submitAnswers(send_time);
@@ -558,7 +363,10 @@
 
             // Display the score
             document.querySelector("#score").style.display = "block";
-            document.querySelector("#score").innerHTML = `<p style="position: relative; z-index: 1; font-size: 30px;" class="mt-4">Your Score: <b>${score} out of ${num} (${Math.trunc(score*100/num)}%)</b>.<br><b style="color: #32BA7C;">${score}</b> correct answers.<br><b style="color: #F15249;">${wrong}</b> wrong answers.<br><b style="color: #D1681F;">${blank}</b> blank answers.</p>`;
+            document.querySelector("#score").innerHTML = `<span class="gym-score__headline">Your Score: ${score} out of ${num} (${Math.trunc(score*100/num)}%)</span>` +
+                `<span class="gym-score__line gym-score__line--correct"><b>${score}</b> correct answers.</span>` +
+                `<span class="gym-score__line gym-score__line--wrong"><b>${wrong}</b> wrong answers.</span>` +
+                `<span class="gym-score__line gym-score__line--blank"><b>${blank}</b> blank answers.</span>`;
             window.scrollTo({
                 top: 0,
                 behavior: 'smooth'
@@ -581,10 +389,10 @@
         function addSymbol(questionRow, symbolType) {
             var symbolContainer = document.createElement("div");
             symbolContainer.className = "symbol-container";
-            
+
             var symbol = document.createElement("img");
             symbol.className = "symbol";
-            
+
             // Result images
             switch (symbolType) {
                 case "checkmark":
@@ -605,7 +413,7 @@
 
             symbol.style.width = "48px";
             symbol.style.height = "48px";
-        
+
             // Set CSS styles for symbol container
             symbolContainer.style.display = "flex";
             symbolContainer.style.alignItems = "center";

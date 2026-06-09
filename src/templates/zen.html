@@ -465,9 +465,9 @@
         font-size: 0.85rem;
         padding: 6px 10px;
         border-radius: 999px;
-        background: rgba(13, 110, 253, 0.08);
-        color: #0d6efd;
-        border: 1px solid rgba(13, 110, 253, 0.2);
+        background: rgba(116, 31, 34, 0.07);
+        color: #741f22;
+        border: 1px solid rgba(116, 31, 34, 0.2);
         white-space: nowrap;
     }
 
@@ -484,9 +484,9 @@
     }
 
     .zen-feedback.is-loading {
-        background: rgba(13, 110, 253, 0.08);
-        color: #0d6efd;
-        border-color: rgba(13, 110, 253, 0.2);
+        background: rgba(116, 31, 34, 0.07);
+        color: #741f22;
+        border-color: rgba(116, 31, 34, 0.2);
     }
 
     .zen-sidebar {
@@ -514,16 +514,16 @@
     }
 
     .zen-chip {
-        border: 1px solid rgba(13, 110, 253, 0.3);
+        border: 1px solid rgba(116, 31, 34, 0.3);
         border-radius: 999px;
         padding: 6px 12px;
-        background: #f8f9ff;
-        color: #0d6efd;
+        background: var(--rose-50, #fff9f7);
+        color: #741f22;
         font-size: 0.85rem;
     }
 
     .zen-chip.is-active {
-        background: #0d6efd;
+        background: #741f22;
         color: #fff;
     }
 
@@ -549,6 +549,47 @@
     .zen-toggle-group {
         display: grid;
         gap: 8px;
+    }
+
+    /* Dark mode parity */
+    .dark .zen-subtitle,
+    .dark .zen-helper {
+        color: var(--dark-muted);
+    }
+
+    .dark .zen-problem,
+    .dark .zen-panel {
+        background: var(--dark-surface);
+        border-color: var(--dark-border);
+        color: var(--dark-text);
+    }
+
+    .dark .zen-chip {
+        background: var(--dark-surface-2);
+        border-color: var(--dark-border);
+        color: var(--dark-link) !important;
+    }
+
+    .dark .zen-chip.is-active {
+        background: rgba(123, 215, 255, 0.18);
+        border-color: rgba(123, 215, 255, 0.5);
+        color: var(--dark-text) !important;
+    }
+
+    .dark .zen-feedback {
+        background: var(--dark-surface-2);
+        border-color: var(--dark-border);
+        color: var(--dark-text) !important;
+    }
+
+    .dark .zen-feedback.is-success {
+        color: var(--dark-success) !important;
+        border-color: rgba(43, 184, 162, 0.4);
+    }
+
+    .dark .zen-feedback.is-error {
+        color: var(--dark-danger) !important;
+        border-color: rgba(240, 123, 135, 0.45);
     }
 
     @media (max-width: 992px) {
