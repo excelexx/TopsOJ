@@ -37,7 +37,7 @@ from database_structure_indicator import *
 from services.cache import query_cache
 from services.leaderboard import competition_rank
 from services.mock import plan_mock_save, ordered_answers
-from services.search import problem_ids_for_keywords
+from services.search import problem_ids_for_keywords, index_problem_keywords
 from services.problem_feedback import (
     ensure_problem_upvotes_table, ensure_difficulty_votes_table)
 import problem_recommend
@@ -1459,28 +1459,9 @@ def potd_rankings():
     return render_template("gym/potd_rankings.html", rank_data=result_list, is_ongoing_contest=_ongoing_contest_exists())
 
 def add_problem_into_pdatabase(pid):
-    try:
-        with open("metadata/problems/"+pid+"/description.md") as file:
-            content=file.readlines()
-            file.close()
-    except:
-        print("problem markdown file missing:",pid)
-        print("please delete problemdatabase.db, restore the old version of database.db and rerun this program")
-        raise RuntimeError("problem markdown file missing")
-        #continue
-
-    words=[]
-    for j in content:
-        cache=j.split(' ')
-        for k in cache:
-            words.append(k)
-
-    for j in words:
-        try:
-            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
-                                pid=pid,word=j)
-        except:
-            pass
+    """Index a problem's description words for keyword search
+    (see services.search.index_problem_keywords)."""
+    index_problem_keywords(problem_db, pid)
 
 def get_user_name(user_id):
     name=db.execute("SELECT username FROM users WHERE id = :user_id",user_id=user_id)

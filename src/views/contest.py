@@ -635,7 +635,7 @@ def contest_problem(contest_id, problem_id):
         return render_template("contest/contest_problem_noexist.html"), 404
 
     ended = contest_ended(contest_info)
-    show_verdict = bool(db.execute("SELECT show_verdict FROM contests WHERE id=:id", id=contest_id)[0]['show_verdict'])
+    show_verdict = bool(contest_info[0]['show_verdict'])
 
     # Check if problem is solved
     check[0]["solved"] = len(db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid AND "
@@ -755,8 +755,8 @@ def contest_problem(contest_id, problem_id):
     prev = build_problem_url(prev_id)
     nxt_set = build_problem_url(nxt_set_id)
     prev_set = build_problem_url(prev_set_id)
-    ended = contest_ended(contest_info)
-    started = datetime.now(timezone.utc) > datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    # `ended` and `started` were already computed above and nothing here changes
+    # the contest's start/end, so they're reused rather than recomputed.
     if not ended and started:
         _end_rows = db.execute(
             "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",

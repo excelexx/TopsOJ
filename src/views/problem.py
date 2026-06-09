@@ -17,34 +17,18 @@ from services.problem_feedback import (
     ensure_issue_reports_table, validate_report_message,
     ensure_problem_notes_table, validate_note,
     ensure_problem_upvotes_table)
+from services.search import index_problem_keywords
 
 api = Blueprint("problem", __name__)
 
 logger = logging.getLogger("TOPSOJ")
 
+
 def add_problem_into_pdatabase(pid):
-    try:
-        with open("metadata/problems/"+pid+"/description.md") as file:
-            content=file.readlines()
-            file.close()
-    except:
-        print("problem markdown file missing:",pid)
-        print("please delete problemdatabase.db, restore the old version of database.db and rerun this program")
-        raise RuntimeError("problem markdown file missing")
-        #continue
-
-    words=[]
-    for j in content:
-        cache=j.split(' ')
-        for k in cache:
-            words.append(k)
-
-    for j in words:
-        try:
-            problem_db.execute("INSERT INTO problems (problem_id,keyword) values (:pid,:word)",
-                                pid=pid,word=j)
-        except:
-            pass
+    """Index a problem's description words for keyword search (see
+    services.search.index_problem_keywords). Thin wrapper kept for the existing
+    call sites and so the module-global ``problem_db`` is supplied here."""
+    index_problem_keywords(problem_db, pid)
 
 
 @api.route('<problem_id>', methods=["GET", "POST"])
