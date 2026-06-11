@@ -60,7 +60,7 @@
     const html_summary = document.querySelector("#summary_html");
     var summary_opened = false;
     md_raw_summary.innerText = "The markdown for the summary goes here...";
-    html_summary.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+    html_summary.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p>";
     document.querySelector("#open_summary").addEventListener("click", function() {
         let inp_summary_data = "Type your summary markdown here...";
         if (summary_opened) inp_summary_data = md_raw_summary.innerText;
@@ -78,7 +78,7 @@
     const html_description = document.querySelector("#description_html");
     var desc_opened = false;
     md_raw_description.innerText = "The markdown for the description goes here...";
-    html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+    html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p>";
     document.querySelector("#open_description").addEventListener("click", function() {
         let inp_desc_data = "Type your description markdown here...";
         if (desc_opened) inp_desc_data = md_raw_description.innerText;

@@ -36,7 +36,7 @@
             <div class="container-fluid">
                 <a class="navbar-brand growable" href="/"><img src="/static/favicon.png" width="40" height="40" alt="TopsOJ" data-toggle="tooltip" title="Our logo is cool, right?"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#navbar" aria-controls="navbarText" aria-expanded="false"
+                        data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false"
                         aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -235,7 +235,6 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/showdown/dist/showdown.min.js"></script>
         {% block script %}{% endblock %}
-    </body>
     <script>
         $(function () {
             $('[data-toggle="tooltip"]').tooltip()
@@ -382,5 +381,6 @@
                 anchor.title = title;
             }
         });
-</script>
+    </script>
+    </body>
 </html>

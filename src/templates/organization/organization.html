@@ -134,7 +134,7 @@
                                 <th scope="col" style="width: 70%;">Problem List Name</th>
                                 {% if check_perm(["ADMIN", "SUPERADMIN"]) or owned %}
                                     <th scope="col" style="width: 30%;">Actions</th>
-                                {%endif%}
+                                {% endif %}
                             </tr>
                         </thead>
                         <tbody>
@@ -150,7 +150,7 @@
                                             alt="Delete problem list"
                                             title="Delete problem list">
                                         </a></span></td>
-                                    {%endif%}
+                                    {% endif %}
                                 </tr>
                             {% endfor %}
                         </tbody>

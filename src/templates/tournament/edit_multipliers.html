@@ -7,7 +7,11 @@
 <link href="/assets/css/pages/admin-org.css" rel="stylesheet">
 {% endblock %}
 
-The default multiplier for a contest is <b>1.0</b>. Note that the multiplier can have decimals. It is recommended to have only 1 decimal place.
+{% block main %}
+<div class="ao-head">
+    <h1>Edit Tournament Multipliers</h1>
+</div>
+<p>The default multiplier for a contest is <b>1.0</b>. Note that the multiplier can have decimals. It is recommended to have only 1 decimal place.</p>
 <p class="mt-2">
     <b>Category</b> controls which column a contest scores into. Leave it on
     <i>Auto (from ID)</i> to keep inferring from the contest id

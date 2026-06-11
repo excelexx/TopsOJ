@@ -25,7 +25,7 @@
     <div class="alert alert-info alert-dismissible fade show" role="alert">
         {% if style == "guts" %}
         <span>This is a <a href="https://hmmt.fandom.com/wiki/Guts_Round">guts type</a> contest. The contest default submission limit is {{ default_limit }}.</span>
-        <br><span>You must have one submission in each required problem to view the next problem, you can view requirements in show/hide requirements.</span>
+        <br><span>You must have one submission in each required problem to view the next problem. You can view the requirements with the Show/Hide Requirements toggle.</span>
         {% else %}
         <span>The contest default submission limit is {{ default_limit }}.</span>
         {% endif %}
@@ -168,7 +168,7 @@
                             <span data-toggle="tooltip" title="You have completed this set, you may no longer view it." style="cursor: not-allowed;">{{ row["name"] }}</span>
                         {% else %}
                             <span data-toggle="tooltip" title="You have not made all the required submissions to view this problem." style="cursor: not-allowed;">{{ row["name"] }}</span>
-                            <span class="contest-chip contest-chip--brand contest-req-toggle growable ms-2" id="req-view-{{ loop.index }}">Show/hide requirements</span> <br>
+                            <span class="contest-chip contest-chip--brand contest-req-toggle growable ms-2" id="req-view-{{ loop.index }}">Show/Hide Requirements</span> <br>
                             <div style="display: none;" id="req-{{ loop.index }}" class="contest-req-list">
                                 <span class="contest-req-list__label">Requirements:</span>
                                 {% for req in row["required"] %}
