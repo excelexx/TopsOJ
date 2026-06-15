@@ -246,8 +246,16 @@ app.register_blueprint(view_organization, url_prefix="/organization")
 app.register_blueprint(view_tournament, url_prefix="/tournament")
 app.register_blueprint(view_zen)
 
-# Validate settings
-if not app.config['TESTING']:
+# Validate settings.
+#
+# This makes outbound network calls (an SMTP handshake to test the mail
+# credentials, and an hCaptcha request). These MUST NOT run inline at import
+# time: gunicorn imports this module to boot each worker, and smtplib opens its
+# connection with no timeout, so an unreachable/slow mail server blocks worker
+# boot forever. gunicorn then kills the worker that never signalled readiness,
+# and the proxy in front returns 502 Bad Gateway. Run the checks in a background
+# daemon thread so worker boot always completes immediately.
+def _validate_settings():
     with app.app_context():
         try:
             send_email('TOPSOJ Email Setup', app.config['MAIL_DEFAULT_SENDER'],
@@ -286,6 +294,10 @@ if not app.config['TESTING']:
                 logging.debug("Settings validation: Homepage file exists.")
             else:
                 logging.warning("Settings validation: Homepage file nonexistent.")
+
+
+if not app.config['TESTING']:
+    threading.Thread(target=_validate_settings, daemon=True).start()
 
 
 @app.before_request

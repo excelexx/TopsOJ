@@ -6,6 +6,7 @@ import os
 import secrets
 import re
 import requests
+import socket
 import urllib.parse
 from typing import Optional
 from datetime import datetime, timedelta, timezone, date
@@ -627,14 +628,24 @@ def generate_password():
 
 
 def send_email(subject, sender, recipients, text, bcc=None):
-    from application import mail
+    from application import app, mail
     logger = logging.getLogger("TOPSOJ")
     message = Message(subject, sender=sender, recipients=recipients, html=text, bcc=bcc)
+    # flask-mail opens its SMTP connection with smtplib's default (no) timeout,
+    # so an unreachable or slow mail server would block the calling worker
+    # indefinitely -- hanging request handlers (e.g. password reset) until
+    # gunicorn kills the worker and the proxy returns 502. Bound the socket with
+    # a default timeout for the duration of the send so it fails fast instead.
+    timeout = app.config.get("EXTERNAL_REQUEST_TIMEOUT", 8)
+    previous_timeout = socket.getdefaulttimeout()
     try:
+        socket.setdefaulttimeout(timeout)
         mail.send(message)
     except Exception:
         logger.exception("Email send failed")
         return False
+    finally:
+        socket.setdefaulttimeout(previous_timeout)
     return True
 
 
