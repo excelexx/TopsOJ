@@ -135,26 +135,29 @@ def validate(db_path=None):
     rated = [r[0] for r in conn.execute(
         "SELECT rating FROM users WHERE rating IS NOT NULL").fetchall()]
     n_all = counts["users"] or 1
+    # Reference band from config (fresh-build assumption; pass real seed
+    # extremes via config if topping up).
+    band_lo = int(round(config.RATED_BAND_MIN_FACTOR * config.REF_MIN_RATING))
+    band_hi = int(round(config.RATED_BAND_MAX_FACTOR * config.REF_MAX_RATING))
+    P(f"      rated users              : {len(rated):,} "
+      f"({_pct(len(rated), n_all):.1f}% of all, target {config.RATED_FRACTION:.0%})")
+    P(f"      unrated (NULL) users     : {n_all - len(rated):,} ({_pct(n_all - len(rated), n_all):.1f}% of all)")
     if rated:
         rmin, rmax = min(rated), max(rated)
-        lit_lo, lit_hi = 0.8 * rmin, 0.9 * rmax
-        lit_in = sum(1 for r in rated if lit_lo <= r <= lit_hi)
-        band_lo, band_hi = config.TARGET_BAND
-        band_in = sum(1 for r in rated if band_lo <= r <= band_hi)
-        P(f"      rated users              : {len(rated):,} ({_pct(len(rated), n_all):.1f}% of all)")
+        in_band = sum(1 for r in rated if band_lo <= r <= band_hi)
+        P(f"      configured band          : [{band_lo}, {band_hi}]  "
+          f"(= [0.8*{config.REF_MIN_RATING}, 0.9*{config.REF_MAX_RATING}])")
         P(f"      min / max rating         : {rmin} / {rmax}")
         P(f"      median rating            : {_percentiles(rated,[50])[50]}")
+        P(f"      within band              : {_pct(in_band, len(rated)):.1f}% of rated")
+        P(f"      ceiling check            : max rating {rmax} {'<=' if rmax <= band_hi else '>'} "
+          f"0.9*max {band_hi}  -> {'no synthetic user tops the leaderboard' if rmax <= band_hi else 'WARNING: exceeds ceiling'}")
         P("      tier histogram:")
+        prev_upper = 0
         for upper, name in config.RATING_TIERS:
-            lo = 0 if name == config.RATING_TIERS[0][1] else prev_upper
-            cnt = sum(1 for r in rated if (r <= upper and (name == config.RATING_TIERS[0][1] or r > lo)))
+            cnt = sum(1 for r in rated if prev_upper < r <= upper)
             P(f"        {name:<10} (<= {upper:>5}) : {cnt:,}")
             prev_upper = upper
-        P(f"      literal [0.8*min,0.9*max]=[{lit_lo:.0f},{lit_hi:.0f}] holds "
-          f"{_pct(lit_in, len(rated)):.1f}% of rated  ({_pct(lit_in, n_all):.1f}% of all)")
-        P(f"      operative band [{band_lo},{band_hi}] holds "
-          f"{_pct(band_in, len(rated)):.1f}% of rated  ({_pct(band_in, n_all):.1f}% of all)")
-        P(f"        -> Phase-6 target: ~{config.TARGET_BAND_FRACTION:.0%} of ALL users in band")
 
     # ---- 6. Contests -----------------------------------------------------
     P("\n[6] Contests")
@@ -228,6 +231,14 @@ def validate(db_path=None):
     check("live rating != last rating_update",
           "SELECT COUNT(*) FROM users u WHERE u.rating IS NOT NULL AND u.rating <> "
           "(SELECT r.rating FROM rating_updates r WHERE r.user_id=u.id ORDER BY r.date DESC, r.id DESC LIMIT 1)")
+    check(f"rated users outside band [{band_lo},{band_hi}]",
+          f"SELECT COUNT(*) FROM users WHERE rating IS NOT NULL "
+          f"AND (rating < {band_lo} OR rating > {band_hi})")
+    check("rating_updates outside the rated band",
+          f"SELECT COUNT(*) FROM rating_updates WHERE rating < {band_lo} OR rating > {band_hi}")
+    check("rated user without any rated-contest participation",
+          "SELECT COUNT(*) FROM users u WHERE u.rating IS NOT NULL AND NOT EXISTS "
+          "(SELECT 1 FROM rating_updates r WHERE r.user_id=u.id)")
     check("duplicate (user,problem) in problem_solved",
           "SELECT COUNT(*) FROM (SELECT user_id,problem_id FROM problem_solved "
           "GROUP BY user_id,problem_id HAVING COUNT(*)>1)")

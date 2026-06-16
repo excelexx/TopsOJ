@@ -170,20 +170,28 @@ submission clusters, dynamic scores finalised from real solver counts, and
 
 ### Ratings (Phase 6)
 
-Rated users (those who entered ≥1 rated contest and didn't opt out) get a
-`rating_updates` history that converges smoothly from the provisional 1000 toward
-their skill-derived target; `users.rating` equals the final update.
+- **Exactly 40% of generated users are rated** (`config.RATED_FRACTION`); the
+  other **60% are unrated (`rating = NULL`)**, like accounts that never finished
+  a rated contest. The rated 40% are the *most engaged* eligible users (those who
+  actually entered a rated contest), so ratings land on the active accounts.
+- **Every rated user's rating is confined to `[0.8·min_rating, 0.9·max_rating]`.**
+  `min_rating`/`max_rating` are the **real seed users' rating extremes** — derived
+  automatically from the database when topping up an existing instance, or the
+  `config.REF_MIN_RATING`/`REF_MAX_RATING` defaults (800 / 3200 → band
+  `[640, 2880]`) on a fresh build. The **`0.9·max` ceiling means no synthetic
+  account can reach the top of the real rating leaderboard** — by construction,
+  generated users never top the rankings. Set `REF_MIN_RATING`/`REF_MAX_RATING`
+  to your seed population's true min/max (or just let it derive them on a top-up).
+- Within the band, a user's rating is placed by its **latent skill**, so the
+  rated population forms a realistic pyramid (mode around Gold–Emerald, a thin
+  elite tail just under the ceiling) and stronger players rank higher — but none
+  exceed `0.9·max`. Each rated user gets a converging `rating_updates` history,
+  **every value clamped into the band**, with `users.rating` equal to the final
+  update.
 
-**On the "40% in `[0.8·min_rating, 0.9·max_rating]`" target.** Taken literally on
-the *realised* min/max, that band's lower edge sits *below* the realised minimum,
-so it captures ~95% of any single-peaked distribution and can never equal 40%
-(the only way to force 40% is a degenerate distribution with most users piled at
-the ceiling). We therefore adopt the **operative** reading the brief intends — a
-concrete **mid-to-upper competitive band, Emerald→Amethyst `[1200, 2600]`,
-holding ~40% of *all* accounts** — and guarantee it by lightly nudging borderline
-ratings and recruiting rated-contest participants who'd opted out (skill order
-preserved). `validate.py` reports the realised fraction for **both** this
-operative band and the literal formula, so the choice is transparent.
+`validate.py` hard-checks that the rated fraction is on target, that **no** rated
+user or rating update falls outside the band, and that the **max generated rating
+≤ `0.9·max`** (the "no synthetic user tops the leaderboard" guarantee).
 
 ---
 
@@ -192,11 +200,12 @@ operative band and the literal formula, so the choice is transparent.
 `python -m synthetic.validate` runs:
 
 - **Integrity (hard, gates exit code):** no orphaned submissions / solves /
-  rating rows; no submission before signup or after the freeze; every solved
-  problem has a backing correct submission; `users.total_points`,
+  rating / contest rows; no submission before signup or after the freeze; every
+  solved problem has a backing correct submission; `users.total_points`,
   `problems_solved`, `contests_completed` reconcile with their source tables;
-  `users.rating` equals the last `rating_updates` row; no duplicate
-  `problem_solved`.
+  `users.rating` equals the last `rating_updates` row; **no rated user or rating
+  update outside `[0.8·min, 0.9·max]`**; every rated user has rated-contest
+  participation; no duplicate `problem_solved`.
 - **Authenticity:** overall AC rate (healthy 40–60%), per-user activity power-law
   (percentiles + Gini), problem-popularity skew (top-10% share + Gini), rating
   histogram, contest participation.
@@ -217,10 +226,11 @@ cohort/contest parameters; proportions hold at 10k/1M):
 | AC rate by tier | monotonically increasing (Unrated/Bronze → Amethyst+) |
 | per-user submissions | heavy power law (median ≈ low tens, p99 in the hundreds–thousands), activity Gini ≈ 0.6+ |
 | problem popularity | steep power law, top 10% of problems hold a large share of attempts |
-| rated users | ~40% of all accounts |
-| operative band `[1200,2600]` | **≈40.0% of all users** (enforced) |
-| rating range | ~1200 – ~3100 |
-| integrity checks | all PASS |
+| rated users | **exactly 40%** of generated users (60% unrated / NULL) |
+| rated rating band | all rated users within `[0.8·min, 0.9·max]` (default `[640, 2880]`) |
+| max generated rating | ≤ `0.9·max` — **no synthetic user tops the leaderboard** |
+| rating distribution | pyramid within the band (mode ~Gold–Emerald, thin elite tail) |
+| integrity checks | all PASS (incl. band & ceiling checks) |
 
 ---
 

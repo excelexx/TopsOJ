@@ -447,19 +447,17 @@ def build_users(n_users: int, start_id: int, rng: random.Random, names: NameFact
             last_active = min(config.NOW, join + timedelta(days=1))
 
         # Latent skill drives problem matching + accuracy for everyone, even the
-        # unrated; the displayed rating is only set if they enter a rated contest.
+        # unrated.  The *displayed* rating (only set for the rated 40%) is derived
+        # later from a user's skill rank within the allowed band, so a very skilled
+        # account still can't exceed the band ceiling -- it just sits near its top.
         skill = clamp(rng.gauss(spec["rating_mean"], spec["rating_sd"]),
                       config.RATING_MIN, config.RATING_MAX)
-        wants_rating = rng.random() >= spec["unrated_p"]
-        rating_target = int(clamp(rng.gauss(spec["rating_mean"], spec["rating_sd"] * 0.6),
-                                  config.RATING_MIN, config.RATING_MAX))
 
         username = names.username()
         users.append({
             "id": uid, "cohort": cohort, "username": username,
             "email": names.email(username, uid), "join": join,
             "last_active": last_active, "skill": skill,
-            "wants_rating": wants_rating, "rating_target": rating_target,
             "banned": rng.random() < config.BANNED_FRACTION,
             "verified": rng.random() >= config.UNVERIFIED_FRACTION,
             "twofa": rng.random() < config.TWOFA_FRACTION,
@@ -794,109 +792,87 @@ def simulate_contests(user, contests_by_id, joined, sub_ins, csolved_ins, rng,
 # ---------------------------------------------------------------------------
 # Rating progression
 # ---------------------------------------------------------------------------
-def mark_rated(users, contests_by_id):
-    """Set each user's final rating *target* (or None) before band enforcement.
+def resolve_rating_band(conn):
+    """Return ``(band_lo, band_hi, ref_min, ref_max, derived)`` for the rated
+    population.
 
-    A user is rated iff they entered at least one rated contest and did not opt
-    out (``wants_rating``).  Stores the chronological rated-contest list for the
-    history walk in :func:`assign_ratings`."""
+    The band is ``[0.8*min_rating, 0.9*max_rating]`` where ``min_rating`` /
+    ``max_rating`` are the REAL seed users' rating extremes when topping up an
+    existing instance, falling back to the configured reference values on a
+    fresh build.  The ``0.9*max`` ceiling guarantees no synthetic account can
+    reach the top of the real rating leaderboard."""
+    row = conn.execute(
+        "SELECT MIN(rating), MAX(rating) FROM users WHERE rating IS NOT NULL"
+    ).fetchone()
+    derived = bool(row and row[0] is not None and row[1] is not None and row[0] != row[1])
+    if derived:
+        ref_min, ref_max = int(row[0]), int(row[1])
+    else:
+        ref_min, ref_max = config.REF_MIN_RATING, config.REF_MAX_RATING
+    band_lo = int(round(config.RATED_BAND_MIN_FACTOR * ref_min))
+    band_hi = int(round(config.RATED_BAND_MAX_FACTOR * ref_max))
+    if band_hi <= band_lo:                      # pathological refs -> safe spread
+        band_lo, band_hi = int(0.8 * config.REF_MIN_RATING), int(0.9 * config.REF_MAX_RATING)
+    return band_lo, band_hi, ref_min, ref_max, derived
+
+
+def assign_ratings(users, contests_by_id, band_lo, band_hi, target_rated_n,
+                   rng, rating_ins):
+    """Make exactly ``target_rated_n`` users rated, the rest unrated (NULL).
+
+    Eligibility = entered >=1 rated contest.  The most engaged eligible users
+    are chosen (so rated accounts are the active ones), and each gets a final
+    rating placed by its *skill rank* within ``[band_lo, band_hi]`` -- stronger
+    users sit higher in the band but none can exceed ``band_hi`` (= 0.9*max), so
+    none can top the real leaderboard.  A converging rating_updates history is
+    emitted per rated user, every value clamped into the band.
+
+    Returns the number of users actually rated (== target unless too few
+    eligible)."""
     for u in users:
-        rated = [cid for cid in set(u["contests"]) if contests_by_id[cid]["rated"]]
-        rated.sort(key=lambda cid: contests_by_id[cid]["start"])
+        rated = sorted((cid for cid in set(u["contests"]) if contests_by_id[cid]["rated"]),
+                       key=lambda cid: contests_by_id[cid]["start"])
         u["_rated_contests"] = rated
-        if rated and u["wants_rating"]:
-            u["rating"] = u["rating_target"]
-        else:
-            u["rating"] = None
+        u["rating"] = None
 
+    cohort_rank = {name: i for i, name in enumerate(config.COHORT_ORDER)}
+    eligible = [u for u in users if u["_rated_contests"]]
+    # Most engaged first: cohort tier, then #rated contests, then skill.
+    eligible.sort(key=lambda u: (cohort_rank[u["cohort"]], len(u["_rated_contests"]), u["skill"]),
+                  reverse=True)
+    chosen = eligible[:target_rated_n]
 
-def assign_ratings(users, contests_by_id, rng, rating_ins):
-    """Emit a rating_updates history per rated user that converges exactly on
-    the (already band-adjusted) final ``user['rating']``.
+    if chosen:
+        skills = [u["skill"] for u in chosen]
+        smin, smax = min(skills), max(skills)
+        srange = (smax - smin) or 1.0
+        span = band_hi - band_lo
+        start_clamped = clamp(config.RATING_START, band_lo, band_hi)
+        for u in chosen:
+            # Map latent skill linearly onto the band (+ small noise) so the
+            # rated population mirrors the cohort skill pyramid -- more
+            # lower-rated users, fewer near the ceiling -- while staying within
+            # [band_lo, band_hi].
+            pos = clamp((u["skill"] - smin) / srange + rng.gauss(0, 0.04), 0.0, 1.0)
+            target = int(clamp(round(band_lo + span * pos), band_lo, band_hi))
+            u["rating"] = target
 
-    Must run AFTER :func:`enforce_rating_band` so the last update equals the
-    user's live rating."""
-    for u in users:
-        target = u["rating"]
-        rated_contests = u.get("_rated_contests", [])
-        if target is None or not rated_contests:
-            continue
-        prev = config.RATING_START
-        k = len(rated_contests)
-        snapshots = u.setdefault("rating_snapshots", {})
-        for j, cid in enumerate(rated_contests, start=1):
-            contest = contests_by_id[cid]
-            # Smooth convergence toward target with shrinking noise + small dips.
-            frac = j / k
-            ideal = config.RATING_START + (target - config.RATING_START) * (frac ** 0.85)
-            noise = rng.gauss(0, max(60 * (1 - frac), 12))
-            new_rating = int(clamp(ideal + noise, config.RATING_MIN, config.RATING_MAX))
-            if j == k:
-                new_rating = target  # land exactly on the live rating
-            snapshots[cid] = prev if j > 1 else None
-            rating_ins.add((u["id"], cid, new_rating, fmt(contest["end"])))
-            prev = new_rating
-
-
-def enforce_rating_band(users, rng):
-    """Guarantee ~TARGET_BAND_FRACTION of *all* users sit in TARGET_BAND.
-
-    Adjusts only borderline ratings and recruits rated-contest participants who
-    had opted out, so cohort coherence is preserved.  Must run BEFORE
-    :func:`assign_ratings` so the emitted history converges on the final value.
-    Returns (realised_fraction_before, realised_fraction_after)."""
-    lo, hi = config.TARGET_BAND
-    total = len(users)
-    target_n = int(round(config.TARGET_BAND_FRACTION * total))
-
-    def in_band(u):
-        return u["rating"] is not None and lo <= u["rating"] <= hi
-
-    before = sum(in_band(u) for u in users) / total
-    cur = int(before * total)
-
-    if cur < target_n:
-        # 1) Promote rated users just below the band, closest first.
-        cand = sorted((u for u in users if u["rating"] is not None and u["rating"] < lo),
-                      key=lambda u: lo - u["rating"])
-        for u in cand:
-            if cur >= target_n:
-                break
-            u["rating"] = lo + rng.randint(0, 80)
-            cur += 1
-        # 2) Recruit users who DID play a rated contest but opted out of rating
-        #    (rating None, _rated_contests non-empty).  Highest skill first so
-        #    the new rating is coherent with their problem-solving history.
-        if cur < target_n:
-            cand = sorted((u for u in users
-                           if u["rating"] is None and u.get("_rated_contests")),
-                          key=lambda u: -u["skill"])
-            for u in cand:
-                if cur >= target_n:
-                    break
-                u["wants_rating"] = True
-                u["rating"] = int(clamp(rng.gauss((lo + hi) / 2, (hi - lo) / 5), lo, hi))
-                cur += 1
-        # 3) Last resort: pull a few elites down into the band.
-        if cur < target_n:
-            cand = sorted((u for u in users if u["rating"] is not None and u["rating"] > hi),
-                          key=lambda u: u["rating"] - hi)
-            for u in cand:
-                if cur >= target_n:
-                    break
-                u["rating"] = hi - rng.randint(0, 80)
-                cur += 1
-    elif cur > target_n:
-        # Demote the lowest in-band users to just under the band.
-        cand = sorted((u for u in users if in_band(u)), key=lambda u: u["rating"])
-        for u in cand:
-            if cur <= target_n:
-                break
-            u["rating"] = lo - 1 - rng.randint(0, 100)
-            cur -= 1
-
-    after = sum(in_band(u) for u in users) / total
-    return before, after
+            # Converging history, every update kept inside the band.
+            rc = u["_rated_contests"]
+            k = len(rc)
+            prev = start_clamped
+            snapshots = u.setdefault("rating_snapshots", {})
+            for j, cid in enumerate(rc, start=1):
+                frac = j / k
+                ideal = start_clamped + (target - start_clamped) * (frac ** 0.85)
+                noise = rng.gauss(0, max(55 * (1 - frac), 10))
+                new_rating = int(clamp(ideal + noise, band_lo, band_hi))
+                if j == k:
+                    new_rating = target          # land exactly on the live rating
+                snapshots[cid] = int(prev) if j > 1 else None
+                rating_ins.add((u["id"], cid, new_rating, fmt(contests_by_id[cid]["end"])))
+                prev = new_rating
+    return len(chosen)
 
 
 # ---------------------------------------------------------------------------
@@ -1182,14 +1158,21 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
         "INSERT INTO rating_updates (user_id, contest_id, rating, date) VALUES (?,?,?,?)",
         config.BATCH_SIZE,
     )
-    # Order matters: fix final ratings (mark + enforce band) BEFORE emitting the
-    # rating history so each user's last rating_update equals their live rating.
-    mark_rated(user_list, contests_by_id)
-    before, after = enforce_rating_band(user_list, rng)
-    assign_ratings(user_list, contests_by_id, rng, rating_ins)
+    # Rated population: 40% of generated users get a rating, all inside the
+    # [0.8*min, 0.9*max] band so none can top the real leaderboard.
+    band_lo, band_hi, ref_min, ref_max, derived = resolve_rating_band(conn)
+    target_rated_n = int(round(config.RATED_FRACTION * n_users))
+    n_rated = assign_ratings(user_list, contests_by_id, band_lo, band_hi,
+                             target_rated_n, rng, rating_ins)
     rating_ins.flush()
-    log(f"        rating band [{config.TARGET_BAND[0]},{config.TARGET_BAND[1]}]"
-        f" fraction: {before:.1%} -> {after:.1%} (target {config.TARGET_BAND_FRACTION:.0%})")
+    log(f"        rating refs ({'derived from real users' if derived else 'config default'}): "
+        f"min={ref_min} max={ref_max} -> band [{band_lo}, {band_hi}]")
+    log(f"        rated users: {n_rated}/{n_users} "
+        f"({n_rated / n_users:.1%}, target {config.RATED_FRACTION:.0%}); "
+        f"the other {n_users - n_rated} are unrated (NULL)")
+    if n_rated < target_rated_n:
+        log(f"        note: only {n_rated} users played a rated contest; "
+            f"raise CONTEST_JOIN_PROB / rated-contest share to reach the target")
 
     finalize_contests(conn, users_by_id, contests, contest_part)
 
@@ -1216,7 +1199,9 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
         "problems": problems["n"],
         "contests": len(contests),
         "rating_updates": rating_ins.total,
-        "band_fraction": after,
+        "rated_users": n_rated,
+        "rated_fraction": round(n_rated / n_users, 4) if n_users else 0,
+        "rating_band": [band_lo, band_hi],
         "db_path": os.path.abspath(db_path),
     }
     conn.close()

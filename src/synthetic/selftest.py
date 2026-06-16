@@ -132,17 +132,27 @@ def _run(n_users, sub_target, seed, verbose):
         assert u["total_points"] == sum(pts[p] for p in pids), "total_points mismatch"
 
     rating_sink = _Sink()
-    g.mark_rated(users, contests_by_id)
-    before_f, after_f = g.enforce_rating_band(users, rng)
-    g.assign_ratings(users, contests_by_id, rng, rating_sink)
+    band_lo = int(round(config.RATED_BAND_MIN_FACTOR * config.REF_MIN_RATING))
+    band_hi = int(round(config.RATED_BAND_MAX_FACTOR * config.REF_MAX_RATING))
+    target_rated_n = int(round(config.RATED_FRACTION * n_users))
+    n_rated = g.assign_ratings(users, contests_by_id, band_lo, band_hi,
+                               target_rated_n, rng, rating_sink)
     last = {}
     for uid, cid, rating, date in rating_sink.rows:
         last[uid] = rating
+        assert band_lo <= rating <= band_hi, "rating_update outside band"
     for u in users:
         if u["rating"] is not None:
             assert last.get(u["id"]) == u["rating"], "live rating != last update"
+            assert band_lo <= u["rating"] <= band_hi, "rating outside band"
+            assert u["_rated_contests"], "rated user without rated-contest participation"
         else:
             assert u["id"] not in last, "unrated user has rating updates"
+    rated_vals = [u["rating"] for u in users if u["rating"] is not None]
+    # 40% rated (or all eligible if fewer participated), none above the ceiling.
+    assert n_rated == len(rated_vals)
+    assert n_rated <= target_rated_n + 0  # never exceeds the target
+    assert all(r <= band_hi for r in rated_vals), "a synthetic user can top the leaderboard"
 
     for c in contests:
         for p in c["problems"]:
@@ -150,9 +160,6 @@ def _run(n_users, sub_target, seed, verbose):
                 fp = dynamic_score(p["score_min"], p["score_max"], p["score_users"], p["solvers"])
                 assert p["score_min"] <= fp <= p["score_max"], "dyn score out of range"
 
-    lo, hi = config.TARGET_BAND
-    rated_vals = [u["rating"] for u in users if u["rating"] is not None]
-    in_band = sum(1 for r in rated_vals if lo <= r <= hi) / len(users)
     ac_rate = 100 * sum(r[4] for r in sub_sink.rows) / len(sub_sink.rows)
     pr = sum(1 for r in sub_sink.rows if r[3] is None)
     cn = len(sub_sink.rows) - pr
@@ -162,8 +169,8 @@ def _run(n_users, sub_target, seed, verbose):
         "practice_rows": pr, "contest_rows": cn,
         "problem_solved": len(solved_sink.rows), "contest_solved": len(csolved_sink.rows),
         "rated_users": len(rated_vals),
-        "band_fraction_pct": round(100 * in_band, 1),
-        "band_enforce": (round(100 * before_f, 1), round(100 * after_f, 1)),
+        "rated_fraction_pct": round(100 * len(rated_vals) / n_users, 1),
+        "rating_band": (band_lo, band_hi),
         "rating_range": (min(rated_vals), max(rated_vals)) if rated_vals else None,
     }
     if verbose:

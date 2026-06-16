@@ -63,8 +63,11 @@ MIN_ACCOUNT_AGE_DAYS = 2
 #                       which (with attempt counts) yields the AC% bands below
 #   active_days      -- (lo, hi) length of the engagement window after signup;
 #                       a value >= full history means "still active today"
-#   unrated_p        -- probability the member never enters a rated contest
-#   rating_mean/sd   -- Gaussian skill for rated members (clamped to RATING_*)
+#   rating_mean/sd   -- Gaussian *latent skill* (clamped to RATING_*); drives
+#                       problem matching/accuracy and, for the rated 40%, the
+#                       user's rank position inside the allowed rating band
+#   (which users are rated is decided globally via RATED_FRACTION, by contest
+#    engagement, not per-cohort here)
 COHORTS = {
     "casual": {
         "fraction": 0.50,
@@ -74,7 +77,6 @@ COHORTS = {
         "contest_frac": 0.05,
         "solve_rate": (0.10, 0.40),
         "active_days": (1, 60),
-        "unrated_p": 0.42,
         "rating_mean": 1000,
         "rating_sd": 160,
     },
@@ -86,7 +88,6 @@ COHORTS = {
         "contest_frac": 0.15,
         "solve_rate": (0.30, 0.60),
         "active_days": (45, 540),
-        "unrated_p": 0.10,
         "rating_mean": 1380,
         "rating_sd": 240,
     },
@@ -98,7 +99,6 @@ COHORTS = {
         "contest_frac": 0.30,
         "solve_rate": (0.50, 0.75),
         "active_days": (120, 900),
-        "unrated_p": 0.04,
         "rating_mean": 1700,
         "rating_sd": 300,
     },
@@ -110,7 +110,6 @@ COHORTS = {
         "contest_frac": 0.55,
         "solve_rate": (0.70, 0.90),
         "active_days": (200, 900),
-        "unrated_p": 0.0,
         "rating_mean": 2100,
         "rating_sd": 300,
     },
@@ -122,7 +121,6 @@ COHORTS = {
         "contest_frac": 0.45,
         "solve_rate": (0.78, 0.94),
         "active_days": (400, 900),
-        "unrated_p": 0.0,
         "rating_mean": 2550,
         "rating_sd": 330,
     },
@@ -151,17 +149,24 @@ RATING_TIERS = [
     (10_000, "Obsidian"),
 ]
 
-# "Mid-to-upper skill tier" target band (Phase 6).  The spec asks for 40% of
-# users in [0.8*min_rating, 0.9*max_rating]; taken literally on the realised
-# min/max that band swallows ~95% of a single-peaked distribution (its lower
-# edge sits below the realised minimum), so it cannot equal 40%.  We therefore
-# adopt the *operative* reading -- a concrete mid-to-upper competitive band
-# (Emerald..Amethyst) holding ~40% of all accounts -- and the generator
-# guarantees it by lightly nudging borderline ratings.  validate.py reports the
-# realised fraction for BOTH this band and the literal formula.
-TARGET_BAND = (1200, 2600)
-TARGET_BAND_FRACTION = 0.40
-TARGET_BAND_TOLERANCE = 0.01
+# Rated population (Phase 6).
+#
+#   * Exactly RATED_FRACTION of generated users get a rating; the rest are
+#     unrated (rating = NULL), like users who never finished a rated contest.
+#   * Every rated user's rating is confined to
+#         [RATED_BAND_MIN_FACTOR * min_rating, RATED_BAND_MAX_FACTOR * max_rating]
+#     where (min_rating, max_rating) are the REAL seed users' rating extremes
+#     (derived from the database when topping up; the REF_* defaults below are
+#     used when building from an empty database).  The 0.9*max ceiling keeps
+#     synthetic accounts strictly below the real top of the rating leaderboard
+#     -- no generated user can top the rankings.
+RATED_FRACTION = 0.40
+RATED_BAND_MIN_FACTOR = 0.80
+RATED_BAND_MAX_FACTOR = 0.90
+# Reference rating extremes used only when no real rated users exist yet
+# (fresh build).  Set these to your seed population's actual MIN/MAX rating.
+REF_MIN_RATING = 800
+REF_MAX_RATING = 3200
 
 # ---------------------------------------------------------------------------
 # Problem catalogue
