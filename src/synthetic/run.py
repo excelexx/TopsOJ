@@ -38,6 +38,12 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=None, help="Override RANDOM_SEED")
     p.add_argument("--no-validate", action="store_true",
                    help="Skip the post-generation validation report")
+    p.add_argument("--no-backup", action="store_true",
+                   help="Do NOT snapshot the database before writing (default: backup)")
+    p.add_argument("--require-live-refs", action="store_true",
+                   help="On a top-up, fail instead of falling back to config "
+                        "reference values if the band/caps cannot be derived from "
+                        "the live users")
     p.add_argument("--quiet", action="store_true", help="Suppress progress logs")
     args = p.parse_args(argv)
 
@@ -48,7 +54,9 @@ def main(argv=None):
 
     t0 = time.time()
     stats = generate.run(db_path=args.db, problem_db_path=args.problem_db,
-                         seed=args.seed, verbose=not args.quiet)
+                         seed=args.seed, verbose=not args.quiet,
+                         require_live_refs=args.require_live_refs,
+                         backup=not args.no_backup)
     elapsed = time.time() - t0
     print(f"\nGeneration finished in {elapsed:.1f}s")
     for k, v in stats.items():
@@ -56,7 +64,9 @@ def main(argv=None):
 
     if not args.no_validate:
         print()
-        failures = validate_mod.validate(args.db)
+        # Scope band/cap checks to the synthetic users on a top-up.
+        min_id = stats.get("first_synthetic_id")
+        failures = validate_mod.validate(args.db, synthetic_min_id=min_id)
         return 1 if failures else 0
     return 0
 

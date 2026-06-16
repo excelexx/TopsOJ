@@ -28,9 +28,10 @@ import bisect
 import math
 import os
 import random
+import shutil
 import sqlite3
 import sys
-from datetime import timedelta
+from datetime import datetime, timedelta
 from itertools import accumulate
 
 # Support both ``python -m synthetic.run`` (package) and direct execution.
@@ -295,7 +296,8 @@ def load_existing_problems(conn):
     import re
     rows = conn.execute(
         "SELECT id, name, point_value, category, flag FROM problems "
-        "WHERE COALESCE(contest_problem,0)=0 AND COALESCE(draft,0)=0"
+        "WHERE COALESCE(contest_problem,0)=0 AND COALESCE(draft,0)=0 "
+        "AND COALESCE(private,0)=0"
     ).fetchall()
     ids, names, ratings, pops, points, cats, mcqs, flags = ([] for _ in range(8))
     ranks = list(range(1, len(rows) + 1))
@@ -1045,19 +1047,82 @@ def write_users(conn, users):
 # Orchestration
 # ---------------------------------------------------------------------------
 def _tune_for_bulk_load(conn):
-    conn.execute("PRAGMA journal_mode=MEMORY")
-    conn.execute("PRAGMA synchronous=OFF")
+    """Crash-safe bulk-load tuning.
+
+    WAL + synchronous=NORMAL never corrupts the database on a process crash or
+    power loss (unlike journal_mode=MEMORY / synchronous=OFF, which leave no
+    on-disk journal to roll back an interrupted load), while a large page cache
+    and in-memory temp store keep the 1M-row load fast.  busy_timeout lets the
+    load wait for the app's locks instead of failing instantly with "database is
+    locked"."""
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA synchronous=NORMAL")
+    conn.execute("PRAGMA busy_timeout=60000")
     conn.execute("PRAGMA temp_store=MEMORY")
     conn.execute("PRAGMA cache_size=-200000")
 
 
 def _restore_pragmas(conn):
-    conn.execute("PRAGMA journal_mode=WAL")
+    """Leave the file in the app's expected state and fold the WAL back in."""
     conn.execute("PRAGMA synchronous=NORMAL")
+    try:
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    except Exception:
+        pass
 
 
-def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
-    """Generate the synthetic dataset.  Returns a stats dict."""
+def _targets_met(db_path):
+    """Read-only check: is the database already at/above the configured targets?
+
+    Used to skip the backup + the whole load on a no-op re-run.  Never writes
+    (a missing table or file just means 'not met')."""
+    if not (os.path.exists(db_path) and os.path.getsize(db_path) > 0):
+        return False
+    conn = sqlite3.connect(db_path)
+    try:
+        u = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        s = conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0]
+    except sqlite3.OperationalError:
+        return False
+    finally:
+        conn.close()
+    return u >= config.USER_TARGET or s >= config.SUBMISSION_TARGET
+
+
+def _backup_db(path, log):
+    """Take a consistent online snapshot of ``path`` to ``path.bak-<ts>``.
+
+    Uses SQLite's backup API so the copy is transactionally consistent and folds
+    in any WAL content -- safe even if the app is reading.  No-op when the file
+    is missing or empty."""
+    if not (os.path.exists(path) and os.path.getsize(path) > 0):
+        return None
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    bak = f"{path}.bak-{ts}"
+    src = sqlite3.connect(path)
+    dst = sqlite3.connect(bak)
+    try:
+        with dst:
+            src.backup(dst)
+    finally:
+        dst.close()
+        src.close()
+    log(f"[backup] {path} -> {bak} ({os.path.getsize(bak):,} bytes)")
+    return bak
+
+
+def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
+        require_live_refs=False, backup=True):
+    """Generate the synthetic dataset.  Returns a stats dict.
+
+    The whole data load runs in a single, crash-safe transaction: on any error
+    it is rolled back, leaving the database exactly as it was found.
+
+    ``require_live_refs``: when topping up a non-empty database, raise instead of
+    silently falling back to the config reference values if the rating band /
+    leaderboard caps cannot be derived from the existing (live) users.
+    ``backup``: snapshot the existing database(s) to ``*.bak-<timestamp>`` before
+    touching them (default on)."""
     db_path = db_path or config.DATABASE_PATH
     problem_db_path = problem_db_path or config.PROBLEM_DATABASE_PATH
     rng = random.Random(seed if seed is not None else config.RANDOM_SEED)
@@ -1065,6 +1130,18 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
     def log(*a):
         if verbose:
             print(*a, flush=True)
+
+    # Skip everything (including the backup) when there's nothing to add.
+    if _targets_met(db_path):
+        log("[plan] targets already met; nothing to do.")
+        return {"users_added": 0, "submissions_added": 0,
+                "db_path": os.path.abspath(db_path)}
+
+    # Back up the live database(s) up-front -- BEFORE any schema change -- so the
+    # run is always recoverable.
+    if backup:
+        _backup_db(db_path, log)
+        _backup_db(problem_db_path, log)
 
     # Password hash (one pbkdf2, reused for all rows).
     try:
@@ -1076,33 +1153,87 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
                    "54e768d242aee475aadf1fa9e6c30aa02997f")
 
     conn = sqlite3.connect(db_path)
-    _tune_for_bulk_load(conn)
-    schema.ensure_schema(conn)
-    schema.ensure_admin(conn)
-
     pconn = sqlite3.connect(problem_db_path)
-    schema.ensure_problem_db(pconn)
+    try:
+        _tune_for_bulk_load(conn)
+        schema.ensure_schema(conn)
+        schema.ensure_admin(conn)
+        schema.ensure_problem_db(pconn)
 
-    # --- how much to generate (additive top-up) -------------------------------
-    existing_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-    existing_subs = conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0]
-    max_uid = conn.execute("SELECT COALESCE(MAX(id), 0) FROM users").fetchone()[0]
-    n_users = max(0, config.USER_TARGET - existing_users)
-    sub_target = max(0, config.SUBMISSION_TARGET - existing_subs)
-    log(f"[plan] existing users={existing_users} submissions={existing_subs}")
-    log(f"[plan] generating users={n_users} submissions={sub_target}")
-    if n_users == 0 or sub_target == 0:
-        log("[plan] targets already met; nothing to do.")
-        conn.commit(); conn.close(); pconn.close()
-        return {"users_added": 0, "submissions_added": 0}
+        # --- how much to generate (additive top-up) -----------------------
+        existing_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        existing_subs = conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0]
+        max_uid = conn.execute("SELECT COALESCE(MAX(id), 0) FROM users").fetchone()[0]
+        n_users = max(0, config.USER_TARGET - existing_users)
+        sub_target = max(0, config.SUBMISSION_TARGET - existing_subs)
+        log(f"[plan] existing users={existing_users} submissions={existing_subs}")
+        log(f"[plan] generating users={n_users} submissions={sub_target}")
+        if n_users == 0 or sub_target == 0:
+            log("[plan] targets already met; nothing to do.")
+            conn.commit()
+            return {"users_added": 0, "submissions_added": 0,
+                    "db_path": os.path.abspath(db_path)}
 
-    names = NameFactory(rng)
-    # Reserve existing usernames/emails to avoid collisions on top-up.
-    for row in conn.execute("SELECT username, email FROM users"):
-        if row[0]:
-            names.used_names.add(row[0].lower())
-        if row[1]:
-            names.used_emails.add(row[1])
+        # --- reference band + leaderboard caps, derived from the LIVE users --
+        # Computed before any synthetic row is inserted, so MIN/MAX see only the
+        # real seed population.  These bound synthetic ratings/points/solves
+        # below the real top so no synthetic account tops any leaderboard.
+        points_cap, solved_cap, caps_derived = resolve_leaderboard_caps(conn)
+        band_lo, band_hi, ref_min, ref_max, band_derived = resolve_rating_band(conn)
+        first_synth_id = max_uid + 1
+        real_seed = existing_users > 1  # more than just the seeded admin
+        caps_on = bool(getattr(config, "CAP_LEADERBOARDS", True))
+        caps_ok = (not caps_on) or caps_derived
+        if real_seed:
+            if not (band_derived and caps_ok):
+                msg = ("could not derive rating band / leaderboard caps from the "
+                       "live users (no rated users and/or zero points present)")
+                if require_live_refs:
+                    raise RuntimeError(
+                        msg + "; refusing to fall back to config REF_* values "
+                        "(require_live_refs=True)")
+                log("WARNING:", msg, "-- falling back to config REF_* defaults")
+            log(f"[refs] from live data: rating min/max [{ref_min},{ref_max}] "
+                f"(derived={band_derived}); leaderboard caps derived={caps_derived}")
+        cap_str = ("disabled" if not caps_on
+                   else f"<= {points_cap} points / {solved_cap} solved")
+        log(f"[refs] synthetic rating band [{band_lo}, {band_hi}]; caps {cap_str}; "
+            f"first synthetic id = {first_synth_id}")
+
+        names = NameFactory(rng)
+        # Reserve existing usernames/emails to avoid collisions on top-up.
+        for row in conn.execute("SELECT username, email FROM users"):
+            if row[0]:
+                names.used_names.add(row[0].lower())
+            if row[1]:
+                names.used_emails.add(row[1])
+
+        stats = _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target,
+                          max_uid, names, points_cap, solved_cap, band_lo, band_hi,
+                          ref_min, ref_max, band_derived, caps_derived, first_synth_id,
+                          verbose)
+        conn.commit()
+        _restore_pragmas(conn)
+        conn.commit()
+        stats["db_path"] = os.path.abspath(db_path)
+        log("[done]", stats)
+        return stats
+    except BaseException:
+        try:
+            conn.rollback()
+            log("[error] rolled back; database left unchanged")
+        except Exception:
+            pass
+        raise
+    finally:
+        conn.close()
+        pconn.close()
+
+
+def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, names,
+              points_cap, solved_cap, band_lo, band_hi, ref_min, ref_max,
+              band_derived, caps_derived, first_synth_id, verbose):
+    """Heavy generation stages (run inside run()'s transaction)."""
 
     # --- catalogue + calendar -------------------------------------------------
     # Seed a fresh catalogue + calendar only when the platform is empty; against
@@ -1182,17 +1313,6 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
     sampler = ProblemSampler(problems)
     contest_part: dict = {}
 
-    # Leaderboard caps (points / solves): derived from the real seed users
-    # present before any synthetic row is inserted, so synthetic accounts stay
-    # below the real top of every board.
-    points_cap, solved_cap, caps_derived = resolve_leaderboard_caps(conn)
-    if caps_derived:
-        log(f"        leaderboard caps from real users: "
-            f"<= {points_cap} points, <= {solved_cap} solved (0.9*real max)")
-    else:
-        log(f"        leaderboard caps (fresh-build defaults): "
-            f"<= {points_cap} points, <= {solved_cap} solved")
-
     done = 0
     for u in user_list:
         # Contests first; spill any unused contest budget back to practice so
@@ -1223,13 +1343,12 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
         config.BATCH_SIZE,
     )
     # Rated population: 40% of generated users get a rating, all inside the
-    # [0.8*min, 0.9*max] band so none can top the real leaderboard.
-    band_lo, band_hi, ref_min, ref_max, derived = resolve_rating_band(conn)
+    # [0.8*min, 0.9*max] band (resolved from the live users in run()).
     target_rated_n = int(round(config.RATED_FRACTION * n_users))
     n_rated = assign_ratings(user_list, contests_by_id, band_lo, band_hi,
                              target_rated_n, rng, rating_ins)
     rating_ins.flush()
-    log(f"        rating refs ({'derived from real users' if derived else 'config default'}): "
+    log(f"        rating refs ({'derived from real users' if band_derived else 'config default'}): "
         f"min={ref_min} max={ref_max} -> band [{band_lo}, {band_hi}]")
     log(f"        rated users: {n_rated}/{n_users} "
         f"({n_rated / n_users:.1%}, target {config.RATED_FRACTION:.0%}); "
@@ -1253,11 +1372,7 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
     log("[6/6] writing user rows ...")
     write_users(conn, {"list": user_list, "_pw_hash": pw_hash})
 
-    conn.commit()
-    _restore_pragmas(conn)
-    conn.commit()
-
-    stats = {
+    return {
         "users_added": n_users,
         "submissions_added": sub_ins.total,
         "problems": problems["n"],
@@ -1267,12 +1382,10 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
         "rated_fraction": round(n_rated / n_users, 4) if n_users else 0,
         "rating_band": [band_lo, band_hi],
         "leaderboard_caps": {"points": points_cap, "solved": solved_cap},
-        "db_path": os.path.abspath(db_path),
+        "caps_derived_from_live": bool(caps_derived),
+        "band_derived_from_live": bool(band_derived),
+        "first_synthetic_id": first_synth_id,
     }
-    conn.close()
-    pconn.close()
-    log("[done]", stats)
-    return stats
 
 
 if __name__ == "__main__":

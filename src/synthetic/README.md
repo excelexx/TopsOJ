@@ -262,6 +262,49 @@ cohort/contest parameters; proportions hold at 10k/1M):
 
 ---
 
+## Running against a live / production database
+
+The reference values that keep synthetic users off the leaderboards — the rating
+`min`/`max` and the points/solves champion maxima — are **read from the database
+at generation time**, so when you run against your real instance they come from
+your real users automatically. The run logs them:
+
+```
+[refs] from live data: rating min/max [903,3014] (derived=True); leaderboard caps derived=True
+[refs] synthetic rating band [722, 2712]; caps <= 5414 points / 558 solved; first synthetic id = 2718
+```
+
+Safety properties built in:
+
+- **Automatic backup.** Before touching anything, the existing `database.db` (and
+  `problemdatabase.db`) are snapshotted to `*.bak-<timestamp>` via SQLite's online
+  backup API (consistent, WAL-aware). Disable with `--no-backup`. The backup is
+  skipped on a no-op run.
+- **Crash-safe & atomic.** The entire load is one transaction under
+  `WAL`/`synchronous=NORMAL`; on any error (or crash) it rolls back and the
+  database is left exactly as it was. No partial or orphaned rows.
+- **Additive & idempotent.** It only inserts new rows (new user ids ≥ the current
+  max) and never updates existing users; re-running once targets are met is a
+  no-op.
+- **`--require-live-refs`.** Fail loudly instead of falling back to the config
+  `REF_*` defaults if the band/caps can't be derived from live users.
+
+**Recommended production workflow (zero app downtime, derives from live data):**
+
+```bash
+cd src
+cp database.db database.db.new                     # copy holds the real users
+python -m synthetic.run --db database.db.new        # derives refs from the copy
+python -m synthetic.validate database.db.new --synthetic-min-id <first_synthetic_id>
+mv database.db.new database.db                       # atomic swap (brief pause)
+```
+
+`first_synthetic_id` is printed in the run summary. Generating on a copy avoids
+holding a multi-minute write lock on the live file (a single large transaction
+would otherwise block the app's writes); the final `mv` is instantaneous. If you
+instead run directly against the live file, do it in a maintenance window — the
+automatic backup still protects you.
+
 ## Tuning
 
 Edit `config.py` (or pass `--users/--submissions/--seed`). The budget allocator
