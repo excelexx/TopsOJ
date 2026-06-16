@@ -1,0 +1,1229 @@
+"""TopsOJ synthetic-data generator.
+
+Builds (or tops up) a TopsOJ ``database.db`` to a target scale of
+``config.USER_TARGET`` users / ``config.SUBMISSION_TARGET`` submissions with
+behaviourally-coherent histories.  See ``README.md`` for the data-model
+discovery and the modelling rationale; see ``config.py`` for every knob.
+
+The pipeline (each stage streams to SQLite in batches):
+
+  1. schema bootstrap + admin seed
+  2. problem catalogue          (latent difficulty + Zipf popularity)
+  3. contest calendar           (problem sets, dynamic/static scoring)
+  4. user population            (cohorts, lifecycles, latent skill, budgets)
+  5. activity simulation        (practice + contest submissions, all derived
+                                 rows: problem_solved, contest_solved,
+                                 contest_users, rating_updates, bookmarks,
+                                 interest)
+  6. aggregate finalisation     (total_points, problems_solved,
+                                 contests_completed, rating, streaks)
+  7. rating-band enforcement    (Phase 6 mid-to-upper target)
+
+Nothing here is run on import; call :func:`run`.
+"""
+
+from __future__ import annotations
+
+import bisect
+import math
+import os
+import random
+import sqlite3
+import sys
+from datetime import timedelta
+from itertools import accumulate
+
+# Support both ``python -m synthetic.run`` (package) and direct execution.
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from synthetic import config, schema
+    from synthetic.scoring import dynamic_score
+else:
+    from . import config, schema
+    from .scoring import dynamic_score
+
+
+# ---------------------------------------------------------------------------
+# Small numeric helpers
+# ---------------------------------------------------------------------------
+def sigmoid(x: float) -> float:
+    if x < -60:
+        return 0.0
+    if x > 60:
+        return 1.0
+    return 1.0 / (1.0 + math.exp(-x))
+
+
+def clamp(x, lo, hi):
+    return lo if x < lo else hi if x > hi else x
+
+
+def fmt(dt) -> str:
+    """Format as the naive-UTC string SQLite's datetime('now') produces."""
+    return dt.strftime("%Y-%m-%d %H:%M:%S")
+
+
+def rating_tier(rating) -> str:
+    if rating is None:
+        return "Unrated"
+    for upper, name in config.RATING_TIERS:
+        if rating <= upper:
+            return name
+    return config.RATING_TIERS[-1][1]
+
+
+# ---------------------------------------------------------------------------
+# Batched inserter
+# ---------------------------------------------------------------------------
+class Inserter:
+    """Buffers rows per table and flushes via executemany in BATCH_SIZE chunks."""
+
+    def __init__(self, conn: sqlite3.Connection, sql: str, batch: int):
+        self.conn = conn
+        self.sql = sql
+        self.batch = batch
+        self.buf: list = []
+        self.total = 0
+
+    def add(self, row: tuple) -> None:
+        self.buf.append(row)
+        if len(self.buf) >= self.batch:
+            self.flush()
+
+    def flush(self) -> None:
+        if self.buf:
+            self.conn.executemany(self.sql, self.buf)
+            self.total += len(self.buf)
+            self.buf.clear()
+
+
+# ---------------------------------------------------------------------------
+# Name / identifier generation
+# ---------------------------------------------------------------------------
+_ADJ = [
+    "swift", "lunar", "crimson", "quantum", "azure", "golden", "silent", "cosmic",
+    "rapid", "stellar", "frozen", "amber", "violet", "noble", "mystic", "turbo",
+    "hyper", "prime", "vivid", "lucid", "brave", "clever", "fuzzy", "sleek",
+    "epic", "neon", "iron", "shadow", "solar", "polar", "rogue", "zen", "blitz",
+    "echo", "pixel", "vortex", "delta", "sigma", "omega", "nova", "apex", "flux",
+]
+_NOUN = [
+    "fox", "matrix", "raven", "comet", "tiger", "falcon", "cipher", "vertex",
+    "proof", "lemma", "theorem", "prime", "vector", "tensor", "kernel", "graph",
+    "node", "byte", "quark", "photon", "atlas", "phoenix", "dragon", "otter",
+    "wolf", "hawk", "lynx", "panda", "koala", "badger", "mathlete", "solver",
+    "wizard", "ninja", "samurai", "ranger", "pilot", "scholar", "ace", "sage",
+]
+_PREFIX = ["", "", "", "the", "mr", "dr", "lil", "big", "real", "pro", "xX", "team"]
+_LEET = {"a": "4", "e": "3", "i": "1", "o": "0", "s": "5", "t": "7"}
+
+
+class NameFactory:
+    def __init__(self, rng: random.Random):
+        self.rng = rng
+        self.used_names: set = set()
+        self.used_emails: set = set()
+        self.domains = ["gmail.com", "outlook.com", "topsoj.org", "proton.me",
+                        "yahoo.com", "icloud.com", "hotmail.com", "edu.org"]
+
+    def _candidate(self) -> str:
+        r = self.rng
+        style = r.random()
+        adj, noun = r.choice(_ADJ), r.choice(_NOUN)
+        if style < 0.30:
+            base = f"{adj}{noun}"
+        elif style < 0.55:
+            base = f"{adj}_{noun}"
+        elif style < 0.75:
+            base = f"{r.choice(_PREFIX)}{noun}{r.randint(1, 999)}"
+        elif style < 0.90:
+            base = "".join(_LEET.get(c, c) for c in f"{adj}{noun}")
+        else:
+            base = f"{noun}{r.choice(['','_'])}{r.randint(2000, 2012)}"
+        base = base.strip("_")[:16] or noun
+        if r.random() < 0.45:
+            base = f"{base}{r.randint(1, 99)}"
+        return base[:20]
+
+    def username(self) -> str:
+        for _ in range(40):
+            name = self._candidate()
+            if name and name.lower() not in self.used_names:
+                self.used_names.add(name.lower())
+                return name
+        # Deterministic fallback guarantees uniqueness.
+        i = len(self.used_names)
+        while True:
+            name = f"user{i}"[:20]
+            if name.lower() not in self.used_names:
+                self.used_names.add(name.lower())
+                return name
+            i += 1
+
+    def email(self, username: str, idx: int) -> str:
+        local = "".join(c for c in username.lower() if c.isalnum() or c in "._")[:24]
+        if not local:
+            local = f"u{idx}"
+        email = f"{local}{idx}@{self.rng.choice(self.domains)}"
+        # idx is unique, so collisions are effectively impossible, but guard anyway.
+        while email in self.used_emails:
+            email = f"{local}{idx}_{self.rng.randint(0, 9999)}@{self.rng.choice(self.domains)}"
+        self.used_emails.add(email)
+        return email
+
+
+# ---------------------------------------------------------------------------
+# Answer / flag synthesis
+# ---------------------------------------------------------------------------
+def make_answer(rng: random.Random, is_mcq: bool) -> str:
+    """The correct answer string stored as a problem's flag."""
+    if is_mcq:
+        return rng.choice("ABCDE")
+    return str(rng.randint(0, 999))  # AIME-style integer answer
+
+
+def make_wrong_answer(rng: random.Random, correct: str, is_mcq: bool) -> str:
+    """A plausible *incorrect* submission near the right answer."""
+    if is_mcq:
+        return rng.choice([c for c in "ABCDE" if c != correct])
+    try:
+        n = int(correct)
+    except ValueError:
+        return correct + str(rng.randint(0, 9))
+    # Off-by-small, transposition or order-of-magnitude slips dominate real WAs.
+    delta = rng.choice([-1, 1, -2, 2, -3, 3, -10, 10, -5, 5, n // 2 or 1])
+    cand = n + delta
+    if cand == n:
+        cand = n + 1
+    return str(clamp(cand, 0, 9999))
+
+
+# ---------------------------------------------------------------------------
+# Phase 3a: problem catalogue
+# ---------------------------------------------------------------------------
+def build_problems(rng: random.Random):
+    """Return parallel arrays describing the practice-problem catalogue.
+
+    Each problem carries a latent difficulty (on the user-rating scale) so skill
+    matching is coherent, a Zipf popularity weight (steep power law), a derived
+    point value and a category.
+    """
+    n = config.N_PRACTICE_PROBLEMS
+    ids, names, ratings, pops, points, cats, mcqs, flags = ([] for _ in range(8))
+
+    # Popularity: assign each problem a Zipf rank then shuffle so popularity is
+    # (mostly) independent of difficulty -- iconic problems span all levels.
+    ranks = list(range(1, n + 1))
+    rng.shuffle(ranks)
+
+    name_templates = [
+        "{cat} Challenge {n}", "The {adj} {topic}", "{topic} of {place}",
+        "Counting {things}", "{adj} Sequences {n}", "Mystery of the {topic}",
+        "{cat} Sprint {n}", "Olympiad {topic} {n}", "{adj} {topic} Puzzle",
+    ]
+    adj_w = ["Hidden", "Golden", "Recursive", "Twisted", "Infinite", "Modular",
+             "Symmetric", "Convex", "Prime", "Harmonic", "Vanishing", "Cyclic"]
+    topic_w = ["Triangle", "Polynomial", "Lattice", "Circle", "Sum", "Tower",
+               "Sequence", "Divisor", "Walk", "Coloring", "Tiling", "Function"]
+    things_w = ["Paths", "Subsets", "Necklaces", "Handshakes", "Lattice Points",
+                "Permutations", "Colorings", "Tournaments"]
+    place_w = ["Hanoi", "Pascal", "Fermat", "Euler", "Catalan", "Gauss"]
+
+    for i in range(n):
+        pid = f"prob{i:05d}"
+        rating = int(clamp(rng.gauss(config.PROBLEM_RATING_MEAN, config.PROBLEM_RATING_SD),
+                           config.RATING_MIN - 100, config.RATING_MAX + 200))
+        pop = 1.0 / (ranks[i] ** config.PROBLEM_POPULARITY_ZIPF)
+        # Point value grows with difficulty (1..30), AMC/AIME flavoured.
+        pv = int(clamp(round((rating - 700) / 95.0), 1, 30))
+        cat = rng.choices(config.PROBLEM_CATEGORIES, weights=config.CATEGORY_WEIGHTS)[0]
+        is_mcq = rng.random() < config.MCQ_PROBLEM_FRACTION
+        flag = make_answer(rng, is_mcq)
+        tmpl = rng.choice(name_templates)
+        name = tmpl.format(cat=cat, adj=rng.choice(adj_w), topic=rng.choice(topic_w),
+                           things=rng.choice(things_w), place=rng.choice(place_w),
+                           n=rng.randint(1, 99))[:256]
+        ids.append(pid); names.append(name); ratings.append(rating)
+        pops.append(pop); points.append(pv); cats.append(cat)
+        mcqs.append(is_mcq); flags.append(flag)
+
+    return {
+        "ids": ids, "names": names, "ratings": ratings, "pops": pops,
+        "points": points, "cats": cats, "mcqs": mcqs, "flags": flags, "n": n,
+    }
+
+
+def write_problems(conn, problems, rng):
+    """Insert problems + tags into both databases."""
+    prob_ins = Inserter(
+        conn,
+        ("INSERT INTO problems (id, name, point_value, category, flag, draft, "
+         "flag_hint, instanced, contest_problem, contest_problem_num, private) "
+         "VALUES (?,?,?,?,?,0,'',0,0,0,0)"),
+        config.BATCH_SIZE,
+    )
+    for i in range(problems["n"]):
+        prob_ins.add((problems["ids"][i], problems["names"][i], problems["points"][i],
+                      problems["cats"][i], problems["flags"][i]))
+    prob_ins.flush()
+
+    # tags table: one tag per category; problem_tags links them.
+    tag_ids = {}
+    for cat in config.PROBLEM_CATEGORIES:
+        cur = conn.execute("SELECT id FROM tags WHERE name=?", (cat,)).fetchone()
+        if cur:
+            tag_ids[cat] = cur[0]
+        else:
+            cur = conn.execute("INSERT INTO tags (name) VALUES (?)", (cat,))
+            tag_ids[cat] = cur.lastrowid
+    ptag_ins = Inserter(conn,
+                        "INSERT INTO problem_tags (tag_id, problem_id) VALUES (?,?)",
+                        config.BATCH_SIZE)
+    for i in range(problems["n"]):
+        ptag_ins.add((tag_ids[problems["cats"][i]], problems["ids"][i]))
+        # ~30% of problems carry a second, related topic tag.
+        if rng.random() < 0.3:
+            other = rng.choice(config.PROBLEM_CATEGORIES)
+            if other != problems["cats"][i]:
+                ptag_ins.add((tag_ids[other], problems["ids"][i]))
+    ptag_ins.flush()
+
+
+def load_existing_problems(conn):
+    """Build the problem arrays from an already-populated database so a top-up
+    attributes practice submissions to *real* problems (no orphans)."""
+    import re
+    rows = conn.execute(
+        "SELECT id, name, point_value, category, flag FROM problems "
+        "WHERE COALESCE(contest_problem,0)=0 AND COALESCE(draft,0)=0"
+    ).fetchall()
+    ids, names, ratings, pops, points, cats, mcqs, flags = ([] for _ in range(8))
+    ranks = list(range(1, len(rows) + 1))
+    random.Random(12345).shuffle(ranks)
+    for i, (pid, name, pv, cat, flag) in enumerate(rows):
+        pv = int(pv or 1)
+        ids.append(pid)
+        names.append(name or pid)
+        # Invert the point->difficulty mapping used for fresh catalogues.
+        ratings.append(int(clamp(700 + pv * 95, config.RATING_MIN - 100, config.RATING_MAX + 200)))
+        pops.append(1.0 / (ranks[i] ** config.PROBLEM_POPULARITY_ZIPF))
+        points.append(pv)
+        cats.append(cat or "Algebra")
+        is_mcq = bool(re.fullmatch(r"[A-Ea-e]", str(flag or "").strip()))
+        mcqs.append(is_mcq)
+        flags.append(flag if flag else make_answer(random.Random(i), is_mcq))
+    return {"ids": ids, "names": names, "ratings": ratings, "pops": pops,
+            "points": points, "cats": cats, "mcqs": mcqs, "flags": flags,
+            "n": len(ids)}
+
+
+def write_contests(conn, contests):
+    """Insert the contest calendar into the ``contests`` table."""
+    ins = Inserter(
+        conn,
+        ("INSERT INTO contests (id, name, start, end, scoreboard_visible, "
+         "scoreboard_key, duration_seconds, window_time_seconds, use_window_timer, "
+         "default_submission_limit, team_contest, show_verdict, export_category, "
+         "private_org, private, style, rated, weight, group_id) "
+         "VALUES (?,?,?,?,1,NULL,?,-1,0,-1,0,1,NULL,NULL,0,'standard',?,?,NULL)"),
+        config.BATCH_SIZE,
+    )
+    for c in contests:
+        dur = int((c["end"] - c["start"]).total_seconds())
+        ins.add((c["id"], c["name"], fmt(c["start"]), fmt(c["end"]), dur,
+                 1 if c["rated"] else 0, float(c["weight"])))
+    ins.flush()
+
+
+# ---------------------------------------------------------------------------
+# Phase 3b: contest calendar
+# ---------------------------------------------------------------------------
+CONTEST_NAME_WORDS = [
+    "TopsOJ Round", "Winter Cup", "Spring Open", "Summer Sprint", "Autumn Clash",
+    "Monthly Mock", "Grand Prix", "Invitational", "Rookie Rumble", "Masters Series",
+    "Number Theory Night", "Geometry Gala", "Algebra Arena", "Combinatorics Cup",
+]
+
+
+def build_contests(rng: random.Random):
+    """Return a chronological list of contest dicts, each with its problem set."""
+    contests = []
+    span_days = (config.NOW - config.LAUNCH).days
+    # Evenly spaced starts with jitter, beginning a few weeks after launch.
+    step = (span_days - 30) / max(config.N_CONTESTS, 1)
+    for c in range(config.N_CONTESTS):
+        start_day = 21 + step * c + rng.uniform(-4, 4)
+        start = config.LAUNCH + timedelta(days=start_day,
+                                          hours=rng.choice([14, 16, 18, 19, 20]),
+                                          minutes=rng.choice([0, 30]))
+        if start >= config.NOW:
+            break
+        dur_h = rng.uniform(*config.CONTEST_DURATION_HOURS)
+        end = min(start + timedelta(hours=dur_h), config.NOW)  # never past the freeze
+        rated = rng.random() < config.CONTEST_RATED_FRACTION
+        cid = f"round-{c + 1:03d}"
+        name = f"{rng.choice(CONTEST_NAME_WORDS)} {c + 1}"[:256]
+        nprob = rng.randint(config.CONTEST_PROBLEMS_MIN, config.CONTEST_PROBLEMS_MAX)
+        # Contest difficulty band: a base level plus a ramp across problems.
+        base = clamp(rng.gauss(1500, 350), 900, 2600)
+        spread = rng.uniform(700, 1500)
+        probs = []
+        for p in range(nprob):
+            frac = p / max(nprob - 1, 1)
+            difficulty = int(clamp(base + frac * spread - spread * 0.25,
+                                   config.RATING_MIN - 100, config.RATING_MAX + 300))
+            dynamic = rng.random() < config.CONTEST_DYNAMIC_FRACTION
+            is_mcq = rng.random() < config.MCQ_PROBLEM_FRACTION
+            flag = make_answer(rng, is_mcq)
+            cat = rng.choices(config.PROBLEM_CATEGORIES, weights=config.CATEGORY_WEIGHTS)[0]
+            if dynamic:
+                smin, smax, susers = (config.DYNAMIC_SCORE_MIN, config.DYNAMIC_SCORE_MAX,
+                                      config.DYNAMIC_SCORE_USERS)
+                point_value = smax  # decays as solves accrue; finalised later
+            else:
+                smin = smax = susers = -1
+                point_value = rng.choice(config.STATIC_SCORE_CHOICES)
+            probs.append({
+                "pid": f"{cid}_p{p + 1:02d}", "num": p + 1,
+                "name": f"Problem {p + 1}", "difficulty": difficulty,
+                "dynamic": dynamic, "score_min": smin if dynamic else 0,
+                "score_max": smax if dynamic else 0,
+                "score_users": susers if dynamic else -1,
+                "point_value": point_value, "category": cat, "flag": flag,
+                "is_mcq": is_mcq, "solvers": 0,
+            })
+        contests.append({
+            "id": cid, "name": name, "start": start, "end": end, "rated": rated,
+            "weight": round(rng.uniform(0.0, 1.0), 2) if rated else 0.0,
+            "problems": probs,
+        })
+    contests.sort(key=lambda c: c["start"])
+    return contests
+
+
+# ---------------------------------------------------------------------------
+# Phase 4: user population
+# ---------------------------------------------------------------------------
+def assign_cohorts(n_users: int, rng: random.Random):
+    counts = {}
+    assigned = 0
+    for i, name in enumerate(config.COHORT_ORDER):
+        if i == len(config.COHORT_ORDER) - 1:
+            counts[name] = n_users - assigned
+        else:
+            counts[name] = round(config.COHORTS[name]["fraction"] * n_users)
+            assigned += counts[name]
+    labels = []
+    for name in config.COHORT_ORDER:
+        labels.extend([name] * counts[name])
+    rng.shuffle(labels)
+    return labels
+
+
+def growth_join_date(rng: random.Random):
+    """Signup date skewed toward the recent past (accelerating growth)."""
+    span = (config.NOW - config.LAUNCH).days - config.MIN_ACCOUNT_AGE_DAYS
+    # Beta(2.2, 1.4) leans late -> more recent signups, with early adopters too.
+    frac = rng.betavariate(2.2, 1.4)
+    return config.LAUNCH + timedelta(days=frac * span,
+                                     hours=rng.randint(0, 23),
+                                     minutes=rng.randint(0, 59))
+
+
+def build_users(n_users: int, start_id: int, rng: random.Random, names: NameFactory):
+    """Create user records with cohort, lifecycle, latent skill and budgets."""
+    labels = assign_cohorts(n_users, rng)
+    users = []
+    for k in range(n_users):
+        cohort = labels[k]
+        spec = config.COHORTS[cohort]
+        uid = start_id + k
+        join = growth_join_date(rng)
+        # Active window after signup; clamp to the data freeze.
+        win_lo, win_hi = spec["active_days"]
+        window_days = rng.uniform(win_lo, win_hi)
+        last_active = min(config.NOW, join + timedelta(days=window_days))
+        if last_active <= join:
+            last_active = min(config.NOW, join + timedelta(days=1))
+
+        # Latent skill drives problem matching + accuracy for everyone, even the
+        # unrated; the displayed rating is only set if they enter a rated contest.
+        skill = clamp(rng.gauss(spec["rating_mean"], spec["rating_sd"]),
+                      config.RATING_MIN, config.RATING_MAX)
+        wants_rating = rng.random() >= spec["unrated_p"]
+        rating_target = int(clamp(rng.gauss(spec["rating_mean"], spec["rating_sd"] * 0.6),
+                                  config.RATING_MIN, config.RATING_MAX))
+
+        username = names.username()
+        users.append({
+            "id": uid, "cohort": cohort, "username": username,
+            "email": names.email(username, uid), "join": join,
+            "last_active": last_active, "skill": skill,
+            "wants_rating": wants_rating, "rating_target": rating_target,
+            "banned": rng.random() < config.BANNED_FRACTION,
+            "verified": rng.random() >= config.UNVERIFIED_FRACTION,
+            "twofa": rng.random() < config.TWOFA_FRACTION,
+            "team_account": rng.random() < config.TEAM_ACCOUNT_FRACTION,
+            "zen_onboarded": rng.random() < 0.4,
+            # filled during simulation:
+            "budget": 0, "practice_budget": 0, "contest_budget": 0,
+            "solved": set(), "total_points": 0, "problems_solved": 0,
+            "contests": [], "rating": None, "last_sub": None,
+        })
+    return users
+
+
+def allocate_budgets(users, rng: random.Random, sub_target: int):
+    """Distribute ``sub_target`` submissions across users honouring cohort
+    floors/caps.
+
+    Each user gets floor + a share of the global "extra" pool drawn with
+    cohort-weighted skew, then rounded/clamped with residual reconciliation so
+    the totals match ``sub_target`` exactly.
+    """
+    floors = [config.COHORTS[u["cohort"]]["floor"] for u in users]
+    caps = [config.COHORTS[u["cohort"]]["cap"] for u in users]
+    base_sum = sum(floors)
+    headroom = [caps[i] - floors[i] for i in range(len(users))]
+    target_extra = sub_target - base_sum
+    if target_extra < 0:
+        raise ValueError("SUBMISSION_TARGET below sum of cohort floors; lower floors.")
+    if target_extra > sum(headroom):
+        raise ValueError("SUBMISSION_TARGET above sum of cohort caps; raise caps.")
+
+    weights = []
+    for u in users:
+        w = config.COHORTS[u["cohort"]]["budget_weight"] * rng.expovariate(1.0)
+        weights.append(w)
+    wsum = sum(weights) or 1.0
+    extras = [target_extra * w / wsum for w in weights]
+    extras = [int(clamp(round(e), 0, headroom[i])) for i, e in enumerate(extras)]
+
+    # Reconcile rounding/clamping drift to hit target_extra exactly.
+    diff = target_extra - sum(extras)
+    order = sorted(range(len(users)), key=lambda i: headroom[i], reverse=True)
+    idx = 0
+    guard = 0
+    while diff != 0 and guard < len(users) * 8:
+        i = order[idx % len(order)]
+        if diff > 0 and extras[i] < headroom[i]:
+            extras[i] += 1
+            diff -= 1
+        elif diff < 0 and extras[i] > 0:
+            extras[i] -= 1
+            diff += 1
+        idx += 1
+        guard += 1
+    if diff != 0:  # last resort: dump remainder on the highest-headroom user
+        i = order[0]
+        extras[i] = int(clamp(extras[i] + diff, 0, headroom[i]))
+
+    for i, u in enumerate(users):
+        u["budget"] = floors[i] + extras[i]
+        cfrac = config.COHORTS[u["cohort"]]["contest_frac"]
+        u["contest_budget"] = int(round(u["budget"] * cfrac))
+        u["practice_budget"] = u["budget"] - u["contest_budget"]
+
+
+# ---------------------------------------------------------------------------
+# Phase 5: activity simulation
+# ---------------------------------------------------------------------------
+SKILL_SCALE = 350.0     # gaussian width of a user's "comfort zone" for matching
+AC_SCALE = 230.0        # logistic width mapping skill margin -> solve odds
+
+
+class ProblemSampler:
+    """Skill-matched, popularity-weighted problem sampler with per-ability cache."""
+
+    def __init__(self, problems):
+        self.problems = problems
+        self.n = problems["n"]
+        self.ratings = problems["ratings"]
+        self.pops = problems["pops"]
+        self._cache = {}
+
+    def _cum(self, bucket):
+        hit = self._cache.get(bucket)
+        if hit is None:
+            w = [self.pops[i] * math.exp(-0.5 * ((bucket - self.ratings[i]) / SKILL_SCALE) ** 2)
+                 for i in range(self.n)]
+            cum = list(accumulate(w))
+            hit = (cum, cum[-1])
+            self._cache[bucket] = hit
+        return hit
+
+    def repertoire(self, skill, k, rng):
+        """Sample up to ``k`` distinct problem indices matched to ``skill``."""
+        k = min(k, self.n)
+        bucket = int(round(skill / 50.0)) * 50
+        cum, total = self._cum(bucket)
+        picks = []
+        seen = set()
+        attempts = 0
+        cap = k * 4 + 30
+        while len(picks) < k and attempts < cap:
+            r = rng.random() * total
+            idx = bisect.bisect_left(cum, r)
+            if idx >= self.n:
+                idx = self.n - 1
+            if idx not in seen:
+                seen.add(idx)
+                picks.append(idx)
+            attempts += 1
+        return picks
+
+
+def solve_outcome(skill, difficulty, cohort, rng):
+    """Decide (eventually_solved, n_attempts) for one attempted problem."""
+    spec = config.COHORTS[cohort]
+    lo, hi = spec["solve_rate"]
+    margin = skill - difficulty
+    p_solve = lo + (hi - lo) * sigmoid(margin / AC_SCALE)
+    solved = rng.random() < p_solve
+    if solved:
+        clean_p = clamp(sigmoid(margin / 300.0) * 0.9 + config.CLEAN_SOLVE_BASE_P * 0.3,
+                        0.12, 0.92)
+        if rng.random() < clean_p:
+            attempts = 1
+        else:
+            attempts = 2
+            while attempts < config.MAX_ATTEMPTS_BEFORE_AC and rng.random() < 0.45:
+                attempts += 1
+    else:
+        attempts = 1
+        while attempts < config.MAX_FAILED_ATTEMPTS and rng.random() < 0.5:
+            attempts += 1
+    return solved, attempts
+
+
+def session_days(user, n_days, rng):
+    """Pick ``n_days`` active calendar days within the user's window.
+
+    Days are drawn from a Beta envelope (engagement peaks mid-lifecycle) so the
+    same days recur across chains -> bursty, clustered activity.
+    """
+    lo = user["join"]
+    hi = user["last_active"]
+    total = max((hi - lo).total_seconds() / 86400.0, 1.0)
+    n_days = max(1, min(n_days, int(total) + 1))
+    days = set()
+    # Burstiness: fewer distinct days than chains -> clustering.
+    for _ in range(n_days):
+        frac = rng.betavariate(2.0, 2.2)
+        days.add(int(frac * total))
+    return sorted(days), lo, total
+
+
+def chain_timestamps(day_offset, base_lo, n_attempts, rng, span_days):
+    """Timestamps for an attempt chain: a sitting, sometimes with return visits."""
+    start = base_lo + timedelta(days=day_offset,
+                                hours=rng.randint(8, 23),
+                                minutes=rng.randint(0, 59),
+                                seconds=rng.randint(0, 59))
+    if start > config.NOW:           # never emit past the data freeze
+        start = config.NOW
+    times = [start]
+    t = start
+    for _ in range(n_attempts - 1):
+        if rng.random() < 0.12:  # return to the problem later (hours..days)
+            t = t + timedelta(hours=rng.uniform(*config.RETURN_VISIT_HOURS))
+        else:
+            t = t + timedelta(minutes=rng.uniform(*config.ATTEMPT_GAP_MINUTES))
+        if t > config.NOW:
+            t = config.NOW
+        times.append(t)
+    return times
+
+
+def simulate_practice(user, problems, sampler, sub_ins, solved_ins, rng):
+    """Generate exactly ``user['practice_budget']`` practice submissions."""
+    budget = user["practice_budget"]
+    if budget <= 0:
+        return
+    skill = user["skill"]
+    cohort = user["cohort"]
+
+    # Repertoire generous enough to absorb the budget without forced revisits.
+    approx_chain = 1.6
+    rep_k = int(budget / approx_chain) + 6
+    repertoire = sampler.repertoire(skill, rep_k, rng)
+    if not repertoire:  # degenerate fallback (tiny catalogue)
+        repertoire = [rng.randrange(problems["n"]) for _ in range(min(budget, 8))]
+    # Distinct active days: fewer than chains => realistic bursts.
+    n_days = max(1, int(len(repertoire) * (1.0 - config.SESSIONS_BURSTINESS) + 1))
+    days, base_lo, total_days = session_days(user, n_days, rng)
+
+    def emit(ridx, attempts, ac_reached):
+        pid = problems["ids"][ridx]
+        is_mcq = problems["mcqs"][ridx]
+        correct_ans = problems["flags"][ridx]
+        day = rng.choice(days)
+        times = chain_timestamps(day, base_lo, attempts, rng, total_days)
+        for j in range(attempts):
+            correct = 1 if (ac_reached and j == attempts - 1) else 0
+            submitted = correct_ans if correct else make_wrong_answer(rng, correct_ans, is_mcq)
+            ts = times[j]
+            mobile = 1 if rng.random() < config.MOBILE_FRACTION else 0
+            sub_ins.add((fmt(ts), user["id"], pid, None, correct, submitted, 0, 0, mobile, 0))
+            if user["last_sub"] is None or ts > user["last_sub"]:
+                user["last_sub"] = ts
+        if ac_reached and pid not in user["solved"]:
+            user["solved"].add(pid)
+            ac_time = times[-1]
+            solved_ins.add((user["id"], pid))
+            user["total_points"] += problems["points"][ridx]
+            user["problems_solved"] += 1
+            if user.get("last_ac") is None or ac_time > user["last_ac"]:
+                user["last_ac"] = ac_time
+
+    remaining = budget
+    for ridx in repertoire:
+        if remaining <= 0:
+            break
+        solved, attempts = solve_outcome(skill, problems["ratings"][ridx], cohort, rng)
+        attempts = min(attempts, remaining)  # truncate to honour exact budget
+        if attempts <= 0:
+            break
+        emit(ridx, attempts, solved and attempts >= 1)
+        remaining -= attempts
+
+    # Safety valve for extreme budgets that outrun the repertoire: keep grinding
+    # repertoire problems (re-solving favourites with correct=1, or another doomed
+    # attempt on an unsolved one) until the exact budget is met.  Always able to
+    # fill, even for a user who has solved nothing.
+    while remaining > 0:
+        ridx = rng.choice(repertoire)
+        pid = problems["ids"][ridx]
+        already = pid in user["solved"]
+        emit(ridx, 1, ac_reached=already)
+        remaining -= 1
+
+
+def simulate_contests(user, contests_by_id, joined, sub_ins, csolved_ins, rng,
+                      contest_part):
+    """Generate up to ``user['contest_budget']`` contest submissions.
+
+    ``contest_part`` accumulates per-contest participation so dynamic scores and
+    contest_users rows can be finalised after all users are simulated.  Returns
+    the number of contest submissions actually emitted (the rest spills back to
+    practice by the caller).
+    """
+    budget = user["contest_budget"]
+    if budget <= 0 or not joined:
+        return 0
+    skill = user["skill"]
+    cohort = user["cohort"]
+    # A user can take part in at most `budget` contests (>=1 submission each).
+    joined = list(joined)
+    if len(joined) > budget:
+        joined = rng.sample(joined, budget)
+    m = len(joined)
+    # 1 submission floor per joined contest, remaining distributed by size.
+    per = [1] * m
+    extra = budget - m  # >= 0 because m <= budget
+    if extra > 0:
+        weights = [len(contests_by_id[cid]["problems"]) for cid in joined]
+        wsum = sum(weights) or 1
+        add = [int(extra * w / wsum) for w in weights]
+        for i in range(m):
+            per[i] += add[i]
+        rem = extra - sum(add)
+        i = 0
+        while rem > 0:
+            per[i % m] += 1
+            rem -= 1
+            i += 1
+    # Invariant: sum(per) == budget exactly.
+    emitted = 0
+    for cid, sub_budget in zip(joined, per):
+        contest = contests_by_id[cid]
+        if sub_budget <= 0:
+            continue
+        cstart, cend = contest["start"], contest["end"]
+        win_s = (cend - cstart).total_seconds()
+        # Attempt problems easiest-first (sorted by difficulty).
+        order = sorted(range(len(contest["problems"])),
+                       key=lambda p: contest["problems"][p]["difficulty"])
+        remaining = sub_budget
+        last_ac_time = None
+        solves = []
+        for pidx in order:
+            if remaining <= 0:
+                break
+            prob = contest["problems"][pidx]
+            solved, attempts = solve_outcome(skill, prob["difficulty"], cohort, rng)
+            attempts = min(attempts, remaining)
+            if attempts <= 0:
+                break
+            # Timestamps strictly inside the contest window.
+            base = cstart + timedelta(seconds=rng.uniform(0, max(win_s - 60, 1)))
+            t = base
+            ac_reached = solved
+            for j in range(attempts):
+                is_last = (j == attempts - 1)
+                correct = 1 if (ac_reached and is_last) else 0
+                submitted = (prob["flag"] if correct
+                             else make_wrong_answer(rng, prob["flag"], prob["is_mcq"]))
+                ts = min(t, cend)
+                sub_ins.add((fmt(ts), user["id"], prob["pid"], cid, correct,
+                             submitted, 0, 0,
+                             1 if rng.random() < config.MOBILE_FRACTION else 0, 0))
+                if user["last_sub"] is None or ts > user["last_sub"]:
+                    user["last_sub"] = ts
+                t = t + timedelta(seconds=rng.uniform(30, max(win_s / 6, 60)))
+            if ac_reached:
+                ac_time = min(base + timedelta(seconds=attempts * 30), cend)
+                csolved_ins.add((cid, user["id"], prob["pid"]))
+                solves.append((pidx, ac_time))
+                prob["solvers"] += 1
+                if last_ac_time is None or ac_time > last_ac_time:
+                    last_ac_time = ac_time
+                if user["last_ac"] is None or ac_time > user["last_ac"]:
+                    user["last_ac"] = ac_time
+            remaining -= attempts
+            emitted += (attempts)
+        # Record participation for later finalisation.
+        contest_part.setdefault(cid, []).append({
+            "user_id": user["id"], "solves": solves, "lastAC": last_ac_time,
+            "made_submission": True,
+        })
+        user["contests"].append(cid)
+    return emitted
+
+
+# ---------------------------------------------------------------------------
+# Rating progression
+# ---------------------------------------------------------------------------
+def mark_rated(users, contests_by_id):
+    """Set each user's final rating *target* (or None) before band enforcement.
+
+    A user is rated iff they entered at least one rated contest and did not opt
+    out (``wants_rating``).  Stores the chronological rated-contest list for the
+    history walk in :func:`assign_ratings`."""
+    for u in users:
+        rated = [cid for cid in set(u["contests"]) if contests_by_id[cid]["rated"]]
+        rated.sort(key=lambda cid: contests_by_id[cid]["start"])
+        u["_rated_contests"] = rated
+        if rated and u["wants_rating"]:
+            u["rating"] = u["rating_target"]
+        else:
+            u["rating"] = None
+
+
+def assign_ratings(users, contests_by_id, rng, rating_ins):
+    """Emit a rating_updates history per rated user that converges exactly on
+    the (already band-adjusted) final ``user['rating']``.
+
+    Must run AFTER :func:`enforce_rating_band` so the last update equals the
+    user's live rating."""
+    for u in users:
+        target = u["rating"]
+        rated_contests = u.get("_rated_contests", [])
+        if target is None or not rated_contests:
+            continue
+        prev = config.RATING_START
+        k = len(rated_contests)
+        snapshots = u.setdefault("rating_snapshots", {})
+        for j, cid in enumerate(rated_contests, start=1):
+            contest = contests_by_id[cid]
+            # Smooth convergence toward target with shrinking noise + small dips.
+            frac = j / k
+            ideal = config.RATING_START + (target - config.RATING_START) * (frac ** 0.85)
+            noise = rng.gauss(0, max(60 * (1 - frac), 12))
+            new_rating = int(clamp(ideal + noise, config.RATING_MIN, config.RATING_MAX))
+            if j == k:
+                new_rating = target  # land exactly on the live rating
+            snapshots[cid] = prev if j > 1 else None
+            rating_ins.add((u["id"], cid, new_rating, fmt(contest["end"])))
+            prev = new_rating
+
+
+def enforce_rating_band(users, rng):
+    """Guarantee ~TARGET_BAND_FRACTION of *all* users sit in TARGET_BAND.
+
+    Adjusts only borderline ratings and recruits rated-contest participants who
+    had opted out, so cohort coherence is preserved.  Must run BEFORE
+    :func:`assign_ratings` so the emitted history converges on the final value.
+    Returns (realised_fraction_before, realised_fraction_after)."""
+    lo, hi = config.TARGET_BAND
+    total = len(users)
+    target_n = int(round(config.TARGET_BAND_FRACTION * total))
+
+    def in_band(u):
+        return u["rating"] is not None and lo <= u["rating"] <= hi
+
+    before = sum(in_band(u) for u in users) / total
+    cur = int(before * total)
+
+    if cur < target_n:
+        # 1) Promote rated users just below the band, closest first.
+        cand = sorted((u for u in users if u["rating"] is not None and u["rating"] < lo),
+                      key=lambda u: lo - u["rating"])
+        for u in cand:
+            if cur >= target_n:
+                break
+            u["rating"] = lo + rng.randint(0, 80)
+            cur += 1
+        # 2) Recruit users who DID play a rated contest but opted out of rating
+        #    (rating None, _rated_contests non-empty).  Highest skill first so
+        #    the new rating is coherent with their problem-solving history.
+        if cur < target_n:
+            cand = sorted((u for u in users
+                           if u["rating"] is None and u.get("_rated_contests")),
+                          key=lambda u: -u["skill"])
+            for u in cand:
+                if cur >= target_n:
+                    break
+                u["wants_rating"] = True
+                u["rating"] = int(clamp(rng.gauss((lo + hi) / 2, (hi - lo) / 5), lo, hi))
+                cur += 1
+        # 3) Last resort: pull a few elites down into the band.
+        if cur < target_n:
+            cand = sorted((u for u in users if u["rating"] is not None and u["rating"] > hi),
+                          key=lambda u: u["rating"] - hi)
+            for u in cand:
+                if cur >= target_n:
+                    break
+                u["rating"] = hi - rng.randint(0, 80)
+                cur += 1
+    elif cur > target_n:
+        # Demote the lowest in-band users to just under the band.
+        cand = sorted((u for u in users if in_band(u)), key=lambda u: u["rating"])
+        for u in cand:
+            if cur <= target_n:
+                break
+            u["rating"] = lo - 1 - rng.randint(0, 100)
+            cur -= 1
+
+    after = sum(in_band(u) for u in users) / total
+    return before, after
+
+
+# ---------------------------------------------------------------------------
+# Engagement extras
+# ---------------------------------------------------------------------------
+def generate_extras(users, problems, rng, bookmark_ins, interest_ins):
+    """Bookmarks + recommender 'interest' rows for engaged users."""
+    for u in users:
+        if u["cohort"] == "casual" and rng.random() > 0.15:
+            continue
+        if rng.random() < config.BOOKMARK_USER_FRACTION and u["solved"]:
+            pool = list(u["solved"])
+            k = min(len(pool), rng.randint(*config.BOOKMARKS_PER_USER))
+            for pid in rng.sample(pool, k):
+                bookmark_ins.add((u["id"], pid))
+        if rng.random() < config.INTEREST_USER_FRACTION:
+            k = rng.randint(*config.INTEREST_ROWS_PER_USER)
+            reps = sampler_sample(problems, u["skill"], k, rng)
+            for ridx in reps:
+                pid = problems["ids"][ridx]
+                interest = round(rng.uniform(0.1, 1.0), 4)
+                interest_ins.add((u["id"], pid, interest))
+
+
+def sampler_sample(problems, skill, k, rng):
+    """Lightweight skill-matched sample (used only for the small interest set)."""
+    n = problems["n"]
+    idxs = rng.sample(range(n), min(k * 3, n))
+    scored = sorted(idxs, key=lambda i: abs(problems["ratings"][i] - skill))
+    return scored[:k]
+
+
+# ---------------------------------------------------------------------------
+# Finalisation: contest_users, contest_problems, user aggregates
+# ---------------------------------------------------------------------------
+def finalize_contests(conn, users_by_id, contests, contest_part):
+    """Compute final dynamic scores, write contest_problems + contest_users."""
+    # contest_problems rows (with finalised point values).
+    cp_ins = Inserter(
+        conn,
+        ("INSERT INTO contest_problems (contest_id, problem_id, name, point_value, "
+         "category, flag, draft, score_min, score_max, score_users, flag_hint, "
+         "instanced, submission_limit, file_submit) VALUES (?,?,?,?,?,?,0,?,?,?,'',0,-1,0)"),
+        config.BATCH_SIZE,
+    )
+    cu_ins = Inserter(
+        conn,
+        ("INSERT OR IGNORE INTO contest_users (contest_id, user_id, lastAC, hidden, end_time, "
+         "submitted, points, rating, admin) VALUES (?,?,?,0,?,?,?,?,0)"),
+        config.BATCH_SIZE,
+    )
+
+    for contest in contests:
+        cid = contest["id"]
+        # Finalise each problem's point value from its solver count.
+        final_points = {}
+        for prob in contest["problems"]:
+            if prob["dynamic"]:
+                fp = dynamic_score(prob["score_min"], prob["score_max"],
+                                   prob["score_users"], prob["solvers"])
+            else:
+                fp = prob["point_value"]
+            final_points[prob["pid"]] = fp
+            cp_ins.add((cid, prob["pid"], prob["name"], fp, prob["category"],
+                        prob["flag"], prob["score_min"], prob["score_max"],
+                        prob["score_users"]))
+        # contest_users rows from recorded participation.
+        for part in contest_part.get(cid, []):
+            uid = part["user_id"]
+            pts = sum(final_points[contest["problems"][pidx]["pid"]]
+                      for pidx, _ in part["solves"])
+            lastac = fmt(part["lastAC"]) if part["lastAC"] else None
+            user = users_by_id[uid]
+            snap = user.get("rating_snapshots", {}).get(cid)
+            cu_ins.add((cid, uid, lastac, fmt(contest["end"]),
+                        1 if part["made_submission"] else 0, float(pts), snap))
+    cp_ins.flush()
+    cu_ins.flush()
+
+
+def write_users(conn, users):
+    """Insert finalised user rows."""
+    ins = Inserter(
+        conn,
+        ("INSERT INTO users (id, username, password, email, join_date, banned, "
+         "verified, twofa, api, total_points, contests_completed, problems_solved, "
+         "team_account, show_global_tags, timed_mode, streak, rating, admin, "
+         "profile_customize, zen_onboarding_complete, api_key_create_date, "
+         "streak_last_date, streak_restores, streak_restore_month) "
+         "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,1048575,?,?,?,?,?)"),
+        config.BATCH_SIZE,
+    )
+    pw = users["_pw_hash"]
+    for u in users["list"]:
+        contests_completed = len(set(u["contests"]))
+        # Streak: a small recent streak for users active near the freeze.
+        last_ac = u.get("last_ac")
+        if last_ac and (config.NOW - last_ac).days <= 3:
+            streak = max(1, min(400, u["problems_solved"] // 5 + 1))
+            streak_last = last_ac.strftime("%Y-%m-%d")
+        elif last_ac:
+            streak = 0
+            streak_last = last_ac.strftime("%Y-%m-%d")
+        else:
+            streak = 0
+            streak_last = None
+        restore_month = (last_ac.strftime("%Y-%m") if last_ac else None)
+        ins.add((
+            u["id"], u["username"], pw, u["email"], fmt(u["join"]),
+            1 if u["banned"] else 0, 1 if u["verified"] else 0,
+            1 if u["twofa"] else 0, None, u["total_points"], contests_completed,
+            u["problems_solved"], 1 if u["team_account"] else 0, 1, 0, streak,
+            u["rating"], 1 if u["zen_onboarded"] else 0, fmt(u["join"]),
+            streak_last, 2, restore_month,
+        ))
+    ins.flush()
+
+
+# ---------------------------------------------------------------------------
+# Orchestration
+# ---------------------------------------------------------------------------
+def _tune_for_bulk_load(conn):
+    conn.execute("PRAGMA journal_mode=MEMORY")
+    conn.execute("PRAGMA synchronous=OFF")
+    conn.execute("PRAGMA temp_store=MEMORY")
+    conn.execute("PRAGMA cache_size=-200000")
+
+
+def _restore_pragmas(conn):
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA synchronous=NORMAL")
+
+
+def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
+    """Generate the synthetic dataset.  Returns a stats dict."""
+    db_path = db_path or config.DATABASE_PATH
+    problem_db_path = problem_db_path or config.PROBLEM_DATABASE_PATH
+    rng = random.Random(seed if seed is not None else config.RANDOM_SEED)
+
+    def log(*a):
+        if verbose:
+            print(*a, flush=True)
+
+    # Password hash (one pbkdf2, reused for all rows).
+    try:
+        from werkzeug.security import generate_password_hash
+        pw_hash = generate_password_hash(config.SYNTH_PASSWORD)
+    except Exception:
+        # Fallback: a static, valid werkzeug-format hash (install default).
+        pw_hash = ("pbkdf2:sha256:150000$XoLKRd3I$2dbdacb6a37de2168298e419c6c"
+                   "54e768d242aee475aadf1fa9e6c30aa02997f")
+
+    conn = sqlite3.connect(db_path)
+    _tune_for_bulk_load(conn)
+    schema.ensure_schema(conn)
+    schema.ensure_admin(conn)
+
+    pconn = sqlite3.connect(problem_db_path)
+    schema.ensure_problem_db(pconn)
+
+    # --- how much to generate (additive top-up) -------------------------------
+    existing_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+    existing_subs = conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0]
+    max_uid = conn.execute("SELECT COALESCE(MAX(id), 0) FROM users").fetchone()[0]
+    n_users = max(0, config.USER_TARGET - existing_users)
+    sub_target = max(0, config.SUBMISSION_TARGET - existing_subs)
+    log(f"[plan] existing users={existing_users} submissions={existing_subs}")
+    log(f"[plan] generating users={n_users} submissions={sub_target}")
+    if n_users == 0 or sub_target == 0:
+        log("[plan] targets already met; nothing to do.")
+        conn.commit(); conn.close(); pconn.close()
+        return {"users_added": 0, "submissions_added": 0}
+
+    names = NameFactory(rng)
+    # Reserve existing usernames/emails to avoid collisions on top-up.
+    for row in conn.execute("SELECT username, email FROM users"):
+        if row[0]:
+            names.used_names.add(row[0].lower())
+        if row[1]:
+            names.used_emails.add(row[1])
+
+    # --- catalogue + calendar -------------------------------------------------
+    # Seed a fresh catalogue + calendar only when the platform is empty; against
+    # a populated database, attribute new activity to the EXISTING problems and
+    # skip fabricating contests (so nothing dangles).
+    have_problems = conn.execute("SELECT COUNT(*) FROM problems").fetchone()[0]
+    seed_fresh = have_problems == 0
+    log(f"[1/6] building problem catalogue (fresh={seed_fresh}) ...")
+    if seed_fresh:
+        problems = build_problems(rng)
+        write_problems(conn, problems, rng)
+        # Mirror published problems into the keyword search database.
+        kw_ins = Inserter(pconn,
+                          "INSERT INTO problems (problem_id, keyword) VALUES (?,?)",
+                          config.BATCH_SIZE)
+        for i in range(problems["n"]):
+            for tok in problems["names"][i].lower().split():
+                kw_ins.add((problems["ids"][i], tok))
+            kw_ins.add((problems["ids"][i], problems["cats"][i].lower()))
+        kw_ins.flush()
+        pconn.commit()
+    else:
+        problems = load_existing_problems(conn)
+        if problems["n"] == 0:  # populated DB but no usable practice problems
+            log("        no usable practice problems found; seeding a fresh catalogue")
+            problems = build_problems(rng)
+            write_problems(conn, problems, rng)
+            seed_fresh = True
+    log(f"        {problems['n']} practice problems")
+
+    log("[2/6] building contest calendar ...")
+    if seed_fresh:
+        contests = build_contests(rng)
+        write_contests(conn, contests)
+    else:
+        contests = []  # don't fabricate contests against an existing instance
+    contests_by_id = {c["id"]: c for c in contests}
+    log(f"        {len(contests)} contests")
+
+    # --- users ---------------------------------------------------------------
+    log("[3/6] creating users ...")
+    user_list = build_users(n_users, max_uid + 1, rng, names)
+    allocate_budgets(user_list, rng, sub_target)
+    users_by_id = {u["id"]: u for u in user_list}
+    for u in user_list:
+        u.setdefault("last_ac", None)
+
+    # Pre-assign each user's joined contests (within their active window).
+    for u in user_list:
+        jp = config.CONTEST_JOIN_PROB[u["cohort"]]
+        joined = []
+        for c in contests:
+            if c["start"] < u["join"] or c["start"] > u["last_active"]:
+                continue
+            if rng.random() < jp:
+                joined.append(c["id"])
+        u["_joined"] = joined
+
+    # --- activity simulation --------------------------------------------------
+    log("[4/6] simulating submissions (this is the heavy stage) ...")
+    sub_ins = Inserter(
+        conn,
+        ("INSERT INTO submissions (date, user_id, problem_id, contest_id, correct, "
+         "submitted, point_gained, graded, mobile, zen) VALUES (?,?,?,?,?,?,?,?,?,?)"),
+        config.BATCH_SIZE,
+    )
+    solved_ins = Inserter(conn,
+                          "INSERT OR IGNORE INTO problem_solved (user_id, problem_id) VALUES (?,?)",
+                          config.BATCH_SIZE)
+    csolved_ins = Inserter(
+        conn,
+        "INSERT OR IGNORE INTO contest_solved (contest_id, user_id, problem_id) VALUES (?,?,?)",
+        config.BATCH_SIZE,
+    )
+    sampler = ProblemSampler(problems)
+    contest_part: dict = {}
+
+    done = 0
+    for u in user_list:
+        # Contests first; spill any unused contest budget back to practice so
+        # the per-user total stays exact.
+        emitted = simulate_contests(u, contests_by_id, u["_joined"],
+                                    sub_ins, csolved_ins, rng, contest_part)
+        leftover = u["contest_budget"] - emitted
+        if leftover > 0:
+            u["practice_budget"] += leftover
+        elif leftover < 0:  # safety: never exceed budget
+            u["practice_budget"] = max(0, u["practice_budget"] + leftover)
+        simulate_practice(u, problems, sampler, sub_ins, solved_ins, rng)
+        done += 1
+        if verbose and done % 1000 == 0:
+            log(f"        {done}/{n_users} users  "
+                f"(submissions buffered/flushed: {sub_ins.total + len(sub_ins.buf)})")
+    sub_ins.flush()
+    solved_ins.flush()
+    csolved_ins.flush()
+    log(f"        submissions written: {sub_ins.total}")
+
+    # --- ratings + extras -----------------------------------------------------
+    log("[5/6] ratings, contest scoreboards, extras ...")
+    rating_ins = Inserter(
+        conn,
+        "INSERT INTO rating_updates (user_id, contest_id, rating, date) VALUES (?,?,?,?)",
+        config.BATCH_SIZE,
+    )
+    # Order matters: fix final ratings (mark + enforce band) BEFORE emitting the
+    # rating history so each user's last rating_update equals their live rating.
+    mark_rated(user_list, contests_by_id)
+    before, after = enforce_rating_band(user_list, rng)
+    assign_ratings(user_list, contests_by_id, rng, rating_ins)
+    rating_ins.flush()
+    log(f"        rating band [{config.TARGET_BAND[0]},{config.TARGET_BAND[1]}]"
+        f" fraction: {before:.1%} -> {after:.1%} (target {config.TARGET_BAND_FRACTION:.0%})")
+
+    finalize_contests(conn, users_by_id, contests, contest_part)
+
+    bookmark_ins = Inserter(conn, "INSERT INTO bookmarks (uid, pid) VALUES (?,?)",
+                            config.BATCH_SIZE)
+    interest_ins = Inserter(conn,
+                            "INSERT OR IGNORE INTO interest (uid, pid, interest) VALUES (?,?,?)",
+                            config.BATCH_SIZE)
+    generate_extras(user_list, problems, rng, bookmark_ins, interest_ins)
+    bookmark_ins.flush()
+    interest_ins.flush()
+
+    # --- write users + finalise ----------------------------------------------
+    log("[6/6] writing user rows ...")
+    write_users(conn, {"list": user_list, "_pw_hash": pw_hash})
+
+    conn.commit()
+    _restore_pragmas(conn)
+    conn.commit()
+
+    stats = {
+        "users_added": n_users,
+        "submissions_added": sub_ins.total,
+        "problems": problems["n"],
+        "contests": len(contests),
+        "rating_updates": rating_ins.total,
+        "band_fraction": after,
+        "db_path": os.path.abspath(db_path),
+    }
+    conn.close()
+    pconn.close()
+    log("[done]", stats)
+    return stats
+
+
+if __name__ == "__main__":
+    run()

@@ -1,0 +1,243 @@
+# TopsOJ synthetic data generator
+
+Generates a realistic, behaviourally-coherent dataset to grow a TopsOJ instance
+from a small seed to **10,043 users / 1,006,809 submissions** for load testing
+and benchmarking. The goal is authentic *user journeys* — stratified cohorts,
+skill-matched problem selection, multi-attempt solving trajectories,
+contest-driven activity bursts and a Codeforces-style rating ladder — not shallow
+bot accounts.
+
+> The generator writes only into a SQLite `database.db` (+ the keyword
+> `problemdatabase.db`). It never calls the running app and is **idempotent /
+> additive**: it tops an existing database up to the targets, or builds a fresh,
+> app-compatible database from nothing.
+
+---
+
+## Quick start
+
+```bash
+cd src
+
+# 1. Fast, DB-free sanity check of the generator logic (seconds, no files touched)
+python -m synthetic.selftest
+
+# 2. Build / top-up database.db to the configured targets, then print a report
+python -m synthetic.run
+
+# Smaller smoke test into a throwaway file
+python -m synthetic.run --db /tmp/smoke.db --users 500 --submissions 40000
+
+# Validate any generated database (read-only)
+python -m synthetic.validate database.db
+```
+
+Generation streams to SQLite in batched `executemany` transactions; a full
+10k/1M build takes a few minutes and ~1–2 GB RAM on a typical dev machine. Output
+is deterministic for a fixed `--seed` (default `config.RANDOM_SEED`).
+
+### Files
+
+| file | purpose |
+|------|---------|
+| `config.py`   | every tunable knob: targets, cohorts, distributions, rating ladder, contest calendar |
+| `schema.py`   | DDL bootstrap (verbatim from `INSTALL.sh`) + admin seed; safe no-op on an installed DB |
+| `scoring.py`  | dynamic-scoring curve, vendored from `services/scoring.py` |
+| `generate.py` | the generation pipeline |
+| `validate.py` | read-only integrity / authenticity / coherence report (non-zero exit on hard failure) |
+| `selftest.py` | DB-free invariant test of the core logic |
+| `run.py`      | CLI entrypoint |
+
+---
+
+## Phase 1 — system discovery (the data model we target)
+
+Read from `INSTALL.sh`, `helpers.py`, `views/*.py`, `services/*.py`,
+`templates/layout.html` and `problem_recommend.py`. Key facts the generator
+honours:
+
+**Entities & relationships**
+
+- **`users`** — identity plus *derived aggregates* the app maintains
+  incrementally in `helpers.record_problem_submission` and contest flows:
+  - `total_points` = Σ `point_value` of **distinct non-contest problems solved**
+  - `problems_solved` = number of `problem_solved` rows for the user
+  - `contests_completed` = number of `contest_users` rows (incremented at
+    contest registration, `views/contest.py:227`)
+  - `rating` = integer, **NULL until the user enters a rated contest**; equals the
+    most recent `rating_updates` value thereafter
+  - streak fields (`streak`, `streak_last_date`, `streak_restores`, …)
+- **`submissions`** — TopsOJ is an **answer-matching judge** (`services/answers.py`),
+  not a code-execution judge, so a submission's verdict is the **boolean
+  `correct`** plus the `submitted` answer text. There is no WA/TLE/RTE/CE enum in
+  the schema, so we faithfully model correctness as correct/incorrect and store a
+  plausible *wrong answer* on misses (off-by-small for AIME-style integers, a
+  different letter for A–E multiple choice). Practice submissions have
+  `contest_id IS NULL`; contest submissions reference a contest.
+- **`problems`** (practice) vs **`contest_problems`** (per-contest, with static or
+  decaying `score_*`). **`problem_solved`** `(user,problem)` unique drives points;
+  **`contest_solved`** `(contest,user,problem)`; **`contest_users`** holds the
+  scoreboard (`points` real, `lastAC`, a `rating` snapshot taken at registration).
+- **`rating_updates`** — per rated contest, the CF-style history.
+- **`tags`/`problem_tags`**, **`bookmarks`**, **`interest`** (recommender) round out
+  engagement.
+
+**Scoring & rating logic reproduced**
+
+- Dynamic contest score decays from `score_max` toward `score_min` along the CTFOJ
+  curve (`services.scoring.dynamic_score`). Tracing `helpers.update_dyn_score`
+  shows every solver of a dynamic problem converges to the **same final value**
+  `dynamic_score(min,max,users, total_solves)`; we compute that once per problem
+  after tallying solvers — no need to replay incremental updates.
+- Ratings use the Elo/CF ladder in `views/contest.py` (`prob`, `getrankrating`,
+  seeds, zero-sum deltas) with the tiers in `templates/layout.html`:
+
+  | tier | range | tier | range |
+  |------|-------|------|-------|
+  | Bronze | ≤1000 | Sapphire | 1601–1800 |
+  | Gold | 1001–1200 | Crystal | 1801–2200 |
+  | Emerald | 1201–1400 | Amethyst | 2201–2600 |
+  | Diamond | 1401–1600 | Obsidian | 2601+ |
+
+**Behavioural patterns extracted** (categories from `amc10_tags.json`:
+Algebra, Geometry, Number theory, Counting and probability): a heavy power-law in
+per-user activity, steep problem-popularity skew, accuracy that rises with skill,
+multi-attempt solving before AC, and contest clusters in the timeline.
+
+> *Note on the starting scale.* The brief frames this as scaling **from 2,500
+> users / 130,000 submissions**. A freshly-cloned repo ships no `database.db`
+> (it's git-ignored and symlinked to a data dir at install), so by default the
+> generator builds the **entire** 10,043 / 1,006,809 target from a clean schema.
+> Run it against a populated database and it instead generates only the delta
+> needed to reach the targets.
+
+---
+
+## Phase 2–6 — what gets generated
+
+### Users (cohorts & lifecycles)
+
+Five stratified cohorts, each with its own activity range, contest affinity,
+accuracy band, lifecycle window and skill distribution (`config.COHORTS`):
+
+| cohort | share | lifetime submissions | accuracy | character |
+|--------|------:|----------------------|----------|-----------|
+| casual | 50% | 2–20 | 10–40% | dormant / short window, mostly unrated |
+| regular | 32% | 20–200 | 30–60% | consistent, moderate volume |
+| active | 12% | 200–1000 | 50–75% | deep practice engagement |
+| competitive | 4% | 500–1500 | 70–90% | contest-focused |
+| legendary | 2% | 1000–4500 | 78–94% | top of the rankings |
+
+Each user gets an accelerating-growth **signup date** (Beta-skewed toward the
+recent past, across 2024-01 → 2026-06), a cohort **active window**, a latent
+**skill** (drives problem matching & accuracy *for everyone*, rated or not), and a
+submission **budget**. Budgets are floor + a cohort-weighted share of the global
+"extra" pool, reconciled so **Σ budgets == the exact submission target** while
+honouring every cohort floor/cap.
+
+### Problems & contests
+
+- **3,000 practice problems**: latent difficulty on the user-rating scale (bell,
+  long hard tail), **Zipf popularity** (a few iconic problems attract thousands of
+  attempts), difficulty-derived point values (1–30), weighted categories, ~22%
+  A–E multiple choice / the rest AIME-style integer answers.
+- **48 contests** across the timeline (~one / 19 days), 70% rated, 6–30 problems
+  each spanning an easy→hard difficulty ramp, 60% of problems dynamically scored.
+
+### Submissions (the core, 1M with full trajectories)
+
+For each user, per the brief:
+
+1. **Skill-matched, popularity-weighted problem selection** — a personal
+   repertoire sampled with weight `popularity × gaussian(skill − difficulty)`, so
+   users gravitate to problems near their level and toward iconic problems.
+2. **Multi-attempt trajectories** — each attempted problem yields a chain: a clean
+   first-try AC, several wrong tries before AC, or a never-solved string of
+   attempts; chains are spaced minutes apart within a sitting, sometimes with
+   hour/day-later return visits.
+3. **Verdicts by skill** — eventual-solve probability is a logistic of
+   `skill − difficulty`, bounded into the cohort accuracy band; the AC attempt is
+   the last in a solving chain, all others `correct=0`.
+4. **Bursty, causal timing** — submissions cluster into active days (Beta envelope
+   peaking mid-lifecycle); contest submissions fall **inside** their contest
+   window; **nothing predates signup or postdates the data freeze**.
+5. **Problem mastery** — a coherent solved-set per user; `problem_solved`,
+   `total_points` and `problems_solved` are maintained exactly as the app would.
+
+Contests are a primary driver: cohort-weighted selective participation, distinct
+submission clusters, dynamic scores finalised from real solver counts, and
+`contest_users` scoreboards with points / lastAC / rating snapshot.
+
+### Ratings (Phase 6)
+
+Rated users (those who entered ≥1 rated contest and didn't opt out) get a
+`rating_updates` history that converges smoothly from the provisional 1000 toward
+their skill-derived target; `users.rating` equals the final update.
+
+**On the "40% in `[0.8·min_rating, 0.9·max_rating]`" target.** Taken literally on
+the *realised* min/max, that band's lower edge sits *below* the realised minimum,
+so it captures ~95% of any single-peaked distribution and can never equal 40%
+(the only way to force 40% is a degenerate distribution with most users piled at
+the ceiling). We therefore adopt the **operative** reading the brief intends — a
+concrete **mid-to-upper competitive band, Emerald→Amethyst `[1200, 2600]`,
+holding ~40% of *all* accounts** — and guarantee it by lightly nudging borderline
+ratings and recruiting rated-contest participants who'd opted out (skill order
+preserved). `validate.py` reports the realised fraction for **both** this
+operative band and the literal formula, so the choice is transparent.
+
+---
+
+## Phase 7 — validation
+
+`python -m synthetic.validate` runs:
+
+- **Integrity (hard, gates exit code):** no orphaned submissions / solves /
+  rating rows; no submission before signup or after the freeze; every solved
+  problem has a backing correct submission; `users.total_points`,
+  `problems_solved`, `contests_completed` reconcile with their source tables;
+  `users.rating` equals the last `rating_updates` row; no duplicate
+  `problem_solved`.
+- **Authenticity:** overall AC rate (healthy 40–60%), per-user activity power-law
+  (percentiles + Gini), problem-popularity skew (top-10% share + Gini), rating
+  histogram, contest participation.
+- **Coherence:** AC rate rising with rating tier; practice/contest split.
+
+The same invariants are asserted DB-free by `selftest.py`.
+
+### Expected metrics at full scale
+
+Verified on a representative 3,000-user / 300k-submission slice (identical
+cohort/contest parameters; proportions hold at 10k/1M):
+
+| metric | value |
+|--------|-------|
+| users / submissions | 10,043 / 1,006,809 (exact) |
+| overall AC rate | ~52% (target 40–60%) |
+| practice : contest submissions | ~73% : 27% |
+| AC rate by tier | monotonically increasing (Unrated/Bronze → Amethyst+) |
+| per-user submissions | heavy power law (median ≈ low tens, p99 in the hundreds–thousands), activity Gini ≈ 0.6+ |
+| problem popularity | steep power law, top 10% of problems hold a large share of attempts |
+| rated users | ~40% of all accounts |
+| operative band `[1200,2600]` | **≈40.0% of all users** (enforced) |
+| rating range | ~1200 – ~3100 |
+| integrity checks | all PASS |
+
+---
+
+## Tuning
+
+Edit `config.py` (or pass `--users/--submissions/--seed`). The budget allocator
+fails fast if a target is below the sum of cohort floors or above the sum of caps,
+so adjust floors/caps when changing the submission target. `selftest.py` is the
+quickest way to confirm a tweak still satisfies every invariant before committing
+to a full multi-minute build.
+
+## Caveats
+
+- All synthetic accounts share one password hash (`config.SYNTH_PASSWORD`,
+  hashed once with werkzeug) — standard for load-test fixtures; not for
+  security testing.
+- TopsOJ's answer-matching judge has no compiler verdicts, so submission outcomes
+  are correct/incorrect rather than AC/WA/TLE/RTE/CE.
+- Submissions stream unsorted, so `submissions.id` is not strictly
+  date-monotonic; all app queries order by `date`, which is consistent.

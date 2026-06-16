@@ -1,0 +1,261 @@
+"""Tunable parameters for the TopsOJ synthetic-data generator.
+
+Everything that controls the *shape* of the generated population lives here so
+the generation logic in ``generate.py`` stays declarative.  The numbers were
+chosen by reading the live TopsOJ data model (see ``README.md`` Phase 1) and
+encode realistic competitive-math-judge behaviour: a heavy power-law in user
+activity, skill-matched problem selection, multi-attempt solving trajectories,
+contest-driven activity bursts and a Codeforces-style rating ladder.
+
+All knobs are plain module constants -- override them by importing and mutating
+``config`` before calling ``generate.run`` (or just edit the file).
+"""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+# ---------------------------------------------------------------------------
+# Top-level targets
+# ---------------------------------------------------------------------------
+# Final scale we are growing the platform to.  The generator is *additive*: it
+# tops an existing database up to these totals, or builds them from scratch on
+# a fresh install.
+USER_TARGET = 10_043
+SUBMISSION_TARGET = 1_006_809
+
+# Deterministic output -- same seed => byte-identical database.
+RANDOM_SEED = 20260616
+
+# Default database locations (relative to the ``src`` directory, where the live
+# app keeps them).  Override on the CLI with --db / --problem-db.
+DATABASE_PATH = "database.db"
+PROBLEM_DATABASE_PATH = "problemdatabase.db"
+
+# Shared plaintext password for every synthetic account.  Hashed once with
+# werkzeug at generation time and reused for all rows (load-test fixtures never
+# need distinct credentials, and per-row pbkdf2 would cost minutes for 10k rows).
+SYNTH_PASSWORD = "TopsOJ-loadtest!2026"
+
+# ---------------------------------------------------------------------------
+# Timeline
+# ---------------------------------------------------------------------------
+# Platform history window.  Team bios reference 2024-2025 competitions, so the
+# public launch is modelled at the start of 2024.  "Now" is the data freeze.
+LAUNCH = datetime(2024, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 6, 15, 23, 59, 59, tzinfo=timezone.utc)
+
+# Every account must exist for at least this many days before the freeze so it
+# has room for a believable (if tiny) activity history.
+MIN_ACCOUNT_AGE_DAYS = 2
+
+# ---------------------------------------------------------------------------
+# User cohorts
+# ---------------------------------------------------------------------------
+# Fractions sum to 1.0.  Each cohort gets its own activity floor/cap, contest
+# affinity, accuracy band, lifecycle shape and rating distribution.
+#
+#   floor / cap      -- min / max lifetime submissions for the cohort
+#   budget_weight    -- relative pull on the shared "extra submissions" pool;
+#                       higher => the cohort reaches deeper into its range
+#   contest_frac     -- fraction of a member's submissions made inside contests
+#   solve_rate band  -- (lo, hi) eventual per-attempted-problem solve fraction,
+#                       which (with attempt counts) yields the AC% bands below
+#   active_days      -- (lo, hi) length of the engagement window after signup;
+#                       a value >= full history means "still active today"
+#   unrated_p        -- probability the member never enters a rated contest
+#   rating_mean/sd   -- Gaussian skill for rated members (clamped to RATING_*)
+COHORTS = {
+    "casual": {
+        "fraction": 0.50,
+        "floor": 2,
+        "cap": 20,
+        "budget_weight": 0.30,
+        "contest_frac": 0.05,
+        "solve_rate": (0.10, 0.40),
+        "active_days": (1, 60),
+        "unrated_p": 0.42,
+        "rating_mean": 1000,
+        "rating_sd": 160,
+    },
+    "regular": {
+        "fraction": 0.32,
+        "floor": 20,
+        "cap": 200,
+        "budget_weight": 1.0,
+        "contest_frac": 0.15,
+        "solve_rate": (0.30, 0.60),
+        "active_days": (45, 540),
+        "unrated_p": 0.10,
+        "rating_mean": 1380,
+        "rating_sd": 240,
+    },
+    "active": {
+        "fraction": 0.12,
+        "floor": 200,
+        "cap": 1000,
+        "budget_weight": 4.0,
+        "contest_frac": 0.30,
+        "solve_rate": (0.50, 0.75),
+        "active_days": (120, 900),
+        "unrated_p": 0.04,
+        "rating_mean": 1700,
+        "rating_sd": 300,
+    },
+    "competitive": {
+        "fraction": 0.04,
+        "floor": 500,
+        "cap": 1500,
+        "budget_weight": 8.0,
+        "contest_frac": 0.55,
+        "solve_rate": (0.70, 0.90),
+        "active_days": (200, 900),
+        "unrated_p": 0.0,
+        "rating_mean": 2100,
+        "rating_sd": 300,
+    },
+    "legendary": {
+        "fraction": 0.02,
+        "floor": 1000,
+        "cap": 4500,
+        "budget_weight": 20.0,
+        "contest_frac": 0.45,
+        "solve_rate": (0.78, 0.94),
+        "active_days": (400, 900),
+        "unrated_p": 0.0,
+        "rating_mean": 2550,
+        "rating_sd": 330,
+    },
+}
+
+# Order matters for deterministic assignment / reporting.
+COHORT_ORDER = ["casual", "regular", "active", "competitive", "legendary"]
+
+# ---------------------------------------------------------------------------
+# Rating ladder (mirrors templates/layout.html tiers)
+# ---------------------------------------------------------------------------
+RATING_MIN = 800       # clamp floor for any rated user
+RATING_MAX = 3400      # clamp ceiling
+RATING_START = 1000    # provisional rating new accounts are seeded with
+RATING_SCALE = 400     # Elo logistic scale used in seeding / contest deltas
+
+# Tiers as (upper_bound_inclusive, name).  Last tier is open-ended.
+RATING_TIERS = [
+    (1000, "Bronze"),
+    (1200, "Gold"),
+    (1400, "Emerald"),
+    (1600, "Diamond"),
+    (1800, "Sapphire"),
+    (2200, "Crystal"),
+    (2600, "Amethyst"),
+    (10_000, "Obsidian"),
+]
+
+# "Mid-to-upper skill tier" target band (Phase 6).  The spec asks for 40% of
+# users in [0.8*min_rating, 0.9*max_rating]; taken literally on the realised
+# min/max that band swallows ~95% of a single-peaked distribution (its lower
+# edge sits below the realised minimum), so it cannot equal 40%.  We therefore
+# adopt the *operative* reading -- a concrete mid-to-upper competitive band
+# (Emerald..Amethyst) holding ~40% of all accounts -- and the generator
+# guarantees it by lightly nudging borderline ratings.  validate.py reports the
+# realised fraction for BOTH this band and the literal formula.
+TARGET_BAND = (1200, 2600)
+TARGET_BAND_FRACTION = 0.40
+TARGET_BAND_TOLERANCE = 0.01
+
+# ---------------------------------------------------------------------------
+# Problem catalogue
+# ---------------------------------------------------------------------------
+N_PRACTICE_PROBLEMS = 3000
+# Each problem gets a latent "problem rating" on the user scale so skill
+# matching and AC probability are coherent.  Bell curve, long hard tail.
+PROBLEM_RATING_MEAN = 1450
+PROBLEM_RATING_SD = 480
+# Popularity follows a Zipf-like power law: a few iconic problems attract
+# thousands of attempts, most are niche.  Higher exponent => steeper skew.
+PROBLEM_POPULARITY_ZIPF = 1.15
+
+# Categories taken from the live amc10_tags.json / amc12_tags.json, extended
+# with the harder topics the codebase references.
+PROBLEM_CATEGORIES = [
+    "Algebra",
+    "Geometry",
+    "Number theory",
+    "Counting and probability",
+    "Combinatorics",
+    "Trigonometry",
+    "Calculus",
+]
+# Relative prevalence of each category (mirrors the AMC distribution, where
+# Algebra/Geometry dominate).
+CATEGORY_WEIGHTS = [0.34, 0.26, 0.13, 0.13, 0.07, 0.04, 0.03]
+
+# Most TopsOJ answers are AIME-style integers 0-999; a minority are AMC-style
+# A-E multiple choice.  Drives the `flag` / `submitted` text we synthesise.
+MCQ_PROBLEM_FRACTION = 0.22
+
+# ---------------------------------------------------------------------------
+# Contest calendar
+# ---------------------------------------------------------------------------
+# Roughly one contest every ~19 days across the platform's history.
+N_CONTESTS = 48
+CONTEST_RATED_FRACTION = 0.70
+# Problems per contest (uniform-ish small set, AMC/AIME sized).
+CONTEST_PROBLEMS_MIN = 6
+CONTEST_PROBLEMS_MAX = 30
+CONTEST_DURATION_HOURS = (2, 5)
+# Dynamic (decaying) vs static scoring split for contest problems.
+CONTEST_DYNAMIC_FRACTION = 0.6
+DYNAMIC_SCORE_MIN = 100
+DYNAMIC_SCORE_MAX = 500
+DYNAMIC_SCORE_USERS = 30
+STATIC_SCORE_CHOICES = [50, 100, 150, 200, 250, 300, 400, 500]
+
+# Per-cohort probability of joining any given contest that falls inside the
+# member's active window (selective participation -- nobody does everything).
+CONTEST_JOIN_PROB = {
+    "casual": 0.05,
+    "regular": 0.24,
+    "active": 0.45,
+    "competitive": 0.72,
+    "legendary": 0.80,
+}
+
+# ---------------------------------------------------------------------------
+# Submission micro-behaviour
+# ---------------------------------------------------------------------------
+# A solved problem is reached in 1 + Geometric(p) attempts; harder-for-you
+# problems take more tries.  A problem the user never cracks still costs a few
+# doomed attempts.  These tune the attempt-chain lengths.
+MAX_ATTEMPTS_BEFORE_AC = 12
+MAX_FAILED_ATTEMPTS = 8
+# Probability a solving attempt-chain is "clean" (first-try AC) at skill parity.
+CLEAN_SOLVE_BASE_P = 0.45
+# Spacing between attempts in a single sitting (minutes) and between return
+# visits to the same problem (hours).
+ATTEMPT_GAP_MINUTES = (1, 45)
+RETURN_VISIT_HOURS = (12, 720)
+# Fraction of attempts coming from mobile.
+MOBILE_FRACTION = 0.18
+
+# Activity is bursty: a member's submissions cluster into sessions rather than
+# being uniform.  These shape the per-user session timeline.
+SESSIONS_BURSTINESS = 0.65  # 0 = uniform, 1 = highly clustered
+
+# ---------------------------------------------------------------------------
+# Engagement extras
+# ---------------------------------------------------------------------------
+# Bookmarks and recommender "interest" rows are generated for engaged users.
+BOOKMARK_USER_FRACTION = 0.35
+BOOKMARKS_PER_USER = (1, 12)
+INTEREST_USER_FRACTION = 0.45
+INTEREST_ROWS_PER_USER = (5, 25)
+
+# Tiny fraction of accounts are banned / unverified, like any real platform.
+BANNED_FRACTION = 0.012
+UNVERIFIED_FRACTION = 0.06
+TWOFA_FRACTION = 0.08
+TEAM_ACCOUNT_FRACTION = 0.015
+
+# Insert batch size for executemany.
+BATCH_SIZE = 50_000
