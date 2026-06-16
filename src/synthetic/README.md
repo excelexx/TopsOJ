@@ -189,9 +189,36 @@ submission clusters, dynamic scores finalised from real solver counts, and
   **every value clamped into the band**, with `users.rating` equal to the final
   update.
 
-`validate.py` hard-checks that the rated fraction is on target, that **no** rated
-user or rating update falls outside the band, and that the **max generated rating
-≤ `0.9·max`** (the "no synthetic user tops the leaderboard" guarantee).
+### Keeping synthetic users off *every* leaderboard
+
+TopsOJ ranks users on three boards — rating, **total points**, and **problems
+solved** (homepage top-3 and `/api/rankings`). The same `0.9·max` ceiling is
+applied to all three so no synthetic account can top any of them:
+
+- **rating** ≤ `0.9·max_rating` (the band ceiling above);
+- **`total_points`** ≤ `0.9·max(real total_points)`;
+- **`problems_solved`** ≤ `0.9·max(real problems_solved)`.
+
+The points/solves caps are derived from the real seed users on a top-up
+(`config.REF_MAX_POINTS`/`REF_MAX_SOLVED` fallbacks on a fresh build) and enforced
+during simulation: once a user reaches a cap it stops *crediting* new solves and
+its remaining budget becomes non-crediting re-submissions, so **submission counts
+stay exact**, AC rate stays realistic, and the real top users keep their crown.
+Toggle with `config.CAP_LEADERBOARDS`.
+
+`validate.py` hard-checks the rated fraction, that **no** synthetic rated user or
+rating update falls outside the band, and that **no** synthetic user exceeds the
+points/solves ceilings.
+
+> **Validating a top-up.** Pass the first synthetic user id so the band/cap
+> checks scope to synthetic users (real seed users legitimately sit higher):
+>
+> ```bash
+> python -m synthetic.validate database.db --synthetic-min-id <first_new_id>
+> ```
+>
+> Omit it for a fresh build (every user is synthetic; the config reference band
+> applies).
 
 ---
 
@@ -228,9 +255,10 @@ cohort/contest parameters; proportions hold at 10k/1M):
 | problem popularity | steep power law, top 10% of problems hold a large share of attempts |
 | rated users | **exactly 40%** of generated users (60% unrated / NULL) |
 | rated rating band | all rated users within `[0.8·min, 0.9·max]` (default `[640, 2880]`) |
-| max generated rating | ≤ `0.9·max` — **no synthetic user tops the leaderboard** |
+| points / solves caps | every synthetic user ≤ `0.9·max(real)` on points and solves |
+| leaderboards | **no synthetic user tops rating, points, or solves** (verified vs a real seed) |
 | rating distribution | pyramid within the band (mode ~Gold–Emerald, thin elite tail) |
-| integrity checks | all PASS (incl. band & ceiling checks) |
+| integrity checks | all PASS (incl. band & all three ceiling checks) |
 
 ---
 

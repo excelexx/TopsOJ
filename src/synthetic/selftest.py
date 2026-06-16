@@ -96,6 +96,10 @@ def _run(n_users, sub_target, seed, verbose):
     now_s = g.fmt(config.NOW)
     sampler = g.ProblemSampler(problems)
 
+    # Deliberately tight leaderboard caps so the enforcement path is exercised
+    # (a fresh build's real caps are far more generous).
+    SOLVE_CAP, POINTS_CAP = 150, 1200
+
     total = 0
     for u in users:
         before = len(sub_sink.rows)
@@ -106,10 +110,16 @@ def _run(n_users, sub_target, seed, verbose):
             u["practice_budget"] += leftover
         elif leftover < 0:
             u["practice_budget"] = max(0, u["practice_budget"] + leftover)
-        g.simulate_practice(u, problems, sampler, sub_sink, solved_sink, rng)
+        g.simulate_practice(u, problems, sampler, sub_sink, solved_sink, rng,
+                            solve_cap=SOLVE_CAP, points_cap=POINTS_CAP)
         assert len(sub_sink.rows) - before == u["budget"], "per-user exact count"
         total += u["budget"]
     assert total == sub_target == len(sub_sink.rows), "global exact count"
+
+    # Leaderboard caps respected (and actually biting -- at least one user hit it).
+    assert all(u["problems_solved"] <= SOLVE_CAP for u in users), "solve cap breached"
+    assert all(u["total_points"] <= POINTS_CAP for u in users), "points cap breached"
+    assert any(u["problems_solved"] >= SOLVE_CAP - 5 for u in users), "cap never exercised"
 
     join_by = {u["id"]: g.fmt(u["join"]) for u in users}
     for r in sub_sink.rows:
@@ -172,6 +182,9 @@ def _run(n_users, sub_target, seed, verbose):
         "rated_fraction_pct": round(100 * len(rated_vals) / n_users, 1),
         "rating_band": (band_lo, band_hi),
         "rating_range": (min(rated_vals), max(rated_vals)) if rated_vals else None,
+        "leaderboard_caps": (SOLVE_CAP, POINTS_CAP),
+        "max_solved/max_points": (max(u["problems_solved"] for u in users),
+                                  max(u["total_points"] for u in users)),
     }
     if verbose:
         print("SELFTEST OK: all invariants hold")

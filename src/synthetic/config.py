@@ -168,6 +168,21 @@ RATED_BAND_MAX_FACTOR = 0.90
 REF_MIN_RATING = 800
 REF_MAX_RATING = 3200
 
+# Keep synthetic accounts off the *points* and *problems-solved* leaderboards
+# too (homepage top-3, /api/rankings), not just the rating board.  Each
+# synthetic user's total_points and problems_solved are capped at
+# RATED_BAND_MAX_FACTOR (0.9) * the real seed users' maxima -- derived from the
+# database when topping up, or the REF_* fallbacks below on a fresh build.  A
+# capped user keeps submitting (their leftover budget becomes non-crediting
+# re-submissions/attempts), so submission counts stay exact and no synthetic
+# account can reach the top of any leaderboard.
+CAP_LEADERBOARDS = True
+# Fresh-build fallbacks (set to your real top user's points / solved count).
+# Chosen generously so a fresh build keeps full "deep solver" depth; the real
+# caps are derived from your seed data on a top-up.
+REF_MAX_POINTS = 18000
+REF_MAX_SOLVED = 2200
+
 # ---------------------------------------------------------------------------
 # Problem catalogue
 # ---------------------------------------------------------------------------

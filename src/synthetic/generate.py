@@ -345,9 +345,24 @@ CONTEST_NAME_WORDS = [
 ]
 
 
-def build_contests(rng: random.Random):
-    """Return a chronological list of contest dicts, each with its problem set."""
+def build_contests(rng: random.Random, existing_ids=frozenset()):
+    """Return a chronological list of contest dicts, each with its problem set.
+
+    ``existing_ids`` are contest ids already present in the database; generated
+    ids are made unique against them so a top-up never collides with the real
+    instance's contests."""
     contests = []
+    used_ids = set(existing_ids)
+
+    def uniq(base):
+        cid = base
+        k = 0
+        while cid in used_ids:
+            k += 1
+            cid = f"{base}-{k}"[:32]
+        used_ids.add(cid)
+        return cid
+
     span_days = (config.NOW - config.LAUNCH).days
     # Evenly spaced starts with jitter, beginning a few weeks after launch.
     step = (span_days - 30) / max(config.N_CONTESTS, 1)
@@ -361,7 +376,7 @@ def build_contests(rng: random.Random):
         dur_h = rng.uniform(*config.CONTEST_DURATION_HOURS)
         end = min(start + timedelta(hours=dur_h), config.NOW)  # never past the freeze
         rated = rng.random() < config.CONTEST_RATED_FRACTION
-        cid = f"round-{c + 1:03d}"
+        cid = uniq(f"round-{c + 1:03d}")
         name = f"{rng.choice(CONTEST_NAME_WORDS)} {c + 1}"[:256]
         nprob = rng.randint(config.CONTEST_PROBLEMS_MIN, config.CONTEST_PROBLEMS_MAX)
         # Contest difficulty band: a base level plus a ramp across problems.
@@ -633,8 +648,14 @@ def chain_timestamps(day_offset, base_lo, n_attempts, rng, span_days):
     return times
 
 
-def simulate_practice(user, problems, sampler, sub_ins, solved_ins, rng):
-    """Generate exactly ``user['practice_budget']`` practice submissions."""
+def simulate_practice(user, problems, sampler, sub_ins, solved_ins, rng,
+                      solve_cap=float("inf"), points_cap=float("inf")):
+    """Generate exactly ``user['practice_budget']`` practice submissions.
+
+    ``solve_cap`` / ``points_cap`` bound the user's distinct solved problems and
+    total points so they stay off the points/solves leaderboards; once a cap is
+    reached the user stops *crediting* new solves and the remaining budget is
+    spent on non-crediting re-submissions/attempts (exact count preserved)."""
     budget = user["practice_budget"]
     if budget <= 0:
         return
@@ -679,6 +700,13 @@ def simulate_practice(user, problems, sampler, sub_ins, solved_ins, rng):
         if remaining <= 0:
             break
         solved, attempts = solve_outcome(skill, problems["ratings"][ridx], cohort, rng)
+        # Leaderboard caps: stop crediting solves once the user hits the count
+        # cap; downgrade a points-breaching solve to a (non-crediting) attempt.
+        if solved:
+            if user["problems_solved"] >= solve_cap:
+                solved = False
+            elif user["total_points"] + problems["points"][ridx] > points_cap:
+                solved = False
         attempts = min(attempts, remaining)  # truncate to honour exact budget
         if attempts <= 0:
             break
@@ -792,6 +820,28 @@ def simulate_contests(user, contests_by_id, joined, sub_ins, csolved_ins, rng,
 # ---------------------------------------------------------------------------
 # Rating progression
 # ---------------------------------------------------------------------------
+def resolve_leaderboard_caps(conn):
+    """Return ``(points_cap, solved_cap, derived)`` -- the maximum total_points
+    and problems_solved any synthetic user may reach.
+
+    Equals ``0.9 * real-seed-maximum`` (derived from existing users when topping
+    up an instance) or ``0.9 * REF_MAX_*`` on a fresh build, so synthetic
+    accounts stay strictly below the real top of the points / solves
+    leaderboards.  Disabled (returns +inf) when ``CAP_LEADERBOARDS`` is off."""
+    if not getattr(config, "CAP_LEADERBOARDS", True):
+        return float("inf"), float("inf"), False
+    row = conn.execute(
+        "SELECT MAX(total_points), MAX(problems_solved) FROM users"
+    ).fetchone()
+    derived = bool(row and row[0] and row[1])
+    if derived:
+        ref_points, ref_solved = int(row[0]), int(row[1])
+    else:
+        ref_points, ref_solved = config.REF_MAX_POINTS, config.REF_MAX_SOLVED
+    f = config.RATED_BAND_MAX_FACTOR
+    return int(f * ref_points), int(f * ref_solved), derived
+
+
 def resolve_rating_band(conn):
     """Return ``(band_lo, band_hi, ref_min, ref_max, derived)`` for the rated
     population.
@@ -1083,12 +1133,14 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
             seed_fresh = True
     log(f"        {problems['n']} practice problems")
 
+    # Always generate a synthetic contest calendar (ids made unique against any
+    # existing contests) so users can participate and the 40%-rated target holds
+    # on a top-up too -- the calendar's problems live in contest_problems, so it
+    # references nothing real.
     log("[2/6] building contest calendar ...")
-    if seed_fresh:
-        contests = build_contests(rng)
-        write_contests(conn, contests)
-    else:
-        contests = []  # don't fabricate contests against an existing instance
+    existing_cids = {r[0] for r in conn.execute("SELECT id FROM contests")}
+    contests = build_contests(rng, existing_ids=existing_cids)
+    write_contests(conn, contests)
     contests_by_id = {c["id"]: c for c in contests}
     log(f"        {len(contests)} contests")
 
@@ -1130,6 +1182,17 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
     sampler = ProblemSampler(problems)
     contest_part: dict = {}
 
+    # Leaderboard caps (points / solves): derived from the real seed users
+    # present before any synthetic row is inserted, so synthetic accounts stay
+    # below the real top of every board.
+    points_cap, solved_cap, caps_derived = resolve_leaderboard_caps(conn)
+    if caps_derived:
+        log(f"        leaderboard caps from real users: "
+            f"<= {points_cap} points, <= {solved_cap} solved (0.9*real max)")
+    else:
+        log(f"        leaderboard caps (fresh-build defaults): "
+            f"<= {points_cap} points, <= {solved_cap} solved")
+
     done = 0
     for u in user_list:
         # Contests first; spill any unused contest budget back to practice so
@@ -1141,7 +1204,8 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
             u["practice_budget"] += leftover
         elif leftover < 0:  # safety: never exceed budget
             u["practice_budget"] = max(0, u["practice_budget"] + leftover)
-        simulate_practice(u, problems, sampler, sub_ins, solved_ins, rng)
+        simulate_practice(u, problems, sampler, sub_ins, solved_ins, rng,
+                          solve_cap=solved_cap, points_cap=points_cap)
         done += 1
         if verbose and done % 1000 == 0:
             log(f"        {done}/{n_users} users  "
@@ -1202,6 +1266,7 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True):
         "rated_users": n_rated,
         "rated_fraction": round(n_rated / n_users, 4) if n_users else 0,
         "rating_band": [band_lo, band_hi],
+        "leaderboard_caps": {"points": points_cap, "solved": solved_cap},
         "db_path": os.path.abspath(db_path),
     }
     conn.close()
