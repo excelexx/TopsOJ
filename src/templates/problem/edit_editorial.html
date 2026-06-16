@@ -49,7 +49,7 @@
         }).catch(e => { console.error(e); });
         if (md_data === "") {
             md_raw.innerText = "Raw markdown goes here...";
-            res_html.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+            res_html.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p>";
         } else {
             md_raw.innerText = md_data;
             res_html.innerHTML = html_data;

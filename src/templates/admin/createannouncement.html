@@ -46,7 +46,7 @@
     const html_description = document.querySelector("#description_html");
     var desc_opened = false;
     md_raw_description.innerText = "The markdown for the announcement goes here...";
-    html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+    html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p>";
     document.querySelector("#open_description").addEventListener("click", function() {
         let inp_desc_data = "Type your announcement markdown here...";
         if (desc_opened) inp_desc_data = md_raw_description.innerText;

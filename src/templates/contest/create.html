@@ -78,7 +78,7 @@
         <label for="group_id">Contest Group</label>
     </div> <hr>
 
-    <h4 style="margin-bottom: 15px;">The Below Values <b style="color: #741F22;">CANNOT BE CHANGED</b></h4>
+    <h4 style="margin-bottom: 15px;">The values below <b style="color: #741F22;">cannot be changed</b> after creation</h4>
 
     <div class="form-floating">
         <input class="form-control mb-3"
@@ -186,7 +186,7 @@
     const html_description = document.querySelector("#description_html");
     var desc_opened = false;
     md_raw_description.innerText = "The markdown for the description goes here...";
-    html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p";
+    html_description.innerHTML = "<p>...and rendered <b>HTML</b> goes <i>here</i>.</p>";
     document.querySelector("#open_description").addEventListener("click", function() {
         let inp_desc_data = "Type your description markdown here...";
         if (desc_opened) inp_desc_data = md_raw_description.innerText;
