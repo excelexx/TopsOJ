@@ -41,7 +41,7 @@ is deterministic for a fixed `--seed` (default `config.RANDOM_SEED`).
 | file | purpose |
 |------|---------|
 | `config.py`   | every tunable knob: targets, cohorts, distributions, rating ladder, contest calendar |
-| `schema.py`   | DDL bootstrap (verbatim from `INSTALL.sh`) + admin seed; safe no-op on an installed DB |
+| `schema.py`   | creates only *missing* tables (DDL from `INSTALL.sh`); schema-aware insert helpers + admin seed; never alters existing tables |
 | `scoring.py`  | dynamic-scoring curve, vendored from `services/scoring.py` |
 | `generate.py` | the generation pipeline |
 | `validate.py` | read-only integrity / authenticity / coherence report (non-zero exit on hard failure) |
@@ -276,6 +276,15 @@ your real users automatically. The run logs them:
 
 Safety properties built in:
 
+- **Schema-adaptive (generated in place from the live schema).** Every insert is
+  built by introspecting the *actual* table in `database.db` at run time — it
+  writes only columns that exist, fills any NOT-NULL column it doesn't know about
+  with a type-safe default, and lets the database apply its own defaults for
+  columns it omits. Existing tables are never altered. So whatever your live
+  schema is (extra migrated columns, missing optional ones, different defaults),
+  the generator conforms to it rather than assuming a fixed layout. The embedded
+  DDL is only used to create tables that are entirely absent (a from-scratch
+  build).
 - **Automatic backup.** Before touching anything, the existing `database.db` (and
   `problemdatabase.db`) are snapshotted to `*.bak-<timestamp>` via SQLite's online
   backup API (consistent, WAL-aware). Disable with `--no-backup`. The backup is
