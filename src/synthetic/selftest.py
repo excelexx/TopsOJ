@@ -22,7 +22,6 @@ Run it before a full generation as a cheap smoke test::
 
 from __future__ import annotations
 
-import copy
 import os
 import random
 import sys

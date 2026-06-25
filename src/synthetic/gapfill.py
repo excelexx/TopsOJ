@@ -228,7 +228,7 @@ def _derive_rates(conn, gap_start, log):
         if lo and hi and hi > lo:
             d = max((hi - lo).days, 1)
         sub_rate = total / d if total else 0.0
-        log(f"[gapfill] pre-gap window empty; using lifetime avg submission rate")
+        log("[gapfill] pre-gap window empty; using lifetime avg submission rate")
 
     join_win = conn.execute(
         "SELECT COUNT(*) FROM users WHERE join_date >= ? AND join_date < ?",
@@ -494,7 +494,9 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         for cid, parts in contest_part.items():
             for p in parts:
                 contest_part_by_user[(p["user_id"], cid)] = p
-        sub_ins.flush(); solved_ins.flush(); csolved_ins.flush()
+        sub_ins.flush()
+        solved_ins.flush()
+        csolved_ins.flush()
         log(f"[gapfill] submissions written: {sub_ins.total:,}")
 
         # --- ratings ------------------------------------------------------
@@ -520,7 +522,8 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
             conn, "INSERT OR IGNORE INTO interest (uid, pid, interest) VALUES (?,?,?)",
             config.BATCH_SIZE)
         generate.generate_extras(new_users, problems, rng, bookmark_ins, interest_ins)
-        bookmark_ins.flush(); interest_ins.flush()
+        bookmark_ins.flush()
+        interest_ins.flush()
 
         # --- write NEW user rows ------------------------------------------
         generate.write_users(conn, {"list": new_users, "_pw_hash": pw_hash})
