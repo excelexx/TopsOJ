@@ -41,8 +41,34 @@ from __future__ import annotations
 import argparse
 import sqlite3
 import sys
+from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Sequence
+from typing import Dict, List, Optional, Sequence
+
+
+# ---------------------------------------------------------------------------
+# Backup
+# ---------------------------------------------------------------------------
+def backup_database(database: Path) -> Optional[Path]:
+    """Take a consistent online snapshot of ``database`` to
+    ``<database>.bak-<timestamp>`` before any schema change.
+
+    Uses SQLite's backup API so the copy is transactionally consistent and
+    folds in any WAL content -- safe even while the app is reading.  No-op when
+    the file is missing or empty.  Returns the backup path (or None)."""
+    if not (database.exists() and database.stat().st_size > 0):
+        return None
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    backup_path = database.with_name(f"{database.name}.bak-{ts}")
+    src = sqlite3.connect(str(database))
+    dst = sqlite3.connect(str(backup_path))
+    try:
+        with dst:
+            src.backup(dst)
+    finally:
+        dst.close()
+        src.close()
+    return backup_path
 
 
 # ---------------------------------------------------------------------------
@@ -319,6 +345,9 @@ def parse_args(argv=None) -> argparse.Namespace:
                    help="Skip the confirmation prompt.")
     p.add_argument("--dry-run", action="store_true",
                    help="Report what would change without writing anything.")
+    p.add_argument("--no-backup", action="store_true",
+                   help="Do NOT snapshot the database before migrating "
+                        "(default: a *.bak-<timestamp> copy is created first).")
     return p.parse_args(argv)
 
 
@@ -336,6 +365,15 @@ def main(argv=None) -> int:
         if resp != "y":
             print("Aborting; no changes made.")
             return 0
+
+    # Snapshot the database before touching it (unless a dry-run or opted out),
+    # so the migration is always recoverable.
+    if not args.dry_run and not args.no_backup:
+        backup_path = backup_database(args.database)
+        if backup_path:
+            print(f"Backup created: {backup_path}")
+        else:
+            print("No backup created (database missing or empty).")
 
     conn = connect(args.database)
     try:
