@@ -305,6 +305,53 @@ would otherwise block the app's writes); the final `mv` is instantaneous. If you
 instead run directly against the live file, do it in a maintenance window — the
 automatic backup still protects you.
 
+## Gap-filling (bounded "make it look live again")
+
+When an instance's activity stalls at a past date — e.g. real or prior
+synthetic data stops in February while *today* is June — the site looks
+abandoned (empty recent-activity feeds, stale leaderboards, no fresh contests).
+`synthetic/gapfill.py` injects a **modest** amount of coherent activity into the
+window `[config.GAPFILL_START, config.NOW]` *without* rebuilding the whole
+dataset (a full rebuild would bloat the DB and slow the site):
+
+```bash
+cd src
+python migrate.py --yes                 # 1. make sure the schema is current
+python -m synthetic.run --gapfill        # 2. fill the gap up to config.NOW
+```
+
+It is purely **additive** and runs in one crash-safe transaction (rolls back on
+any error). It adds three things, all dated inside the gap window and never past
+the freeze:
+
+1. a small set of **new accounts** that sign up during the gap, each with a tiny
+   coherent history (practice + contest submissions, solves, ratings);
+2. a handful of **new contests** scheduled inside the gap window;
+3. a sample of **existing accounts** that "return" with a few recent practice
+   submissions (with matching `problem_solved` / points updates for new solves).
+
+The same invariants as a normal top-up hold (no orphans, nothing past the
+freeze, aggregates reconcile, synthetic users stay off the leaderboards). Volume
+is deliberately low — the defaults add only a few thousand rows. Tune it via the
+`GAPFILL_*` knobs in `config.py`:
+
+| knob | default | meaning |
+|------|--------:|---------|
+| `GAPFILL_START` | 2026-02-01 | start of the window to fill |
+| `NOW` | today | end of the window (the data freeze) |
+| `GAPFILL_NEW_USERS` | 150 | new accounts created in the window |
+| `GAPFILL_NEW_USER_SUBS` | (2, 60) | per new-user lifetime submissions |
+| `GAPFILL_CONTESTS` | 8 | new contests inside the window |
+| `GAPFILL_RETURNING_FRACTION` / `_MAX` | 0.06 / 600 | how many existing users return |
+| `GAPFILL_RETURNING_SUBS` | (1, 8) | recent submissions per returning user |
+
+Validate scoped to the new accounts (their id is printed as
+`first_synthetic_id` in the run summary):
+
+```bash
+python -m synthetic.validate database.db --synthetic-min-id <first_synthetic_id>
+```
+
 ## Tuning
 
 Edit `config.py` (or pass `--users/--submissions/--seed`). The budget allocator

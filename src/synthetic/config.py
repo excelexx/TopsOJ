@@ -41,13 +41,35 @@ SYNTH_PASSWORD = "TopsOJ-loadtest!2026"
 # Timeline
 # ---------------------------------------------------------------------------
 # Platform history window.  Team bios reference 2024-2025 competitions, so the
-# public launch is modelled at the start of 2024.  "Now" is the data freeze.
+# public launch is modelled at the start of 2024.  "Now" is the data freeze --
+# kept current (today) so generated activity reaches the present day.
 LAUNCH = datetime(2024, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
-NOW = datetime(2026, 6, 15, 23, 59, 59, tzinfo=timezone.utc)
+NOW = datetime(2026, 6, 24, 23, 59, 59, tzinfo=timezone.utc)
 
 # Every account must exist for at least this many days before the freeze so it
 # has room for a believable (if tiny) activity history.
 MIN_ACCOUNT_AGE_DAYS = 2
+
+# ---------------------------------------------------------------------------
+# Gap-fill (synthetic.gapfill) -- bounded "recent activity" top-up
+# ---------------------------------------------------------------------------
+# When real/synthetic activity stalls at some past date, the gap-filler injects
+# a *modest* amount of recent activity between GAPFILL_START and NOW so the
+# platform looks live again -- WITHOUT rebuilding the whole dataset (which would
+# bloat the DB and slow the site).  Tune these down/up to taste; the defaults
+# add only a few thousand rows.
+GAPFILL_START = datetime(2026, 2, 1, 0, 0, 0, tzinfo=timezone.utc)
+# New accounts that sign up during the gap window (full coherent histories,
+# confined to [signup, NOW]).
+GAPFILL_NEW_USERS = 150
+# Per new-user lifetime submissions (kept small so the gap stays light).
+GAPFILL_NEW_USER_SUBS = (2, 60)
+# A handful of new contests scheduled inside the gap window.
+GAPFILL_CONTESTS = 8
+# Existing accounts that "return" with a little recent practice activity.
+GAPFILL_RETURNING_FRACTION = 0.06   # fraction of eligible existing users
+GAPFILL_RETURNING_MAX = 600         # hard cap on returning users
+GAPFILL_RETURNING_SUBS = (1, 8)     # recent submissions per returning user
 
 # ---------------------------------------------------------------------------
 # User cohorts
