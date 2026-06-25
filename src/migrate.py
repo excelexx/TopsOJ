@@ -219,6 +219,9 @@ INDEX_MIGRATIONS: Sequence[str] = (
     "CREATE INDEX IF NOT EXISTS idx_pvp_record_time ON pvp_record(match_time)",
     "CREATE INDEX IF NOT EXISTS idx_team_members_section_order ON team_members(section_id, sort_order)",
     "CREATE INDEX IF NOT EXISTS idx_team_flex_items_member ON team_flex_items(member_id)",
+    "CREATE INDEX IF NOT EXISTS idx_team_member_details_member ON team_member_details(member_id)",
+    "CREATE INDEX IF NOT EXISTS idx_team_member_additional_member ON team_member_additional_info(member_id)",
+    "CREATE INDEX IF NOT EXISTS idx_team_member_flex_items_member ON team_member_flex_items(member_id)",
 )
 
 
@@ -254,13 +257,24 @@ def plan_and_apply(conn: sqlite3.Connection, dry_run: bool) -> List[str]:
         if not dry_run:
             conn.execute(statement)
 
-    # 3. Missing indexes.
+    # 3. Missing indexes.  These are pure performance helpers, never
+    # correctness-critical, so a single un-creatable index (its table or a
+    # referenced column is absent on an older/partial database) must never abort
+    # the migration and lose the column fixes above.  Skip on a missing target
+    # table up front, and defensively swallow any other error per statement.
     for statement in INDEX_MIGRATIONS:
         name = _created_index_name(statement)
+        target = _index_target_table(statement)
+        if target and not table_exists(conn, target):
+            changes.append(f"SKIP INDEX {name} (table {target} missing)")
+            continue
         if name and not index_exists(conn, name):
             changes.append(f"CREATE INDEX {name}")
         if not dry_run:
-            conn.execute(statement)
+            try:
+                conn.execute(statement)
+            except sqlite3.OperationalError as exc:
+                changes.append(f"SKIP INDEX {name} ({exc})")
 
     return changes
 
@@ -279,6 +293,15 @@ def _created_index_name(statement: str) -> str:
     tokens = statement.split()
     try:
         return tokens[tokens.index("EXISTS") + 1]
+    except (ValueError, IndexError):
+        return ""
+
+
+def _index_target_table(statement: str) -> str:
+    # "... ON <table>(col, ...)" -> "<table>"
+    tokens = statement.replace("(", " (").split()
+    try:
+        return tokens[tokens.index("ON") + 1]
     except (ValueError, IndexError):
         return ""
 

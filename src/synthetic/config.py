@@ -51,25 +51,40 @@ NOW = datetime(2026, 6, 24, 23, 59, 59, tzinfo=timezone.utc)
 MIN_ACCOUNT_AGE_DAYS = 2
 
 # ---------------------------------------------------------------------------
-# Gap-fill (synthetic.gapfill) -- bounded "recent activity" top-up
+# Gap-fill (synthetic.gapfill) -- "make it look like nothing happened"
 # ---------------------------------------------------------------------------
-# When real/synthetic activity stalls at some past date, the gap-filler injects
-# a *modest* amount of recent activity between GAPFILL_START and NOW so the
-# platform looks live again -- WITHOUT rebuilding the whole dataset (which would
-# bloat the DB and slow the site).  Tune these down/up to taste; the defaults
-# add only a few thousand rows.
+# When a database is rolled back to an old snapshot, everything after that date
+# is gone and the site looks abandoned.  The gap-filler reconstructs plausible
+# activity for the window [GAPFILL_START, NOW] so there is no visible drop:
+# the SAME existing users keep practising and competing, ratings keep moving,
+# new accounts keep signing up -- all at the platform's REAL historical rate,
+# measured from the data just before the gap.
 GAPFILL_START = datetime(2026, 2, 1, 0, 0, 0, tzinfo=timezone.utc)
-# New accounts that sign up during the gap window (full coherent histories,
-# confined to [signup, NOW]).
-GAPFILL_NEW_USERS = 150
-# Per new-user lifetime submissions (kept small so the gap stays light).
-GAPFILL_NEW_USER_SUBS = (2, 60)
-# A handful of new contests scheduled inside the gap window.
-GAPFILL_CONTESTS = 8
-# Existing accounts that "return" with a little recent practice activity.
-GAPFILL_RETURNING_FRACTION = 0.06   # fraction of eligible existing users
-GAPFILL_RETURNING_MAX = 600         # hard cap on returning users
-GAPFILL_RETURNING_SUBS = (1, 8)     # recent submissions per returning user
+
+# Volume is derived from the live data: the daily submission rate over the
+# GAPFILL_RATE_WINDOW_DAYS just before GAPFILL_START is reproduced across the
+# whole gap, scaled by GAPFILL_RATE_FACTOR (1.0 = full real rate -> no visible
+# cliff; 0.4 = 40% of it; etc.).  GAPFILL_MAX_SUBMISSIONS is a safety ceiling.
+GAPFILL_RATE_FACTOR = 1.0
+GAPFILL_RATE_WINDOW_DAYS = 30
+GAPFILL_MAX_SUBMISSIONS = 5_000_000
+
+# Organic new signups during the gap, derived from the pre-gap signup rate and
+# scaled by GAPFILL_SIGNUP_FACTOR (capped at GAPFILL_MAX_NEW_USERS).  New
+# accounts stay off every leaderboard (band/points/solves caps), like a normal
+# top-up.  Set the factor to 0 to add no new accounts.
+GAPFILL_SIGNUP_FACTOR = 1.0
+GAPFILL_MAX_NEW_USERS = 5000
+# Per new-user lifetime submissions inside the gap (small; new users are fresh).
+GAPFILL_NEW_USER_SUBS = (2, 80)
+
+# New contests inside the gap window.  Their size/participation is matched to
+# the platform's historical contests (real existing users take part, not just
+# new accounts), and rated contests move existing users' ratings.
+GAPFILL_CONTESTS = 10
+# Per-existing-user budget is capped at this multiple of their historical
+# submission count so heavy users stay heavy but nobody explodes.
+GAPFILL_EXISTING_BUDGET_CAP_MULT = 8.0
 
 # ---------------------------------------------------------------------------
 # User cohorts

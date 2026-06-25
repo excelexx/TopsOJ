@@ -45,9 +45,13 @@ def main(argv=None):
                         "reference values if the band/caps cannot be derived from "
                         "the live users")
     p.add_argument("--gapfill", action="store_true",
-                   help="Inject a bounded amount of recent activity into the "
-                        "[GAPFILL_START, NOW] window instead of topping up to the "
-                        "full targets (use when activity stalled at a past date)")
+                   help="Reconstruct activity for the [GAPFILL_START, NOW] window "
+                        "at the platform's real historical rate (use after a "
+                        "rollback so the timeline looks continuous) instead of "
+                        "topping up to the full targets")
+    p.add_argument("--force", action="store_true",
+                   help="With --gapfill, run even if a previous gap-fill is "
+                        "already present (otherwise it refuses to stack another)")
     p.add_argument("--quiet", action="store_true", help="Suppress progress logs")
     args = p.parse_args(argv)
 
@@ -60,7 +64,7 @@ def main(argv=None):
     if args.gapfill:
         stats = gapfill.run_gapfill(db_path=args.db, problem_db_path=args.problem_db,
                                     seed=args.seed, verbose=not args.quiet,
-                                    backup=not args.no_backup)
+                                    backup=not args.no_backup, force=args.force)
     else:
         stats = generate.run(db_path=args.db, problem_db_path=args.problem_db,
                              seed=args.seed, verbose=not args.quiet,

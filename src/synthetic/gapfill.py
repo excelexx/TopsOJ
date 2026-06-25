@@ -1,33 +1,37 @@
-"""Bounded "recent activity" gap-filler for TopsOJ.
+"""Gap-filler for a rolled-back TopsOJ database -- "make it look like nothing
+happened".
 
-When a TopsOJ instance's activity stalls at some past date (e.g. real or prior
-synthetic data stops in February while *today* is June), the public site looks
-abandoned: empty recent-activity feeds, stale leaderboards, no fresh contests.
-This module injects a **modest** amount of behaviourally-coherent activity into
-the window ``[config.GAPFILL_START, config.NOW]`` so the platform looks live
-again -- WITHOUT rebuilding the whole dataset (which would bloat the database
-and slow the site, exactly what we want to avoid).
+When a TopsOJ instance is restored from an old snapshot, every row created
+after that snapshot is gone: submissions, solves, contests, rating changes,
+signups.  The public site then shows a hard cliff -- normal activity up to the
+snapshot date, then silence.  This module reconstructs plausible activity for
+the window ``[config.GAPFILL_START, config.NOW]`` so the timeline looks
+continuous:
 
-It is deliberately light (the defaults add only a few thousand rows) and it is
-purely **additive** -- it never rewrites or deletes existing rows:
+  * the SAME existing users keep practising (new submissions + solves, with
+    their points / problems-solved / streaks updated) at the platform's REAL
+    historical rate -- measured from the data just before the gap, so there is
+    no visible drop in the daily-activity graph;
+  * existing users take part in the gap-window contests (so scoreboards aren't
+    rookie-only) and their ratings keep moving via rated contests;
+  * a realistic number of NEW accounts sign up across the gap (held off every
+    leaderboard by the same band / points / solves caps as a normal top-up).
 
-  1. A small set of NEW accounts that sign up *inside* the gap window, each with
-     a full but tiny coherent history (practice + contest submissions, solves,
-     ratings) confined to ``[signup, NOW]``.
-  2. A handful of NEW contests scheduled inside the gap window.
-  3. A sample of EXISTING accounts that "return" with a few recent practice
-     submissions (and the matching ``problem_solved`` / points updates for any
-     genuinely new solves).
+It reuses the coherent simulation primitives in ``generate.py`` for BOTH
+existing and new users, so the same invariants hold automatically (no orphans,
+nothing before signup or past the freeze, ``problem_solved`` /
+``total_points`` / ``problems_solved`` / ``contests_completed`` reconcile,
+``users.rating`` equals the last ``rating_updates`` row).
 
-All of this reuses the coherent simulation primitives in ``generate.py`` so the
-same invariants hold (no orphans, nothing past the freeze, aggregates
-reconcile, synthetic users stay off the leaderboards).  Tune the volume via the
-``GAPFILL_*`` knobs in ``config.py``.
+It is additive and runs in a single crash-safe transaction (rolls back on any
+error).  A prior run is detected (gap-window contests are tagged ``gap-round-*``
+and a marker is recorded); re-running without ``--force`` is refused so activity
+is not stacked twice.
 
 Run it::
 
-    python -m synthetic.run --gapfill          # default database.db
-    python -m synthetic.run --gapfill --db /path/to/database.db
+    python migrate.py --yes                # 1. ensure schema is current first
+    python -m synthetic.run --gapfill       # 2. fill the gap up to config.NOW
 """
 
 from __future__ import annotations
@@ -36,7 +40,7 @@ import os
 import random
 import sqlite3
 import sys
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -44,40 +48,65 @@ if __package__ in (None, ""):
 else:
     from . import config, schema, generate
 
-# Reused primitives -- keep the gap-filler behaviourally identical to the main
-# generator so its rows are indistinguishable from a normal top-up's.
-from_gen = generate
 Inserter = generate.Inserter
 NameFactory = generate.NameFactory
 ProblemSampler = generate.ProblemSampler
 fmt = generate.fmt
 clamp = generate.clamp
+sigmoid = generate.sigmoid
 
-
-# Per-cohort multiplier on the small gap budget so stronger cohorts stay more
-# active than casuals, while the absolute volume stays low.
+# Per-cohort multiplier on a new user's small gap budget (stronger cohorts stay
+# more active) -- keeps new accounts fresh without letting them dominate volume.
 _COHORT_BUDGET_MULT = {
-    "casual": 0.5,
-    "regular": 1.0,
-    "active": 1.6,
-    "competitive": 2.2,
-    "legendary": 3.0,
+    "casual": 0.5, "regular": 1.0, "active": 1.6, "competitive": 2.2, "legendary": 3.0,
 }
 
+_MARKER = "synthetic.gapfill"
+
+
+def _cohort_for_skill(skill):
+    """Map a latent skill / rating onto a cohort so the reused simulation
+    primitives (solve-rate band, contest affinity, join probability) behave
+    sensibly for an existing user we only know a rating for."""
+    if skill >= 2300:
+        return "legendary"
+    if skill >= 2000:
+        return "competitive"
+    if skill >= 1650:
+        return "active"
+    if skill >= 1250:
+        return "regular"
+    return "casual"
+
+
+def _parse_dt(value):
+    """Best-effort parse of a stored join_date into an aware UTC datetime."""
+    if not value or str(value).strip() in ("0", ""):
+        return None
+    s = str(value).strip().replace("T", " ")
+    for f in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s[:len(f) + 6 if ".%f" in f else len(s)], f).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    try:
+        return datetime.strptime(s[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
 
 # ---------------------------------------------------------------------------
-# Gap-window contest calendar
+# Gap-window contest calendar (evenly spaced across the gap)
 # ---------------------------------------------------------------------------
 def build_gap_contests(rng, gap_start, now, existing_ids):
-    """A few contests evenly spaced inside ``[gap_start, now]``.
+    """Contests evenly spaced inside ``[gap_start, now]``.
 
-    Mirrors ``generate.build_contests``' per-problem structure exactly so
-    ``finalize_contests`` can consume the result unchanged."""
+    Mirrors ``generate.build_contests``' per-problem structure so
+    ``finalize_contests`` consumes the result unchanged."""
     n = max(0, int(config.GAPFILL_CONTESTS))
     span = (now - gap_start).total_seconds()
     if n == 0 or span <= 0:
         return []
-
     used = set(existing_ids)
 
     def uniq(base):
@@ -92,16 +121,15 @@ def build_gap_contests(rng, gap_start, now, existing_ids):
     contests = []
     for c in range(n):
         start = gap_start + timedelta(
-            seconds=step * (c + 1) + rng.uniform(-step * 0.2, step * 0.2),
-            hours=rng.choice([0, 0, 1, 2]),
-        )
+            seconds=step * (c + 1) + rng.uniform(-step * 0.15, step * 0.15),
+            hours=rng.choice([0, 0, 1, 2]))
         if start >= now:
             continue
         dur_h = rng.uniform(*config.CONTEST_DURATION_HOURS)
         end = min(start + timedelta(hours=dur_h), now)
         rated = rng.random() < config.CONTEST_RATED_FRACTION
         cid = uniq(f"gap-round-{c + 1:03d}")
-        name = f"{rng.choice(generate.CONTEST_NAME_WORDS)} (Spring {c + 1})"[:256]
+        name = f"{rng.choice(generate.CONTEST_NAME_WORDS)} {c + 1}"[:256]
         nprob = rng.randint(config.CONTEST_PROBLEMS_MIN, config.CONTEST_PROBLEMS_MAX)
         base = clamp(rng.gauss(1500, 350), 900, 2600)
         spread = rng.uniform(700, 1500)
@@ -140,24 +168,133 @@ def build_gap_contests(rng, gap_start, now, existing_ids):
 
 
 # ---------------------------------------------------------------------------
-# New gap-window users
+# Existing-user rating movement from gap rated contests
 # ---------------------------------------------------------------------------
-def build_gap_users(n_users, start_id, rng, names, gap_start, now):
-    """Build new users whose entire lifecycle sits inside the gap window."""
+def apply_existing_ratings(existing_users, contests_by_id, contest_part_by_user,
+                           rng, rating_ins):
+    """Move each existing participant's rating through the rated gap contests
+    they took part in, in date order.
+
+    A light Elo-style step: performance (fraction of the contest solved)
+    vs. a rating-implied expectation; stronger-than-expected gains, weaker
+    loses, bounded per contest.  Records a ``rating_updates`` row per rated
+    contest and the pre-contest rating snapshot (for the scoreboard), and sets
+    the user's final ``rating`` so it equals the last update.  Returns the set
+    of user ids whose rating changed."""
+    changed = {}
+    for u in existing_users:
+        rated = sorted((cid for cid in set(u["contests"]) if contests_by_id[cid]["rated"]),
+                       key=lambda cid: contests_by_id[cid]["start"])
+        if not rated:
+            continue
+        cur = u["rating"] if u["rating"] is not None else config.RATING_START
+        snaps = u.setdefault("rating_snapshots", {})
+        for cid in rated:
+            contest = contests_by_id[cid]
+            nprob = max(len(contest["problems"]), 1)
+            part = contest_part_by_user.get((u["id"], cid))
+            nsolved = len(part["solves"]) if part else 0
+            perf = nsolved / nprob
+            expected = sigmoid((cur - contest.get("_field_rating", 1500)) / config.RATING_SCALE)
+            delta = int(clamp(round(72 * (perf - expected)), -110, 110))
+            snaps[cid] = int(cur)                       # rating at registration
+            cur = int(clamp(cur + delta, config.RATING_MIN, config.RATING_MAX))
+            rating_ins.add((u["id"], cid, cur, fmt(contest["end"])))
+        u["rating"] = cur
+        changed[u["id"]] = cur
+    return changed
+
+
+# ---------------------------------------------------------------------------
+# Volume / population derivation from live data
+# ---------------------------------------------------------------------------
+def _derive_rates(conn, gap_start, log):
+    """Daily submission rate and daily signup rate measured over the window
+    just before the gap (falling back to lifetime averages if that window is
+    empty -- e.g. the snapshot ends exactly at the gap start)."""
+    win_days = max(int(config.GAPFILL_RATE_WINDOW_DAYS), 1)
+    win_lo = (gap_start - timedelta(days=win_days)).strftime("%Y-%m-%d %H:%M:%S")
+    win_hi = gap_start.strftime("%Y-%m-%d %H:%M:%S")
+
+    sub_win = conn.execute(
+        "SELECT COUNT(*) FROM submissions WHERE date >= ? AND date < ?",
+        (win_lo, win_hi)).fetchone()[0]
+    sub_rate = sub_win / win_days if sub_win else None
+    if not sub_rate:
+        total = conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0]
+        span = conn.execute("SELECT MIN(date), MAX(date) FROM submissions").fetchone()
+        d = 1
+        lo, hi = _parse_dt(span[0]), _parse_dt(span[1])
+        if lo and hi and hi > lo:
+            d = max((hi - lo).days, 1)
+        sub_rate = total / d if total else 0.0
+        log(f"[gapfill] pre-gap window empty; using lifetime avg submission rate")
+
+    join_win = conn.execute(
+        "SELECT COUNT(*) FROM users WHERE join_date >= ? AND join_date < ?",
+        (win_lo, win_hi)).fetchone()[0]
+    join_rate = join_win / win_days if join_win else 0.0
+
+    log(f"[gapfill] measured pre-gap rates: {sub_rate:.0f} subs/day, "
+        f"{join_rate:.2f} signups/day (window {win_days}d)")
+    return sub_rate, join_rate
+
+
+def build_existing_users(conn, gap_start, now, hist):
+    """Build in-memory simulation dicts for previously-active existing users.
+
+    ``hist`` maps user_id -> historical submission count.  Returns the list of
+    accounts that already had >=1 submission (so we never animate a never-active
+    account); each carries its real solved-set / points / problems_solved so the
+    reused simulation credits only genuinely new work."""
+    max_uid = conn.execute("SELECT COALESCE(MAX(id),0) FROM users").fetchone()[0]
+    solved_by_user = {}
+    for uid, pid in conn.execute("SELECT user_id, problem_id FROM problem_solved"):
+        solved_by_user.setdefault(uid, set()).add(pid)
+
+    users = []
+    rows = conn.execute(
+        "SELECT id, rating, problems_solved, total_points, join_date "
+        "FROM users WHERE id<=? AND id<>1 AND COALESCE(banned,0)=0", (max_uid,))
+    for uid, rating, psolved, tpoints, join_date in rows:
+        if hist.get(uid, 0) <= 0:
+            continue   # never active before -> don't fabricate a comeback
+        if rating is not None:
+            skill = clamp(int(rating), config.RATING_MIN, config.RATING_MAX)
+        else:
+            skill = clamp(1000 + min(int(psolved or 0), 250) * 3, config.RATING_MIN, 2200)
+        join = _parse_dt(join_date) or gap_start
+        start = max(gap_start, join)
+        if start >= now:
+            continue   # joined at/after the freeze -> no room in the window
+        users.append({
+            "id": uid, "cohort": _cohort_for_skill(skill), "skill": skill,
+            "join": start, "last_active": now,
+            "rating": int(rating) if rating is not None else None,
+            "solved": set(solved_by_user.get(uid, ())),
+            "total_points": int(tpoints or 0), "problems_solved": int(psolved or 0),
+            "contests": [], "last_sub": None, "last_ac": None,
+            "_old_points": int(tpoints or 0), "_old_solved": int(psolved or 0),
+            "_existing": True,
+            "budget": 0, "practice_budget": 0, "contest_budget": 0,
+        })
+    return users
+
+
+def build_gap_new_users(n_users, start_id, rng, names, gap_start, now):
+    """New accounts that sign up across the gap window (uniformly, so signups
+    cover the whole window, not just the recent end)."""
     users = generate.build_users(n_users, start_id, rng, names)
     span_days = max((now - gap_start).days - config.MIN_ACCOUNT_AGE_DAYS, 1)
     lo, hi = config.GAPFILL_NEW_USER_SUBS
     for u in users:
-        # Signup skewed toward the recent end of the gap so the freshest cohort
-        # dominates the "recent activity" feeds.
-        frac = rng.betavariate(2.0, 1.5)
+        frac = rng.random()                      # uniform across the gap
         u["join"] = gap_start + timedelta(days=frac * span_days,
                                           hours=rng.randint(0, 23),
                                           minutes=rng.randint(0, 59))
         u["last_active"] = now
         u.setdefault("last_ac", None)
-
-        # Small, cohort-weighted budget.
+        u["_existing"] = False
         mult = _COHORT_BUDGET_MULT.get(u["cohort"], 1.0)
         budget = int(clamp(round(rng.randint(lo, hi) * mult), 1, hi * 3))
         cfrac = config.COHORTS[u["cohort"]]["contest_frac"]
@@ -167,92 +304,41 @@ def build_gap_users(n_users, start_id, rng, names, gap_start, now):
     return users
 
 
-# ---------------------------------------------------------------------------
-# Returning existing users
-# ---------------------------------------------------------------------------
-def _derive_skill(rating, problems_solved):
-    if rating is not None:
-        return clamp(int(rating), config.RATING_MIN, config.RATING_MAX)
-    ps = int(problems_solved or 0)
-    return clamp(1000 + min(ps, 200) * 3, config.RATING_MIN, 2200)
-
-
-def _gap_uniform(rng, gap_start, now):
-    span = (now - gap_start).total_seconds()
-    frac = rng.betavariate(2.0, 1.5)   # mild skew toward the present
-    return gap_start + timedelta(seconds=frac * max(span, 1))
-
-
-def simulate_returning(conn, row, problems, sampler, sub_ins, solved_ins,
-                       rng, gap_start, now):
-    """Emit a few recent practice submissions for one existing user.
-
-    Returns ``(delta_points, delta_solved)`` so the caller can reconcile the
-    user's aggregates in one UPDATE.  New solves insert ``problem_solved`` and
-    a backing correct submission; re-attempts on already-solved problems are
-    non-crediting."""
-    uid = row["id"]
-    skill = _derive_skill(row["rating"], row["problems_solved"])
-    budget = rng.randint(*config.GAPFILL_RETURNING_SUBS)
-    if budget <= 0 or problems["n"] == 0:
-        return 0, 0
-
-    solved = {r[0] for r in conn.execute(
-        "SELECT problem_id FROM problem_solved WHERE user_id=?", (uid,))}
-
-    repertoire = sampler.repertoire(skill, budget * 2 + 4, rng)
-    if not repertoire:
-        return 0, 0
-
-    remaining = budget
-    delta_points = delta_solved = 0
-    for ridx in repertoire:
-        if remaining <= 0:
-            break
-        pid = problems["ids"][ridx]
-        difficulty = problems["ratings"][ridx]
-        is_mcq = problems["mcqs"][ridx]
-        correct_ans = problems["flags"][ridx]
-        already = pid in solved
-
-        solved_now, attempts = generate.solve_outcome(skill, difficulty, "active", rng)
-        attempts = min(attempts, remaining)
-        if attempts <= 0:
-            break
-
-        start = _gap_uniform(rng, gap_start, now)
-        times = [start]
-        t = start
-        for _ in range(attempts - 1):
-            t = min(t + timedelta(minutes=rng.uniform(*config.ATTEMPT_GAP_MINUTES)), now)
-            times.append(t)
-
-        for j in range(attempts):
-            correct = 1 if (solved_now and j == attempts - 1) else 0
-            submitted = (correct_ans if correct
-                         else generate.make_wrong_answer(rng, correct_ans, is_mcq))
-            mobile = 1 if rng.random() < config.MOBILE_FRACTION else 0
-            sub_ins.add((fmt(times[j]), uid, pid, None, correct, submitted, 0, 0, mobile, 0))
-
-        if solved_now and not already:
-            solved.add(pid)
-            solved_ins.add((uid, pid))
-            delta_points += int(problems["points"][ridx])
-            delta_solved += 1
-        remaining -= attempts
-
-    return delta_points, delta_solved
+def allocate_existing_budgets(existing, hist, total_target, rng):
+    """Distribute ``total_target`` practice+contest submissions across existing
+    active users, weighted by their historical submission count so the platform
+    keeps its shape (heavy users stay heavy).  Bounded per user."""
+    if not existing or total_target <= 0:
+        return 0
+    weights = [max(hist.get(u["id"], 1), 1) for u in existing]
+    wsum = float(sum(weights)) or 1.0
+    assigned = 0
+    for u, w in zip(existing, weights):
+        cap = max(20, int(hist.get(u["id"], 1) * config.GAPFILL_EXISTING_BUDGET_CAP_MULT))
+        b = int(clamp(round(total_target * w / wsum), 0, cap))
+        u["budget"] = b
+        cfrac = config.COHORTS[u["cohort"]]["contest_frac"]
+        u["contest_budget"] = int(round(b * cfrac))
+        u["practice_budget"] = b - u["contest_budget"]
+        assigned += b
+    return assigned
 
 
 # ---------------------------------------------------------------------------
 # Orchestration
 # ---------------------------------------------------------------------------
-def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
-                backup=True):
-    """Inject a bounded amount of recent activity.  Returns a stats dict.
+def _already_ran(conn):
+    row = conn.execute(
+        "SELECT 1 FROM contests WHERE id LIKE 'gap-round-%' LIMIT 1").fetchone()
+    return row is not None
 
-    Runs in a single crash-safe transaction: on any error it rolls back, so the
-    database is left exactly as it was found."""
+
+def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
+                backup=True, force=False):
+    """Reconstruct gap-window activity.  Returns a stats dict.
+
+    Runs in one crash-safe transaction: on any error it rolls back, leaving the
+    database exactly as found.  Refuses to run twice unless ``force`` is set."""
     db_path = db_path or config.DATABASE_PATH
     problem_db_path = problem_db_path or config.PROBLEM_DATABASE_PATH
     rng = random.Random(seed if seed is not None else config.RANDOM_SEED + 1)
@@ -264,8 +350,7 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
 
     if (now - gap_start).total_seconds() <= 0:
         log("[gapfill] GAPFILL_START is not before NOW; nothing to do.")
-        return {"new_users": 0, "submissions_added": 0,
-                "db_path": os.path.abspath(db_path)}
+        return {"new_users": 0, "submissions_added": 0, "db_path": os.path.abspath(db_path)}
 
     if backup:
         generate._backup_db(db_path, log)
@@ -282,26 +367,37 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
     pconn = sqlite3.connect(problem_db_path)
     try:
         generate._tune_for_bulk_load(conn)
-        # Guarantee the current schema first -- this is also what makes the gap
-        # window writable on a database that predates submissions.zen etc.
-        schema.ensure_schema(conn)
+        schema.ensure_schema(conn)            # also guarantees submissions.zen etc.
         schema.ensure_admin(conn)
         schema.ensure_problem_db(pconn)
 
-        log(f"[gapfill] window {gap_start:%Y-%m-%d} -> {now:%Y-%m-%d}")
+        if _already_ran(conn) and not force:
+            log("[gapfill] a previous gap-fill is already present "
+                "(gap-round-* contests exist); refusing to stack another. "
+                "Re-run with --force to override.")
+            conn.rollback()
+            return {"new_users": 0, "submissions_added": 0, "skipped": True,
+                    "db_path": os.path.abspath(db_path)}
+
+        gap_days = max((now - gap_start).days, 1)
+        log(f"[gapfill] window {gap_start:%Y-%m-%d} -> {now:%Y-%m-%d} ({gap_days} days)")
 
         # --- problems -----------------------------------------------------
         have_problems = conn.execute("SELECT COUNT(*) FROM problems").fetchone()[0]
+        seeded_fresh = False
         if have_problems:
             problems = generate.load_existing_problems(conn)
             if problems["n"] == 0:
-                log("[gapfill] no usable practice problems; seeding a small catalogue")
                 problems = generate.build_problems(rng)
                 generate.write_problems(conn, problems, rng)
+                seeded_fresh = True
         else:
-            log("[gapfill] empty problem catalogue; seeding a fresh one")
             problems = generate.build_problems(rng)
             generate.write_problems(conn, problems, rng)
+            seeded_fresh = True
+        if seeded_fresh:
+            # Mirror the freshly-seeded practice catalogue into the keyword
+            # search DB so the new problems are searchable.
             kw_ins = Inserter(pconn,
                               "INSERT INTO problems (problem_id, keyword) VALUES (?,?)",
                               config.BATCH_SIZE)
@@ -313,11 +409,20 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
             pconn.commit()
         sampler = ProblemSampler(problems)
 
-        # --- refs from live data (keep synthetic users off leaderboards) --
+        # --- refs from live data (keep NEW users off the leaderboards) ----
         points_cap, solved_cap, _ = generate.resolve_leaderboard_caps(conn)
-        band_lo, band_hi, ref_min, ref_max, band_derived = generate.resolve_rating_band(conn)
+        band_lo, band_hi, *_ = generate.resolve_rating_band(conn)
         max_uid = conn.execute("SELECT COALESCE(MAX(id),0) FROM users").fetchone()[0]
         first_new_id = max_uid + 1
+
+        # --- target volume from the real pre-gap rate ---------------------
+        sub_rate, join_rate = _derive_rates(conn, gap_start, log)
+        total_target = int(min(round(sub_rate * gap_days * config.GAPFILL_RATE_FACTOR),
+                               config.GAPFILL_MAX_SUBMISSIONS))
+        n_new = int(min(round(join_rate * gap_days * config.GAPFILL_SIGNUP_FACTOR),
+                        config.GAPFILL_MAX_NEW_USERS))
+        log(f"[gapfill] target ~{total_target:,} submissions, {n_new:,} new signups "
+            f"(rate factor {config.GAPFILL_RATE_FACTOR})")
 
         names = NameFactory(rng)
         for r in conn.execute("SELECT username, email FROM users"):
@@ -329,37 +434,49 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         # --- gap contests -------------------------------------------------
         existing_cids = {r[0] for r in conn.execute("SELECT id FROM contests")}
         contests = build_gap_contests(rng, gap_start, now, existing_cids)
+        for c in contests:                          # field strength for rating math
+            c["_field_rating"] = int(sum(p["difficulty"] for p in c["problems"])
+                                     / max(len(c["problems"]), 1))
         generate.write_contests(conn, contests)
         contests_by_id = {c["id"]: c for c in contests}
         log(f"[gapfill] {len(contests)} gap-window contests")
 
-        # --- new users ----------------------------------------------------
-        n_new = max(0, int(config.GAPFILL_NEW_USERS))
-        new_users = build_gap_users(n_new, first_new_id, rng, names, gap_start, now)
-        users_by_id = {u["id"]: u for u in new_users}
-        for u in new_users:
+        # --- populations --------------------------------------------------
+        hist = dict(conn.execute("SELECT user_id, COUNT(*) FROM submissions GROUP BY user_id"))
+        existing = build_existing_users(conn, gap_start, now, hist) if total_target else []
+        new_users = build_gap_new_users(n_new, first_new_id, rng, names, gap_start, now)
+        new_sub_budget = sum(u["budget"] for u in new_users)
+        allocate_existing_budgets(existing, hist, max(0, total_target - new_sub_budget), rng)
+        log(f"[gapfill] {len(existing):,} returning existing users, {len(new_users):,} new users")
+
+        sim_users = existing + new_users
+        users_by_id = {u["id"]: u for u in sim_users}
+
+        # Contest participation: same join probability as a normal population,
+        # so gap contests draw a realistic mix of real users (not rookies only).
+        for u in sim_users:
             jp = config.CONTEST_JOIN_PROB[u["cohort"]]
             u["_joined"] = [c["id"] for c in contests
                             if u["join"] <= c["start"] <= u["last_active"]
                             and rng.random() < jp]
 
+        # --- activity simulation (reused, identical to a normal top-up) ---
         sub_ins = Inserter(
             conn,
             ("INSERT INTO submissions (date, user_id, problem_id, contest_id, correct, "
              "submitted, point_gained, graded, mobile, zen) VALUES (?,?,?,?,?,?,?,?,?,?)"),
-            config.BATCH_SIZE,
-        )
+            config.BATCH_SIZE)
         solved_ins = Inserter(
-            conn,
-            "INSERT OR IGNORE INTO problem_solved (user_id, problem_id) VALUES (?,?)",
+            conn, "INSERT OR IGNORE INTO problem_solved (user_id, problem_id) VALUES (?,?)",
             config.BATCH_SIZE)
         csolved_ins = Inserter(
             conn,
             "INSERT OR IGNORE INTO contest_solved (contest_id, user_id, problem_id) VALUES (?,?,?)",
             config.BATCH_SIZE)
         contest_part: dict = {}
+        contest_part_by_user: dict = {}
 
-        for u in new_users:
+        for u in sim_users:
             emitted = generate.simulate_contests(u, contests_by_id, u["_joined"],
                                                  sub_ins, csolved_ins, rng, contest_part)
             leftover = u["contest_budget"] - emitted
@@ -367,84 +484,91 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
                 u["practice_budget"] += leftover
             elif leftover < 0:
                 u["practice_budget"] = max(0, u["practice_budget"] + leftover)
-            generate.simulate_practice(u, problems, sampler, sub_ins, solved_ins, rng,
-                                       solve_cap=solved_cap, points_cap=points_cap)
-        new_user_subs = sub_ins.total + len(sub_ins.buf)
-        log(f"[gapfill] {n_new} new users -> {new_user_subs} submissions so far")
+            # Existing users are real -> never capped; new users stay off the boards.
+            if u["_existing"]:
+                generate.simulate_practice(u, problems, sampler, sub_ins, solved_ins, rng)
+            else:
+                generate.simulate_practice(u, problems, sampler, sub_ins, solved_ins, rng,
+                                           solve_cap=solved_cap, points_cap=points_cap)
+        # Index each participation by (user, contest) for the rating step.
+        for cid, parts in contest_part.items():
+            for p in parts:
+                contest_part_by_user[(p["user_id"], cid)] = p
+        sub_ins.flush(); solved_ins.flush(); csolved_ins.flush()
+        log(f"[gapfill] submissions written: {sub_ins.total:,}")
 
-        # --- returning existing users ------------------------------------
-        returning_subs = 0
-        returning_n = 0
-        if config.GAPFILL_RETURNING_FRACTION > 0 and max_uid > 1 and problems["n"]:
-            eligible = conn.execute(
-                "SELECT id, rating, problems_solved FROM users "
-                "WHERE id<=? AND id<>1 AND COALESCE(banned,0)=0",
-                (max_uid,),
-            ).fetchall()
-            want = min(int(config.GAPFILL_RETURNING_MAX),
-                       int(len(eligible) * config.GAPFILL_RETURNING_FRACTION))
-            if want > 0 and eligible:
-                chosen = rng.sample(eligible, min(want, len(eligible)))
-                before = sub_ins.total + len(sub_ins.buf)
-                agg: dict = {}
-                for row in chosen:
-                    dp, ds = simulate_returning(
-                        conn, {"id": row[0], "rating": row[1], "problems_solved": row[2]},
-                        problems, sampler, sub_ins, solved_ins, rng, gap_start, now)
-                    if dp or ds:
-                        cur = agg.get(row[0], (0, 0))
-                        agg[row[0]] = (cur[0] + dp, cur[1] + ds)
-                sub_ins.flush()
-                solved_ins.flush()
-                for uid, (dp, ds) in agg.items():
-                    conn.execute(
-                        "UPDATE users SET total_points=total_points+?, "
-                        "problems_solved=problems_solved+? WHERE id=?",
-                        (dp, ds, uid))
-                returning_subs = (sub_ins.total + len(sub_ins.buf)) - before
-                returning_n = len(chosen)
-            log(f"[gapfill] {returning_n} returning users -> {returning_subs} submissions")
-
-        sub_ins.flush()
-        solved_ins.flush()
-        csolved_ins.flush()
-
-        # --- ratings (new users only) + contest scoreboards + extras -----
+        # --- ratings ------------------------------------------------------
         rating_ins = Inserter(
-            conn,
-            "INSERT INTO rating_updates (user_id, contest_id, rating, date) VALUES (?,?,?,?)",
+            conn, "INSERT INTO rating_updates (user_id, contest_id, rating, date) VALUES (?,?,?,?)",
             config.BATCH_SIZE)
-        target_rated_n = int(round(config.RATED_FRACTION * n_new))
-        n_rated = generate.assign_ratings(new_users, contests_by_id, band_lo, band_hi,
-                                          target_rated_n, rng, rating_ins)
+        # New users: band-confined, exactly like a normal top-up.
+        target_rated_n = int(round(config.RATED_FRACTION * len(new_users)))
+        n_rated_new = generate.assign_ratings(new_users, contests_by_id, band_lo, band_hi,
+                                              target_rated_n, rng, rating_ins)
+        # Existing users: real ratings move through the rated gap contests.
+        changed_ratings = apply_existing_ratings(existing, contests_by_id,
+                                                 contest_part_by_user, rng, rating_ins)
         rating_ins.flush()
 
+        # --- scoreboards --------------------------------------------------
         generate.finalize_contests(conn, users_by_id, contests, contest_part)
 
+        # --- engagement extras for new users ------------------------------
         bookmark_ins = Inserter(conn, "INSERT INTO bookmarks (uid, pid) VALUES (?,?)",
                                 config.BATCH_SIZE)
         interest_ins = Inserter(
-            conn,
-            "INSERT OR IGNORE INTO interest (uid, pid, interest) VALUES (?,?,?)",
+            conn, "INSERT OR IGNORE INTO interest (uid, pid, interest) VALUES (?,?,?)",
             config.BATCH_SIZE)
         generate.generate_extras(new_users, problems, rng, bookmark_ins, interest_ins)
-        bookmark_ins.flush()
-        interest_ins.flush()
+        bookmark_ins.flush(); interest_ins.flush()
 
+        # --- write NEW user rows ------------------------------------------
         generate.write_users(conn, {"list": new_users, "_pw_hash": pw_hash})
+
+        # --- update EXISTING users in place -------------------------------
+        existing_touched = 0
+        for u in existing:
+            dp = u["total_points"] - u["_old_points"]
+            ds = u["problems_solved"] - u["_old_solved"]
+            new_contests = len(set(u["contests"]))
+            rating_changed = u["id"] in changed_ratings
+            if not (dp or ds or new_contests or rating_changed):
+                continue
+            existing_touched += 1
+            # Refresh streak so accounts active in the gap don't look dormant.
+            last = u["last_ac"] or u["last_sub"]
+            if last is not None:
+                streak_last = last.strftime("%Y-%m-%d")
+                streak = max(1, min(120, ds // 3 + 1)) if (config.NOW - last).days <= 3 else 0
+                conn.execute(
+                    "UPDATE users SET total_points=total_points+?, problems_solved=problems_solved+?, "
+                    "contests_completed=contests_completed+?, streak_last_date=?, streak=? WHERE id=?",
+                    (dp, ds, new_contests, streak_last, streak, u["id"]))
+            else:
+                conn.execute(
+                    "UPDATE users SET total_points=total_points+?, problems_solved=problems_solved+?, "
+                    "contests_completed=contests_completed+? WHERE id=?",
+                    (dp, ds, new_contests, u["id"]))
+            if rating_changed:
+                conn.execute("UPDATE users SET rating=? WHERE id=?",
+                             (changed_ratings[u["id"]], u["id"]))
+
+        # Marker row so a re-run can be detected even if all contests were pruned.
+        conn.execute("INSERT OR IGNORE INTO problem_todo (id, name) VALUES (?, ?)",
+                     (_MARKER, f"gapfill {gap_start:%Y-%m-%d}..{now:%Y-%m-%d}"))
 
         conn.commit()
         generate._restore_pragmas(conn)
         conn.commit()
 
-        total_subs = sub_ins.total
         stats = {
-            "new_users": n_new,
-            "returning_users": returning_n,
-            "submissions_added": total_subs,
+            "submissions_added": sub_ins.total,
+            "returning_existing_users": existing_touched,
+            "new_users": len(new_users),
             "gap_contests": len(contests),
-            "rated_new_users": n_rated,
-            "rating_band": [band_lo, band_hi],
+            "rated_new_users": n_rated_new,
+            "existing_ratings_moved": len(changed_ratings),
+            "target_submissions": total_target,
             "window": [gap_start.strftime("%Y-%m-%d"), now.strftime("%Y-%m-%d")],
             "first_synthetic_id": first_new_id,
             "db_path": os.path.abspath(db_path),
