@@ -1195,8 +1195,8 @@ def contests():
     res = db.execute("SELECT * FROM contests WHERE id IN (?)", ids) if ids else []
     returns = {}
     for item in res:
-        returns[str(item["id"])+"_md"] = read_file(f"metadata/contests/{item['id']}/description.md")
-        returns[str(item["id"])+"_html"] = read_file(f"metadata/contests/{item['id']}/description.html")
+        returns[str(item["id"])+"_md"] = read_file_safe(f"metadata/contests/{item['id']}/description.md")
+        returns[str(item["id"])+"_html"] = read_file_safe(f"metadata/contests/{item['id']}/description.html")
     return json_success(returns)
 
 @api.route("/announcements")
@@ -1204,11 +1204,11 @@ def announcement():
     if "id" not in request.args:
         return json_fail("Must specify ids", 400)
     nums = [int(e) for e in request.args["id"].split(",") if e.isdigit()][:10]
-    res = db.execute("SELECT * FROM announcements WHERE id IN (?)", nums)
+    res = db.execute("SELECT * FROM announcements WHERE id IN (?)", nums) if nums else []
     returns = {}
     for item in res:
-        returns[str(item["id"])+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
-        returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+        returns[str(item["id"])+"_md"] = read_file_safe(f"metadata/announcements/{item['id']}.md")
+        returns[str(item["id"])+"_html"] = read_file_safe(f"metadata/announcements/{item['id']}.html")
     return json_success(returns)
 
 @api.route("/organizations")

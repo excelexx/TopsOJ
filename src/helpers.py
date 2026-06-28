@@ -699,6 +699,24 @@ def read_file(filename):
         return file.read()
 
 
+def read_file_safe(filename, default=""):
+    """Read a file's contents, returning ``default`` if it is missing/unreadable.
+
+    Metadata bodies (announcement / contest descriptions) live on disk as
+    ``.md``/``.html`` files alongside their database rows. If a row exists but
+    its file does not -- e.g. a database restored from a snapshot whose metadata
+    directory was not, or a row created before the files were written -- a plain
+    ``open()`` raises and 500s the API, which silently breaks the homepage
+    announcement feed. Degrade gracefully instead so the rest of the payload
+    still renders.
+    """
+    try:
+        with open(filename, 'r', errors='ignore') as file:
+            return file.read()
+    except OSError:
+        return default
+
+
 def rank_window(r, total, span=3, size=7):
     """Window bounds for showing a ranked row together with its neighbors.
 

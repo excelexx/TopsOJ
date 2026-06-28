@@ -219,6 +219,13 @@ points/solves ceilings.
 >
 > Omit it for a fresh build (every user is synthetic; the config reference band
 > applies).
+>
+> With `--synthetic-min-id`, the **integrity** checks also scope to the rows the
+> generator added: a violation among synthetic data **fails**, but a pre-existing
+> violation that lives entirely in the real seed database (counter drift, a
+> submission whose contest was later deleted, a solve whose backing submission was
+> purged, a stray row past the freeze) is reported as an informational `[WARN]` —
+> it isn't the generator's doing, so it doesn't gate the run.
 
 ---
 
