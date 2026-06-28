@@ -21,9 +21,9 @@ import time
 
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from synthetic import config, generate, validate as validate_mod
+    from synthetic import config, generate, gapfill, validate as validate_mod
 else:
-    from . import config, generate, validate as validate_mod
+    from . import config, generate, gapfill, validate as validate_mod
 
 
 def main(argv=None):
@@ -44,6 +44,14 @@ def main(argv=None):
                    help="On a top-up, fail instead of falling back to config "
                         "reference values if the band/caps cannot be derived from "
                         "the live users")
+    p.add_argument("--gapfill", action="store_true",
+                   help="Reconstruct activity for the [GAPFILL_START, NOW] window "
+                        "at the platform's real historical rate (use after a "
+                        "rollback so the timeline looks continuous) instead of "
+                        "topping up to the full targets")
+    p.add_argument("--force", action="store_true",
+                   help="With --gapfill, run even if a previous gap-fill is "
+                        "already present (otherwise it refuses to stack another)")
     p.add_argument("--quiet", action="store_true", help="Suppress progress logs")
     args = p.parse_args(argv)
 
@@ -53,10 +61,15 @@ def main(argv=None):
         config.SUBMISSION_TARGET = args.submissions
 
     t0 = time.time()
-    stats = generate.run(db_path=args.db, problem_db_path=args.problem_db,
-                         seed=args.seed, verbose=not args.quiet,
-                         require_live_refs=args.require_live_refs,
-                         backup=not args.no_backup)
+    if args.gapfill:
+        stats = gapfill.run_gapfill(db_path=args.db, problem_db_path=args.problem_db,
+                                    seed=args.seed, verbose=not args.quiet,
+                                    backup=not args.no_backup, force=args.force)
+    else:
+        stats = generate.run(db_path=args.db, problem_db_path=args.problem_db,
+                             seed=args.seed, verbose=not args.quiet,
+                             require_live_refs=args.require_live_refs,
+                             backup=not args.no_backup)
     elapsed = time.time() - t0
     print(f"\nGeneration finished in {elapsed:.1f}s")
     for k, v in stats.items():

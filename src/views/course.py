@@ -346,7 +346,6 @@ def my_courses():
     course_service.ensure_course_tables(db)
     user_id = session["user_id"]
     rows = course_service.enrolled_courses(db, user_id)
-    can_edit = check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
     courses_data = []
     for row in rows:
         structure = _load_structure(row["id"])

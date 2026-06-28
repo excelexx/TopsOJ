@@ -305,6 +305,73 @@ would otherwise block the app's writes); the final `mv` is instantaneous. If you
 instead run directly against the live file, do it in a maintenance window — the
 automatic backup still protects you.
 
+## Gap-filling after a rollback ("make it look like nothing happened")
+
+When a database is **restored from an old snapshot**, everything created after
+that snapshot is gone and the site shows a hard cliff: normal activity up to the
+snapshot date, then silence. `synthetic/gapfill.py` reconstructs activity for
+`[config.GAPFILL_START, config.NOW]` so the timeline looks continuous —
+crucially, at the platform's **real historical rate**, so there is *no visible
+drop* in the daily-activity graph.
+
+```bash
+cd src
+python migrate.py --yes                  # 1. ensure the schema is current first
+python -m synthetic.run --gapfill         # 2. reconstruct the gap up to config.NOW
+```
+
+It reuses the generator's coherent simulation for **both existing and new
+users**, so the same invariants hold automatically (no orphans, nothing before
+signup or past the freeze, `problem_solved` / `total_points` /
+`problems_solved` / `contests_completed` reconcile, `users.rating` equals the
+last `rating_updates` row). It is purely **additive**, runs in one crash-safe
+transaction, and refuses to run twice (a prior gap-fill is detected) unless you
+pass `--force`. It adds, all dated inside the window:
+
+1. **the same existing users continuing** — new practice + contest submissions
+   and solves, with points / problems-solved / **streaks** updated;
+2. **existing users in the gap contests** (so scoreboards aren't rookie-only)
+   and **rating movement** through rated contests;
+3. **new signups** across the window, held off every leaderboard by the same
+   band / points / solves caps as a normal top-up.
+
+### Volume is derived from your live data
+
+The daily submission rate over the `GAPFILL_RATE_WINDOW_DAYS` just before the
+gap is measured and reproduced across the whole gap, scaled by
+`GAPFILL_RATE_FACTOR`:
+
+| knob | default | meaning |
+|------|--------:|---------|
+| `GAPFILL_START` | 2026-02-01 | start of the window (the rollback point) |
+| `NOW` | today | end of the window (the data freeze) |
+| `GAPFILL_RATE_FACTOR` | `1.0` | fraction of the real pre-gap daily rate to reproduce (`1.0` = no visible cliff; `0.4` = 40%) |
+| `GAPFILL_RATE_WINDOW_DAYS` | `30` | pre-gap window used to measure the rate |
+| `GAPFILL_MAX_SUBMISSIONS` | 5,000,000 | safety ceiling on injected submissions |
+| `GAPFILL_SIGNUP_FACTOR` / `_MAX_NEW_USERS` | `1.0` / 5000 | organic new signups (derived from the pre-gap signup rate) |
+| `GAPFILL_CONTESTS` | 10 | contests scheduled across the window |
+
+> A full-rate fill of a multi-month gap on a busy instance can add **hundreds of
+> thousands** of rows (that's what "no visible drop" costs). Lower
+> `GAPFILL_RATE_FACTOR` if you want a lighter fill and can accept a smaller dip.
+
+Validate (the new accounts' first id is printed as `first_synthetic_id`):
+
+```bash
+python -m synthetic.validate database.db --synthetic-min-id <first_synthetic_id>
+```
+
+### Recommended workflow on the live database
+
+```bash
+cd src
+cp database.db database.db.new
+python migrate.py --database database.db.new --yes
+python -m synthetic.run --gapfill --db database.db.new --problem-db problemdatabase.db
+python -m synthetic.validate database.db.new --synthetic-min-id <first_synthetic_id>
+mv database.db.new database.db            # atomic swap
+```
+
 ## Tuning
 
 Edit `config.py` (or pass `--users/--submissions/--seed`). The budget allocator

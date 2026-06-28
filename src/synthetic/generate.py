@@ -28,7 +28,6 @@ import bisect
 import math
 import os
 import random
-import shutil
 import sqlite3
 import sys
 from datetime import datetime, timedelta
@@ -244,9 +243,14 @@ def build_problems(rng: random.Random):
         name = tmpl.format(cat=cat, adj=rng.choice(adj_w), topic=rng.choice(topic_w),
                            things=rng.choice(things_w), place=rng.choice(place_w),
                            n=rng.randint(1, 99))[:256]
-        ids.append(pid); names.append(name); ratings.append(rating)
-        pops.append(pop); points.append(pv); cats.append(cat)
-        mcqs.append(is_mcq); flags.append(flag)
+        ids.append(pid)
+        names.append(name)
+        ratings.append(rating)
+        pops.append(pop)
+        points.append(pv)
+        cats.append(cat)
+        mcqs.append(is_mcq)
+        flags.append(flag)
 
     return {
         "ids": ids, "names": names, "ratings": ratings, "pops": pops,
