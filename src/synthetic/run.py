@@ -34,7 +34,9 @@ def main(argv=None):
     p.add_argument("--users", type=int, default=None,
                    help="Override total USER_TARGET")
     p.add_argument("--submissions", type=int, default=None,
-                   help="Override total SUBMISSION_TARGET")
+                   help="Pin an absolute total SUBMISSION_TARGET (default: derive "
+                        "the volume dynamically from the live DB's real "
+                        "submissions-per-user density)")
     p.add_argument("--seed", type=int, default=None, help="Override RANDOM_SEED")
     p.add_argument("--no-validate", action="store_true",
                    help="Skip the post-generation validation report")

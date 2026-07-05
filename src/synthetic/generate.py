@@ -1,9 +1,13 @@
 """TopsOJ synthetic-data generator.
 
-Builds (or tops up) a TopsOJ ``database.db`` to a target scale of
-``config.USER_TARGET`` users / ``config.SUBMISSION_TARGET`` submissions with
-behaviourally-coherent histories.  See ``README.md`` for the data-model
-discovery and the modelling rationale; see ``config.py`` for every knob.
+Builds (or tops up) a TopsOJ ``database.db`` to a target of
+``config.USER_TARGET`` users with behaviourally-coherent histories.  The
+submission volume is, by default, derived dynamically from the live database
+(``config.SUBMISSION_TARGET is None`` -> reproduce the existing population's
+real submissions-per-user density for the new accounts); set an explicit
+``SUBMISSION_TARGET`` / ``--submissions`` to pin an absolute total instead.  See
+``README.md`` for the data-model discovery and the modelling rationale; see
+``config.py`` for every knob.
 
 The pipeline (each stage streams to SQLite in batches):
 
@@ -1090,6 +1094,10 @@ def _targets_met(db_path):
         return False
     finally:
         conn.close()
+    # SUBMISSION_TARGET is None in dynamic mode (volume derived from live data),
+    # so the user headcount alone decides whether there is anything left to do.
+    if config.SUBMISSION_TARGET is None:
+        return u >= config.USER_TARGET
     return u >= config.USER_TARGET or s >= config.SUBMISSION_TARGET
 
 
@@ -1169,9 +1177,31 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
         existing_subs = conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0]
         max_uid = conn.execute("SELECT COALESCE(MAX(id), 0) FROM users").fetchone()[0]
         n_users = max(0, config.USER_TARGET - existing_users)
-        sub_target = max(0, config.SUBMISSION_TARGET - existing_subs)
         log(f"[plan] existing users={existing_users} submissions={existing_subs}")
-        log(f"[plan] generating users={n_users} submissions={sub_target}")
+
+        # How many submissions to give the new accounts.  In dynamic mode
+        # (SUBMISSION_TARGET is None) we do NOT hard-code a number we cannot know
+        # ahead of time -- we measure the live population's real average
+        # submissions-per-user (the SQL COUNTs above) and reproduce that density
+        # for the new users, so the restored activity matches whatever the
+        # instance actually looks like.  The value is a *target*; it is
+        # feasibility-clamped to the cohort floor/cap band once the new users'
+        # cohorts are known (see _generate, clamp_target).  An explicit
+        # SUBMISSION_TARGET (or --submissions) instead pins an absolute total.
+        dynamic_subs = config.SUBMISSION_TARGET is None
+        if dynamic_subs:
+            if existing_users > 0 and existing_subs > 0:
+                density = existing_subs / existing_users
+                dsrc = "live data"
+            else:
+                density = float(config.DEFAULT_SUBMISSION_DENSITY)
+                dsrc = "config.DEFAULT_SUBMISSION_DENSITY (empty platform)"
+            sub_target = int(round(n_users * density))
+            log(f"[plan] dynamic submission volume from {dsrc}: "
+                f"density={density:.1f}/user -> ~{sub_target} new submissions")
+        else:
+            sub_target = max(0, config.SUBMISSION_TARGET - existing_subs)
+        log(f"[plan] generating users={n_users} submissions~={sub_target}")
         if n_users == 0 or sub_target == 0:
             log("[plan] targets already met; nothing to do.")
             conn.commit()
@@ -1215,7 +1245,7 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
         stats = _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target,
                           max_uid, names, points_cap, solved_cap, band_lo, band_hi,
                           ref_min, ref_max, band_derived, caps_derived, first_synth_id,
-                          verbose)
+                          verbose, clamp_target=dynamic_subs)
         conn.commit()
         _restore_pragmas(conn)
         conn.commit()
@@ -1236,8 +1266,14 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
 
 def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, names,
               points_cap, solved_cap, band_lo, band_hi, ref_min, ref_max,
-              band_derived, caps_derived, first_synth_id, verbose):
-    """Heavy generation stages (run inside run()'s transaction)."""
+              band_derived, caps_derived, first_synth_id, verbose,
+              clamp_target=False):
+    """Heavy generation stages (run inside run()'s transaction).
+
+    ``clamp_target`` is set when ``sub_target`` was derived dynamically from the
+    live data: the derived volume is clamped into the new users' cohort
+    floor/cap band (so it is always allocatable) instead of raising, since a
+    measured density can legitimately fall just outside the band."""
 
     # --- catalogue + calendar -------------------------------------------------
     # Seed a fresh catalogue + calendar only when the platform is empty; against
@@ -1282,6 +1318,17 @@ def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, name
     # --- users ---------------------------------------------------------------
     log("[3/6] creating users ...")
     user_list = build_users(n_users, max_uid + 1, rng, names)
+    if clamp_target:
+        # The dynamically-derived volume must land inside the band the new
+        # users' cohorts can actually hold; clamp (and report) instead of
+        # failing when the live density sits just outside it.
+        floor_sum = sum(config.COHORTS[u["cohort"]]["floor"] for u in user_list)
+        cap_sum = sum(config.COHORTS[u["cohort"]]["cap"] for u in user_list)
+        eff_target = int(clamp(sub_target, floor_sum, cap_sum))
+        if eff_target != sub_target:
+            log(f"        derived volume {sub_target} clamped to cohort-feasible "
+                f"[{floor_sum}, {cap_sum}] -> {eff_target} submissions")
+        sub_target = eff_target
     allocate_budgets(user_list, rng, sub_target)
     users_by_id = {u["id"]: u for u in user_list}
     for u in user_list:
