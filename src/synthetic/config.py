@@ -45,9 +45,13 @@ USER_TARGET = 2_500
 # (e.g. ``--users 10043 --submissions 1006809``); the pipeline is unchanged.
 SUBMISSION_TARGET = None
 
-# Fallback submissions-per-user density used only when the platform is empty
-# (a fresh build with no existing users/submissions to measure).  Matches the
-# design density of the load-test target (1,006,809 / 10,043 ~= 100/user).
+# Submissions-per-user density the COHORTS floors/caps below are calibrated for
+# (also the design density of the load-test target, 1,006,809 / 10,043 ~=
+# 100/user).  Two roles: (1) the fallback density when the platform is empty and
+# there is nothing to measure; (2) the baseline for scale_cohorts_to_density --
+# in dynamic mode the cohort floors/caps are scaled by
+# (measured_density / DEFAULT_SUBMISSION_DENSITY) so the population is rebuilt at
+# the instance's real volume with its shape preserved.
 DEFAULT_SUBMISSION_DENSITY = 100
 
 # Deterministic output -- same seed => byte-identical database.

@@ -159,13 +159,24 @@ new_submissions ≈ (USER_TARGET − existing_users) × (existing_subs / existin
 
 So a top-up reproduces whatever activity level the instance actually shows, the
 same way the rating band and leaderboard caps are already derived from live
-users. The derived figure is a *target*: it is **feasibility-clamped into the new
-users' cohort floor/cap band** so it is always allocatable (a measured density
-just outside the band is clamped and logged, never a hard error). On a
-freshly-cloned / empty platform there is nothing to measure, so it falls back to
-`config.DEFAULT_SUBMISSION_DENSITY` (≈100/user). Set `SUBMISSION_TARGET` to an
-int, or pass `--submissions N`, to pin an absolute total instead (that path keeps
-the strict floor/cap guard and errors on an infeasible number).
+users. On a freshly-cloned / empty platform there is nothing to measure, so it
+falls back to `config.DEFAULT_SUBMISSION_DENSITY` (≈100/user).
+
+**The cohort activity ranges scale with the measured density too**
+(`scale_cohorts_to_density`). The five cohort floors/caps are calibrated for a
+~100-submissions-per-user platform; when the live density is different, every
+cohort's floor/cap is multiplied by `density / 100` so the population is rebuilt
+at the instance's *real* volume while each cohort keeps its **relative** size.
+That preserves the power-law shape (casual ≪ regular ≪ active ≪ competitive ≪
+legendary) — a low-activity instance (say 30/user) restores faithfully at
+30/user instead of being forced up to the design floors. Only the activity
+*magnitude* is rescaled; accuracy, contest affinity, lifecycle windows and the
+rating distribution are untouched. A tiny residual rounding drift is clamped into
+the band as a safety net (logged if it ever bites).
+
+Set `SUBMISSION_TARGET` to an int, or pass `--submissions N`, to pin an absolute
+total instead — that path keeps the original (unscaled) design cohorts and the
+strict floor/cap guard, and errors on an infeasible number.
 
 ### Problems & contests
 
