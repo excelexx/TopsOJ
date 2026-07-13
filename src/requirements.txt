@@ -4,7 +4,7 @@ Flask-WTF==1.2.1
 Flask==3.0.*
 Werkzeug==3.0.*
 cs50==9.3.4
-pyjwt>=2.8.0
+pyjwt>=2.12.1
 requests>=2.31.0
 flask-limiter==3.12
 tzdata>=2024.1
