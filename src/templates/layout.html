@@ -52,19 +52,22 @@
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             {% block contest_leaderboard %}{% endblock %}
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
-                            <li class="nav-li">
-                                <a id="help-dropdown-release" class="nav-link dropdown-toggle">Info</a>
-                                <div id="help-dropdown" class="dropdown-content">
-                                    <a class="nav-link" href="/about">About</a>
-                                    <a class="nav-link" href="/team">Our Team</a>
-                                    <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
-                                    <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
-                                    <a class="nav-link" href="/changelog">Changelog</a>
-                                    <a class="nav-link" href="/uptime" target="_blank">Server Uptime</a>
-                                    <span class="dropdown-section">Mobile App</span>
-                                    <a class="nav-link dropdown-subitem" href="https://apps.apple.com/kz/app/topsoj/id6758404876">iOS version</a>
-                                    <a class="nav-link dropdown-subitem" href="https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">Android version</a>
-                                </div>
+                            <li class="nav-li dropdown" style="position: relative;">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                                    Info
+                                </a>
+                                <ul class="dropdown-menu" style="position: absolute; top: 100%; left: 0;">
+                                    <li><a class="dropdown-item" href="/about">About</a></li>
+                                    <li><a class="dropdown-item" href="/team">Our Team</a></li>
+                                    <li><a class="dropdown-item" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a></li>
+                                    <li><a class="dropdown-item" href="/discordserver" target="_blank">Discord Server</a></li>
+                                    <li><a class="dropdown-item" href="/changelog">Changelog</a></li>
+                                    <li><a class="dropdown-item" href="/uptime" target="_blank">Server Uptime</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h6 class="dropdown-header">Mobile App</h6></li>
+                                    <li><a class="dropdown-item" href="https://apps.apple.com/kz/app/topsoj/id6758404876">iOS version</a></li>
+                                    <li><a class="dropdown-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">Android version</a></li>
+                                </ul>
                             </li>
                         </ul>
                         <ul class="navbar-nav">
@@ -104,18 +107,22 @@
                             {% if session.user_id %}<li class="nav-li"><a class="nav-link" href="/my-courses">My Courses</a></li>{% endif %}
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
-                            <li class="nav-li">
-                            <a id="help-dropdown-release" class="nav-link dropdown-toggle">Info</a>
-                                <div id="help-dropdown" class="dropdown-content">
-                                    <a class="nav-link" href="/team">Our Team</a>
-                                    <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
-                                    <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
-                                    <a class="nav-link" href="/changelog">Changelog</a>
-                                    <a class="nav-link" href="/uptime" target="_blank">Server Uptime</a>
-                                    <span class="dropdown-section">Mobile App</span>
-                                    <a class="nav-link dropdown-subitem" href="https://apps.apple.com/kz/app/topsoj/id6758404876">iOS version</a>
-                                    <a class="nav-link dropdown-subitem" href="https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">Android version</a>
-                                </div>
+                            <li class="nav-li dropdown" style="position: relative;">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                                    Info
+                                </a>
+                                <ul class="dropdown-menu" style="position: absolute; top: 100%; left: 0;">
+                                    <!-- 未登录状态：不包含 About 项 -->
+                                    <li><a class="dropdown-item" href="/team">Our Team</a></li>
+                                    <li><a class="dropdown-item" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a></li>
+                                    <li><a class="dropdown-item" href="/discordserver" target="_blank">Discord Server</a></li>
+                                    <li><a class="dropdown-item" href="/changelog">Changelog</a></li>
+                                    <li><a class="dropdown-item" href="/uptime" target="_blank">Server Uptime</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h6 class="dropdown-header">Mobile App</h6></li>
+                                    <li><a class="dropdown-item" href="https://apps.apple.com/kz/app/topsoj/id6758404876">iOS version</a></li>
+                                    <li><a class="dropdown-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">Android version</a></li>
+                                </ul>
                             </li>
                         </ul>
                         <ul class="navbar-nav ms-auto">
@@ -246,43 +253,6 @@
             var currentYear = new Date().getFullYear();
             document.getElementById('copyright-year').textContent = "2023 - "+currentYear;
         });
-
-        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
-            toggle.addEventListener('click', function (e) {
-                e.preventDefault();
-
-                document.querySelectorAll('.dropdown-content').forEach(menu => {
-                    if (menu !== this.nextElementSibling) {
-                        menu.style.display = 'none';
-                    }
-                });
-
-                const menu = this.nextElementSibling;
-                menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-            });
-        });
-
-        // Info dropdown elements (ids contain hyphens, so they are not
-        // auto-created globals; define them explicitly).
-        var dropdownRelease = document.getElementById('help-dropdown-release');
-        var dropdownContent = document.getElementById('help-dropdown');
-
-        // Hide dropdown when clicking anywhere outside of it
-        function hideDropdown() {
-            dropdownContent.style.display = 'none';
-        }
-
-        if (dropdownRelease && dropdownContent) {
-            // Open/close on the trigger itself is handled by the generic
-            // .dropdown-toggle listener above; here we only close on
-            // clicks outside the menu.
-            document.addEventListener('click', function(event) {
-                var target = event.target;
-                if (target !== dropdownRelease && !dropdownContent.contains(target)) {
-                    hideDropdown();
-                }
-            });
-        }
 
         const wrappedModal = document.getElementById('wrapped-modal');
         const wrappedDismiss = document.getElementById('wrapped-modal-dismiss');
