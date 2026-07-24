@@ -115,6 +115,27 @@
     .leaderboard-tabs__nav .nav-link:hover { color: #5b1923; background-color: rgba(91, 25, 35, 0.05); border-radius: 0; }
     .leaderboard-tabs__nav .nav-link:focus-visible { outline: none; box-shadow: 0 0 0 0.2rem var(--focus-ring); border-radius: 0; }
     .leaderboard-tabs__link:hover { text-decoration: underline; }
+    .dark .leaderboard-tabs {
+        background: var(--dark-surface);
+        border-color: var(--dark-border);
+    }
+    
+    .leaderboard-tabs__nav .nav-link {
+        color: var(--structure, #333) !important; 
+    }
+    
+    .leaderboard-tabs__nav .nav-link.active {
+        color: var(--brand, #000) !important; 
+        font-weight: 600 !important;
+        background-color: transparent !important;
+    }
+    .dark .leaderboard-tabs__nav .nav-link {
+        color: var(--dark-muted) !important;
+    }
+    
+    .dark .leaderboard-tabs__nav .nav-link.active {
+        color: var(--dark-text) !important;
+    }
 
     /* Upcoming contests list links */
     .upcoming-contests-list a { text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
@@ -249,99 +270,101 @@
         {% endfor %}
     </div>
     <div class="flex-desktop-sidebar mx-2">
-        <div class="card sticky leaderboard-tabs" id="leaderboard-tabs">
-            <div class="leaderboard-tabs__header">
-                <h3 class="leaderboard-tabs__title">Leaderboards</h3>
-                <a class="leaderboard-tabs__link" href="/rankings">Full rankings</a>
-            </div>
-            <ul class="nav nav-tabs leaderboard-tabs__nav" id="leaderboardTab" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="all-time-tab" data-bs-toggle="tab" data-bs-target="#all-time-pane" type="button" role="tab" aria-controls="all-time-pane" aria-selected="true">All Time</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="last-week-tab" data-bs-toggle="tab" data-bs-target="#last-week-pane" type="button" role="tab" aria-controls="last-week-pane" aria-selected="false">Last 7 Days</button>
-                </li>
-            </ul>
-            <div class="tab-content leaderboard-tabs__content" id="leaderboardTabContent">
-                <div class="tab-pane fade show active" id="all-time-pane" role="tabpanel" aria-labelledby="all-time-tab">
-                    <h4>Most Points (All Time)</h4>
-                    <div class="leaderboard-tabs__scroll">
-                        <table class="table table-hover table-full-width">
-                            <thead class="table-dark">
-                                <tr>
-                                    <th scope="col">Rank</th>
-                                    <th scope="col">Username</th>
-                                    <th scope="col" class="cell-num">Points</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for i in range(points_all_time | length) %}
-                                    <tr>
-                                        <td>{{ i + 1 }}</td>
-                                        <td class="username" data-rating="{{ points_all_time[i]["rating"] }}"><a href="/users/{{ points_all_time[i]["username"] }}/profile">{{ points_all_time[i]["username"] }}</a></td>
-                                        <td class="cell-num">{{ points_all_time[i]["total_points"] }}</td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
+        <div class="sticky">
+            <div class="card leaderboard-tabs" id="leaderboard-tabs">
+                <div class="leaderboard-tabs__header">
+                    <h3 class="leaderboard-tabs__title">Leaderboards</h3>
+                    <a class="leaderboard-tabs__link" href="/rankings">Full rankings</a>
                 </div>
-                <div class="tab-pane fade" id="last-week-pane" role="tabpanel" aria-labelledby="last-week-tab">
-                    <h4>Most Points (Last 7 Days)</h4>
-                    <div class="leaderboard-tabs__scroll">
-                        <table class="table table-hover table-full-width">
-                            <thead class="table-dark">
-                                <tr>
-                                    <th scope="col">Rank</th>
-                                    <th scope="col">Username</th>
-                                    <th scope="col" class="cell-num">Points</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for i in range(points_last_week | length) %}
-                                    <tr>
-                                        <td>{{ i + 1 }}</td>
-                                        <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]['username'] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
-                                        <td class="cell-num">{{ points_last_week[i]["total_points"] }}</td>
-                                    </tr>
-                                {% endfor %}
-
-                                {% if yes_user %}
-                                <tr>
-                                    <td>--</td>
-                                    <td>--</td>
-                                    <td class="cell-num">--</td>
-                                </tr>
-
-                                <tr>
-                                    <td>{{ user_points_last_week[0]['rank']}}</td>
-                                    <td class="username" data-rating="{{ user_points_last_week[0]["rating"] }}" data-admin="{{ user_points_last_week[0]["admin"] }}"><a href="/users/{{ user_points_last_week[0]['username'] }}/profile">{{ user_points_last_week[0]["username"] }}</a></td>
-                                    <td class="cell-num">{{ user_points_last_week[0]["total_points"] }}</td>
-                                </tr>
-                                {% endif %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="card upcoming-contests-card leaderboard-tabs__contests">
-            <h3>Upcoming Contests</h3>
-            {% if contests_happening_soon | length == 0 %}
-                <div class="upcoming-contests-empty mb-2">
-                    <em>No contests in the next 3 days.</em>
-                </div>
-            {% else %}
-                <ul class="upcoming-contests-list">
-                    {% for contest in contests_happening_soon[:3] %}
-                        <li>
-                            <a href="/contest/{{ contest['id'] }}">{{ contest['name'] }}</a>
-                            <div class="contest-time">Starts <span class="dt">{{ contest['start'] }}</span></div>
-                        </li>
-                    {% endfor %}
+                <ul class="nav nav-tabs leaderboard-tabs__nav" id="leaderboardTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="all-time-tab" data-bs-toggle="tab" data-bs-target="#all-time-pane" type="button" role="tab" aria-controls="all-time-pane" aria-selected="true">All Time</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="last-week-tab" data-bs-toggle="tab" data-bs-target="#last-week-pane" type="button" role="tab" aria-controls="last-week-pane" aria-selected="false">Last 7 Days</button>
+                    </li>
                 </ul>
-            {% endif %}
-            <a class="view-all-link" href="/contests">View all contests</a>
+                <div class="tab-content leaderboard-tabs__content" id="leaderboardTabContent">
+                    <div class="tab-pane fade show active" id="all-time-pane" role="tabpanel" aria-labelledby="all-time-tab">
+                        <h4>Most Points (All Time)</h4>
+                        <div class="leaderboard-tabs__scroll">
+                            <table class="table table-hover table-full-width">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Rank</th>
+                                        <th scope="col">Username</th>
+                                        <th scope="col" class="cell-num">Points</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in range(points_all_time | length) %}
+                                        <tr>
+                                            <td>{{ i + 1 }}</td>
+                                            <td class="username" data-rating="{{ points_all_time[i]["rating"] }}"><a href="/users/{{ points_all_time[i]["username"] }}/profile">{{ points_all_time[i]["username"] }}</a></td>
+                                            <td class="cell-num">{{ points_all_time[i]["total_points"] }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="last-week-pane" role="tabpanel" aria-labelledby="last-week-tab">
+                        <h4>Most Points (Last 7 Days)</h4>
+                        <div class="leaderboard-tabs__scroll">
+                            <table class="table table-hover table-full-width">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Rank</th>
+                                        <th scope="col">Username</th>
+                                        <th scope="col" class="cell-num">Points</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in range(points_last_week | length) %}
+                                        <tr>
+                                            <td>{{ i + 1 }}</td>
+                                            <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]['username'] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
+                                            <td class="cell-num">{{ points_last_week[i]["total_points"] }}</td>
+                                        </tr>
+                                    {% endfor %}
+
+                                    {% if yes_user %}
+                                    <tr>
+                                        <td>--</td>
+                                        <td>--</td>
+                                        <td class="cell-num">--</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>{{ user_points_last_week[0]['rank']}}</td>
+                                        <td class="username" data-rating="{{ user_points_last_week[0]["rating"] }}" data-admin="{{ user_points_last_week[0]["admin"] }}"><a href="/users/{{ user_points_last_week[0]['username'] }}/profile">{{ user_points_last_week[0]["username"] }}</a></td>
+                                        <td class="cell-num">{{ user_points_last_week[0]["total_points"] }}</td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card upcoming-contests-card leaderboard-tabs__contests">
+                <h3>Upcoming Contests</h3>
+                {% if contests_happening_soon | length == 0 %}
+                    <div class="upcoming-contests-empty mb-2">
+                        <em>No contests in the next 3 days.</em>
+                    </div>
+                {% else %}
+                    <ul class="upcoming-contests-list">
+                        {% for contest in contests_happening_soon[:3] %}
+                            <li>
+                                <a href="/contest/{{ contest['id'] }}">{{ contest['name'] }}</a>
+                                <div class="contest-time">Starts <span class="dt">{{ contest['start'] }}</span></div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                <a class="view-all-link" href="/contests">View all contests</a>
+            </div>
         </div>
     </div>
 </div>
