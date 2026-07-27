@@ -473,6 +473,10 @@ def index():
         )
 
 
+@app.route("/tools/clock-tool")
+def clock_tool():
+    return render_template("tools/clock_tool.html")
+
 @app.route("/year-in-review")
 @login_required
 def year_in_review():

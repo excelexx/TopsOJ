@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock tool</title>
+    <style>
+        :root {
+            --bg-color: #f7f7f4;
+            --text-color: #741f22;
+            --accent-bg: #741f22;
+            --accent-text: #f7f7f4;
+            --border-color: #741f22;
+            --subdued-text: #555555;
+            --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "Courier New", Courier, monospace;
+        }
+
+        /* 修改：对接 nav.js 使用的 body.dark 类 */
+        body.dark, body.dark-theme {
+            --bg-color: #121416;
+            --text-color: rgba(123, 215, 255, 1);
+            --accent-bg: rgba(123, 215, 255, 1);
+            --accent-text: #121416;
+            --border-color: #f0f0ed;
+            --subdued-text: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow: hidden;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Top Bar Navigation */
+        .top-bar {
+            height: 54px;
+            width: 100%;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            background-color: var(--bg-color);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: 2px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px 18px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.15s ease;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-bg);
+            color: var(--accent-text);
+        }
+
+        .top-right-tools {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tool-btn {
+            background: none;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-color);
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .tool-btn:active {
+            opacity: 0.7;
+        }
+
+        /* Main View Container */
+        .main-container {
+            height: calc(100% - 54px);
+            width: 100%;
+            position: relative;
+        }
+
+        .view-panel {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .view-panel.active {
+            display: flex;
+        }
+
+        /* Mode 1: Clock Mode */
+        #clock-mode-panel {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .clock-time-display {
+            font-size: 18vw;
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -2px;
+            font-family: var(--font-mono);
+        }
+
+        .clock-date-display {
+            margin-top: 35px;
+            font-size: 2.5vw;
+            letter-spacing: 4px;
+            font-weight: 600;
+            color: var(--subdued-text);
+        }
+
+        /* Mode 2: Pomodoro Mode (3:7 / 3.5:6.5 Split) */
+        #pomodoro-mode-panel {
+            flex-direction: row;
+        }
+
+        /* Left Side (Secondary Control Area: 35%) */
+        .pomo-left-col {
+            flex: 3.5;
+            border-right: 2px solid var(--border-color);
+            padding: 32px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Right Side (Primary Countdown Display Area: 65%) */
+        .pomo-right-col {
+            flex: 6.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 32px;
+            text-align: center;
+            background-color: var(--bg-color);
+        }
+
+        .pomo-header {
+            border-bottom: 1.5px dashed var(--border-color);
+            padding-bottom: 16px;
+        }
+
+        .pomo-clock-small {
+            font-size: 15px;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+            color: var(--subdued-text);
+        }
+
+        .pomo-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        select.pomo-select {
+            padding: 12px 10px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            cursor: pointer;
+            border-radius: 4px;
+            text-align: center;
+            transition: opacity 0.1s;
+        }
+
+        .btn-action.primary {
+            background-color: var(--accent-bg);
+            color: var(--accent-text);
+        }
+
+        .btn-action:active {
+            opacity: 0.7;
+        }
+
+        .pomo-stats {
+            border-top: 1.5px dashed var(--border-color);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-stage {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .pomo-timer-giant {
+            font-size: 14vw;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            line-height: 1;
+            margin: 10px 0;
+            letter-spacing: -2px;
+        }
+
+        .stage-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--subdued-text);
+        }
+
+        /* Screen Flash Notification Effect */
+        @keyframes flash-animation {
+            0%, 100% { background-color: var(--bg-color); color: var(--text-color); }
+            50% { background-color: var(--text-color); color: var(--bg-color); }
+        }
+
+        .flashing {
+            animation: flash-animation 0.5s ease-in-out 6;
+        }
+
+        /* Responsive Layout for Narrow/Vertical Devices */
+        @media (max-width: 680px) {
+            #pomodoro-mode-panel {
+                flex-direction: column-reverse;
+                overflow-y: auto;
+            }
+            .pomo-left-col {
+                flex: none;
+                border-right: none;
+                border-top: 2px solid var(--border-color);
+                padding: 20px;
+            }
+            .pomo-right-col {
+                flex: none;
+                padding: 30px 20px;
+            }
+            .clock-time-display {
+                font-size: 22vw;
+            }
+            .clock-date-display {
+                font-size: 4vw;
+            }
+            .pomo-timer-giant {
+                font-size: 22vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+        <nav class="nav-tabs">
+            <button class="tab-btn active" id="btn-mode-clock" onclick="switchMode('clock')">时钟模式</button>
+            <button class="tab-btn" id="btn-mode-pomo" onclick="switchMode('pomo')">番茄钟</button>
+        </nav>
+        <div class="top-right-tools">
+            <button class="tool-btn" id="lang-btn" onclick="toggleLanguage()">English</button>
+            <!-- 给按钮增加 dark-toggle 类，可直接配合 nav.js 绑定 -->
+            <button class="tool-btn dark-toggle" id="theme-btn" onclick="toggleTheme()">暗色模式</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-container">
+        
+        <!-- Mode 1: Clock Mode -->
+        <section id="clock-mode-panel" class="view-panel active">
+            <div class="clock-time-display" id="clock-main-time">00:00:00</div>
+            <div class="clock-date-display" id="clock-main-date">--</div>
+        </section>
+
+        <!-- Mode 2: Pomodoro Mode (3.5 : 6.5 Split Layout, Right Side is Primary) -->
+        <section id="pomodoro-mode-panel" class="view-panel">
+            
+            <!-- Left Column: Settings, Controls & Stats (35% Secondary) -->
+            <div class="pomo-left-col">
+                <div>
+                    <div class="pomo-header">
+                        <div class="pomo-clock-small"><span id="pomo-sub-label">当前系统时间：</span><span id="pomo-sub-time">00:00:00</span></div>
+                    </div>
+
+                    <div class="pomo-controls">
+                        <div class="input-group">
+                            <label for="pomo-preset" id="label-preset">时限模式选择</label>
+                            <select id="pomo-preset" class="pomo-select" onchange="onPresetChange()">
+                                <option value="25-5" id="opt-25-5"></option>
+                                <option value="50-10" id="opt-50-10"></option>
+                                <option value="15-3" id="opt-15-3"></option>
+                                <option value="45-15" id="opt-45-15"></option>
+                                <option value="0.1-0.1" id="opt-test"></option>
+                            </select>
+                        </div>
+
+                        <div class="btn-group">
+                            <button class="btn-action primary" id="btn-pomo-start" onclick="togglePomoTimer()">开始计时</button>
+                            <button class="btn-action" id="btn-pomo-skip" onclick="skipPomoStage()">跳过阶段</button>
+                            <button class="btn-action" id="btn-pomo-reset" onclick="resetPomoTimer()">重置</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pomo-stats">
+                    <div id="pomo-completed-text">今日已完成番茄：0 个</div>
+                    <div id="pomo-status-text">状态：就绪</div>
+                </div>
+            </div>
+
+            <!-- Right Column: Giant Countdown & Main Focus Area (65% Primary) -->
+            <div class="pomo-right-col">
+                <div class="badge-stage" id="pomo-stage-badge">WORK PHASE</div>
+                <div class="stage-title" id="pomo-stage-title">🎯 专注工作</div>
+                <div class="pomo-timer-giant" id="pomo-countdown-display">25:00</div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // --- Cookie 读写工具 (与 nav.js 保持一致) ---
+        function setCookie(name, val, exp) {
+            var d = new Date();
+            d.setTime(d.getTime() + (exp * 24 * 60 * 60 * 1000));
+            var expires = "expires=" + d.toUTCString();
+            document.cookie = name + "=" + val + ";" + expires + ";path=/";
+        }
+
+        function getCookie(name) {
+            name += "=";
+            var decodedCookie = decodeURIComponent(document.cookie);
+            var ca = decodedCookie.split(';');
+            for (var i = 0; i < ca.length; i++) {
+                var c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+
+        // Language dictionaries
+        const i18n = {
+            zh: {
+                clockMode: "时钟模式",
+                pomoMode: "番茄钟",
+                themeLight: "浅色模式",
+                themeDark: "暗色模式",
+                langBtn: "English",
+                subTimeLabel: "当前系统时间：",
+                presetLabel: "时限模式选择",
+                opt25: "25分钟工作 + 5分钟休息 (标准)",
+                opt50: "50分钟工作 + 10分钟休息 (深度)",
+                opt15: "15分钟工作 + 3分钟休息 (快速)",
+                opt45: "45分钟工作 + 15分钟休息 (长时)",
+                optTest: "10秒测试模式 (验证提醒)",
+                btnStart: "开始计时",
+                btnPause: "暂停计时",
+                btnResume: "继续计时",
+                btnSkip: "跳过阶段",
+                btnReset: "重置",
+                completedText: (n) => `今日已完成番茄：<strong>${n}</strong> 个`,
+                statusText: (s) => `状态：${s}`,
+                statusReady: "就绪",
+                statusWorking: "工作中...",
+                statusResting: "休息中...",
+                statusPaused: "已暂停",
+                workBadge: "WORK PHASE",
+                breakBadge: "BREAK PHASE",
+                workTitle: "🎯 专注工作",
+                breakTitle: "☕ 小憩休息",
+                weekDays: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'],
+                formatDate: (y, m, d, w) => `${y}年${m}月${d}日 ${w}`
+            },
+            en: {
+                clockMode: "Clock Mode",
+                pomoMode: "Pomodoro",
+                themeLight: "Light Mode",
+                themeDark: "Dark Mode",
+                langBtn: "中文",
+                subTimeLabel: "System Time: ",
+                presetLabel: "Preset Selection",
+                opt25: "25m Work + 5m Break (Standard)",
+                opt50: "50m Work + 10m Break (Deep)",
+                opt15: "15m Work + 3m Break (Quick)",
+                opt45: "45m Work + 15m Break (Long)",
+                optTest: "10s Test Mode (Verify Alert)",
+                btnStart: "Start",
+                btnPause: "Pause",
+                btnResume: "Resume",
+                btnSkip: "Skip Stage",
+                btnReset: "Reset",
+                completedText: (n) => `Completed Today: <strong>${n}</strong>`,
+                statusText: (s) => `Status: ${s}`,
+                statusReady: "Ready",
+                statusWorking: "Working...",
+                statusResting: "Resting...",
+                statusPaused: "Paused",
+                workBadge: "WORK PHASE",
+                breakBadge: "BREAK PHASE",
+                workTitle: "🎯 Focus and Work",
+                breakTitle: "☕ Short Break",
+                weekDays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                formatDate: (y, m, d, w) => `${w}, ${i18n.en.months[m-1]} ${d}, ${y}`
+            }
+        };
+
+        // Application state
+        let currentLang = 'en';
+        let isDarkMode = false;
+        let activeMode = 'clock';
+        let clockTimerId = null;
+        let pomoTimerId = null;
+
+        // Pomodoro State
+        let workSec = 25 * 60;
+        let breakSec = 5 * 60;
+        let currentRemainingSec = workSec;
+        let isPomoRunning = false;
+        let pomoPhase = 'work'; // 'work' | 'break'
+        let completedPomodoros = 0;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initThemeSync();
+            startRealtimeClock();
+            updateLanguageUI();
+            onPresetChange();
+        });
+
+        // 初始化主题同步：读取 Cookie，同时观察 body 的 class 动态变化
+        function initThemeSync() {
+            // 优先读取 Cookie 或既有 body class
+            isDarkMode = getCookie("darkMode") == "1" || document.body.classList.contains("dark");
+            applyTheme(isDarkMode);
+
+            // 监听 body 的 class 属性，以便在 nav.js 直接更新 body 时自动刷新UI
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                        const hasDark = document.body.classList.contains('dark') || document.body.classList.contains('dark-theme');
+                        if (hasDark !== isDarkMode) {
+                            isDarkMode = hasDark;
+                            updateThemeButtonText();
+                        }
+                    }
+                });
+            });
+            observer.observe(document.body, { attributes: true });
+        }
+
+        function applyTheme(dark) {
+            isDarkMode = dark;
+            document.body.classList.toggle('dark', isDarkMode);
+            document.body.classList.toggle('dark-theme', isDarkMode);
+            setCookie("darkMode", isDarkMode ? 1 : 0, 30);
+            updateThemeButtonText();
+        }
+
+        function updateThemeButtonText() {
+            const themeBtn = document.getElementById('theme-btn');
+            if (themeBtn) {
+                themeBtn.textContent = isDarkMode ? i18n[currentLang].themeLight : i18n[currentLang].themeDark;
+            }
+        }
+
+        // Theme Switcher
+        function toggleTheme() {
+            applyTheme(!isDarkMode);
+        }
+
+        // Toggle Language
+        function toggleLanguage() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            updateLanguageUI();
+        }
+
+        // Apply Language to all UI Elements
+        function updateLanguageUI() {
+            const lang = i18n[currentLang];
+
+            // Navigation
+            document.getElementById('btn-mode-clock').textContent = lang.clockMode;
+            document.getElementById('btn-mode-pomo').textContent = lang.pomoMode;
+            document.getElementById('lang-btn').textContent = lang.langBtn;
+            updateThemeButtonText();
+
+            // Sub clock & Presets
+            document.getElementById('pomo-sub-label').textContent = lang.subTimeLabel;
+            document.getElementById('label-preset').textContent = lang.presetLabel;
+            
+            document.getElementById('opt-25-5').textContent = lang.opt25;
+            document.getElementById('opt-50-10').textContent = lang.opt50;
+            document.getElementById('opt-15-3').textContent = lang.opt15;
+            document.getElementById('opt-45-15').textContent = lang.opt45;
+            document.getElementById('opt-test').textContent = lang.optTest;
+
+            // Controls Buttons
+            const startBtn = document.getElementById('btn-pomo-start');
+            if (isPomoRunning) {
+                startBtn.textContent = lang.btnPause;
+            } else if (currentRemainingSec < (pomoPhase === 'work' ? workSec : breakSec)) {
+                startBtn.textContent = lang.btnResume;
+            } else {
+                startBtn.textContent = lang.btnStart;
+            }
+
+            document.getElementById('btn-pomo-skip').textContent = lang.btnSkip;
+            document.getElementById('btn-pomo-reset').textContent = lang.btnReset;
+
+            // Stats & Status
+            document.getElementById('pomo-completed-text').innerHTML = lang.completedText(completedPomodoros);
+            
+            let statusString = lang.statusReady;
+            if (isPomoRunning) {
+                statusString = pomoPhase === 'work' ? lang.statusWorking : lang.statusResting;
+            } else if (currentRemainingSec < (pomoPhase === 'work' ? workSec : breakSec)) {
+                statusString = lang.statusPaused;
+            }
+            document.getElementById('pomo-status-text').textContent = lang.statusText(statusString);
+
+            // Right side Stage Display
+            updatePomoDisplay();
+        }
+
+        // Realtime Clock
+        function startRealtimeClock() {
+            function update() {
+                const now = new Date();
+                const h = String(now.getHours()).padStart(2, '0');
+                const m = String(now.getMinutes()).padStart(2, '0');
+                const s = String(now.getSeconds()).padStart(2, '0');
+                const timeStr = `${h}:${m}:${s}`;
+                
+                document.getElementById('clock-main-time').textContent = timeStr;
+                document.getElementById('pomo-sub-time').textContent = timeStr;
+
+                const year = now.getFullYear();
+                const month = now.getMonth() + 1;
+                const date = now.getDate();
+                const dayStr = i18n[currentLang].weekDays[now.getDay()];
+                document.getElementById('clock-main-date').textContent = i18n[currentLang].formatDate(year, month, date, dayStr);
+            }
+
+            update();
+            clockTimerId = setInterval(update, 1000);
+        }
+
+        // Mode Switcher
+        function switchMode(mode) {
+            activeMode = mode;
+            const clockPanel = document.getElementById('clock-mode-panel');
+            const pomoPanel = document.getElementById('pomodoro-mode-panel');
+            const btnClock = document.getElementById('btn-mode-clock');
+            const btnPomo = document.getElementById('btn-mode-pomo');
+
+            if (mode === 'clock') {
+                clockPanel.classList.add('active');
+                pomoPanel.classList.remove('active');
+                btnClock.classList.add('active');
+                btnPomo.classList.remove('active');
+            } else {
+                pomoPanel.classList.add('active');
+                clockPanel.classList.remove('active');
+                btnPomo.classList.add('active');
+                btnClock.classList.remove('active');
+            }
+        }
+
+        // Handle Preset Dropdown Selection
+        function onPresetChange() {
+            if (isPomoRunning) {
+                pausePomoTimer();
+            }
+            const val = document.getElementById('pomo-preset').value;
+            const parts = val.split('-');
+            const wMin = parseFloat(parts[0]);
+            const bMin = parseFloat(parts[1]);
+
+            workSec = Math.round(wMin * 60);
+            breakSec = Math.round(bMin * 60);
+
+            pomoPhase = 'work';
+            currentRemainingSec = workSec;
+            
+            document.getElementById('btn-pomo-start').textContent = i18n[currentLang].btnStart;
+            document.getElementById('pomo-status-text').textContent = i18n[currentLang].statusText(i18n[currentLang].statusReady);
+            updatePomoDisplay();
+        }
+
+        // Start/Pause Toggle
+        function togglePomoTimer() {
+            if (isPomoRunning) {
+                pausePomoTimer();
+            } else {
+                startPomoTimer();
+            }
+        }
+
+        function startPomoTimer() {
+            isPomoRunning = true;
+            const lang = i18n[currentLang];
+            document.getElementById('btn-pomo-start').textContent = lang.btnPause;
+            document.getElementById('pomo-status-text').textContent = lang.statusText(pomoPhase === 'work' ? lang.statusWorking : lang.statusResting);
+
+            pomoTimerId = setInterval(() => {
+                if (currentRemainingSec > 0) {
+                    currentRemainingSec--;
+                    updatePomoDisplay();
+                } else {
+                    onPomoStageComplete();
+                }
+            }, 1000);
+        }
+
+        function pausePomoTimer() {
+            isPomoRunning = false;
+            clearInterval(pomoTimerId);
+            const lang = i18n[currentLang];
+            document.getElementById('btn-pomo-start').textContent = lang.btnResume;
+            document.getElementById('pomo-status-text').textContent = lang.statusText(lang.statusPaused);
+        }
+
+        function resetPomoTimer() {
+            pausePomoTimer();
+            pomoPhase = 'work';
+            onPresetChange();
+        }
+
+        function skipPomoStage() {
+            pausePomoTimer();
+            switchPomoPhase();
+            document.getElementById('btn-pomo-start').textContent = i18n[currentLang].btnStart;
+        }
+
+        function onPomoStageComplete() {
+            pausePomoTimer();
+            triggerFlashAlert();
+            playAudioBeep();
+
+            if (pomoPhase === 'work') {
+                completedPomodoros++;
+                document.getElementById('pomo-completed-text').innerHTML = i18n[currentLang].completedText(completedPomodoros);
+            }
+
+            switchPomoPhase();
+            document.getElementById('btn-pomo-start').textContent = i18n[currentLang].btnStart;
+        }
+
+        function switchPomoPhase() {
+            if (pomoPhase === 'work') {
+                pomoPhase = 'break';
+                currentRemainingSec = breakSec;
+            } else {
+                pomoPhase = 'work';
+                currentRemainingSec = workSec;
+            }
+            updatePomoDisplay();
+        }
+
+        function updatePomoDisplay() {
+            const mins = Math.floor(currentRemainingSec / 60);
+            const secs = currentRemainingSec % 60;
+            const timeFormatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            
+            document.getElementById('pomo-countdown-display').textContent = timeFormatted;
+
+            const stageBadge = document.getElementById('pomo-stage-badge');
+            const stageTitle = document.getElementById('pomo-stage-title');
+            const lang = i18n[currentLang];
+
+            if (pomoPhase === 'work') {
+                stageBadge.textContent = lang.workBadge;
+                stageTitle.textContent = lang.workTitle;
+            } else {
+                stageBadge.textContent = lang.breakBadge;
+                stageTitle.textContent = lang.breakTitle;
+            }
+        }
+
+        // Screen Flash Alert Effect
+        function triggerFlashAlert() {
+            document.body.classList.add('flashing');
+            setTimeout(() => {
+                document.body.classList.remove('flashing');
+            }, 3000);
+        }
+
+        // Web Audio API Beep Sound
+        function playAudioBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+
+                const now = ctx.currentTime;
+                const times = [0, 0.3, 0.6];
+                const freqs = [587.33, 587.33, 880];
+
+                times.forEach((t, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freqs[i], now + t);
+                    
+                    gain.gain.setValueAtTime(0.3, now + t);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + t + 0.25);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc.start(now + t);
+                    osc.stop(now + t + 0.25);
+                });
+            } catch (e) {}
+        }
+    </script>
+</body>
+</html>
