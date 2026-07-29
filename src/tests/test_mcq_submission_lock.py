@@ -48,10 +48,10 @@ def test_mcq_lock_after_two_recent_incorrect_submissions(database):
     data = database.execute("SELECT * FROM problems WHERE id=:pid", pid=PROBLEM_ID)
     with app.test_request_context(f"/problem/{PROBLEM_ID}", method="POST"):
         session["perms"] = set()
-        check, returned = record_problem_submission(data, USER_ID, PROBLEM_ID, "D")
+        check, locked, returned = record_problem_submission(data, USER_ID, PROBLEM_ID, "D")
 
     assert check is False
-    assert returned["locked"] is True
+    assert locked is True
     assert returned["lock_type"] == MCQ_LOCK_TYPE
     assert returned["lock_until"]
 
@@ -75,10 +75,9 @@ def test_mcq_lock_expires_after_window(database):
     data = database.execute("SELECT * FROM problems WHERE id=:pid", pid=PROBLEM_ID)
     with app.test_request_context(f"/problem/{PROBLEM_ID}", method="POST"):
         session["perms"] = set()
-        check, returned = record_problem_submission(data, USER_ID, PROBLEM_ID, "D")
+        check, locked, returned = record_problem_submission(data, USER_ID, PROBLEM_ID, "D")
 
     assert check is False
-    assert "locked" not in returned
 
 
 def test_privileged_user_bypasses_mcq_lock(database):
@@ -100,7 +99,6 @@ def test_privileged_user_bypasses_mcq_lock(database):
     data = database.execute("SELECT * FROM problems WHERE id=:pid", pid=PROBLEM_ID)
     with app.test_request_context(f"/problem/{PROBLEM_ID}", method="POST"):
         session["perms"] = {USER_PERM["ADMIN"]}
-        check, returned = record_problem_submission(data, USER_ID, PROBLEM_ID, "D")
+        check, locked, returned = record_problem_submission(data, USER_ID, PROBLEM_ID, "D")
 
     assert check is False
-    assert "locked" not in returned

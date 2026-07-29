@@ -482,14 +482,14 @@ def zen_submit():
     )
     if len(data) != 1 or data[0]["draft"] or data[0]["private"]:
         return json_fail("Problem not available", 404)
-    correct, returned = record_problem_submission(
+    correct, locked, returned = record_problem_submission(
         data,
         session["user_id"],
         problem_id,
         ans,
         zen=True,
     )
-    if returned.get("locked"):
+    if locked:
         return json_fail(get_submission_lock_message(returned), 429)
     return json_success({
         "problem_id": problem_id,

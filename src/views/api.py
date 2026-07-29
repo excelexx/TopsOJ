@@ -589,8 +589,8 @@ def api_submit_problem():
     if data[0]['private']:
         return json_fail("Cannot submit to private problem", 404)
 
-    check, returned = record_problem_submission(data, user_id, problem_id, ans, True)
-    if returned.get("locked"):
+    check, locked, returned = record_problem_submission(data, user_id, problem_id, ans, True)
+    if locked:
         return json_fail(get_submission_lock_message(returned), 429)
     returned['check']=check
 

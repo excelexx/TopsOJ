@@ -9,7 +9,7 @@ import requests
 import socket
 import urllib.parse
 from typing import Optional
-from datetime import datetime, timedelta, timezone, date
+from datetime import datetime, timedelta, timezone, date, UTC
 from functools import wraps
 
 from services.scoring import dynamic_score
@@ -68,8 +68,8 @@ def _coerce_datetime(value):
     else:
         return None
 
-    if result.tzinfo is not None:
-        result = result.astimezone(timezone.utc).replace(tzinfo=None)
+    if result.tzinfo is None:
+        result = result.replace(tzinfo=timezone.utc)
     return result
 
 
@@ -77,15 +77,15 @@ def get_submission_lock_message(returned):
     if returned.get("lock_type") == NON_MCQ_LOCK_TYPE:
         return (
             "You have submitted too many times in a short period. "
-            f"This task is locked for {NON_MCQ_LOCK_MINUTES} minutes."
+            f"You will not gain point by submitting to this question in {NON_MCQ_LOCK_MINUTES} minutes."
         )
 
     message = (
-        "You are locked from submitting to this problem for "
+        "You are locked from gaining points by submitting to this problem for "
         f"{MCQ_LOCK_HOURS} hours after {MCQ_MAX_INCORRECT} incorrect attempts."
     )
     lock_until = _coerce_datetime(returned.get("lock_until"))
-    if lock_until is not None and lock_until > datetime.utcnow():
+    if lock_until is not None and lock_until > datetime.now(UTC):
         message += f" You can try again after {lock_until.strftime('%Y-%m-%d %H:%M:%S')} UTC."
     return message
 
@@ -166,7 +166,39 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
     mobile=False,
     zen=False,
 ):
+    """return format:
+    check: True/False -> indicates if user answered correctly
+    locked: True/False -> indicates if user is locked from gaining points from this question
+    returned:  {
+        'streak_broken':streak_broken, -> only when check = True
+        'streak_added':streak_added,
+        'first_streak':first_streak,
+        'new_streak':new_streak,
+        'points_awarded': points_awarded,
+
+        'lock_type' -> only when locked = True
+        'locked_until'
+    } -> indicates user's streak information
+    """
+
+    #=========1. check if correct==========
     from application import db
+    # Single-letter A-E answers are multiple-choice selections; match those
+    # case-insensitively ('a' == 'A'). Everything else stays case-sensitive.
+    is_letter_choice = bool(re.fullmatch(r"[A-Ea-e]", str(data[0]["flag"]).strip()))
+    check = answers_match(ans, data[0]["flag"], case_insensitive=is_letter_choice)
+    db.execute(
+        ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
+         "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile, :zen)"),
+        user_id=user_id,
+        problem_id=problem_id,
+        check=check,
+        flag=ans,
+        mobile=mobile,
+        zen=zen,
+    )
+
+    #=========2. check if locked==========
     ensure_streak_columns(db)
     ensure_submission_locks_table(db)
     problem_data = data[0]
@@ -176,6 +208,9 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
         is_mcq = True
     if contest_problem:
         is_mcq = True
+    
+    locked = False
+    returned = {}
 
     non_mcq_lock = db.execute(
         ("SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
@@ -186,15 +221,16 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
     )
     if len(non_mcq_lock) == 1:
         lock_until = _coerce_datetime(non_mcq_lock[0]["lock_until"])
-        if lock_until is not None and datetime.utcnow() < lock_until:
-            return False, {"locked": True, "lock_type": NON_MCQ_LOCK_TYPE}
-        db.execute(
-            ("DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
-             "AND lock_type=:lock_type"),
-            uid=user_id,
-            pid=problem_id,
-            lock_type=NON_MCQ_LOCK_TYPE,
-        )
+        if lock_until is not None and datetime.now(UTC) < lock_until:
+            locked = True
+        else:
+            db.execute(
+                ("DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+                "AND lock_type=:lock_type"),
+                uid=user_id,
+                pid=problem_id,
+                lock_type=NON_MCQ_LOCK_TYPE,
+            )
 
     if not is_mcq:
         recent_submissions = db.execute(
@@ -213,7 +249,8 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
                 pid=problem_id,
                 lock_type=NON_MCQ_LOCK_TYPE,
             )
-            return False, {"locked": True, "lock_type": NON_MCQ_LOCK_TYPE}
+            locked = True
+            returned = returned | {"lock_type": NON_MCQ_LOCK_TYPE}
 
     exempt_from_mcq_lock = check_perm(
         ["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"],
@@ -221,54 +258,88 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
     )
     if not exempt_from_mcq_lock:
         if is_mcq:
-            recent_wrong = db.execute(
-                ("SELECT date FROM submissions WHERE user_id=:uid AND problem_id=:pid "
-                 "AND correct=0 AND date >= datetime('now', :window) "
-                 "ORDER BY date DESC LIMIT :limit"),
+            # 1. check for MCQ limits
+            mcq_lock = db.execute(
+                ("SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+                 "AND lock_type=:lock_type LIMIT 1"),
                 uid=user_id,
                 pid=problem_id,
-                window=f"-{MCQ_LOCK_HOURS} hours",
-                limit=MCQ_MAX_INCORRECT,
+                lock_type=MCQ_LOCK_TYPE,
             )
-            has_solved = db.execute(
-                ("SELECT 1 FROM submissions WHERE user_id=:uid AND problem_id=:pid "
-                 "AND correct=1 LIMIT 1"),
-                uid=user_id,
-                pid=problem_id,
-            )
-            if len(recent_wrong) >= MCQ_MAX_INCORRECT and len(has_solved) == 0:
-                lock_start = _coerce_datetime(recent_wrong[0]["date"])
-                if lock_start is None:
-                    logging.warning(
-                        "Unable to parse submission timestamp for MCQ lock check (uid=%s, pid=%s)",
-                        user_id,
-                        problem_id,
-                    )
+            if len(mcq_lock) == 1:
+                lock_until = _coerce_datetime(mcq_lock[0]["lock_until"])
+                if lock_until is not None and datetime.now(UTC) < lock_until:
+                    locked = True
+                    iso_until = lock_until.isoformat()
+                    returned = returned | {
+                        "lock_type": MCQ_LOCK_TYPE,
+                        "lock_until": iso_until if iso_until.endswith("Z") else iso_until + "Z",
+                    }
                 else:
-                    lock_until = lock_start + timedelta(hours=MCQ_LOCK_HOURS)
-                    if datetime.utcnow() < lock_until:
-                        return False, {
-                            "locked": True,
-                            "lock_type": MCQ_LOCK_TYPE,
-                            "lock_until": lock_until.isoformat() + "Z",
-                        }
-    # Single-letter A-E answers are multiple-choice selections; match those
-    # case-insensitively ('a' == 'A'). Everything else stays case-sensitive.
-    is_letter_choice = bool(re.fullmatch(r"[A-Ea-e]", str(data[0]["flag"]).strip()))
-    check = answers_match(ans, data[0]["flag"], case_insensitive=is_letter_choice)
-    db.execute(
-        ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
-         "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile, :zen)"),
-        user_id=user_id,
-        problem_id=problem_id,
-        check=check,
-        flag=ans,
-        mobile=mobile,
-        zen=zen,
-    )
+                    # delete invalid limits
+                    db.execute(
+                        ("DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+                         "AND lock_type=:lock_type"),
+                        uid=user_id,
+                        pid=problem_id,
+                        lock_type=MCQ_LOCK_TYPE,
+                    )
 
+            # 2. currently not locked. check if needs lock
+            if not locked:
+                recent_wrong = db.execute(
+                    ("SELECT date FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+                     "AND correct=0 AND date >= datetime('now', :window) "
+                     "ORDER BY date DESC LIMIT :limit"),
+                    uid=user_id,
+                    pid=problem_id,
+                    window=f"-{MCQ_LOCK_HOURS} hours",
+                    limit=MCQ_MAX_INCORRECT,
+                )
+                has_solved = db.execute(
+                    ("SELECT 1 FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+                     "AND correct=1 LIMIT 1"),
+                    uid=user_id,
+                    pid=problem_id,
+                )
+                if len(recent_wrong) >= MCQ_MAX_INCORRECT and len(has_solved) == 0:
+                    lock_duration = f"+{MCQ_LOCK_HOURS} hours"
+                    db.execute(
+                        ("INSERT INTO submission_locks (user_id, problem_id, lock_type, lock_until) "
+                         "VALUES (:uid, :pid, :lock_type, datetime('now', :lock_duration)) "
+                         "ON CONFLICT(user_id, problem_id, lock_type) "
+                         "DO UPDATE SET lock_until=datetime('now', :lock_duration), created_at=datetime('now')"),
+                        uid=user_id,
+                        pid=problem_id,
+                        lock_type=MCQ_LOCK_TYPE,
+                        lock_duration=lock_duration,
+                    )
+
+                    # 重新查询获取最新落盘的 lock_until 时间
+                    new_lock = db.execute(
+                        ("SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+                         "AND lock_type=:lock_type LIMIT 1"),
+                        uid=user_id,
+                        pid=problem_id,
+                        lock_type=MCQ_LOCK_TYPE,
+                    )
+                    lock_until_str = ""
+                    if len(new_lock) == 1:
+                        parsed_until = _coerce_datetime(new_lock[0]["lock_until"])
+                        if parsed_until:
+                            iso_str = parsed_until.isoformat()
+                            lock_until_str = iso_str if iso_str.endswith("Z") else iso_str + "Z"
+                    
+                    locked = True
+                    returned = returned | {
+                        "lock_type": MCQ_LOCK_TYPE,
+                        "lock_until": lock_until_str,
+                    }
+    
+
+    #=========3. modify database==========
     if not check:
-        return False,{} #wrong answer
+        return False, locked, returned #wrong answer
 
     # Check if user already solved this problem
     check = db.execute(
@@ -329,14 +400,14 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
         # Update total points and problems solved
         db.execute(("UPDATE users SET total_points=total_points+:pv, "
                     "problems_solved=problems_solved+1 WHERE id=:uid"),
-                   pv=points_awarded, uid=user_id)
+                   pv=points_awarded if not locked else 0, uid=user_id)
 
-    return True, {
+    return True, locked, returned | {
         'streak_broken':streak_broken,
         'streak_added':streak_added,
         'first_streak':first_streak,
         'new_streak':new_streak,
-        'points_awarded': points_awarded,
+        'points_awarded': points_awarded if not locked else 0,
     } #correct answer
 
 def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)

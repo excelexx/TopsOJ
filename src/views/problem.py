@@ -139,14 +139,12 @@ def problem(problem_id):
         flash('Invalid answer', 'danger')
         return render_template('problem/problem.html', data=data[0], tags=sorted_tags, timed_mode=timed_mode, private_org_name=private_org_name), 400
 
-    check, returned = record_problem_submission(data, session['user_id'], problem_id, ans)#this function is defined in helpers.py
+    check, locked, returned = record_problem_submission(data, session['user_id'], problem_id, ans)#this function is defined in helpers.py
+
+    if locked:
+        flash(get_submission_lock_message(returned), 'danger')
 
     if not check:
-        if returned.get("locked"):
-            flash(get_submission_lock_message(returned), 'danger')
-            return render_template('problem/problem.html', data=data[0],
-                                   tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
-                                   private_org_name=private_org_name), 429
         flash('The answer you submitted was incorrect', 'danger')
         return render_template('problem/problem.html', data=data[0],
                                tags=sorted_tags, timed_mode=timed_mode, bookmarked=bookmarked,
