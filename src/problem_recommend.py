@@ -24,11 +24,10 @@ def fetch_user_interest(uid):#this is the function that we actually use to recom
     return ans
 
 def cosine_similarity(a,b):#where a b are one-dimensional numpy vectors with same length
-    try:
-        cache=numpy.dot(a,b)/(numpy.linalg.norm(a)*numpy.linalg.norm(b))
-    except RuntimeWarning:
-        cache=0
-    
+    denominator = numpy.linalg.norm(a) * numpy.linalg.norm(b)
+    if denominator == 0:
+        return 0
+    cache = numpy.dot(a, b) / denominator
     return 0 if math.isnan(cache) else cache
 
 def get_users_pids(): #get # of users and list of pids and pids to their integer id

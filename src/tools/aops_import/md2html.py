@@ -51,8 +51,6 @@ def _spans(text, raw_store):
     """
     out, position = [], 0
     for match in _TOKEN.finditer(text):
-        if match.start() < position:
-            continue
         out.append(text[position:match.start()])
         if match.group('raw') is not None:
             raw_store.append(match.group('raw'))

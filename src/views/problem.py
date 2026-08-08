@@ -75,7 +75,9 @@ def problem(problem_id):
             in_org=db.execute("SELECT * FROM organization_members WHERE user_id=:uid AND org_id=:org_id",uid=session["user_id"],org_id=plist_data['org_id']) if session.get('user_id') else []
             #see if problem is in the plist
             in_plist=db.execute("SELECT * FROM problem_in_list WHERE list_id=:lid AND pid=:pid",lid=plist,pid=problem_id)
-            if len(in_org)==0 and org_data['private'] and not check_perm(["ADMIN","SUPERADMIN"]):
+            if (not org_data or
+                    (len(in_org) == 0 and org_data[0]['private'] and
+                     not check_perm(["ADMIN", "SUPERADMIN"]))):
                 plist=-1
             elif len(in_plist)==0:
                 plist=-1

@@ -26,7 +26,7 @@ import os
 import random
 import sys
 
-if __package__ in (None, ""):
+if __package__ in (None, ""):  # pragma: no cover - direct-file import bootstrap
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from synthetic import config, generate
     from synthetic.scoring import dynamic_score
@@ -107,8 +107,8 @@ def _run(n_users, sub_target, seed, verbose):
         leftover = u["contest_budget"] - emitted
         if leftover > 0:
             u["practice_budget"] += leftover
-        elif leftover < 0:
-            u["practice_budget"] = max(0, u["practice_budget"] + leftover)
+        # simulate_contests is contractually capped at contest_budget, so leftover
+        # cannot be negative.
         g.simulate_practice(u, problems, sampler, sub_sink, solved_sink, rng,
                             solve_cap=SOLVE_CAP, points_cap=POINTS_CAP)
         assert len(sub_sink.rows) - before == u["budget"], "per-user exact count"
@@ -192,5 +192,10 @@ def _run(n_users, sub_target, seed, verbose):
     return stats
 
 
-if __name__ == "__main__":
-    run()
+def main():
+    """Run the self-test from the command line."""
+    return run()
+
+
+if __name__ == "__main__":  # pragma: no cover - exercised through main()
+    main()

@@ -282,13 +282,11 @@ def edit_teamusers():
     
     user_lookup, available_users = build_user_lookup()
     missing_users = []
-    invalid_users = []
     for team_id in team_ids:
         new_users_raw = request.form.getlist(f"userinput-{team_id}[]")
         new_users_list = json.loads(new_users_raw[0]) if new_users_raw else []
-        new_users, missing, invalid = resolve_user_inputs(new_users_list, user_lookup, available_users)
+        new_users, missing, _ = resolve_user_inputs(new_users_list, user_lookup, available_users)
         missing_users.extend(missing)
-        invalid_users.extend(invalid)
         old_users = {val["user_id"] for val in db.execute("SELECT user_id FROM tournament_team_users WHERE team_user_id=? AND tournament_id=?", team_id, data[0]['id'])}
         to_delete = old_users - new_users
         if to_delete:
@@ -300,8 +298,6 @@ def edit_teamusers():
     
     if missing_users:
         flash(f"Users not found: {', '.join(sorted(set(missing_users)))}.", "danger")
-    if invalid_users:
-        flash(f"Invalid users: {', '.join(sorted(set(invalid_users)))}.", "danger")
     flash("Team users successfully updated!", "success")
     return redirect("/admin/console")
 

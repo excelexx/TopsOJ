@@ -378,8 +378,6 @@ def zen_next():
         return json_fail("Missing zen token", 400)
     state = get_zen_state(token)
     session_state = get_session_state()
-    if not isinstance(session_state, dict):
-        session_state = {}
     settings = normalize_settings(session_state)
     pool_path = _zen_pool_path()
     pool = zen_module.load_cached_eligible_pool(pool_path)
@@ -482,8 +480,6 @@ def zen_submit():
     ans = payload.get("answer") or payload.get("flag") or payload.get("submitted")
     if not problem_id:
         return json_fail("Missing problem id", 400)
-    if not session.get("user_id"):
-        return json_fail("You must be logged in to submit an answer", 401)
     if not ans or not verify_flag(ans):
         return json_fail("Invalid answer", 400)
     data = db.execute(

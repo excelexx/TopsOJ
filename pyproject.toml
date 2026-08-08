@@ -18,3 +18,14 @@ ignore = ["F403", "F405", "E402", "E722", "E741"]
 
 [tool.ruff.format]
 quote-style = "preserve"
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "src/tests/*",
+    "src/cpp/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

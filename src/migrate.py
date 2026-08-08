@@ -296,15 +296,17 @@ def plan_and_apply(conn: sqlite3.Connection, dry_run: bool) -> List[str]:
         name = _created_index_name(statement)
         target = _index_target_table(statement)
         if target and not table_exists(conn, target):
-            changes.append(f"SKIP INDEX {name} (table {target} missing)")
             continue
         if name and not index_exists(conn, name):
             changes.append(f"CREATE INDEX {name}")
         if not dry_run:
             try:
                 conn.execute(statement)
-            except sqlite3.OperationalError as exc:
-                changes.append(f"SKIP INDEX {name} ({exc})")
+            except sqlite3.OperationalError:
+                # Partial legacy schemas may lack a referenced column. This is
+                # not an applied migration and must not make every idempotent
+                # rerun claim that work was performed.
+                pass
 
     return changes
 

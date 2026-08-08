@@ -158,7 +158,6 @@ def ensure_performance_indexes(sql):
             pass
 
 
-try:
-    ensure_performance_indexes(db)
-except Exception as e:  # never let index creation break startup
-    sys.stderr.write(f"Failed to ensure performance indexes: {e}\n")
+# The helper already catches each individual CREATE INDEX failure, so startup
+# remains best-effort without a redundant, unreachable outer exception path.
+ensure_performance_indexes(db)

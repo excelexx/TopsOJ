@@ -10,6 +10,7 @@ import os
 import shutil
 
 import pytest
+from views import course as course_view
 
 PW_HASH = ("pbkdf2:sha256:150000$XoLKRd3I$2dbdacb6a37de2168298e419c6c54e768d2"
            "42aee475aadf1fa9e6c30aa02997f")  # 'CTFOJadmin'
@@ -271,3 +272,117 @@ def test_update_lesson_filters_unknown_problem_ids(client, database, course):
     assert resp.status_code == 200
     # Only the existing id survives, de-duplicated.
     assert resp.get_json()["data"]["lesson"]["problems"] == ["real"]
+
+
+def test_course_helper_edge_cases(tmp_path, monkeypatch):
+    monkeypatch.setattr(course_view, "check_perm", lambda perms: True)
+    assert course_view._course_is_visible({"public": 0}) is True
+    assert course_view._course_card_summary({}) is None
+    assert "&lt;b&gt;" in str(course_view._course_card_summary({"short_description": "<b>x</b>"}))
+    assert course_view._map_resources([{"url": "u"}, {"label": "x"}]) == [
+        {"title": "Resource", "url": "u"}
+    ]
+    assert course_view._coerce_bool(True) is True
+    assert course_view._coerce_bool(None) is False
+    assert course_view._coerce_bool("YES") is True
+    assert course_view._find_module({"modules": []}, "x") is None
+    assert course_view._find_lesson({"lessons": []}, "x") is None
+
+    monkeypatch.setattr(course_view, "COURSE_METADATA_ROOT", tmp_path)
+    assert course_view._load_structure("new") == {"modules": []}
+    assert (tmp_path / "new" / "structure.json").exists()
+    class FakeDB:
+        def execute(self, *args, **kwargs):
+            return [{"public": 1, "summary": "<script>x</script>ok", "description_html": "<b>d</b>"}]
+    monkeypatch.setattr(course_view, "db", FakeDB())
+    visible = course_view._get_visible_course("x")
+    assert "script" not in visible["summary"] and "<b>d</b>" in visible["description_html"]
+
+
+def test_create_course_form_errors_and_get(client, database):
+    _login_admin(client, database)
+    assert client.get("/courses/create").status_code == 200
+    assert client.post("/courses/create", data={}).status_code == 400
+    database.execute(
+        "INSERT INTO courses (id, name, public, date_created) VALUES ('dup', 'D', 1, datetime('now'))"
+    )
+    assert client.post("/courses/create", data={"id": "dup", "name": "D"}).status_code == 400
+
+
+def test_private_course_and_missing_course_visibility(client, database, course):
+    database.execute("UPDATE courses SET public=0 WHERE id=?", COURSE_ID)
+    assert client.get(f"/course/{COURSE_ID}").status_code == 404
+    assert client.get("/course/missing").status_code == 404
+    _login_admin(client, database)
+    assert client.get(f"/course/{COURSE_ID}").status_code == 200
+
+
+def test_course_editor_full_mutation_flow(client, database, course):
+    _login_admin(client, database)
+    assert client.get(f"/course/{COURSE_ID}/edit").status_code == 200
+    assert client.get("/course/missing/edit").status_code == 302
+
+    response = client.put(f"/course/{COURSE_ID}/status", json={"public": "false"})
+    assert response.status_code == 200
+
+    edit = f"/course/{COURSE_ID}/edit"
+    assert client.post(f"/course/{COURSE_ID}/modules", data={}).headers["Location"].endswith(edit)
+    assert client.post(f"/course/{COURSE_ID}/modules", data={"module_id": "bad id", "title": "X"}).status_code == 302
+    assert client.post(f"/course/{COURSE_ID}/modules", data={"module_id": "m1", "title": "X"}).status_code == 302
+    assert client.post(f"/course/{COURSE_ID}/modules", data={"module_id": "m3", "title": "Third"}).status_code == 302
+
+    module_url = f"/course/{COURSE_ID}/modules/m3"
+    assert client.put(f"/course/{COURSE_ID}/modules/nope", json={}).status_code == 404
+    assert client.put(module_url, json={"order": "bad"}).status_code == 400
+    assert client.put(module_url, json={"title": "Three", "order": "3", "published": "on"}).status_code == 200
+    lessons_url = f"{module_url}/lessons"
+    assert client.post(lessons_url, data={}).status_code == 302
+    assert client.post(lessons_url, data={"lesson_id": "bad id", "title": "X"}).status_code == 302
+    assert client.post(f"/course/{COURSE_ID}/modules/nope/lessons", data={"lesson_id": "l", "title": "X"}).status_code == 302
+    assert client.post(lessons_url, data={"lesson_id": "l4", "title": "Four"}).status_code == 302
+    assert client.post(lessons_url, data={"lesson_id": "l4", "title": "Four"}).status_code == 302
+    lesson_url = f"{lessons_url}/l4"
+    assert client.put(f"/course/{COURSE_ID}/modules/nope/lessons/l4", json={}).status_code == 404
+    assert client.put(f"{lessons_url}/nope", json={}).status_code == 404
+    assert client.put(lesson_url, json={"order": "bad"}).status_code == 400
+    assert client.put(lesson_url, json={"resources": "{"}).status_code == 400
+    assert client.put(lesson_url, json={"resources": {"x": 1}}).status_code == 400
+    assert client.put(lesson_url, json={"problems": {"x": 1}}).status_code == 400
+    assert client.put(lesson_url, json={
+        "title": "Lesson Four", "order": "4", "published": "yes",
+        "content_md": "a\r\nb", "content_html": "<p>safe</p>",
+        "resources": '[{"label":" Docs ","url":" /docs "},{"label":"","url":"x"}]',
+        "problems": "missing-one, missing-two",
+    }).status_code == 200
+
+
+def test_student_course_error_and_auto_enrollment_paths(client, database, course):
+    _login(client, database)
+    assert client.get("/course/missing/lesson/l1").status_code == 404
+    assert client.post("/course/missing/enroll").status_code == 404
+    assert client.post("/course/missing/lesson/l1/complete").status_code == 404
+    assert client.get("/course/missing/continue").status_code == 404
+
+    # Viewing after enrollment marks a not-yet-completed lesson in progress.
+    client.post(f"/course/{COURSE_ID}/enroll")
+    assert client.get(f"/course/{COURSE_ID}/lesson/l1").status_code == 200
+    client.post(f"/course/{COURSE_ID}/unenroll")
+
+    # Completing or continuing automatically enrolls a signed-in student.
+    assert client.post(f"/course/{COURSE_ID}/lesson/nope/complete").status_code == 404
+    client.post(f"/course/{COURSE_ID}/lesson/l1/complete")
+    client.post(f"/course/{COURSE_ID}/unenroll")
+    assert client.get(f"/course/{COURSE_ID}/continue").status_code == 302
+
+    # Missing authored problem ids are silently omitted.
+    assert course_view._lesson_problems(["does-not-exist"], 1) == []
+
+
+def test_continue_empty_course(client, database, course):
+    _login(client, database)
+    path = os.path.join(COURSE_DIR, "structure.json")
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump({"modules": []}, handle)
+    response = client.get(f"/course/{COURSE_ID}/continue")
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith(f"/course/{COURSE_ID}")

@@ -15,7 +15,7 @@ import os
 import sqlite3
 import sys
 
-if __package__ in (None, ""):
+if __package__ in (None, ""):  # pragma: no cover - direct-file import bootstrap
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from synthetic import config
 else:
@@ -296,12 +296,17 @@ def validate(db_path=None, synthetic_min_id=None):
     return failures
 
 
-if __name__ == "__main__":
+def main(argv=None):
+    """Validate the CLI-selected database and return a shell exit status."""
     import argparse
     ap = argparse.ArgumentParser(description="Validate a (synthetic) TopsOJ database.")
     ap.add_argument("db", nargs="?", default=None, help="database path")
     ap.add_argument("--synthetic-min-id", type=int, default=None,
                     help="first synthetic user id on a top-up (scopes band/cap checks; "
                          "omit for a fresh build)")
-    args = ap.parse_args()
-    sys.exit(1 if validate(args.db, args.synthetic_min_id) else 0)
+    args = ap.parse_args(argv)
+    return 1 if validate(args.db, args.synthetic_min_id) else 0
+
+
+if __name__ == "__main__":  # pragma: no cover - exercised through main(argv)
+    sys.exit(main())
