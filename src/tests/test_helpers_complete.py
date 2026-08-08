@@ -85,6 +85,11 @@ def test_api_key_row_user_id_and_private_access(client, monkeypatch):
     with app.test_request_context("/"):
         helpers.session["user_id"] = 7
         assert helpers.has_org_perms(1)
+    fake.handler = lambda query, args, kwargs: []
+    with app.test_request_context("/"):
+        helpers.session["user_id"] = 7
+        monkeypatch.setattr(helpers, "check_perm", lambda perms: False)
+        assert not helpers.has_org_perms(999)
 
 
 def test_login_decorators_all_outcomes(client, monkeypatch):

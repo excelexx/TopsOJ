@@ -858,7 +858,7 @@ def verify_flag(flag):
     """
     Check if flag contains only up to 1024 printable ASCII characters
     """
-    return bool(re.match(r'^[ -~]{0,1024}$', flag))
+    return bool(re.fullmatch(r'[ -~]{0,1024}', flag))
 
 
 def check_captcha(secret, response, sitekey):
@@ -960,7 +960,10 @@ def has_org_perms(org_id):
     """
     Checks if the current user has admin perms in an organization (owner or admin)
     """
-    is_owner = session["user_id"] == db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)[0]["owner_id"] if session.get("user_id") else False
+    owner_rows = (db.execute(
+        "SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)
+        if session.get("user_id") else [])
+    is_owner = bool(owner_rows and session["user_id"] == owner_rows[0]["owner_id"])
     cache = db.execute("SELECT admin FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=org_id, uid=session["user_id"]) if session.get("user_id") else []
     if len(cache)==0:
         ans=False

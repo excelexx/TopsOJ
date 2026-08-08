@@ -223,7 +223,7 @@ def addproblemtolist(list_id):
 @login_required
 def problemtolist(list_id):
     try:
-        data=request.get_json()
+        data=request.get_json(silent=True)
         if data is None:
             flash("Invalid values", "danger")
             return jsonify({'status': 'success'})
@@ -261,9 +261,9 @@ def problemtolist(list_id):
 def view_problemlist(list_id):
     try:
         list_id=int(list_id)
-    except:
+    except (TypeError, ValueError):
         flash("Invalid problem list id", "danger")
-        redirect('/')
+        return redirect('/')
     lists = db.execute("SELECT * FROM problem_list WHERE id=:lid", lid=list_id)
 
     if len(lists)==0:
@@ -295,9 +295,9 @@ def view_problemlist(list_id):
 def plistleaderboard(list_id):
     try:
         list_id=int(list_id)
-    except:
+    except (TypeError, ValueError):
         flash("Invalid problem list id", "danger")
-        redirect('/')
+        return redirect('/')
     lists = db.execute("SELECT * FROM problem_list WHERE id=:lid", lid=list_id)
 
     if len(lists)==0:
@@ -337,7 +337,7 @@ def plistleaderboard(list_id):
 @org_admin_required
 def addproblemlist(org_id):
     try:
-        data=request.get_json()
+        data=request.get_json(silent=True)
         if data is None:
             flash("Invalid values", "danger")
             return jsonify({'status': 'success'})
@@ -475,13 +475,14 @@ def createproblem(org_id):
     if request.method == "GET":
         return render_template("organization/createproblem.html", org_data=org_data[0])
     
-    problem_id = "org-" + str(org_id) + "-" + request.form.get("id")
+    raw_problem_id = request.form.get("id")
+    problem_id = f"org-{org_id}-{raw_problem_id}" if raw_problem_id else None
     name = request.form.get("name")
     category = org_data[0]["name"]
-    description_md = request.form.get("description_md").replace('\r', '')
-    description_html = sanitize_html(request.form.get("description_html")).replace('\r', '')
-    hints_md = request.form.get("hints_md").replace('\r', '')
-    hints_html = sanitize_html(request.form.get("hints_html")).replace('\r', '')
+    description_md = (request.form.get("description_md") or "").replace('\r', '')
+    description_html = sanitize_html(request.form.get("description_html") or "").replace('\r', '')
+    hints_md = (request.form.get("hints_md") or "").replace('\r', '')
+    hints_html = sanitize_html(request.form.get("hints_html") or "").replace('\r', '')
     point_value = request.form.get("point_value")
     ans = request.form.get("answer")
     taglist = request.form.getlist("taglist[]")
@@ -490,17 +491,17 @@ def createproblem(org_id):
     if (not problem_id or not name or not description_md or not point_value
             or not category or not ans):
         flash('You have not entered all required fields', 'danger')
-        return render_template("organization/createproblem.html"), 400
+        return render_template("organization/createproblem.html", org_data=org_data[0]), 400
 
     # Check if problem ID is valid
     if not verify_text(problem_id):
         flash('Invalid problem ID', 'danger')
-        return render_template("organization/createproblem.html"), 400
+        return render_template("organization/createproblem.html", org_data=org_data[0]), 400
 
     # Check if flag is valid
     if not verify_flag(ans):
         flash('Invalid answer', 'danger')
-        return render_template("organization/createproblem.html"), 400
+        return render_template("organization/createproblem.html", org_data=org_data[0]), 400
 
     description_md = description_md.replace('\r', '')
     if not hints_md:
@@ -510,7 +511,7 @@ def createproblem(org_id):
                               problem_id=problem_id, name=name)
     if len(problem_info) != 0:
         flash('A problem with this name or ID already exists', 'danger')
-        return render_template("organization/createproblem.html"), 400
+        return render_template("organization/createproblem.html", org_data=org_data[0]), 400
 
     db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
                 " private, private_org) VALUES (:id, :name, :point_value, :category, "
@@ -557,7 +558,8 @@ def createcontest(org_id):
 
     # Reached using POST
 
-    contest_id = "org-" + str(org_id) + "-" + request.form.get("contest_id")
+    raw_contest_id = request.form.get("contest_id")
+    contest_id = f"org-{org_id}-{raw_contest_id}" if raw_contest_id else None
 
     # Ensure contest ID is valid
     if not contest_id or not verify_text(contest_id) or contest_id == "None":
@@ -578,14 +580,18 @@ def createcontest(org_id):
     end = request.form.get("end")
 
     # Ensure start and end dates are valid
-    check_start = datetime.strptime(start, "%Y-%m-%dT%H:%M:%S.%fZ")
-    check_end = datetime.strptime(end, "%Y-%m-%dT%H:%M:%S.%fZ")
+    try:
+        check_start = datetime.strptime(start or "", "%Y-%m-%dT%H:%M:%S.%fZ")
+        check_end = datetime.strptime(end or "", "%Y-%m-%dT%H:%M:%S.%fZ")
+    except ValueError:
+        flash('Invalid contest start or end time', 'danger')
+        return render_template("contest/create.html"), 400
     if check_end.replace(tzinfo=timezone.utc) < check_start.replace(tzinfo=timezone.utc):
         flash('Contest cannot end before it starts!', 'danger')
         return render_template("contest/create.html"), 400
 
-    description_md = request.form.get("description_md").replace('\r', '')
-    description_html = sanitize_html(request.form.get("description_html")).replace('\r', '')
+    description_md = (request.form.get("description_md") or "").replace('\r', '')
+    description_html = sanitize_html(request.form.get("description_html") or "").replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     standard = bool(request.form.get("standard"))
     if standard:

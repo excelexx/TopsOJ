@@ -60,6 +60,7 @@ def test_verify_flag_accepts_printable_ascii():
 def test_verify_flag_rejects_too_long_or_nonprintable():
     assert not verify_flag("a" * 1025)
     assert not verify_flag("line\nbreak")   # newline not in [ -~]
+    assert not verify_flag("trailing newline\n")
     assert not verify_flag("café")          # non-ASCII
 
 
