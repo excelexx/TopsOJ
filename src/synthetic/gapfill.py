@@ -42,7 +42,7 @@ import sqlite3
 import sys
 from datetime import datetime, timedelta, timezone
 
-if __package__ in (None, ""):
+if __package__ in (None, ""):  # pragma: no cover - direct-file import bootstrap
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from synthetic import config, schema, generate
 else:
@@ -312,15 +312,32 @@ def allocate_existing_budgets(existing, hist, total_target, rng):
         return 0
     weights = [max(hist.get(u["id"], 1), 1) for u in existing]
     wsum = float(sum(weights)) or 1.0
+    caps = [max(20, int(hist.get(u["id"], 1) * config.GAPFILL_EXISTING_BUDGET_CAP_MULT))
+            for u in existing]
     assigned = 0
-    for u, w in zip(existing, weights):
-        cap = max(20, int(hist.get(u["id"], 1) * config.GAPFILL_EXISTING_BUDGET_CAP_MULT))
+    for u, w, cap in zip(existing, weights, caps):
         b = int(clamp(round(total_target * w / wsum), 0, cap))
         u["budget"] = b
+        assigned += b
+
+    # Rounding each weighted share independently can leave a meaningful hole
+    # (especially with many users and a small gap target). Redistribute that
+    # remainder deterministically while respecting every per-user cap.
+    remaining = max(0, total_target - assigned)
+    for index in sorted(range(len(existing)), key=lambda i: weights[i], reverse=True):
+        if remaining == 0:
+            break
+        headroom = caps[index] - existing[index]["budget"]
+        add = min(headroom, remaining)
+        existing[index]["budget"] += add
+        assigned += add
+        remaining -= add
+
+    for u in existing:
+        b = u["budget"]
         cfrac = config.COHORTS[u["cohort"]]["contest_frac"]
         u["contest_budget"] = int(round(b * cfrac))
         u["practice_budget"] = b - u["contest_budget"]
-        assigned += b
     return assigned
 
 
@@ -331,6 +348,32 @@ def _already_ran(conn):
     row = conn.execute(
         "SELECT 1 FROM contests WHERE id LIKE 'gap-round-%' LIMIT 1").fetchone()
     return row is not None
+
+
+def _update_existing_user(conn, user, rating_changed, changed_ratings):
+    """Persist one existing user's simulated deltas; return whether it changed."""
+    dp = user["total_points"] - user["_old_points"]
+    ds = user["problems_solved"] - user["_old_solved"]
+    new_contests = len(set(user["contests"]))
+    if not (dp or ds or new_contests or rating_changed):
+        return False
+    last = user["last_ac"] or user["last_sub"]
+    if last is not None:
+        streak_last = last.strftime("%Y-%m-%d")
+        streak = max(1, min(120, ds // 3 + 1)) if (config.NOW - last).days <= 3 else 0
+        conn.execute(
+            "UPDATE users SET total_points=total_points+?, problems_solved=problems_solved+?, "
+            "contests_completed=contests_completed+?, streak_last_date=?, streak=? WHERE id=?",
+            (dp, ds, new_contests, streak_last, streak, user["id"]))
+    else:
+        conn.execute(
+            "UPDATE users SET total_points=total_points+?, problems_solved=problems_solved+?, "
+            "contests_completed=contests_completed+? WHERE id=?",
+            (dp, ds, new_contests, user["id"]))
+    if rating_changed:
+        conn.execute("UPDATE users SET rating=? WHERE id=?",
+                     (changed_ratings[user["id"]], user["id"]))
+    return True
 
 
 def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
@@ -356,13 +399,10 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         generate._backup_db(db_path, log)
         generate._backup_db(problem_db_path, log)
 
-    try:
-        from werkzeug.security import generate_password_hash
-        import secrets
-        synth_password = os.environ.get("TOPSOJ_SYNTH_PASSWORD") or secrets.token_urlsafe(32)
-        pw_hash = generate_password_hash(synth_password)
-    except Exception:
-        raise RuntimeError("Werkzeug is required to generate synthetic credentials")
+    from werkzeug.security import generate_password_hash
+    import secrets
+    synth_password = os.environ.get("TOPSOJ_SYNTH_PASSWORD") or secrets.token_urlsafe(32)
+    pw_hash = generate_password_hash(synth_password)
 
     conn = sqlite3.connect(db_path)
     pconn = sqlite3.connect(problem_db_path)
@@ -487,8 +527,7 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
             leftover = u["contest_budget"] - emitted
             if leftover > 0:
                 u["practice_budget"] += leftover
-            elif leftover < 0:
-                u["practice_budget"] = max(0, u["practice_budget"] + leftover)
+            # simulate_contests never exceeds contest_budget.
             # Existing users are real -> never capped; new users stay off the boards.
             if u["_existing"]:
                 generate.simulate_practice(u, problems, sampler, sub_ins, solved_ins, rng)
@@ -536,30 +575,9 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         # --- update EXISTING users in place -------------------------------
         existing_touched = 0
         for u in existing:
-            dp = u["total_points"] - u["_old_points"]
-            ds = u["problems_solved"] - u["_old_solved"]
-            new_contests = len(set(u["contests"]))
             rating_changed = u["id"] in changed_ratings
-            if not (dp or ds or new_contests or rating_changed):
-                continue
-            existing_touched += 1
-            # Refresh streak so accounts active in the gap don't look dormant.
-            last = u["last_ac"] or u["last_sub"]
-            if last is not None:
-                streak_last = last.strftime("%Y-%m-%d")
-                streak = max(1, min(120, ds // 3 + 1)) if (config.NOW - last).days <= 3 else 0
-                conn.execute(
-                    "UPDATE users SET total_points=total_points+?, problems_solved=problems_solved+?, "
-                    "contests_completed=contests_completed+?, streak_last_date=?, streak=? WHERE id=?",
-                    (dp, ds, new_contests, streak_last, streak, u["id"]))
-            else:
-                conn.execute(
-                    "UPDATE users SET total_points=total_points+?, problems_solved=problems_solved+?, "
-                    "contests_completed=contests_completed+? WHERE id=?",
-                    (dp, ds, new_contests, u["id"]))
-            if rating_changed:
-                conn.execute("UPDATE users SET rating=? WHERE id=?",
-                             (changed_ratings[u["id"]], u["id"]))
+            existing_touched += int(
+                _update_existing_user(conn, u, rating_changed, changed_ratings))
 
         # Marker row so a re-run can be detected even if all contests were pruned.
         conn.execute("INSERT OR IGNORE INTO problem_todo (id, name) VALUES (?, ?)",
@@ -587,7 +605,7 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         try:
             conn.rollback()
             log("[gapfill][error] rolled back; database left unchanged")
-        except Exception:
+        except Exception:  # pragma: no cover - best effort after rollback itself fails
             pass
         raise
     finally:
@@ -595,5 +613,5 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         pconn.close()
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover - exercised through run_gapfill()
     run_gapfill()

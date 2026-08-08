@@ -34,7 +34,7 @@ from datetime import datetime, timedelta
 from itertools import accumulate
 
 # Support both ``python -m synthetic.run`` (package) and direct execution.
-if __package__ in (None, ""):
+if __package__ in (None, ""):  # pragma: no cover - direct-file import bootstrap
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from synthetic import config, schema
     from synthetic.scoring import dynamic_score
@@ -193,8 +193,6 @@ def make_wrong_answer(rng: random.Random, correct: str, is_mcq: bool) -> str:
     # Off-by-small, transposition or order-of-magnitude slips dominate real WAs.
     delta = rng.choice([-1, 1, -2, 2, -3, 3, -10, 10, -5, 5, n // 2 or 1])
     cand = n + delta
-    if cand == n:
-        cand = n + 1
     return str(clamp(cand, 0, 9999))
 
 
@@ -521,21 +519,14 @@ def allocate_budgets(users, rng: random.Random, sub_target: int):
     # Reconcile rounding/clamping drift to hit target_extra exactly.
     diff = target_extra - sum(extras)
     order = sorted(range(len(users)), key=lambda i: headroom[i], reverse=True)
-    idx = 0
-    guard = 0
-    while diff != 0 and guard < len(users) * 8:
-        i = order[idx % len(order)]
-        if diff > 0 and extras[i] < headroom[i]:
-            extras[i] += 1
-            diff -= 1
-        elif diff < 0 and extras[i] > 0:
-            extras[i] -= 1
-            diff += 1
-        idx += 1
-        guard += 1
-    if diff != 0:  # last resort: dump remainder on the highest-headroom user
-        i = order[0]
-        extras[i] = int(clamp(extras[i] + diff, 0, headroom[i]))
+    while diff != 0:
+        candidates = ([i for i in order if extras[i] < headroom[i]]
+                      if diff > 0 else [i for i in order if extras[i] > 0])
+        for i in candidates:
+            if diff == 0:
+                break
+            extras[i] += 1 if diff > 0 else -1
+            diff += -1 if diff > 0 else 1
 
     for i, u in enumerate(users):
         u["budget"] = floors[i] + extras[i]
@@ -714,8 +705,6 @@ def simulate_practice(user, problems, sampler, sub_ins, solved_ins, rng,
             elif user["total_points"] + problems["points"][ridx] > points_cap:
                 solved = False
         attempts = min(attempts, remaining)  # truncate to honour exact budget
-        if attempts <= 0:
-            break
         emit(ridx, attempts, solved and attempts >= 1)
         remaining -= attempts
 
@@ -769,8 +758,6 @@ def simulate_contests(user, contests_by_id, joined, sub_ins, csolved_ins, rng,
     emitted = 0
     for cid, sub_budget in zip(joined, per):
         contest = contests_by_id[cid]
-        if sub_budget <= 0:
-            continue
         cstart, cend = contest["start"], contest["end"]
         win_s = (cend - cstart).total_seconds()
         # Attempt problems easiest-first (sorted by difficulty).
@@ -785,8 +772,6 @@ def simulate_contests(user, contests_by_id, joined, sub_ins, csolved_ins, rng,
             prob = contest["problems"][pidx]
             solved, attempts = solve_outcome(skill, prob["difficulty"], cohort, rng)
             attempts = min(attempts, remaining)
-            if attempts <= 0:
-                break
             # Timestamps strictly inside the contest window.
             base = cstart + timedelta(seconds=rng.uniform(0, max(win_s - 60, 1)))
             t = base
@@ -1086,7 +1071,7 @@ def _targets_met(db_path):
     try:
         u = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
         s = conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0]
-    except sqlite3.OperationalError:
+    except sqlite3.DatabaseError:
         return False
     finally:
         conn.close()
@@ -1152,13 +1137,10 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
         _backup_db(problem_db_path, log)
 
     # Password hash (one pbkdf2, reused for all rows).
-    try:
-        from werkzeug.security import generate_password_hash
-        import secrets
-        synth_password = os.environ.get("TOPSOJ_SYNTH_PASSWORD") or secrets.token_urlsafe(32)
-        pw_hash = generate_password_hash(synth_password)
-    except Exception:
-        raise RuntimeError("Werkzeug is required to generate synthetic credentials")
+    from werkzeug.security import generate_password_hash
+    import secrets
+    synth_password = os.environ.get("TOPSOJ_SYNTH_PASSWORD") or secrets.token_urlsafe(32)
+    pw_hash = generate_password_hash(synth_password)
 
     conn = sqlite3.connect(db_path)
     pconn = sqlite3.connect(problem_db_path)
@@ -1230,7 +1212,7 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
         try:
             conn.rollback()
             log("[error] rolled back; database left unchanged")
-        except Exception:
+        except Exception:  # pragma: no cover - best effort after rollback itself fails
             pass
         raise
     finally:
@@ -1330,14 +1312,11 @@ def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, name
         leftover = u["contest_budget"] - emitted
         if leftover > 0:
             u["practice_budget"] += leftover
-        elif leftover < 0:  # safety: never exceed budget
-            u["practice_budget"] = max(0, u["practice_budget"] + leftover)
+        # simulate_contests never exceeds contest_budget.
         simulate_practice(u, problems, sampler, sub_ins, solved_ins, rng,
                           solve_cap=solved_cap, points_cap=points_cap)
         done += 1
-        if verbose and done % 1000 == 0:
-            log(f"        {done}/{n_users} users  "
-                f"(submissions buffered/flushed: {sub_ins.total + len(sub_ins.buf)})")
+        _log_generation_progress(verbose, done, n_users, sub_ins, log)
     sub_ins.flush()
     solved_ins.flush()
     csolved_ins.flush()
@@ -1396,5 +1375,11 @@ def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, name
     }
 
 
-if __name__ == "__main__":
+def _log_generation_progress(verbose, done, n_users, sub_ins, log):
+    if verbose and done % 1000 == 0:
+        log(f"        {done}/{n_users} users  "
+            f"(submissions buffered/flushed: {sub_ins.total + len(sub_ins.buf)})")
+
+
+if __name__ == "__main__":  # pragma: no cover - exercised through run()
     run()

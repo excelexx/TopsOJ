@@ -57,14 +57,7 @@ def _coerce_datetime(value):
         try:
             result = datetime.fromisoformat(raw)
         except ValueError:
-            for fmt in ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S"):
-                try:
-                    result = datetime.strptime(raw, fmt)
-                    break
-                except ValueError:
-                    continue
-            else:
-                return None
+            return None
     else:
         return None
 
