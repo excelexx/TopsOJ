@@ -207,6 +207,21 @@ def test_math_inside_raw_html_attributes_is_left_alone():
     assert md2html(markdown) == markdown
 
 
+def test_imported_html_is_sanitized_before_it_reaches_problem_metadata():
+    markdown = (
+        '<img src="/static/aops/x.png" onerror="alert(1)">'
+        '<script>alert(2)</script>'
+        '[bad](javascript:alert(3))'
+    )
+
+    html = md2html(markdown)
+
+    assert '<img src="/static/aops/x.png">' in html
+    assert 'onerror' not in html
+    assert '<script' not in html
+    assert 'javascript:' not in html
+
+
 def test_math_containing_a_tag_is_still_escaped():
     # The `$` opens first here, so `<br>` belongs to the formula.
     html = md2html(r'text $\text{(A) }11<br>\qquad$')

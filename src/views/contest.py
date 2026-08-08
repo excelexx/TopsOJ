@@ -1810,10 +1810,12 @@ def contest_problem_defaults(contest_id):
             pv=point_value, cid=contest_id,
         )
 
+    # Draft status is a publication decision, not a scoring default. Applying
+    # defaults must never turn every existing draft into a public problem.
     db.execute(
         ("UPDATE contest_problems SET category=:category, submission_limit=:sub_lim, "
-         "draft=:draft, file_submit=:filesub WHERE contest_id=:cid"),
-        category=category, sub_lim=submission_limit, draft=draft,
+         "file_submit=:filesub WHERE contest_id=:cid"),
+        category=category, sub_lim=submission_limit,
         filesub=file_submit, cid=contest_id,
     )
 

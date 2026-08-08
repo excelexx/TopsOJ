@@ -29,3 +29,24 @@ def test_problem_answer_requires_admin_key(client, database):
     result = client.get('/api/problemanswer?id=prob', headers={'Authorization': 'Bearer 00000000-0000-0000-0000-000000000000'})
     assert result.status_code == 200
     assert json.loads(result.data)['data']['answer'] == 'FLAG{ANS}'
+
+
+def test_problem_answer_rejects_expired_admin_key(client, database):
+    database.execute(
+        "INSERT INTO users (id, username, password, email, verified) "
+        "VALUES (1, 'admin', 'pw', 'a@x.test', 1)")
+    database.execute(
+        "INSERT INTO user_perms (user_id, perm_id) VALUES (1, ?)",
+        USER_PERM['ADMIN'])
+    database.execute(
+        "INSERT INTO api_keys VALUES (?, datetime('now', '-15 days'), 1, 'Extension')",
+        sha256sum('expired-admin-key'))
+    database.execute(
+        "INSERT INTO problems (id, name, flag) VALUES ('prob', 'Test', 'SECRET')")
+
+    result = client.get(
+        '/api/problemanswer?id=prob',
+        headers={'Authorization': 'Bearer expired-admin-key'})
+
+    assert result.status_code == 401
+    assert b'SECRET' not in result.data

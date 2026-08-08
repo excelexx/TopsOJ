@@ -75,3 +75,23 @@ def test_preview_cannot_submit_after_finalization(client, database):
     assert response.status_code == 302
     assert database.execute(
         "SELECT * FROM submissions WHERE contest_id='securecontest'") == []
+
+
+def test_problem_defaults_never_publish_existing_drafts(client, database):
+    _login_admin(client, database)
+    _active_standard_contest(database)
+    database.execute(
+        "UPDATE contest_problems SET draft=1 WHERE contest_id='securecontest'")
+
+    response = client.post('/contest/securecontest/problem-defaults', data={
+        'score_type': 'static',
+        'category': 'Algebra',
+        'point_value': '10',
+        'submission_limit': '0',
+        # Deliberately omit the `draft` checkbox: this is the old publish path.
+    })
+
+    assert response.status_code == 302
+    row = database.execute(
+        "SELECT draft FROM contest_problems WHERE contest_id='securecontest'")[0]
+    assert row['draft'] == 1

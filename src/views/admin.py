@@ -764,6 +764,17 @@ def delete_user():
     tables = {row["name"] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     owned_org_ids = []
 
+    # Deleting an owner used to delete the organization and silently flip all
+    # of its private problems/contests to public. Ownership must be resolved
+    # explicitly instead of weakening the content's access control.
+    if "organizations" in tables:
+        owned_orgs = db.execute(
+            "SELECT id FROM organizations WHERE owner_id=:uid", uid=user_id)
+        if owned_orgs:
+            flash(("Transfer or delete the user's organizations before "
+                   "deleting this account."), "danger")
+            return redirect("/admin/users")
+
     def delete_if_exists(table, clause, **params):
         if table in tables:
             db.execute(f"DELETE FROM {table} WHERE {clause}", **params)

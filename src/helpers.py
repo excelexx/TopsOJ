@@ -484,16 +484,33 @@ def get_api_key():
     # analytics, and referrer headers. Only accept the standard bearer header.
     return None
 
+
+def _valid_api_key_row():
+    """Return the current bearer-key row only while it is unexpired."""
+    key = get_api_key()
+    if key is None:
+        return None
+    from application import db
+    rows = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))
+    if len(rows) != 1:
+        return None
+    created_at = rows[0]['apikeycreationdate']
+    if isinstance(created_at, str):
+        try:
+            created_at = datetime.strptime(created_at, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            return None
+    expiry_days = current_app.config.get("API_KEY_EXPIRY_DAYS", 14)
+    if datetime.now() - created_at >= timedelta(days=expiry_days):
+        return None
+    return rows[0]
+
 def get_user_id():#to be used in both session and api login
     if session and "user_id" in session and session["user_id"] > 0:
         return session['user_id']
-    key=get_api_key()
-    if key:
-        from application import db
-        user_id=db.execute("SELECT * FROM api_keys WHERE apikey=?",sha256sum(key))
-        if len(user_id)==0:
-            return None
-        return user_id[0]['id']
+    key_row = _valid_api_key_row()
+    if key_row:
+        return key_row['id']
     return None
 
 def api_logged_in() -> bool:
@@ -504,26 +521,7 @@ def api_logged_in() -> bool:
     if session and "user_id" in session and session["user_id"] > 0:
         return True
 
-    # Get API key
-    key = get_api_key()
-    if key is None:
-        return False
-
-    # Check API key
-    from application import db
-    user = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))
-    if len(user)==0:
-        return False
-    now = datetime.now()
-
-    date_str = user[0]['apikeycreationdate']
-    if isinstance(date_str, str):
-        api_created_at = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
-    else:
-        api_created_at = date_str
-    
-    expiry_days = current_app.config.get("API_KEY_EXPIRY_DAYS", 14)
-    return len(user) == 1 and now - api_created_at < timedelta(days=expiry_days)
+    return _valid_api_key_row() is not None
 
 def api_perm(perms) -> bool:
     """
@@ -573,17 +571,11 @@ def api_get_perms() -> set:
     if session and "perms" in session:
         return session["perms"]
 
-    # Get API key
-    key = get_api_key()
-    if key is None:
+    user = _valid_api_key_row()
+    if user is None:
         return set()
-
-    # Check API key
     from application import db
-    user = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))
-    if len(user) == 0:
-        return set()
-    perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user[0]["id"])
+    perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
     return set([x["perm_id"] for x in perms])
 
 def api_admin() -> bool:

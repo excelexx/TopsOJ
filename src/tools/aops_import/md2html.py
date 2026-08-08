@@ -13,6 +13,21 @@ renderKatex.js, which scans for span[class^="katex--"]. Verified visually in pil
 """
 import re, sys
 
+import bleach
+
+
+_SAFE_TAGS = set(bleach.sanitizer.ALLOWED_TAGS) | {
+    'p', 'br', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'span', 'div',
+    'img', 'del', 'ins', 'sup', 'sub', 'u', 's', 'dl', 'dt', 'dd',
+    'table', 'thead', 'tbody', 'tr', 'th', 'td'}
+_SAFE_ATTRIBUTES = {
+    '*': ['class'],
+    'a': ['href', 'title', 'target', 'rel'],
+    'img': ['src', 'alt', 'title', 'width', 'height'],
+    'td': ['colspan', 'rowspan', 'align'],
+    'th': ['colspan', 'rowspan', 'align'],
+}
+
 def _esc_math(s):
     # Escape HTML-significant chars inside KaTeX span content so the browser does
     # not misparse `<`/`>` as tags. renderKatex.js reads textContent, which decodes
@@ -150,7 +165,12 @@ def md2html(md):
             out.append(b)
         else:
             out.append(f'<p>{b}</p>')
-    return '\n'.join(out)
+    # AoPS pages and archived captures are external input. Raw HTML is useful
+    # for statement images/tables, but it must never become stored active
+    # content in the same-origin problem renderer.
+    return bleach.clean(
+        '\n'.join(out), tags=_SAFE_TAGS, attributes=_SAFE_ATTRIBUTES,
+        protocols=['http', 'https', 'mailto'], strip=True)
 
 if __name__ == '__main__':
     print(md2html(open(sys.argv[1], encoding='utf-8').read()))
