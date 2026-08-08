@@ -11,6 +11,52 @@ un-migrated database still works (the same approach used elsewhere for newer
 feature tables).
 """
 
+_PROGRESS_COLUMNS = (
+    "id integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
+    "course_id varchar(64) NOT NULL, "
+    "module_id varchar(128), "
+    "lesson_id varchar(128), "
+    "user_id integer NOT NULL, "
+    "status varchar(32) NOT NULL DEFAULT('not_started'), "
+    "progress_percent integer NOT NULL DEFAULT(0), "
+    "last_viewed datetime, "
+    "updated_at datetime NOT NULL DEFAULT(datetime('now'))"
+)
+
+_PROGRESS_FIELDS = ("course_id, module_id, lesson_id, user_id, status, "
+                    "progress_percent, last_viewed, updated_at")
+
+
+def _ensure_progress_schema(db):
+    """Rebuild course_progress if it predates the string-id content model.
+
+    An older schema typed module_id/lesson_id as integers with foreign keys into
+    course_modules/course_lessons. Lesson ids now come from structure.json and
+    are strings, so every write from a course page failed the FK check with
+    "FOREIGN KEY constraint failed" -- progress tracking was dead on any
+    database carrying the old table. CREATE TABLE IF NOT EXISTS cannot fix an
+    existing table, so migrate it here, preserving whatever rows are present.
+    """
+    stale = {row["from"] for row in db.execute(
+        'SELECT "from" FROM pragma_foreign_key_list(?)', "course_progress")}
+    if not stale & {"lesson_id", "module_id"}:
+        return
+    # Workers call this concurrently, so one can lose the race to rename the
+    # table. Swallow that: the winner's migration is what matters, and this
+    # runs again on the next course request if anything was left half-done.
+    try:
+        db.execute("ALTER TABLE course_progress RENAME TO course_progress_old")
+        db.execute(f"CREATE TABLE course_progress ({_PROGRESS_COLUMNS})")
+        db.execute(
+            f"INSERT INTO course_progress ({_PROGRESS_FIELDS}) "
+            "SELECT course_id, CAST(module_id AS text), CAST(lesson_id AS text), "
+            "user_id, status, progress_percent, last_viewed, updated_at "
+            "FROM course_progress_old")
+        db.execute("DROP TABLE course_progress_old")
+    except Exception:
+        pass
+
+
 def _ensure_columns(db, table, columns):
     """Add any missing ``columns`` ({name: decl}) to ``table`` (idempotent)."""
     # pragma_table_info() is a table-valued function, so cs50 returns rows for
@@ -56,17 +102,8 @@ def ensure_course_tables(db):
         "status varchar(32) NOT NULL DEFAULT('active'), "
         "date_enrolled datetime NOT NULL DEFAULT(datetime('now')), "
         "UNIQUE (course_id, user_id) ON CONFLICT IGNORE)")
-    db.execute(
-        "CREATE TABLE IF NOT EXISTS course_progress ("
-        "id integer PRIMARY KEY AUTOINCREMENT NOT NULL, "
-        "course_id varchar(64) NOT NULL, "
-        "module_id varchar(128), "
-        "lesson_id varchar(128), "
-        "user_id integer NOT NULL, "
-        "status varchar(32) NOT NULL DEFAULT('not_started'), "
-        "progress_percent integer NOT NULL DEFAULT(0), "
-        "last_viewed datetime, "
-        "updated_at datetime NOT NULL DEFAULT(datetime('now')))")
+    db.execute(f"CREATE TABLE IF NOT EXISTS course_progress ({_PROGRESS_COLUMNS})")
+    _ensure_progress_schema(db)
     db.execute(
         "CREATE INDEX IF NOT EXISTS idx_course_progress_user_course "
         "ON course_progress(user_id, course_id)")

@@ -5,7 +5,9 @@ include(FetchContent)
 FetchContent_Declare(
   pybind11
   GIT_REPOSITORY https://github.com/pybind/pybind11.git
-  GIT_TAG        v2.13.6     # 稳定版，已完美支持 Python 3.11+
+  # Immutable commit behind v2.13.6; tags can be moved upstream.
+  GIT_TAG        a2e59f0e7065404b44dfe92a28aca47ba1378dc4
+  GIT_SHALLOW    FALSE
 )
 FetchContent_MakeAvailable(pybind11)
 

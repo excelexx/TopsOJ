@@ -1102,7 +1102,10 @@ def _backup_db(path, log):
     if not (os.path.exists(path) and os.path.getsize(path) > 0):
         return None
     ts = datetime.now().strftime("%Y%m%d-%H%M%S")
-    bak = f"{path}.bak-{ts}"
+    backup_dir = os.path.join(os.path.dirname(os.path.abspath(path)),
+                              "backups", "synthetic")
+    os.makedirs(backup_dir, mode=0o700, exist_ok=True)
+    bak = os.path.join(backup_dir, f"{os.path.basename(path)}.bak-{ts}")
     src = sqlite3.connect(path)
     dst = sqlite3.connect(bak)
     try:
@@ -1111,6 +1114,7 @@ def _backup_db(path, log):
     finally:
         dst.close()
         src.close()
+    os.chmod(bak, 0o600)
     log(f"[backup] {path} -> {bak} ({os.path.getsize(bak):,} bytes)")
     return bak
 
@@ -1150,18 +1154,18 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
     # Password hash (one pbkdf2, reused for all rows).
     try:
         from werkzeug.security import generate_password_hash
-        pw_hash = generate_password_hash(config.SYNTH_PASSWORD)
+        import secrets
+        synth_password = os.environ.get("TOPSOJ_SYNTH_PASSWORD") or secrets.token_urlsafe(32)
+        pw_hash = generate_password_hash(synth_password)
     except Exception:
-        # Fallback: a static, valid werkzeug-format hash (install default).
-        pw_hash = ("pbkdf2:sha256:150000$XoLKRd3I$2dbdacb6a37de2168298e419c6c"
-                   "54e768d242aee475aadf1fa9e6c30aa02997f")
+        raise RuntimeError("Werkzeug is required to generate synthetic credentials")
 
     conn = sqlite3.connect(db_path)
     pconn = sqlite3.connect(problem_db_path)
     try:
         _tune_for_bulk_load(conn)
         schema.ensure_schema(conn)
-        schema.ensure_admin(conn)
+        schema.ensure_admin(conn, pw_hash)
         schema.ensure_problem_db(pconn)
 
         # --- how much to generate (additive top-up) -----------------------

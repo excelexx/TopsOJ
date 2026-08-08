@@ -98,7 +98,8 @@ def problem(problem_id):
                     plist_can_prev=True
                     plist_prev=problems[current-1]['pid']
 
-    data[0]["editorial"] = read_file(f"metadata/problems/{problem_id}/editorial.md")
+    data[0]["editorial"] = read_file(
+        f"metadata/problems/{problem_id}/editorial.md", default="")
     data[0]["solved"] = len(
         db.execute("SELECT 1 FROM problem_solved WHERE user_id=? AND problem_id=? LIMIT 1",
                    session["user_id"], problem_id)) == 1 if session.get("user_id") else False
@@ -220,9 +221,24 @@ def _difficulty_payload(problem_id, your_vote=None):
     return difficulty_summary(votes, your_vote)
 
 
+def _feedback_problem_visible(problem_id):
+    rows = db.execute(
+        "SELECT private, private_org, draft FROM problems WHERE id=?",
+        problem_id)
+    if not rows:
+        return False
+    problem = rows[0]
+    if problem["draft"] and not check_perm(
+            ["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "PROBLEM_MANAGER"]):
+        return False
+    return can_view_private_entity(problem["private"], problem["private_org"])
+
+
 @api.route('<problem_id>/difficulty', methods=['GET'])
 def get_problem_difficulty(problem_id):
     """Community difficulty rating for a problem (avg, count, the caller's vote)."""
+    if not _feedback_problem_visible(problem_id):
+        return json_fail("Problem not found", 404)
     ensure_difficulty_votes_table(db)
     your_vote = None
     if session.get('user_id'):
@@ -237,7 +253,7 @@ def get_problem_difficulty(problem_id):
 @login_required
 def vote_problem_difficulty(problem_id):
     """Record (or update) the logged-in user's 1-5 difficulty vote."""
-    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+    if not _feedback_problem_visible(problem_id):
         return json_fail("Problem not found", 404)
     payload = request.get_json(silent=True) or request.form
     difficulty = validate_difficulty(payload.get("difficulty"))
@@ -257,7 +273,7 @@ def report_problem_issue(problem_id):
 
     At most one open report per user per problem, to avoid duplicate spam.
     """
-    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+    if not _feedback_problem_visible(problem_id):
         return json_fail("Problem not found", 404)
     payload = request.get_json(silent=True) or request.form
     message = validate_report_message(payload.get("message"))
@@ -316,6 +332,8 @@ def _upvote_payload(problem_id, user_id=None):
 @api.route('<problem_id>/upvote', methods=['GET'])
 def get_problem_upvotes(problem_id):
     """Upvote count for a problem, plus whether the caller has upvoted."""
+    if not _feedback_problem_visible(problem_id):
+        return json_fail("Problem not found", 404)
     ensure_problem_upvotes_table(db)
     return json_success(_upvote_payload(problem_id, session.get('user_id')))
 
@@ -324,7 +342,7 @@ def get_problem_upvotes(problem_id):
 @login_required
 def toggle_problem_upvote(problem_id):
     """Toggle the logged-in user's upvote on a problem."""
-    if len(db.execute("SELECT 1 FROM problems WHERE id=?", problem_id)) == 0:
+    if not _feedback_problem_visible(problem_id):
         return json_fail("Problem not found", 404)
     ensure_problem_upvotes_table(db)
     uid = session['user_id']
@@ -343,6 +361,8 @@ def get_problem_stats(problem_id):
     """One call for a problem's engagement data: difficulty, upvotes, solves,
     and (for a logged-in caller) whether they've noted it. Drives the problem
     page's feedback panel without four separate requests."""
+    if not _feedback_problem_visible(problem_id):
+        return json_fail("Problem not found", 404)
     ensure_difficulty_votes_table(db)
     ensure_problem_upvotes_table(db)
     ensure_problem_notes_table(db)
@@ -375,8 +395,10 @@ def my_problem_notes():
     ensure_problem_notes_table(db)
     rows = db.execute(
         ("SELECT n.problem_id, p.name AS problem_name, n.content, n.updated_at "
-         "FROM problem_notes n LEFT JOIN problems p ON n.problem_id = p.id "
-         "WHERE n.user_id=? ORDER BY n.updated_at DESC"), session['user_id'])
+         "FROM problem_notes n JOIN problems p ON n.problem_id = p.id "
+         "WHERE n.user_id=? AND p.draft=0 ORDER BY n.updated_at DESC"),
+        session['user_id'])
+    rows = [row for row in rows if _feedback_problem_visible(row["problem_id"])]
     notes = [{
         "problem_id": r["problem_id"],
         "problem_name": r["problem_name"],

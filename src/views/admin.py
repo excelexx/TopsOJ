@@ -18,6 +18,7 @@ from team_data import (
     fetch_team_members,
     fetch_team_flex_items,
     require_team_schema,
+    safe_profile_url,
 )
 
 api = Blueprint("admin", __name__)
@@ -180,12 +181,10 @@ def problem_todo():
     keywords=request.args.get("keywords",default="")
     if keywords != "":
         modifier = "WHERE LOWER(id) LIKE ? OR LOWER(name) LIKE ?"
-        args = [f'%{keywords}%', f'%{keywords}%']
+        escaped = escape_bind_colons(keywords)
+        args = [f'%{escaped}%', f'%{escaped}%']
 
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 50
+    page = (parse_page(request.args.get("page")) - 1) * 50
 
     problems = db.execute(f"SELECT * FROM problem_todo {modifier} ORDER BY id ASC LIMIT 50 OFFSET ?", *args, page)
     length = int(db.execute(f"SELECT COUNT(*) AS cnt FROM problem_todo {modifier}", *args)[0]["cnt"]/50)
@@ -243,11 +242,11 @@ def admin_submissions():
     # Construct query
     if query.get("username"):
         modifier += " username=? AND"
-        args.append(query.get("username"))
+        args.append(escape_bind_colons(query.get("username")))
 
     if query.get("problem_id"):
         modifier += " problem_id=? AND"
-        args.append(query.get("problem_id"))
+        args.append(escape_bind_colons(query.get("problem_id")))
 
     if query.get("contest_id"):
         if (query.get("contest_id") == "None" or not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])): 
@@ -260,10 +259,7 @@ def admin_submissions():
         modifier += " correct=? AND"
         args.append(query.get("correct") == "AC")
 
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 50
+    page = (parse_page(request.args.get("page")) - 1) * 50
     modifier += " 1=1"
 
     length = db.execute(("SELECT COUNT(*) AS cnt FROM submissions LEFT JOIN users ON "
@@ -285,12 +281,9 @@ def admin_users():
     args = []
     if query:
         modifier = "WHERE username LIKE ? OR email LIKE ?"
-        query = '%' + query + '%'
+        query = '%' + escape_bind_colons(query) + '%'
         args = [query, query]
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 50
+    page = (parse_page(request.args.get("page")) - 1) * 50
 
     data = db.execute((f"SELECT * FROM users {modifier} ORDER BY id ASC "
                        "LIMIT 50 OFFSET ?"), *args, page)
@@ -463,7 +456,7 @@ def admin_team_add_member():
     birth_year = request.form.get("birth_year") or None
     tops_username = request.form.get("tops_username") or None
     discord_username = request.form.get("discord_username") or None
-    linkedin_url = request.form.get("linkedin_url") or None
+    linkedin_url = safe_profile_url(request.form.get("linkedin_url"))
     bio = request.form.get("bio") or None
     roles = request.form.get("roles") or None
 
@@ -544,7 +537,7 @@ def admin_team_update_member(member_id):
     birth_year = request.form.get("birth_year") or None
     tops_username = request.form.get("tops_username") or None
     discord_username = request.form.get("discord_username") or None
-    linkedin_url = request.form.get("linkedin_url") or None
+    linkedin_url = safe_profile_url(request.form.get("linkedin_url"))
     bio = request.form.get("bio") or None
 
     roles = member.get("roles")
@@ -559,6 +552,9 @@ def admin_team_update_member(member_id):
             if error:
                 flash(error, "danger")
                 return redirect(url_for("admin.admin_team"))
+        else:
+            # An intentionally blank linked-user field revokes the link.
+            user_id = None
 
     update_parts = [
         "section_id=?",
@@ -808,6 +804,15 @@ def delete_user():
         delete_if_exists("tournament_team_users", "user_id=:uid OR team_user_id=:uid", uid=user_id)
         delete_if_exists("tournament_teams", "team_user_id=:uid", uid=user_id)
         delete_if_exists("interest", "uid=:uid", uid=user_id)
+        delete_if_exists("problem_notes", "user_id=:uid", uid=user_id)
+        delete_if_exists("problem_upvotes", "user_id=:uid", uid=user_id)
+        delete_if_exists("problem_difficulty_votes", "user_id=:uid", uid=user_id)
+        delete_if_exists("problem_issue_reports", "user_id=:uid", uid=user_id)
+        delete_if_exists("course_enrollments", "user_id=:uid", uid=user_id)
+        delete_if_exists("course_progress", "user_id=:uid", uid=user_id)
+        if "team_members" in tables:
+            db.execute("UPDATE team_members SET user_id=NULL WHERE user_id=:uid",
+                       uid=user_id)
 
         db.execute("DELETE FROM users WHERE id=:uid", uid=user_id)
         db.execute("COMMIT")
@@ -935,10 +940,12 @@ def createannouncement():
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def delete_announcement():
     aid = request.form.get("aid")
-    if not aid:
+    if not aid or not aid.isdecimal():
         return "Must provide announcement ID", 400
+    if not db.execute("SELECT 1 FROM announcements WHERE id=?", int(aid)):
+        return "Announcement not found", 404
 
-    db.execute("DELETE FROM announcements WHERE id=:id", id=aid)
+    db.execute("DELETE FROM announcements WHERE id=:id", id=int(aid))
     # Announcements are stored as both .md and .html; remove both, and don't
     # 500 if a file is already missing.
     for ext in (".md", ".html"):
@@ -1050,7 +1057,7 @@ def edit_homepage():
     # can read the layout from the first character. /api/homepage strips the
     # prefix before serving the content for display.
     write_file(app.config['HOMEPAGE_FILE'],
-               layout_method + "\n" + html.replace('\r', ''))
+               layout_method + "\n" + sanitize_html(html.replace('\r', '')))
     write_file("metadata/homepage.md",
                layout_method + "\n" + md.replace('\r', ''))
 
@@ -1063,18 +1070,19 @@ def edit_homepage():
 @api.route("/previewhomepage")
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def preview_homepage():
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 10
+    page = (parse_page(request.args.get("page")) - 1) * 10
 
     data = db.execute(
         "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page)
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
 
     # The homepage file is written as "<layout_method>\n<content>" by
-    # edit_homepage, so the layout method is the first character.
-    template_type = read_file(app.config['HOMEPAGE_FILE'])[0]
+    # edit_homepage, so the layout method is the first character. It may not
+    # exist yet (nothing has been saved), which is not a server error -- fall
+    # back to the same default layout edit_homepage uses.
+    template_type = (read_file(app.config['HOMEPAGE_FILE'], default="") or "1")[0]
+    if template_type not in ("1", "2"):
+        template_type = "1"
     return render_template(f"home_fragment/home{template_type}.html",
                            data=data,
                            length=-(-length // 10))

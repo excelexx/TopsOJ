@@ -14,6 +14,7 @@ MAX_ROTATED_LOGS = 14
 if os.path.exists('database.db'):
     os.makedirs(BACKUP_DIR, exist_ok=True)
     shutil.copy2('database.db', os.path.join(BACKUP_DIR, 'database.db.bak'))
+    os.chmod(os.path.join(BACKUP_DIR, 'database.db.bak'), 0o600)
 
 # Backup metadata if exists (single rolling backup directory)
 if os.path.exists('metadata'):
@@ -22,6 +23,7 @@ if os.path.exists('metadata'):
     if os.path.exists(metadata_backup_path):
         shutil.rmtree(metadata_backup_path)
     shutil.copytree('metadata', metadata_backup_path)
+    os.chmod(metadata_backup_path, 0o700)
 
 
 # rotate logs with bounded retention to avoid unbounded growth

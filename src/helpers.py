@@ -183,10 +183,15 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
 
     #=========1. check if correct==========
     from application import db
-    # Single-letter A-E answers are multiple-choice selections; match those
-    # case-insensitively ('a' == 'A'). Everything else stays case-sensitive.
-    is_letter_choice = bool(re.fullmatch(r"[A-Ea-e]", str(data[0]["flag"]).strip()))
-    check = answers_match(ans, data[0]["flag"], case_insensitive=is_letter_choice)
+    # Never infer answer semantics from its value. A free-text answer of "A"
+    # is case-sensitive just like any other; only explicitly typed MCQs fold
+    # case.
+    problem_data = data[0]
+    contest_problem = bool(problem_data.get("contest_problem"))
+    is_mcq = (bool(problem_data.get("mcq"))
+              or problem_data.get("problem_type") == "mcq"
+              or contest_problem)
+    check = answers_match(ans, problem_data["flag"], case_insensitive=is_mcq)
     db.execute(
         ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
          "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile, :zen)"),
@@ -201,13 +206,6 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
     #=========2. check if locked==========
     ensure_streak_columns(db)
     ensure_submission_locks_table(db)
-    problem_data = data[0]
-    contest_problem = bool(problem_data.get("contest_problem"))
-    is_mcq = bool(problem_data.get("mcq")) or problem_data.get("problem_type") == "mcq"
-    if re.fullmatch(r"[A-E]", str(problem_data.get("flag", "")).strip().upper()):
-        is_mcq = True
-    if contest_problem:
-        is_mcq = True
     
     locked = False
     returned = {}
@@ -275,25 +273,20 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
                         "lock_type": MCQ_LOCK_TYPE,
                         "lock_until": iso_until if iso_until.endswith("Z") else iso_until + "Z",
                     }
-                else:
-                    # delete invalid limits
-                    db.execute(
-                        ("DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
-                         "AND lock_type=:lock_type"),
-                        uid=user_id,
-                        pid=problem_id,
-                        lock_type=MCQ_LOCK_TYPE,
-                    )
+                # Keep an expired row as the boundary for the next attempt
+                # cycle. Deleting it makes the rolling time window exploitable
+                # by spacing guesses just outside that window.
 
             # 2. currently not locked. check if needs lock
             if not locked:
+                cycle_boundary = mcq_lock[0]["lock_until"] if mcq_lock else None
                 recent_wrong = db.execute(
                     ("SELECT date FROM submissions WHERE user_id=:uid AND problem_id=:pid "
-                     "AND correct=0 AND date >= datetime('now', :window) "
+                     "AND correct=0 AND (:boundary IS NULL OR date > :boundary) "
                      "ORDER BY date DESC LIMIT :limit"),
                     uid=user_id,
                     pid=problem_id,
-                    window=f"-{MCQ_LOCK_HOURS} hours",
+                    boundary=cycle_boundary,
                     limit=MCQ_MAX_INCORRECT,
                 )
                 has_solved = db.execute(
@@ -340,6 +333,12 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
     #=========3. modify database==========
     if not check:
         return False, locked, returned #wrong answer
+
+    # A correct answer received while a submission lock is active must not
+    # mutate solved/streak/points state. The caller still gets the lock details
+    # and can tell the user when submissions reopen.
+    if locked:
+        return True, True, returned
 
     # Check if user already solved this problem
     check = db.execute(
@@ -481,16 +480,8 @@ def get_api_key():
     if auth_header and auth_header.startswith("Bearer "):
         return auth_header[7:]
     
-    # get key from both args and form
-    key=None
-    if request.method == "GET" and "key" in request.args:
-        key = request.args["key"]
-    elif request.method == "POST" and "key" in request.form:
-        key = request.form["key"]
-    if key:
-        return key
-
-    # return None if no key found
+    # API keys in URLs or form bodies leak through browser history, proxy logs,
+    # analytics, and referrer headers. Only accept the standard bearer header.
     return None
 
 def get_user_id():#to be used in both session and api login
@@ -765,9 +756,47 @@ def is_safe_next_url(target):
     return True
 
 
-def read_file(filename):
-    with open(filename, 'r', errors='ignore') as file:
-        return file.read()
+def read_file(filename, default=None):
+    """Return the contents of ``filename``.
+
+    Passing ``default`` returns it instead of raising when the file is absent.
+    Problem metadata files are genuinely optional -- a problem with no
+    editorial simply has no editorial.md -- so callers reading them should not
+    turn a missing file into a 500.
+    """
+    try:
+        with open(filename, 'r', errors='ignore') as file:
+            return file.read()
+    except FileNotFoundError:
+        if default is None:
+            raise
+        return default
+
+
+def parse_page(value, default=1):
+    """Return a 1-based page number from an untrusted query-string value.
+
+    ``?page=`` is user-controlled, so ``int(page)`` on it turned a junk value
+    (crawlers routinely probe things like ``?page=wp-admin``) into a 500. Any
+    non-numeric or out-of-range value falls back to the first page.
+    """
+    try:
+        return max(int(value), 1)
+    except (TypeError, ValueError):
+        return default
+
+
+def escape_bind_colons(value):
+    """Escape ``:`` in a string bound into a cs50 SQL query.
+
+    cs50's SQL.execute inlines already-escaped values into the statement text
+    and then hands the whole string to ``sqlalchemy.text()``, which re-parses
+    ``:name`` as a bind parameter -- so a user-supplied value containing a colon
+    (searching the leaderboard for ``a:b``) raised StatementError instead of
+    returning results. SQLAlchemy honours a backslash escape and strips it back
+    out before the driver sees it, so the compared text is unchanged.
+    """
+    return value.replace(":", "\\:") if isinstance(value, str) else value
 
 
 def rank_window(r, total, span=3, size=7):
@@ -817,11 +846,11 @@ def read_problem_metadata(problem_id):
     base = f"metadata/problems/{problem_id}"
     editorial_html_path = f"{base}/editorial.html"
     return {
-        "description_md": read_file(f"{base}/description.md"),
-        "description_html": read_file(f"{base}/description.html"),
-        "hints_md": read_file(f"{base}/hints.md"),
-        "hints_html": read_file(f"{base}/hints.html"),
-        "editorial_md": read_file(f"{base}/editorial.md"),
+        "description_md": read_file(f"{base}/description.md", default=""),
+        "description_html": read_file(f"{base}/description.html", default=""),
+        "hints_md": read_file(f"{base}/hints.md", default=""),
+        "hints_html": read_file(f"{base}/hints.html", default=""),
+        "editorial_md": read_file(f"{base}/editorial.md", default=""),
         "editorial_html": (read_file(editorial_html_path)
                            if os.path.exists(editorial_html_path) else ""),
     }

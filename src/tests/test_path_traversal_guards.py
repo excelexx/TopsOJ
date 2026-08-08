@@ -33,3 +33,13 @@ def test_read_problem_metadata_rejects_traversal_id():
 def test_read_problem_metadata_rejects_slashy_id():
     result = read_problem_metadata("../../etc/passwd")
     assert all(v == "" for v in result.values())
+
+
+def test_announcement_delete_rejects_path_traversal(client, database):
+    database.execute(
+        "INSERT INTO users (id, username, password, email, verified, admin) "
+        "VALUES (1, 'admin', ?, 'a@e.com', 1, 1)", PW_HASH)
+    database.execute("INSERT INTO user_perms (user_id, perm_id) VALUES (1, 1)")
+    client.post('/login', data={'username': 'admin', 'password': 'CTFOJadmin'})
+    response = client.post('/admin/deleteannouncement', data={'aid': '../../x'})
+    assert response.status_code == 400

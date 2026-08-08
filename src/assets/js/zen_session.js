@@ -156,7 +156,8 @@
         if (!url) return false;
         try {
             const parsed = new URL(url, window.location.origin);
-            return parsed.pathname === '/api/zen/next' || parsed.pathname === '/api/zen/submit';
+            return parsed.origin === window.location.origin &&
+                (parsed.pathname === '/api/zen/next' || parsed.pathname === '/api/zen/submit');
         } catch (err) {
             return false;
         }

@@ -67,3 +67,12 @@ def test_parse_team_member_form_defaults():
     assert data["details"] == []
     assert data["additional_info"] == []
     assert data["flex_items"] == []
+
+
+def test_parse_team_member_form_rejects_executable_url_schemes():
+    data, error = parse_team_member_form({
+        "full_name": "X", "section_id": "2",
+        "linkedin_url": "javascript:alert(1)",
+    })
+    assert error is None
+    assert data["linkedin_url"] is None

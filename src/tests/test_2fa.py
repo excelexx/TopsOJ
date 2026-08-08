@@ -33,7 +33,7 @@ def test_2fa(client, database):
 
     token = create_jwt({'email': "e@ex.com"}, 'testing_secret_key')
     result = client.get('/confirmlogin/' + token, follow_redirects=True)
-    assert b'Welcome back, user' in result.data
+    assert b'Welcome back' in result.data and b'user' in result.data
 
     result = client.post('/settings/toggle2fa',
                          data={'password': 'CTFOJadmin'}, follow_redirects=True)

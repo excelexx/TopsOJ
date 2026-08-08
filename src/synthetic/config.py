@@ -32,10 +32,8 @@ RANDOM_SEED = 20260616
 DATABASE_PATH = "database.db"
 PROBLEM_DATABASE_PATH = "problemdatabase.db"
 
-# Shared plaintext password for every synthetic account.  Hashed once with
-# werkzeug at generation time and reused for all rows (load-test fixtures never
-# need distinct credentials, and per-row pbkdf2 would cost minutes for 10k rows).
-SYNTH_PASSWORD = "TopsOJ-loadtest!2026"
+# Synthetic credentials come from TOPSOJ_SYNTH_PASSWORD or are generated for
+# each run; no repository-known login is provisioned.
 
 # ---------------------------------------------------------------------------
 # Timeline

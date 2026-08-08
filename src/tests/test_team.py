@@ -30,3 +30,17 @@ def test_team_page_renders_with_canonical_schema(client, database):
     result = client.get('/team')
     assert result.status_code == 200
     assert b'Executive Directors' in result.data
+
+
+def test_team_page_drops_unsafe_legacy_profile_links(client, database):
+    _create_canonical_team_schema(database)
+    database.execute(
+        "INSERT INTO team_sections (id, name, slug, sort_order) VALUES "
+        "(1, 'Directors', 'directors', 0)")
+    database.execute(
+        "INSERT INTO team_members (section_id, display_name, linkedin_url) "
+        "VALUES (1, 'Unsafe Person', 'javascript:alert(1)')")
+
+    body = client.get('/team').data.decode()
+    assert 'Unsafe Person' in body
+    assert 'javascript:alert(1)' not in body

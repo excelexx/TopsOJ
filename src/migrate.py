@@ -39,6 +39,7 @@ bare ops environment or a maintenance window.
 from __future__ import annotations
 
 import argparse
+import os
 import sqlite3
 import sys
 from datetime import datetime
@@ -59,7 +60,9 @@ def backup_database(database: Path) -> Optional[Path]:
     if not (database.exists() and database.stat().st_size > 0):
         return None
     ts = datetime.now().strftime("%Y%m%d-%H%M%S")
-    backup_path = database.with_name(f"{database.name}.bak-{ts}")
+    backup_dir = database.parent / "backups" / "migrations"
+    backup_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    backup_path = backup_dir / f"{database.name}.bak-{ts}"
     src = sqlite3.connect(str(database))
     dst = sqlite3.connect(str(backup_path))
     try:
@@ -68,6 +71,7 @@ def backup_database(database: Path) -> Optional[Path]:
     finally:
         dst.close()
         src.close()
+    os.chmod(backup_path, 0o600)
     return backup_path
 
 

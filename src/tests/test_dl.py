@@ -81,6 +81,15 @@ def test_dl(client, database):
     assert result.status_code == 302
     os.remove('test_upload.zip')
 
+    # The test client tuples above exercise metadata creation, but are not
+    # multipart file objects. Seed the attachment paths that this route serves.
+    os.makedirs('src/dl/testingcontest', exist_ok=True)
+    for path in ('src/dl/testingcontest/helloworldtesting.zip',
+                 'src/dl/testingcontest/helloworldtesting2.zip',
+                 'src/dl/helloworldtesting.zip'):
+        with open(path, 'wb') as attachment:
+            attachment.write(b'test attachment')
+
     # Admins should see downloads of future contests and draft problems
     result = client.get('/dl/testingcontest/helloworldtesting.zip')
     assert result.status_code == 200

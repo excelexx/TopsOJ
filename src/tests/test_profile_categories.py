@@ -36,19 +36,19 @@ def test_category_breakdown_visible_to_public(client, database):
     assert "Secret Geo" not in body
 
 
-def test_owner_sees_private_solves(client, database):
+def test_owner_does_not_bypass_private_problem_access(client, database):
     _seed(database)
     client.post('/login', data={'username': 'solver', 'password': 'CTFOJadmin'})
     body = client.get("/users/solver/profile").data.decode()
-    assert "Secret Geo" in body  # owner sees their private solve
-    assert "Solved Problems (4)" in body
+    assert "Secret Geo" not in body
+    assert 'pf-feat__count">3<' in body
 
 
 def test_public_list_excludes_private(client, database):
     _seed(database)
     # An anonymous viewer should only see the 3 public solves.
     body = client.get("/users/solver/profile").data.decode()
-    assert "Solved Problems (3)" in body
+    assert 'pf-feat__count">3<' in body
     assert "Linear" in body and "Triangle" in body
 
 

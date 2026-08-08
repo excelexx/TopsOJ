@@ -162,6 +162,47 @@ def test_create_course_inserts_and_redirects_to_edit(client, database):
         pass
 
 
+def test_course_html_is_sanitized_on_write_and_legacy_render(client, database):
+    _login_admin(client, database)
+    payload = '<img src=x onerror="alert(1)"><script>alert(2)</script>'
+    resp = client.post("/courses/create", data={
+        "id": "safe-course", "name": "Safe", "public": "on",
+        "summary_md": payload,
+    })
+    assert resp.status_code == 302
+    stored = database.execute(
+        "SELECT summary FROM courses WHERE id='safe-course'")[0]["summary"]
+    assert "<script" not in stored and "onerror" not in stored
+
+    database.execute(
+        "UPDATE courses SET summary=? WHERE id='safe-course'", payload)
+    body = client.get("/courses").data.decode()
+    assert '<script>alert(2)</script>' not in body and "onerror" not in body
+
+    shutil.rmtree(os.path.join("metadata", "courses", "safe-course"),
+                  ignore_errors=True)
+
+
+def test_lesson_html_is_sanitized_on_write_and_legacy_render(client, database, course):
+    _login_admin(client, database)
+    payload = '<p onclick="alert(1)">Lesson</p><script>alert(2)</script>'
+    resp = client.put(
+        f"/course/{COURSE_ID}/modules/m1/lessons/l1",
+        json={"content_html": payload})
+    assert resp.status_code == 200
+    assert "onclick" not in resp.get_json()["data"]["lesson"]["content_html"]
+
+    # A malicious legacy JSON file is also cleaned before trusted rendering.
+    path = os.path.join(COURSE_DIR, "structure.json")
+    with open(path, encoding="utf-8") as handle:
+        structure = json.load(handle)
+    structure["modules"][0]["lessons"][0]["content_html"] = payload
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(structure, handle)
+    body = client.get(f"/course/{COURSE_ID}/lesson/l1").data.decode()
+    assert '<script>alert(2)</script>' not in body and "onclick" not in body
+
+
 def test_create_course_rejects_bad_id(client, database):
     _login_admin(client, database)
     resp = client.post("/courses/create", data={"id": "bad id!", "name": "X"})

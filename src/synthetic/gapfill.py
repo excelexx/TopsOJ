@@ -334,7 +334,7 @@ def _already_ran(conn):
 
 
 def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
-                backup=True, force=False):
+                backup=True, force=False, allow_existing_users=False):
     """Reconstruct gap-window activity.  Returns a stats dict.
 
     Runs in one crash-safe transaction: on any error it rolls back, leaving the
@@ -358,17 +358,18 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
 
     try:
         from werkzeug.security import generate_password_hash
-        pw_hash = generate_password_hash(config.SYNTH_PASSWORD)
+        import secrets
+        synth_password = os.environ.get("TOPSOJ_SYNTH_PASSWORD") or secrets.token_urlsafe(32)
+        pw_hash = generate_password_hash(synth_password)
     except Exception:
-        pw_hash = ("pbkdf2:sha256:150000$XoLKRd3I$2dbdacb6a37de2168298e419c6c"
-                   "54e768d242aee475aadf1fa9e6c30aa02997f")
+        raise RuntimeError("Werkzeug is required to generate synthetic credentials")
 
     conn = sqlite3.connect(db_path)
     pconn = sqlite3.connect(problem_db_path)
     try:
         generate._tune_for_bulk_load(conn)
         schema.ensure_schema(conn)            # also guarantees submissions.zen etc.
-        schema.ensure_admin(conn)
+        schema.ensure_admin(conn, pw_hash)
         schema.ensure_problem_db(pconn)
 
         if _already_ran(conn) and not force:
@@ -444,6 +445,10 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         # --- populations --------------------------------------------------
         hist = dict(conn.execute("SELECT user_id, COUNT(*) FROM submissions GROUP BY user_id"))
         existing = build_existing_users(conn, gap_start, now, hist) if total_target else []
+        if existing and not allow_existing_users:
+            raise RuntimeError(
+                "Gap-fill would forge activity for existing users. Re-run with "
+                "--allow-existing-user-mutation only on an isolated synthetic copy.")
         new_users = build_gap_new_users(n_new, first_new_id, rng, names, gap_start, now)
         new_sub_budget = sum(u["budget"] for u in new_users)
         allocate_existing_budgets(existing, hist, max(0, total_target - new_sub_budget), rng)

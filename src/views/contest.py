@@ -13,7 +13,7 @@ from io import BytesIO
 from helpers import *  # noqa
 from db import db
 from services.answers import answers_match
-from services.guts import get_guts_rules
+from services.guts import compile_safe_guts_regex, get_guts_rules
 from services.scoring import amc_score
 from services.styles import normalize_style
 from services.timeutils import format_hms
@@ -137,9 +137,18 @@ def contest(contest_id):
     style = normalize_style(contest_info[0]['style'])
     contest_info[0]['style'] = style
 
-    solved_info = db.execute(
-        "SELECT problem_id FROM contest_solved WHERE contest_id=:cid AND user_id=:uid",
-        cid=contest_id, uid=session["user_id"])
+    ended = contest_ended(contest_info)
+    can_see_verdicts = (
+        ended
+        or bool(contest_info[0]["show_verdict"])
+        or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+        or has_contest_perms(contest_id)
+    )
+    solved_info = []
+    if can_see_verdicts:
+        solved_info = db.execute(
+            "SELECT problem_id FROM contest_solved WHERE contest_id=:cid AND user_id=:uid",
+            cid=contest_id, uid=session["user_id"])
 
     solved_data = set()
     for row in solved_info:
@@ -202,7 +211,6 @@ def contest(contest_id):
                 if int(row['category'].split(' ')[-1]) == highest_set:
                     break
                 row['viewable'] = 2
-    ended = contest_ended(contest_info)
     end_time_contest = contest_info[0]['end']
     scoreboard = contest_info[0]["scoreboard_visible"] or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) or has_contest_perms(contest_id)
     limit = contest_info[0]["default_submission_limit"]
@@ -598,6 +606,22 @@ def contest_problem(contest_id, problem_id):
     if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"]):
         return redirect("/contests")
 
+    privileged = check_perm(
+        ["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"])
+    participant = db.execute(
+        "SELECT submitted, points, end_time FROM contest_users "
+        "WHERE contest_id=? AND user_id=?", contest_id, uid)
+    # Entering a contest is an explicit action through its landing/start flow.
+    # A guessed deep link must never silently enroll a user or bypass team,
+    # group, and acknowledgement restrictions.
+    if not privileged and not contest_ended(contest_info) and not participant:
+        flash("Join the contest before opening its problems.", "danger")
+        return redirect(f"/contest/{contest_id}/contestpage")
+    if (request.method == "POST" and not privileged
+            and contest_ended(db.execute("SELECT * FROM contests WHERE id=?", contest_id))):
+        flash("This contest has ended; submissions are closed.", "danger")
+        return redirect(f"/contest/{contest_id}")
+
     if contest_info[0]["style"] in ["amc", "aime"]:
         return redirect(f"/contest/{contest_id}")
 
@@ -815,9 +839,6 @@ def contest_problem(contest_id, problem_id):
     if len(user) > 0 and user[0]["points"] == -999999:
         flash('You are disqualified from this contest', 'danger')
         return render_problem()
-    if len(user) == 0 and not ended:
-        db.execute("INSERT INTO contest_users(contest_id, user_id) VALUES (:cid, :uid)",
-                   cid=contest_id, uid=uid)
 
     if contest_info[0]['style'] == 'standard' and not check[0]['file_submit']:
         if request.method == "POST":
@@ -989,11 +1010,36 @@ def contest_preview(contest_id):
                                    extra_perms=["CONTENT_MANAGER", "SITE_TESTER"]):
         return redirect("/contests")
 
+    privileged = check_perm(
+        ["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"])
+    participant = db.execute(
+        "SELECT submitted, points, end_time FROM contest_users "
+        "WHERE contest_id=? AND user_id=?", contest_id, session["user_id"])
+    if not privileged and not participant:
+        flash("Join the contest before previewing answers.", "danger")
+        return redirect(f"/contest/{contest_id}/contestpage")
+    if not privileged and participant and (
+            participant[0]["submitted"] or participant[0]["points"] == -999999):
+        flash("This contest submission is already final.", "danger")
+        return redirect("/contests")
+
     problems = db.execute("SELECT problem_id FROM contest_problems WHERE contest_id=:cid AND draft=0 ORDER BY problem_id ASC", cid=contest_id)
     problem_ids = [row['problem_id'] for row in problems]
     answers = session.get('drafts', {}).get(contest_id, {})
 
     if request.method == "POST":
+        if not privileged and contest_ended(contest_info):
+            flash("This contest has ended; answers can no longer be submitted.",
+                  "danger")
+            return redirect(f"/contest/{contest_id}")
+        if (not privileged and contest_info[0]["use_window_timer"]
+                and participant and participant[0]["end_time"]):
+            window_end = datetime.strptime(
+                participant[0]["end_time"], "%Y-%m-%d %H:%M:%S"
+            ).replace(tzinfo=timezone.utc)
+            if datetime.now(timezone.utc) >= window_end:
+                flash("Your contest window has ended.", "danger")
+                return redirect("/contests")
         session.setdefault('drafts', {}).setdefault(contest_id, {})
         for pid in problem_ids:
             session['drafts'][contest_id][pid] = request.form.get(pid, "").strip()
@@ -1343,9 +1389,12 @@ def contest_scoreboard(contest_id):
              "MAX(fc.first_correct) AS lastAC, users.username, users.rating, "
              "(cu.admin OR users.admin) AS admin "
              "FROM contest_users cu JOIN users ON cu.user_id = users.id "
-             "LEFT JOIN (SELECT user_id, problem_id, MIN(date) AS first_correct "
-             "           FROM submissions WHERE contest_id = :cid AND correct = 1 "
-             "           AND date < :freeze GROUP BY user_id, problem_id) fc "
+             "LEFT JOIN (SELECT s.user_id, s.problem_id, MIN(s.date) AS first_correct "
+             "           FROM submissions s JOIN contest_problems fp "
+             "             ON fp.contest_id=s.contest_id AND fp.problem_id=s.problem_id "
+             "           WHERE s.contest_id = :cid AND s.correct = 1 "
+             "           AND (fp.file_submit=0 OR s.graded=1) "
+             "           AND s.date < :freeze GROUP BY s.user_id, s.problem_id) fc "
              "  ON fc.user_id = cu.user_id "
              "LEFT JOIN contest_problems cp "
              "  ON cp.contest_id = :cid AND cp.problem_id = fc.problem_id "
@@ -1647,8 +1696,8 @@ def contest_problem_defaults(contest_id):
     if style == "guts":
         if guts_problem_id_regex:
             try:
-                re.compile(guts_problem_id_regex)
-            except re.error:
+                compile_safe_guts_regex(guts_problem_id_regex)
+            except (re.error, ValueError):
                 flash('Problem ID regex for guts contests is invalid', 'danger')
                 return render_template(
                     "contest/problem_defaults.html",
@@ -1658,8 +1707,8 @@ def contest_problem_defaults(contest_id):
                 ), 400
         if guts_category_regex:
             try:
-                re.compile(guts_category_regex)
-            except re.error:
+                compile_safe_guts_regex(guts_category_regex)
+            except (re.error, ValueError):
                 flash('Category regex for guts contests is invalid', 'danger')
                 return render_template(
                     "contest/problem_defaults.html",
@@ -1809,8 +1858,8 @@ def contest_add_problem(contest_id):
         enforce_naming, guts_problem_id_regex, _ = get_guts_rules(defaults)
         if enforce_naming:
             try:
-                guts_problem_id_pattern = re.compile(guts_problem_id_regex)
-            except re.error:
+                guts_problem_id_pattern = compile_safe_guts_regex(guts_problem_id_regex)
+            except (re.error, ValueError):
                 guts_problem_id_pattern = None
         else:
             guts_problem_id_pattern = None
@@ -1891,17 +1940,17 @@ def contest_add_problem(contest_id):
         enforce_naming, guts_problem_id_regex, guts_category_regex = get_guts_rules(defaults)
         if enforce_naming:
             try:
-                if not re.match(guts_problem_id_regex, problem_id):
+                if not compile_safe_guts_regex(guts_problem_id_regex).match(problem_id):
                     flash('Guts contest problem IDs must match the configured pattern.', 'danger')
                     return render_create_problem(400)
-            except re.error:
+            except (re.error, ValueError):
                 flash('Guts contest problem ID pattern is invalid. Update problem defaults first.', 'danger')
                 return render_create_problem(400)
             try:
-                if not re.match(guts_category_regex, category):
+                if not compile_safe_guts_regex(guts_category_regex).match(category):
                     flash('Guts contest categories must match the configured pattern.', 'danger')
                     return render_create_problem(400)
-            except re.error:
+            except (re.error, ValueError):
                 flash('Guts contest category pattern is invalid. Update problem defaults first.', 'danger')
                 return render_create_problem(400)
 

@@ -225,6 +225,9 @@ def test_contest(client, database):
         'username': 'normal_user',
         'password': 'CTFOJadmin'
     }, follow_redirects=True)
+    database.execute(
+        "INSERT INTO contest_users (contest_id, user_id, points, hidden) "
+        "VALUES ('testingcontest', 2, 0, 0)")
     result = client.get('/contest/testingcontest/problem/helloworldtesting')
     assert result.status_code == 200
 
@@ -384,4 +387,3 @@ def test_contest(client, database):
     shutil.rmtree('dl')
     os.mkdir('dl')
     shutil.rmtree('metadata/problems/testingcontest-helloworldtesting')
-

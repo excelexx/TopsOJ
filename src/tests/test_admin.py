@@ -71,7 +71,7 @@ def test_admin(client, database):
     assert result.status_code == 401
     result = client.get('/api/homepage?key=00000000-0000-0000-0000-000000000002')
     assert result.status_code == 401
-    result = client.get('/api/homepage?key=00000000-0000-0000-0000-000000000000')
+    result = client.get('/api/homepage', headers={'Authorization': 'Bearer 00000000-0000-0000-0000-000000000000'})
     assert result.status_code == 200
     client.post('/login', data={'username': 'admin', 'password': 'CTFOJadmin'})
     result = client.get('/api/homepage')
@@ -164,7 +164,7 @@ def test_admin(client, database):
     assert b'successfully deleted' in result.data
 
 
-def test_admin_team_update_keeps_linked_user_when_blank(client, database):
+def test_admin_team_update_revokes_linked_user_when_blank(client, database):
     database.execute(
         ("INSERT INTO users (id, username, password, email, join_date, banned, verified, twofa, api, total_points, contests_completed, problems_solved) VALUES(1, 'admin', 'pbkdf2:sha256:150000$XoLKRd3I$"
          "2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f', 'e3', "
@@ -211,7 +211,7 @@ def test_admin_team_update_keeps_linked_user_when_blank(client, database):
 
     assert response.status_code == 200
     member = database.execute("SELECT user_id, display_name FROM team_members WHERE id=1")[0]
-    assert member['user_id'] == 2
+    assert member['user_id'] is None
     assert member['display_name'] == 'Updated Name'
 
 

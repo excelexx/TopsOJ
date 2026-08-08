@@ -5,6 +5,8 @@ required-field validation can be tested without a request/DB, and reused by any
 future importer.
 """
 
+from team_data import safe_profile_url
+
 
 def parse_lines(text):
     """Non-empty, stripped lines from a textarea."""
@@ -43,7 +45,7 @@ def parse_team_member_form(form):
     data = {
         "full_name": full_name,
         "section_id": int(section_id_raw) if section_id_raw else None,
-        "linkedin_url": (form.get("linkedin_url") or "").strip() or None,
+        "linkedin_url": safe_profile_url(form.get("linkedin_url")),
         "roles_text": (form.get("roles_text") or "").strip() or None,
         "position": int(form.get("position") or 0),
         "active": bool(form.get("active")),

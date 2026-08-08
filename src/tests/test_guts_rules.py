@@ -1,10 +1,18 @@
 """Unit tests for services.guts.get_guts_rules (extracted from contest.py)."""
 
+import pytest
+
 from services.guts import (
     get_guts_rules,
     DEFAULT_PROBLEM_ID_REGEX,
     DEFAULT_CATEGORY_REGEX,
+    compile_safe_guts_regex,
 )
+
+
+def test_unsafe_nested_quantifier_is_rejected():
+    with pytest.raises(ValueError):
+        compile_safe_guts_regex(r"^(a+)+$")
 
 
 def test_none_defaults_uses_builtin_rules():

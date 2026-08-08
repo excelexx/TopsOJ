@@ -35,9 +35,18 @@ def _login(client, database):
 def test_unique_mode_renders_without_problems_seeded(client, database):
     # Previously the per-pid flag lookup did `[0]` on an empty result -> 500.
     _login(client, database)
-    resp = client.get(
-        "/mathgym/mockgenerator?contest-type=amc10&mock-type=unique&year-type=2023")
-    assert resp.status_code == 200
+    # Unique mode draws from the papers present on disk, so give it one to draw
+    # from; the point here is that the problems have no rows in the DB.
+    paper_dir = "static/AMC/10/2023/A"
+    os.makedirs(paper_dir, exist_ok=True)
+    try:
+        for n in range(1, 26):
+            open(f"{paper_dir}/23_amc10A_p{n}.png", "w").close()
+        resp = client.get(
+            "/mathgym/mockgenerator?contest-type=amc10&mock-type=unique&year-type=2023")
+        assert resp.status_code == 200
+    finally:
+        shutil.rmtree("static/AMC/10", ignore_errors=True)
 
 
 def test_year_mode_answer_key_aligns_to_pids(client, database):

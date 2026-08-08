@@ -44,7 +44,7 @@ def test_problem(client, database):
 
     result = client.get('/users/admin/profile')
     assert result.status_code == 200
-    assert b'<b>1</b> point' in result.data
+    assert b'1 point' in result.data
 
     result = client.post('/problem/helloworldtesting/publish', follow_redirects=True)
     assert result.status_code == 200
@@ -101,7 +101,7 @@ def test_problem(client, database):
 
     result = client.get('/users/admin/profile')
     assert result.status_code == 200
-    assert b'<b>2</b> points' in result.data
+    assert b'2 points' in result.data
 
     client.get('/logout')
 

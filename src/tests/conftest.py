@@ -11,6 +11,48 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+
+# ---------------------------------------------------------------------------
+# Production-data guard.
+#
+# This suite treats every mutable path as CWD-relative and destroys state on
+# purpose: _reset_runtime_state() empties metadata/problems, metadata/contests
+# and dl/ before *and* after every test, and the `database` fixture DROPs
+# tables. On a deployed server those paths are symlinks into the live data
+# directory, so running pytest from the app root wipes real problem metadata.
+# Refuse to start when the working tree looks like a deployment.
+# ---------------------------------------------------------------------------
+_LIVE_PATHS = ("metadata", "dl", "static", "logs", "backups",
+               "problemdatabase.db", "database.db")
+
+
+def _deployment_markers():
+    """Return human-readable reasons the CWD looks like a live deployment."""
+    markers = []
+    for name in _LIVE_PATHS:
+        path = Path(name)
+        if path.is_symlink():
+            markers.append(f"{name} -> {os.readlink(path)}")
+        elif name.endswith(".db") and path.exists() and path.stat().st_size > 0:
+            markers.append(f"{name} (live database, "
+                           f"{path.stat().st_size // 1024} KiB)")
+    return markers
+
+
+_MARKERS = _deployment_markers()
+if _MARKERS and os.getenv("TOPSOJ_ALLOW_LIVE_DATA") != "1":
+    pytest.exit(
+        "Refusing to run the test suite against live data.\n\n"
+        "The working directory looks like a deployment:\n  "
+        + "\n  ".join(_MARKERS)
+        + "\n\nThe suite deletes everything under metadata/problems, "
+          "metadata/contests and dl/ around every test, so running it here "
+          "would destroy production data. Run it from a clean checkout "
+          "instead. Set TOPSOJ_ALLOW_LIVE_DATA=1 only if you understand that "
+          "it will erase those directories.",
+        returncode=2,
+    )
+
 Path("logs").mkdir(parents=True, exist_ok=True)
 Path("dl").mkdir(parents=True, exist_ok=True)
 Path("metadata").mkdir(parents=True, exist_ok=True)
@@ -23,8 +65,13 @@ Path("backups").mkdir(parents=True, exist_ok=True)
 Path("static").mkdir(parents=True, exist_ok=True)
 if not Path("static/favicon.png").exists():
     Path("static/favicon.png").write_bytes(b"\x89PNG\r\n\x1a\n")
-with open("secret_key.txt", "w") as file:
-    file.write("testing_secret_key")
+# Only seed a key when there isn't one. Overwriting unconditionally replaced a
+# deployment's real secret_key.txt with a publicly-known value; the `client`
+# fixture sets app.config['SECRET_KEY'] directly, so tests never needed the
+# file to contain this particular string.
+if not Path("secret_key.txt").exists():
+    with open("secret_key.txt", "w") as file:
+        file.write("testing_secret_key")
 
 from application import app, limiter  # noqa
 
@@ -286,7 +333,7 @@ def database():
 
     # The keyword-search database (problemdatabase.db) is a separate SQLite
     # file/connection used by the problem CRUD routes.
-    pdb = SQL("sqlite:///problemdatabase.db")
+    pdb = SQL("sqlite:///problemdatabase_test.db")
     pdb.execute("DROP TABLE IF EXISTS problems")
     pdb.execute(
         ("CREATE TABLE 'problems' ('problem_id' varchar(64) NOT NULL, "

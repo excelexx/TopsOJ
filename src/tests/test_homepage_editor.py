@@ -66,3 +66,24 @@ def test_api_homepage_strips_layout_prefix(client, database):
     # The leading "1\n" layout prefix must not leak into displayed content.
     assert body['data']['data_html'] == '<p>clean html</p>'
     assert body['data']['data_md'] == 'raw markdown'
+
+
+def test_homepage_sanitizes_new_and_legacy_html(client, database):
+    _login_admin(client, database)
+    html_path = client.application.config['HOMEPAGE_FILE']
+    os.makedirs(os.path.dirname(html_path), exist_ok=True)
+    payload = '<img src=x onerror="alert(1)"><script>alert(2)</script>'
+
+    response = client.post('/admin/edithomepage', data={
+        'method': '1', 'md': 'safe', 'html': payload,
+    })
+    assert response.status_code == 302
+    with open(html_path, encoding='utf-8') as handle:
+        assert 'onerror' not in handle.read()
+
+    # Files saved before write-time sanitization are cleaned by the API too.
+    with open(html_path, 'w', encoding='utf-8') as handle:
+        handle.write('1\n' + payload)
+    data = client.get('/api/homepage').get_json()['data']['data_html']
+    assert 'onerror' not in data
+    assert '<script>alert(2)</script>' not in data

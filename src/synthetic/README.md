@@ -382,9 +382,9 @@ to a full multi-minute build.
 
 ## Caveats
 
-- All synthetic accounts share one password hash (`config.SYNTH_PASSWORD`,
-  hashed once with werkzeug) — standard for load-test fixtures; not for
-  security testing.
+- Synthetic accounts receive a run-specific random password by default. For an
+  isolated development database, `TOPSOJ_SYNTH_PASSWORD` can set an explicit
+  value; never use that override in production or commit it to source.
 - TopsOJ's answer-matching judge has no compiler verdicts, so submission outcomes
   are correct/incorrect rather than AC/WA/TLE/RTE/CE.
 - Submissions stream unsorted, so `submissions.id` is not strictly

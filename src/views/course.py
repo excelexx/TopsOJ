@@ -42,6 +42,13 @@ def courses():
         courses_data = db.execute(
             "SELECT * FROM courses WHERE public=1 ORDER BY date_created DESC"
         )
+    # Treat database content as untrusted, including rows created before HTML
+    # sanitization was introduced. Templates intentionally render these fields
+    # as markup, so sanitize again at the final trust boundary.
+    for course in courses_data:
+        for field in ("summary", "description_html"):
+            if course.get(field):
+                course[field] = sanitize_html(course[field])
     # For a logged-in viewer, annotate each card with enrollment + progress so
     # the catalog reflects where they stand.
     user_id = session.get("user_id")
@@ -93,7 +100,8 @@ def create_course():
         "INSERT INTO courses (id, name, slug, public, summary, description_md, "
         "description_html, date_created) "
         "VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'))",
-        course_id, name, course_id, public, summary_html or summary_md,
+        course_id, name, course_id, public,
+        summary_html or sanitize_html(summary_md),
         description_md, description_html)
     # Seed an empty structure so the editor has something to write into.
     _save_structure(course_id, {"modules": []})
@@ -112,6 +120,10 @@ def _get_visible_course(course_id):
     course = course_info[0]
     if not _course_is_visible(course):
         return None
+    if course.get("summary"):
+        course["summary"] = sanitize_html(course["summary"])
+    if course.get("description_html"):
+        course["description_html"] = sanitize_html(course["description_html"])
     return course
 
 
@@ -384,7 +396,14 @@ def _load_structure(course_id: str) -> dict:
         structure_path.write_text(json.dumps(data, indent=2))
         return data
     with structure_path.open("r", encoding="utf-8") as handle:
-        return json.load(handle)
+        data = json.load(handle)
+    # Legacy/imported course JSON may predate write-time sanitization. Clean it
+    # whenever it crosses into the rendering layer as defense in depth.
+    for module in data.get("modules", []):
+        for lesson in module.get("lessons", []):
+            if lesson.get("content_html"):
+                lesson["content_html"] = sanitize_html(lesson["content_html"])
+    return data
 
 
 def _save_structure(course_id: str, data: dict) -> None:
@@ -573,7 +592,7 @@ def update_lesson(course_id, module_id, lesson_id):
     if payload.get("content_md") is not None:
         lesson["content_md"] = payload.get("content_md").replace("\r", "")
     if payload.get("content_html") is not None:
-        lesson["content_html"] = payload.get("content_html")
+        lesson["content_html"] = sanitize_html(payload.get("content_html"))
     resources = payload.get("resources")
     if resources is not None:
         try:

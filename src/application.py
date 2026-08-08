@@ -208,11 +208,29 @@ if SENTRY_DSN:
     try:
         import sentry_sdk
         from sentry_sdk.integrations.flask import FlaskIntegration
+        def _scrub_sentry_event(event, hint):
+            request_data = event.get("request")
+            if isinstance(request_data, dict):
+                request_data.pop("data", None)
+                request_data.pop("cookies", None)
+                headers = request_data.get("headers")
+                if isinstance(headers, dict):
+                    for key in list(headers):
+                        if key.lower() in {"authorization", "cookie", "x-api-key",
+                                           "x-zen-session-token"}:
+                            headers[key] = "[Filtered]"
+                # Query strings can contain legacy API keys/reset tokens.
+                request_data.pop("query_string", None)
+            event.pop("user", None)
+            return event
+
         sentry_sdk.init(
             dsn=SENTRY_DSN,
             integrations=[FlaskIntegration()],
             traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", 0.0)),
             environment=os.environ.get("SENTRY_ENVIRONMENT", "production"),
+            send_default_pii=False,
+            before_send=_scrub_sentry_event,
         )
         logger.info("Sentry error monitoring enabled", extra={"section": "general"})
     except Exception as exc:  # missing package or bad config must not break boot
@@ -368,7 +386,8 @@ def _log_slow_request(response):
 logger.info(
     "TOPSOJ startup config: ratelimit_storage=%s, slow_request_ms=%s, "
     "log_max_bytes=%s, log_backups=%s, sentry=%s",
-    os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://"),
+    (os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://").split(":", 1)[0]
+     + "://[redacted]"),
     SLOW_REQUEST_MS,
     os.environ.get("TOPSOJ_LOG_MAX_BYTES", 10 * 1024 * 1024),
     os.environ.get("TOPSOJ_LOG_BACKUP_COUNT", 10),
@@ -379,10 +398,7 @@ logger.info(
 
 @app.route("/")
 def index():
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 10
+    page = (parse_page(request.args.get("page")) - 1) * 10
 
     data = db.execute(
         "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page)
@@ -402,8 +418,19 @@ def index():
         announcement["tags"] = sorted(set(tags))
         announcement_tags.update(announcement["tags"])
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
+    homepage_org_ids = [row["org_id"] for row in db.execute(
+        "SELECT org_id FROM organization_members WHERE user_id=?",
+        session.get("user_id", 0))]
+    if check_perm(["ADMIN", "SUPERADMIN"]):
+        contest_visibility = ""
+        contest_visibility_args = []
+    else:
+        contest_visibility = " AND (private=0 OR private_org IN (?))"
+        contest_visibility_args = [homepage_org_ids]
     contests_happening_soon = db.execute(
-        "SELECT * FROM contests WHERE start > datetime('now') AND start <= datetime('now', '+3 days') ORDER BY start ASC")
+        "SELECT * FROM contests WHERE start > datetime('now') "
+        "AND start <= datetime('now', '+3 days')" + contest_visibility +
+        " ORDER BY start ASC", *contest_visibility_args)
     points_all_time = db.execute("SELECT username, rating, total_points FROM users ORDER BY total_points DESC LIMIT 3")
     # The weekly leaderboard is an expensive 7-day aggregate that's identical for
     # every visitor. Compute the full ranked list once (cached briefly), then
@@ -436,7 +463,9 @@ def index():
             "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
             orgs=org_ids))
     recent_contests = db.execute(
-        ("SELECT * FROM contests WHERE end < datetime('now') ORDER BY end DESC LIMIT 3"))
+        "SELECT * FROM contests WHERE end < datetime('now')" +
+        contest_visibility + " ORDER BY end DESC LIMIT 3",
+        *contest_visibility_args)
     if not session.get("username"):
         return render_template("homepage.html")
     else:
@@ -704,10 +733,13 @@ def login():
 
     perms = db.execute("SELECT perm_id FROM user_perms WHERE user_id=?", rows[0]["id"])
 
+    # Rotate the server-side session identifier at the privilege boundary.
+    # Clearing values alone can leave the pre-auth session id reusable.
     # Remember which user has logged in
     session["user_id"] = rows[0]["id"]
     session["username"] = rows[0]["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    app.session_interface.regenerate(session)
     report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
     seen_wrapped = user_has_seen_wrapped(rows[0]["id"], report_year)
     session["wrapped_seen"] = seen_wrapped
@@ -824,6 +856,7 @@ def confirm_register(token):
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    app.session_interface.regenerate(session)
     report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
     seen_wrapped = user_has_seen_wrapped(user["id"], report_year)
     session["wrapped_seen"] = seen_wrapped
@@ -891,9 +924,11 @@ def confirm_login(token):
     perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
 
     # Remember which user has logged in
+    session.clear()
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    app.session_interface.regenerate(session)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) logged in via 2FA "
                  f"on IP {request.remote_addr}"), extra={"section": "auth"})
@@ -1581,17 +1616,16 @@ def del_t():
 
 
 @app.route("/submit-time",methods=['POST'])
-@csrf.exempt
 @api_login_required
 def submit_time():
     try:
-        data=request.get_json()
-        time_taken=int(data.get('timeTaken')*1000)
-
-        print('time taken:',time_taken)
-
-        if time_taken is None or not isinstance(time_taken, int):
+        data = request.get_json(silent=True) or {}
+        raw_time = data.get('timeTaken')
+        if (isinstance(raw_time, bool) or not isinstance(raw_time, (int, float))
+                or not math.isfinite(raw_time) or raw_time <= 0
+                or raw_time > 3600):
             raise ValueError("Invalid timeTaken value")
+        time_taken = int(raw_time * 1000)
 
         # Update the user's time_taken_on_mental_math value
         user_id = get_user_id()
@@ -1614,7 +1648,7 @@ def submit_time():
             else:
                 db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", user_id, score)
 
-        return "", 200
+        return json_success({})
     except Exception as e:
         print(f"Error processing timeTaken: {e}")
         return "", 400
@@ -1698,6 +1732,79 @@ def get_random_files(directory, num_files):
     png_files = [f for f in os.listdir(directory) if f.endswith('.png')]
     return random.sample(png_files, min(num_files, len(png_files)))
 
+
+def _has_problem_images(directory):
+    try:
+        return any(f.endswith(".png") for f in os.listdir(directory))
+    except OSError:
+        return False
+
+
+def _year_dirs(path):
+    try:
+        return sorted(int(d) for d in os.listdir(path) if d.isdigit())
+    except OSError:
+        return []
+
+
+def _scan_mock_years():
+    """Map each mock contest type to the years whose problem images exist on disk.
+
+    Returns {contest_type: {year: [variants]}}, where variants are the A/B (AMC
+    10/12) or I/II (AIME) papers actually present and is empty for contests
+    without that split. The gym's image sets live under static/, which is not
+    tracked in git, so years can go missing on a server without any code change
+    -- offering such a year in the dropdown used to crash the by-year generator
+    with FileNotFoundError.
+    """
+    available = {}
+    for ctype, root in (("amc10", "static/AMC/10"), ("amc12", "static/AMC/12")):
+        available[ctype] = {
+            year: present
+            for year in _year_dirs(root)
+            if (present := [v for v in ("A", "B")
+                            if _has_problem_images(f"{root}/{year}/{v}")])
+        }
+
+    available["amc8"] = {year: [] for year in _year_dirs("static/AMC/8")
+                         if _has_problem_images(f"static/AMC/8/{year}")}
+
+    aime = {}
+    for variant in ("I", "II"):
+        for year in _year_dirs(f"static/AIME/{variant}"):
+            if _has_problem_images(f"static/AIME/{variant}/{year}"):
+                aime.setdefault(year, []).append(variant)
+    for year in _year_dirs("static/AIME/pre_2000"):
+        if _has_problem_images(f"static/AIME/pre_2000/{year}"):
+            aime.setdefault(year, [])
+    available["aime"] = aime
+
+    for ctype in ("pascal", "cayley", "fermat"):
+        root = f"static/{ctype}"
+        available[ctype] = {year: [] for year in _year_dirs(root)
+                            if _has_problem_images(f"{root}/{year}")}
+    return available
+
+
+def mock_available_years():
+    """Cached view of _scan_mock_years(); the image sets change very rarely."""
+    return query_cache.get_or_set("mock_available_years", 300, _scan_mock_years)
+
+
+def _mock_problem_files(base_directory):
+    """PNG filenames for a by-year mock, or None when that set isn't on disk."""
+    try:
+        return [f for f in os.listdir(base_directory) if f.endswith(".png")]
+    except OSError:
+        return None
+
+
+def _mock_set_unavailable():
+    flash("We don't have that contest's problems on file yet. "
+          "Please pick a different year, or try a unique mock.", "danger")
+    return redirect("/mathgym/mockgenerator")
+
+
 @app.route("/mathgym/mockgenerator", methods=["GET", "POST"])
 @login_required
 def mockgenerator():
@@ -1738,18 +1845,25 @@ def mockgenerator():
 
         problems, answers, pids, problem_type = [], [], [], []
         if not contest_type or not mock_type or not year_type:
-            return render_template("gym/mock_generator.html", generate=False, year_map=year_map, time_map=time_map)
+            return render_template("gym/mock_generator.html", generate=False, year_map=year_map,
+                                   time_map=time_map, available_years=mock_available_years())
         
         ranges_1 = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12], [13, 14, 15]]
         ranges_2 = [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10], [11, 12, 13, 14, 15], [16, 17, 18, 19, 20], [21, 22, 23, 24, 25]]
 
         time = time_map[contest_type]
         if mock_type == "unique":
-            year_range = year_map[contest_type]
-            years = [random.randint(year_range[0], year_range[1]) for _ in range(problem_cnt_map[contest_type])]
+            # Draw from the papers actually on disk rather than the full year
+            # range: sampling a year whose images are missing doesn't 500 here,
+            # but it silently renders the mock with broken problem images.
+            available = mock_available_years().get(contest_type, {})
+            if not available:
+                return _mock_set_unavailable()
+            picks = [random.choice(list(available.items())) for _ in range(problem_cnt_map[contest_type])]
+            years = [year for year, _ in picks]
 
             if contest_type == "amc10" or contest_type == "amc12":
-                types = random.choices(["A", "B"], k=25)
+                types = [random.choice(papers) for _, papers in picks]
                 for group in ranges_2:
                     random.shuffle(group)
                 problems = [problem for group in ranges_2 for problem in group]
@@ -1764,7 +1878,6 @@ def mockgenerator():
                     random.shuffle(group)
                 problems = [problem for group in ranges_2 for problem in group]
                 base_path = "static/AMC/8/"
-                years = [year if year != 2021 else random.choice([2020, 2022]) for year in years]
                 file_names = [f"{str(year)[-2:]}_{contest_type}_p{problem}.png" for year, problem in zip(years, problems)]
                 pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
                 problems = [os.path.join(base_path, f"{year}/{fname}") for year, fname in zip(years, file_names)]
@@ -1775,7 +1888,7 @@ def mockgenerator():
                     random.shuffle(group)
                 problems = [problem for group in ranges_1 for problem in group]
                 base_path = "static/AIME/"
-                types = [random.choice(["_I", "_II"]) if year >= 2000 else "" for year in years]
+                types = [f"_{random.choice(papers)}" if papers else "" for _, papers in picks]
                 file_names = [f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png" for year, tp, problem in zip(years, types, problems)]
                 pids = [f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}" for year, tp, problem in zip(years, types, problems)]
                 problems = [os.path.join(base_path, f"{tp[1:]}/{year}/{fname}" if year >= 2000 else f"pre_2000/{year}/{fname}") for year, tp, fname in zip(years, types, file_names)]
@@ -1806,7 +1919,10 @@ def mockgenerator():
                         flash("2024 AMC 10/12 has not happened yet.", "danger")
                         return redirect("/mathgym/mockgenerator")
                     base_directory += f"/{type}"
-                for f in os.listdir(base_directory):
+                mock_files = _mock_problem_files(base_directory)
+                if mock_files is None:
+                    return _mock_set_unavailable()
+                for f in mock_files:
                     parts = f.split('_')
                     num = parts[-1][1:-4].zfill(2)
                     raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
@@ -1817,7 +1933,10 @@ def mockgenerator():
             elif contest_type == "aime":
                 raw_pnames = []
                 base_directory = f"static/AIME/{type if int(year_type) >= 2000 else 'pre_2000'}/{year_type}"
-                for f in os.listdir(base_directory):
+                mock_files = _mock_problem_files(base_directory)
+                if mock_files is None:
+                    return _mock_set_unavailable()
+                for f in mock_files:
                     parts = f.split('_')
                     num = parts[-1][1:-4].zfill(2)
                     raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
@@ -1828,7 +1947,10 @@ def mockgenerator():
             elif contest_type in ["pascal", "cayley", "fermat"]:
                 raw_pnames = []
                 base_directory = f"static/{contest_type}/{year_type}"
-                for f in os.listdir(base_directory):
+                mock_files = _mock_problem_files(base_directory)
+                if mock_files is None:
+                    return _mock_set_unavailable()
+                for f in mock_files:
                     parts = f.split('_')
                     num = parts[-1][1:-4].zfill(2)
                     raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
@@ -1945,11 +2067,8 @@ def problems():
 
     keywords=request.args.get("keywords",default="")
     original=keywords
-    
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 50
+
+    page = (parse_page(request.args.get("page")) - 1) * 50
 
     category = request.args.get("category")
     if not category:
@@ -2390,10 +2509,7 @@ def create_problem():
 @app.route('/problems/draft')
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def draft_problems():
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 50
+    page = (parse_page(request.args.get("page")) - 1) * 50
 
     data = db.execute("SELECT * FROM problems WHERE draft=1 LIMIT 50 OFFSET ?", page)
     length = db.execute("SELECT COUNT(*) AS cnt FROM problems WHERE draft=1")[0]["cnt"]
@@ -2419,23 +2535,30 @@ def profile(username):
     # Category breakdown + solved-problem list. Private problems are only shown
     # to the profile owner and admins; everyone else sees the public catalog.
     uid = user_info[0]["id"]
-    is_self = (session.get("username") == user_info[0]["username"]
-               or check_perm(["ADMIN", "SUPERADMIN"]))
-    private_clause = "" if is_self else " AND p.private=0"
+    is_admin_profile_viewer = check_perm(["ADMIN", "SUPERADMIN"])
+    is_self = session.get("username") == user_info[0]["username"]
+    viewer_org_ids = [row["org_id"] for row in db.execute(
+        "SELECT org_id FROM organization_members WHERE user_id=?",
+        session.get("user_id", 0))]
+    if is_admin_profile_viewer:
+        private_clause, private_args = "", []
+    else:
+        private_clause = " AND (p.private=0 OR p.private_org IN (?))"
+        private_args = [viewer_org_ids]
     category_breakdown = db.execute(
         "SELECT COALESCE(p.category, 'Uncategorized') AS category, "
         "COUNT(*) AS solved, COALESCE(SUM(p.point_value), 0) AS points "
         "FROM problem_solved ps JOIN problems p ON ps.problem_id=p.id "
-        "WHERE ps.user_id=:uid AND p.draft=0" + private_clause +
+        "WHERE ps.user_id=? AND p.draft=0" + private_clause +
         " GROUP BY p.category ORDER BY points DESC, solved DESC",
-        uid=uid)
+        uid, *private_args)
     solved_problems = db.execute(
         "SELECT p.id, p.name, COALESCE(p.category, 'Uncategorized') AS category, "
         "p.point_value, p.private FROM problem_solved ps "
         "JOIN problems p ON ps.problem_id=p.id "
-        "WHERE ps.user_id=:uid AND p.draft=0" + private_clause +
+        "WHERE ps.user_id=? AND p.draft=0" + private_clause +
         " ORDER BY p.category ASC, p.point_value DESC, p.name ASC",
-        uid=uid)
+        uid, *private_args)
     category_points_total = sum(row["points"] for row in category_breakdown) or 0
 
     # Recent activity: the user's most recently first-solved problems with dates
@@ -2444,9 +2567,10 @@ def profile(username):
         "SELECT p.id, p.name, COALESCE(p.category, 'Uncategorized') AS category, "
         "p.point_value, MIN(s.date) AS solved_at FROM submissions s "
         "JOIN problems p ON s.problem_id = p.id "
-        "WHERE s.user_id=:uid AND s.correct=1 AND p.draft=0" + private_clause +
+        "WHERE s.user_id=? AND s.correct=1 AND s.contest_id IS NULL "
+        "AND p.draft=0" + private_clause +
         " GROUP BY p.id ORDER BY solved_at DESC LIMIT 10",
-        uid=uid)
+        uid, *private_args)
 
     return render_template("profile/profile.html", user_data=user_info[0],
                            organizations=organizations,
@@ -2454,7 +2578,7 @@ def profile(username):
                            solved_problems=solved_problems,
                            category_points_total=category_points_total,
                            recent_activity=recent_activity,
-                           viewing_private=is_self)
+                           viewing_private=(is_self or is_admin_profile_viewer))
 
 @app.route("/users/<username>/profile/userinfo")
 def userinfo(username):
@@ -2604,11 +2728,8 @@ def rankings():
     args = []
     if query:
         modifier += " AND username LIKE ?"
-        args = ['%' + query + '%']
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 30
+        args = ['%' + escape_bind_colons(query) + '%']
+    page = (parse_page(request.args.get("page")) - 1) * 30
 
     # Leaderboard ordered by total points
     # RANK() OVER computes the global, tie-aware rank over the whole filtered
@@ -2639,7 +2760,7 @@ def rankings():
             "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
             orgs=org_ids))
 
-    if int(page) <= 1 and not query:
+    if page <= 1 and not query:
         # Decorate the top entries with medal images/titles, guarding against
         # leaderboards that have fewer than five users.
         _medal_images = ["../assets/images/gold.png", "../assets/images/silver.png",
@@ -2843,20 +2964,17 @@ def user_submissions():
     query = request.args.copy()
     if query.get("username"):
         modifier += " username=? AND"
-        args.append(query.get("username"))
+        args.append(escape_bind_colons(query.get("username")))
 
     if query.get("problem_id"):
         modifier += " problem_id=? AND"
-        args.append(query.get("problem_id"))
+        args.append(escape_bind_colons(query.get("problem_id")))
 
     if query.get("correct"):
         modifier += " correct=? AND"
         args.append(query.get("correct") == "AC")
 
-    page = request.args.get("page")
-    if not page:
-        page = "1"
-    page = (int(page) - 1) * 50
+    page = (parse_page(request.args.get("page")) - 1) * 50
     modifier += " 1=1"
 
     length = len(db.execute(("SELECT submissions.*, users.username FROM submissions "

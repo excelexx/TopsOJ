@@ -113,6 +113,19 @@
     </div>
 </div>
 <script>
+    // {contest: {year: [variants]}} for the years whose problem images are
+    // actually on disk. Offering anything else leads to a dead end, so the
+    // dropdowns below are built from this rather than from a year range.
+    const AVAILABLE_YEARS = {{ available_years | tojson }};
+
+    function yearsFor(contest_type) {
+        return Object.keys(AVAILABLE_YEARS[contest_type] || {}).map(Number).sort((a, b) => b - a);
+    }
+
+    function variantsFor(contest_type, year) {
+        return (AVAILABLE_YEARS[contest_type] || {})[year] || [];
+    }
+
     document.querySelector('#contest-form').addEventListener("change", function () {
         var contest_type = document.querySelector('#contest-type').value;
         if (contest_type == "") {
@@ -143,21 +156,20 @@
         }
 
         if (mock_type == "year") {
-            var year_html = `<select class="form-select answer-choice" aria-label="Year" id="year-type" name="year-type"><option value="" selected>------</option>`, start_year, end_year;
+            var years = yearsFor(contest_type);
 
-            if (contest_type == "amc10" || contest_type == "amc12" || contest_type == "amc8") {
-                start_year = {{ year_map["amc10"][0] }};
-                end_year = {{ year_map["amc10"][1] }};
-            } else if (contest_type == "aime") {
-                start_year = {{ year_map["aime"][0] }};
-                end_year = {{ year_map["aime"][1] }};
-            } else if (contest_type == "pascal" || contest_type == "cayley" || contest_type == "fermat") {
-                start_year = {{ year_map["pascal"][0] }};
-                end_year = {{ year_map["pascal"][1] }};
+            if (years.length === 0) {
+                year_form.innerHTML = `<p class="text-danger mb-0">We don't have past papers for this contest on file yet. Try a unique mock instead.</p>`;
+                document.querySelector('#year-container').classList.remove('hidden');
+                document.querySelector('#type-container').classList.add('hidden');
+                submit_mck_btn.classList.add('hidden');
+                submit_mck_btn.innerHTML = "";
+                return;
             }
 
-            for (let i = end_year; i >= start_year; --i) {
-                year_html += `<option value=${i}>${i}</option>`;
+            var year_html = `<select class="form-select answer-choice" aria-label="Year" id="year-type" name="year-type"><option value="" selected>------</option>`;
+            for (const year of years) {
+                year_html += `<option value=${year}>${year}</option>`;
             }
 
             year_html += `</select><br>`;
@@ -182,16 +194,26 @@
         var year = document.querySelector('#year-type').value;
 
         if (mock_type == "year") {
-            if (contest_type == "amc10" || contest_type == "amc12") {
-                document.querySelector('#type-form-exterior').innerHTML = `<select class="form-select answer-choice" aria-label="Type" id="type-form" name="type-form"><option value="" selected>------</option><option value="A">A</option><option value="B">B</option></select><br>`;
-            } else if (contest_type == "aime" && year >= 2000) {
-                document.querySelector('#type-form-exterior').innerHTML = `<select class="form-select answer-choice" aria-label="Type" id="type-form" name="type-form"><option value="" selected>------</option><option value="I">I</option><option value="II">II</option></select><br>`;
+            // Only offer the papers we actually hold for this year -- a year can
+            // have an A but no B, and pre-2000 AIME has no I/II split at all.
+            var variants = variantsFor(contest_type, year);
+
+            if (variants.length > 0) {
+                var type_html = `<select class="form-select answer-choice" aria-label="Type" id="type-form" name="type-form"><option value="" selected>------</option>`;
+                for (const variant of variants) {
+                    type_html += `<option value="${variant}">${variant}</option>`;
+                }
+                document.querySelector('#type-form-exterior').innerHTML = type_html + `</select><br>`;
+            } else {
+                document.querySelector('#type-form-exterior').innerHTML = "";
             }
 
             document.querySelector('#year-container').classList.remove('hidden');
-            if (contest_type == "amc10" || contest_type == "amc12" || (contest_type == "aime" && year >= 2000)) {
+            if (variants.length > 0) {
                 still_needed = true;
                 document.querySelector("#type-container").classList.remove('hidden');
+            } else {
+                document.querySelector("#type-container").classList.add('hidden');
             }
         }
 
@@ -217,14 +239,9 @@
         var year_type = "", type = "";
         if (mock_type == "year") {
             year_type = document.querySelector('#year-type').value;
-            if (contest_type == "amc10" || contest_type == "amc12" || contest_type == "aime") {
-                var year = document.querySelector('#year-type').value;
-                if (year >= 2000) {
-                    type = document.querySelector('#type-form').value;
-                } else {
-                    type = "-";
-                }
-            }
+            type = variantsFor(contest_type, year_type).length > 0
+                ? document.querySelector('#type-form').value
+                : "-";
         } else {
             year_type = "-1";
             type = "-"

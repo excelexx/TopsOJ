@@ -423,23 +423,6 @@ CREATE TABLE IF NOT EXISTS 'problems'(
 );
 """
 
-# Admin row identical to INSTALL.sh (password hash is for the install default).
-ADMIN_INSERT_SQL = """
-INSERT INTO "users" (
-    "id", "username", "password", "email", "join_date", "banned", "verified",
-    "twofa", "api", "total_points", "contests_completed", "problems_solved",
-    "team_account", "show_global_tags", "timed_mode", "streak", "rating",
-    "admin", "profile_customize", "api_key_create_date", "streak_last_date",
-    "streak_restores", "streak_restore_month"
-) VALUES (
-    1, 'admin',
-    'pbkdf2:sha256:150000$XoLKRd3I$2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f',
-    'admin@topsoj.local', datetime('now'), 0, 1, 0, NULL, 0, 0, 0, 0, 1, 0, 0,
-    NULL, 1, 1048575, '1970-01-01 00:00:00', NULL, 2, NULL
-);
-"""
-
-
 def _exec_script(conn: sqlite3.Connection, script: str) -> None:
     for statement in filter(str.strip, script.split(";")):
         conn.execute(statement)
@@ -461,10 +444,13 @@ def ensure_problem_db(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
-def ensure_admin(conn: sqlite3.Connection) -> None:
-    """Seed the id=1 admin + SUPERADMIN perm on a fresh database only."""
+def ensure_admin(conn: sqlite3.Connection, password_hash: str) -> None:
+    """Seed a synthetic admin using the current run's unique credential."""
     if conn.execute("SELECT 1 FROM users WHERE id=1").fetchone():
         return
-    _exec_script(conn, ADMIN_INSERT_SQL)
+    conn.execute(
+        "INSERT INTO users (id, username, password, email, join_date, verified, admin) "
+        "VALUES (1, 'admin', ?, 'admin@topsoj.local', datetime('now'), 1, 1)",
+        (password_hash,))
     conn.execute("INSERT INTO user_perms (user_id, perm_id) VALUES (1, 0)")
     conn.commit()

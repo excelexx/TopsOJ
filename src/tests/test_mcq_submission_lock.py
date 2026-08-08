@@ -1,7 +1,8 @@
 from flask import session
 
 from application import app
-from helpers import MCQ_LOCK_TYPE, USER_PERM, record_problem_submission
+from helpers import (MCQ_LOCK_TYPE, USER_PERM, ensure_submission_locks_table,
+                     record_problem_submission)
 
 USER_ID = 1
 PROBLEM_ID = "mcq-prob"
@@ -23,8 +24,9 @@ def _seed_user_and_problem(database):
         uid=USER_ID,
     )
     database.execute(
-        ("INSERT INTO problems (id, name, point_value, category, flag, draft, flag_hint, instanced) "
-         "VALUES (:pid, 'MCQ', 10, 'math', 'A', 0, '', 0)"),
+        ("INSERT INTO problems (id, name, point_value, category, flag, draft, flag_hint, "
+         "instanced, contest_problem) "
+         "VALUES (:pid, 'MCQ', 10, 'math', 'A', 0, '', 0, 1)"),
         pid=PROBLEM_ID,
     )
 
@@ -56,7 +58,7 @@ def test_mcq_lock_after_two_recent_incorrect_submissions(database):
     assert returned["lock_until"]
 
 
-def test_mcq_lock_expires_after_window(database):
+def test_spacing_guesses_outside_window_does_not_bypass_lock(database):
     _ensure_submission_columns(database)
     _seed_user_and_problem(database)
     database.execute(
@@ -78,6 +80,7 @@ def test_mcq_lock_expires_after_window(database):
         check, locked, returned = record_problem_submission(data, USER_ID, PROBLEM_ID, "D")
 
     assert check is False
+    assert locked is True
 
 
 def test_privileged_user_bypasses_mcq_lock(database):
@@ -102,3 +105,27 @@ def test_privileged_user_bypasses_mcq_lock(database):
         check, locked, returned = record_problem_submission(data, USER_ID, PROBLEM_ID, "D")
 
     assert check is False
+
+
+def test_correct_answer_during_lock_does_not_create_solve(database):
+    _ensure_submission_columns(database)
+    _seed_user_and_problem(database)
+    ensure_submission_locks_table(database)
+    database.execute(
+        "INSERT INTO submission_locks "
+        "(user_id, problem_id, lock_type, lock_until) "
+        "VALUES (?, ?, ?, datetime('now', '+1 hour'))",
+        USER_ID, PROBLEM_ID, MCQ_LOCK_TYPE)
+    data = database.execute("SELECT * FROM problems WHERE id=?", PROBLEM_ID)
+    with app.test_request_context(f"/problem/{PROBLEM_ID}", method="POST"):
+        session["perms"] = set()
+        correct, locked, _ = record_problem_submission(
+            data, USER_ID, PROBLEM_ID, "A")
+
+    assert correct is True and locked is True
+    assert database.execute(
+        "SELECT * FROM problem_solved WHERE user_id=? AND problem_id=?",
+        USER_ID, PROBLEM_ID) == []
+    user = database.execute(
+        "SELECT total_points, problems_solved FROM users WHERE id=?", USER_ID)[0]
+    assert user["total_points"] == 0 and user["problems_solved"] == 0

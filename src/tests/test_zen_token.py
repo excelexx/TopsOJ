@@ -36,3 +36,18 @@ def test_zen_next_with_token_passes_the_token_gate(client, database):
     resp = client.get("/api/zen/next",
                       headers={"X-Zen-Session-Token": "client-minted-uuid"})
     assert resp.status_code != 400
+
+
+def test_zen_submit_rejects_contest_problems(client, database):
+    _login(client, database)
+    database.execute(
+        "INSERT INTO problems "
+        "(id, name, point_value, flag, contest_problem) "
+        "VALUES ('contest-only', 'Hidden contest problem', 5, '42', 1)")
+    response = client.post(
+        "/api/zen/submit",
+        json={"problem_id": "contest-only", "answer": "42"},
+        headers={"X-Zen-Session-Token": "client-minted-uuid"})
+    assert response.status_code == 404
+    assert database.execute(
+        "SELECT * FROM submissions WHERE problem_id='contest-only'") == []

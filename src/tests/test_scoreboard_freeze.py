@@ -43,8 +43,8 @@ def test_non_admin_sees_frozen_board(client, database):
     body = client.get("/contest/c1/scoreboard").data.decode()
     assert "Scoreboard frozen" in body
     # Frozen points reflect only the pre-freeze solve (5), not the live 15.
-    assert "<td>5</td>" in body
-    assert "<td>15</td>" not in body
+    assert '<td class="lb-num">5</td>' in body
+    assert '<td class="lb-num">15</td>' not in body
 
 
 def test_admin_sees_live_board(client, database):
@@ -53,4 +53,4 @@ def test_admin_sees_live_board(client, database):
     body = client.get("/contest/c1/scoreboard").data.decode()
     assert "Scoreboard frozen" not in body
     # Admin sees alice's live 15 (stored as REAL -> 15.0).
-    assert "<td>15.0</td>" in body
+    assert '<td class="lb-num">15.0</td>' in body

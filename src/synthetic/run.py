@@ -49,6 +49,8 @@ def main(argv=None):
                         "at the platform's real historical rate (use after a "
                         "rollback so the timeline looks continuous) instead of "
                         "topping up to the full targets")
+    p.add_argument("--allow-existing-user-mutation", action="store_true",
+                   help="Explicitly permit synthetic solves/submissions for existing users")
     p.add_argument("--force", action="store_true",
                    help="With --gapfill, run even if a previous gap-fill is "
                         "already present (otherwise it refuses to stack another)")
@@ -64,7 +66,8 @@ def main(argv=None):
     if args.gapfill:
         stats = gapfill.run_gapfill(db_path=args.db, problem_db_path=args.problem_db,
                                     seed=args.seed, verbose=not args.quiet,
-                                    backup=not args.no_backup, force=args.force)
+                                    backup=not args.no_backup, force=args.force,
+                                    allow_existing_users=args.allow_existing_user_mutation)
     else:
         stats = generate.run(db_path=args.db, problem_db_path=args.problem_db,
                              seed=args.seed, verbose=not args.quiet,

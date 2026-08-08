@@ -21,6 +21,9 @@ def _seed(database, sub_limit=3):
         "INSERT INTO contest_problems (contest_id, problem_id, name, point_value, "
         "flag, submission_limit, file_submit) VALUES "
         "('c1', 'p01', 'Prob', 5, 'flag', ?, 0)", sub_limit)
+    database.execute(
+        "INSERT INTO contest_users (contest_id, user_id, points, hidden) "
+        "VALUES ('c1', 1, 0, 0)")
 
 
 def test_counter_shows_remaining(client, database):

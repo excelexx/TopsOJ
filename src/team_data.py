@@ -1,4 +1,5 @@
 from typing import Iterable, List, Optional
+from urllib.parse import urlsplit
 
 
 DEFAULT_TEAM_SECTIONS = [
@@ -36,6 +37,25 @@ REQUIRED_TEAM_TABLES = {
 
 class TeamSchemaError(RuntimeError):
     pass
+
+
+def safe_profile_url(value: Optional[str]) -> Optional[str]:
+    """Return only absolute HTTP(S) profile URLs.
+
+    Browsers execute ``javascript:`` links even when Jinja escaped the
+    attribute, so URL schemes need semantic validation rather than HTML
+    escaping alone.
+    """
+    value = (value or "").strip()
+    if not value:
+        return None
+    try:
+        parsed = urlsplit(value)
+    except ValueError:
+        return None
+    if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
+        return None
+    return value
 
 
 def _table_exists(db, table: str) -> bool:
@@ -93,13 +113,15 @@ def fetch_team_sections(db) -> List[dict]:
 
 def fetch_team_members(db, section_ids: Optional[Iterable[int]] = None) -> List[dict]:
     if not section_ids:
-        return db.execute("SELECT * FROM team_members ORDER BY sort_order, id")
-    section_ids = list(section_ids)
-    return db.execute(
-        ("SELECT * FROM team_members WHERE section_id IN (?) "
-         "ORDER BY sort_order, id"),
-        section_ids,
-    )
+        rows = db.execute("SELECT * FROM team_members ORDER BY sort_order, id")
+    else:
+        section_ids = list(section_ids)
+        rows = db.execute(
+            ("SELECT * FROM team_members WHERE section_id IN (?) "
+             "ORDER BY sort_order, id"), section_ids)
+    for row in rows:
+        row["linkedin_url"] = safe_profile_url(row.get("linkedin_url"))
+    return rows
 
 
 def fetch_team_flex_items(db, member_ids: Optional[Iterable[int]] = None) -> List[dict]:

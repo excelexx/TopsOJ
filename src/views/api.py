@@ -635,7 +635,7 @@ def rankings():
     page = request.form.get("page")
     try:
         page = int(page)
-        page = max(1, page)
+        page = min(max(1, page), 1000)
     except:
         page = 1
     offset = (int(page) - 1) * 30
@@ -644,7 +644,7 @@ def rankings():
     if leaderboard_type not in ["total points", "rating", "triangulate", "mental math"]:
         leaderboard_type = "total points"
 
-    username = request.form.get("username")
+    username = (request.form.get("username") or "")[:20]
     use_username_mode = bool(username)
     rank_offset = offset   # overwritten in username mode
 
@@ -1075,10 +1075,12 @@ def public_contest_problem():
     if len(data) == 0 or (data[0]["draft"] and not has_perm):
         return json_fail("Problem not found", 404)
 
-    description_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.md")
-    description_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.html")
-    hints_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.md")
-    hints_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.html")
+    # Hints (and, for a not-yet-written problem, the description) are optional
+    # files; a missing one is not a server error.
+    description_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.md", default="")
+    description_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.html", default="")
+    hints_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.md", default="")
+    hints_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.html", default="")
 
     returns = {
         "description_md": description_md,
@@ -1121,10 +1123,12 @@ def private_contest_problem():
     if datetime.now(timezone.utc) < start and not has_perm:
         return json_fail("The contest has not started", 403)
 
-    description_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.md")
-    description_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.html")
-    hints_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.md")
-    hints_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.html")
+    # Hints (and, for a not-yet-written problem, the description) are optional
+    # files; a missing one is not a server error.
+    description_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.md", default="")
+    description_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/description.html", default="")
+    hints_md = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.md", default="")
+    hints_html = read_file(f"metadata/contests/{contest_id}/{problem_id}/hints.html", default="")
 
     returns = {
         "description_md": description_md,
@@ -1195,8 +1199,8 @@ def contests():
     res = db.execute("SELECT * FROM contests WHERE id IN (?)", ids) if ids else []
     returns = {}
     for item in res:
-        returns[str(item["id"])+"_md"] = read_file(f"metadata/contests/{item['id']}/description.md")
-        returns[str(item["id"])+"_html"] = read_file(f"metadata/contests/{item['id']}/description.html")
+        returns[str(item["id"])+"_md"] = read_file(f"metadata/contests/{item['id']}/description.md", default="")
+        returns[str(item["id"])+"_html"] = read_file(f"metadata/contests/{item['id']}/description.html", default="")
     return json_success(returns)
 
 @api.route("/announcements")
@@ -1207,8 +1211,8 @@ def announcement():
     res = db.execute("SELECT * FROM announcements WHERE id IN (?)", nums)
     returns = {}
     for item in res:
-        returns[str(item["id"])+"_md"] = read_file(f"metadata/announcements/{item['id']}.md")
-        returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html")
+        returns[str(item["id"])+"_md"] = read_file(f"metadata/announcements/{item['id']}.md", default="")
+        returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html", default="")
     return json_success(returns)
 
 @api.route("/organizations")
@@ -1219,8 +1223,8 @@ def organization():
     res = db.execute("SELECT * FROM organizations WHERE id=:oid", oid=org_id)
     if len(res) == 0:
         return json_fail("Organization not found", 404)
-    description_md = read_file(f"metadata/organizations/{org_id}.md")
-    description_html = read_file(f"metadata/organizations/{org_id}.html")
+    description_md = read_file(f"metadata/organizations/{org_id}.md", default="")
+    description_html = read_file(f"metadata/organizations/{org_id}.html", default="")
     returns = {
         "description_md": description_md,
         "description_html": description_html
@@ -1241,8 +1245,8 @@ def profiledata():
     data = db.execute("SELECT * FROM users WHERE id=:uid", uid=uid)
     if len(data) == 0:
         return json_fail("User not found", 404)
-    profile_md = read_file(f"metadata/users/{uid}/profile.md")
-    profile_html = read_file(f"metadata/users/{uid}/profile.html")
+    profile_md = read_file(f"metadata/users/{uid}/profile.md", default="")
+    profile_html = read_file(f"metadata/users/{uid}/profile.html", default="")
 
     returns = {
         "profile_md": profile_md,
@@ -1254,6 +1258,11 @@ def profiledata():
 @api.route("/team-members/<int:member_id>", methods=["POST"])
 @api_login_required
 def update_team_member(member_id):
+    is_admin = check_perm(["ADMIN", "SUPERADMIN"], api_get_perms())
+    is_staff = check_perm(TEAM_MEMBER_STAFF_PERMS, api_get_perms())
+    if not is_admin and not is_staff:
+        return json_fail("Unauthorized", 403)
+
     ensure_team_member_user_id_column()
     columns = team_member_columns()
     if not columns:
@@ -1269,11 +1278,7 @@ def update_team_member(member_id):
         return json_fail("No fields provided", 400)
 
     user_id = get_user_id()
-    is_admin = check_perm(["ADMIN", "SUPERADMIN"], api_get_perms())
-
     if not is_admin:
-        if not check_perm(TEAM_MEMBER_STAFF_PERMS, api_get_perms()):
-            return json_fail("Unauthorized", 403)
         if user_id is None or member.get("user_id") is None:
             return json_fail("Unauthorized", 403)
         if str(member.get("user_id")) != str(user_id):
@@ -1299,13 +1304,13 @@ def update_team_member(member_id):
 @api.route("/team-members/<int:member_id>/roles", methods=["POST"])
 @api_login_required
 def update_team_member_roles(member_id):
+    if not check_perm(["ADMIN", "SUPERADMIN"], api_get_perms()):
+        return json_fail("Unauthorized", 403)
+
     ensure_team_member_user_id_column()
     columns = team_member_columns()
     if not columns:
         return json_fail("Team members are not configured", 404)
-    if not check_perm(["ADMIN", "SUPERADMIN"], api_get_perms()):
-        return json_fail("Unauthorized", 403)
-
     role_fields = TEAM_MEMBER_ROLE_FIELDS.intersection(columns)
     if not role_fields:
         return json_fail("Roles are not configured for team members", 400)
@@ -1363,7 +1368,12 @@ def _strip_layout_prefix(text):
 
 def _read_homepage_part(filename):
     try:
-        return _strip_layout_prefix(read_file(filename))
+        content = _strip_layout_prefix(read_file(filename))
+        # HTML is inserted with innerHTML by the homepage/editor. Sanitize at
+        # read time too so files saved before write-time validation are safe.
+        if filename.endswith(".html"):
+            return sanitize_html(content)
+        return content
     except FileNotFoundError:
         return ""
 

@@ -20,13 +20,17 @@ def test_api_key_expiry_is_configurable(client, database):
     try:
         # Default 14-day expiry -> a 15-day-old key is rejected.
         app.config.pop('API_KEY_EXPIRY_DAYS', None)
-        result = client.get(f'/api/instancer/query?key={KEY}')
+        result = client.get('/api/instancer/query', headers={'Authorization': f'Bearer {KEY}'})
         assert result.status_code == 401
 
         # Raising the window to 30 days makes the same key valid (it then
         # fails later on the missing 'id' arg, not on auth).
         app.config['API_KEY_EXPIRY_DAYS'] = 30
-        result = client.get(f'/api/instancer/query?key={KEY}')
+        result = client.get('/api/instancer/query', headers={'Authorization': f'Bearer {KEY}'})
         assert result.status_code != 401
+
+        # Secrets in URLs are deliberately ignored to avoid log/referrer leaks.
+        result = client.get(f'/api/instancer/query?key={KEY}')
+        assert result.status_code == 401
     finally:
         app.config['API_KEY_EXPIRY_DAYS'] = 14

@@ -57,10 +57,10 @@ can access it at <http://localhost:5000>. Make sure it loads after 10-20 seconds
 and then you can kill it with Ctrl+C.
 
 ## Step 2 - Logging in for the first time
-An admin account has been created in step 1. You can log in to it using the
-credentials `admin:CTFOJadmin`. Make sure you change your password immediately
-after logging in. Enabling 2FA is also recommended for the admin account. You
-can change your password and enable 2FA through the settings page.
+An admin account has been created in step 1. Log in as `admin` using the unique
+password you supplied to the installer. The installer never creates a shared
+default password. Enabling 2FA is strongly recommended for the admin account;
+you can enable it through the settings page.
 
 Furthermore, when regular users log in for the first time, they will be directed
 to a helloworld problem. You should create a helloworld problem as a

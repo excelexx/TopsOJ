@@ -32,8 +32,8 @@ def test_problem_db_uses_wal_and_busy_timeout():
 
 
 def test_read_performance_pragmas_applied():
-    # 64 MB cache (negative = KiB), in-memory temp store (2), 256 MB mmap.
+    # 64 MB cache, file-backed temp store (1), and 256 MB mmap. File-backed
+    # temp work prevents attacker-sized sorts from consuming unbounded RAM.
     assert int(_pragma(db, "cache_size")) == -64000
-    assert int(_pragma(db, "temp_store")) == 2
+    assert int(_pragma(db, "temp_store")) == 1
     assert int(_pragma(db, "mmap_size")) == 268435456
-

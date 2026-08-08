@@ -3,17 +3,22 @@ from sqlalchemy import event
 import sys
 import os
 
-try:
+# Under pytest, bind to the *_test.db files explicitly instead of falling back
+# to them only when the real ones are missing. On a deployed server the live
+# database.db and problemdatabase.db do exist, so the old "try the real files,
+# except: it must be a test run" pattern silently pointed the whole suite at
+# production data.
+_TESTING = bool(os.getenv("TOPSOJ_TESTING")) or "pytest" in sys.modules
+
+if _TESTING:
+    for _path in ("database_test.db", "problemdatabase_test.db"):
+        if not os.path.exists(_path):
+            open(_path, "w").close()
+    db = SQL("sqlite:///database_test.db")
+    problem_db = SQL("sqlite:///problemdatabase_test.db")
+else:
     db = SQL("sqlite:///database.db")
     problem_db = SQL("sqlite:///problemdatabase.db")
-except Exception as e:  # when testing
-    sys.stderr.write(str(e))
-    if not os.path.exists("database.db"):
-        open("database_test.db", "w").close()
-    if not os.path.exists("problemdatabase.db"):
-        open("problemdatabase.db","w").close()
-    problem_db = SQL("sqlite:///problemdatabase.db")
-    db = SQL("sqlite:///database_test.db")
 
 
 def _tune_sqlite(sql):
@@ -29,7 +34,7 @@ def _tune_sqlite(sql):
       * synchronous=NORMAL  - the safe, faster fsync level for WAL.
       * cache_size=-64000   - 64 MB page cache per connection (default ~2 MB),
                               keeping hot pages (users, submissions) in memory.
-      * temp_store=MEMORY   - do ORDER BY / GROUP BY temp work in RAM.
+      * temp_store=FILE     - bound attacker-amplified sort temp memory.
       * mmap_size=256 MB    - memory-map reads to cut syscall overhead.
 
     They're set via a SQLAlchemy "connect" listener so each pooled connection
@@ -46,11 +51,38 @@ def _tune_sqlite(sql):
         cursor.execute("PRAGMA synchronous=NORMAL")
         cursor.execute("PRAGMA busy_timeout=5000")
         cursor.execute("PRAGMA cache_size=-64000")
-        cursor.execute("PRAGMA temp_store=MEMORY")
+        cursor.execute("PRAGMA temp_store=FILE")
         cursor.execute("PRAGMA mmap_size=268435456")
         cursor.close()
 
     engine.dispose()
+
+
+def _guard_execute(sql):
+    """Drop a wedged connection when execute() fails unexpectedly.
+
+    cs50's SQL.execute wraps each statement in an explicit BEGIN/COMMIT and only
+    cleans up after IntegrityError (ROLLBACK) and OperationalError /
+    ProgrammingError (disconnect). Any other failure -- notably StatementError,
+    which sqlalchemy.text() raises when an escaped value contains a colon --
+    propagates with the BEGIN still open on the thread-local connection, so
+    *every later request reusing it* died with "cannot start a transaction
+    within a transaction". Disconnecting forces a clean connection next time,
+    turning a wedged worker into a single failed request.
+    """
+    inner = sql.execute
+
+    def execute(*args, **kwargs):
+        try:
+            return inner(*args, **kwargs)
+        except Exception:
+            try:
+                sql._disconnect()
+            except Exception:
+                pass
+            raise
+
+    sql.execute = execute
 
 
 for _sql in (db, problem_db):
@@ -58,6 +90,10 @@ for _sql in (db, problem_db):
         _tune_sqlite(_sql)
     except Exception as e:  # never let connection tuning break startup
         sys.stderr.write(f"Failed to tune SQLite pragmas: {e}\n")
+    try:
+        _guard_execute(_sql)
+    except Exception as e:
+        sys.stderr.write(f"Failed to install execute guard: {e}\n")
 
 
 def ensure_performance_indexes(sql):

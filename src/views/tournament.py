@@ -106,11 +106,17 @@ def tournament(tournament_id):
         return redirect("/")
     ensure_tournament_contest_columns()
     linked_contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", tournament_id)
-    linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)
+    # Public scoreboards are bounded to prevent a malformed/oversized
+    # tournament from forcing unbounded joins and Python aggregation.
+    max_scoreboard_teams = 500
+    linked_teams = db.execute(
+        "SELECT team_user_id FROM tournament_teams WHERE tournament_id=? LIMIT ?",
+        tournament_id, max_scoreboard_teams)
     linked_team_ids = {row['team_user_id'] for row in linked_teams}
     team_user_rows = db.execute(
-        "SELECT team_user_id, user_id FROM tournament_team_users WHERE tournament_id=?",
-        tournament_id
+        "SELECT team_user_id, user_id FROM tournament_team_users "
+        "WHERE tournament_id=? AND team_user_id IN (?)",
+        tournament_id, [row['team_user_id'] for row in linked_teams]
     )
     linked_team_ids.update({row['team_user_id'] for row in team_user_rows})
     team_ids = sorted(linked_team_ids)

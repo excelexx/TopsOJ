@@ -1,8 +1,4 @@
-"""End-to-end: a single-letter (A-E) answer is matched case-insensitively.
-
-'a' should solve a problem whose answer is 'A'; free-text answers stay
-case-sensitive (covered in test_answers).
-"""
+"""Single-letter free-text answers must not be inferred to be MCQs."""
 
 
 def _seed_user_and_problem(database, flag):
@@ -25,13 +21,13 @@ def _submit(data, answer):
         return record_problem_submission(data, 1, 'mcq1', answer)
 
 
-def test_lowercase_letter_matches_uppercase_choice(client, database):
+def test_lowercase_letter_does_not_match_uppercase_free_text(client, database):
     data = _seed_user_and_problem(database, "A")
-    check, _ = _submit(data, "a")
-    assert check is True
+    check, _, _ = _submit(data, "a")
+    assert check is False
 
 
 def test_wrong_letter_choice_is_incorrect(client, database):
     data = _seed_user_and_problem(database, "A")
-    check, _ = _submit(data, "b")
+    check, _, _ = _submit(data, "b")
     assert check is False

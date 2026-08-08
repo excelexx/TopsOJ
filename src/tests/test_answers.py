@@ -12,13 +12,13 @@ def test_surrounding_whitespace_ignored():
     assert answers_match("42", "\t42\n")
 
 
-def test_internal_whitespace_collapsed():
-    assert answers_match("1  /  2", "1 / 2")
-    assert answers_match("a   b", "a b")
+def test_internal_whitespace_is_significant():
+    assert not answers_match("1  /  2", "1 / 2")
+    assert not answers_match("a   b", "a b")
 
 
-def test_newlines_and_tabs_normalized():
-    assert answers_match("foo\tbar\nbaz", "foo bar baz")
+def test_newlines_and_tabs_are_significant():
+    assert not answers_match("foo\tbar\nbaz", "foo bar baz")
 
 
 def test_different_answers_do_not_match():
@@ -35,7 +35,7 @@ def test_none_is_empty():
 
 def test_normalize_is_idempotent():
     once = normalize_answer("  a  b  ")
-    assert normalize_answer(once) == once == "a b"
+    assert normalize_answer(once) == once == "a  b"
 
 
 def test_case_insensitive_mode_folds_case():

@@ -26,6 +26,6 @@ def test_problem_answer_requires_admin_key(client, database):
     result = client.get('/api/problemanswer?id=prob&key=00000000-0000-0000-0000-000000000001')
     assert result.status_code == 401
 
-    result = client.get('/api/problemanswer?id=prob&key=00000000-0000-0000-0000-000000000000')
+    result = client.get('/api/problemanswer?id=prob', headers={'Authorization': 'Bearer 00000000-0000-0000-0000-000000000000'})
     assert result.status_code == 200
     assert json.loads(result.data)['data']['answer'] == 'FLAG{ANS}'

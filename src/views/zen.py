@@ -60,7 +60,7 @@ def get_zen_token():
         or request.args.get("token")
     )
     if token:
-        return token
+        return token if isinstance(token, str) and 1 <= len(token) <= 128 else None
     payload = request.get_json(silent=True) or {}
     return payload.get("session_token") or payload.get("token") or request.form.get("token")
 
@@ -89,10 +89,13 @@ def get_session_state():
 def normalize_settings(session_state):
     settings = session_state.get("settings", {}) if isinstance(session_state, dict) else {}
     merged = {**DEFAULT_ZEN_SETTINGS, **(settings if isinstance(settings, dict) else {})}
-    merged["difficulty"] = str(merged.get("difficulty") or "all").lower()
-    merged["include_tags"] = merged.get("include_tags") or []
-    merged["exclude_tags"] = merged.get("exclude_tags") or []
-    merged["exclude_categories"] = merged.get("exclude_categories") or []
+    difficulty = str(merged.get("difficulty") or "all").lower()
+    merged["difficulty"] = difficulty if difficulty in {
+        "all", "easy", "medium", "hard", "extreme"} else "all"
+    merged["include_tags"] = _normalize_list(merged.get("include_tags"))
+    merged["exclude_tags"] = _normalize_list(merged.get("exclude_tags"))
+    merged["exclude_categories"] = _normalize_list(
+        merged.get("exclude_categories"))
     merged["hide_solved"] = bool(merged.get("hide_solved"))
     merged["eligible_only"] = bool(merged.get("eligible_only"))
     merged["allow_images"] = bool(merged.get("allow_images"))
@@ -138,12 +141,14 @@ def _normalize_list(value):
     if value is None:
         return []
     if isinstance(value, list):
-        return value
+        return [item.strip() for item in value[:100]
+                if isinstance(item, str) and item.strip()][:100]
     if isinstance(value, str):
         loaded = _safe_load_json(value)
         if isinstance(loaded, list):
-            return loaded
-        return [item.strip() for item in value.split(",") if item.strip()]
+            return _normalize_list(loaded)
+        return [item.strip()[:128] for item in value.split(",")[:100]
+                if item.strip()]
     return []
 
 
@@ -174,12 +179,16 @@ def update_settings(state_settings, payload, session_state):
     if "exclude_categories" in incoming:
         state_settings["exclude_categories"] = _normalize_list(incoming.get("exclude_categories"))
     if "min_point" in incoming:
-        state_settings["min_point"] = _coerce_int(incoming.get("min_point"))
+        value = _coerce_int(incoming.get("min_point"))
+        state_settings["min_point"] = max(0, min(value, 1000)) if value is not None else None
     if "max_point" in incoming:
-        state_settings["max_point"] = _coerce_int(incoming.get("max_point"))
+        value = _coerce_int(incoming.get("max_point"))
+        state_settings["max_point"] = max(0, min(value, 1000)) if value is not None else None
     if "difficulty" in incoming:
         difficulty = incoming.get("difficulty")
-        state_settings["difficulty"] = str(difficulty).lower() if difficulty else None
+        normalized = str(difficulty).lower() if difficulty else "all"
+        state_settings["difficulty"] = normalized if normalized in {
+            "all", "easy", "medium", "hard", "extreme"} else "all"
     if "include_tags" in incoming:
         state_settings["include_tags"] = _normalize_list(incoming.get("include_tags"))
     if "exclude_tags" in incoming:
@@ -420,7 +429,8 @@ def zen_next():
     trim_seen(state)
     problem_rows = db.execute(
         "SELECT id, name, point_value, category FROM problems "
-        "WHERE id = :pid AND draft = 0 AND private = 0",
+        "WHERE id = :pid AND draft = 0 AND private = 0 "
+        "AND COALESCE(contest_problem, 0) = 0",
         pid=selected_id,
     )
     if not problem_rows:
@@ -477,7 +487,8 @@ def zen_submit():
     if not ans or not verify_flag(ans):
         return json_fail("Invalid answer", 400)
     data = db.execute(
-        "SELECT * FROM problems WHERE id = :pid",
+        "SELECT * FROM problems WHERE id = :pid "
+        "AND COALESCE(contest_problem, 0) = 0",
         pid=problem_id,
     )
     if len(data) != 1 or data[0]["draft"] or data[0]["private"]:

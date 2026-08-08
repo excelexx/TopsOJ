@@ -65,6 +65,33 @@ read DATA_DIR
 mkdir "$DATA_DIR"
 touch "$DATA_DIR/database.db"
 ln -s "$DATA_DIR/database.db" database.db
+
+# Never provision a privileged account with a shared or repository-known
+# credential.  Automation may provide TOPSOJ_ADMIN_PASSWORD; interactive
+# installs prompt without echoing the password.
+if [[ -z "${TOPSOJ_ADMIN_PASSWORD:-}" ]]; then
+    read -r -s -p "Choose the initial admin password (12+ characters): " TOPSOJ_ADMIN_PASSWORD
+    echo
+    read -r -s -p "Confirm the initial admin password: " ADMIN_PASSWORD_CONFIRM
+    echo
+    if [[ "$TOPSOJ_ADMIN_PASSWORD" != "$ADMIN_PASSWORD_CONFIRM" ]]; then
+        echo "Admin passwords do not match. **STOPPING**"
+        exit 1
+    fi
+fi
+if [[ ${#TOPSOJ_ADMIN_PASSWORD} -lt 12 ]]; then
+    echo "The initial admin password must be at least 12 characters. **STOPPING**"
+    exit 1
+fi
+ADMIN_PASSWORD_HASH=$(TOPSOJ_ADMIN_PASSWORD="$TOPSOJ_ADMIN_PASSWORD" "$PYTH" - <<'PY'
+import os
+from werkzeug.security import generate_password_hash
+
+print(generate_password_hash(os.environ["TOPSOJ_ADMIN_PASSWORD"], method="pbkdf2:sha256:600000"))
+PY
+)
+unset TOPSOJ_ADMIN_PASSWORD ADMIN_PASSWORD_CONFIRM
+
 echo "Creating database..."
 sqlite3 database.db << EOF
 CREATE TABLE IF NOT EXISTS "announcements" (
@@ -507,7 +534,7 @@ INSERT INTO "users" (
 ) VALUES (
     1,
     'admin',
-    'pbkdf2:sha256:150000\$XoLKRd3I\$2dbdacb6a37de2168298e419c6c54e768d242aee475aadf1fa9e6c30aa02997f',
+    '$ADMIN_PASSWORD_HASH',
     'e',
     datetime('now'),
     0,
