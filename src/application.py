@@ -40,6 +40,7 @@ from services.mock import plan_mock_save, ordered_answers
 from services.search import problem_ids_for_keywords, index_problem_keywords
 from services.problem_feedback import (
     ensure_problem_upvotes_table, ensure_difficulty_votes_table)
+from services.submission_visibility import public_submission_predicate
 import problem_recommend
 import threading
 from curriculum import (
@@ -255,6 +256,7 @@ from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa
 from views.tournament import api as view_tournament
 from views.zen import zen as view_zen
+from views.teams import teams as view_teams
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
 app.register_blueprint(view_course)
@@ -263,6 +265,7 @@ app.register_blueprint(view_admin, url_prefix="/admin")
 app.register_blueprint(view_organization, url_prefix="/organization")
 app.register_blueprint(view_tournament, url_prefix="/tournament")
 app.register_blueprint(view_zen)
+app.register_blueprint(view_teams, url_prefix="/teams")
 
 # Validate settings.
 #
@@ -314,8 +317,14 @@ def _validate_settings():
                 logging.warning("Settings validation: Homepage file nonexistent.")
 
 
-if not app.config['TESTING']:
+if not app.config['TESTING'] and "pytest" not in sys.modules:
     threading.Thread(target=_validate_settings, daemon=True).start()
+
+
+@app.before_request
+def enforce_session_authorization_version():
+    if session.get("user_id"):
+        validate_session_account()
 
 
 @app.before_request
@@ -439,12 +448,15 @@ def index():
     # logged-in load. A few seconds of staleness on a leaderboard is acceptable.
     weekly_leaderboard = query_cache.get_or_set(
         "homepage_weekly_leaderboard", 60,
-        lambda: db.execute("""SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
-                         JOIN (SELECT DISTINCT problem_id, user_id
-                             FROM submissions
-                             WHERE correct = 1
-                             AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                         JOIN problems p ON s.problem_id = p.id
+        lambda: db.execute(f"""SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
+                         JOIN (SELECT DISTINCT s.problem_id, s.user_id
+                             FROM submissions s
+                             LEFT JOIN contests visibility_contest
+                               ON visibility_contest.id=s.contest_id
+                             WHERE {public_submission_predicate('s', 'visibility_contest')}
+                             AND s.correct = 1
+                             AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
+                         JOIN problems p ON solved.problem_id = p.id
                          WHERE u.banned = 0
                          GROUP BY u.id, u.username, u.rating, u.admin
                          ORDER BY total_points DESC;
@@ -710,27 +722,6 @@ def login():
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), code
 
-    # implement 2fa verification via email
-    if rows[0]["twofa"]:
-        email = rows[0]["email"]
-        token = create_jwt({'email': email}, app.config['SECRET_KEY'])
-        text = render_template('email/confirm_login.html',
-                               username=request.form.get('username'), token=token)
-
-        if not app.config['TESTING']:
-            if not send_email('TopsOJ Login Confirmation',
-                              app.config['MAIL_DEFAULT_SENDER'], [email], text):
-                flash(('We were unable to send the login confirmation email. '
-                       'Please contact support or try again later.'), 'danger')
-                return render_template("auth/login.html",
-                                       site_key=app.config['HCAPTCHA_SITE']), 503
-
-        flash(('A login confirmation email has been sent to the email address you '
-               'provided. Be sure to check your spam folder!'), 'success')
-        logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) initiated 2FA "
-                     f"on IP {request.remote_addr}"), extra={"section": "auth"})
-        return render_template("auth/login.html", site_key=app.config['HCAPTCHA_SITE'])
-
     perms = db.execute("SELECT perm_id FROM user_perms WHERE user_id=?", rows[0]["id"])
 
     # Rotate the server-side session identifier at the privilege boundary.
@@ -739,6 +730,7 @@ def login():
     session["user_id"] = rows[0]["id"]
     session["username"] = rows[0]["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    session["auth_version"] = rows[0].get("auth_version", 1)
     app.session_interface.regenerate(session)
     report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
     seen_wrapped = user_has_seen_wrapped(rows[0]["id"], report_year)
@@ -856,6 +848,7 @@ def confirm_register(token):
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    session["auth_version"] = user.get("auth_version", 1)
     app.session_interface.regenerate(session)
     report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
     seen_wrapped = user_has_seen_wrapped(user["id"], report_year)
@@ -895,44 +888,6 @@ def cancel_register(token):
     logger.info((f"User with email {token['email']} has cancelled "
                  f"registration on IP {request.remote_addr}"), extra={"section": "auth"})
     return redirect("/register")
-
-
-@app.route('/confirmlogin/<token>')
-def confirm_login(token):
-    try:
-        token = jwt.decode(token, app.config['SECRET_KEY'], algorithms=['HS256'])
-    except Exception as e:
-        sys.stderr.write(str(e))
-        token = 0
-
-    if not token:
-        flash('Invalid login verification link', 'danger')
-        return render_template("auth/login.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-    if parse_expiration(token["expiration"]) < datetime.now(timezone.utc):
-        flash('Login verification link expired; Please re-login', 'danger')
-        return render_template("auth/login.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 401
-
-    # Log user in
-    user_rows = db.execute("SELECT * FROM users WHERE email=:email", email=token['email'])
-    if not user_rows:
-        flash('Login verification link invalid', 'danger')
-        return render_template("auth/login.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-    user = user_rows[0]
-    perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
-
-    # Remember which user has logged in
-    session.clear()
-    session["user_id"] = user["id"]
-    session["username"] = user["username"]
-    session["perms"] = set([x["perm_id"] for x in perms])
-    app.session_interface.regenerate(session)
-
-    logger.info((f"User #{session['user_id']} ({session['username']}) logged in via 2FA "
-                 f"on IP {request.remote_addr}"), extra={"section": "auth"})
-    return redirect("/")
 
 
 @app.route("/settings")
@@ -1000,40 +955,20 @@ def changepassword():
         flash('Incorrect password', 'danger')
         return render_template("auth/changepassword.html"), 401
 
-    db.execute("UPDATE users SET password=:new WHERE id=:id",
+    db.execute("UPDATE users SET password=:new,auth_version=auth_version+1 WHERE id=:id",
                new=generate_password_hash(new_password), id=session["user_id"])
+    db.execute("DELETE FROM api_keys WHERE id=:id", id=session["user_id"])
+    session["auth_version"] = db.execute(
+        "SELECT auth_version FROM users WHERE id=:id", id=session["user_id"]
+    )[0]["auth_version"]
+    session.pop("password_confirmed_at", None)
+    app.session_interface.regenerate(session)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) has changed "
                  "their password"), extra={"section": "auth"})
     flash("Password change successful", "success")
     return redirect("/settings")
 
-
-@app.route("/settings/toggle2fa", methods=["GET", "POST"])
-@login_required
-def toggle2fa():
-    user = db.execute("SELECT * FROM users WHERE id=:id", id=session["user_id"])[0]
-
-    if request.method == "GET":
-        return render_template("toggle2fa.html", status=user["twofa"])
-
-    # Reached via POST
-
-    password = request.form.get("password")
-
-    if not password or not check_password_hash(user['password'], password):
-        flash('Incorrect password', 'danger')
-        return render_template("toggle2fa.html", status=user["twofa"]), 401
-
-    msg = "disabled" if user["twofa"] else "enabled"
-    if user["twofa"]:
-        db.execute("UPDATE users SET twofa=0 WHERE id=:id", id=session["user_id"])
-    else:
-        db.execute("UPDATE users SET twofa=1 WHERE id=:id", id=session["user_id"])
-    flash("2FA successfully " + msg, "success")
-    logger.info(f"User #{session['user_id']} ({session['username']}) {msg} 2FA",
-                extra={"section": "auth"})
-    return redirect("/settings")
 
 @app.route("/settings/toggletags", methods=["POST"])
 @login_required
@@ -1121,8 +1056,10 @@ def reset_password_user(token):
         flash('Passwords do not match', 'danger')
         return render_template("auth/resetpassword.html"), 400
 
-    db.execute("UPDATE users SET password=:new WHERE id=:id",
+    db.execute(
+        "UPDATE users SET password=:new,auth_version=auth_version+1 WHERE id=:id",
                new=generate_password_hash(password), id=user_id)
+    db.execute("DELETE FROM api_keys WHERE id=:id", id=user_id)
 
     logger.info((f"User #{user_id} completed a password reset from "
                  f"IP {request.remote_addr}"), extra={"section": "auth"})
@@ -2358,20 +2295,31 @@ def problems():
     all_tags = ["None"]+sorted([val['name'] for val in tags_raw])
     length = length[0]['cnt']
     total_problems = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0")[0]['cnt']
-    submitted_problems = db.execute("SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions")[0]['cnt']
-    submitted_users = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM submissions")[0]['cnt']
-    subs = db.execute("SELECT COUNT(*) as cnt FROM submissions")[0]['cnt']
+    public_stats_from = (
+        " FROM submissions s LEFT JOIN contests visibility_contest "
+        "ON visibility_contest.id=s.contest_id WHERE "
+        + public_submission_predicate("s", "visibility_contest")
+    )
+    submitted_problems = db.execute(
+        "SELECT COUNT(DISTINCT s.problem_id) AS cnt" + public_stats_from
+    )[0]['cnt']
+    submitted_users = db.execute(
+        "SELECT COUNT(DISTINCT s.user_id) AS cnt" + public_stats_from
+    )[0]['cnt']
+    subs = db.execute("SELECT COUNT(*) AS cnt" + public_stats_from)[0]['cnt']
     empty_problems = total_problems-submitted_problems
     plb = points_lb if points_lb else 1
     pub = points_ub if points_ub else 10
     show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags'] if session.get("user_id") else True
     
     # Get top 5 problems by most recent submissions in the past 7 days
-    top_5_problems = db.execute("""
+    top_5_problems = db.execute(f"""
         SELECT p.*, COUNT(*) AS cnt 
         FROM submissions s 
+        LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
         JOIN problems p ON s.problem_id = p.id 
-        WHERE s.date >= datetime('now', '-7 days') 
+        WHERE {public_submission_predicate('s', 'visibility_contest')}
+          AND s.date >= datetime('now', '-7 days')
         GROUP BY p.id 
         ORDER BY cnt DESC 
         LIMIT 5
@@ -2395,9 +2343,11 @@ def problems():
 
     most_sillied_query = f"""
         WITH first_submissions AS (
-            SELECT MIN(rowid) AS first_rowid, user_id, problem_id
-            FROM submissions
-            GROUP BY user_id, problem_id
+            SELECT MIN(s.rowid) AS first_rowid, s.user_id, s.problem_id
+            FROM submissions s
+            LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
+            WHERE {public_submission_predicate('s', 'visibility_contest')}
+            GROUP BY s.user_id, s.problem_id
         ),
         first_attempts AS (
             SELECT s.problem_id, s.user_id, s.correct
@@ -2415,9 +2365,9 @@ def problems():
     """
     most_sillied_problems = db.execute(most_sillied_query, *visibility_args)
 
-    mobile_submit_count = db.execute("""
-        SELECT COUNT(*) AS cnt FROM submissions
-        WHERE submissions.mobile=1""")[0]['cnt']
+    mobile_submit_count = db.execute(
+        "SELECT COUNT(*) AS cnt" + public_stats_from + " AND s.mobile=1"
+    )[0]['cnt']
     
     recommended_problems=[]
     if session.get('user_id'):
@@ -2793,13 +2743,15 @@ def rankings():
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
 
-    points_last_week = db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
+    points_last_week = db.execute(f"""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
                          FROM users u
-                         LEFT JOIN (SELECT DISTINCT problem_id, user_id
-                             FROM submissions
-                             WHERE correct = 1
-                             AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                         LEFT JOIN problems p ON s.problem_id = p.id
+                         LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
+                             FROM submissions s
+                             LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
+                             WHERE {public_submission_predicate('s', 'visibility_contest')}
+                             AND s.correct = 1
+                             AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
+                         LEFT JOIN problems p ON solved.problem_id = p.id
                          WHERE u.banned = 0
                          GROUP BY u.username
                          ORDER BY total_points DESC
@@ -2807,15 +2759,17 @@ def rankings():
                          """)
 
     if session.get('username'):
-        user_points_last_week = db.execute("""WITH RankedPoints AS (
+        user_points_last_week = db.execute(f"""WITH RankedPoints AS (
                             SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
                                    RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
                             FROM users u
-                            LEFT JOIN (SELECT DISTINCT problem_id, user_id
-                                  FROM submissions
-                                  WHERE correct = 1
-                                  AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                            LEFT JOIN problems p ON s.problem_id = p.id
+                            LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
+                                  FROM submissions s
+                                  LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
+                                  WHERE {public_submission_predicate('s', 'visibility_contest')}
+                                  AND s.correct = 1
+                                  AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
+                            LEFT JOIN problems p ON solved.problem_id = p.id
                             WHERE u.banned = 0
                             GROUP BY u.id, u.username, u.rating, u.admin
                         )
@@ -2954,51 +2908,43 @@ def uptime():
 
 @app.route("/submissions")
 def user_submissions():
-    query = """
-        SELECT c.id
-        FROM contests c
-        INNER JOIN contest_users cu ON c.id = cu.contest_id
-        WHERE cu.user_id = ? 
-            AND c.start <= datetime('now') 
-            AND c.end >= datetime('now')
-            AND c.scoreboard_visible = 0
-    """
-    if session.get("user_id"):
-        curr_contests = db.execute(query, session["user_id"])
-        if len(curr_contests) != 0 and not check_perm(["ADMIN", "SUPERADMIN"]):
-            flash("You cannot view submissions while in a contest where the scoreboard is hidden!", "danger")
-            return redirect("/")
-    submissions = None
-
-    modifier = " WHERE"
+    clauses = [public_submission_predicate("submissions", "visibility_contest")]
     args = []
 
-    # Construct query
     query = request.args.copy()
     if query.get("username"):
-        modifier += " username=? AND"
+        clauses.append("users.username=?")
         args.append(escape_bind_colons(query.get("username")))
 
     if query.get("problem_id"):
-        modifier += " problem_id=? AND"
+        clauses.append("submissions.problem_id=?")
         args.append(escape_bind_colons(query.get("problem_id")))
 
     if query.get("correct"):
-        modifier += " correct=? AND"
+        clauses.append("submissions.correct=?")
         args.append(query.get("correct") == "AC")
 
     page = (parse_page(request.args.get("page")) - 1) * 50
-    modifier += " 1=1"
-
-    length = len(db.execute(("SELECT submissions.*, users.username FROM submissions "
-                             "LEFT JOIN users ON user_id=users.id") + modifier, *args))
+    where = " WHERE " + " AND ".join(clauses)
+    joins = (
+        " FROM submissions LEFT JOIN users ON submissions.user_id=users.id "
+        "LEFT JOIN contests visibility_contest "
+        "ON visibility_contest.id=submissions.contest_id"
+    )
+    length = db.execute("SELECT COUNT(*) AS cnt" + joins + where, *args)[0]["cnt"]
 
     args.append(page)
-    submissions = db.execute(("SELECT submissions.*, users.username, users.rating, users.admin FROM submissions "
-                              f"LEFT JOIN users ON user_id=users.id {modifier}"
-                              " ORDER BY submissions.date ASC LIMIT 50 OFFSET ?"), *args)
+    submissions = db.execute(
+        "SELECT submissions.*,users.username,users.rating,users.admin"
+        + joins
+        + where
+        + " ORDER BY submissions.date ASC LIMIT 50 OFFSET ?",
+        *args,
+    )
 
-    return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
+    return render_template(
+        "info/submissions_user.html", data=submissions, length=-(-length // 50)
+    )
 
 @app.route("/courses/create", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])

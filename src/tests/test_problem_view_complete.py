@@ -70,6 +70,7 @@ def test_problem_submission_rejection_and_result_branches(client, database, monk
     _session(client)
     assert client.post("/problem/p1", data={"answer": "42"}).status_code == 400
     database.execute("UPDATE users SET team_account=0 WHERE id=1")
+    _session(client)
     assert client.post("/problem/p1", data={}).status_code == 400
     assert client.post("/problem/p1", data={"answer": "bad\x01answer"}).status_code == 400
 

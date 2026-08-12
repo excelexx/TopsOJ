@@ -41,6 +41,9 @@ TopsOJ is a ~~open~~closed-source online judge to host math problems and contest
 See [INSTALL.md](docs/INSTALL.md).
 **Note: install.md is not completely accurate and may need more actions.**
 
+Before enabling the self-service competition-team system against an existing
+database, follow the paired [migration and rollback runbook](docs/operations/team-system-rollout.md).
+
 ## Support
 If you are encountering any issues, please check the repository Wiki first of the issues tab.<br>
 If you would like to open an issue about a feature request or bug report, please do so on the Issues tab.<br>

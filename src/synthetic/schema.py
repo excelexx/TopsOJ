@@ -43,6 +43,8 @@ CREATE TABLE IF NOT EXISTS "users" (
     "contests_completed" integer NOT NULL DEFAULT(0),
     "problems_solved" integer NOT NULL DEFAULT(0),
     "team_account" boolean NOT NULL DEFAULT(0),
+    "account_status" text NOT NULL DEFAULT('active'),
+    "auth_version" integer NOT NULL DEFAULT(1),
     "show_global_tags" boolean NOT NULL DEFAULT(1),
     "timed_mode" boolean NOT NULL DEFAULT(0),
     "streak" boolean NOT NULL DEFAULT(0),
@@ -390,6 +392,73 @@ CREATE TABLE IF NOT EXISTS "team_member_flex_items" (
     "content" text NOT NULL,
     "position" integer NOT NULL DEFAULT(0)
 );
+CREATE TABLE IF NOT EXISTS "teams" (
+    "id" integer PRIMARY KEY AUTOINCREMENT,
+    "name" text NOT NULL,
+    "normalized_name" text NOT NULL,
+    "status" text NOT NULL DEFAULT('active') CHECK(status IN ('active','suspended','archived')),
+    "captain_user_id" integer NOT NULL,
+    "created_by_user_id" integer NOT NULL,
+    "created_at" text NOT NULL DEFAULT(datetime('now')),
+    "updated_at" text NOT NULL DEFAULT(datetime('now')),
+    "archived_at" text,
+    "version" integer NOT NULL DEFAULT(1)
+);
+CREATE TABLE IF NOT EXISTS "team_memberships" (
+    "id" integer PRIMARY KEY AUTOINCREMENT,
+    "team_id" integer NOT NULL,
+    "user_id" integer NOT NULL,
+    "role" text NOT NULL CHECK(role IN ('captain','co_captain','member')),
+    "status" text NOT NULL DEFAULT('active') CHECK(status IN ('active','left','removed')),
+    "joined_at" text NOT NULL DEFAULT(datetime('now')),
+    "ended_at" text,
+    "added_by_user_id" integer NOT NULL
+);
+CREATE TABLE IF NOT EXISTS "team_invitations" (
+    "id" integer PRIMARY KEY AUTOINCREMENT,
+    "team_id" integer NOT NULL,
+    "target_user_id" integer NOT NULL,
+    "invited_by_user_id" integer NOT NULL,
+    "token_digest" text NOT NULL UNIQUE,
+    "status" text NOT NULL DEFAULT('pending') CHECK(status IN ('pending','accepted','declined','revoked','expired')),
+    "expires_at" text NOT NULL,
+    "created_at" text NOT NULL DEFAULT(datetime('now')),
+    "resolved_at" text
+);
+CREATE TABLE IF NOT EXISTS "team_join_codes" (
+    "id" integer PRIMARY KEY AUTOINCREMENT,
+    "team_id" integer NOT NULL,
+    "code_digest" text NOT NULL UNIQUE,
+    "created_by_user_id" integer NOT NULL,
+    "expires_at" text NOT NULL,
+    "remaining_uses" integer NOT NULL CHECK(remaining_uses >= 0 AND remaining_uses <= 4),
+    "revoked_at" text,
+    "created_at" text NOT NULL DEFAULT(datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS "team_audit_events" (
+    "id" integer PRIMARY KEY AUTOINCREMENT,
+    "team_id" integer NOT NULL,
+    "actor_user_id" integer NOT NULL,
+    "subject_user_id" integer,
+    "action" text NOT NULL,
+    "before_json" text,
+    "after_json" text,
+    "reason" text,
+    "request_id" text NOT NULL,
+    "network_digest" text,
+    "created_at" text NOT NULL DEFAULT(datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS "legacy_team_accounts" (
+    "legacy_user_id" integer PRIMARY KEY,
+    "original_username" text NOT NULL,
+    "original_email" text,
+    "disabled_at" text NOT NULL,
+    "disabled_reason" text NOT NULL,
+    "linked_team_id" integer,
+    "linked_by_user_id" integer,
+    "linked_reason" text,
+    "linked_at" text
+);
 """
 
 # Hot-path indexes (union of db.ensure_performance_indexes and migrate.py).
@@ -413,6 +482,32 @@ CREATE INDEX IF NOT EXISTS idx_submissions_user_problem_contest ON submissions(u
 CREATE INDEX IF NOT EXISTS idx_submissions_problem_contest_graded ON submissions(problem_id, contest_id, graded);
 CREATE INDEX IF NOT EXISTS idx_submissions_recent ON submissions(user_id, problem_id, correct, date);
 CREATE INDEX IF NOT EXISTS idx_submissions_date ON submissions(date);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_active_team_name ON teams(normalized_name) WHERE status != 'archived';
+CREATE UNIQUE INDEX IF NOT EXISTS uq_active_team_per_user ON team_memberships(user_id) WHERE status = 'active';
+CREATE UNIQUE INDEX IF NOT EXISTS uq_active_user_in_team ON team_memberships(team_id, user_id) WHERE status = 'active';
+CREATE UNIQUE INDEX IF NOT EXISTS uq_one_captain_per_team ON team_memberships(team_id) WHERE status = 'active' AND role = 'captain';
+CREATE UNIQUE INDEX IF NOT EXISTS uq_pending_team_invitation ON team_invitations(team_id, target_user_id) WHERE status = 'pending';
+CREATE UNIQUE INDEX IF NOT EXISTS uq_active_join_code ON team_join_codes(team_id) WHERE revoked_at IS NULL AND remaining_uses > 0;
+CREATE INDEX IF NOT EXISTS idx_team_audit_team_time ON team_audit_events(team_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_team_invite_target_status ON team_invitations(target_user_id, status, expires_at);
+"""
+
+TRIGGER_SQL = """
+CREATE TRIGGER IF NOT EXISTS trg_team_capacity_insert
+BEFORE INSERT ON team_memberships WHEN NEW.status = 'active'
+BEGIN
+    SELECT CASE WHEN (SELECT COUNT(*) FROM team_memberships
+        WHERE team_id = NEW.team_id AND status = 'active') >= 4
+        THEN RAISE(ABORT, 'team_capacity') END;
+END;
+CREATE TRIGGER IF NOT EXISTS trg_team_capacity_update
+BEFORE UPDATE OF status, team_id ON team_memberships
+WHEN NEW.status = 'active' AND OLD.status != 'active'
+BEGIN
+    SELECT CASE WHEN (SELECT COUNT(*) FROM team_memberships
+        WHERE team_id = NEW.team_id AND status = 'active') >= 4
+        THEN RAISE(ABORT, 'team_capacity') END;
+END;
 """
 
 PROBLEM_DB_SCHEMA_SQL = """
@@ -432,6 +527,7 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
     """Create every core table + index if absent.  Idempotent."""
     _exec_script(conn, SCHEMA_SQL)
     _exec_script(conn, INDEX_SQL)
+    conn.executescript(TRIGGER_SQL)
     # Older databases may predate submissions.zen -- add it defensively.
     cols = {row[1] for row in conn.execute("PRAGMA table_info(submissions)")}
     if "zen" not in cols:

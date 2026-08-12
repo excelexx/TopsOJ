@@ -160,6 +160,33 @@ problem attachments. Flask returns HTTP 413 for requests over the limit.
 MAX_UPLOAD_MB = _env_int("TOPSOJ_MAX_UPLOAD_MB", 64)
 MAX_CONTENT_LENGTH = MAX_UPLOAD_MB * 1024 * 1024
 
+# Self-service competition teams. The token pepper is deliberately separate
+# from Flask's session secret so either credential can be rotated independently.
+# Production startup will reject an empty pepper once team routes are enabled.
+TEAM_TOKEN_PEPPER = _env_str("TOPSOJ_TEAM_TOKEN_PEPPER", "")
+_TEAM_TOKEN_PEPPER_FILE = os.path.join(os.path.dirname(__file__), "team_token_pepper.txt")
+if not TEAM_TOKEN_PEPPER:
+    try:
+        with open(_TEAM_TOKEN_PEPPER_FILE, "r") as file:
+            TEAM_TOKEN_PEPPER = file.readline().strip()
+    except OSError:
+        pass
+if not TEAM_TOKEN_PEPPER:
+    TEAM_TOKEN_PEPPER = secrets.token_hex(48)
+    try:
+        with open(_TEAM_TOKEN_PEPPER_FILE, "w") as file:
+            file.write(TEAM_TOKEN_PEPPER)
+    except OSError as error:
+        sys.stderr.write(str(error))
+TEAM_REAUTH_SECONDS = _env_int("TOPSOJ_TEAM_REAUTH_SECONDS", 900)
+TEAM_INVITE_LIFETIME_SECONDS = _env_int(
+    "TOPSOJ_TEAM_INVITE_LIFETIME_SECONDS", 7 * 24 * 60 * 60
+)
+TEAM_JOIN_CODE_LIFETIME_SECONDS = _env_int(
+    "TOPSOJ_TEAM_JOIN_CODE_LIFETIME_SECONDS", 24 * 60 * 60
+)
+TEAM_MAX_JOIN_CODE_USES = 4
+
 """
 Operational / scaling environment variables (read directly in application.py and
 db.py rather than from this config, because they're needed before app.config is
