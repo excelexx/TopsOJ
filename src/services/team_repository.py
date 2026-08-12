@@ -152,6 +152,20 @@ class TeamTransaction:
             {"tid": team_id},
         )
 
+    def active_member_count(self, team_id):
+        row = self._one(
+            "SELECT COUNT(*) AS count FROM team_memberships "
+            "WHERE team_id=:tid AND status='active'",
+            {"tid": team_id},
+        )
+        return row["count"]
+
+    def membership_by_id(self, membership_id):
+        return self._one(
+            "SELECT * FROM team_memberships WHERE id=:mid",
+            {"mid": membership_id},
+        )
+
     def add_membership(self, team_id, user_id, role, actor_id):
         try:
             result = self._execute(
@@ -205,6 +219,13 @@ class TeamTransaction:
         except IntegrityError as exc:
             raise _translate_integrity(exc) from exc
 
+    def touch_team(self, team_id):
+        self._execute(
+            "UPDATE teams SET version=version+1,updated_at=datetime('now') "
+            "WHERE id=:tid",
+            {"tid": team_id},
+        )
+
     def increment_user_auth_version(self, user_id):
         self._execute(
             "UPDATE users SET auth_version=auth_version+1 WHERE id=:uid",
@@ -255,6 +276,12 @@ class TeamTransaction:
             {"digest": digest},
         )
 
+    def invitation_by_id(self, invitation_id):
+        return self._one(
+            "SELECT * FROM team_invitations WHERE id=:iid",
+            {"iid": invitation_id},
+        )
+
     def pending_invitations_for_user(self, user_id):
         return self._all(
             "SELECT i.*,t.name AS team_name,u.username AS inviter_username "
@@ -272,6 +299,24 @@ class TeamTransaction:
             {"status": status, "iid": invitation_id},
         )
         return result.rowcount == 1
+
+    def revoke_pending_invitations(self, *, team_id=None, target_user_id=None):
+        clauses = ["status='pending'"]
+        params = {}
+        if team_id is not None:
+            clauses.append("team_id=:tid")
+            params["tid"] = team_id
+        if target_user_id is not None:
+            clauses.append("target_user_id=:uid")
+            params["uid"] = target_user_id
+        if len(clauses) == 1:
+            raise ValueError("A team or target user is required.")
+        result = self._execute(
+            "UPDATE team_invitations SET status='revoked',"
+            "resolved_at=datetime('now') WHERE " + " AND ".join(clauses),
+            params,
+        )
+        return result.rowcount
 
     def revoke_live_join_codes(self, team_id):
         self._execute(
@@ -297,6 +342,14 @@ class TeamTransaction:
         return self._one(
             "SELECT * FROM team_join_codes WHERE code_digest=:digest",
             {"digest": digest},
+        )
+
+    def active_join_code(self, team_id):
+        return self._one(
+            "SELECT * FROM team_join_codes WHERE team_id=:tid "
+            "AND revoked_at IS NULL AND remaining_uses>0 "
+            "AND expires_at>datetime('now') ORDER BY id DESC LIMIT 1",
+            {"tid": team_id},
         )
 
     def consume_join_code(self, code_id):
