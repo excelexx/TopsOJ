@@ -4,6 +4,19 @@ from application import db
 from test_team_routes import PASSWORD, login_as, seed_user
 
 
+def test_team_creation_explains_that_team_email_is_not_needed(client, database):
+    seed_user(1, "captain")
+    login_as(client, 1, "captain")
+
+    response = client.get("/teams")
+
+    assert response.status_code == 200
+    assert b"Do not create a team email" in response.data
+    assert b"do not share passwords" in response.data
+    assert b"invite people by" in response.data
+    assert b"up to four" in response.data
+
+
 def test_member_sees_roster_but_not_management_or_audit(client, database):
     seed_user(1, "captain")
     seed_user(2, "member")

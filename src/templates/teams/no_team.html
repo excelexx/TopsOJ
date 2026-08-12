@@ -11,6 +11,29 @@
         <p class="lead">Every member uses their own TopsOJ account. Teams can have up to four people.</p>
     </header>
 
+    <aside class="alert alert-info mb-5" aria-labelledby="team-account-guide-title">
+        <h2 id="team-account-guide-title" class="h4">No team email or shared account is needed</h2>
+        <p><strong>Do not create a team email, and do not share passwords.</strong> A TopsOJ team is
+            connected to each member's existing personal account. Everyone signs in separately, so
+            their identity, submissions, points, and account security remain intact.</p>
+        <ol class="mb-3 ps-4">
+            <li class="mb-2"><strong>Choose one captain.</strong> The captain signs in to their own
+                TopsOJ account and creates the team using the form below.</li>
+            <li class="mb-2"><strong>Enter only a team name.</strong> This is the public team display
+                name—not an email address, username, or new login.</li>
+            <li class="mb-2"><strong>Add the other members.</strong> After creation, invite people by
+                their TopsOJ usernames or create a one-time join code. Each person must already have
+                or create their own personal TopsOJ account.</li>
+            <li class="mb-2"><strong>Have each member accept.</strong> Invited users sign in to their
+                own accounts, open the Teams page, and accept the invitation or enter the join code.</li>
+            <li><strong>Review the roster.</strong> A team can contain up to four people total. The
+                captain can appoint co-captains, remove members, rotate join codes, or transfer
+                captaincy from the team dashboard.</li>
+        </ol>
+        <p class="mb-0">Never send anyone your TopsOJ password. Tournament registration and approval
+            will link this team separately when that tournament workflow is enabled.</p>
+    </aside>
+
     <div class="row g-4">
         <section class="col-lg-6" aria-labelledby="create-team-title">
             <div class="card h-100"><div class="card-body p-4">
@@ -18,7 +41,8 @@
                 <form method="post" action="{{ url_for('teams.dashboard') }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <label class="form-label" for="team-name">Team name</label>
-                    <input class="form-control mb-3" id="team-name" name="name" required minlength="3" maxlength="48">
+                    <input class="form-control" id="team-name" name="name" required minlength="3" maxlength="48" aria-describedby="team-name-help">
+                    <div id="team-name-help" class="form-text mb-3">Use your team's display name. Do not enter an email address.</div>
                     <button class="btn btn-primary" type="submit">Create team</button>
                 </form>
             </div></div>
@@ -26,6 +50,7 @@
         <section class="col-lg-6" aria-labelledby="join-team-title">
             <div class="card h-100"><div class="card-body p-4">
                 <h2 id="join-team-title" class="h4">Join with a code</h2>
+                <p class="text-muted">Sign in to your personal account, then paste the code your captain gave you.</p>
                 <form method="post" action="{{ url_for('teams.join') }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <label class="form-label" for="join-code">Join code</label>
