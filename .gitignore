@@ -26,6 +26,7 @@ src/backups
 .vscode
 src/problemdatabase.db
 .claude/
+.worktrees/
 # Flask-Session server-side session store (runtime artifact)
 /session
 session/
