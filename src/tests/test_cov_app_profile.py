@@ -4,8 +4,9 @@ Covers ``/users/<username>/profile/userinfo``, ``/users/<username>/profile/
 customize/<num>``, ``/users/<username>/profile/edit``, ``/rankings`` and
 ``/submissions`` in application.py: the medal/gradient ladders, the
 per-card visibility bitmask, the owner/SUPERADMIN permission gates, the
-organizations tab, the empty-leaderboard redirect and the hidden-scoreboard
-contest lockout.
+organizations tab, the empty-leaderboard redirect and the public-submission
+visibility predicate that hides rows belonging to a running contest with a
+hidden scoreboard.
 """
 
 import pytest
@@ -627,63 +628,100 @@ def test_submissions_paginates_in_blocks_of_fifty(client, database):
     assert junk.count("status-chip status-chip--") == 50
 
 
-def _seed_hidden_contest(database, uid):
+def _add_contest(database, cid, *, scoreboard_visible, end="+1 hour"):
     database.execute(
         "INSERT INTO contests (id, name, start, end, scoreboard_visible) VALUES "
-        "('live', 'Live', datetime('now', '-1 hour'), datetime('now', '+1 hour'), 0)"
+        "(?, ?, datetime('now', '-2 hours'), datetime('now', ?), ?)",
+        cid,
+        cid.title(),
+        end,
+        scoreboard_visible,
     )
+
+
+def _contest_submission(database, cid, uid=1, pid="p1"):
     database.execute(
-        "INSERT INTO contest_users (contest_id, user_id) VALUES ('live', ?)", uid
+        "INSERT INTO submissions (user_id, problem_id, contest_id, correct, submitted) "
+        "VALUES (?, ?, ?, 1, 'answer')",
+        uid,
+        pid,
+        cid,
     )
 
 
-def test_submissions_blocked_during_a_hidden_scoreboard_contest(client, database):
+# ``public_submission_predicate`` (services/submission_visibility.py) is now the
+# only gate on this page: instead of locking a contestant out of /submissions
+# entirely, the route filters out the rows that would leak a frozen scoreboard.
+
+
+def test_submissions_hide_rows_from_a_live_hidden_scoreboard_contest(client, database):
     _seed_submissions(database)
-    _seed_hidden_contest(database, 1)
+    _add_contest(database, "live", scoreboard_visible=0)
+    _contest_submission(database, "live")
+
+    anon = client.get("/submissions")
+    assert anon.status_code == 200
+    assert anon.data.decode().count("status-chip status-chip--") == 3
+
+    # The author of the hidden row does not get to see it either, and is no
+    # longer redirected away from the page.
     _login(client, "alice")
+    author = client.get("/submissions")
+    assert author.status_code == 200
+    assert author.data.decode().count("status-chip status-chip--") == 3
 
-    resp = client.get("/submissions")
-
-    assert resp.status_code == 302
-    assert resp.headers["Location"].endswith("/")
-
-    followed = client.get("/submissions", follow_redirects=True).data.decode()
-    assert "You cannot view submissions while in a contest" in followed
-
-
-def test_submissions_lockout_does_not_apply_to_other_users(client, database):
-    _seed_submissions(database)
-    _seed_hidden_contest(database, 1)
+    # Neither does an admin: the predicate has no permission escape hatch.
+    _grant(database, 2, 1)  # ADMIN
     _login(client, "bob")
-
-    resp = client.get("/submissions")
-
-    assert resp.status_code == 200
-    assert resp.data.decode().count("status-chip status-chip--") == 3
+    admin = client.get("/submissions")
+    assert admin.status_code == 200
+    assert admin.data.decode().count("status-chip status-chip--") == 3
 
 
-def test_submissions_admins_bypass_the_contest_lockout(client, database):
+def test_submissions_show_rows_from_a_visible_scoreboard_contest(client, database):
     _seed_submissions(database)
-    _grant(database, 1, 1)  # ADMIN
-    _seed_hidden_contest(database, 1)
+    _add_contest(database, "open", scoreboard_visible=1)
+    _contest_submission(database, "open")
     _login(client, "alice")
 
     resp = client.get("/submissions")
 
     assert resp.status_code == 200
-    assert resp.data.decode().count("status-chip status-chip--") == 3
+    assert resp.data.decode().count("status-chip status-chip--") == 4
 
 
-def test_submissions_visible_scoreboard_contest_does_not_block(client, database):
+def test_submissions_show_hidden_contest_rows_once_it_has_ended(client, database):
     _seed_submissions(database)
-    database.execute(
-        "INSERT INTO contests (id, name, start, end, scoreboard_visible) VALUES "
-        "('open', 'Open', datetime('now', '-1 hour'), datetime('now', '+1 hour'), 1)"
-    )
-    database.execute("INSERT INTO contest_users (contest_id, user_id) VALUES ('open', 1)")
-    _login(client, "alice")
+    _add_contest(database, "past", scoreboard_visible=0, end="-1 hour")
+    _contest_submission(database, "past")
 
-    assert client.get("/submissions").status_code == 200
+    resp = client.get("/submissions")
+
+    assert resp.status_code == 200
+    assert resp.data.decode().count("status-chip status-chip--") == 4
+
+
+def test_submissions_show_rows_whose_contest_row_was_deleted(client, database):
+    _seed_submissions(database)
+    # A dangling contest_id must not silently swallow the submission.
+    _contest_submission(database, "gone-forever")
+
+    resp = client.get("/submissions")
+
+    assert resp.status_code == 200
+    assert resp.data.decode().count("status-chip status-chip--") == 4
+
+
+def test_submissions_filters_still_apply_on_top_of_the_visibility_gate(client, database):
+    _seed_submissions(database)
+    _add_contest(database, "live", scoreboard_visible=0)
+    _contest_submission(database, "live")
+
+    body = client.get("/submissions?username=alice").data.decode()
+
+    # alice has two public submissions plus the hidden contest one.
+    assert body.count("status-chip status-chip--") == 2
+    assert 'data-pages="1"' in body
 
 
 def test_submissions_unknown_username_filter_yields_an_empty_board(client, database):

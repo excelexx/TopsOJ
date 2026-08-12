@@ -3,7 +3,8 @@
 Exercises /api/problems (paging, title search, solved filter, point clamping,
 authenticated vs anonymous), /api/submitproblem, /api/publicproblem,
 /api/privateproblem, /api/problemanswer, /api/problemsolved and
-/api/problemrecommend.
+/api/problemrecommend, plus the team-account gate on the HTML
+``POST /problem/<id>`` counterpart of /api/submitproblem.
 """
 
 import json
@@ -327,24 +328,103 @@ def test_submit_problem_requires_login(client, database):
     )
 
 
-def test_submit_problem_rejects_key_bound_to_falsy_or_missing_user(client, database):
+def test_submit_problem_rejects_keys_whose_user_is_gone_or_disabled(client, database):
+    """Bearer keys are now resolved with a JOIN onto a usable ``users`` row.
+
+    A key that points at a deleted, banned, unverified or legacy team-account
+    user no longer authenticates at all, so it is refused by
+    ``api_login_required`` rather than reaching the view.
+    """
     _problem(database, "p1", "P1")
 
-    # A key row whose id is 0 authenticates but resolves to no real user.
-    zero = _api_key(database, "22222222-2222-2222-2222-222222222222", 0)
-    response = client.post(
-        "/api/submitproblem", data={"problem_id": "p1", "answer": "42"}, headers=zero
-    )
-    assert response.status_code == 401
-    assert _message(response) == "Unauthorized"
-
-    # A key pointing at a deleted user gets past the id check but finds no row.
     orphan = _api_key(database, "33333333-3333-3333-3333-333333333333", 999)
     response = client.post(
         "/api/submitproblem", data={"problem_id": "p1", "answer": "42"}, headers=orphan
     )
+    assert response.status_code == 401
+    assert _message(response) == "Unauthorized"
+
+    _user(database, uid=5, username="banned")
+    database.execute("UPDATE users SET banned=1 WHERE id=5")
+    banned = _api_key(database, "44444444-4444-4444-4444-444444444444", 5)
+    response = client.post(
+        "/api/submitproblem", data={"problem_id": "p1", "answer": "42"}, headers=banned
+    )
+    assert response.status_code == 401
+    assert _message(response) == "Unauthorized"
+
+    assert database.execute("SELECT COUNT(*) AS c FROM submissions")[0]["c"] == 0
+
+
+def test_submit_problem_rejects_a_key_bound_to_user_id_zero(client, database):
+    """User id 0 authenticates but is falsy, so the view refuses it itself."""
+    _problem(database, "p1", "P1")
+    database.execute(
+        (
+            "INSERT INTO users (id, username, password, email, join_date, verified, "
+            "total_points) VALUES (0, 'zero', 'pw', 'zero@example.test', "
+            "datetime('now'), 1, 0)"
+        )
+    )
+    zero = _api_key(database, "22222222-2222-2222-2222-222222222222", 0)
+
+    response = client.post(
+        "/api/submitproblem", data={"problem_id": "p1", "answer": "42"}, headers=zero
+    )
+
+    assert response.status_code == 401
+    assert _message(response) == "Unauthorized"
+    assert database.execute("SELECT COUNT(*) AS c FROM submissions")[0]["c"] == 0
+
+
+def test_submit_problem_reports_a_user_deleted_after_session_validation(
+    client, database, monkeypatch
+):
+    """The view's own ``User not found`` guard still fires.
+
+    ``validate_session_account()`` normally tears down a session whose user row
+    has vanished, so this branch is only reachable when the row disappears
+    between that check and the view's lookup. Neutralise the guard to stand in
+    for that race and assert the view refuses rather than crashing.
+    """
+    import application
+
+    _problem(database, "p1", "P1")
+    monkeypatch.setattr(application, "validate_session_account", lambda: True)
+    _login(client, uid=999, username="ghost")
+
+    response = client.post(
+        "/api/submitproblem", data={"problem_id": "p1", "answer": "42"}
+    )
+
     assert response.status_code == 404
     assert _message(response) == "User not found"
+    assert database.execute("SELECT COUNT(*) AS c FROM submissions")[0]["c"] == 0
+
+
+def test_problem_page_refuses_submissions_from_a_team_account_session(
+    client, database, monkeypatch
+):
+    """The HTML counterpart of /api/submitproblem keeps its team-account gate.
+
+    Legacy team accounts cannot log in any more and the session guard revokes
+    any session pointing at one, so ``views.problem.problem()``'s gate is
+    defence in depth; bypass only the guard to exercise it.
+    """
+    import application
+
+    _user(database, uid=1, username="teamacct")
+    database.execute("UPDATE users SET team_account=1 WHERE id=1")
+    _problem(database, "p1", "P1", flag="42")
+    monkeypatch.setattr(application, "validate_session_account", lambda: True)
+    _login(client)
+
+    response = client.post("/problem/p1", data={"answer": "42"})
+
+    assert response.status_code == 400
+    assert b"allowed to submit to problems" in response.data
+    assert database.execute("SELECT COUNT(*) AS c FROM submissions")[0]["c"] == 0
+    assert database.execute("SELECT COUNT(*) AS c FROM problem_solved")[0]["c"] == 0
 
 
 def test_submit_problem_validates_problem_and_answer(client, database):

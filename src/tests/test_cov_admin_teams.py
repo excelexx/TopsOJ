@@ -11,17 +11,28 @@ codebase and both are exercised:
   (``full_name`` / ``roles_text`` / ``position`` / ``active`` columns plus the
   ``team_member_details`` / ``team_member_additional_info`` /
   ``team_member_flex_items`` child tables).
+
+The competition-team console (``/admin/teams``) that replaced the deleted
+``/admin/createteamaccount`` form is covered at the end of the module; its
+tables *are* part of the shared fixture.
 """
 
-import builtins
 import json
-import os
+import time
 
 import pytest
-from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.security import generate_password_hash
 
 from application import app
 from helpers import USER_PERM
+from services.team_security import InvalidTeamNameError
+from services.teams import (
+    ForbiddenTeamAction,
+    TeamError,
+    TeamNotFoundError,
+    TeamStateError,
+    UserNotEligibleError,
+)
 from views import admin as admin_view
 
 
@@ -692,187 +703,254 @@ def test_admin_team_endpoint_scopes_dashboard_to_the_logged_in_member(client, da
 
 
 # ---------------------------------------------------------------------------
-# create_team_account
+# create_team_account - the retired shared-login creator
+#
+# The security hardening on ``main`` deleted
+# ``templates/admin/createteamaccount.html`` and reduced the view to a redirect
+# onto the self-service competition-team console. There is no longer any input
+# validation, password hashing or ``metadata/users`` profile scaffolding to
+# test: the point of the route now is that it creates *nothing*.
 # ---------------------------------------------------------------------------
 
 
-def test_create_team_account_get_renders_form(client, team_admin):
+def _user_snapshot(database):
+    return sorted(
+        row["username"] for row in database.execute("SELECT username FROM users")
+    )
+
+
+def test_create_team_account_get_redirects_to_the_competition_console(client, team_admin):
     response = client.get("/admin/createteamaccount")
-    assert response.status_code == 200
-    assert b"<form" in response.data
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/admin/teams")
+
+    # ...and following it lands on the competition console, not a creation form.
+    landed = client.get("/admin/createteamaccount", follow_redirects=True)
+    assert landed.status_code == 200
+    assert b"Competition teams" in landed.data
+    assert b"createteamaccount" not in landed.data
+    assert _user_snapshot(team_admin) == ["member_user", "teamadmin"]
 
 
 @pytest.mark.parametrize(
-    "payload, status, message",
+    "payload",
     [
-        (
-            {
-                "username": "",
-                "password": "longenough",
-                "confirmation": "longenough",
-                "email": "a@b.com",
-            },
-            400,
-            b"Invalid username",
-        ),
-        (
-            {
-                "username": "bad name!",
-                "password": "longenough",
-                "confirmation": "longenough",
-                "email": "a@b.com",
-            },
-            400,
-            b"Invalid username",
-        ),
-        (
-            {
-                "username": "team",
-                "password": "short",
-                "confirmation": "short",
-                "email": "a@b.com",
-            },
-            400,
-            b"Password must be at least 8 characters",
-        ),
-        (
-            {
-                "username": "team",
-                "password": "longenough",
-                "confirmation": "different",
-                "email": "a@b.com",
-            },
-            400,
-            b"Passwords do not match",
-        ),
-        (
-            {
-                "username": "team",
-                "password": "longenough",
-                "confirmation": "longenough",
-                "email": "a+tag@b.com",
-            },
-            400,
-            b"Plus character not allowed in email",
-        ),
+        # Formerly rejected with 400 "Invalid username".
+        {
+            "username": "",
+            "password": "longenough",
+            "confirmation": "longenough",
+            "email": "a@b.com",
+        },
+        # Formerly rejected with 400 "Password must be at least 8 characters".
+        {
+            "username": "team",
+            "password": "short",
+            "confirmation": "short",
+            "email": "a@b.com",
+        },
+        # Formerly rejected with 409 "Username already exists".
+        {
+            "username": "teamadmin",
+            "password": "longenough",
+            "confirmation": "longenough",
+            "email": "fresh@example.com",
+        },
+        # Formerly the success case: a bracketed name bypassed verify_text and
+        # produced a verified team_account user plus a profile directory.
+        {
+            "username": "MATHCOUNTS[2024]",
+            "password": "longenough",
+            "confirmation": "longenough",
+            "email": "Team@Example.com",
+        },
     ],
+    ids=["blank-username", "short-password", "duplicate-username", "formerly-valid"],
 )
-def test_create_team_account_rejects_bad_input(
-    client, team_admin, payload, status, message
+def test_create_team_account_post_no_longer_branches_on_its_payload(
+    client, team_admin, payload
 ):
+    """Valid and invalid payloads are now indistinguishable: one redirect, no
+    row written, so no shared team login can be minted from this endpoint."""
     response = client.post("/admin/createteamaccount", data=payload)
-    assert response.status_code == status
-    assert message in response.data
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/admin/teams")
+
+    assert _user_snapshot(team_admin) == ["member_user", "teamadmin"]
     assert (
         team_admin.execute("SELECT COUNT(*) AS c FROM users WHERE team_account=1")[0]["c"]
         == 0
     )
 
 
-def test_create_team_account_rejects_duplicate_username_and_email(client, team_admin):
-    team_admin.execute(
-        (
-            "INSERT INTO users (id, username, password, email, join_date, verified) "
-            "VALUES (50, 'taken', 'x', 'taken@example.com', datetime('now'), 1)"
-        )
-    )
-
-    duplicate_name = client.post(
-        "/admin/createteamaccount",
-        data={
-            "username": "taken",
-            "password": "longenough",
-            "confirmation": "longenough",
-            "email": "fresh@example.com",
-        },
-    )
-    assert duplicate_name.status_code == 409
-    assert b"Username already exists" in duplicate_name.data
-
-    duplicate_email = client.post(
-        "/admin/createteamaccount",
-        data={
-            "username": "fresh",
-            "password": "longenough",
-            "confirmation": "longenough",
-            "email": "TAKEN@example.com",
-        },
-    )
-    assert duplicate_email.status_code == 409
-    assert b"Email already exists" in duplicate_email.data
-
-    assert team_admin.execute("SELECT COUNT(*) AS c FROM users")[0]["c"] == 3
-
-
-@pytest.fixture
-def posix_style_user_paths(monkeypatch):
-    """Let ``metadata/users/<...>`` writes work on Windows.
-
-    ``create_team_account`` builds the directory name from the raw cs50 result
-    list, i.e. ``metadata/users/[{'id': 3}]``. That is a legal name on the POSIX
-    deployment targets but NTFS reads the ``:`` as an alternate-data-stream
-    separator and rejects it, so the two filesystem primitives are wrapped to
-    substitute the colon. Every intercepted path is recorded so the test can
-    assert on the exact path the route asked for.
-    """
-    recorded = {"dirs": [], "files": []}
-    real_makedirs = os.makedirs
-    real_open = builtins.open
-
-    def _nt_safe(path):
-        return path.replace(":", "_")
-
-    def fake_makedirs(name, *args, **kwargs):
-        if isinstance(name, str) and name.startswith("metadata/users/"):
-            recorded["dirs"].append(name)
-            name = _nt_safe(name)
-        return real_makedirs(name, *args, **kwargs)
-
-    def fake_open(file, *args, **kwargs):
-        if isinstance(file, str) and file.startswith("metadata/users/"):
-            recorded["files"].append(file)
-            file = _nt_safe(file)
-        return real_open(file, *args, **kwargs)
-
-    monkeypatch.setattr(os, "makedirs", fake_makedirs)
-    monkeypatch.setattr(builtins, "open", fake_open)
-    return recorded
-
-
-def test_create_team_account_creates_verified_team_user(
-    client, team_admin, tmp_path, monkeypatch, posix_style_user_paths
-):
-    monkeypatch.chdir(tmp_path)
+def test_create_team_account_is_still_admin_only(client, database):
+    _add_user(database, 2, "member_user")
+    _login(client, "member_user")
 
     response = client.post(
         "/admin/createteamaccount",
         data={
-            "username": "MATHCOUNTS[2024]",
+            "username": "sneaky",
             "password": "longenough",
             "confirmation": "longenough",
-            "email": "Team@Example.com",
+            "email": "sneaky@example.com",
         },
     )
-    assert response.status_code == 200
+    assert response.status_code == 302
+    # admin_required bounces to the site root, *not* to /admin/teams.
+    assert response.headers["Location"] == "/"
+    assert _user_snapshot(database) == ["member_user"]
 
-    user = team_admin.execute("SELECT * FROM users WHERE username='MATHCOUNTS[2024]'")[0]
-    # Bracketed team names bypass verify_text on purpose.
-    assert user["team_account"] == 1
-    assert user["verified"] == 1
-    assert user["email"] == "team@example.com"
-    assert check_password_hash(user["password"], "longenough")
 
-    expected_dir = "metadata/users/" + str([{"id": user["id"]}])
-    assert posix_style_user_paths["dirs"] == [expected_dir]
-    assert posix_style_user_paths["files"] == [
-        expected_dir + "/profile.md",
-        expected_dir + "/profile.html",
-    ]
-    created = (
-        tmp_path / "metadata" / "users" / (str([{"id": user["id"]}]).replace(":", "_"))
+# ---------------------------------------------------------------------------
+# competition team administration (the replacement subsystem)
+# ---------------------------------------------------------------------------
+
+
+def _seed_competition_team(client, name="Alpha Squad"):
+    """Create a real team through the self-service route, then restore the
+    admin session so the /admin/teams console can be exercised."""
+    _login(client, "member_user")
+    response = client.post("/teams", data={"name": name})
+    assert response.status_code == 302, "team creation is a precondition here"
+    _login(client, "teamadmin")
+
+
+def _confirm_password(client):
+    with client.session_transaction() as state:
+        state["password_confirmed_at"] = int(time.time())
+
+
+def test_competition_teams_rejects_an_unknown_status_filter(client, team_admin):
+    """``admin_search`` raises ``TeamStateError`` for a filter outside the
+    allow-list; the view turns that into 409 rather than a 500."""
+    _seed_competition_team(client)
+
+    ok = client.get("/admin/teams?q=Alpha&status=active")
+    assert ok.status_code == 200
+    assert b"Alpha Squad" in ok.data
+
+    rejected = client.get("/admin/teams?status=deleted")
+    assert rejected.status_code == 409
+    assert b"Invalid team status filter." in rejected.data
+    # The console still works afterwards; the filter was rejected, not the user.
+    assert client.get("/admin/teams").status_code == 200
+
+
+def test_competition_team_detail_reports_unknown_team_as_404(client, team_admin):
+    _seed_competition_team(client)
+
+    found = client.get("/admin/teams/1")
+    assert found.status_code == 200
+    assert b"Alpha Squad" in found.data
+
+    missing = client.get("/admin/teams/9999")
+    assert missing.status_code == 404
+    assert b"Team not found." in missing.data
+
+
+def test_competition_team_console_rechecks_permissions_against_the_database(
+    client, team_admin
+):
+    """The session perm set gets a request past ``admin_required``, but the
+    service re-reads ``user_perms``; a revoked admin is refused with 403."""
+    _seed_competition_team(client)
+    team_admin.execute("DELETE FROM user_perms WHERE user_id=1")
+
+    listing = client.get("/admin/teams")
+    assert listing.status_code == 403
+    assert b"Administrator permission is required." in listing.data
+
+    detail = client.get("/admin/teams/1")
+    assert detail.status_code == 403
+    assert b"Administrator permission is required." in detail.data
+
+
+def test_competition_team_rename_rejects_an_invalid_name_with_400(client, team_admin):
+    _seed_competition_team(client)
+    _confirm_password(client)
+
+    response = client.post(
+        "/admin/teams/1/rename",
+        data={"name": "no", "reason": "typo in the roster"},
     )
-    assert (created / "profile.md").exists()
-    assert (created / "profile.html").exists()
+    assert response.status_code == 400
+    assert b"Team names must be 3-48 characters" in response.data
+    assert team_admin.execute("SELECT name FROM teams WHERE id=1")[0]["name"] == (
+        "Alpha Squad"
+    )
+
+    accepted = client.post(
+        "/admin/teams/1/rename",
+        data={"name": "Beta Squad", "reason": "captain requested rename"},
+    )
+    assert accepted.status_code == 302
+    assert accepted.headers["Location"].endswith("/admin/teams/1")
+    assert team_admin.execute("SELECT name FROM teams WHERE id=1")[0]["name"] == (
+        "Beta Squad"
+    )
+
+
+def test_competition_team_captain_transfer_rejects_a_missing_user_id(client, team_admin):
+    """``int(None)`` raises ``TypeError``, which is neither a ``TeamError`` nor a
+    ``ValueError``; the fallback arm of ``_competition_team_error`` answers 400."""
+    _seed_competition_team(client)
+    _confirm_password(client)
+    captain_before = team_admin.execute("SELECT captain_user_id FROM teams WHERE id=1")[
+        0
+    ]["captain_user_id"]
+
+    response = client.post(
+        "/admin/teams/1/captain", data={"reason": "captain went inactive"}
+    )
+    assert response.status_code == 400
+    assert (
+        team_admin.execute("SELECT captain_user_id FROM teams WHERE id=1")[0][
+            "captain_user_id"
+        ]
+        == captain_before
+    )
+
+
+@pytest.mark.parametrize(
+    "error, expected",
+    [
+        (TeamNotFoundError("gone"), ("gone", 404)),
+        (ForbiddenTeamAction("not yours"), ("not yours", 403)),
+        (UserNotEligibleError("not eligible"), ("not eligible", 403)),
+        (TeamStateError("conflict"), ("conflict", 409)),
+        (InvalidTeamNameError("bad name"), ("bad name", 400)),
+        (ValueError("bad value"), ("bad value", 400)),
+        # An unclassified failure still degrades to a client error, never 500.
+        (TeamError("unclassified"), ("unclassified", 400)),
+    ],
+)
+def test_competition_team_error_maps_every_domain_failure_to_a_status(error, expected):
+    """The whole mapping in one place, including the arms the routes above
+    cannot reach. The message is echoed verbatim so admins see the real cause."""
+    assert admin_view._competition_team_error(error) == expected
+
+
+def test_admin_team_rate_key_is_scoped_per_administrator(client, database):
+    """The limiter key must isolate admins from each other rather than sharing
+    one bucket, and must still work before a session exists."""
+    _add_user(database, 1, "teamadmin", perms=("ADMIN",))
+    _login(client, "teamadmin")
+
+    with app.test_request_context("/admin/teams/1/status"):
+        from flask import session as flask_session
+
+        flask_session["user_id"] = 1
+        assert admin_view._admin_team_rate_key() == "team-admin:1"
+        flask_session["user_id"] = 2
+        assert admin_view._admin_team_rate_key() == "team-admin:2"
+
+    # Anonymous callers fall back to the peer address, so one unauthenticated
+    # client cannot exhaust every other client's allowance.
+    with app.test_request_context(
+        "/admin/teams/1/status", environ_base={"REMOTE_ADDR": "203.0.113.9"}
+    ):
+        assert admin_view._admin_team_rate_key() == "team-admin:203.0.113.9"
 
 
 # ---------------------------------------------------------------------------

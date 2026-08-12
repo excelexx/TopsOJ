@@ -5,11 +5,13 @@ Covers the branches of application.py that the older suites never reach:
 * ``/subfile/<contest_id>/<problem_id>/<uid>`` -- every authorisation gate,
   the path-traversal guard and the "newest file wins" download.
 * ``/dl/<contest_id>/<problem_id>.zip`` for a contest that does not exist.
-* ``/login`` captcha failure, the 2FA e-mail branches and the annual-report
-  session flag.
+* ``/login`` captcha failure, the disabled-identity rejections and the
+  annual-report session flag.
 * ``/register`` weak-password and captcha rejections.
-* ``/confirmregister``, ``/cancelregister`` and ``/confirmlogin`` token
-  handling (invalid, expired, no matching row, success).
+* ``/confirmregister`` and ``/cancelregister`` token handling (invalid,
+  expired, no matching row, success).
+* the removal of the legacy e-mail 2FA identities (``/confirmlogin/<token>``
+  and ``/settings/toggle2fa``) and the session revocation that replaced them.
 * ``/forgotpassword`` captcha failure and mail-delivery failure.
 * ``/resetpassword/<token>`` short-password rejection.
 * ``/settings/apikeys`` and ``/settings/delapikey/<apikey>``.
@@ -374,36 +376,50 @@ def test_login_rejected_when_captcha_fails(client, database, monkeypatch):
         assert "user_id" not in sess
 
 
-def test_login_2fa_sends_confirmation_email(client, database, monkeypatch):
+def test_login_no_longer_sends_a_two_factor_email(client, database, monkeypatch):
+    """The e-mail 2FA step was removed: a ``twofa=1`` row logs straight in.
+
+    The stored ``twofa`` column survives for old rows but is no longer consulted,
+    so no confirmation mail may be sent and the session must be fully
+    established by the POST itself.
+    """
     make_user(database, 1, "twofactor", twofa=1)
-    sent = {}
-
-    def fake_send_email(subject, sender, recipients, text):
-        sent["to"] = recipients
-        return True
-
+    sent = []
     monkeypatch.setitem(app.config, "TESTING", False)
-    monkeypatch.setattr(application, "send_email", fake_send_email)
+    monkeypatch.setattr(application, "send_email", lambda *a, **k: sent.append(a) or True)
 
     result = login(client, "twofactor")
 
-    assert result.status_code == 200
-    assert b"confirmation email has been sent" in result.data
-    assert sent["to"] == ["twofactor@example.com"]
-    # 2FA must not log the user in until the emailed link is opened.
+    assert result.status_code == 302
+    assert result.headers["Location"] == "/"
+    assert sent == []
+    with client.session_transaction() as sess:
+        assert sess["user_id"] == 1
+        assert sess["username"] == "twofactor"
+        assert sess["auth_version"] == 1
+
+
+def test_login_rejects_a_team_account_identity(client, database):
+    """Team logins moved to the teams subsystem; the shared identity is dead."""
+    make_user(database, 1, "teamacct")
+    database.execute("UPDATE users SET team_account=1 WHERE id=1")
+
+    result = login(client, "teamacct")
+
+    assert result.status_code == 403
+    assert b"This account is disabled" in result.data
     with client.session_transaction() as sess:
         assert "user_id" not in sess
 
 
-def test_login_2fa_reports_mail_delivery_failure(client, database, monkeypatch):
-    make_user(database, 1, "twofactor", twofa=1)
-    monkeypatch.setitem(app.config, "TESTING", False)
-    monkeypatch.setattr(application, "send_email", lambda *a, **k: False)
+def test_login_rejects_a_non_active_account_status(client, database):
+    make_user(database, 1, "retired")
+    database.execute("UPDATE users SET account_status='disabled' WHERE id=1")
 
-    result = login(client, "twofactor")
+    result = login(client, "retired")
 
-    assert result.status_code == 503
-    assert b"unable to send the login confirmation email" in result.data
+    assert result.status_code == 403
+    assert b"This account is disabled" in result.data
     with client.session_transaction() as sess:
         assert "user_id" not in sess
 
@@ -587,8 +603,9 @@ def test_confirm_register_rejects_already_verified_account(client, database):
         assert "user_id" not in sess
 
 
-def test_confirm_register_verifies_and_logs_in(client, database, monkeypatch, tmp_path,
-                                               user_metadata_cleanup):
+def test_confirm_register_verifies_and_logs_in(
+    client, database, monkeypatch, tmp_path, user_metadata_cleanup
+):
     make_user(
         database, 5, "pending", email="pending@example.com", verified=0, perms=("ADMIN",)
     )
@@ -681,37 +698,15 @@ def test_cancel_register_removes_pending_account(client, database):
 
 
 # ---------------------------------------------------------------------------
-# /confirmlogin/<token>
+# The legacy e-mail-link identities, and the session revocation replacing them
 # ---------------------------------------------------------------------------
-def test_confirm_login_rejects_garbage_token(client, database):
-    result = client.get("/confirmlogin/not-a-jwt")
+def test_confirmlogin_route_no_longer_exists(client, database):
+    """A signed, unexpired login token is no longer an authentication factor.
 
-    assert result.status_code == 400
-    assert b"Invalid login verification link" in result.data
-
-
-def test_confirm_login_rejects_expired_token(client, database):
-    make_user(database, 1, "twofactor", email="twofactor@example.com", twofa=1)
-    token = create_jwt({"email": "twofactor@example.com"}, SECRET, -1)
-
-    result = client.get("/confirmlogin/" + token)
-
-    assert result.status_code == 401
-    assert b"expired" in result.data
-
-
-def test_confirm_login_rejects_token_for_unknown_email(client, database):
-    token = create_jwt({"email": "nobody@example.com"}, SECRET)
-
-    result = client.get("/confirmlogin/" + token)
-
-    assert result.status_code == 400
-    assert b"Login verification link invalid" in result.data
-    with client.session_transaction() as sess:
-        assert "user_id" not in sess
-
-
-def test_confirm_login_logs_the_user_in(client, database):
+    ``/confirmlogin/<token>`` used to log a 2FA account in from a mailed JWT.
+    The route was deleted, so the exact token the old flow issued must now be
+    inert: no handler, no route, no session.
+    """
     make_user(
         database,
         3,
@@ -724,11 +719,65 @@ def test_confirm_login_logs_the_user_in(client, database):
 
     result = client.get("/confirmlogin/" + token)
 
-    assert result.status_code == 302
-    assert result.headers["Location"].endswith("/")
+    assert result.status_code == 404
     with client.session_transaction() as sess:
-        assert sess["user_id"] == 3
-        assert sess["perms"] == {USER_PERM["CONTENT_MANAGER"]}
+        assert "user_id" not in sess
+    assert "confirm_login" not in app.view_functions
+    assert not [
+        rule for rule in app.url_map.iter_rules() if rule.rule.startswith("/confirmlogin")
+    ]
+
+
+def test_toggle2fa_route_no_longer_exists(client, database):
+    """The 2FA opt-in page is gone and the stored flag can no longer be set."""
+    make_user(database, 1, "solver")
+    login(client, "solver")
+
+    assert client.get("/settings/toggle2fa").status_code == 404
+    posted = client.post("/settings/toggle2fa", data={"password": PASSWORD})
+
+    assert posted.status_code == 404
+    assert database.execute("SELECT twofa FROM users WHERE id=1")[0]["twofa"] == 0
+
+
+def test_session_is_revoked_when_the_auth_version_moves_on(client, database):
+    """``enforce_session_authorization_version`` retires stale sessions.
+
+    Bumping ``auth_version`` (what a password change now does) invalidates every
+    session minted against the previous value on its very next request.
+    """
+    make_user(database, 1, "solver")
+    login(client, "solver")
+    assert client.get("/settings").status_code == 200
+
+    database.execute("UPDATE users SET auth_version=auth_version+1 WHERE id=1")
+
+    result = client.get("/settings")
+
+    assert result.status_code == 302
+    assert "/login-required" in result.headers["Location"]
+    with client.session_transaction() as sess:
+        assert "user_id" not in sess
+
+    # The revoked session is sent to a real sign-in prompt that returns here.
+    landing = client.get(result.headers["Location"])
+    assert landing.status_code == 200
+    assert b"/settings" in landing.data
+
+
+def test_session_is_revoked_when_the_account_is_disabled(client, database):
+    make_user(database, 1, "solver")
+    login(client, "solver")
+    assert client.get("/settings").status_code == 200
+
+    database.execute("UPDATE users SET account_status='disabled' WHERE id=1")
+
+    result = client.get("/settings")
+
+    assert result.status_code == 302
+    assert "/login-required" in result.headers["Location"]
+    with client.session_transaction() as sess:
+        assert "user_id" not in sess
 
 
 # ---------------------------------------------------------------------------

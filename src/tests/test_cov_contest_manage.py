@@ -125,15 +125,50 @@ def test_contest_nonexistent_returns_404(client, database):
     assert b'Nonexistent Contest' in resp.data
 
 
-def test_team_account_cannot_open_individual_contest(client, database):
+def test_team_account_cannot_reach_a_contest_at_all(client, database):
+    """Legacy ``users.team_account`` identities lost their login entirely.
+
+    The teams subsystem replaced them, so ``login_chk()`` refuses them with
+    403 and no session is created; the contest routes are simply unreachable.
+    """
     _add_user(database, 1, "teamacct", team_account=1)
     _add_contest(database, "c1", team_contest=0)
-    _login(client, "teamacct")
 
-    resp = client.get('/contest/c1', follow_redirects=True)
+    login = client.post('/login', data={'username': 'teamacct', 'password': PW})
+    assert login.status_code == 403
+    assert b'This account is disabled' in login.data
 
-    assert resp.status_code == 200
-    assert b"using a team account" in resp.data
+    # No session, so the contest route bounces to the login-required page.
+    resp = client.get('/contest/c1')
+    assert resp.status_code == 302
+    assert resp.headers['Location'].startswith('/login-required?next=')
+    assert database.execute("SELECT * FROM contest_users WHERE contest_id='c1'") == []
+
+
+def test_team_account_session_cannot_open_individual_contest(
+    client, database, monkeypatch
+):
+    """``contest()``'s team gate is defence in depth behind the session guard.
+
+    ``validate_session_account()`` (an app-wide before_request) discards any
+    session belonging to a team account, so the gate inside the view can only
+    be reached if that guard is bypassed. Neutralise just the guard and assert
+    the view still refuses.
+    """
+    import application
+
+    _add_user(database, 1, "teamacct", team_account=1)
+    _add_contest(database, "c1", team_contest=0)
+    monkeypatch.setattr(application, "validate_session_account", lambda: True)
+    with client.session_transaction() as sess:
+        sess["user_id"] = 1
+        sess["username"] = "teamacct"
+
+    resp = client.get('/contest/c1')
+
+    assert resp.status_code == 302
+    assert resp.headers['Location'].endswith('/contests')
+    assert b"allowed to access non-team contests" in client.get('/contests').data
     # The blocked user must not have been silently enrolled.
     assert database.execute("SELECT * FROM contest_users WHERE contest_id='c1'") == []
 

@@ -278,14 +278,60 @@ def test_math_gym_reports_potd_count_and_latest_potd(client, database):
     assert "ongoing contest" not in body
 
 
-def test_math_gym_blocks_team_accounts(client, database):
+def test_legacy_team_account_can_no_longer_log_in(client, database):
+    """``users.team_account`` identities were retired by the teams subsystem.
+
+    ``login_chk()`` now lumps them in with suspended accounts, so a legacy team
+    account cannot obtain a browser session at all.
+    """
     _add_user(database, 1, "teamacct", team=1)
-    _login(client, "teamacct")
+
+    resp = client.post("/login", data={"username": "teamacct", "password": "CTFOJadmin"})
+
+    assert resp.status_code == 403
+    assert "This account is disabled" in resp.data.decode()
+    with client.session_transaction() as sess:
+        assert "user_id" not in sess
+
+
+def test_math_gym_still_refuses_a_team_account_session(client, database, monkeypatch):
+    """The per-route team gate survives as defence in depth.
+
+    A team account can no longer log in, and ``validate_session_account()``
+    (run from ``enforce_session_authorization_version``) tears down any session
+    that points at one, so the gate inside ``math_gym()`` is only reachable if
+    that guard is bypassed. Neutralise just the guard and assert the route
+    still refuses, and that ``check_for_team()`` still raises its banner.
+    """
+    _add_user(database, 1, "teamacct", team=1)
+    monkeypatch.setattr(application, "validate_session_account", lambda: True)
+    with client.session_transaction() as sess:
+        sess["user_id"] = 1
+        sess["username"] = "teamacct"
 
     resp = client.get("/mathgym")
     assert resp.status_code == 302
     assert resp.headers["Location"] == "/"
-    assert "team account" in client.get("/").data.decode()
+
+    landing = client.get("/").data.decode()
+    assert "allowed to access the math gym" in landing
+    assert "You are using a team account, most features are disabled." in landing
+
+
+def test_session_guard_revokes_a_team_account_session(client, database):
+    """Without the monkeypatch above, the same session is simply discarded."""
+    _add_user(database, 1, "teamacct", team=1)
+    with client.session_transaction() as sess:
+        sess["user_id"] = 1
+        sess["username"] = "teamacct"
+
+    # The gym renders anonymously instead of redirecting: the before_request
+    # guard cleared the session before math_gym() ever looked at it.
+    resp = client.get("/mathgym")
+    assert resp.status_code == 200
+    with client.session_transaction() as sess:
+        assert "user_id" not in sess
+        assert "username" not in sess
 
 
 def test_math_gym_banner_for_admin_sees_private_contest(client, database):

@@ -32,7 +32,12 @@ def _body(response):
 
 
 def _session(client, uid=1, perms=()):
-    """Log a user in by hand (no username -> no team-account DB lookup)."""
+    """Log a user in by hand.
+
+    ``enforce_session_authorization_version`` re-reads the account on every
+    request, so ``uid`` must name a live, active, verified, non-team row or the
+    session is cleared and the request is treated as anonymous.
+    """
     with client.session_transaction() as sess:
         sess["user_id"] = uid
         sess["perms"] = set(perms)
@@ -229,8 +234,48 @@ def test_zen_session_requires_authentication(client, monkeypatch, tmp_path):
     assert _body(response)["message"] == "Unauthorized"
 
 
-def test_zen_session_returns_statement_and_avoids_repeats(client, monkeypatch, tmp_path):
+def test_zen_session_rejects_a_session_whose_account_is_gone(
+    client, database, monkeypatch, tmp_path
+):
+    """A cookie alone is not authentication: the account row must still exist."""
     root = _zen_sandbox(monkeypatch, tmp_path)
+    _write_pool(root / "metadata" / "zen_pool.json", [{"problem_id": "p1"}])
+    _session(client, uid=404)
+
+    response = client.get("/api/zen")
+
+    assert response.status_code == 401
+    assert _body(response)["message"] == "Unauthorized"
+    # The stale session is discarded rather than merely ignored.
+    with client.session_transaction() as sess:
+        assert "user_id" not in sess
+
+
+def test_zen_session_rejects_a_session_with_a_stale_auth_version(
+    client, database, monkeypatch, tmp_path
+):
+    root = _zen_sandbox(monkeypatch, tmp_path)
+    _write_pool(root / "metadata" / "zen_pool.json", [{"problem_id": "p1"}])
+    _user(database)
+    database.execute("UPDATE users SET auth_version=4 WHERE id=1")
+    with client.session_transaction() as sess:
+        sess["user_id"] = 1
+        sess["perms"] = set()
+        sess["auth_version"] = 3
+
+    response = client.get("/api/zen")
+
+    assert response.status_code == 401
+    assert _body(response)["message"] == "Unauthorized"
+    with client.session_transaction() as sess:
+        assert "user_id" not in sess
+
+
+def test_zen_session_returns_statement_and_avoids_repeats(
+    client, database, monkeypatch, tmp_path
+):
+    root = _zen_sandbox(monkeypatch, tmp_path)
+    _user(database)
     for pid in ("p1", "p2"):
         (root / "metadata" / "problems" / pid).mkdir()
         (root / "metadata" / "problems" / pid / "description.html").write_text(
@@ -267,8 +312,9 @@ def test_zen_session_returns_statement_and_avoids_repeats(client, monkeypatch, t
     assert _body(third)["data"]["item"]["problem_id"] in {"p1", "p2"}
 
 
-def test_zen_session_without_pool_returns_404(client, monkeypatch, tmp_path):
+def test_zen_session_without_pool_returns_404(client, database, monkeypatch, tmp_path):
     _zen_sandbox(monkeypatch, tmp_path)
+    _user(database)
     _session(client)
     response = client.get("/api/zen")
     assert response.status_code == 404
@@ -277,10 +323,13 @@ def test_zen_session_without_pool_returns_404(client, monkeypatch, tmp_path):
         assert sess["zen_session_state"] == {}
 
 
-def test_zen_contest_session_rejects_non_word_contest_ids(client, monkeypatch, tmp_path):
+def test_zen_contest_session_rejects_non_word_contest_ids(
+    client, database, monkeypatch, tmp_path
+):
     root = _zen_sandbox(monkeypatch, tmp_path)
     # A pool exists for the escaped target; the guard must fire before it is read.
     _write_pool(root / "metadata" / "zen_pool.json", [{"id": "secret"}])
+    _user(database)
     _session(client)
 
     response = client.get("/api/zen/a.b")
@@ -288,12 +337,15 @@ def test_zen_contest_session_rejects_non_word_contest_ids(client, monkeypatch, t
     assert _body(response)["message"] == "Invalid contest"
 
 
-def test_zen_contest_session_reads_the_contest_pool(client, monkeypatch, tmp_path):
+def test_zen_contest_session_reads_the_contest_pool(
+    client, database, monkeypatch, tmp_path
+):
     root = _zen_sandbox(monkeypatch, tmp_path)
     _write_pool(
         root / "metadata" / "contests" / "c1" / "zen_pool.json",
         [{"problem_id": "cp1", "tags": ["geo"]}],
     )
+    _user(database)
     _session(client)
 
     response = client.get("/api/zen/c1")
@@ -310,8 +362,11 @@ def test_zen_contest_session_reads_the_contest_pool(client, monkeypatch, tmp_pat
         assert sess["zen_session_state"]["seen_ids"] == ["cp1"]
 
 
-def test_zen_contest_session_without_pool_returns_404(client, monkeypatch, tmp_path):
+def test_zen_contest_session_without_pool_returns_404(
+    client, database, monkeypatch, tmp_path
+):
     _zen_sandbox(monkeypatch, tmp_path)
+    _user(database)
     _session(client)
     response = client.get("/api/zen/emptycontest")
     assert response.status_code == 404
@@ -501,11 +556,38 @@ def test_confirm_login_returns_the_user_without_the_password(client, database):
     assert data["username"][0]["password"] is None
 
 
-def test_confirm_login_404s_when_the_key_outlives_its_user(client, database):
-    # A key row whose owner has been deleted still authenticates the request
-    # (the api_keys row is intact) but has no profile to return.
+def test_confirm_login_rejects_a_key_whose_owner_is_gone(client, database):
+    """Bearer keys are only honoured while they join to a live, active account."""
     _api_key(database, KEY, uid=777)
+
     response = client.get("/api/confirmlogin", headers={"Authorization": f"Bearer {KEY}"})
+
+    assert response.status_code == 401
+    assert _body(response)["message"] == "Unauthorized"
+
+
+def test_confirm_login_rejects_a_key_belonging_to_a_banned_account(client, database):
+    _user(database, uid=2, username="banned_bob", banned=1)
+    _api_key(database, KEY, uid=2)
+
+    response = client.get("/api/confirmlogin", headers={"Authorization": f"Bearer {KEY}"})
+
+    assert response.status_code == 401
+    assert _body(response)["message"] == "Unauthorized"
+
+
+def test_confirm_login_404s_when_the_presented_key_names_a_missing_user(client, database):
+    """Session-authenticated caller, but the bearer key's owner no longer exists.
+
+    ``api_login_required`` is satisfied by the cookie, so the handler runs and
+    reports that the key it was handed has no profile behind it.
+    """
+    _user(database)
+    _session(client)
+    _api_key(database, KEY, uid=777)
+
+    response = client.get("/api/confirmlogin", headers={"Authorization": f"Bearer {KEY}"})
+
     assert response.status_code == 404
     assert _body(response)["message"] == "User not found"
 
@@ -635,8 +717,8 @@ def test_private_contest_problem_hides_missing_and_draft_problems(client, databa
 
     assert client.get("/api/contestprivate/problem?cid=c1&pid=draft1").status_code == 404
 
-    # A content manager sees the draft.
-    _session(client, perms=(USER_PERM["CONTENT_MANAGER"],))
+    # A content manager who is also a member of the owning org sees the draft.
+    _user(database, uid=2, username="bob")
     database.execute("INSERT INTO organization_members (org_id, user_id) VALUES (5, 2)")
     _session(client, uid=2, perms=(USER_PERM["CONTENT_MANAGER"],))
     assert client.get("/api/contestprivate/problem?cid=c1&pid=draft1").status_code == 200

@@ -11,6 +11,11 @@ Two clusters live here:
 
 The ``team_*`` tables are deliberately absent from the ``database`` fixture, so
 each test builds the schema variant it needs (canonical, legacy or missing).
+
+Every logged-in test seeds a real ``users`` row: the app-wide
+``enforce_session_authorization_version`` before-request hook now revokes any
+session whose account is missing, disabled or authorization-stale, so a bare
+session dict is no longer a login.
 """
 
 import json
@@ -42,10 +47,28 @@ def _message(response):
     return body["message"]
 
 
-def _login(client, uid=1, username="member", perms=()):
+def _login(client, database, uid=1, username=None, perms=()):
+    """Seed a real, active user row and open a session for it.
+
+    ``application.enforce_session_authorization_version`` runs on every request
+    and calls ``validate_session_account()``, which clears any session whose
+    ``user_id`` has no active/verified/non-team user row (or whose cached
+    ``auth_version`` has drifted). A session dict alone is therefore no longer
+    a login -- the account has to exist.
+    """
+    username = username or f"member{uid}"
+    database.execute(
+        "INSERT INTO users (id, username, password, email, verified, "
+        "account_status, auth_version) VALUES (?, ?, 'x', ?, 1, 'active', 1)",
+        uid,
+        username,
+        f"{username}@example.test",
+    )
     with client.session_transaction() as session:
+        session.clear()
         session["user_id"] = uid
         session["username"] = username
+        session["auth_version"] = 1
         session["perms"] = {USER_PERM[p] for p in perms}
 
 
@@ -116,10 +139,40 @@ def test_update_team_member_requires_login(client, database):
     assert _member_row(database, 1)["bio"] == ""
 
 
+def test_update_team_member_revokes_session_of_deactivated_account(client, database):
+    """A session outlives its account only until the next request."""
+    _canonical_team_schema(database)
+    _member(database, 1, "Ada", user_id=1, bio="old")
+    _login(client, database, uid=1, perms=("ADMIN",))
+    database.execute("UPDATE users SET account_status='disabled' WHERE id=1")
+
+    result = client.post("/api/team-members/1", json={"bio": "hello"})
+
+    assert result.status_code == 401
+    assert _message(result) == "Unauthorized"
+    assert _member_row(database, 1)["bio"] == "old"
+    with client.session_transaction() as state:
+        assert "user_id" not in state
+
+
+def test_update_team_member_revokes_session_after_auth_version_bump(client, database):
+    """Password / team-permission changes bump auth_version and log you out."""
+    _canonical_team_schema(database)
+    _member(database, 1, "Ada", user_id=1, bio="old")
+    _login(client, database, uid=1, perms=("SUPERADMIN",))
+    database.execute("UPDATE users SET auth_version=auth_version+1 WHERE id=1")
+
+    result = client.post("/api/team-members/1", json={"bio": "hello"})
+
+    assert result.status_code == 401
+    assert _message(result) == "Unauthorized"
+    assert _member_row(database, 1)["bio"] == "old"
+
+
 def test_update_team_member_rejects_users_without_staff_perms(client, database):
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=1)
-    _login(client, uid=1)
+    _login(client, database, uid=1)
 
     result = client.post("/api/team-members/1", json={"bio": "hello"})
 
@@ -131,7 +184,7 @@ def test_update_team_member_rejects_users_without_staff_perms(client, database):
 def test_update_team_member_reports_missing_team_tables(client, database):
     """No team_members table at all -> the route says so instead of 500ing."""
     assert _columns(database) == set()
-    _login(client, perms=("ADMIN",))
+    _login(client, database, perms=("ADMIN",))
 
     result = client.post("/api/team-members/1", json={"bio": "hello"})
 
@@ -151,7 +204,7 @@ def test_update_team_member_adds_missing_user_id_column(client, database):
         "VALUES (1, 1, 'Legacy', '', 'Member')"
     )
     assert "user_id" not in _columns(database)
-    _login(client, perms=("SUPERADMIN",))
+    _login(client, database, perms=("SUPERADMIN",))
 
     result = client.post("/api/team-members/1", json={"bio": "migrated"})
 
@@ -163,7 +216,7 @@ def test_update_team_member_adds_missing_user_id_column(client, database):
 
 def test_update_team_member_missing_member(client, database):
     _canonical_team_schema(database)
-    _login(client, perms=("ADMIN",))
+    _login(client, database, perms=("ADMIN",))
 
     result = client.post("/api/team-members/999", json={"bio": "hello"})
 
@@ -174,7 +227,7 @@ def test_update_team_member_missing_member(client, database):
 def test_update_team_member_empty_json_payload(client, database):
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=1)
-    _login(client, perms=("ADMIN",))
+    _login(client, database, perms=("ADMIN",))
 
     result = client.post("/api/team-members/1", json={})
 
@@ -185,7 +238,7 @@ def test_update_team_member_empty_json_payload(client, database):
 def test_update_team_member_admin_updates_multiple_fields(client, database):
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=7, bio="old", roles="Member")
-    _login(client, uid=2, perms=("ADMIN",))
+    _login(client, database, uid=2, perms=("ADMIN",))
 
     result = client.post(
         "/api/team-members/1",
@@ -204,7 +257,7 @@ def test_update_team_member_staff_cannot_edit_unlinked_row(client, database):
     """A staff member may only edit the row linked to their own account."""
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=None, bio="old")
-    _login(client, uid=5, perms=("SITE_TESTER",))
+    _login(client, database, uid=5, perms=("SITE_TESTER",))
 
     result = client.post("/api/team-members/1", json={"bio": "mine now"})
 
@@ -216,7 +269,7 @@ def test_update_team_member_staff_cannot_edit_unlinked_row(client, database):
 def test_update_team_member_staff_cannot_edit_someone_else(client, database):
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=9, bio="old")
-    _login(client, uid=5, perms=("CONTENT_MANAGER",))
+    _login(client, database, uid=5, perms=("CONTENT_MANAGER",))
 
     result = client.post("/api/team-members/1", json={"bio": "mine now"})
 
@@ -228,7 +281,7 @@ def test_update_team_member_staff_cannot_edit_someone_else(client, database):
 def test_update_team_member_staff_cannot_set_roles(client, database):
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=5, roles="Member")
-    _login(client, uid=5, perms=("PROBLEM_MANAGER",))
+    _login(client, database, uid=5, perms=("PROBLEM_MANAGER",))
 
     result = client.post("/api/team-members/1", json={"bio": "hi", "roles": "Director"})
 
@@ -243,7 +296,7 @@ def test_update_team_member_staff_gets_no_editable_fields(client, database):
     """Non-admins can't touch id/user_id, so such a payload is rejected."""
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=5)
-    _login(client, uid=5, perms=("SITE_TESTER",))
+    _login(client, database, uid=5, perms=("SITE_TESTER",))
 
     result = client.post("/api/team-members/1", json={"id": 4, "user_id": 8})
 
@@ -258,7 +311,7 @@ def test_update_team_member_staff_updates_own_row_via_form(client, database):
     """Form bodies (no JSON content type) go through the form payload branch."""
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=5, bio="old")
-    _login(client, uid=5, perms=("SITE_TESTER",))
+    _login(client, database, uid=5, perms=("SITE_TESTER",))
 
     result = client.post(
         "/api/team-members/1", data={"bio": "written by me", "discord_username": "ada#1"}
@@ -276,7 +329,7 @@ def test_update_team_member_form_post_with_no_fields(client, database):
     """An empty form body yields an empty dict, not None."""
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=5)
-    _login(client, uid=5, perms=("SITE_TESTER",))
+    _login(client, database, uid=5, perms=("SITE_TESTER",))
 
     result = client.post("/api/team-members/1", data={})
 
@@ -292,7 +345,7 @@ def test_update_team_member_form_post_with_no_fields(client, database):
 def test_update_roles_requires_admin(client, database):
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=5, roles="Member")
-    _login(client, uid=5, perms=("SITE_TESTER",))
+    _login(client, database, uid=5, perms=("SITE_TESTER",))
 
     result = client.post("/api/team-members/1/roles", json={"roles": "Boss"})
 
@@ -303,7 +356,7 @@ def test_update_roles_requires_admin(client, database):
 
 def test_update_roles_reports_missing_team_tables(client, database):
     assert _columns(database) == set()
-    _login(client, perms=("ADMIN",))
+    _login(client, database, perms=("ADMIN",))
 
     result = client.post("/api/team-members/1/roles", json={"roles": "Boss"})
 
@@ -321,7 +374,7 @@ def test_update_roles_requires_a_role_column(client, database):
     database.execute(
         "INSERT INTO team_members (id, section_id, display_name) VALUES (1, 1, 'Ada')"
     )
-    _login(client, perms=("ADMIN",))
+    _login(client, database, perms=("ADMIN",))
 
     result = client.post("/api/team-members/1/roles", json={"roles": "Boss"})
 
@@ -331,7 +384,7 @@ def test_update_roles_requires_a_role_column(client, database):
 
 def test_update_roles_missing_member(client, database):
     _canonical_team_schema(database)
-    _login(client, perms=("ADMIN",))
+    _login(client, database, perms=("ADMIN",))
 
     result = client.post("/api/team-members/42/roles", json={"roles": "Boss"})
 
@@ -342,7 +395,7 @@ def test_update_roles_missing_member(client, database):
 def test_update_roles_rejects_non_role_fields(client, database):
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=5, bio="old", roles="Member")
-    _login(client, perms=("SUPERADMIN",))
+    _login(client, database, perms=("SUPERADMIN",))
 
     result = client.post("/api/team-members/1/roles", json={"bio": "hacked"})
 
@@ -356,7 +409,7 @@ def test_update_roles_rejects_non_role_fields(client, database):
 def test_update_roles_writes_only_role_columns(client, database):
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=5, bio="old", roles="Member")
-    _login(client, perms=("ADMIN",))
+    _login(client, database, perms=("ADMIN",))
 
     result = client.post(
         "/api/team-members/1/roles",
@@ -373,7 +426,7 @@ def test_update_roles_writes_only_role_columns(client, database):
 def test_update_roles_accepts_form_bodies(client, database):
     _canonical_team_schema(database)
     _member(database, 1, "Ada", user_id=5, roles="Member")
-    _login(client, perms=("ADMIN",))
+    _login(client, database, perms=("ADMIN",))
 
     result = client.post("/api/team-members/1/roles", data={"roles": "Lead"})
 
@@ -481,12 +534,27 @@ def test_query_instancer_requires_login(client, database, monkeypatch):
     result = client.get("/api/instancer/query?id=p1")
 
     assert result.status_code == 401
+    assert _message(result) == "Unauthorized"
+    assert fake.calls == []
+
+
+def test_query_instancer_rejects_session_of_banned_account(client, database, monkeypatch):
+    """A banned account's live session cannot spin up instances."""
+    fake = _instancer(monkeypatch)
+    _problem(database, "p1")
+    _login(client, database, uid=4)
+    database.execute("UPDATE users SET banned=1 WHERE id=4")
+
+    result = client.get("/api/instancer/query?id=p1")
+
+    assert result.status_code == 401
+    assert _message(result) == "Unauthorized"
     assert fake.calls == []
 
 
 def test_query_instancer_requires_id(client, database, monkeypatch):
     _instancer(monkeypatch)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query")
 
@@ -496,7 +564,7 @@ def test_query_instancer_requires_id(client, database, monkeypatch):
 
 def test_query_instancer_contest_not_found(client, database, monkeypatch):
     fake = _instancer(monkeypatch)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query?id=ghost/p1")
 
@@ -509,7 +577,7 @@ def test_query_instancer_blocks_before_contest_start(client, database, monkeypat
     fake = _instancer(monkeypatch)
     _contest(database, "ctf", offset_seconds=3600)
     _contest_problem(database, "ctf", "p1")
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query?id=ctf/p1")
 
@@ -525,7 +593,7 @@ def test_query_instancer_content_manager_sees_unstarted_draft(
     fake = _instancer(monkeypatch, _FakeResponse(payload={"host": "a.test"}))
     _contest(database, "ctf", offset_seconds=3600)
     _contest_problem(database, "ctf", "p1", draft=1)
-    _login(client, uid=3, perms=("CONTENT_MANAGER",))
+    _login(client, database, uid=3, perms=("CONTENT_MANAGER",))
 
     result = client.get("/api/instancer/query?id=ctf/p1")
 
@@ -538,7 +606,7 @@ def test_query_instancer_content_manager_sees_unstarted_draft(
 def test_query_instancer_contest_problem_missing(client, database, monkeypatch):
     _instancer(monkeypatch)
     _contest(database, "ctf")
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query?id=ctf/nope")
 
@@ -550,7 +618,7 @@ def test_query_instancer_hides_draft_contest_problem(client, database, monkeypat
     _instancer(monkeypatch)
     _contest(database, "ctf")
     _contest_problem(database, "ctf", "p1", draft=1)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query?id=ctf/p1")
 
@@ -562,7 +630,7 @@ def test_query_instancer_contest_problem_success(client, database, monkeypatch):
     fake = _instancer(monkeypatch, _FakeResponse(payload={"state": "running"}))
     _contest(database, "ctf")
     _contest_problem(database, "ctf", "p1")
-    _login(client, uid=11)
+    _login(client, database, uid=11)
 
     result = client.get("/api/instancer/query?id=ctf/p1")
 
@@ -575,7 +643,7 @@ def test_query_instancer_contest_problem_success(client, database, monkeypatch):
 
 def test_query_instancer_standalone_problem_missing(client, database, monkeypatch):
     _instancer(monkeypatch)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query?id=nope")
 
@@ -586,7 +654,7 @@ def test_query_instancer_standalone_problem_missing(client, database, monkeypatc
 def test_query_instancer_hides_draft_standalone_problem(client, database, monkeypatch):
     _instancer(monkeypatch)
     _problem(database, "p1", draft=1)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query?id=p1")
 
@@ -597,7 +665,7 @@ def test_query_instancer_hides_draft_standalone_problem(client, database, monkey
 def test_query_instancer_standalone_problem_success(client, database, monkeypatch):
     fake = _instancer(monkeypatch, _FakeResponse(payload={"ttl": 300}))
     _problem(database, "p1")
-    _login(client, uid=4)
+    _login(client, database, uid=4)
 
     result = client.get("/api/instancer/query?id=p1")
 
@@ -615,7 +683,7 @@ def test_query_instancer_standalone_problem_success(client, database, monkeypatc
 def test_instancer_transport_error_is_reported_as_502(client, database, monkeypatch):
     fake = _instancer(monkeypatch, error=requests.ConnectionError("connection refused"))
     _problem(database, "p1")
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query?id=p1")
 
@@ -629,7 +697,7 @@ def test_instancer_error_status_is_propagated(client, database, monkeypatch):
         monkeypatch, _FakeResponse(ok=False, status_code=503, text="instancer down")
     )
     _problem(database, "p1")
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query?id=p1")
 
@@ -640,7 +708,7 @@ def test_instancer_error_status_is_propagated(client, database, monkeypatch):
 def test_instancer_unparseable_body_is_reported_as_502(client, database, monkeypatch):
     _instancer(monkeypatch, _FakeResponse(json_error=True, text="<html>"))
     _problem(database, "p1")
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/query?id=p1")
 
@@ -655,7 +723,7 @@ def test_instancer_unparseable_body_is_reported_as_502(client, database, monkeyp
 
 def test_create_instancer_requires_id(client, database, monkeypatch):
     _instancer(monkeypatch)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/create")
 
@@ -665,7 +733,7 @@ def test_create_instancer_requires_id(client, database, monkeypatch):
 
 def test_create_instancer_contest_not_found(client, database, monkeypatch):
     fake = _instancer(monkeypatch)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/create?id=ghost/p1")
 
@@ -678,7 +746,7 @@ def test_create_instancer_blocks_before_contest_start(client, database, monkeypa
     fake = _instancer(monkeypatch)
     _contest(database, "ctf", offset_seconds=600)
     _contest_problem(database, "ctf", "p1")
-    _login(client, perms=("CONTENT_MANAGER",))
+    _login(client, database, perms=("CONTENT_MANAGER",))
 
     result = client.get("/api/instancer/create?id=ctf/p1")
 
@@ -693,7 +761,7 @@ def test_create_instancer_admin_starts_unstarted_contest_instance(
     fake = _instancer(monkeypatch, _FakeResponse(payload={"port": 31337}))
     _contest(database, "ctf", offset_seconds=600)
     _contest_problem(database, "ctf", "p1", draft=1, flag="flag{contest}")
-    _login(client, uid=2, perms=("ADMIN",))
+    _login(client, database, uid=2, perms=("ADMIN",))
 
     result = client.get("/api/instancer/create?id=ctf/p1")
 
@@ -707,7 +775,7 @@ def test_create_instancer_hides_draft_contest_problem(client, database, monkeypa
     _instancer(monkeypatch)
     _contest(database, "ctf")
     _contest_problem(database, "ctf", "p1", draft=1)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/create?id=ctf/p1")
 
@@ -719,7 +787,7 @@ def test_create_instancer_contest_problem_success(client, database, monkeypatch)
     fake = _instancer(monkeypatch, _FakeResponse(payload={"host": "b.test"}))
     _contest(database, "ctf")
     _contest_problem(database, "ctf", "p1", flag="flag{live}")
-    _login(client, uid=8)
+    _login(client, database, uid=8)
 
     result = client.get("/api/instancer/create?id=ctf/p1")
 
@@ -730,7 +798,7 @@ def test_create_instancer_contest_problem_success(client, database, monkeypatch)
 
 def test_create_instancer_standalone_problem_missing(client, database, monkeypatch):
     _instancer(monkeypatch)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/create?id=nope")
 
@@ -741,7 +809,7 @@ def test_create_instancer_standalone_problem_missing(client, database, monkeypat
 def test_create_instancer_hides_draft_from_regular_users(client, database, monkeypatch):
     _instancer(monkeypatch)
     _problem(database, "p1", draft=1)
-    _login(client, perms=("SITE_TESTER",))
+    _login(client, database, perms=("SITE_TESTER",))
 
     result = client.get("/api/instancer/create?id=p1")
 
@@ -752,7 +820,7 @@ def test_create_instancer_hides_draft_from_regular_users(client, database, monke
 def test_create_instancer_problem_manager_sees_draft(client, database, monkeypatch):
     fake = _instancer(monkeypatch, _FakeResponse(payload={"host": "c.test"}))
     _problem(database, "p1", draft=1, flag="flag{draft}")
-    _login(client, uid=6, perms=("PROBLEM_MANAGER",))
+    _login(client, database, uid=6, perms=("PROBLEM_MANAGER",))
 
     result = client.get("/api/instancer/create?id=p1")
 
@@ -768,7 +836,7 @@ def test_create_instancer_problem_manager_sees_draft(client, database, monkeypat
 
 def test_destroy_instancer_requires_id(client, database, monkeypatch):
     _instancer(monkeypatch)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/destroy")
 
@@ -778,7 +846,7 @@ def test_destroy_instancer_requires_id(client, database, monkeypatch):
 
 def test_destroy_instancer_contest_not_found(client, database, monkeypatch):
     fake = _instancer(monkeypatch)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/destroy?id=ghost/p1")
 
@@ -791,7 +859,7 @@ def test_destroy_instancer_blocks_before_contest_start(client, database, monkeyp
     fake = _instancer(monkeypatch)
     _contest(database, "ctf", offset_seconds=900)
     _contest_problem(database, "ctf", "p1")
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/destroy?id=ctf/p1")
 
@@ -804,7 +872,7 @@ def test_destroy_instancer_hides_draft_contest_problem(client, database, monkeyp
     _instancer(monkeypatch)
     _contest(database, "ctf")
     _contest_problem(database, "ctf", "p1", draft=1)
-    _login(client, perms=("SITE_TESTER",))
+    _login(client, database, perms=("SITE_TESTER",))
 
     result = client.get("/api/instancer/destroy?id=ctf/p1")
 
@@ -816,7 +884,7 @@ def test_destroy_instancer_admin_destroys_unstarted_draft(client, database, monk
     fake = _instancer(monkeypatch, _FakeResponse(payload={"destroyed": True}))
     _contest(database, "ctf", offset_seconds=900)
     _contest_problem(database, "ctf", "p1", draft=1)
-    _login(client, uid=2, perms=("SUPERADMIN",))
+    _login(client, database, uid=2, perms=("SUPERADMIN",))
 
     result = client.get("/api/instancer/destroy?id=ctf/p1")
 
@@ -828,7 +896,7 @@ def test_destroy_instancer_admin_destroys_unstarted_draft(client, database, monk
 
 def test_destroy_instancer_standalone_problem_missing(client, database, monkeypatch):
     _instancer(monkeypatch)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/destroy?id=nope")
 
@@ -839,7 +907,7 @@ def test_destroy_instancer_standalone_problem_missing(client, database, monkeypa
 def test_destroy_instancer_hides_draft_from_regular_users(client, database, monkeypatch):
     _instancer(monkeypatch)
     _problem(database, "p1", draft=1)
-    _login(client)
+    _login(client, database)
 
     result = client.get("/api/instancer/destroy?id=p1")
 
@@ -850,7 +918,7 @@ def test_destroy_instancer_hides_draft_from_regular_users(client, database, monk
 def test_destroy_instancer_standalone_problem_success(client, database, monkeypatch):
     fake = _instancer(monkeypatch, _FakeResponse(payload={"destroyed": True}))
     _problem(database, "p1")
-    _login(client, uid=12)
+    _login(client, database, uid=12)
 
     result = client.get("/api/instancer/destroy?id=p1")
 

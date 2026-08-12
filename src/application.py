@@ -318,7 +318,10 @@ def _validate_settings():
 
 
 if not app.config['TESTING'] and "pytest" not in sys.modules:
-    threading.Thread(target=_validate_settings, daemon=True).start()
+    # Unreachable under the test suite by construction: the guard above exists
+    # precisely to keep this background thread (which performs live settings
+    # validation, including network checks) from starting during pytest.
+    threading.Thread(target=_validate_settings, daemon=True).start()  # pragma: no cover
 
 
 @app.before_request
