@@ -140,6 +140,8 @@ def database():
          "'contests_completed' integer NOT NULL DEFAULT(0), "
          "'problems_solved' integer NOT NULL DEFAULT(0), "
          "'team_account' boolean NOT NULL DEFAULT (0), "
+         "'account_status' text NOT NULL DEFAULT ('active'), "
+         "'auth_version' integer NOT NULL DEFAULT (1), "
          "'show_global_tags' boolean NOT NULL DEFAULT(1), "
          "'timed_mode' boolean NOT NULL DEFAULT(0), "
          "'streak' boolean NOT NULL DEFAULT(0), "
@@ -327,9 +329,21 @@ def database():
         ("CREATE TABLE 'rate_limit' ('id' integer PRIMARY KEY NOT NULL, "
          "'limit_id' string NOT NULL DEFAULT('psubmit'), 'user_id' integer NOT NULL, "
          "'date' datetime DEFAULT(datetime('now')))"))
-    # NOTE: team_* tables are intentionally not created here. Tests that need
-    # them create the canonical schema themselves (see test_team.py), and the
-    # legacy-schema migration test in test_admin.py needs its own variant.
+    # The public staff-roster team_* tables remain opt-in for their legacy
+    # compatibility tests. The new competition team tables are canonical.
+    import migrate
+    competition_tables = {
+        "teams", "team_memberships", "team_invitations", "team_join_codes",
+        "team_audit_events", "legacy_team_accounts",
+    }
+    for statement in migrate.TABLE_MIGRATIONS:
+        if migrate._created_table_name(statement) in competition_tables:
+            db.execute(statement)
+    for statement in migrate.INDEX_MIGRATIONS:
+        if migrate._index_target_table(statement) in competition_tables:
+            db.execute(statement)
+    for statement in migrate.TRIGGER_MIGRATIONS:
+        db.execute(statement)
 
     # The keyword-search database (problemdatabase.db) is a separate SQLite
     # file/connection used by the problem CRUD routes.

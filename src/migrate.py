@@ -100,6 +100,12 @@ def index_exists(conn: sqlite3.Connection, index: str) -> bool:
     ).fetchone() is not None
 
 
+def trigger_exists(conn: sqlite3.Connection, trigger: str) -> bool:
+    return conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='trigger' AND name=?", (trigger,)
+    ).fetchone() is not None
+
+
 # ---------------------------------------------------------------------------
 # Desired schema deltas
 # ---------------------------------------------------------------------------
@@ -132,6 +138,8 @@ COLUMN_MIGRATIONS: Dict[str, Dict[str, str]] = {
         "streak_last_date": "text",
         "streak_restores": "integer NOT NULL DEFAULT(2)",
         "streak_restore_month": "text",
+        "account_status": "text NOT NULL DEFAULT('active')",
+        "auth_version": "integer NOT NULL DEFAULT(1)",
     },
     "problems": {
         "draft": "boolean NOT NULL DEFAULT(0)",
@@ -218,6 +226,47 @@ TABLE_MIGRATIONS: Sequence[str] = (
     ("CREATE TABLE IF NOT EXISTS team_member_flex_items ("
      "id INTEGER PRIMARY KEY AUTOINCREMENT, member_id integer NOT NULL, "
      "content text NOT NULL, position integer NOT NULL DEFAULT(0))"),
+    # User-owned competition teams. These are intentionally separate from the
+    # public-site team_members tables above and from legacy shared-login users.
+    ("CREATE TABLE IF NOT EXISTS teams ("
+     "id INTEGER PRIMARY KEY AUTOINCREMENT, name text NOT NULL, "
+     "normalized_name text NOT NULL, status text NOT NULL DEFAULT('active') "
+     "CHECK(status IN ('active','suspended','archived')), "
+     "captain_user_id integer NOT NULL, created_by_user_id integer NOT NULL, "
+     "created_at text NOT NULL DEFAULT(datetime('now')), "
+     "updated_at text NOT NULL DEFAULT(datetime('now')), archived_at text, "
+     "version integer NOT NULL DEFAULT(1))"),
+    ("CREATE TABLE IF NOT EXISTS team_memberships ("
+     "id INTEGER PRIMARY KEY AUTOINCREMENT, team_id integer NOT NULL, "
+     "user_id integer NOT NULL, role text NOT NULL "
+     "CHECK(role IN ('captain','co_captain','member')), "
+     "status text NOT NULL DEFAULT('active') "
+     "CHECK(status IN ('active','left','removed')), "
+     "joined_at text NOT NULL DEFAULT(datetime('now')), ended_at text, "
+     "added_by_user_id integer NOT NULL)"),
+    ("CREATE TABLE IF NOT EXISTS team_invitations ("
+     "id INTEGER PRIMARY KEY AUTOINCREMENT, team_id integer NOT NULL, "
+     "target_user_id integer NOT NULL, invited_by_user_id integer NOT NULL, "
+     "token_digest text NOT NULL UNIQUE, status text NOT NULL DEFAULT('pending') "
+     "CHECK(status IN ('pending','accepted','declined','revoked','expired')), "
+     "expires_at text NOT NULL, created_at text NOT NULL DEFAULT(datetime('now')), "
+     "resolved_at text)"),
+    ("CREATE TABLE IF NOT EXISTS team_join_codes ("
+     "id INTEGER PRIMARY KEY AUTOINCREMENT, team_id integer NOT NULL, "
+     "code_digest text NOT NULL UNIQUE, created_by_user_id integer NOT NULL, "
+     "expires_at text NOT NULL, remaining_uses integer NOT NULL "
+     "CHECK(remaining_uses >= 0 AND remaining_uses <= 4), revoked_at text, "
+     "created_at text NOT NULL DEFAULT(datetime('now')))"),
+    ("CREATE TABLE IF NOT EXISTS team_audit_events ("
+     "id INTEGER PRIMARY KEY AUTOINCREMENT, team_id integer NOT NULL, "
+     "actor_user_id integer NOT NULL, subject_user_id integer, action text NOT NULL, "
+     "before_json text, after_json text, reason text, request_id text NOT NULL, "
+     "network_digest text, created_at text NOT NULL DEFAULT(datetime('now')))"),
+    ("CREATE TABLE IF NOT EXISTS legacy_team_accounts ("
+     "legacy_user_id INTEGER PRIMARY KEY, original_username text NOT NULL, "
+     "original_email text, disabled_at text NOT NULL, disabled_reason text NOT NULL, "
+     "linked_team_id integer, linked_by_user_id integer, linked_reason text, "
+     "linked_at text)"),
 )
 
 # Hot-path indexes -- the union of db.ensure_performance_indexes, INSTALL.sh and
@@ -252,6 +301,28 @@ INDEX_MIGRATIONS: Sequence[str] = (
     "CREATE INDEX IF NOT EXISTS idx_team_member_details_member ON team_member_details(member_id)",
     "CREATE INDEX IF NOT EXISTS idx_team_member_additional_member ON team_member_additional_info(member_id)",
     "CREATE INDEX IF NOT EXISTS idx_team_member_flex_items_member ON team_member_flex_items(member_id)",
+    "CREATE UNIQUE INDEX IF NOT EXISTS uq_active_team_name ON teams(normalized_name) WHERE status != 'archived'",
+    "CREATE UNIQUE INDEX IF NOT EXISTS uq_active_team_per_user ON team_memberships(user_id) WHERE status = 'active'",
+    "CREATE UNIQUE INDEX IF NOT EXISTS uq_active_user_in_team ON team_memberships(team_id, user_id) WHERE status = 'active'",
+    "CREATE UNIQUE INDEX IF NOT EXISTS uq_one_captain_per_team ON team_memberships(team_id) WHERE status = 'active' AND role = 'captain'",
+    "CREATE UNIQUE INDEX IF NOT EXISTS uq_pending_team_invitation ON team_invitations(team_id, target_user_id) WHERE status = 'pending'",
+    "CREATE UNIQUE INDEX IF NOT EXISTS uq_active_join_code ON team_join_codes(team_id) WHERE revoked_at IS NULL AND remaining_uses > 0",
+    "CREATE INDEX IF NOT EXISTS idx_team_audit_team_time ON team_audit_events(team_id, created_at DESC)",
+    "CREATE INDEX IF NOT EXISTS idx_team_invite_target_status ON team_invitations(target_user_id, status, expires_at)",
+)
+
+TRIGGER_MIGRATIONS: Sequence[str] = (
+    ("CREATE TRIGGER IF NOT EXISTS trg_team_capacity_insert "
+     "BEFORE INSERT ON team_memberships WHEN NEW.status = 'active' BEGIN "
+     "SELECT CASE WHEN (SELECT COUNT(*) FROM team_memberships "
+     "WHERE team_id = NEW.team_id AND status = 'active') >= 4 "
+     "THEN RAISE(ABORT, 'team_capacity') END; END"),
+    ("CREATE TRIGGER IF NOT EXISTS trg_team_capacity_update "
+     "BEFORE UPDATE OF status, team_id ON team_memberships "
+     "WHEN NEW.status = 'active' AND OLD.status != 'active' BEGIN "
+     "SELECT CASE WHEN (SELECT COUNT(*) FROM team_memberships "
+     "WHERE team_id = NEW.team_id AND status = 'active') >= 4 "
+     "THEN RAISE(ABORT, 'team_capacity') END; END"),
 )
 
 
@@ -308,6 +379,15 @@ def plan_and_apply(conn: sqlite3.Connection, dry_run: bool) -> List[str]:
                 # rerun claim that work was performed.
                 pass
 
+    # 4. Correctness triggers. Unlike performance indexes, these must be
+    # applied successfully whenever their target table exists.
+    for statement in TRIGGER_MIGRATIONS:
+        name = _created_trigger_name(statement)
+        if name and not trigger_exists(conn, name):
+            changes.append(f"CREATE TRIGGER {name}")
+        if not dry_run:
+            conn.execute(statement)
+
     return changes
 
 
@@ -322,6 +402,14 @@ def _created_table_name(statement: str) -> str:
 
 def _created_index_name(statement: str) -> str:
     # "CREATE INDEX IF NOT EXISTS <name> ON ..."
+    tokens = statement.split()
+    try:
+        return tokens[tokens.index("EXISTS") + 1]
+    except (ValueError, IndexError):
+        return ""
+
+
+def _created_trigger_name(statement: str) -> str:
     tokens = statement.split()
     try:
         return tokens[tokens.index("EXISTS") + 1]
