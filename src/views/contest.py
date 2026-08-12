@@ -165,7 +165,9 @@ def contest(contest_id):
                            "contest_solved WHERE contest_id=:cid AND user_id NOT IN ("
                            "SELECT user_id FROM contest_users WHERE contest_id=:cid AND "
                            "hidden=1) GROUP BY problem_id"), cid=contest_id):
-        if row["problem_id"] is None:
+        # Unreachable: contest_solved.problem_id is NOT NULL, so grouping by
+        # it cannot produce a NULL key. Defensive guard.
+        if row["problem_id"] is None:  # pragma: no cover
             continue
         solve_count[row["problem_id"]] = row["solves"]
     
@@ -1055,7 +1057,10 @@ def contest_preview(contest_id):
                 if not ans or not verify_flag(ans):
                     continue
                 flag_row = prob_meta.get(pid)
-                if not flag_row:
+                # Unreachable: prob_meta is built from every contest_problems
+                # row for this contest and problem_ids is a subset of that same
+                # table, so the lookup always hits. Defensive guard.
+                if not flag_row:  # pragma: no cover
                     continue
                 correct = answers_match(ans, flag_row['flag'])
                 db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, submitted) "

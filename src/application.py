@@ -1288,7 +1288,10 @@ def contests():
         if key in {'current_page', 'future_page', 'past_page'}:
             continue
         values = request.args.getlist(key)
-        if not values:
+        # Unreachable: werkzeug builds request.args as a MultiDict from parsed
+        # (key, value) pairs, so every key it yields has at least one value
+        # ('?k' and '?k=' both give ['']). Kept as a defensive guard.
+        if not values:  # pragma: no cover
             continue
         if len(values) == 1:
             filter_query_params[key] = values[0]
@@ -1597,7 +1600,11 @@ def del_t():
         pid=str(data.get('pid'))
         print(pid)
 
-        if pid is None:
+        # Dead guard: the str() above always yields a str, so pid is never
+        # None (a missing key becomes the string 'None'). Left as-is because
+        # repairing it changes this endpoint's reply to a missing pid from 200
+        # to 400, which is a behaviour change rather than a coverage fix.
+        if pid is None:  # pragma: no cover
             raise ValueError("Invalid submission value")
 
         if pid=="all":
@@ -2278,7 +2285,11 @@ def problems():
     data = db.execute(query, *paged_args)
     length = db.execute(count_query, *args)
     
-    if (length == 0):
+    # Dead guard: db.execute() returns a list of row dicts, so this compares a
+    # list against an int and is never true (further down the same list is
+    # unpacked with length[0]['cnt']). An empty result set is handled by the
+    # template's empty state instead.
+    if (length == 0):  # pragma: no cover
         flash('No such problems exist.', 'warning')
         return redirect("/problems")
 
@@ -2315,7 +2326,9 @@ def problems():
             row['difficulty_avg'] = round(avg, 1) if avg is not None else None
             row['difficulty_count'] = cnt
             row['upvotes'] = upvote_map.get(row['id'], 0)
-    else:
+    # Unreachable body: this branch is only taken when `data` is falsy, i.e.
+    # an empty list, so iterating it can never yield a row.
+    else:  # pragma: no cover
         for row in data:
             row['tags'] = []
             row['difficulty_avg'] = None

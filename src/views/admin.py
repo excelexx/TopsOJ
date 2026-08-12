@@ -784,7 +784,11 @@ def delete_user():
         if "organizations" in tables:
             owned_orgs = db.execute("SELECT id FROM organizations WHERE owner_id=:uid", uid=user_id)
             owned_org_ids = [row["id"] for row in owned_orgs]
-            for org_id in owned_org_ids:
+            # Unreachable body: delete_user() returns early above when the user
+            # owns any organization, so this re-query is always empty by the
+            # time it runs. The cascade below was stranded by that guard and is
+            # kept only as a backstop.
+            for org_id in owned_org_ids:  # pragma: no cover
                 db.execute("DELETE FROM organizations WHERE id=:oid", oid=org_id)
                 if "organization_members" in tables:
                     db.execute("DELETE FROM organization_members WHERE org_id=:oid", oid=org_id)
@@ -841,7 +845,8 @@ def delete_user():
         if contest_dir.is_dir():
             shutil.rmtree(contest_dir, ignore_errors=True)
 
-    for org_id in owned_org_ids:
+    # Unreachable body: owned_org_ids is provably empty (see above).
+    for org_id in owned_org_ids:  # pragma: no cover
         for suffix in ("md", "html"):
             org_file = Path("metadata/organizations") / f"{org_id}.{suffix}"
             if org_file.exists():

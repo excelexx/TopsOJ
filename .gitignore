@@ -39,3 +39,16 @@ src/*.db-shm
 src/test_upload.txt
 src/test_upload.zip
 src/maintenance_mode
+# Coverage artifacts. `.coverage.*` covers the per-process shards that
+# coverage.py writes when the suite spawns subprocesses.
+.coverage
+.coverage.*
+coverage.xml
+coverage.json
+htmlcov/
+src/.coverage
+src/.coverage.*
+src/coverage.xml
+src/coverage.json
+src/htmlcov/
+*-cov.json

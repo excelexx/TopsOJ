@@ -783,8 +783,13 @@ def test_parse_aops_main_warnings_images_and_errors(tmp_path, monkeypatch, capsy
             return None
     monkeypatch.setattr(requests, "get", lambda *args, **kwargs: Response())
     answers.write_text("1 A\n2 B\n3 C\n", encoding="utf-8")
+    # No -o, so main() falls back to its default "<yy>_<key>.json" name in the
+    # CWD. chdir into tmp_path first: without it this run drops 25_tiny.json
+    # into src/ and leaves it behind in the working tree.
+    monkeypatch.chdir(tmp_path)
     assert parse_aops.main([
         str(html), "--answers", str(answers), "--static-dir", str(tmp_path / "downloaded")]) == 0
+    assert (tmp_path / "25_tiny.json").exists()
     assert "images downloaded: 1" in capsys.readouterr().out
 
 

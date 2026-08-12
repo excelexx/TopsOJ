@@ -1,0 +1,35 @@
+# Authoritative coverage configuration for the TopsOJ test suite.
+#
+# The suite runs from this directory (`cd src && pytest --cov=.`), which is how
+# CI invokes it. Coverage.py resolves its config relative to the working
+# directory, so the repo-root pyproject.toml's [tool.coverage] omit patterns
+# ("src/tests/*") never matched anything here -- the CI percentage silently
+# counted the test files themselves as production code, inflating the number.
+# This file states the measured set explicitly so "100%" means "every
+# production statement in src/".
+#
+# Deliberately NO exclude_also rules. The suite reaches `if __name__ ==
+# "__main__"` bodies for real via runpy.run_path(..., run_name="__main__"), so
+# excluding them would weaken the guarantee rather than reflect it. The only
+# exclusions in play are coverage.py's built-in `# pragma: no cover`, used in a
+# handful of audited spots that are provably unreachable in-process.
+[run]
+source = .
+omit =
+    # The tests are the instrument, not the subject.
+    tests/*
+    # C++ extension sources; the compiled module is exercised by
+    # tests/pvp_sorter_test.py when it has been built.
+    cpp/*
+    # Vendored/generated virtualenv trees that INSTALL.sh may create in-tree.
+    bin/*
+    lib/*
+    lib64/*
+    include/*
+    Include/*
+    Scripts/*
+    share/*
+
+[report]
+show_missing = True
+skip_covered = True
