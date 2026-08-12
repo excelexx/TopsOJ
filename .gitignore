@@ -27,6 +27,7 @@ src/backups
 src/problemdatabase.db
 .claude/
 .worktrees/
+team_token_pepper.txt
 # Flask-Session server-side session store (runtime artifact)
 /session
 session/

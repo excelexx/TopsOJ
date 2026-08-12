@@ -292,6 +292,18 @@ class TeamTransaction:
             {"uid": user_id},
         )
 
+    def pending_invitations_for_team(self, team_id):
+        return self._all(
+            "SELECT i.id,i.target_user_id,i.invited_by_user_id,i.expires_at,"
+            "target.username AS target_username,inviter.username AS inviter_username "
+            "FROM team_invitations i "
+            "JOIN users target ON target.id=i.target_user_id "
+            "JOIN users inviter ON inviter.id=i.invited_by_user_id "
+            "WHERE i.team_id=:tid AND i.status='pending' "
+            "AND i.expires_at>datetime('now') ORDER BY i.created_at DESC",
+            {"tid": team_id},
+        )
+
     def resolve_invitation(self, invitation_id, status):
         result = self._execute(
             "UPDATE team_invitations SET status=:status,resolved_at=datetime('now') "

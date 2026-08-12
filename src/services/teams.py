@@ -213,7 +213,12 @@ class TeamService:
                     subject_id=target["id"],
                     after={"invitation_id": invitation_id},
                 )
-                return {"id": invitation_id, "token": token, "team_id": team_id}
+                return {
+                    "id": invitation_id,
+                    "token": token,
+                    "team_id": team_id,
+                    "target_user_id": target["id"],
+                }
         except DuplicateInvitationError as exc:
             raise TeamStateError(str(exc)) from exc
 
@@ -252,6 +257,82 @@ class TeamService:
         except (AlreadyOnTeamError, TeamCapacityError) as exc:
             raise TeamStateError(str(exc)) from exc
 
+    def accept_invitation_by_id(self, actor_id, invitation_id):
+        try:
+            with self.repository.transaction() as tx:
+                tx.expire_invitations()
+                invitation = tx.invitation_by_id(invitation_id)
+                if invitation is None or invitation["status"] != "pending":
+                    raise InvalidCredentialError("Invalid or expired invitation.")
+                if invitation["target_user_id"] != actor_id:
+                    raise ForbiddenTeamAction("This invitation belongs to another user.")
+                self._require_eligible(tx, actor_id)
+                team = self._require_team(tx, invitation["team_id"])
+                if tx.active_membership_for_user(actor_id):
+                    raise TeamStateError("You already belong to an active team.")
+                tx.add_membership(
+                    team["id"], actor_id, "member", invitation["invited_by_user_id"]
+                )
+                if not tx.resolve_invitation(invitation["id"], "accepted"):
+                    raise InvalidCredentialError("Invalid or expired invitation.")
+                tx.revoke_pending_invitations(target_user_id=actor_id)
+                tx.touch_team(team["id"])
+                tx.increment_user_auth_version(actor_id)
+                self._audit(
+                    tx,
+                    team["id"],
+                    actor_id,
+                    "invitation.accepted",
+                    subject_id=actor_id,
+                    after={"role": "member"},
+                )
+                return self._result(tx.get_team(team["id"]), "member")
+        except (AlreadyOnTeamError, TeamCapacityError) as exc:
+            raise TeamStateError(str(exc)) from exc
+
+    def dashboard(self, actor_id):
+        with self.repository.transaction() as tx:
+            self._require_eligible(tx, actor_id)
+            tx.expire_invitations()
+            membership = tx.active_membership_for_user(actor_id)
+            if membership is None:
+                return {
+                    "team": None,
+                    "membership": None,
+                    "members": [],
+                    "invitations": tx.pending_invitations_for_user(actor_id),
+                    "audit_events": [],
+                }
+            team = self._require_team(tx, membership["team_id"], active=False)
+            events = (
+                tx.audit_events(team["id"])
+                if membership["role"] in {"captain", "co_captain"}
+                else []
+            )
+            manager = membership["role"] in {"captain", "co_captain"}
+            return {
+                "team": dict(team),
+                "membership": dict(membership),
+                "members": tx.active_members(team["id"]),
+                "invitations": (
+                    tx.pending_invitations_for_team(team["id"]) if manager else []
+                ),
+                "join_code": tx.active_join_code(team["id"]) if manager else None,
+                "audit_events": events,
+            }
+
+    def authorize(self, actor_id, team_id, allowed_roles):
+        """Authorize a sensitive route before asking for a password again.
+
+        The mutation repeats this check in its own transaction. This first pass
+        prevents outsiders from using the reauthentication response as an IDOR
+        oracle while keeping the final state transition race-safe.
+        """
+        with self.repository.transaction() as tx:
+            self._require_team(tx, team_id)
+            membership = self._require_role(tx, actor_id, team_id, set(allowed_roles))
+            return dict(membership)
+
     def decline_invitation(self, actor_id, token):
         try:
             digest = self.digest_token(token)
@@ -265,6 +346,24 @@ class TeamService:
             if invitation["target_user_id"] != actor_id:
                 raise ForbiddenTeamAction("This invitation belongs to another user.")
             if not tx.resolve_invitation(invitation["id"], "declined"):
+                raise InvalidCredentialError("Invalid or expired invitation.")
+            self._audit(
+                tx,
+                invitation["team_id"],
+                actor_id,
+                "invitation.declined",
+                subject_id=actor_id,
+            )
+
+    def decline_invitation_by_id(self, actor_id, invitation_id):
+        with self.repository.transaction() as tx:
+            tx.expire_invitations()
+            invitation = tx.invitation_by_id(invitation_id)
+            if invitation is None or invitation["status"] != "pending":
+                raise InvalidCredentialError("Invalid or expired invitation.")
+            if invitation["target_user_id"] != actor_id:
+                raise ForbiddenTeamAction("This invitation belongs to another user.")
+            if not tx.resolve_invitation(invitation_id, "declined"):
                 raise InvalidCredentialError("Invalid or expired invitation.")
             self._audit(
                 tx,

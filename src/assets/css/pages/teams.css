@@ -1,0 +1,35 @@
+.team-page {
+    --team-accent: #741f22;
+    max-width: 1080px;
+}
+
+.team-page > header {
+    border-bottom: 3px solid var(--team-accent);
+    padding-bottom: 1.5rem;
+}
+
+.team-page .card {
+    border: 1px solid rgba(116, 31, 34, 0.18);
+    border-radius: 0.85rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(22, 22, 22, 0.05);
+}
+
+.team-page code {
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+}
+
+.team-member-menu {
+    min-width: 13rem;
+}
+
+.team-member-menu form + form {
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 575.98px) {
+    .team-page {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}

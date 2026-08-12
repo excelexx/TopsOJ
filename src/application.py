@@ -255,6 +255,7 @@ from views.admin import api as view_admin  # noqa
 from views.organization import api as view_organization  # noqa
 from views.tournament import api as view_tournament
 from views.zen import zen as view_zen
+from views.teams import teams as view_teams
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
 app.register_blueprint(view_course)
@@ -263,6 +264,7 @@ app.register_blueprint(view_admin, url_prefix="/admin")
 app.register_blueprint(view_organization, url_prefix="/organization")
 app.register_blueprint(view_tournament, url_prefix="/tournament")
 app.register_blueprint(view_zen)
+app.register_blueprint(view_teams, url_prefix="/teams")
 
 # Validate settings.
 #
@@ -314,7 +316,7 @@ def _validate_settings():
                 logging.warning("Settings validation: Homepage file nonexistent.")
 
 
-if not app.config['TESTING']:
+if not app.config['TESTING'] and "pytest" not in sys.modules:
     threading.Thread(target=_validate_settings, daemon=True).start()
 
 

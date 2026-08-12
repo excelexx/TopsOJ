@@ -1,0 +1,101 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ competition_team.name }}{% endblock %}
+{% block preload %}<link href="/assets/css/pages/teams.css" rel="stylesheet">{% endblock %}
+
+{% block main %}
+<main class="container py-5 team-page">
+    <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-5">
+        <div><p class="text-uppercase text-muted mb-2">Your team</p><h1>{{ competition_team.name }}</h1><p class="text-muted mb-0">{{ members|length }} of 4 members</p></div>
+        <span class="badge bg-secondary text-uppercase">{{ membership.role|replace('_', ' ') }}</span>
+    </header>
+
+    {% if new_join_code %}
+    <aside class="alert alert-warning" role="status">
+        <strong>Copy this code now. It will not be shown again:</strong>
+        <code class="d-block mt-2 user-select-all">{{ new_join_code }}</code>
+    </aside>
+    {% endif %}
+
+    <section aria-labelledby="roster-title">
+        <h2 id="roster-title" class="h3">Roster</h2>
+        <div class="row g-3">
+        {% for member in members %}
+            <div class="col-md-6"><article class="card h-100"><div class="card-body">
+                <div class="d-flex justify-content-between gap-3"><div><strong>{{ member.username }}</strong><span class="badge bg-light text-dark ms-2">{{ member.role|replace('_', ' ') }}</span></div>
+                {% if membership.role == 'captain' and member.role != 'captain' %}
+                <div class="dropdown"><button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" type="button">Manage</button><div class="dropdown-menu dropdown-menu-end p-3 team-member-menu">
+                    <form method="post" action="{{ url_for('teams.change_role', team_id=competition_team.id, user_id=member.user_id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}"><input type="hidden" name="role" value="{{ 'member' if member.role == 'co_captain' else 'co_captain' }}">
+                        <button class="dropdown-item" type="submit">{{ 'Demote to member' if member.role == 'co_captain' else 'Make co-captain' }}</button>
+                    </form>
+                    <form method="post" action="{{ url_for('teams.transfer', team_id=competition_team.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}"><input type="hidden" name="user_id" value="{{ member.user_id }}">
+                        <button class="dropdown-item" type="submit">Transfer captaincy</button>
+                    </form>
+                    <form method="post" action="{{ url_for('teams.remove_member', team_id=competition_team.id, user_id=member.user_id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}">
+                        <button class="dropdown-item text-danger" type="submit">Remove member</button>
+                    </form>
+                </div></div>
+                {% elif membership.role == 'co_captain' and member.role == 'member' %}
+                <form method="post" action="{{ url_for('teams.remove_member', team_id=competition_team.id, user_id=member.user_id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}"><button class="btn btn-sm btn-outline-danger" type="submit">Remove</button>
+                </form>
+                {% endif %}</div>
+            </div></article></div>
+        {% endfor %}
+        </div>
+    </section>
+
+    {% if membership.role in ('captain', 'co_captain') %}
+    <section class="mt-5" aria-labelledby="manage-title">
+        <h2 id="manage-title" class="h3">Manage</h2>
+        <p><a href="{{ url_for('teams.confirm_password', next=url_for('teams.dashboard')) }}">Confirm your password</a> to unlock sensitive controls for 15 minutes.</p>
+        <div class="row g-4">
+            <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+                <h3 class="h5">Invite by username</h3>
+                <form method="post" action="{{ url_for('teams.invite', team_id=competition_team.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}">
+                    <label class="form-label" for="invite-username">Username</label><input class="form-control mb-3" id="invite-username" name="username" required>
+                    <button class="btn btn-primary" type="submit">Invite</button>
+                </form>
+            </div></div></div>
+            <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+                <h3 class="h5">Create join code</h3>
+                <form method="post" action="{{ url_for('teams.create_join_code', team_id=competition_team.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}">
+                    <input type="hidden" name="expires_in" value="86400">
+                    <label class="form-label" for="code-uses">Uses</label><input class="form-control mb-3" id="code-uses" name="uses" type="number" min="1" max="{{ 4 - members|length }}" value="1">
+                    <button class="btn btn-outline-primary" type="submit">Create code</button>
+                </form>
+                {% if join_code %}
+                <p class="small mt-3">An active code has {{ join_code.remaining_uses }} use{% if join_code.remaining_uses != 1 %}s{% endif %} remaining. Its plaintext cannot be recovered.</p>
+                <form method="post" action="{{ url_for('teams.revoke_join_code', team_id=competition_team.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}"><button class="btn btn-sm btn-outline-danger" type="submit">Revoke active code</button>
+                </form>
+                {% endif %}
+                <p class="small text-muted mt-3 mb-0">Sensitive controls require a recent password confirmation.</p>
+            </div></div></div>
+        </div>
+        {% if invitations %}<div class="mt-4"><h3 class="h5">Pending invitations</h3><ul class="list-group">{% for invitation in invitations %}<li class="list-group-item">{{ invitation.target_username }} <span class="text-muted">expires {{ invitation.expires_at }}</span></li>{% endfor %}</ul></div>{% endif %}
+        {% if membership.role == 'captain' %}<div class="card mt-4"><div class="card-body"><h3 class="h5">Team identity</h3><form method="post" action="{{ url_for('teams.rename', team_id=competition_team.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}"><label class="form-label" for="rename-team">Team name</label><div class="input-group"><input class="form-control" id="rename-team" name="name" value="{{ competition_team.name }}" required maxlength="48"><button class="btn btn-outline-primary" type="submit">Rename</button></div></form></div></div>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if audit_events %}<section class="mt-5" aria-labelledby="activity-title"><h2 id="activity-title" class="h3">Activity</h2><ol class="list-group list-group-numbered">{% for event in audit_events|reverse %}<li class="list-group-item"><strong>{{ event.action|replace('.', ' ') }}</strong><span class="text-muted d-block">{{ event.created_at }}</span></li>{% endfor %}</ol></section>{% endif %}
+
+    <section class="mt-5 border-top pt-4">
+        {% if membership.role == 'captain' %}
+        <form method="post" action="{{ url_for('teams.archive', team_id=competition_team.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}">
+            <button class="btn btn-outline-danger" type="submit">Archive team</button>
+        </form>
+        {% else %}
+        <form method="post" action="{{ url_for('teams.leave') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger" type="submit">Leave team</button>
+        </form>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
