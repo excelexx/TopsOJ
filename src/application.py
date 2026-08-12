@@ -319,6 +319,12 @@ if not app.config['TESTING']:
 
 
 @app.before_request
+def enforce_session_authorization_version():
+    if session.get("user_id"):
+        validate_session_account()
+
+
+@app.before_request
 def check_for_maintenance():
     # Don't prevent login, asset fetches, or health checks
     if (request.path == '/login' or request.path.startswith('/assets/')
@@ -710,27 +716,6 @@ def login():
         return render_template("auth/login.html",
                                site_key=app.config['HCAPTCHA_SITE']), code
 
-    # implement 2fa verification via email
-    if rows[0]["twofa"]:
-        email = rows[0]["email"]
-        token = create_jwt({'email': email}, app.config['SECRET_KEY'])
-        text = render_template('email/confirm_login.html',
-                               username=request.form.get('username'), token=token)
-
-        if not app.config['TESTING']:
-            if not send_email('TopsOJ Login Confirmation',
-                              app.config['MAIL_DEFAULT_SENDER'], [email], text):
-                flash(('We were unable to send the login confirmation email. '
-                       'Please contact support or try again later.'), 'danger')
-                return render_template("auth/login.html",
-                                       site_key=app.config['HCAPTCHA_SITE']), 503
-
-        flash(('A login confirmation email has been sent to the email address you '
-               'provided. Be sure to check your spam folder!'), 'success')
-        logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) initiated 2FA "
-                     f"on IP {request.remote_addr}"), extra={"section": "auth"})
-        return render_template("auth/login.html", site_key=app.config['HCAPTCHA_SITE'])
-
     perms = db.execute("SELECT perm_id FROM user_perms WHERE user_id=?", rows[0]["id"])
 
     # Rotate the server-side session identifier at the privilege boundary.
@@ -739,6 +724,7 @@ def login():
     session["user_id"] = rows[0]["id"]
     session["username"] = rows[0]["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    session["auth_version"] = rows[0].get("auth_version", 1)
     app.session_interface.regenerate(session)
     report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
     seen_wrapped = user_has_seen_wrapped(rows[0]["id"], report_year)
@@ -856,6 +842,7 @@ def confirm_register(token):
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     session["perms"] = set([x["perm_id"] for x in perms])
+    session["auth_version"] = user.get("auth_version", 1)
     app.session_interface.regenerate(session)
     report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
     seen_wrapped = user_has_seen_wrapped(user["id"], report_year)
@@ -895,44 +882,6 @@ def cancel_register(token):
     logger.info((f"User with email {token['email']} has cancelled "
                  f"registration on IP {request.remote_addr}"), extra={"section": "auth"})
     return redirect("/register")
-
-
-@app.route('/confirmlogin/<token>')
-def confirm_login(token):
-    try:
-        token = jwt.decode(token, app.config['SECRET_KEY'], algorithms=['HS256'])
-    except Exception as e:
-        sys.stderr.write(str(e))
-        token = 0
-
-    if not token:
-        flash('Invalid login verification link', 'danger')
-        return render_template("auth/login.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-    if parse_expiration(token["expiration"]) < datetime.now(timezone.utc):
-        flash('Login verification link expired; Please re-login', 'danger')
-        return render_template("auth/login.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 401
-
-    # Log user in
-    user_rows = db.execute("SELECT * FROM users WHERE email=:email", email=token['email'])
-    if not user_rows:
-        flash('Login verification link invalid', 'danger')
-        return render_template("auth/login.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-    user = user_rows[0]
-    perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
-
-    # Remember which user has logged in
-    session.clear()
-    session["user_id"] = user["id"]
-    session["username"] = user["username"]
-    session["perms"] = set([x["perm_id"] for x in perms])
-    app.session_interface.regenerate(session)
-
-    logger.info((f"User #{session['user_id']} ({session['username']}) logged in via 2FA "
-                 f"on IP {request.remote_addr}"), extra={"section": "auth"})
-    return redirect("/")
 
 
 @app.route("/settings")
@@ -1000,40 +949,20 @@ def changepassword():
         flash('Incorrect password', 'danger')
         return render_template("auth/changepassword.html"), 401
 
-    db.execute("UPDATE users SET password=:new WHERE id=:id",
+    db.execute("UPDATE users SET password=:new,auth_version=auth_version+1 WHERE id=:id",
                new=generate_password_hash(new_password), id=session["user_id"])
+    db.execute("DELETE FROM api_keys WHERE id=:id", id=session["user_id"])
+    session["auth_version"] = db.execute(
+        "SELECT auth_version FROM users WHERE id=:id", id=session["user_id"]
+    )[0]["auth_version"]
+    session.pop("password_confirmed_at", None)
+    app.session_interface.regenerate(session)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) has changed "
                  "their password"), extra={"section": "auth"})
     flash("Password change successful", "success")
     return redirect("/settings")
 
-
-@app.route("/settings/toggle2fa", methods=["GET", "POST"])
-@login_required
-def toggle2fa():
-    user = db.execute("SELECT * FROM users WHERE id=:id", id=session["user_id"])[0]
-
-    if request.method == "GET":
-        return render_template("toggle2fa.html", status=user["twofa"])
-
-    # Reached via POST
-
-    password = request.form.get("password")
-
-    if not password or not check_password_hash(user['password'], password):
-        flash('Incorrect password', 'danger')
-        return render_template("toggle2fa.html", status=user["twofa"]), 401
-
-    msg = "disabled" if user["twofa"] else "enabled"
-    if user["twofa"]:
-        db.execute("UPDATE users SET twofa=0 WHERE id=:id", id=session["user_id"])
-    else:
-        db.execute("UPDATE users SET twofa=1 WHERE id=:id", id=session["user_id"])
-    flash("2FA successfully " + msg, "success")
-    logger.info(f"User #{session['user_id']} ({session['username']}) {msg} 2FA",
-                extra={"section": "auth"})
-    return redirect("/settings")
 
 @app.route("/settings/toggletags", methods=["POST"])
 @login_required
@@ -1121,8 +1050,10 @@ def reset_password_user(token):
         flash('Passwords do not match', 'danger')
         return render_template("auth/resetpassword.html"), 400
 
-    db.execute("UPDATE users SET password=:new WHERE id=:id",
+    db.execute(
+        "UPDATE users SET password=:new,auth_version=auth_version+1 WHERE id=:id",
                new=generate_password_hash(password), id=user_id)
+    db.execute("DELETE FROM api_keys WHERE id=:id", id=user_id)
 
     logger.info((f"User #{user_id} completed a password reset from "
                  f"IP {request.remote_addr}"), extra={"section": "auth"})

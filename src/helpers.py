@@ -7,6 +7,7 @@ import secrets
 import re
 import requests
 import socket
+import time
 import urllib.parse
 from typing import Optional
 from datetime import datetime, timedelta, timezone, date, UTC
@@ -484,7 +485,13 @@ def _valid_api_key_row():
     if key is None:
         return None
     from application import db
-    rows = db.execute("SELECT * FROM api_keys WHERE apikey=?", sha256sum(key))
+    rows = db.execute(
+        ("SELECT api_keys.* FROM api_keys "
+         "JOIN users ON users.id=api_keys.id "
+         "WHERE api_keys.apikey=? AND users.account_status='active' "
+         "AND users.banned=0 AND users.verified=1 AND users.team_account=0"),
+        sha256sum(key),
+    )
     if len(rows) != 1:
         return None
     created_at = rows[0]['apikeycreationdate']
@@ -515,6 +522,91 @@ def api_logged_in() -> bool:
         return True
 
     return _valid_api_key_row() is not None
+
+
+def validate_session_account():
+    """Reject disabled or authorization-stale browser sessions.
+
+    Sessions created before auth-version tracking are upgraded once. After an
+    auth version is present, any password or team-permission mutation revokes
+    the session on its next request.
+    """
+    user_id = session.get("user_id")
+    if not user_id:
+        return False
+    from application import db
+    rows = db.execute(
+        ("SELECT id,username,banned,verified,team_account,account_status,auth_version "
+         "FROM users WHERE id=?"),
+        user_id,
+    )
+    if len(rows) != 1:
+        session.clear()
+        return False
+    user = rows[0]
+    if (
+        user["account_status"] != "active"
+        or user["banned"]
+        or not user["verified"]
+        or user["team_account"]
+    ):
+        session.clear()
+        return False
+    session_version = session.get("auth_version")
+    if session_version is None:
+        session["auth_version"] = user["auth_version"]
+    elif int(session_version) != int(user["auth_version"]):
+        session.clear()
+        return False
+    session["username"] = user["username"]
+    return True
+
+
+def password_confirmation_is_recent(max_age=None):
+    confirmed_at = session.get("password_confirmed_at")
+    if not isinstance(confirmed_at, (int, float)):
+        return False
+    if max_age is None:
+        max_age = current_app.config.get("TEAM_REAUTH_SECONDS", 900)
+    age = time.time() - confirmed_at
+    return 0 <= age <= max(0, int(max_age))
+
+
+def confirm_password_for_session(password):
+    user_id = session.get("user_id")
+    if not user_id or not isinstance(password, str):
+        return False
+    from application import db
+    rows = db.execute(
+        ("SELECT password,account_status,auth_version FROM users "
+         "WHERE id=? AND banned=0 AND verified=1 AND team_account=0"),
+        user_id,
+    )
+    if (
+        len(rows) != 1
+        or rows[0]["account_status"] != "active"
+        or not check_password_hash(rows[0]["password"], password)
+    ):
+        return False
+    session["password_confirmed_at"] = int(time.time())
+    session["auth_version"] = rows[0]["auth_version"]
+    current_app.session_interface.regenerate(session)
+    return True
+
+
+def recent_password_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not validate_session_account():
+            if request.path.startswith("/api/"):
+                return json_fail("Unauthorized", 401)
+            return redirect("/login-required?next=" + urllib.parse.quote(request.path))
+        if not password_confirmation_is_recent():
+            if request.path.startswith("/api/"):
+                return json_fail("Recent password confirmation required", 403)
+            return make_response("Recent password confirmation required", 428)
+        return f(*args, **kwargs)
+    return decorated_function
 
 def api_perm(perms) -> bool:
     """
@@ -1045,6 +1137,16 @@ def login_chk(rows):
                      "but has not comfirmed their account"), extra={"section": "auth"})
         return 403
 
+    if (rows[0].get("account_status", "active") != "active"
+            or rows[0].get("team_account", 0)):
+        flash('This account is disabled', 'danger')
+        logger.info(
+            "Disabled account login attempt for user #%s",
+            rows[0]["id"],
+            extra={"section": "auth"},
+        )
+        return 403
+
     return 0
 
 def api_login_chk(rows):
@@ -1078,6 +1180,15 @@ def api_login_chk(rows):
         logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
                      "but has not comfirmed their account"), extra={"section": "auth"})
         return "You have not confirmed your account yet. Please check your email", 403
+
+    if (rows[0].get("account_status", "active") != "active"
+            or rows[0].get("team_account", 0)):
+        logger.info(
+            "Disabled API login attempt for user #%s",
+            rows[0]["id"],
+            extra={"section": "auth"},
+        )
+        return "This account is disabled", 403
 
     return "login success", 0
 
