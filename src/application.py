@@ -40,6 +40,7 @@ from services.mock import plan_mock_save, ordered_answers
 from services.search import problem_ids_for_keywords, index_problem_keywords
 from services.problem_feedback import (
     ensure_problem_upvotes_table, ensure_difficulty_votes_table)
+from services.submission_visibility import public_submission_predicate
 import problem_recommend
 import threading
 from curriculum import (
@@ -447,12 +448,15 @@ def index():
     # logged-in load. A few seconds of staleness on a leaderboard is acceptable.
     weekly_leaderboard = query_cache.get_or_set(
         "homepage_weekly_leaderboard", 60,
-        lambda: db.execute("""SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
-                         JOIN (SELECT DISTINCT problem_id, user_id
-                             FROM submissions
-                             WHERE correct = 1
-                             AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                         JOIN problems p ON s.problem_id = p.id
+        lambda: db.execute(f"""SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
+                         JOIN (SELECT DISTINCT s.problem_id, s.user_id
+                             FROM submissions s
+                             LEFT JOIN contests visibility_contest
+                               ON visibility_contest.id=s.contest_id
+                             WHERE {public_submission_predicate('s', 'visibility_contest')}
+                             AND s.correct = 1
+                             AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
+                         JOIN problems p ON solved.problem_id = p.id
                          WHERE u.banned = 0
                          GROUP BY u.id, u.username, u.rating, u.admin
                          ORDER BY total_points DESC;
@@ -2278,20 +2282,31 @@ def problems():
     all_tags = ["None"]+sorted([val['name'] for val in tags_raw])
     length = length[0]['cnt']
     total_problems = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0")[0]['cnt']
-    submitted_problems = db.execute("SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions")[0]['cnt']
-    submitted_users = db.execute("SELECT COUNT(DISTINCT user_id) AS cnt FROM submissions")[0]['cnt']
-    subs = db.execute("SELECT COUNT(*) as cnt FROM submissions")[0]['cnt']
+    public_stats_from = (
+        " FROM submissions s LEFT JOIN contests visibility_contest "
+        "ON visibility_contest.id=s.contest_id WHERE "
+        + public_submission_predicate("s", "visibility_contest")
+    )
+    submitted_problems = db.execute(
+        "SELECT COUNT(DISTINCT s.problem_id) AS cnt" + public_stats_from
+    )[0]['cnt']
+    submitted_users = db.execute(
+        "SELECT COUNT(DISTINCT s.user_id) AS cnt" + public_stats_from
+    )[0]['cnt']
+    subs = db.execute("SELECT COUNT(*) AS cnt" + public_stats_from)[0]['cnt']
     empty_problems = total_problems-submitted_problems
     plb = points_lb if points_lb else 1
     pub = points_ub if points_ub else 10
     show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags'] if session.get("user_id") else True
     
     # Get top 5 problems by most recent submissions in the past 7 days
-    top_5_problems = db.execute("""
+    top_5_problems = db.execute(f"""
         SELECT p.*, COUNT(*) AS cnt 
         FROM submissions s 
+        LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
         JOIN problems p ON s.problem_id = p.id 
-        WHERE s.date >= datetime('now', '-7 days') 
+        WHERE {public_submission_predicate('s', 'visibility_contest')}
+          AND s.date >= datetime('now', '-7 days')
         GROUP BY p.id 
         ORDER BY cnt DESC 
         LIMIT 5
@@ -2315,9 +2330,11 @@ def problems():
 
     most_sillied_query = f"""
         WITH first_submissions AS (
-            SELECT MIN(rowid) AS first_rowid, user_id, problem_id
-            FROM submissions
-            GROUP BY user_id, problem_id
+            SELECT MIN(s.rowid) AS first_rowid, s.user_id, s.problem_id
+            FROM submissions s
+            LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
+            WHERE {public_submission_predicate('s', 'visibility_contest')}
+            GROUP BY s.user_id, s.problem_id
         ),
         first_attempts AS (
             SELECT s.problem_id, s.user_id, s.correct
@@ -2335,9 +2352,9 @@ def problems():
     """
     most_sillied_problems = db.execute(most_sillied_query, *visibility_args)
 
-    mobile_submit_count = db.execute("""
-        SELECT COUNT(*) AS cnt FROM submissions
-        WHERE submissions.mobile=1""")[0]['cnt']
+    mobile_submit_count = db.execute(
+        "SELECT COUNT(*) AS cnt" + public_stats_from + " AND s.mobile=1"
+    )[0]['cnt']
     
     recommended_problems=[]
     if session.get('user_id'):
@@ -2713,13 +2730,15 @@ def rankings():
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
 
-    points_last_week = db.execute("""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
+    points_last_week = db.execute(f"""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
                          FROM users u
-                         LEFT JOIN (SELECT DISTINCT problem_id, user_id
-                             FROM submissions
-                             WHERE correct = 1
-                             AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                         LEFT JOIN problems p ON s.problem_id = p.id
+                         LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
+                             FROM submissions s
+                             LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
+                             WHERE {public_submission_predicate('s', 'visibility_contest')}
+                             AND s.correct = 1
+                             AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
+                         LEFT JOIN problems p ON solved.problem_id = p.id
                          WHERE u.banned = 0
                          GROUP BY u.username
                          ORDER BY total_points DESC
@@ -2727,15 +2746,17 @@ def rankings():
                          """)
 
     if session.get('username'):
-        user_points_last_week = db.execute("""WITH RankedPoints AS (
+        user_points_last_week = db.execute(f"""WITH RankedPoints AS (
                             SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
                                    RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
                             FROM users u
-                            LEFT JOIN (SELECT DISTINCT problem_id, user_id
-                                  FROM submissions
-                                  WHERE correct = 1
-                                  AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                            LEFT JOIN problems p ON s.problem_id = p.id
+                            LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
+                                  FROM submissions s
+                                  LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
+                                  WHERE {public_submission_predicate('s', 'visibility_contest')}
+                                  AND s.correct = 1
+                                  AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
+                            LEFT JOIN problems p ON solved.problem_id = p.id
                             WHERE u.banned = 0
                             GROUP BY u.id, u.username, u.rating, u.admin
                         )
@@ -2874,51 +2895,43 @@ def uptime():
 
 @app.route("/submissions")
 def user_submissions():
-    query = """
-        SELECT c.id
-        FROM contests c
-        INNER JOIN contest_users cu ON c.id = cu.contest_id
-        WHERE cu.user_id = ? 
-            AND c.start <= datetime('now') 
-            AND c.end >= datetime('now')
-            AND c.scoreboard_visible = 0
-    """
-    if session.get("user_id"):
-        curr_contests = db.execute(query, session["user_id"])
-        if len(curr_contests) != 0 and not check_perm(["ADMIN", "SUPERADMIN"]):
-            flash("You cannot view submissions while in a contest where the scoreboard is hidden!", "danger")
-            return redirect("/")
-    submissions = None
-
-    modifier = " WHERE"
+    clauses = [public_submission_predicate("submissions", "visibility_contest")]
     args = []
 
-    # Construct query
     query = request.args.copy()
     if query.get("username"):
-        modifier += " username=? AND"
+        clauses.append("users.username=?")
         args.append(escape_bind_colons(query.get("username")))
 
     if query.get("problem_id"):
-        modifier += " problem_id=? AND"
+        clauses.append("submissions.problem_id=?")
         args.append(escape_bind_colons(query.get("problem_id")))
 
     if query.get("correct"):
-        modifier += " correct=? AND"
+        clauses.append("submissions.correct=?")
         args.append(query.get("correct") == "AC")
 
     page = (parse_page(request.args.get("page")) - 1) * 50
-    modifier += " 1=1"
-
-    length = len(db.execute(("SELECT submissions.*, users.username FROM submissions "
-                             "LEFT JOIN users ON user_id=users.id") + modifier, *args))
+    where = " WHERE " + " AND ".join(clauses)
+    joins = (
+        " FROM submissions LEFT JOIN users ON submissions.user_id=users.id "
+        "LEFT JOIN contests visibility_contest "
+        "ON visibility_contest.id=submissions.contest_id"
+    )
+    length = db.execute("SELECT COUNT(*) AS cnt" + joins + where, *args)[0]["cnt"]
 
     args.append(page)
-    submissions = db.execute(("SELECT submissions.*, users.username, users.rating, users.admin FROM submissions "
-                              f"LEFT JOIN users ON user_id=users.id {modifier}"
-                              " ORDER BY submissions.date ASC LIMIT 50 OFFSET ?"), *args)
+    submissions = db.execute(
+        "SELECT submissions.*,users.username,users.rating,users.admin"
+        + joins
+        + where
+        + " ORDER BY submissions.date ASC LIMIT 50 OFFSET ?",
+        *args,
+    )
 
-    return render_template("info/submissions_user.html", data=submissions, length=-(-length // 50))
+    return render_template(
+        "info/submissions_user.html", data=submissions, length=-(-length // 50)
+    )
 
 @app.route("/courses/create", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])

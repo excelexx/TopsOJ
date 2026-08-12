@@ -13,6 +13,7 @@ from collections import defaultdict
 from zoneinfo import ZoneInfo
 import problem_recommend
 import zen
+from services.submission_visibility import public_submission_predicate
 
 api = Blueprint("api", __name__)
 
@@ -189,11 +190,14 @@ def annual_report(year):
     end_date = end_eastern.astimezone(timezone.utc)
 
     #count # of user with activity in the report window
+    visibility = public_submission_predicate("s", "visibility_contest")
     total_user_cnt = db.execute(
-        """
-        SELECT COUNT(DISTINCT user_id) AS total
-        FROM submissions
-        WHERE correct = 1 AND date >= :start_date AND date <= :end_date
+        f"""
+        SELECT COUNT(DISTINCT s.user_id) AS total
+        FROM submissions s
+        LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
+        WHERE {visibility} AND s.correct = 1
+          AND s.date >= :start_date AND s.date <= :end_date
         """,
         start_date=start_date,
         end_date=end_date,
@@ -253,7 +257,7 @@ def annual_report(year):
     
 
     #1. # of problem solved and % ranking
-    a = db.execute("""
+    a = db.execute(f"""
             WITH per_problem AS (
                 SELECT
                     s.user_id,
@@ -262,10 +266,12 @@ def annual_report(year):
                     MIN(s.date) AS date
                 FROM submissions AS s
                 LEFT JOIN problems AS p ON p.id = s.problem_id 
+                LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
                 WHERE
-                    correct = 1
-                    AND date >= :start_date
-                    AND date <= :end_date
+                    {visibility}
+                    AND s.correct = 1
+                    AND s.date >= :start_date
+                    AND s.date <= :end_date
                 GROUP BY user_id, problem_id
             ),
             per_user AS (
@@ -297,10 +303,12 @@ def annual_report(year):
 
     #2. submission by day & month
 
-    a = db.execute("""SELECT MIN(s.date) AS date, s.problem_id, p.point_value, p.name, s.contest_id 
-                   FROM submissions AS s 
-                   LEFT JOIN problems AS p ON p.id = s.problem_id 
-                   WHERE date>=? AND date<=? AND user_id=? AND s.correct = 1 
+    a = db.execute(f"""SELECT MIN(s.date) AS date, s.problem_id, p.point_value, p.name, s.contest_id
+                   FROM submissions AS s
+                   LEFT JOIN problems AS p ON p.id = s.problem_id
+                   LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
+                   WHERE {visibility} AND s.date>=? AND s.date<=?
+                     AND s.user_id=? AND s.correct = 1
                    GROUP BY problem_id""", 
                    start_date, end_date, uid)
 
@@ -537,16 +545,21 @@ def weekly_leaderboard():
     if api_logged_in():
         uid = get_user_id()
         limit = 4
-    points_last_week = db.execute("""
+    visibility = public_submission_predicate("s", "visibility_contest")
+    points_last_week = db.execute(f"""
                             SELECT * FROM (
                                 SELECT u.username, u.id, SUM(p.point_value) AS total_points,
                                     RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS ranks 
                                 FROM users u
-                                LEFT JOIN (SELECT DISTINCT problem_id, user_id
-                                    FROM submissions
-                                    WHERE correct = 1
-                                    AND date >= datetime('now', '-7 days')) s ON u.id = s.user_id
-                                LEFT JOIN problems p ON s.problem_id = p.id
+                                LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
+                                    FROM submissions s
+                                    LEFT JOIN contests visibility_contest
+                                      ON visibility_contest.id=s.contest_id
+                                    WHERE {visibility}
+                                    AND s.correct = 1
+                                    AND s.date >= datetime('now', '-7 days')) solved
+                                  ON u.id = solved.user_id
+                                LEFT JOIN problems p ON solved.problem_id = p.id
                                 WHERE u.banned = 0 
                                 GROUP BY u.username
                             ) AS user_rank

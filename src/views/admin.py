@@ -246,6 +246,9 @@ def add_todo():
 @api.route("/submissions")
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def admin_submissions():
+    # Intentional privileged bypass: this admin-only surface may inspect active
+    # restricted-contest rows for moderation. Public pages and APIs must use
+    # services.submission_visibility.public_submission_predicate instead.
     submissions = None
     query = request.args
     modifier = " WHERE"
