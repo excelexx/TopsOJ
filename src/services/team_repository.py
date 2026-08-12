@@ -109,6 +109,40 @@ class TeamTransaction:
             {"name": normalized_name},
         )
 
+    def user_permissions(self, user_id):
+        return {
+            row["perm_id"]
+            for row in self._all(
+                "SELECT perm_id FROM user_perms WHERE user_id=:uid", {"uid": user_id}
+            )
+        }
+
+    def search_teams(self, query="", status="", limit=100):
+        clauses = []
+        params = {"limit": min(max(int(limit), 1), 200)}
+        if status:
+            clauses.append("t.status=:status")
+            params["status"] = status
+        if query:
+            clauses.append(
+                "(t.name LIKE :query OR CAST(t.id AS TEXT)=:exact OR EXISTS ("
+                "SELECT 1 FROM team_memberships tm2 JOIN users u2 ON u2.id=tm2.user_id "
+                "WHERE tm2.team_id=t.id AND tm2.status='active' "
+                "AND u2.username LIKE :query))"
+            )
+            params["query"] = f"%{query}%"
+            params["exact"] = query
+        where = " WHERE " + " AND ".join(clauses) if clauses else ""
+        return self._all(
+            "SELECT t.*,captain.username AS captain_username,"
+            "COUNT(tm.id) AS active_member_count FROM teams t "
+            "LEFT JOIN users captain ON captain.id=t.captain_user_id "
+            "LEFT JOIN team_memberships tm ON tm.team_id=t.id AND tm.status='active'"
+            + where
+            + " GROUP BY t.id ORDER BY t.updated_at DESC,t.id DESC LIMIT :limit",
+            params,
+        )
+
     def create_team(self, team_id, name, normalized_name, captain_user_id):
         params = {
             "id": team_id,
@@ -250,6 +284,33 @@ class TeamTransaction:
             "SELECT * FROM team_audit_events WHERE team_id=:tid ORDER BY id",
             {"tid": team_id},
         )
+
+    def legacy_account(self, legacy_user_id):
+        return self._one(
+            "SELECT * FROM legacy_team_accounts WHERE legacy_user_id=:uid",
+            {"uid": legacy_user_id},
+        )
+
+    def legacy_accounts_for_team(self, team_id):
+        return self._all(
+            "SELECT * FROM legacy_team_accounts WHERE linked_team_id=:tid "
+            "ORDER BY legacy_user_id",
+            {"tid": team_id},
+        )
+
+    def link_legacy_account(self, legacy_user_id, team_id, actor_id, reason):
+        result = self._execute(
+            "UPDATE legacy_team_accounts SET linked_team_id=:tid,"
+            "linked_by_user_id=:actor,linked_reason=:reason,"
+            "linked_at=datetime('now') WHERE legacy_user_id=:uid",
+            {
+                "tid": team_id,
+                "actor": actor_id,
+                "reason": reason,
+                "uid": legacy_user_id,
+            },
+        )
+        return result.rowcount == 1
 
     def expire_invitations(self):
         self._execute(

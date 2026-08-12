@@ -4,14 +4,26 @@ import logging
 import os
 import shutil
 import json
+import uuid
 from datetime import datetime
 from pathlib import Path
 from werkzeug.security import generate_password_hash
+from application import limiter
 
 from helpers import *  # noqa
 from db import db
 from services.team import parse_team_member_form
 from services.problem_feedback import ensure_issue_reports_table, REPORT_STATUSES
+from services.team_repository import TeamRepository
+from services.team_security import InvalidTeamNameError, digest_network_value
+from services.teams import (
+    ForbiddenTeamAction,
+    TeamError,
+    TeamNotFoundError,
+    TeamService,
+    TeamStateError,
+    UserNotEligibleError,
+)
 from team_data import (
     TeamSchemaError,
     fetch_team_sections,
@@ -306,58 +318,178 @@ def admin_users():
 @api.route("/createteamaccount", methods=["GET", "POST"])
 @admin_required
 def create_team_account():
-    if request.method == "GET":
-        return render_template("admin/createteamaccount.html")
+    return redirect(url_for("admin.competition_teams"))
 
-    username = request.form.get("username")
-    password = request.form.get("password")
-    confirmation = request.form.get("confirmation")
-    email = request.form.get("email")
 
-    # Ensure username is valid
-    if not username or (not verify_text(username) and '[' not in username and ']' not in username):
-        flash('Invalid username', 'danger')
-        return render_template("admin/createteamaccount.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
+def _competition_team_service():
+    pepper = app.config["TEAM_TOKEN_PEPPER"]
+    return TeamService(
+        TeamRepository(db),
+        token_pepper=pepper,
+        request_id_factory=lambda: uuid.uuid4().hex,
+        network_digest_factory=lambda: digest_network_value(
+            request.remote_addr or "", pepper
+        ),
+        invite_lifetime=app.config["TEAM_INVITE_LIFETIME_SECONDS"],
+        code_lifetime=app.config["TEAM_JOIN_CODE_LIFETIME_SECONDS"],
+        max_code_uses=app.config["TEAM_MAX_JOIN_CODE_USES"],
+    )
 
-    # Ensure password is not blank
-    if not password or len(password) < 8:
-        flash('Password must be at least 8 characters', 'danger')
-        return render_template("admin/createteamaccount.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-    if not confirmation or password != confirmation:
-        flash('Passwords do not match', 'danger')
-        return render_template("admin/createteamaccount.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
 
-    # Ensure email is valid
-    if "+" in email:
-        flash('Plus character not allowed in email', 'danger')
-        return render_template("admin/createteamaccount.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-    email = email.lower()
+def _competition_team_error(error):
+    if isinstance(error, TeamNotFoundError):
+        status = 404
+    elif isinstance(error, (ForbiddenTeamAction, UserNotEligibleError)):
+        status = 403
+    elif isinstance(error, TeamStateError):
+        status = 409
+    elif isinstance(error, (InvalidTeamNameError, ValueError)):
+        status = 400
+    else:
+        status = 400
+    return str(error), status
 
-    rows = db.execute("SELECT * FROM users WHERE username = :username", username=username)
-    if len(rows) > 0:
-        flash('Username already exists', 'danger')
-        return render_template("admin/createteamaccount.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 409
 
-    rows = db.execute("SELECT * FROM users WHERE email = :email", email=email)
-    if len(rows) > 0:
-        flash('Email already exists', 'danger')
-        return render_template("admin/createteamaccount.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 409
+def _admin_team_reauth():
+    if not password_confirmation_is_recent():
+        return "Recent password confirmation required", 428
+    return None
 
-    db.execute(("INSERT INTO users(username, password, email, join_date, verified, team_account) "
-                "VALUES(:username, :password, :email, datetime('now'), True, True)"),
-               username=username, password=generate_password_hash(password), email=email)
-    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)
-    os.makedirs("metadata/users/" + str(uid), exist_ok = True)
-    open('metadata/users/' + str(uid) + '/profile.md', 'w').close()
-    open('metadata/users/' + str(uid) + '/profile.html', 'w').close()
 
-    return render_template("admin/createteamaccount.html")
+def _admin_team_rate_key():
+    return f"team-admin:{session.get('user_id', request.remote_addr)}"
+
+
+@api.get("/teams")
+@admin_required
+def competition_teams():
+    try:
+        rows = _competition_team_service().admin_search(
+            session["user_id"], request.args.get("q", ""), request.args.get("status", "")
+        )
+    except TeamError as error:
+        return _competition_team_error(error)
+    return render_template("admin/teams.html", teams=rows)
+
+
+@api.get("/teams/<int:team_id>")
+@admin_required
+def competition_team_detail(team_id):
+    try:
+        detail = _competition_team_service().admin_team_detail(
+            session["user_id"], team_id
+        )
+    except TeamError as error:
+        return _competition_team_error(error)
+    detail["competition_team"] = detail.pop("team")
+    return render_template("admin/team_detail.html", **detail)
+
+
+@api.post("/teams/<int:team_id>/status")
+@limiter.limit("30 per hour", key_func=_admin_team_rate_key)
+@admin_required
+def competition_team_status(team_id):
+    gate = _admin_team_reauth()
+    if gate:
+        return gate
+    try:
+        _competition_team_service().admin_set_status(
+            session["user_id"], team_id, request.form.get("status"),
+            request.form.get("reason"), expected_version=request.form.get("version"),
+        )
+    except (TeamError, ValueError) as error:
+        return _competition_team_error(error)
+    flash("Team status updated.", "success")
+    return redirect(url_for("admin.competition_team_detail", team_id=team_id))
+
+
+@api.post("/teams/<int:team_id>/rename")
+@limiter.limit("30 per hour", key_func=_admin_team_rate_key)
+@admin_required
+def competition_team_rename(team_id):
+    gate = _admin_team_reauth()
+    if gate:
+        return gate
+    try:
+        _competition_team_service().admin_rename(
+            session["user_id"], team_id, request.form.get("name"),
+            request.form.get("reason"), expected_version=request.form.get("version"),
+        )
+    except (TeamError, InvalidTeamNameError, ValueError) as error:
+        return _competition_team_error(error)
+    flash("Team renamed.", "success")
+    return redirect(url_for("admin.competition_team_detail", team_id=team_id))
+
+
+@api.post("/teams/<int:team_id>/captain")
+@limiter.limit("30 per hour", key_func=_admin_team_rate_key)
+@admin_required
+def competition_team_captain(team_id):
+    gate = _admin_team_reauth()
+    if gate:
+        return gate
+    try:
+        _competition_team_service().admin_transfer_captaincy(
+            session["user_id"], team_id, int(request.form.get("user_id")),
+            request.form.get("reason"), expected_version=request.form.get("version"),
+        )
+    except (TeamError, TypeError, ValueError) as error:
+        return _competition_team_error(error)
+    flash("Captaincy transferred by administrator.", "success")
+    return redirect(url_for("admin.competition_team_detail", team_id=team_id))
+
+
+@api.post("/teams/<int:team_id>/members/add")
+@limiter.limit("30 per hour", key_func=_admin_team_rate_key)
+@admin_required
+def competition_team_add_member(team_id):
+    gate = _admin_team_reauth()
+    if gate:
+        return gate
+    try:
+        _competition_team_service().admin_add_member(
+            session["user_id"], team_id, int(request.form.get("user_id")),
+            request.form.get("reason"),
+        )
+    except (TeamError, TypeError, ValueError) as error:
+        return _competition_team_error(error)
+    flash("Member added by administrator.", "success")
+    return redirect(url_for("admin.competition_team_detail", team_id=team_id))
+
+
+@api.post("/teams/<int:team_id>/members/<int:user_id>/remove")
+@limiter.limit("30 per hour", key_func=_admin_team_rate_key)
+@admin_required
+def competition_team_remove_member(team_id, user_id):
+    gate = _admin_team_reauth()
+    if gate:
+        return gate
+    try:
+        _competition_team_service().admin_remove_member(
+            session["user_id"], team_id, user_id, request.form.get("reason")
+        )
+    except TeamError as error:
+        return _competition_team_error(error)
+    flash("Member removed by administrator.", "success")
+    return redirect(url_for("admin.competition_team_detail", team_id=team_id))
+
+
+@api.post("/teams/<int:team_id>/legacy-link")
+@limiter.limit("20 per hour", key_func=_admin_team_rate_key)
+@admin_required
+def competition_team_legacy_link(team_id):
+    gate = _admin_team_reauth()
+    if gate:
+        return gate
+    try:
+        _competition_team_service().admin_link_legacy_history(
+            session["user_id"], team_id, int(request.form.get("legacy_user_id")),
+            request.form.get("reason"),
+        )
+    except (TeamError, TypeError, ValueError) as error:
+        return _competition_team_error(error)
+    flash("Legacy history linked without rewriting original records.", "success")
+    return redirect(url_for("admin.competition_team_detail", team_id=team_id))
 
 
 def resolve_user_identifier(value):

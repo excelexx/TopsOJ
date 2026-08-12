@@ -99,6 +99,19 @@ class TeamService:
             )
         return user
 
+    def _require_admin(self, tx, user_id):
+        user = self._require_eligible(tx, user_id)
+        if not ({0, 1} & tx.user_permissions(user_id)):
+            raise ForbiddenTeamAction("Administrator permission is required.")
+        return user
+
+    @staticmethod
+    def _admin_reason(reason):
+        value = " ".join((reason or "").split())
+        if not 3 <= len(value) <= 500:
+            raise TeamStateError("An administrator reason of 3-500 characters is required.")
+        return value
+
     @staticmethod
     def _require_team(tx, team_id, *, active=True):
         team = tx.get_team(team_id)
@@ -332,6 +345,186 @@ class TeamService:
             self._require_team(tx, team_id)
             membership = self._require_role(tx, actor_id, team_id, set(allowed_roles))
             return dict(membership)
+
+    def admin_search(self, actor_id, query="", status=""):
+        if status not in {"", "active", "suspended", "archived"}:
+            raise TeamStateError("Invalid team status filter.")
+        with self.repository.transaction() as tx:
+            self._require_admin(tx, actor_id)
+            return tx.search_teams((query or "").strip(), status)
+
+    def admin_team_detail(self, actor_id, team_id):
+        with self.repository.transaction() as tx:
+            self._require_admin(tx, actor_id)
+            team = self._require_team(tx, team_id, active=False)
+            return {
+                "team": dict(team),
+                "members": tx.active_members(team_id),
+                "audit_events": tx.audit_events(team_id),
+                "legacy_accounts": tx.legacy_accounts_for_team(team_id),
+            }
+
+    def admin_set_status(
+        self, actor_id, team_id, status, reason, *, expected_version=None
+    ):
+        if status not in {"active", "suspended", "archived"}:
+            raise TeamStateError("Invalid team status.")
+        reason = self._admin_reason(reason)
+        with self.repository.transaction() as tx:
+            self._require_admin(tx, actor_id)
+            team = self._require_team(tx, team_id, active=False)
+            self._require_version(team, expected_version)
+            if team["status"] == "archived" and status != "archived":
+                raise TeamStateError("Archived teams cannot be restored.")
+            if team["status"] == status:
+                raise TeamStateError("The team already has that status.")
+            members = tx.active_members(team_id)
+            if status in {"suspended", "archived"}:
+                tx.revoke_live_join_codes(team_id)
+                tx.revoke_pending_invitations(team_id=team_id)
+            if status == "archived":
+                for member in members:
+                    tx.end_membership(member["id"], "removed")
+            tx.update_team(
+                team_id,
+                status=status,
+                archived_at=_utc_timestamp() if status == "archived" else None,
+            )
+            for member in members:
+                tx.increment_user_auth_version(member["user_id"])
+            self._audit(
+                tx,
+                team_id,
+                actor_id,
+                f"admin.team_{status}",
+                before={"status": team["status"]},
+                after={"status": status},
+                reason=reason,
+            )
+            return dict(tx.get_team(team_id))
+
+    def admin_rename(self, actor_id, team_id, name, reason, *, expected_version=None):
+        display, normalized = normalize_team_name(name)
+        reason = self._admin_reason(reason)
+        try:
+            with self.repository.transaction() as tx:
+                self._require_admin(tx, actor_id)
+                team = self._require_team(tx, team_id, active=False)
+                self._require_version(team, expected_version)
+                tx.update_team(team_id, name=display, normalized_name=normalized)
+                self._audit(
+                    tx,
+                    team_id,
+                    actor_id,
+                    "admin.team_renamed",
+                    before={"name": team["name"]},
+                    after={"name": display},
+                    reason=reason,
+                )
+                return dict(tx.get_team(team_id))
+        except DuplicateTeamNameError as exc:
+            raise TeamStateError(str(exc)) from exc
+
+    def admin_transfer_captaincy(
+        self, actor_id, team_id, target_user_id, reason, *, expected_version=None
+    ):
+        reason = self._admin_reason(reason)
+        with self.repository.transaction() as tx:
+            self._require_admin(tx, actor_id)
+            team = self._require_team(tx, team_id, active=False)
+            self._require_version(team, expected_version)
+            current = tx.active_membership(team_id, team["captain_user_id"])
+            target = tx.active_membership(team_id, target_user_id)
+            if current is None or target is None or current["id"] == target["id"]:
+                raise TeamStateError("Choose another active member as captain.")
+            tx.change_role(current["id"], "co_captain")
+            tx.change_role(target["id"], "captain")
+            tx.update_captain(team_id, target_user_id)
+            tx.increment_user_auth_version(current["user_id"])
+            tx.increment_user_auth_version(target_user_id)
+            self._audit(
+                tx,
+                team_id,
+                actor_id,
+                "admin.captain_transferred",
+                subject_id=target_user_id,
+                before={"captain_user_id": current["user_id"]},
+                after={"captain_user_id": target_user_id},
+                reason=reason,
+            )
+            return dict(tx.get_team(team_id))
+
+    def admin_remove_member(self, actor_id, team_id, target_user_id, reason):
+        reason = self._admin_reason(reason)
+        with self.repository.transaction() as tx:
+            self._require_admin(tx, actor_id)
+            team = self._require_team(tx, team_id, active=False)
+            target = tx.active_membership(team_id, target_user_id)
+            if target is None:
+                raise TeamStateError("That user is not an active member.")
+            if target["role"] == "captain":
+                raise TeamStateError("Transfer captaincy before removing the captain.")
+            tx.end_membership(target["id"], "removed")
+            tx.touch_team(team_id)
+            tx.increment_user_auth_version(target_user_id)
+            self._audit(
+                tx,
+                team_id,
+                actor_id,
+                "admin.member_removed",
+                subject_id=target_user_id,
+                before={"role": target["role"]},
+                reason=reason,
+            )
+
+    def admin_add_member(self, actor_id, team_id, target_user_id, reason):
+        reason = self._admin_reason(reason)
+        try:
+            with self.repository.transaction() as tx:
+                self._require_admin(tx, actor_id)
+                self._require_team(tx, team_id)
+                self._require_eligible(tx, target_user_id)
+                if tx.active_membership_for_user(target_user_id):
+                    raise TeamStateError("That user already belongs to a team.")
+                tx.add_membership(team_id, target_user_id, "member", actor_id)
+                tx.revoke_pending_invitations(target_user_id=target_user_id)
+                tx.touch_team(team_id)
+                tx.increment_user_auth_version(target_user_id)
+                self._audit(
+                    tx,
+                    team_id,
+                    actor_id,
+                    "admin.member_added",
+                    subject_id=target_user_id,
+                    after={"role": "member"},
+                    reason=reason,
+                )
+        except (AlreadyOnTeamError, TeamCapacityError) as exc:
+            raise TeamStateError(str(exc)) from exc
+
+    def admin_link_legacy_history(
+        self, actor_id, team_id, legacy_user_id, reason
+    ):
+        reason = self._admin_reason(reason)
+        with self.repository.transaction() as tx:
+            self._require_admin(tx, actor_id)
+            self._require_team(tx, team_id, active=False)
+            legacy = tx.legacy_account(legacy_user_id)
+            if legacy is None:
+                raise TeamStateError("That legacy team identity does not exist.")
+            before = legacy.get("linked_team_id")
+            if not tx.link_legacy_account(legacy_user_id, team_id, actor_id, reason):
+                raise TeamStateError("Legacy history could not be linked.")
+            self._audit(
+                tx,
+                team_id,
+                actor_id,
+                "admin.legacy_history_linked",
+                subject_id=legacy_user_id,
+                before={"linked_team_id": before},
+                after={"linked_team_id": team_id},
+                reason=reason,
+            )
 
     def decline_invitation(self, actor_id, token):
         try:
