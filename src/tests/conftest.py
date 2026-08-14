@@ -189,7 +189,7 @@ def database():
          "'name' varchar(256) NOT NULL, 'date' datetime NOT NULL)"))
     db.execute(
         ("CREATE TABLE 'contest_users' ('contest_id' varchar(32) NOT NULL, "
-         "'user_id' integer NOT NULL, 'lastAC' datetime, "
+         "'user_id' integer NOT NULL, 'team_id' integer, 'lastAC' datetime, "
          "'hidden' integer NOT NULL DEFAULT(0), 'end_time' datetime, "
          "'submitted' boolean NOT NULL DEFAULT(0), 'points' real NOT NULL DEFAULT(0.0), "
          "'rating' integer, 'admin' boolean NOT NULL DEFAULT(0), "
@@ -297,7 +297,7 @@ def database():
          "'category' varchar(16), 'is_bonus' integer)"))
     db.execute(
         ("CREATE TABLE 'tournament_teams' ('id' integer PRIMARY KEY, "
-         "'team_user_id' integer, 'tournament_id' integer)"))
+         "'team_user_id' integer, 'team_id' integer, 'tournament_id' integer)"))
     db.execute(
         ("CREATE TABLE 'tournament_team_users' ('id' integer PRIMARY KEY, "
          "'team_user_id' integer, 'user_id' integer, 'tournament_id' integer)"))
@@ -334,13 +334,17 @@ def database():
     import migrate
     competition_tables = {
         "teams", "team_memberships", "team_invitations", "team_join_codes",
-        "team_audit_events", "legacy_team_accounts",
+        "team_audit_events", "legacy_team_accounts", "contest_team_roster",
     }
+    # contest_users is created above rather than by migrate, but its indexes --
+    # including the partial unique index guarding one entry per team per
+    # contest -- still have to exist for tests to exercise them.
+    indexed_tables = competition_tables | {"contest_users"}
     for statement in migrate.TABLE_MIGRATIONS:
         if migrate._created_table_name(statement) in competition_tables:
             db.execute(statement)
     for statement in migrate.INDEX_MIGRATIONS:
-        if migrate._index_target_table(statement) in competition_tables:
+        if migrate._index_target_table(statement) in indexed_tables:
             db.execute(statement)
     for statement in migrate.TRIGGER_MIGRATIONS:
         db.execute(statement)

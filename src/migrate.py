@@ -167,6 +167,18 @@ COLUMN_MIGRATIONS: Dict[str, Dict[str, str]] = {
         "weight": "real NOT NULL DEFAULT(0)",
         "group_id": "varchar(32)",
     },
+    "tournament_teams": {
+        # Exactly one of team_user_id (legacy shared-login identity, kept so
+        # finished tournaments still resolve) and team_id (self-service team)
+        # is set; trg_tournament_team_one_identity enforces it.
+        "team_id": "integer",
+    },
+    "tournament_contests": {
+        # Previously added by views.tournament.ensure_tournament_contest_columns
+        # on every public /tournament/<id> request. Schema belongs here.
+        "category": "varchar(16)",
+        "is_bonus": "integer",
+    },
     "contest_problems": {
         "score_min": "integer NOT NULL DEFAULT(0)",
         "score_max": "integer NOT NULL DEFAULT(0)",
@@ -177,6 +189,9 @@ COLUMN_MIGRATIONS: Dict[str, Dict[str, str]] = {
         "file_submit": "boolean NOT NULL DEFAULT(0)",
     },
     "contest_users": {
+        # A team's single entry in a team contest. NULL on every individual
+        # row, so existing contests keep their exact current behaviour.
+        "team_id": "integer",
         "lastAC": "datetime",
         "hidden": "integer NOT NULL DEFAULT(0)",
         "end_time": "datetime",
@@ -267,11 +282,24 @@ TABLE_MIGRATIONS: Sequence[str] = (
      "original_email text, disabled_at text NOT NULL, disabled_reason text NOT NULL, "
      "linked_team_id integer, linked_by_user_id integer, linked_reason text, "
      "linked_at text)"),
+    # Who was on a team when a contest locked. A later roster change must not
+    # retroactively alter who was authorized to submit during that contest.
+    ("CREATE TABLE IF NOT EXISTS contest_team_roster ("
+     "contest_id varchar(32) NOT NULL, team_id integer NOT NULL, "
+     "user_id integer NOT NULL, "
+     "locked_at text NOT NULL DEFAULT(datetime('now')), "
+     "PRIMARY KEY (contest_id, team_id, user_id))"),
 )
 
 # Hot-path indexes -- the union of db.ensure_performance_indexes, INSTALL.sh and
 # the prior migrate.py performance set.  All IF NOT EXISTS.
 INDEX_MIGRATIONS: Sequence[str] = (
+    # One entry per team per contest; partial so the individual rows that
+    # leave team_id NULL are unaffected.
+    ("CREATE UNIQUE INDEX IF NOT EXISTS uq_contest_team_entry "
+     "ON contest_users(contest_id, team_id) WHERE team_id IS NOT NULL"),
+    ("CREATE INDEX IF NOT EXISTS idx_contest_team_roster_user "
+     "ON contest_team_roster(contest_id, user_id)"),
     "CREATE INDEX IF NOT EXISTS idx_users_total_points ON users(total_points DESC, id ASC)",
     "CREATE INDEX IF NOT EXISTS idx_users_rating ON users(rating DESC, id ASC)",
     "CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)",
@@ -312,6 +340,13 @@ INDEX_MIGRATIONS: Sequence[str] = (
 )
 
 TRIGGER_MIGRATIONS: Sequence[str] = (
+    # A tournament row names either a legacy identity or a self-service team,
+    # never both and never neither. Equality of the two IS NULL tests is true
+    # exactly when they agree, i.e. when both or neither are set.
+    ("CREATE TRIGGER IF NOT EXISTS trg_tournament_team_one_identity "
+     "BEFORE INSERT ON tournament_teams BEGIN "
+     "SELECT CASE WHEN (NEW.team_user_id IS NULL) = (NEW.team_id IS NULL) "
+     "THEN RAISE(ABORT, 'tournament_team_identity') END; END"),
     ("CREATE TRIGGER IF NOT EXISTS trg_team_capacity_insert "
      "BEFORE INSERT ON team_memberships WHEN NEW.status = 'active' BEGIN "
      "SELECT CASE WHEN (SELECT COUNT(*) FROM team_memberships "
@@ -485,10 +520,19 @@ def plan_and_apply(conn: sqlite3.Connection, dry_run: bool) -> List[str]:
     # referenced column is absent on an older/partial database) must never abort
     # the migration and lose the column fixes above.  Skip on a missing target
     # table up front, and defensively swallow any other error per statement.
+    # A table created in step 2 does not exist yet while a dry run is planning,
+    # so a dry run would under-report every index and trigger targeting one and
+    # disagree with what an apply actually does. The rollout runbook gates on
+    # the dry run being an accurate forecast, so treat those tables as present.
+    will_exist = {_created_table_name(s) for s in TABLE_MIGRATIONS}
+
+    def target_present(target: str) -> bool:
+        return table_exists(conn, target) or target in will_exist
+
     for statement in INDEX_MIGRATIONS:
         name = _created_index_name(statement)
         target = _index_target_table(statement)
-        if target and not table_exists(conn, target):
+        if target and not target_present(target):
             continue
         missing = bool(name and not index_exists(conn, name))
         if dry_run and missing:
@@ -506,9 +550,15 @@ def plan_and_apply(conn: sqlite3.Connection, dry_run: bool) -> List[str]:
                     changes.append(f"CREATE INDEX {name}")
 
     # 5. Correctness triggers. Unlike performance indexes, these must be
-    # applied successfully whenever their target table exists.
+    # applied successfully whenever their target table exists -- and skipped
+    # when it does not. A partial database (a migration test fixture, or an
+    # install that predates a table core bootstrap owns) would otherwise abort
+    # the whole migration and lose the column fixes above.
     for statement in TRIGGER_MIGRATIONS:
         name = _created_trigger_name(statement)
+        target = _trigger_target_table(statement)
+        if target and not target_present(target):
+            continue
         if name and not trigger_exists(conn, name):
             changes.append(f"CREATE TRIGGER {name}")
         if not dry_run:
@@ -539,6 +589,15 @@ def _created_trigger_name(statement: str) -> str:
     tokens = statement.split()
     try:
         return tokens[tokens.index("EXISTS") + 1]
+    except (ValueError, IndexError):
+        return ""
+
+
+def _trigger_target_table(statement: str) -> str:
+    # "CREATE TRIGGER IF NOT EXISTS <name> BEFORE <event> ON <table> BEGIN ..."
+    tokens = statement.split()
+    try:
+        return tokens[tokens.index("ON") + 1]
     except (ValueError, IndexError):
         return ""
 
