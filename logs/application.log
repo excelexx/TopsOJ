@@ -1,3 +1,935 @@
-2025-01-07 12:00:00,001 INFO [daily_tasks] Starting log rotation
-2025-01-07 12:05:32,144 ERROR [grading] Tokenization error encountered while parsing AMC answer sheets
-2025-01-07 12:05:32,987 INFO [maintenance] Tokenization error corrected by migrate maintenance script
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:07:23,881] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 6a1803df08f44-908a918d7dbsm37810636d6.2 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:23,887] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:24,441] User #1 (user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:24,479] User #1 (user) enabled 2FA
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:24,683] User #1 (user) initiated 2FA on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:24,699] User #1 (user) logged in via 2FA on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:24,797] User #1 (user) disabled 2FA
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:25,170] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:25,325] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:25,401] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:25,403] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:25,404] API fail (401): Unauthorized
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:25,461] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:25,513] User #2 (normal_user) banned by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:25,538] User #2 (normal_user) unbanned by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:25,784] User #2 (normal_user)'s password reset by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:25,802] Permissions changed for user #2 (normal_user). Granted ['ADMIN'].  Performed by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:25,892] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:25,916] Permissions changed for user #2 (normal_user). Revoked ['ADMIN'].  Performed by user #1 (admin)
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:07:25,935] User #1 (admin) created announcement 1
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:07:25,977] User #1 (admin) updated announcement 1
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:07:26,088] User #1 (admin) deleted announcement 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:26,508] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:26,999] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:27,470] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:28,165] User #1 (user) logged in on IP 127.0.0.1
+[TOPSOJ] [api] [INFO] [2026-08-08 17:07:28,201] User #1 (user) logged in on {request.form.get('platform')}
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:28,276] API fail (400): Must provide problem ID
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:28,278] API fail (400): Must specify ids
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:28,284] API fail (404): Problem not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:28,288] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:28,296] API fail (404): The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:28,619] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:28,622] API fail (400): Must provide instancer ID
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:28,623] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:28,939] API fail (404): User not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:29,242] API fail (404): User not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:29,549] API fail (404): User not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:29,892] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:29,900] API fail (404): Problem not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:30,280] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:30,695] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:33,081] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:33,167] User #1 (admin) created contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:33,262] User #1 (admin) updated contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:33,495] User #1 (admin) added problem helloworldtesting to contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:33,572] User #1 (admin) edited problem helloworldtesting in contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:33,595] User #1 (admin) published helloworldtesting from contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:33,721] User #1 hidden from contest testingcontest by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:33,788] User #1 unhidden from contest testingcontest by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:33,856] User #1 hidden from contest testingcontest by user #1 (admin)
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:07:33,887] User #1 (admin) sent a notification email to participants of contest testingcontest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:33,968] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:34,071] API fail (404): Problem not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:34,257] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:07:34,290] User #1 (admin) exported problem helloworldtesting from contest testingcontest to testingcontest-helloworldtesting
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:34,332] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:34,336] API fail (401): Invalid token
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:34,353] User #2 hidden from contest testingcontest by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:34,442] User #1 (admin) added problem dynscore to contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:34,584] User #1 (admin) edited problem dynscore in contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:34,669] User #1 (admin) edited problem dynscore in contest testingcontest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:34,730] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:34,827] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:34,859] User #2 banned from contest testingcontest by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:34,896] User #1 (admin) deleted contest testingcontest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:35,267] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:35,676] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:36,073] User #2 (user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:36,590] User #2 (user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:37,018] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:37,096] User #1 (admin) updated problem defaults for contest securecontest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:37,514] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:37,961] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:38,416] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:38,860] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:39,277] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:40,935] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:41,669] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:42,219] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:42,773] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:43,622] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [course] [INFO] [2026-08-08 17:07:43,673] User #9 (boss) created course newcourse
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:44,083] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [course] [INFO] [2026-08-08 17:07:44,129] User #9 (boss) created course safe-course
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:44,600] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:45,053] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:45,601] User #5 (plain) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:46,059] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:46,513] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:47,059] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:47,539] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:47,963] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:48,563] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:49,030] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [course] [INFO] [2026-08-08 17:07:49,130] User #9 (boss) updated course algebra101 public=False
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:49,143] API fail (404): Module not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:49,145] API fail (400): Invalid order
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:49,168] API fail (404): Module not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:49,170] API fail (404): Lesson not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:49,173] API fail (400): Invalid order
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:49,176] API fail (400): Invalid resources JSON
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:49,179] API fail (400): Resources must be a list
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:49,182] API fail (400): Problems must be a list
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:49,538] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:50,273] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:51,211] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:51,221] API fail (400): Difficulty must be an integer from 1 to 5
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:51,295] API fail (400): Difficulty must be an integer from 1 to 5
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:51,647] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:51,655] API fail (404): Problem not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:52,073] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:53,335] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:53,901] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:54,430] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:54,450] User #1 (admin) created contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:54,587] User #1 (admin) added problem helloworldtesting to contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:54,625] User #1 (admin) added problem helloworldtesting2 to contest testingcontest
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:07:54,654] User #1 (admin) created problem helloworldtesting
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:54,718] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:54,768] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:54,893] User #1 (admin) updated contest testingcontest
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:07:54,924] User #1 (admin) published helloworldtesting
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:54,989] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:55,046] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:07:55,071] User #1 (admin) deleted problem helloworldtesting
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:07:55,159] User #1 (admin) deleted contest testingcontest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:55,529] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [misc] [INFO] [2026-08-08 17:07:55,646] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2026-08-08 17:07:55,680] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [misc] [INFO] [2026-08-08 17:07:55,688] Enabled maintenance mode by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:55,736] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [misc] [INFO] [2026-08-08 17:07:55,767] Disabled maintenance mode by user #1 (admin)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:07:56,459] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [error] [ERROR] [2026-08-08 17:07:56,601] Unhandled exception on GET /boom:
+Traceback (most recent call last):
+  File "/TopsOJ/src/tests/test_error_logging.py", line 25, in test_errorhandler_logs_server_errors
+RuntimeError: kaboom
+
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:07:59,807] API fail (401): Unauthorized
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:07:59,812] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\tests\test_helpers_complete.py", line 136, in <lambda>
+    monkeypatch.setattr(application.mail, "send", lambda message: (_ for _ in ()).throw(RuntimeError("smtp")))
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\tests\test_helpers_complete.py", line 136, in <genexpr>
+    monkeypatch.setattr(application.mail, "send", lambda message: (_ for _ in ()).throw(RuntimeError("smtp")))
+RuntimeError: smtp
+[TOPSOJ] [general] [WARNING] [2026-08-08 17:07:59,814] hCaptcha verification failed: 
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:00,501] User #1 (u) tried to login but is banned
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:00,733] User #1 (u) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:01,427] Incorrect login attempt from IP None
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:04,348] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:08:04,504] User #1 (admin) updated the homepage 
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:04,982] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:08:04,988] User #1 (admin) updated the homepage 
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:05,397] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:05,805] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:08:05,812] User #1 (admin) updated the homepage 
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:06,212] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:08:06,219] User #1 (admin) updated the homepage 
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:06,637] User #1 (weeklyhero) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:07,092] User #2 (quietuser) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:07,874] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:07,880] API fail (404): Problem not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:08,292] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:08,300] API fail (400): A report message is required (max 2000 characters)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:08,716] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:09,170] User #2 (regular) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:09,591] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:10,052] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:10,057] API fail (400): Invalid status
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:10,125] API fail (404): Report not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:10,486] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:10,648] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:10,695] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:10,754] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:10,998] Incorrect login attempt from IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:11,031] Incorrect login attempt from IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:11,074] User #2 (user) tried to login but is banned
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:11,117] User #3 (user2) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:14,775] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:15,197] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:15,605] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:16,042] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:16,455] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:16,872] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:17,348] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:17,797] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:18,256] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:18,702] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:19,127] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:19,551] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:20,028] API fail (401): Unauthorized
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:20,370] User #1 (reporter) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:20,385] API fail (403): You can only record matches you played in
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:20,782] User #1 (reporter) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:20,790] API fail (400): Winner and loser must be valid users
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:21,200] User #1 (reporter) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:21,672] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:22,111] User #2 (member) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:08:22,125] User #2 (member) left organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:22,583] User #2 (adminmem) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:23,463] API fail (400): Must specify id
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:23,768] API fail (404): Organization not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:24,127] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:24,857] User #2 (normal_user) has changed their password
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:24,884] User #2 (normal_user) initiated a password reset from IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:25,123] User #2 completed a password reset from IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:25,352] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:25,882] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:25,888] API fail (400): Invalid contest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:26,291] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:28,039] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:28,445] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:28,853] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:29,267] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:29,660] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:29,661] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:29,985] API fail (401): Unauthorized
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:31,032] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:31,513] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:31,521] API fail (404): Problem not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:32,037] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:32,044] API fail (400): Note is too long (max 10000 characters)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:32,466] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:32,572] User #2 (other) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:08:34,444] Problem markdown file missing for nope ([Errno 2] No such file or directory: 'C:\\Users\\fireh\\AppData\\Local\\Temp\\pytest-of-fireh\\pytest-11097\\test_index_missing_file_raises0\\missing.md'); the keyword index may be out of sync.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:35,805] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:36,925] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:36,932] API fail (404): Problem not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:37,346] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:37,809] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:38,259] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:40,381] User #1 (user) published secret
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:40,393] API fail (404): Problem not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:40,400] API fail (404): Problem not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:40,412] API fail (404): Problem not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:40,416] API fail (404): Problem not found
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:40,899] User #1 (user) updated problem p1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:40,936] User #1 (user) updated problem p1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:41,339] User #1 (user) updated the editorial for problem p1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:41,377] User #1 (user) deleted problem p1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:42,149] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:42,181] User #1 (admin) created problem helloworldtesting
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:42,334] User #1 (admin) published helloworldtesting
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:42,370] User #1 (admin) updated the editorial for problem helloworldtesting
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:42,454] User #1 (admin) updated problem helloworldtesting
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:42,514] API fail (401): Unauthorized
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:42,558] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:42,730] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:42,754] User #1 (admin) deleted problem helloworldtesting
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:44,464] User #2 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:44,877] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:45,708] User #1 (solver) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:47,072] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:47,573] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:52,717] User #3 (charlie) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:53,831] Storage has been reset and all limits cleared
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:53,843] ratelimit 10 per 1 hour (127.0.0.1) exceeded at endpoint: changepassword
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:53,931] ratelimit 10 per 1 hour (127.0.0.1) exceeded at endpoint: changepassword
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:54,020] Storage has been reset and all limits cleared
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:54,393] Storage has been reset and all limits cleared
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:54,635] ratelimit 50 per 1 hour (127.0.0.1) exceeded at endpoint: register
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:54,638] ratelimit 50 per 1 hour (127.0.0.1) exceeded at endpoint: register
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:54,640] Storage has been reset and all limits cleared
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:55,040] Storage has been reset and all limits cleared
+[TOPSOJ] [general] [INFO] [2026-08-08 17:08:55,290] Storage has been reset and all limits cleared
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:55,919] User testing (testingemail@email.com) has been auto-verified on registration from IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:56,730] User testing2 (testingemail2@email.com) has been auto-verified on registration from IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:57,177] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:57,203] User #1 (admin) created problem xsstest
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:08:57,301] User #1 (admin) published xsstest
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:57,695] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:57,998] API fail (401): Invalid token
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:08:58,304] API fail (404): The contest doesn't exist
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:59,175] User #1 (alice) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:08:59,652] User #2 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:00,121] User #1 (me) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:00,605] User #3 (spectator) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:01,984] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:02,474] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:02,885] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [perf] [WARNING] [2026-08-08 17:09:03,332] Slow request: GET /problems -> 200 in 78 ms
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:11,564] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:12,037] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:12,570] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:13,137] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:13,941] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:14,418] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:14,838] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:16,940] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:17,389] API fail (401): Unauthorized
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:17,723] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:17,727] API fail (400): Missing zen token
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:18,119] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:18,125] API fail (404): No problems available
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:18,519] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:18,531] API fail (404): Problem not available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:18,903] API fail (401): Login required
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:18,939] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:19,368] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:19,375] API fail (404): No problems available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:19,431] API fail (404): No problems available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:19,433] API fail (404): No problems available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:19,440] API fail (404): Problem not available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:19,442] API fail (400): Missing zen token
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:19,444] API fail (400): Missing problem id
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:19,446] API fail (400): Invalid answer
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:09:19,458] API fail (429): You are locked from gaining points by submitting to this problem for 24 hours after 2 incorrect attempts.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:09:19,800] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:10:48,914] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:10:49,416] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials d75a77b69052e-52d16380af8sm39223801cf.11 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:10:49,417] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:10:49,468] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:10:49,924] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:10:50,010] User #2 admin status changed in organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:10:50,035] Ownership of organization Club (1) transferred from user #1 (owner) to user #4 (newowner) by user #1 (owner)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:10:50,472] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [WARNING] [2026-08-08 17:10:50,545] Error processing timeTaken: 400 Bad Request: The browser (or proxy) sent a request that this server could not understand.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:10:51,056] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:10:51,566] User #3 (outsider) joined organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:10:51,797] User #3 (outsider) left organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:10:51,814] User #3 (outsider) joined organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:10:52,240] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:10:52,319] User #1 (owner) updated organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:10:52,339] User #1 (owner) created a private problem (id: org-1-p2, title: Org Problem) problem in organization Renamed (1)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:10:52,858] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:10:54,026] User #1 (owner) changed password for organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:10:54,247] Organization #1 (Club)'s password reset by user #1 (owner)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:10:54,261] User #1 (owner) deleted organization 1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:11:12,728] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:13,266] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:11:13,292] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-9366e2ae072sm438520585a.46 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:11:13,296] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:13,725] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:13,817] User #2 admin status changed in organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:11:13,842] Ownership of organization Club (1) transferred from user #1 (owner) to user #4 (newowner) by user #1 (owner)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:14,251] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:14,962] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:15,495] User #3 (outsider) joined organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:15,723] User #3 (outsider) left organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:15,739] User #3 (outsider) joined organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:16,161] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:16,236] User #1 (owner) updated organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:16,258] User #1 (owner) created a private problem (id: org-1-p2, title: Org Problem) problem in organization Renamed (1)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:11:16,285] User #1 (owner) created a private contest org-1-c1 in organization Renamed (1)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:16,716] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:17,890] User #1 (owner) changed password for organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:18,112] Organization #1 (Club)'s password reset by user #1 (owner)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:18,125] User #1 (owner) deleted organization 1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:11:35,108] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:11:35,546] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 6a1803df08f44-908a918d7dbsm37864846d6.2 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:11:35,548] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:35,689] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:36,151] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:36,237] User #2 admin status changed in organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:11:36,262] Ownership of organization Club (1) transferred from user #1 (owner) to user #4 (newowner) by user #1 (owner)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:36,713] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:37,251] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:37,765] User #3 (outsider) joined organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:37,999] User #3 (outsider) left organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:38,016] User #3 (outsider) joined organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:38,430] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:38,505] User #1 (owner) updated organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:38,526] User #1 (owner) created a private problem (id: org-1-p2, title: Org Problem) problem in organization Renamed (1)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:11:38,554] User #1 (owner) created a private contest org-1-c1 in organization Renamed (1)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:38,979] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:40,157] User #1 (owner) changed password for organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:40,382] Organization #1 (Club)'s password reset by user #1 (owner)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:40,394] User #1 (owner) deleted organization 1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:11:40,402] API fail (401): Unauthorized
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:11:40,406] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\tests\test_helpers_complete.py", line 141, in <lambda>
+    monkeypatch.setattr(application.mail, "send", lambda message: (_ for _ in ()).throw(RuntimeError("smtp")))
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\tests\test_helpers_complete.py", line 141, in <genexpr>
+    monkeypatch.setattr(application.mail, "send", lambda message: (_ for _ in ()).throw(RuntimeError("smtp")))
+RuntimeError: smtp
+[TOPSOJ] [general] [WARNING] [2026-08-08 17:11:40,407] hCaptcha verification failed: 
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:41,070] User #1 (u) tried to login but is banned
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:41,291] User #1 (u) tried to login but has not comfirmed their account
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:41,954] Incorrect login attempt from IP None
+[TOPSOJ] [general] [INFO] [2026-08-08 17:11:49,479] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:11:49,993] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-9366e2ae072sm438594585a.46 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:11:50,002] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:50,392] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:51,077] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:51,218] User #2 admin status changed in organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:11:51,276] Ownership of organization Club (1) transferred from user #1 (owner) to user #4 (newowner) by user #1 (owner)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:51,876] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:52,747] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:53,285] User #3 (outsider) joined organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:53,523] User #3 (outsider) left organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:53,553] User #3 (outsider) joined organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:54,160] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:54,276] User #1 (owner) updated organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:54,317] User #1 (owner) created a private problem (id: org-1-p2, title: Org Problem) problem in organization Renamed (1)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:11:54,373] User #1 (owner) created a private contest org-1-c1 in organization Renamed (1)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:55,004] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:56,226] User #1 (owner) changed password for organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:56,457] Organization #1 (Club)'s password reset by user #1 (owner)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:56,482] User #1 (owner) deleted organization 1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:11:56,795] API fail (400): Must specify id
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:11:57,104] API fail (404): Organization not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:57,466] User #2 (adminmem) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:58,247] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:58,726] User #2 (member) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:11:58,738] User #2 (member) left organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:59,156] User #2 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:11:59,622] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:12:58,762] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:12:59,244] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-9366e0ad602sm445365885a.20 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:12:59,247] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:12:59,329] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:12:59,784] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:12:59,873] User #2 admin status changed in organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:12:59,881] User #2 removed from organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:12:59,937] Ownership of organization Club (1) transferred from user #1 (owner) to user #4 (newowner) by user #1 (owner)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:13:00,354] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:13:00,906] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:13:01,028] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [WARNING] [2026-08-08 17:13:01,053] Error processing timeTaken: db
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:13:01,471] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:13:01,980] User #3 (outsider) joined organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:13:02,207] User #3 (outsider) left organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:13:02,223] User #3 (outsider) joined organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:13:02,640] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:13:02,718] User #1 (owner) updated organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:13:03,330] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:13:04,538] User #1 (owner) changed password for organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:13:04,768] Organization #1 (Club)'s password reset by user #1 (owner)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:13:04,790] User #1 (owner) deleted organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:13:05,216] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:16:08,083] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:16:08,566] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-9366e26467bsm448411485a.35 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:08,569] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:09,239] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:09,617] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:09,897] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:10,185] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:10,617] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [course] [INFO] [2026-08-08 17:16:10,642] User #9 (boss) created course newcourse
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:10,868] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [course] [INFO] [2026-08-08 17:16:10,890] User #9 (boss) created course safe-course
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:11,150] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:11,416] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:11,666] User #5 (plain) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:11,950] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:12,199] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:12,498] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:12,762] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:12,995] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:13,339] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:13,545] User #9 (boss) logged in on IP 127.0.0.1
+[TOPSOJ] [course] [INFO] [2026-08-08 17:16:13,616] User #9 (boss) updated course algebra101 public=False
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:13,624] API fail (404): Module not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:13,626] API fail (400): Invalid order
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:13,640] API fail (404): Module not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:13,643] API fail (404): Lesson not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:13,646] API fail (400): Invalid order
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:13,648] API fail (400): Invalid resources JSON
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:13,650] API fail (400): Resources must be a list
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:13,652] API fail (400): Problems must be a list
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:13,838] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:14,209] User #1 (stu) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:14,467] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:16:14,473] User #1 (admin) updated the homepage 
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:14,699] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:14,998] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:16:15,003] User #1 (admin) updated the homepage 
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:15,240] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [announcement] [INFO] [2026-08-08 17:16:15,246] User #1 (admin) updated the homepage 
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:15,497] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:15,740] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:15,971] User #2 (user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:16,213] User #2 (user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:16,452] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:16:16,484] User #1 (admin) updated problem defaults for contest securecontest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:16,707] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:16,711] API fail (400): Invalid contest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:16,944] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:16:17,580] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:17,892] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:17,893] API fail (400): Must provide instancer ID
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:17,895] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:18,071] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:18,071] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:16:18,225] API fail (401): Unauthorized
+[TOPSOJ] [general] [INFO] [2026-08-08 17:17:01,092] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:01,419] User #1 (user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:01,454] User #1 (user) enabled 2FA
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:01,601] User #1 (user) initiated 2FA on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:01,609] User #1 (user) logged in via 2FA on IP 127.0.0.1
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:17:01,644] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-9366e03230esm443028685a.5 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:01,645] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:01,662] User #1 (user) disabled 2FA
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:01,807] API fail (401): Unauthorized
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:01,976] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:01,980] API fail (400): Missing zen token
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:02,194] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,197] API fail (404): No problems available
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:02,446] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,453] API fail (404): Problem not available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,644] API fail (401): Login required
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:02,676] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:02,911] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,915] API fail (404): No problems available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,962] API fail (404): No problems available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,964] API fail (404): No problems available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,967] API fail (404): Problem not available
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,969] API fail (400): Missing zen token
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,971] API fail (400): Missing problem id
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,972] API fail (400): Invalid answer
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:02,978] API fail (429): You are locked from gaining points by submitting to this problem for 24 hours after 2 incorrect attempts.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:03,156] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:03,415] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:03,431] User #1 (admin) created contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:03,565] User #1 (admin) added problem helloworldtesting to contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:03,585] User #1 (admin) added problem helloworldtesting2 to contest testingcontest
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:17:03,604] User #1 (admin) created problem helloworldtesting
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:03,651] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:03,696] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:03,706] User #1 (admin) updated contest testingcontest
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:17:03,742] User #1 (admin) published helloworldtesting
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:03,799] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:03,850] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:17:03,859] User #1 (admin) deleted problem helloworldtesting
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:03,914] User #1 (admin) deleted contest testingcontest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:04,108] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,194] User #1 (admin) created contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,219] User #1 (admin) updated contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,303] User #1 (admin) added problem helloworldtesting to contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,336] User #1 (admin) edited problem helloworldtesting in contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,350] User #1 (admin) published helloworldtesting from contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,406] User #1 hidden from contest testingcontest by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,434] User #1 unhidden from contest testingcontest by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,461] User #1 hidden from contest testingcontest by user #1 (admin)
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:17:04,473] User #1 (admin) sent a notification email to participants of contest testingcontest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:04,527] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:04,568] API fail (404): Problem not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:04,656] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [problem] [INFO] [2026-08-08 17:17:04,671] User #1 (admin) exported problem helloworldtesting from contest testingcontest to testingcontest-helloworldtesting
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:04,680] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:04,683] API fail (401): Invalid token
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,689] User #2 hidden from contest testingcontest by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,729] User #1 (admin) added problem dynscore to contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,787] User #1 (admin) edited problem dynscore in contest testingcontest
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,824] User #1 (admin) edited problem dynscore in contest testingcontest
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:04,870] User #2 (normal_user) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:04,929] User #1 (admin) logged in on IP 127.0.0.1
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,944] User #2 banned from contest testingcontest by user #1 (admin)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:04,960] User #1 (admin) deleted contest testingcontest
+[TOPSOJ] [general] [INFO] [2026-08-08 17:17:27,359] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:17:27,897] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 6a1803df08f44-908a91b4a6csm37597786d6.15 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:17:27,899] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:27,920] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:28,404] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:17:28,496] User #2 admin status changed in organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:28,504] User #2 removed from organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:17:28,529] Ownership of organization Club (1) transferred from user #1 (owner) to user #4 (newowner) by user #1 (owner)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:28,956] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:29,567] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:29,681] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [WARNING] [2026-08-08 17:17:29,702] Error processing timeTaken: db
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:30,116] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:17:30,628] User #3 (outsider) joined organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:17:30,856] User #3 (outsider) left organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:17:30,871] User #3 (outsider) joined organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:31,293] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:17:31,374] User #1 (owner) updated organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:17:31,405] User #1 (owner) created a private problem (id: org-1-p2, title: Org Problem) problem in organization Renamed (1)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:31,938] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:17:33,105] User #1 (owner) changed password for organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:33,330] Organization #1 (Club)'s password reset by user #1 (owner)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:17:33,346] User #1 (owner) deleted organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:17:33,753] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:18:14,763] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:18:15,241] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-9366e0a2c0bsm448015785a.19 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:18:15,243] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:15,363] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:15,835] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:15,925] User #2 admin status changed in organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:18:15,933] User #2 removed from organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:18:15,961] Ownership of organization Club (1) transferred from user #1 (owner) to user #4 (newowner) by user #1 (owner)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:16,383] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:16,985] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:17,101] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [WARNING] [2026-08-08 17:18:17,123] Error processing timeTaken: db
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:17,542] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:18,060] User #3 (outsider) joined organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:18,293] User #3 (outsider) left organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:18,309] User #3 (outsider) joined organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:18,747] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:18,830] User #1 (owner) updated organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:18,875] User #1 (owner) created a private problem (id: org-1-p2, title: Org Problem) problem in organization Renamed (1)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:18,889] User #1 (owner) created a private problem (id: org-1-p3, title: Org Problem 3) problem in organization Renamed (1)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:18:18,957] User #1 (owner) created a private contest org-1-guts in organization Renamed (1)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:19,523] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:20,701] User #1 (owner) changed password for organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:20,927] Organization #1 (Club)'s password reset by user #1 (owner)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:20,946] User #1 (owner) deleted organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:21,365] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:18:33,172] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:18:33,623] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 6a1803df08f44-908a932a417sm37652576d6.37 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:18:33,646] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:34,128] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:34,836] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:34,974] User #2 admin status changed in organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:18:34,989] User #2 removed from organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:18:35,042] Ownership of organization Club (1) transferred from user #1 (owner) to user #4 (newowner) by user #1 (owner)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:35,638] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:36,501] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:36,655] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [WARNING] [2026-08-08 17:18:36,694] Error processing timeTaken: db
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:37,305] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:37,851] User #3 (outsider) joined organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:38,092] User #3 (outsider) left organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:38,127] User #3 (outsider) joined organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:38,750] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:38,887] User #1 (owner) updated organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:38,963] User #1 (owner) created a private problem (id: org-1-p2, title: Org Problem) problem in organization Renamed (1)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:38,988] User #1 (owner) created a private problem (id: org-1-p3, title: Org Problem 3) problem in organization Renamed (1)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:18:39,129] User #1 (owner) created a private contest org-1-guts in organization Renamed (1)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:18:39,163] User #1 (owner) created a private contest org-1-c1 in organization Renamed (1)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:39,802] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:41,045] User #1 (owner) changed password for organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:41,282] Organization #1 (Club)'s password reset by user #1 (owner)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:41,309] User #1 (owner) deleted organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:41,922] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:18:42,362] API fail (400): Must specify id
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:18:42,678] API fail (404): Organization not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:43,082] User #2 (adminmem) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:43,875] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:44,358] User #2 (member) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:18:44,371] User #2 (member) left organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:44,787] User #2 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:18:45,214] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:19:18,862] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:19:19,412] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 6a1803df08f44-908a9352288sm37384396d6.48 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:19,424] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:19,861] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:20,605] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:20,754] User #2 admin status changed in organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:19:20,771] User #2 removed from organization Club (1) by user #1 (owner)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:19:20,827] Ownership of organization Club (1) transferred from user #1 (owner) to user #4 (newowner) by user #1 (owner)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:21,458] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:22,361] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:22,530] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [WARNING] [2026-08-08 17:19:22,569] Error processing timeTaken: db
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:23,213] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [WARNING] [2026-08-08 17:19:23,224] Error processing timeTaken: db
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:23,973] User #3 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:24,555] User #3 (outsider) joined organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:24,804] User #3 (outsider) left organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:24,836] User #3 (outsider) joined organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:25,472] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:25,595] User #1 (owner) updated organization 1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:25,676] User #1 (owner) created a private problem (id: org-1-p2, title: Org Problem) problem in organization Renamed (1)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:25,705] User #1 (owner) created a private problem (id: org-1-p3, title: Org Problem 3) problem in organization Renamed (1)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:19:25,844] User #1 (owner) created a private contest org-1-guts in organization Renamed (1)
+[TOPSOJ] [contest] [INFO] [2026-08-08 17:19:25,872] User #1 (owner) created a private contest org-1-c1 in organization Renamed (1)
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:26,539] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:27,784] User #1 (owner) changed password for organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:28,016] Organization #1 (Club)'s password reset by user #1 (owner)
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:28,054] User #1 (owner) deleted organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:28,702] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:29,171] API fail (400): Must specify id
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:29,540] API fail (404): Organization not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:29,929] User #2 (adminmem) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:30,776] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:31,305] User #2 (member) logged in on IP 127.0.0.1
+[TOPSOJ] [organization] [INFO] [2026-08-08 17:19:31,319] User #2 (member) left organization 1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:31,806] User #2 (outsider) logged in on IP 127.0.0.1
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:32,333] User #1 (owner) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [INFO] [2026-08-08 17:19:58,093] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [general] [ERROR] [2026-08-08 17:19:58,591] Email send failed
+Traceback (most recent call last):
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\src\helpers.py", line 690, in send_email
+    mail.send(message)
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fireh\Documents\Codex\2026-08-06\topsojpwd-txt\work\local-topsoj\.venv\Lib\site-packages\flask_mail\__init__.py", line 152, in configure_host
+    host.login(self.mail.username, self.mail.password)
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\fireh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 6a1803df08f44-908a92fe515sm37676806d6.24 - gsmtp')
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:58,593] Settings validation: Email credentials valid.
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:19:59,030] User #1 (user) logged in on IP 127.0.0.1
+[TOPSOJ] [api] [INFO] [2026-08-08 17:19:59,066] User #1 (user) logged in on {request.form.get('platform')}
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:59,161] API fail (400): Must provide problem ID
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:59,163] API fail (400): Must specify ids
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:59,172] API fail (404): Problem not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:59,181] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:59,192] API fail (404): The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:59,564] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:59,568] API fail (400): Must provide instancer ID
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:59,569] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:19:59,941] API fail (404): User not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:20:00,305] API fail (404): User not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:20:00,667] API fail (404): User not found
+[TOPSOJ] [auth] [INFO] [2026-08-08 17:20:01,037] User #1 (u) logged in on IP 127.0.0.1
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:20:01,045] API fail (404): Problem not found
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:20:01,398] API fail (401): Unauthorized
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:20:01,744] API fail (401): Invalid token
+[TOPSOJ] [general] [DEBUG] [2026-08-08 17:20:02,066] API fail (404): The contest doesn't exist
