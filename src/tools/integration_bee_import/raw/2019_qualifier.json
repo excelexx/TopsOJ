@@ -1,0 +1,174 @@
+{
+ "source": "qualifier",
+ "year": 2019,
+ "round_slug": "qualifier",
+ "pdf": "qual_2019_test.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2019_test.pdf",
+ "answers_url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2019_answers.pdf",
+ "problems": [
+  {
+   "printed_num": 1,
+   "position": 1,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2\\pi} \\tan(\\cos(x))\\,dx$$",
+   "answer": "0"
+  },
+  {
+   "printed_num": 2,
+   "position": 2,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x+1}{x(x+\\log x)}\\,dx$$",
+   "answer": "\\log(x+\\log x)"
+  },
+  {
+   "printed_num": 3,
+   "position": 3,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int e^{x+e^x} + e^{x-e^x}\\,dx$$",
+   "answer": "e^{e^x}-e^{-e^x}"
+  },
+  {
+   "printed_num": 4,
+   "position": 4,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-1/2}^{1/2} \\frac{dx}{1-x^2}$$",
+   "answer": "\\log 3"
+  },
+  {
+   "printed_num": 5,
+   "position": 5,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^2 2^{\\log x}\\,dx$$",
+   "answer": "\\frac{2^{1+\\log 2}}{1+\\log 2}"
+  },
+  {
+   "printed_num": 6,
+   "position": 6,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-2\\pi}^{2\\pi} (\\cos 3x + \\sin 2x)(-\\sin 2019x + \\cos 3x)\\,dx$$",
+   "answer": "2\\pi"
+  },
+  {
+   "printed_num": 7,
+   "position": 7,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\cos x \\cdot \\cos\\sin x \\cdot \\cos\\sin\\sin x\\,dx$$",
+   "answer": "\\sin\\sin\\sin x"
+  },
+  {
+   "printed_num": 8,
+   "position": 8,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^\\infty \\frac{e^{-\\frac{2019}{4t^2}}}{t^2}\\,dt$$",
+   "answer": "\\sqrt{\\frac{\\pi}{2019}}"
+  },
+  {
+   "printed_num": 9,
+   "position": 9,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sin(\\sqrt{x})dx$$",
+   "answer": "2\\sin(\\sqrt{x})-2\\sqrt{x}\\cos(\\sqrt{x})"
+  },
+  {
+   "printed_num": 10,
+   "position": 10,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 \\frac{\\sqrt{x}}{1+x}dx$$",
+   "answer": "2-\\frac{\\pi}{2}"
+  },
+  {
+   "printed_num": 11,
+   "position": 11,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2\\pi} \\cos(x)\\cos(2x)\\cos(3x)\\,dx$$",
+   "answer": "\\frac{\\pi}{2}"
+  },
+  {
+   "printed_num": 12,
+   "position": 12,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\lim_{n\\to\\infty} \\int_{-\\infty}^{\\infty} e^{-x^{2n}}\\,dx$$",
+   "answer": "2"
+  },
+  {
+   "printed_num": 13,
+   "position": 13,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^e x^{\\frac{1}{\\log x}}\\,dx$$",
+   "answer": "e^2"
+  },
+  {
+   "printed_num": 14,
+   "position": 14,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{\\pi/100} \\frac{\\sin(20x)+\\sin(19x)}{\\cos(20x)+\\cos(19x)}\\,dx$$",
+   "answer": "-\\frac{2}{39}\\log\\cos\\frac{39\\pi}{200}"
+  },
+  {
+   "printed_num": 15,
+   "position": 15,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\left(e^x \\cos^2(x) + e^x \\cos(x)\\sin(x) - e^x \\sin^2(x)\\right)\\,dx$$",
+   "answer": "e^x\\cos(x)\\sin(x)"
+  },
+  {
+   "printed_num": 16,
+   "position": 16,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{\\pi/2} \\frac{\\sin x}{\\sin(x+\\pi/4)}\\,dx$$",
+   "answer": "\\frac{\\pi}{2\\sqrt{2}}"
+  },
+  {
+   "printed_num": 17,
+   "position": 17,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{x+\\sqrt[3]{x}}$$",
+   "answer": "\\frac{3}{2}\\log(1+x^{2/3})"
+  },
+  {
+   "printed_num": 18,
+   "position": 18,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^2 x^{x^2+1}(2\\log(x)+1)dx$$",
+   "answer": "15"
+  },
+  {
+   "printed_num": 19,
+   "position": 19,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{2x^3-1}{x(x^3+1)}\\,dx$$",
+   "answer": "\\log(x^3+1)-\\log x"
+  },
+  {
+   "printed_num": 20,
+   "position": 20,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\cos(\\arctan(x))\\,dx$$",
+   "answer": "\\sinh^{-1} x, \\log\\left(\\sqrt{x^2+1}+x\\right)"
+  }
+ ],
+ "tokens": {
+  "input": 19072,
+  "output": 2401
+ }
+}

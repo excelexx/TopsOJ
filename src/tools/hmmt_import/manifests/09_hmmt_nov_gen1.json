@@ -1,0 +1,90 @@
+{
+ "contest_key": "hmmt_nov_gen1",
+ "year": 2009,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2009/nov/gen1/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2009/nov/gen1/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "warnings": [],
+ "usage": {
+  "input_tokens": 8382,
+  "output_tokens": 1207
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Evaluate the sum:\n$$11^2 - 1^2 + 12^2 - 2^2 + 13^2 - 3^2 + \\ldots + 20^2 - 10^2.$$",
+   "answer": "2100",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Given that $a+b+c = 5$ and that $1 \\leq a, b, c \\leq 2$, what is the minimum possible value of $\\frac{1}{a+b} + \\frac{1}{b+c}$?",
+   "answer": "\\frac{4}{7}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "What is the period of the function $f(x) = \\cos(\\cos(x))$?",
+   "answer": "\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "How many subsets $A$ of $\\{1,2,3,4,5,6,7,8,9,10\\}$ have the property that no two elements of $A$ sum to $11$?",
+   "answer": "243",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "A polyhedron has faces that are all either triangles or squares. No two square faces share an edge, and no two triangular faces share an edge. What is the ratio of the number of triangular faces to the number of square faces?",
+   "answer": "\\frac{4}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Find the maximum value of $x + y$, given that $x^2 + y^2 - 3y - 1 = 0$.",
+   "answer": "\\frac{\\sqrt{26}+3}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "There are $15$ stones placed in a line. In how many ways can you mark $5$ of these stones so that there are an odd number of stones between any two of the stones you marked?",
+   "answer": "77",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Let $\\triangle ABC$ be an equilateral triangle with height $13$, and let $O$ be its center. Point $X$ is chosen at random from all points inside $\\triangle ABC$. Given that the circle of radius $1$ centered at $X$ lies entirely inside $\\triangle ABC$, what is the probability that this circle contains $O$?",
+   "answer": "\\frac{\\sqrt{3}\\pi}{100}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "A set of points is <em>convex</em> if the points are the vertices of a convex polygon (that is, a non-self-intersecting polygon with all angles less than or equal to $180^\\circ$). Let $S$ be the set of points $(x, y)$ such that $x$ and $y$ are integers and $1 \\le x, y \\le 26$. Find the number of ways to choose a convex subset of $S$ that contains exactly $98$ points.",
+   "answer": "4958",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Compute\n$$\\prod_{n=0}^{\\infty}\\left(1-\\left(\\frac{1}{2}\\right)^{3^{n}}+\\left(\\frac{1}{4}\\right)^{3^{n}}\\right).$$",
+   "answer": "\\frac{2}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

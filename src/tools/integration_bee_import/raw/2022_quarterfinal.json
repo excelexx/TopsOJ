@@ -1,0 +1,133 @@
+{
+ "source": "deck",
+ "year": 2022,
+ "round_slug": "quarterfinal",
+ "pdf": "main_2022_quarterfinal.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/2022_quarterfinal.pdf",
+ "problems": [
+  {
+   "label": "Quarterfinal #1",
+   "printed_num": 1,
+   "round": "quarterfinal",
+   "statement_page": 2,
+   "answer_page": 3,
+   "position": 1,
+   "md": "$$\\int_1^{2022} \\frac{\\{x\\}}{x}\\,dx$$",
+   "answer": "2021 - \\log\\left(\\frac{2022^{2021}}{2021!}\\right)"
+  },
+  {
+   "label": "Quarterfinal #1",
+   "printed_num": 2,
+   "round": "quarterfinal",
+   "statement_page": 4,
+   "answer_page": 5,
+   "position": 2,
+   "md": "$$\\lim_{n\\to\\infty} n \\int_0^{\\frac{\\pi}{4}} \\tan^n(x)\\,dx$$",
+   "answer": "\\frac{1}{2}"
+  },
+  {
+   "label": "Quarterfinal #1",
+   "printed_num": 3,
+   "round": "quarterfinal",
+   "statement_page": 6,
+   "answer_page": 7,
+   "position": 3,
+   "md": "$$\\int_0^\\infty \\frac{x^{1010}}{(1+x)^{2022}}\\,dx$$",
+   "answer": "\\frac{1010!^2}{2021!}"
+  },
+  {
+   "label": "Quarterfinal #2",
+   "printed_num": 1,
+   "round": "quarterfinal",
+   "statement_page": 9,
+   "answer_page": 10,
+   "position": 4,
+   "md": "$$\\int \\arcsin(x)\\arccos(x)\\,dx$$",
+   "answer": "x(\\arcsin(x)\\arccos(x)+2)+\\sqrt{1-x^2}(\\arccos(x)-\\arcsin(x))"
+  },
+  {
+   "label": "Quarterfinal #2",
+   "printed_num": 2,
+   "round": "quarterfinal",
+   "statement_page": 11,
+   "answer_page": 12,
+   "position": 5,
+   "md": "$$\\max_{\\{x_1,x_2,x_3,x_4,x_5,x_6,x_7\\}=\\{1,2,3,4,5,6,7\\}} \\int_{\\int_{x_1}^{x_2} x_3\\,dx}^{\\int_{x_4}^{x_5} x_6\\,dx} x_7\\,dx$$",
+   "answer": "217"
+  },
+  {
+   "label": "Quarterfinal #2",
+   "printed_num": 3,
+   "round": "quarterfinal",
+   "statement_page": 13,
+   "answer_page": 14,
+   "position": 6,
+   "md": "$$\\lim_{n\\to\\infty} \\sqrt[n]{\\int_0^2 (1+6x-7x^2+4x^3-x^4)^n \\,dx}$$",
+   "answer": "3"
+  },
+  {
+   "label": "Quarterfinal #3",
+   "printed_num": 1,
+   "round": "quarterfinal",
+   "statement_page": 16,
+   "answer_page": 17,
+   "position": 7,
+   "md": "$$\\int_0^1 \\frac{x^4}{\\sqrt{1-x}}\\,dx$$",
+   "answer": "\\frac{256}{315}"
+  },
+  {
+   "label": "Quarterfinal #3",
+   "printed_num": 2,
+   "round": "quarterfinal",
+   "statement_page": 18,
+   "answer_page": 19,
+   "position": 8,
+   "md": "$$\\int_0^\\infty \\left\\lceil \\frac{1}{\\lceil x \\rceil - x} \\right\\rceil^{-\\lceil x \\rceil} \\, dx$$",
+   "answer": "\\frac{\\pi^2}{6} - 1"
+  },
+  {
+   "label": "Quarterfinal #3",
+   "printed_num": 3,
+   "round": "quarterfinal",
+   "statement_page": 20,
+   "answer_page": 21,
+   "position": 9,
+   "md": "$$\\lim_{n\\to\\infty} n \\int_0^\\infty \\sin\\left(\\frac{1}{x^n}\\right)\\,dx$$",
+   "answer": "\\frac{\\pi}{2}"
+  },
+  {
+   "label": "Quarterfinal #4",
+   "printed_num": 1,
+   "round": "quarterfinal",
+   "statement_page": 23,
+   "answer_page": 24,
+   "position": 10,
+   "md": "$$\\int_0^1 \\frac{-x+\\sqrt{4-3x^2}}{2}\\,dx$$",
+   "answer": "\\frac{\\pi}{3\\sqrt{3}}"
+  },
+  {
+   "label": "Quarterfinal #4",
+   "printed_num": 2,
+   "round": "quarterfinal",
+   "statement_page": 25,
+   "answer_page": 26,
+   "position": 11,
+   "md": "$$\\lim_{n\\to\\infty}\\sqrt{n}\\int_{-\\frac{1}{2}}^{\\frac{1}{2}}(1-3x^2+x^4)^n\\,dx$$",
+   "answer": "\\sqrt{\\frac{\\pi}{3}}"
+  },
+  {
+   "label": "Quarterfinal #4",
+   "printed_num": 3,
+   "round": "quarterfinal",
+   "statement_page": 27,
+   "answer_page": 28,
+   "position": 12,
+   "md": "$$\\int_{\\frac{1}{2022}}^{2022} \\frac{1+x^2}{x^2+x^{2022}}\\,dx$$",
+   "answer": "2022-\\frac{1}{2022}"
+  }
+ ],
+ "tokens": {
+  "input": 78900,
+  "output": 1265
+ }
+}

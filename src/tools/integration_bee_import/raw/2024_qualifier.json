@@ -1,0 +1,174 @@
+{
+ "source": "qualifier",
+ "year": 2024,
+ "round_slug": "qualifier",
+ "pdf": "qual_2024_test.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2024_test.pdf",
+ "answers_url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2024_answers.pdf",
+ "problems": [
+  {
+   "printed_num": 1,
+   "position": 1,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{2023}^{2025} 2024\\,dx$$",
+   "answer": "4048"
+  },
+  {
+   "printed_num": 2,
+   "position": 2,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{(x-1)^{\\log(x+1)}}{(x+1)^{\\log(x-1)}}\\,dx$$",
+   "answer": "x"
+  },
+  {
+   "printed_num": 3,
+   "position": 3,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int (x\\log x + 2x)\\,dx$$",
+   "answer": "\\frac{1}{2}x^2\\log x+\\frac{3}{4}x^2"
+  },
+  {
+   "printed_num": 4,
+   "position": 4,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{x\\log x + 2x}$$",
+   "answer": "\\log(\\log x+2)"
+  },
+  {
+   "printed_num": 5,
+   "position": 5,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2\\pi} \\arccos(\\sin x)\\,dx$$",
+   "answer": "\\pi^2"
+  },
+  {
+   "printed_num": 6,
+   "position": 6,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{\\cos x + \\cot x + \\csc x + 1}{\\sin x + \\tan x + \\sec x + 1}\\,dx$$",
+   "answer": "\\log(\\sin x)"
+  },
+  {
+   "printed_num": 7,
+   "position": 7,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x^{2024}-1}{x^{506}-1}\\,dx$$",
+   "answer": "x+\\frac{x^{507}}{507}+\\frac{x^{1013}}{1013}+\\frac{x^{1519}}{1519}"
+  },
+  {
+   "printed_num": 8,
+   "position": 8,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-1}^{1} \\left(5x^3-3x\\right)^2\\,dx$$",
+   "answer": "\\frac{8}{7}"
+  },
+  {
+   "printed_num": 9,
+   "position": 9,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2\\pi} \\left(\\sin x + \\cos x\\right)^{11}\\,dx$$",
+   "answer": "0"
+  },
+  {
+   "printed_num": 10,
+   "position": 10,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2\\pi} \\left(\\sinh x + \\cosh x\\right)^{11}\\,dx$$",
+   "answer": "\\frac{e^{22\\pi}-1}{11}"
+  },
+  {
+   "printed_num": 11,
+   "position": 11,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\csc^2(x)\\tan^{2024}(x)\\,dx$$",
+   "answer": "\\frac{\\tan^{2023}(x)}{2023}"
+  },
+  {
+   "printed_num": 12,
+   "position": 12,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\cos^x(x)\\left(\\log(\\cos x) - x\\tan x\\right)\\,dx$$",
+   "answer": "\\cos^x(x)"
+  },
+  {
+   "printed_num": 13,
+   "position": 13,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-\\infty}^{\\infty} e^{-(x-2024)^2/4}\\,dx$$",
+   "answer": "2\\sqrt{\\pi}"
+  },
+  {
+   "printed_num": 14,
+   "position": 14,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{1/e}^{e} \\left(1 - \\frac{1}{x^2}\\right) e^{e^{x+1/x}}\\,dx$$",
+   "answer": "0"
+  },
+  {
+   "printed_num": 15,
+   "position": 15,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int (x+1-e^{-x})e^{xe^x}\\,dx$$",
+   "answer": "e^{(e^x-1)x}"
+  },
+  {
+   "printed_num": 16,
+   "position": 16,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\left(\\frac{\\arctan(x)}{1-x^2} + \\frac{\\operatorname{arctanh}(x)}{1+x^2}\\right)\\,dx$$",
+   "answer": "\\arctan(x)\\operatorname{arctanh}(x)"
+  },
+  {
+   "printed_num": 17,
+   "position": 17,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\left(\\sum_{k=0}^{\\infty} \\sin\\left(\\frac{k\\pi}{2}\\right) x^k\\right)\\,dx$$",
+   "answer": "\\frac{\\log(x^2+1)}{2}"
+  },
+  {
+   "printed_num": 18,
+   "position": 18,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 \\left(\\sum_{n=0}^{2024} x^{2^{n-1012}}\\right)\\,dx$$",
+   "answer": "\\frac{2025}{2}"
+  },
+  {
+   "printed_num": 19,
+   "position": 19,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x^4}{3-6x+6x^2-4x^3+2x^4}\\,dx$$",
+   "answer": "\\frac{x}{2}+\\frac{1}{4}\\log(3-6x+6x^2-4x^3+2x^4)"
+  },
+  {
+   "printed_num": 20,
+   "position": 20,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_1^3 \\frac{x + \\frac{x+\\cdots}{1+\\cdots}}{1 + \\frac{x+\\cdots}{1+\\cdots}}\\,dx$$",
+   "answer": "2\\sqrt{3}-\\frac{2}{3}"
+  }
+ ],
+ "tokens": {
+  "input": 19072,
+  "output": 1757
+ }
+}

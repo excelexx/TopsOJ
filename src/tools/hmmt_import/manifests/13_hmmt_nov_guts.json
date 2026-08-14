@@ -1,0 +1,255 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2013,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2013/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2013/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 36,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [
+  "dropped 3 problem(s) with no short answer: [34, 35, 36]",
+  "problem 27: answer '(4,4,4),(-4,-4,-4)' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 38440,
+  "output_tokens": 7355
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Evaluate $2 + 5 + 8 + \\cdots + 101$.",
+   "answer": "1751",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Two fair six-sided dice are rolled. What is the probability that their sum is at least $10$?",
+   "answer": "\\frac{1}{6}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "A square is inscribed in a circle of radius $1$. Find the perimeter of the square.",
+   "answer": "4\\sqrt{2} \\text{ OR } \\frac{8}{\\sqrt{2}}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Find the minimum possible value of $(x^2 + 6x + 2)^2$ over all real numbers $x$.",
+   "answer": "0",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "How many positive integers less than $100$ are relatively prime to $200$? (Two numbers are <em>relatively prime</em> if their greatest common factor is $1$.)",
+   "answer": "40",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "A right triangle has area $5$ and a hypotenuse of length $5$. Find its perimeter.",
+   "answer": "5+3\\sqrt{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Marty and three other people took a math test. Everyone got a non-negative integer score. The average score was $20$. Marty was told the average score and concluded that everyone else scored below average. What was the minimum possible score Marty could have gotten in order to definitively reach this conclusion?",
+   "answer": "61",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Evaluate the expression\n$$\\cfrac{1}{2-\\cfrac{1}{2-\\cfrac{1}{2-\\cdots\\cfrac{1}{2-\\cfrac{1}{2}}}}},$$\nwhere the digit $2$ appears $2013$ times.",
+   "answer": "\\frac{2013}{2014}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Find the remainder when $1^2 + 3^2 + 5^2 + \\cdots + 99^2$ is divided by $1000$.",
+   "answer": "650",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "How many pairs of real numbers $(x, y)$ satisfy the equation\n$$y^4 - y^2 = xy^3 - xy = x^3y - xy = x^4 - x^2 = 0?$$",
+   "answer": "9",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "David has a unit triangular array of $10$ points, $4$ on each side. A <em>looping path</em> is a sequence $A_1, A_2, \\ldots, A_{10}$ containing each of the $10$ points exactly once, such that $A_i$ and $A_{i+1}$ are adjacent (exactly $1$ unit apart) for $i = 1, 2, \\ldots, 10$. (Here $A_{11} = A_1$.) Find the number of looping paths in this array.",
+   "answer": "60",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Given that $62^2 + 122^2 = 18728$, find positive integers $(n, m)$ such that $n^2 + m^2 = 9364$.",
+   "answer": "(30,92) \\text{ OR } (92,30)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Let $S = \\{1, 2, \\ldots, 2013\\}$. Find the number of ordered triples $(A, B, C)$ of subsets of $S$ such that $A \\subseteq B$ and $A \\cup B \\cup C = S$.",
+   "answer": "5^{2013} \\text{ OR } 125^{671}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Find all triples of positive integers $(x, y, z)$ such that $x^2 + y - z = 100$ and $x + y^2 - z = 124$.",
+   "answer": "(12,13,57)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Find all real numbers $x$ between $0$ and $360$ such that $\\sqrt{3}\\cos 10^\\circ = \\cos 40^\\circ + \\sin x^\\circ$.",
+   "answer": "70, 110",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "A bug is on one exterior vertex of solid $S$, a $3 \\times 3 \\times 3$ cube that has its center $1 \\times 1 \\times 1$ cube removed, and wishes to travel to the opposite exterior vertex. Let $O$ denote the <em>outer</em> surface of $S$ (formed by the surface of the $3 \\times 3 \\times 3$ cube). Let $L(S)$ denote the length of the shortest path through $S$. (Note that such a path cannot pass through the missing center cube, which is empty space.) Let $L(O)$ denote the length of the shortest path through $O$. What is the ratio $\\frac{L(S)}{L(O)}$?",
+   "answer": "\\frac{\\sqrt{29}}{3\\sqrt{5}} \\text{ OR } \\frac{\\sqrt{145}}{15}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Find the sum of $\\frac{1}{n}$ over all positive integers $n$ with the property that the decimal representation of $\\frac{1}{n}$ terminates.",
+   "answer": "\\frac{5}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "The rightmost nonzero digit in the decimal expansion of $101!$ is the same as the rightmost nonzero digit of $n!$, where $n$ is an integer greater than $101$. Find the smallest possible value of $n$.",
+   "answer": "103",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Let $p, q, r, s$ be distinct primes such that $pq - rs$ is divisible by $30$. Find the minimum possible value of $p + q + r + s$.",
+   "answer": "54",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "There exist unique nonnegative integers $A, B$ between $0$ and $9$, inclusive, such that\n$$(1001 \\cdot A + 110 \\cdot B)^2 = 57,108,249.$$\nFind $10 \\cdot A + B$.",
+   "answer": "75",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Suppose $A$, $B$, $C$, and $D$ are four circles of radius $r > 0$ centered about the points $(0, r)$, $(r, 0)$, $(0, -r)$, and $(-r, 0)$ in the plane. Let $O$ be a circle centered at $(0,0)$ with radius $2r$. In terms of $r$, what is the area of the union of circles $A$, $B$, $C$, and $D$ subtracted by the area of circle $O$ that is not contained in the union of $A$, $B$, $C$, and $D$?\n\n(The <em>union</em> of two or more regions in the plane is the set of points lying in at least one of the regions.)",
+   "answer": "8r^2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Let $S$ be a subset of $\\{1,2,3,\\ldots,12\\}$ such that it is impossible to partition $S$ into $k$ disjoint subsets, each of whose elements sum to the same value, for any integer $k \\geq 2$. Find the maximum possible sum of the elements of $S$.",
+   "answer": "77",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "The number $989 \\cdot 1001 \\cdot 1007 + 320$ can be written as the product of three distinct primes $p, q, r$ with $p < q < r$. Find $(p, q, r)$.",
+   "answer": "(991,997,1009)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Find the number of subsets $S$ of $\\{1,2,\\ldots 6\\}$ satisfying the following conditions:\n\n- $S$ is non-empty.\n- No subset of $S$ has the property that the sum of its elements is $10$.",
+   "answer": "34",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Let $a, b$ be positive reals with $a > b > \\frac{1}{2}a$. Place two squares of side lengths $a, b$ next to each other, such that the larger square has lower left corner at $(0,0)$ and the smaller square has lower left corner at $(a,0)$. Draw the line passing through $(0,a)$ and $(a+b,0)$. The region in the two squares lying <em>above</em> the line has area $2013$. If $(a,b)$ is the unique pair maximizing $a+b$, compute $\\frac{a}{b}$.",
+   "answer": "\\frac{5}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Trapezoid $ABCD$ is inscribed in the parabola $y = x^2$ such that $A = (a, a^2)$, $B = (b, b^2)$, $C = (-b, b^2)$, and $D = (-a, a^2)$ for some positive reals $a, b$ with $a > b$. If $AD + BC = AB + CD$, and $AB = \\frac{3}{4}$, what is $a$?",
+   "answer": "\\frac{27}{40}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Find all triples of real numbers $(a, b, c)$ such that $a^2 + 2b^2 - 2bc = 16$ and $2ab - c^2 = 16$.",
+   "answer": "(4,4,4),(-4,-4,-4)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Triangle $ABC$ has $AB = 4$, $BC = 3$, and a right angle at $B$. Circles $\\omega_1$ and $\\omega_2$ of equal radii are drawn such that $\\omega_1$ is tangent to $AB$ and $AC$, $\\omega_2$ is tangent to $BC$ and $AC$, and $\\omega_1$ is tangent to $\\omega_2$. Find the radius of $\\omega_1$.",
+   "answer": "\\frac{5}{7}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Let $\\triangle XYZ$ be a right triangle with $\\angle XYZ = 90^\\circ$. Suppose there exists an infinite sequence of equilateral triangles $X_0Y_0T_0$, $X_1Y_1T_1,\\ldots$ such that $X_0 = X$, $Y_0 = Y$, $X_i$ lies on the segment $XZ$ for all $i \\geq 0$, $Y_i$ lies on the segment $YZ$ for all $i \\geq 0$, $X_iY_i$ is perpendicular to $YZ$ for all $i \\geq 0$, $T_i$ and $Y$ are separated by line $XZ$ for all $i \\geq 0$, and $X_i$ lies on segment $Y_{i-1}T_{i-1}$ for $i \\geq 1$.\n\nLet $\\mathcal{P}$ denote the union of the equilateral triangles. If the area of $\\mathcal{P}$ is equal to the area of $XYZ$, find $\\frac{XY}{YZ}$.",
+   "answer": "1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Find the number of ordered triples of integers $(a, b, c)$ with $1 \\le a, b, c \\le 100$ and $a^2b + b^2c + c^2a = ab^2 + bc^2 + ca^2$.",
+   "answer": "29800",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Chords $\\overline{AB}$ and $\\overline{CD}$ of circle $\\omega$ intersect at $E$ such that $AE = 8$, $BE = 2$, $CD = 10$, and $\\angle AEC = 90^\\circ$. Let $R$ be a rectangle inside $\\omega$ with sides parallel to $\\overline{AB}$ and $\\overline{CD}$, such that no point in the interior of $R$ lies on $\\overline{AB}$, $\\overline{CD}$, or the boundary of $\\omega$. What is the maximum possible area of $R$?",
+   "answer": "26+6\\sqrt{17}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Suppose that $x$ and $y$ are chosen randomly and uniformly from $(0,1)$. What is the probability that $\\left\\lfloor \\sqrt{\\frac{x}{y}} \\right\\rfloor$ is even? <em>Hint:</em> $\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}$.",
+   "answer": "1-\\frac{\\pi^2}{24} \\text{ OR } \\frac{24-\\pi^2}{24}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "On each side of a $6$ by $8$ rectangle, construct an equilateral triangle with that side as one edge such that the interior of the triangle intersects the interior of the rectangle. What is the total area of all regions that are contained in exactly $3$ of the $4$ equilateral triangles?",
+   "answer": "\\frac{96\\sqrt{3}-154}{\\sqrt{3}} \\text{ OR } \\frac{288-154\\sqrt{3}}{3} \\text{ OR } 96-\\frac{154}{\\sqrt{3}} \\text{ OR } 96-\\frac{154\\sqrt{3}}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

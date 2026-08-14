@@ -1,0 +1,80 @@
+{
+ "contest_key": "intbee_semifinal",
+ "year": 2026,
+ "category": "MIT Integration Bee Semifinals",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\lim_{n\\to\\infty}\\int_0^\\infty \\sqrt{n}\\left(\\frac{e^{x-1}}{x^x}\\right)^n\\,dx$$",
+   "answer": "\\sqrt{2\\pi}",
+   "printed_label": "Semifinal #1",
+   "printed_num": 1,
+   "source_pdf": "main_2026_semifinal.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int \\frac{x^2-2}{(x^2+2)\\sqrt{x^4+4}}\\,dx$$",
+   "answer": "\\frac{1}{2}\\arctan\\left(\\frac{\\sqrt{x^4+4}}{2x}\\right)",
+   "printed_label": "Semifinal #1",
+   "printed_num": 2,
+   "source_pdf": "main_2026_semifinal.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_0^\\pi \\min_{a\\in\\{0,1\\}} \\max_{b\\in\\{0,1\\}} \\min_{c\\in\\{0,1\\}} \\cos((a+b+c)x)\\,dx$$",
+   "answer": "-\\frac{3\\sqrt{3}}{4}",
+   "printed_label": "Semifinal #1",
+   "printed_num": 3,
+   "source_pdf": "main_2026_semifinal.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\left\\lfloor \\int_0^2 100\\left(\\sqrt{-4x^2+8x+16}-\\sqrt{-x^2-2x+9}\\right)\\,dx \\right\\rfloor$$",
+   "answer": "400",
+   "printed_label": "Semifinal #1",
+   "printed_num": 4,
+   "source_pdf": "main_2026_semifinal.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int \\left(1+\\frac{1}{x}\\right)\\left(1-\\frac{2}{x}\\right) x^{\\sqrt{3}} e^x \\,dx$$",
+   "answer": "\\left(x^{\\sqrt{3}} - (\\sqrt{3}+1)x^{\\sqrt{3}-1}\\right) e^x",
+   "printed_label": "Semifinal Tiebreakers",
+   "printed_num": 1,
+   "source_pdf": "main_2026_semifinal.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\lim_{n\\to\\infty}\\int_{-2}^{2} ((\\underbrace{\\cdots((x^2-2)^2-2)^2\\cdots-2)^2}_{n\\text{ squares}}-2)^4\\,dx$$",
+   "answer": "24",
+   "printed_label": "Semifinal #2",
+   "printed_num": 1,
+   "source_pdf": "main_2026_semifinal.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int_{-\\infty}^{\\infty}\\left\\lfloor\\sqrt{\\left|\\frac{(x-1)(x+1)}{(x-2)x(x+2)}\\right|}\\right\\rfloor\\,dx$$",
+   "answer": "\\frac{\\pi^2}{3}",
+   "printed_label": "Semifinal #2",
+   "printed_num": 2,
+   "source_pdf": "main_2026_semifinal.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int_0^\\pi \\left( \\begin{matrix} \\cos(2x)\\cos(3x)\\cos(5x)\\cos(7x)\\cos(11x) \\\\ \\cdot\\, \\cos(13x)\\cos(17x)\\cos(19x)\\cos(23x) \\end{matrix} \\right) \\,dx$$",
+   "answer": "\\frac{5\\pi}{256}",
+   "printed_label": "Semifinal #2",
+   "printed_num": 3,
+   "source_pdf": "main_2026_semifinal.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int \\frac{dx}{x^4+5x^3+10x^2+9x+3}$$",
+   "answer": "\\frac{1}{2}\\log(x^2+3x+3)-\\log(x+1)-\\frac{1}{x+1}-\\frac{1}{\\sqrt{3}}\\arctan\\left(\\frac{2x+3}{\\sqrt{3}}\\right)",
+   "printed_label": "Semifinal #2",
+   "printed_num": 4,
+   "source_pdf": "main_2026_semifinal.pdf"
+  }
+ ],
+ "warnings": []
+}

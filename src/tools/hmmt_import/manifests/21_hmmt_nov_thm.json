@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_thm",
+ "year": 2021,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2021/nov/thm/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2021/nov/thm/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 22567,
+  "output_tokens": 1562
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Let $n$ be the answer to this problem. In acute triangle $ABC$, point $D$ is located on side $BC$ so that $\\angle BAD = \\angle DAC$ and point $E$ is located on $AC$ so that $BE \\perp AC$. Segments $BE$ and $AD$ intersect at $X$ such that $\\angle BXD = n^\\circ$. Given that $\\angle XBA = 16^\\circ$, find the measure of $\\angle BCA$.",
+   "answer": "53",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Let $n$ be the answer to this problem. An urn contains white and black balls. There are $n$ white balls and at least two balls of each color in the urn. Two balls are randomly drawn from the urn without replacement. Find the probability, in percent, that the first ball drawn is white and the second is black.",
+   "answer": "19",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Let $n$ be the answer to this problem. Hexagon $ABCDEF$ is inscribed in a circle of radius $90$. The area of $ABCDEF$ is $8n$, $AB = BC = DE = EF$, and $CD = FA$. Find the area of triangle $ABC$.",
+   "answer": "2592",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Let $n$ be the answer to this problem. We define the digit sum of a date as the sum of its $4$ digits when expressed in mmdd format (e.g. the digit sum of $13$ May is $0+5+1+3 = 9$). Find the number of dates in the year $2021$ with digit sum equal to the positive integer $n$.",
+   "answer": "15",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Let $n$ be the answer to this problem. The polynomial $x^n + ax^2 + bx + c$ has real coefficients and exactly $k$ real roots. Find the sum of the possible values of $k$.",
+   "answer": "10",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Let $n$ be the answer to this problem. $a$ and $b$ are positive integers satisfying\n$$\\begin{array}{rl} 3a + 5b \\equiv 19 & \\pmod{n+1} \\\\ 4a + 2b \\equiv 25 & \\pmod{n+1} \\end{array}$$\nFind $2a + 6b$.",
+   "answer": "96",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Let $n$ be the answer to this problem. Box $B$ initially contains $n$ balls, and Box $A$ contains half as many balls as Box $B$. After $80$ balls are moved from Box $A$ to Box $B$, the ratio of balls in Box $A$ to Box $B$ is now $\\frac{p}{q}$, where $p, q$ are positive integers with $\\gcd(p, q) = 1$. Find $100p + q$.",
+   "answer": "720",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Let $n$ be the answer to this problem. Find the number of distinct (i.e. non-congruent), non-degenerate triangles with integer side lengths and perimeter $n$.",
+   "answer": "48",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $n$ be the answer to this problem. Find the minimum number of colors needed to color the divisors of $(n - 24)!$ such that no two distinct divisors $s, t$ of the same color satisfy $s \\mid t$.",
+   "answer": "50",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Let $n$ be the answer to this problem. Suppose square $ABCD$ has side-length $3$. Then, congruent non-overlapping squares $EHGF$ and $IHJK$ of side-length $\\frac{n}{6}$ are drawn such that $A, C$, and $H$ are collinear, $E$ lies on $BC$ and $I$ lies on $CD$. Given that $AJG$ is an equilateral triangle, then the area of $AJG$ is $a + b\\sqrt{c}$, where $a, b, c$ are positive integers and $c$ is not divisible by the square of any prime. Find $a + b + c$.",
+   "answer": "48",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

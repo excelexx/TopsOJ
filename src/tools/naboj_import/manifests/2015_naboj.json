@@ -1,0 +1,341 @@
+{
+ "contest_key": "naboj",
+ "year": 2015,
+ "edition": 18,
+ "source_page": "https://math.naboj.org/gb/en/archive/18/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "Little Peter is a cool guy, so he wears only pairs of socks consisting of two socks of different colours. There are $30$ red, $40$ green, and $40$ blue socks in his wardrobe in an unlighted cellar room. Peter takes one sock after the other out of the wardrobe without being able to recognize its colour. What is the minimum number of socks he has to take out if he needs to get eight two-coloured pairs of socks? Note that one single sock must not be counted in two different pairs.",
+   "answer": "48",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Assume that $x$ and $y$ are positive integers satisfying $x^2+2y^2=2468$. Find $x$ if you know that there is only one such pair $(x,y)$ and $1234=28^2+2\\cdot 15^2$.",
+   "answer": "30",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "A digital watch displays time in hours and minutes using the twenty-four hour time format. How many minutes per day can one see the digit $5$ on the display?",
+   "answer": "450",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "A big rectangle with perimeter $136\\quad \\text{cm}$ is divided into seven congruent rectangles as in the picture.\n\n<img src=\"/static/naboj/seven_rectangles-488bec9243e9d6f0.png\" alt=\"Diagram for this problem\">\n\nWhat is the area of the big rectangle in ${\\text{cm}}^2$?",
+   "answer": "1120",
+   "figures": 1
+  },
+  {
+   "num": 5,
+   "md": "A box of chocolates has the shape of an equilateral triangle of side length $s\\quad \\text{cm}$. There are $2n$ chocolates in the shape of equilateral triangles, which tightly fill the box: $n$ of side length $1\\quad \\text{cm}$ and $n$ of side length $2\\quad \\text{cm}$. What is the smallest possible value of $s$?",
+   "answer": "10",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Little Peter has grown up, so now he wears pairs of socks consisting of two socks of the same colour. He has also got many new socks, so there are currently $20$ brown, $30$ red, $40$ green, $40$ blue, $30$ black, and $20$ white socks in his wardrobe. However, the wardrobe is still situated in an unlighted cellar room. What is the minimum number of socks Peter has to take in order to get eight pairs of socks, if he cannot recognize their colours during the procedure? Note that one single sock must not be counted in two different pairs.",
+   "answer": "21",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "A square and a regular pentagon are inscribed in the same circle and they share a vertex. What is the largest interior angle of the polygon which is the intersection of the two polygons?",
+   "answer": "153^{\\circ}",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "The circle 1 has diameter $48\\quad \\text{mm}$. What diameter should the circle 2 have to make the whole mechanism work?\n\n<img src=\"/static/naboj/gears-e08f3de32fb355fa.png\" alt=\"Diagram for this problem\">",
+   "answer": "20",
+   "figures": 1
+  },
+  {
+   "num": 9,
+   "md": "For his sixty-two-day summer holiday in July and August, Robert had prepared a precise plan on which days he would lie and on which he would tell the truth. On the $k$-th day of the holiday (for each $k$ from $1$ to $62$), he reported that he had planned to lie on at least $k$ days. How many of these statements were lies?",
+   "answer": "31",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "In a game of battleship, our opponent has hidden an aircraft carrier, represented by a $5\\times 1$ or $1\\times 5$ block, somewhere inside a $9\\times 9$ cell grid. What is the smallest number of shots, i.e. choices of a cell in the grid, that is needed to ensure that we have hit the carrier at least once?",
+   "answer": "16",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "What is the maximum possible value of a common divisor of distinct positive integers $a$, $b$, $c$ satisfying $a+b+c=2015$?",
+   "answer": "155",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "A train supplying an ironworks consists of a locomotive (which is always in the front) and six carriages, each carrying either coal or iron ore. Adam wanted to take a picture of the train, but he failed to capture the whole train, so only an iron ore carriage directly followed by two coal carriages was visible in the photo. The carriages were not completely symmetric, so it was clear that the ore carriage was the first one of these three. How many different trains can be photographed so that one obtains the same picture as Adam did?",
+   "answer": "31",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "An object built from several identical cubes looks like ‘1’ from behind, and like ‘3’ from above (see the picture). How many cubes can be seen from the right if we know that the object contains maximum possible number of cubes?\n\n<img src=\"/static/naboj/13_statement-d576d52e5654639b.png\" alt=\"Diagram for this problem\">\n\nThe figure below shows a cube, its back view and its top view, respectively.\n\n<img src=\"/static/naboj/13_mustr-a77750b31eae0a6c.png\" alt=\"Diagram for this problem\">",
+   "answer": "17",
+   "figures": 2
+  },
+  {
+   "num": 14,
+   "md": "We say that a positive integer $n$ is delicious if the sum of its digits is divisible by $17$ and the same holds for $n+10$. What is the smallest delicious number?",
+   "answer": "7999",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "A bus company runs a line between towns $A$ and $D$ with stops in towns $B$ and $C$ (in this order). The ticket price is directly proportional to the distance travelled by the bus. For example, the ticket from $A$ to $C$ costs the same as the tickets from $A$ to $B$ and from $B$ to $C$ together. Moreover, the company does not offer return tickets, only one way ones. Lisa, a keen bus ticket collector, wants to gather tickets with all possible prices regardless of the direction of the journey. So far she has got the tickets costing $10$, $40$, $50$, $60$, and $70$. What are the possible prices of the missing ticket?",
+   "answer": "20, 110",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "In a clock and watch store, Helen admires a watch which is packed in a transparent rectangular box such that the center of the box and the center of the watch (the point where the hands meet) coincide. The shorter side of the box is $3\\quad \\text{cm}$ long. She notices that at noon, the hour hand points to the middle of the shorter side of the box, and at one o’clock, it points to the corner of the box. How far apart are the two points on the boundary of the box where the hour hand points to one o’clock and to two o’clock, respectively?",
+   "answer": "\\sqrt{3}",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Find an arrangement of $1,2,\\ldots ,9$ as a nine-digit number such that any two consecutive digits form a number which is a product $k\\cdot l$ of digits $k,l\\in \\{1,2,\\ldots ,9\\}$.",
+   "answer": "728163549",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Find the largest prime $p$ less than 210 such that the number $210-p$ is composite.Recall that number 1 is neither prime nor composite.",
+   "answer": "89",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "The management of an elementary school decided to buy a certain number of pencils and to distribute them among the first grade pupils, who were divided into classes $A$, $B$, and $C$. If they gave the same number of pencils to every pupil, each of them would get nine pencils. If they handed them only to class $A$, each pupil in this class would get 30 pencils, and if they chose class $B$ instead, each would get 36 pencils. How many pencils would a single pupil from class $C$ receive if only this class was given pencils?",
+   "answer": "20",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Find all four-digit square numbers which have the property that both the first two digits and the last two digits are non-zero squares, the latter one possibly starting with zero.",
+   "answer": "1681",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "A driver was driving on a highway between two cities at a constant speed. Unfortunately, some parts of the highway were under repair, so he had to reduce his speed by one fourth while he was driving through these sections. Consequently, by the time he would normally have reached his destination, he had travelled only six sevenths of the entire distance. At that point, what fraction of the total time he had been driving did he spend in the sections under repair?",
+   "answer": "4/7",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "A rectangle with integral side lengths is decomposed into twelve squares with the following side lengths: 2, 2, 3, 3, 5, 5, 7, 7, 8, 8, 9, 9. What is the perimeter of the rectangle?",
+   "answer": "90",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "A square sheet of paper is folded so that one of its vertices is precisely on one of the sides. As in the picture, there is a small triangle, which overlaps the original square. The length of its outer side that is adjacent to the line of the folding is $8\\quad \\text{cm}$, and the length of the other outer side is $6\\quad \\text{cm}$.\n\n<img src=\"/static/naboj/square_fold_plain-9d2a89e3ebef4dcc.png\" alt=\"Diagram for this problem\">\n\nWhat is the side length of the paper?",
+   "answer": "36",
+   "figures": 1
+  },
+  {
+   "num": 24,
+   "md": "An old steamship is moving along a canal at a constant speed. Simon wants to find out the length of the ship. While the ship is slowly advancing, he walks at the waterside at a constant speed from the rear of the ship to its nose counting $240$ steps. Then he immediately turns around and walks backwards up to the rear of the steamship counting $60$ steps. What is the length of the steamship in steps?",
+   "answer": "96",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "The number $137641=371^2$ is the smallest six-digit number such that it is possible to cross out three pairwise different digits to obtain its square root: $137641$. Find the largest six-digit number having this property.",
+   "answer": "992016",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Linda typed something on her calculator, and so a three-digit number appeared on the display. Patrick, who was sitting opposite to her, noticed that from his point of view (upside-down) it looked exactly as a three-digit number that is greater by 369 than the one typed. What was the number that Linda typed?The calculator has a seven-segment display, therefore the digits look like this:\n\n<img src=\"/static/naboj/digits-077e31df27f0772e.png\" alt=\"Diagram for this problem\">",
+   "answer": "596",
+   "figures": 1
+  },
+  {
+   "num": 27,
+   "md": "There are three families living on the island of Na-boi, each having two sons and two daughters. In how many ways can these twelve people form six married couples if the marriages of siblings are forbidden?",
+   "answer": "80",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Hansel and Gretel have baked a very big pizza consisting of $50$ slices of equal circular sector shape. They have distributed olives on the slices in such a way that there are consecutively $1,2,3,\\ldots ,50$ olives placed clockwise on the slices. Now they want to divide the pizza into two equal halves by making a straight cut between the slices so that Hansel gets twice as many olives as Gretel. Determine the total number of olives on the four slices adjacent to the cutting line.",
+   "answer": "68, 136",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Find all primes $p$ with the property that $19p+1$ is the cube of an integer.",
+   "answer": "421",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "In a parallelogram $ABCD$, the point $E$ lies on side $AD$ with $2\\cdot AE=ED$ and the point $F$ lies on side $AB$ with $2\\cdot AF=FB$. Lines $CF$ and $CE$ intersect the diagonal $BD$ in $G$ and $H$, respectively. Which fraction of the area of parallelogram $ABCD$ is covered by the area of the pentagon $AFGHE$?",
+   "answer": "\\frac{7}{30}",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Find the largest five-digit number with non-zero digits and the following properties:\n- The first three digits form a number which is $9$ times the number formed by the last two digits.\n- The last three digits form a number which is $7$ times the number formed by the first two digits.",
+   "answer": "85595",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Twelve smart men, each of whom was randomly dealt one of twelve cards—nine blank cards and three special cards labelled $J$, $Q$, and $K$—were sitting in a circle. Everybody looked at his card, and then passed it to his right-hand neighbour. Continuing in this way, after every look at a card, they were asked to raise their hands simultaneously if they knew who was holding which special card at that very moment. Nobody raised his hand after having seen four cards. Exactly one man raised his hand after having seen his fifth card. Next, $x$ men raised their hand after having seen six cards and $y$ men after seven cards. Determine $xy$.",
+   "answer": "42",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Within an isosceles right-angled triangle with the length of the base 1, seven circles are constructed as in the picture:\n\n<img src=\"/static/naboj/circles_in_triangle-7bf22cfc582b02f4.png\" alt=\"Diagram for this problem\">\n\nWhat is the total area of the circles?",
+   "answer": "\\pi \\frac{3-2\\sqrt{2}}{4}",
+   "figures": 1
+  },
+  {
+   "num": 34,
+   "md": "Find all primes $p$ such that $p+11$ divides $p(p+1)(p+2)$.",
+   "answer": "7, 11, 19, 79",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "Wood lice (Porcellio scaber) have fourteen legs. Mother wood louse has large supplies of identical socks and shoes and prepares her children for the upcoming cold season. She explains to little wood louse Jim that he may put on his socks and shoes in arbitrary order, but he has to bear in mind that on each individual leg he has to put a sock prior to a shoe. In how many ways can little Jim proceed to dress his feet?",
+   "answer": "\\frac{28!}{2^{14}}",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Let $x$ be a real number such that $x^3+4x=8$. Determine the value of $x^7+64x^2$.",
+   "answer": "128",
+   "figures": 0
+  },
+  {
+   "num": 37,
+   "md": "In an isosceles triangle $ABC$ with base $AB$, let $D$ be the intersection of angle bisector of $\\angle ACB$ with $AB$ and $E$ the intersection of angle bisector of $\\angle BAC$ with $BC$. Given that $AE=2\\cdot CD$, find $\\angle BAC$.",
+   "answer": "36^{\\circ}",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "Given a sequence of real numbers $(a_n)$ such that $a_1=2015$ and $a_1+a_2+\\cdots +a_n=n^2\\cdot a_n$ for each $n\\ge 1$, find $a_{2015}$.",
+   "answer": "\\frac{1}{1008}",
+   "figures": 0
+  },
+  {
+   "num": 39,
+   "md": "Kate and Harriet invented the following game: They colour the faces of two twelve-sided fair dice with cyan, magenta, and yellow so that each colour is present on at least one face of each die, and there are exactly four yellow faces on the first die. If they throw the dice and both of these show the same colour, Kate wins, otherwise Harriet wins. Suppose that the colours are distributed so that the girls have equal chances of winning. How many magenta faces must be there on the second die?",
+   "answer": "1, 9",
+   "figures": 0
+  },
+  {
+   "num": 40,
+   "md": "There are $n>24$ women sitting around a great round table, each of whom either always lies or always tells the truth. Each woman claims the following:\n- She is truthful.\n- The person sitting twenty four seats to her right is a liar.\n\nFind the smallest $n$ for which this is possible.",
+   "answer": "32",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "Two squares have a common center and the vertices of the smaller one lie on the sides of the bigger one. If the small square is removed from the big one, it decomposes into four congruent triangles, the area of each being one twelfth of the area of the big square. What is the size in degrees of the smallest internal angle of the triangles?\n\n<img src=\"/static/naboj/removed_square-e3ad5f2bda996076.png\" alt=\"Diagram for this problem\">",
+   "answer": "15^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 42,
+   "md": "A circle ${\\omega}_3$ of radius $3$ is internally tangent to circles ${\\omega}_1$, ${\\omega}_2$ of radii $1$ and $2$, respectively. Moreover, ${\\omega}_1$ and ${\\omega}_2$ are externally tangent. Points $A$, $B$ on ${\\omega}_3$ are chosen so that the segment $AB$ is a common external tangent of ${\\omega}_1$ and ${\\omega}_2$. Find the length of $AB$.",
+   "answer": "\\frac{4}{3}\\sqrt{14}",
+   "figures": 0
+  },
+  {
+   "num": 43,
+   "md": "One day, Oedipus, an intrepid hero, met the Sphinx, who gave him the following riddle: She chose a positive two-digit integer $S$. Oedipus could choose three one-digit integers $a<b<c$ and ask if $S$ was divisible by them. For each of these numbers, he got an answer (either ‘yes’ or ‘no’). Oedipus fell into despair as there were exactly two numbers satisfying the divisibility conditions. But then the Sphinx told him that she had been wrong about the divisibility by $b$, which fortunately allowed Oedipus to find $S$ with certainty. What was the value of $S$?",
+   "answer": "84",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "Four people were moving along a road, each of them at some constant speed. The first one was driving a car, the second one was riding a motorcycle, the third one was riding a Vespa scooter, and the fourth one a bicycle. The car driver met the Vespa at $12$ noon, the bicyclist at $2$ p.m., and the motorcyclist at $4$ p.m. The motorcyclist met the Vespa at $5$ p.m., and the bicyclist at $6$ p.m. At what time did the bicyclist meet the Vespa scooter?",
+   "answer": "3:20 p.m",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "The floor of a hall is covered with a square carpet of side length twenty-two meters. A robotic vacuum cleaner (robovac) is given the task to clean the carpet. For its convenience, the carpet is divided into 484 unit squares. The robovac cleans one square after another in accordance with the following rules:\n- Once it has vacuumed a square, it must not move onto it again.\n- It keeps moving in one direction unless it is forced to change it by approaching the edge of the carpet or a previously cleaned square.\n- If it has to change the direction and there are two options, it may choose whichever it prefers.\n\nAt the beginning, the robovac is placed on one square and it may choose any admissible direction. For how many starting squares is the robovac able to clean the whole carpet if it does not need to finish its work on the edge?",
+   "answer": "20",
+   "figures": 0
+  },
+  {
+   "num": 46,
+   "md": "Let the points $A$, $B$, $C$, $D$, $E$, $F$ lie clockwise in this order on a circle $\\omega$. Assume further that $AD$ is a diameter of $\\omega$, $BF$ intersects $AD$ and $CE$ in $G$ and $H$, respectively, $\\angle FEH=56^{\\circ}$, $\\angle DGB=124^{\\circ}$, and $\\angle DEC=34^{\\circ}$. Find $\\angle CEB$.",
+   "answer": "22^{\\circ}",
+   "figures": 0
+  },
+  {
+   "num": 47,
+   "md": "Ten people—five women and their husbands—took part in $E$ events. We know that no married couple took part in the same event, every pair of non-married people (including same-sex pairs) took part in exactly one event together, and one person attended only two events. What is the smallest $E$ for which this is possible?",
+   "answer": "14",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "Students were given a three-digit number $\\overline{abc}$ with $0<a<b<c$. The task was to multiply it by $6$ and then swap the tens digit with the hundreds digit. Alex made a mistake and performed the swap before the multiplication, but the result turned out to be correct! Find $\\overline{abc}$.",
+   "answer": "678",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "Consider a $5\\times 3$ grid. A mouse sitting in the upper left corner wants to reach a piece of cheese in the lower right corner, whereas a crab sitting in the lower left corner wants to reach algae in the upper right corner. They move simultaneously. Every second, the mouse moves one square right or down, and the crab moves one square right or up. In how many ways can the animals reach their food so that they do not meet at all?\n\n<img src=\"/static/naboj/meeting-24ac40240f7ce4d7.png\" alt=\"Diagram for this problem\">",
+   "answer": "70",
+   "figures": 1
+  },
+  {
+   "num": 50,
+   "md": "Find the number of positive integers $n$ not exceeding $1000$ such that the number $\\lfloor \\sqrt[3]{n}\\rfloor$ is a divisor of $n$.The symbol $\\lfloor x\\rfloor$ denotes the integral part of $x$, i.e. the greatest integer not exceeding $x$.",
+   "answer": "172",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "Find all real $m$ such that the roots of the equation\n\n$x^3-15\\sqrt{2}x^2+mx-195\\sqrt{2}=0$are side lengths of a right-angled triangle.",
+   "answer": "281/2",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "There are green and red apples in a basket, at least one red and two green ones. The probability that a randomly chosen apple is red is $42$ times higher than the probability that two randomly chosen apples (without replacement) are both green. How many green apples and how many red apples are there in the basket?",
+   "answer": "4 green and 21 red",
+   "figures": 0
+  },
+  {
+   "num": 53,
+   "md": "Gilbert Bates, a very rich man, wants to have a new swimming pool in his garden. Since he likes symmetry, he tells the gardener to build an elliptical-shaped pool within a $10\\quad \\text{m}\\times 10\\quad \\text{m}$ square $ABCD$. This elliptical pool should touch all four sides of the square, particularly the side $AB$ at point $P$ which is $2.5\\quad \\text{m}$ away from $A$. The gardener, who knows very well how to construct an ellipse if the foci and a point on the ellipse are given, reflects that due to symmetry he only needs the distance of the foci in this case. Can you help him by computing the distance of the foci in meters?\n\n<img src=\"/static/naboj/elliptical_pool_plain-464f36e7f47660a6.png\" alt=\"Diagram for this problem\">",
+   "answer": "10",
+   "figures": 1
+  },
+  {
+   "num": 54,
+   "md": "A sequence $(a_n)$ is given by $a_1=1$, and $a_n=\\lfloor \\sqrt{a_1+a_2+\\cdots +a_{n-1}}\\rfloor$ for $n>1$. Determine $a_{1000}$.The symbol $\\lfloor x\\rfloor$ denotes the integral part of $x$, i.e. the greatest integer not exceeding $x$.",
+   "answer": "495",
+   "figures": 0
+  },
+  {
+   "num": 55,
+   "md": "Determine the number of $4\\times 4$ tables with non-negative integer entries such that\n- every row and every column contains at most two non-zero entries,\n- for each row and column, the sum of its entries is 3.",
+   "answer": "576",
+   "figures": 0
+  }
+ ],
+ "warnings": [
+  "problem 52: answer is prose and cannot be graded ('4 green and 21 red')"
+ ]
+}

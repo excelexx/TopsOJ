@@ -36,7 +36,9 @@ from dom import parse_html  # noqa: E402
 # Sections/links that live next to a statement but are not part of it.
 _DROP_LINE = re.compile(
     r'^(solutions?(\s*\d+)?|video\s+solutions?.*|see\s+also|contents|'
-    r'the\s+problems?\s+on\s+this\s+page.*)$', re.I)
+    r'the\s+problems?\s+on\s+this\s+page.*)$',
+    re.I,
+)
 
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 _STATIC_AOPS = os.path.join(_REPO_ROOT, 'data', 'static', 'aops')
@@ -82,16 +84,58 @@ class ImageFetcher:
             return web_path
         try:
             import requests
+
             os.makedirs(self.static_dir, exist_ok=True)
-            response = requests.get(url, timeout=30, headers={
-                'User-Agent': 'Mozilla/5.0 (TopsOJ problem import)'})
+            response = requests.get(
+                url,
+                timeout=30,
+                headers={'User-Agent': 'Mozilla/5.0 (TopsOJ problem import)'},
+            )
             response.raise_for_status()
             with open(target, 'wb') as handle:
                 handle.write(response.content)
             self.saved.append(web_path)
-        except Exception as exc:  # network/HTTP/permission -- reported, not fatal
-            self.failed.append((url, str(exc)))
+        except Exception as exc:  # network/HTTP/permission -- try the archive
+            content = self._fetch_via_wayback(url)
+            if content is None:
+                self.failed.append((url, str(exc)))
+            else:
+                with open(target, 'wb') as handle:
+                    handle.write(content)
+                self.saved.append(web_path)
         return web_path
+
+    def _fetch_via_wayback(self, url):
+        """Nearest archived copy of an image the origin refuses to serve.
+
+        ``wiki-images.artofproblemsolving.com`` sits behind the same Cloudflare
+        wall as the wiki, so a capture is often the only copy reachable from
+        here. ``id_`` replays the original bytes; any timestamp redirects to
+        the nearest capture. Captures may exist under either the literal URL
+        from the page (sometimes with a doubled slash) or the cleaned form.
+        """
+        import requests
+
+        candidates = [url]
+        cleaned = re.sub(r'(?<!:)/{2,}', '/', url)
+        if cleaned != url:
+            candidates.append(cleaned)
+        for candidate in candidates:
+            try:
+                response = requests.get(
+                    f"https://web.archive.org/web/2024id_/{candidate}",
+                    timeout=45,
+                    headers={'User-Agent': 'Mozilla/5.0 (TopsOJ problem import)'},
+                )
+                if (
+                    response.ok
+                    and response.content
+                    and not response.content.lstrip()[:1] == b'<'
+                ):
+                    return response.content
+            except Exception:
+                continue
+        return None
 
 
 def _math_from_alt(alt):
@@ -206,15 +250,14 @@ def _normalize_math_delimiters(text):
     MathJax form would render as literal text. Image tags are stepped over so
     Asymptote sources are not rewritten.
     """
+
     def convert(chunk):
-        chunk = _TEXT_DISPLAY_MATH.sub(
-            lambda m: '$$' + m.group(1).strip() + '$$', chunk)
-        return _TEXT_INLINE_MATH.sub(
-            lambda m: '$' + m.group(1).strip() + '$', chunk)
+        chunk = _TEXT_DISPLAY_MATH.sub(lambda m: '$$' + m.group(1).strip() + '$$', chunk)
+        return _TEXT_INLINE_MATH.sub(lambda m: '$' + m.group(1).strip() + '$', chunk)
 
     parts, position = [], 0
     for match in _IMG_TAG.finditer(text):
-        parts.append(convert(text[position:match.start()]))
+        parts.append(convert(text[position : match.start()]))
         parts.append(match.group(0))
         position = match.end()
     parts.append(convert(text[position:]))
@@ -262,11 +305,13 @@ def parse_problems(root, fetcher):
             if sibling.tag in ('h1', 'h2'):
                 break
             chunks.append(renderer.render(sibling))
-        problems.append({
-            'num': number,
-            'md': _clean(''.join(chunks)),
-            'images': renderer.images,
-        })
+        problems.append(
+            {
+                'num': number,
+                'md': _clean(''.join(chunks)),
+                'images': renderer.images,
+            }
+        )
     problems.sort(key=lambda problem: problem['num'])
     return problems
 
@@ -331,17 +376,25 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('html', help='saved AoPS "... Problems" page (HTML only)')
     parser.add_argument('-o', '--out', help='manifest path (default: <contest>.json)')
-    parser.add_argument('--contest',
-                        help='override contest detection, e.g. "2025 AMC 10A"')
+    parser.add_argument(
+        '--contest', help='override contest detection, e.g. "2025 AMC 10A"'
+    )
     parser.add_argument('--answers', help='answer key file, if the page has none')
-    parser.add_argument('--no-images', action='store_true',
-                        help='do not download diagrams (paths are still rewritten)')
-    parser.add_argument('--static-dir', default=_STATIC_AOPS,
-                        help='where diagrams are saved (default: data/static/aops)')
+    parser.add_argument(
+        '--no-images',
+        action='store_true',
+        help='do not download diagrams (paths are still rewritten)',
+    )
+    parser.add_argument(
+        '--static-dir',
+        default=_STATIC_AOPS,
+        help='where diagrams are saved (default: data/static/aops)',
+    )
     args = parser.parse_args(argv)
 
     spec, year = contests.resolve(
-        args.contest or os.path.splitext(os.path.basename(args.html))[0])
+        args.contest or os.path.splitext(os.path.basename(args.html))[0]
+    )
 
     with open(args.html, encoding='utf-8', errors='replace') as handle:
         root = parse_html(handle.read())
@@ -349,8 +402,10 @@ def main(argv=None):
     fetcher = ImageFetcher(enabled=not args.no_images, static_dir=args.static_dir)
     problems = parse_problems(root, fetcher)
     if not problems:
-        parser.error('no "Problem N" headings found -- is this the Problems '
-                     'page, saved as "Webpage, HTML Only"?')
+        parser.error(
+            'no "Problem N" headings found -- is this the Problems '
+            'page, saved as "Webpage, HTML Only"?'
+        )
 
     answers = parse_answer_key(root)
     answer_source = 'page answer key'
@@ -360,7 +415,7 @@ def main(argv=None):
 
     warnings = []
     numbers = [problem['num'] for problem in problems]
-    missing = [n for n in range(1, spec.count + 1) if n not in numbers]
+    missing = [n for n in range(1, spec.count_for(year) + 1) if n not in numbers]
     if missing:
         warnings.append(f"missing problems: {missing}")
     for problem in problems:
@@ -393,9 +448,11 @@ def main(argv=None):
     with open(out_path, 'w', encoding='utf-8') as handle:
         json.dump(manifest, handle, indent=2, ensure_ascii=False)
 
-    print(f"{spec.category} {year}: {len(problems)}/{spec.count} problems -> {out_path}")
-    print(f"answers: {sum(1 for p in problems if p['answer'])}/{len(problems)} "
-          f"(from {manifest['answer_source']})")
+    print(f"{spec.category} {year}: {len(problems)}/{spec.count_for(year)} problems -> {out_path}")
+    print(
+        f"answers: {sum(1 for p in problems if p['answer'])}/{len(problems)} "
+        f"(from {manifest['answer_source']})"
+    )
     if fetcher.saved:
         print(f"images downloaded: {len(fetcher.saved)}")
     for warning in warnings:

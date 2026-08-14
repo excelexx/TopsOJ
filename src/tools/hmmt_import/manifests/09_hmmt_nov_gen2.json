@@ -1,0 +1,92 @@
+{
+ "contest_key": "hmmt_nov_gen2",
+ "year": 2009,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2009/nov/gen2/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2009/nov/gen2/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 9,
+  "raster": 0,
+  "latex": 1
+ },
+ "warnings": [
+  "problem 6: answer '\\\\text{Alan, Bob, Dan, and Eric}' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 14282,
+  "output_tokens": 2020
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Paul starts with the number $19$. In one step, he can add $1$ to his number, divide his number by $2$, or divide his number by $3$. What is the minimum number of steps Paul needs to get to $1$?",
+   "answer": "6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "You start with a number. Every second, you can add or subtract any number of the form $n!$ to your current number to get a new number. In how many ways can you get from $0$ to $100$ in $4$ seconds? ($n!$ is defined as $n \\times (n-1) \\times (n-2) \\times \\cdots \\times 2 \\times 1$, so $1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$, etc.)",
+   "answer": "36",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Let $C$ be the circle of radius $12$ centered at $(0,0)$. What is the length of the shortest path in the plane between $(8\\sqrt{3},0)$ and $(0,12\\sqrt{2})$ that does not pass through the interior of $C$?",
+   "answer": "12+4\\sqrt{3}+\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "You are given a $5 \\times 6$ checkerboard with squares alternately shaded black and white. The bottom-left square is white. Each square has side length $1$ unit. You can normally travel on this board at a speed of $2$ units per second, but while you travel through the interior (not the boundary) of a black square, you are slowed down to $1$ unit per second. What is the shortest time it takes to travel from the bottom-left corner to the top-right corner of the board?",
+   "answer": "\\frac{1+5\\sqrt{2}}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "The following grid represents a mountain range; the number in each cell represents the height of the mountain located there. Moving from a mountain of height $a$ to a mountain of height $b$ takes $(b-a)^2$ time. Suppose that you start on the mountain of height $1$ and that you can move up, down, left, or right to get from one mountain to the next. What is the minimum amount of time you need to get to the mountain of height $49$?\n\n$$\\begin{array}{|c|c|c|c|c|c|c|}\n\\hline\n1 & 3 & 6 & 10 & 15 & 21 & 28 \\\\\n\\hline\n2 & 5 & 9 & 14 & 20 & 27 & 34 \\\\\n\\hline\n4 & 8 & 13 & 19 & 26 & 33 & 39 \\\\\n\\hline\n7 & 12 & 18 & 25 & 32 & 38 & 43 \\\\\n\\hline\n11 & 17 & 24 & 31 & 37 & 42 & 46 \\\\\n\\hline\n16 & 23 & 30 & 36 & 41 & 45 & 48 \\\\\n\\hline\n22 & 29 & 35 & 40 & 44 & 47 & 49 \\\\\n\\hline\n\\end{array}$$",
+   "answer": "212",
+   "figure_kind": "latex",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "There are five guys named Alan, Bob, Casey, Dan, and Eric. Each one either always tells the truth or always lies. You overhear the following discussion between them:\n\n> Alan: \"All of us are truth-tellers.\"\n>\n> Bob: \"No, only Alan and I are truth-tellers.\"\n>\n> Casey: \"You are both liars.\"\n>\n> Dan: \"If Casey is a truth-teller, then Eric is too.\"\n>\n> Eric: \"An odd number of us are liars.\"\n\nWho are the liars?",
+   "answer": "\\text{Alan, Bob, Dan, and Eric}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Five guys are eating hamburgers. Each one puts a top half and a bottom half of a hamburger bun on the grill. When the buns are toasted, each guy randomly takes two pieces of bread off of the grill. What is the probability that each guy gets a top half and a bottom half?",
+   "answer": "\\frac{8}{63}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "A single burger is not enough to satisfy a guy's hunger. The five guys go to Five Guys' Restaurant, which has $20$ different meals on the menu. Each meal costs a different integer dollar amount between $\\$1$ and $\\$20$. The five guys have $\\$20$ to split between them, and they want to use all the money to order five different meals. How many sets of five meals can the guys choose?",
+   "answer": "7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Five guys each have a positive integer (the integers are not necessarily distinct). The greatest common divisor of any two guys' numbers is always more than $1$, but the greatest common divisor of all the numbers is $1$. What is the minimum possible value of the product of the numbers?",
+   "answer": "32400",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Five guys join five girls for a night of bridge. Bridge games are always played by a team of two guys against a team of two girls. The guys and girls want to make sure that every guy and girl play against each other an equal number of times. Given that at least one game is played, what is the least number of games necessary to accomplish this?",
+   "answer": "25",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_team",
+ "year": 2018,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2018/nov/team/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2018/nov/team/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 15881,
+  "output_tokens": 1759
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Four standard six-sided dice are rolled. Find the probability that, for each pair of dice, the product of the two numbers rolled on those dice is a multiple of $4$.",
+   "answer": "\\frac{31}{432}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Alice starts with the number $0$. She can apply $100$ operations on her number. In each operation, she can either add $1$ to her number, or square her number. After applying all operations, her score is the minimum distance from her number to any perfect square. What is the maximum score she can attain?",
+   "answer": "94",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "For how many positive integers $n \\le 100$ is it true that $10n$ has exactly three times as many positive divisors as $n$ has?",
+   "answer": "28",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Let $a$ and $b$ be real numbers greater than $1$ such that $ab = 100$. The maximum possible value of $a^{(\\log_{10} b)^2}$ can be written in the form $10^x$ for some real number $x$. Find $x$.",
+   "answer": "\\frac{32}{27}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Find the sum of all positive integers $n$ such that $1+2+\\cdots+n$ divides\n$$15[(n+1)^2 + (n+2)^2 + \\cdots + (2n)^2].$$",
+   "answer": "64",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Triangle $\\triangle PQR$, with $PQ = PR = 5$ and $QR = 6$, is inscribed in circle $\\omega$. Compute the radius of the circle with center on $\\overline{QR}$ which is tangent to both $\\omega$ and $\\overline{PQ}$.",
+   "answer": "\\frac{20}{9}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "A $5 \\times 5$ grid of squares is filled with integers. Call a rectangle <em>corner-odd</em> if its sides are grid lines and the sum of the integers in its four corners is an odd number. What is the maximum possible number of corner-odd rectangles within the grid?\n\nNote: A rectangle must have four distinct corners to be considered <em>corner-odd</em>; i.e. no $1 \\times k$ rectangle can be <em>corner-odd</em> for any positive integer $k$.",
+   "answer": "60",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Tessa has a unit cube, on which each vertex is labeled by a distinct integer between $1$ and $8$ inclusive. She also has a deck of $8$ cards, $4$ of which are black and $4$ of which are white. At each step she draws a card from the deck, and\n\n- if the card is black, she simultaneously replaces the number on each vertex by the sum of the three numbers on vertices that are distance $1$ away from this vertex;\n- if the card is white, she simultaneously replaces the number on each vertex by the sum of the three numbers on vertices that are distance $\\sqrt{2}$ away from this vertex.\n\nWhen Tessa finishes drawing all cards of the deck, what is the maximum possible value of a number that is on the cube?",
+   "answer": "42648",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $A, B, C$ be points in that order along a line, such that $AB = 20$ and $BC = 18$. Let $\\omega$ be a circle of nonzero radius centered at $B$, and let $\\ell_1$ and $\\ell_2$ be tangents to $\\omega$ through $A$ and $C$, respectively. Let $K$ be the intersection of $\\ell_1$ and $\\ell_2$. Let $X$ lie on segment $\\overline{KA}$ and $Y$ lie on segment $\\overline{KC}$ such that $XY \\parallel BC$ and $XY$ is tangent to $\\omega$. What is the largest possible integer length for $XY$?",
+   "answer": "35",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "David and Evan are playing a game. Evan thinks of a positive integer $N$ between $1$ and $59$, inclusive, and David tries to guess it. Each time David makes a guess, Evan will tell him whether the guess is greater than, equal to, or less than $N$. David wants to devise a strategy that will guarantee that he knows $N$ in five guesses. In David's strategy, each guess will be determined only by Evan's responses to any previous guesses (the first guess will always be the same), and David will only guess a number which satisfies each of Evan's responses. How many such strategies are there?\n\nNote: David need not guess $N$ within his five guesses; he just needs to know what $N$ is after five guesses.",
+   "answer": "36440",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

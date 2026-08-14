@@ -1,0 +1,168 @@
+{
+ "contest_key": "intbee_qual",
+ "year": 2017,
+ "category": "MIT Integration Bee Qualifier",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int \\frac{x^2}{\\sqrt{x^3+2}}\\,dx$$",
+   "answer": "\\frac{2\\sqrt{x^3+2}}{3}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 1,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int_1^\\infty \\frac{\\log x}{x^2}\\,dx$$",
+   "answer": "1",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 2,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int \\operatorname{sech}(x)\\,dx$$",
+   "answer": "2\\arctan(e^x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 3,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int x^3 e^{x^2}\\,dx$$",
+   "answer": "\\frac{1}{2}(x^2-1)e^{x^2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 4,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_1^2 \\frac{1}{x\\sqrt{x^2-1}}\\,dx$$",
+   "answer": "\\pi/3",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 5,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int_1^\\infty \\frac{dx}{x(x^2+1)}$$",
+   "answer": "\\frac{\\log 2}{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 6,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int \\cosh^{-1} x\\,dx$$",
+   "answer": "x\\cosh^{-1}x-\\sqrt{x^2-1}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 7,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int_{-\\infty}^\\infty e^{-2x^2-5x-3}\\,dx$$",
+   "answer": "e^{1/8}\\sqrt{\\pi/2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 8,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int \\sin\\sqrt{x}\\,dx$$",
+   "answer": "2\\sin\\sqrt{x}-2\\sqrt{x}\\cos\\sqrt{x}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 9,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int_0^\\infty \\frac{dx}{(x+1/x)^2}$$",
+   "answer": "\\frac{\\pi}{4}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 10,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int \\frac{(2+x)e^{-x}}{x^3}\\,dx$$",
+   "answer": "-\\frac{e^{-x}}{x^2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 11,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int_0^1 \\frac{dx}{\\sqrt{x(1-x)}}$$",
+   "answer": "\\pi",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 12,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int_0^\\infty \\frac{\\tanh(x)}{\\exp(x)}\\,dx$$",
+   "answer": "\\frac{\\pi}{2}-1",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 13,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int_0^{\\frac{\\pi}{2}} \\sqrt{\\sin(x)+1}\\,dx$$",
+   "answer": "2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 14,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\lim_{n\\to\\infty} I_n,\\ \\text{where } I_1=\\int_0^1 \\frac{dx}{1+\\sqrt{x}},\\quad I_2=\\int_0^1 \\frac{dx}{1+\\frac{1}{1+\\sqrt{x}}},\\quad I_3=\\int_0^1 \\frac{dx}{1+\\frac{1}{1+\\frac{1}{1+\\sqrt{x}}}},\\quad \\cdots$$",
+   "answer": "\\frac{\\sqrt{5}-1}{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 15,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int_{-\\infty}^\\infty \\frac{\\sin^2(x+\\pi/4)}{e^{x^2}}\\,dx$$",
+   "answer": "\\frac{\\sqrt{\\pi}}{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 16,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int_{-\\infty}^\\infty 3x^2(x^3+1)^2 e^{-x^6-2x^3}\\,dx$$",
+   "answer": "\\frac{e\\sqrt{\\pi}}{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 17,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int_0^{\\pi/2} \\frac{dx}{1+\\tan^{2017} x}$$",
+   "answer": "\\pi/4",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 18,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int e^{2x}\\cos(3x)\\,dx$$",
+   "answer": "\\frac{1}{13}e^{2x}(3\\sin(3x)+2\\cos(3x))",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 19,
+   "source_pdf": "qual_2017_test.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int (\\cos(x))^{\\cos(x)+1}\\tan(x)(1+\\log(\\cos(x))\\,dx$$",
+   "answer": "-\\cos(x)^{\\cos(x)}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 20,
+   "source_pdf": "qual_2017_test.pdf"
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,254 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2019,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2019/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2019/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 36,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [
+  "dropped 3 problem(s) with no short answer: [34, 35, 36]"
+ ],
+ "usage": {
+  "input_tokens": 58005,
+  "output_tokens": 7021
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "A polynomial $P$ with integer coefficients is called <em>tricky</em> if it has $4$ as a root.\n\nA polynomial is called <em>teeny</em> if it has degree at most $1$ and integer coefficients between $-7$ and $7$, inclusive.\n\nHow many nonzero tricky teeny polynomials are there?",
+   "answer": "2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "You are trying to cross a $6$ foot wide river. You can jump at most $4$ feet, but you have one stone you can throw into the river; after it is placed, you may jump to that stone and, if possible, from there to the other side of the river. However, you are not very accurate and the stone ends up landing uniformly at random in the river. What is the probability that you can get across?",
+   "answer": "\\frac{1}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "For how many positive integers $a$ does the polynomial\n$$x^2 - ax + a$$\nhave an integer root?",
+   "answer": "1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "In $2019$, a team, including professor Andrew Sutherland of MIT, found three cubes of integers which sum to $42$:\n$$42 = (-8053873881207597\\_)^3 + (80435758145817515)^3 + (12602123297335631)^3$$\nOne of the digits, labeled by an underscore, is missing. What is that digit?",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "A point $P$ is chosen uniformly at random inside a square of side length $2$. If $P_1, P_2, P_3$, and $P_4$ are the reflections of $P$ over each of the four sides of the square, find the expected value of the area of quadrilateral $P_1P_2P_3P_4$.",
+   "answer": "8",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Compute the sum of all positive integers $n < 2048$ such that $n$ has an even number of $1$'s in its binary representation.",
+   "answer": "1048064",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Let $S$ be the set of all nondegenerate triangles formed from the vertices of a regular octagon with side length $1$. Find the ratio of the largest area of any triangle in $S$ to the smallest area of any triangle in $S$.",
+   "answer": "3+2\\sqrt{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "There are $36$ students at the Multiples Obfuscation Program, including a singleton, a pair of identical twins, a set of identical triplets, a set of identical quadruplets, and so on, up to a set of identical octuplets. Two students look the same if and only if they are from the same identical multiple. Nithya the teaching assistant encounters a random student in the morning and a random student in the afternoon (both chosen uniformly and independently), and the two look the same. What is the probability that they are actually the same person?",
+   "answer": "\\frac{3}{17}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $p$ be a real number between $0$ and $1$. Jocelin has a coin that lands heads with probability $p$ and tails with probability $1-p$; she also has a number written on a blackboard. Each minute, she flips the coin, and if it lands heads, she replaces the number $x$ on the blackboard with $3x+1$; if it lands tails she replaces it with $x/2$. Given that there are constants $a,b$ such that the expected value of the value written on the blackboard after $t$ minutes can be written as $at+b$ for all positive integers $t$, compute $p$.",
+   "answer": "\\frac{1}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Let $ABCD$ be a square of side length $5$, and let $E$ be the midpoint of side $AB$. Let $P$ and $Q$ be the feet of perpendiculars from $B$ and $D$ to $CE$, respectively, and let $R$ be the foot of the perpendicular from $A$ to $DQ$. The segments $CE, BP, DQ$, and $AR$ partition $ABCD$ into five regions. What is the median of the areas of these five regions?",
+   "answer": "5",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Let $a, b, c, d$ be real numbers such that\n$$\\min(20x + 19, 19x + 20) = (ax + b) - |cx + d|$$\nfor all real numbers $x$. Find $ab + cd$.",
+   "answer": "380",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Four players stand at distinct vertices of a square. They each independently choose a vertex of the square (which might be the vertex they are standing on). Then, they each, at the same time, begin running in a straight line to their chosen vertex at 10mph, stopping when they reach the vertex. If at any time two players, whether moving or not, occupy the same space (whether a vertex or a point inside the square), they collide and fall over. How many different ways are there for the players to choose vertices to go to so that none of them fall over?",
+   "answer": "11",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "In $\\triangle ABC$, the incircle centered at $I$ touches sides $AB$ and $BC$ at $X$ and $Y$, respectively. Additionally, the area of quadrilateral $BXIY$ is $\\frac{2}{5}$ of the area of $ABC$. Let $p$ be the smallest possible perimeter of a $\\triangle ABC$ that meets these conditions and has integer side lengths. Find the smallest possible area of such a triangle with perimeter $p$.",
+   "answer": "2\\sqrt{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Compute the sum of all positive integers $n$ for which\n$$9\\sqrt{n} + 4\\sqrt{n+2} - 3\\sqrt{n+16}$$\nis an integer.",
+   "answer": "18",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Let $a, b, c$ be positive integers such that\n$$\\frac{a}{77} + \\frac{b}{91} + \\frac{c}{143} = 1.$$\nWhat is the smallest possible value of $a + b + c$?",
+   "answer": "79",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "Equilateral $\\triangle ABC$ has side length $6$. Let $\\omega$ be the circle through $A$ and $B$ such that $CA$ and $CB$ are both tangent to $\\omega$. A point $D$ on $\\omega$ satisfies $CD = 4$. Let $E$ be the intersection of line $CD$ with segment $AB$. What is the length of segment $DE$?",
+   "answer": "\\frac{20}{13}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Kelvin the frog lives in a pond with an infinite number of lily pads, numbered $0$, $1$, $2$, $3$, and so forth. Kelvin starts on lily pad $0$ and jumps from pad to pad in the following manner: when on lily pad $i$, he will jump to lily pad $(i + k)$ with probability $\\frac{1}{2^k}$ for $k > 0$. What is the probability that Kelvin lands on lily pad $2019$ at some point in his journey?",
+   "answer": "\\frac{1}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "The polynomial $x^3 - 3x^2 + 1$ has three real roots $r_1$, $r_2$, and $r_3$. Compute\n$$\\sqrt[3]{3r_1 - 2} + \\sqrt[3]{3r_2 - 2} + \\sqrt[3]{3r_3 - 2}.$$",
+   "answer": "0",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Let $ABC$ be a triangle with $AB = 5$, $BC = 8$, $CA = 11$. The incircle $\\omega$ and $A$-excircle$^1$ $\\Gamma$ are centered at $I_1$ and $I_2$, respectively, and are tangent to $BC$ at $D_1$ and $D_2$, respectively. Find the ratio of the area of $\\triangle AI_1D_1$ to the area of $\\triangle AI_2D_2$.",
+   "answer": "\\frac{1}{9}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Consider an equilateral triangle $T$ of side length $12$. Matthew cuts $T$ into $N$ smaller equilateral triangles, each of which has side length $1$, $3$, or $8$. Compute the minimum possible value of $N$.",
+   "answer": "16",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "A positive integer $n$ is <em>infallible</em> if it is possible to select $n$ vertices of a regular $100$-gon so that they form a convex, non-self-intersecting $n$-gon having all equal angles. Find the sum of all infallible integers $n$ between $3$ and $100$, inclusive.",
+   "answer": "262",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Let $f(n)$ be the number of distinct digits of $n$ when written in base $10$. Compute the sum of $f(n)$ as $n$ ranges over all positive $2019$-digit integers.",
+   "answer": "9\\left(10^{2019}-9^{2019}\\right)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "For a positive integer $n$, let, $\\tau(n)$ be the number of positive integer divisors of $n$. How many integers $1 \\le n \\le 50$ are there such that $\\tau(\\tau(n))$ is odd?",
+   "answer": "17",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Let $P$ be a point inside regular pentagon $ABCDE$ such that $\\angle PAB = 48^\\circ$ and $\\angle PDC = 42^\\circ$. Find $\\angle BPC$, in degrees.",
+   "answer": "84^\\circ",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "In acute $\\triangle ABC$ with centroid $G$, $AB = 22$ and $AC = 19$. Let $E$ and $F$ be the feet of the altitudes from $B$ and $C$ to $AC$ and $AB$ respectively. Let $G'$ be the reflection of $G$ over $BC$. If $E$, $F$, $G$, and $G'$ lie on a circle, compute $BC$.",
+   "answer": "13",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Dan is walking down the left side of a street in New York City and must cross to the right side at one of $10$ crosswalks he will pass. Each time he arrives at a crosswalk, however, he must wait $t$ seconds, where $t$ is selected uniformly at random from the real interval $[0, 60]$ ($t$ can be different at different crosswalks). Because the wait time is conveniently displayed on the signal across the street, Dan employs the following strategy: if the wait time when he arrives at the crosswalk is no more than $k$ seconds, he crosses. Otherwise, he immediately moves on to the next crosswalk. If he arrives at the last crosswalk and has not crossed yet, then he crosses regardless of the wait time. Find the value of $k$ which minimizes his expected wait time.",
+   "answer": "60\\left(1-\\left(\\frac{1}{10}\\right)^{\\frac{1}{9}}\\right)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "For a given positive integer $n$, we define $\\varphi(n)$ to be the number of positive integers less than or equal to $n$ which share no common prime factors with $n$. Find all positive integers $n$ for which\n\n$$\\varphi(2019n) = \\varphi(n^2).$$",
+   "answer": "1346, 2016, 2019",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "A palindrome is a string that does not change when its characters are written in reverse order. Let S be a $40$-digit string consisting only of $0$'s and $1$'s, chosen uniformly at random out of all such strings. Let $E$ be the expected number of nonempty contiguous substrings of $S$ which are palindromes. Compute the value of $\\lfloor E \\rfloor$.",
+   "answer": "113",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "In isosceles $\\triangle ABC$, $AB = AC$ and $P$ is a point on side $BC$. If $\\angle BAP = 2\\angle CAP$, $BP = \\sqrt{3}$, and $CP = 1$, compute $AP$.",
+   "answer": "\\sqrt{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "A function $f : \\mathbb{Z} \\to \\mathbb{Z}$ satisfies: $f(0) = 0$ and\n$$\\left|f((n+1)2^k) - f(n2^k)\\right| \\le 1$$\nfor all integers $k \\ge 0$ and $n$. What is the maximum possible value of $f(2019)$?",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "James is standing at the point $(0,1)$ on the coordinate plane and wants to eat a hamburger. For each integer $n \\geq 0$, the point $(n,0)$ has a hamburger with $n$ patties. There is also a wall at $y = 2.1$ which James cannot cross. In each move, James can go either up, right, or down $1$ unit as long as he does not cross the wall or visit a point he has already visited.\n\nEvery second, James chooses a valid move uniformly at random, until he reaches a point with a hamburger. Then he eats the hamburger and stops moving. Find the expected number of patties that James eats on his burger.",
+   "answer": "\\frac{7}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "A sequence of real numbers $a_0, a_1, \\ldots, a_9$ with $a_0 = 0$, $a_1 = 1$, and $a_2 > 0$ satisfies\n\n$$a_{n+2}a_na_{n-1} = a_{n+2} + a_n + a_{n-1}$$\n\nfor all $1 \\le n \\le 7$, but cannot be extended to $a_{10}$. In other words, no values of $a_{10} \\in \\mathbb{R}$ satisfy\n\n$$a_{10}a_8a_7 = a_{10} + a_8 + a_7.$$\n\nCompute the smallest possible value of $a_2$.",
+   "answer": "\\sqrt{2}-1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "A circle $\\Gamma$ with center $O$ has radius $1$. Consider pairs $(A, B)$ of points so that $A$ is inside the circle and $B$ is on its boundary. The circumcircle $\\Omega$ of $OAB$ intersects $\\Gamma$ again at $C \\neq B$, and line $AC$ intersects $\\Gamma$ again at $X \\neq C$. The pair $(A, B)$ is called <em>techy</em> if line $OX$ is tangent to $\\Omega$. Find the area of the region of points $A$ so that there exists a $B$ for which $(A, B)$ is techy.",
+   "answer": "\\frac{3\\pi}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

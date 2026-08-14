@@ -1,0 +1,104 @@
+{
+ "contest_key": "intbee_quarterfinal",
+ "year": 2026,
+ "category": "MIT Integration Bee Quarterfinals",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int \\frac{\\sin(x)+\\cos(x)}{\\sqrt{25\\sin^2(x)+16\\cos^2(x)}}\\,dx$$",
+   "answer": "\\frac{1}{3}\\operatorname{arcsinh}\\left(\\frac{3}{4}\\sin(x)\\right)-\\frac{1}{3}\\arcsin\\left(\\frac{3}{5}\\cos(x)\\right)",
+   "printed_label": "Quarterfinal #1",
+   "printed_num": 1,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int_0^\\infty \\frac{x^3}{e^x+1}\\,dx$$",
+   "answer": "\\frac{7\\pi^4}{120}",
+   "printed_label": "Quarterfinal #1",
+   "printed_num": 2,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_0^1 \\frac{1-x^{5/2}}{1-x}\\,dx$$",
+   "answer": "\\frac{46}{15}-2\\log(2)",
+   "printed_label": "Quarterfinal #1",
+   "printed_num": 3,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_0^\\infty \\frac{dx}{x^6+1}$$",
+   "answer": "\\frac{\\pi}{3}",
+   "printed_label": "Quarterfinal #2",
+   "printed_num": 1,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_0^{\\frac{1}{2}} \\frac{\\log(1-x)}{x}\\,dx$$",
+   "answer": "\\frac{\\log^2(2)}{2}-\\frac{\\pi^2}{12}",
+   "printed_label": "Quarterfinal #2",
+   "printed_num": 2,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int \\frac{\\sqrt{x}}{1+x^2}\\,dx$$",
+   "answer": "\\frac{1}{\\sqrt{2}}\\left(\\arctan\\left(\\frac{x-1}{\\sqrt{2x}}\\right)-\\operatorname{arctanh}\\left(\\frac{\\sqrt{2x}}{x+1}\\right)\\right)",
+   "printed_label": "Quarterfinal #3",
+   "printed_num": 1,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int_1^\\infty \\frac{(-1)^{\\lfloor x\\rfloor+\\left\\lfloor \\frac{x}{2}\\right\\rfloor+\\left\\lfloor \\frac{x}{3}\\right\\rfloor+\\left\\lfloor \\frac{x}{4}\\right\\rfloor+\\cdots}}{x^2}\\,dx$$",
+   "answer": "1-\\frac{\\pi^2}{6}",
+   "printed_label": "Quarterfinal #3",
+   "printed_num": 2,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int_0^{\\sqrt{3}} \\arctan\\left(\\frac{3x-x^3}{1-3x^2}\\right)\\,dx$$",
+   "answer": "\\frac{\\pi}{\\sqrt{3}} - 3\\log(2)",
+   "printed_label": "Quarterfinal #3",
+   "printed_num": 3,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int_0^\\infty e^{\\frac{-x^5}{2025}} x^{\\frac{3}{2}} \\,dx$$",
+   "answer": "9\\sqrt{\\pi}",
+   "printed_label": "Quarterfinal Tiebreakers",
+   "printed_num": 1,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int_1^\\infty \\frac{dx}{\\lfloor x \\rfloor^2 \\lceil x \\rceil^2}$$",
+   "answer": "\\frac{\\pi^2-9}{3}",
+   "printed_label": "Quarterfinal #4",
+   "printed_num": 1,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int_0^\\infty \\frac{4\\cos(4x)}{x^4+4}\\,dx$$",
+   "answer": "\\frac{\\pi}{2e^4}(\\sin(4)+\\cos(4))",
+   "printed_label": "Quarterfinal #4",
+   "printed_num": 2,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int \\sin(\\operatorname{arccosh}(x))\\,dx$$",
+   "answer": "\\frac{1}{2}\\left(x\\sin(\\operatorname{arccosh}(x)) - \\sqrt{x^2-1}\\cos(\\operatorname{arccosh}(x))\\right)",
+   "printed_label": "Quarterfinal #4",
+   "printed_num": 3,
+   "source_pdf": "main_2026_quarterfinal.pdf"
+  }
+ ],
+ "warnings": []
+}

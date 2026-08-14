@@ -1,0 +1,168 @@
+{
+ "contest_key": "intbee_regular",
+ "year": 2024,
+ "category": "MIT Integration Bee Regular Season",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int_1^{2024} \\left\\lfloor \\log_{43}(x) \\right\\rfloor \\, dx$$",
+   "answer": "2156",
+   "printed_label": "Regular Season",
+   "printed_num": 1,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int \\frac{dx}{x^{2024}-x^{4047}}$$",
+   "answer": "\\log(x)-\\frac{1}{2023}\\log(1-x^{2023})-\\frac{1}{2023}x^{-2023}",
+   "printed_label": "Regular Season",
+   "printed_num": 2,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_0^1 x^2(1-x)^{2024}\\,dx$$",
+   "answer": "\\frac{2}{2027\\cdot 2026\\cdot 2025}",
+   "printed_label": "Regular Season",
+   "printed_num": 3,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int \\frac{2023x+1}{x^2+2024}\\,dx$$",
+   "answer": "\\frac{2023}{2}\\log(x^2+2024)+\\frac{1}{\\sqrt{2024}}\\arctan\\left(\\frac{x}{\\sqrt{2024}}\\right)",
+   "printed_label": "Regular Season",
+   "printed_num": 4,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_0^{\\pi/2} \\sec^2(x)e^{-\\sec^2(x)}\\,dx$$",
+   "answer": "\\frac{\\sqrt{\\pi}}{2e}",
+   "printed_label": "Regular Season",
+   "printed_num": 5,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int \\cot(x)\\cot(2x)\\,dx$$",
+   "answer": "-x-\\frac{\\cot(x)}{2}",
+   "printed_label": "Regular Season",
+   "printed_num": 6,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int \\frac{\\sinh^2(x)}{\\tanh(2x)}\\,dx$$",
+   "answer": "\\frac{1}{4}\\cosh(2x) - \\frac{1}{2}\\log(\\cosh(x))",
+   "printed_label": "Regular Season",
+   "printed_num": 7,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int \\arctan\\left(\\sqrt{x}\\right)\\,dx$$",
+   "answer": "(x+1)\\arctan\\left(\\sqrt{x}\\right)-\\sqrt{x}",
+   "printed_label": "Regular Season",
+   "printed_num": 8,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int_0^\\infty \\frac{x\\log(x)}{x^4+1}\\,dx$$",
+   "answer": "0",
+   "printed_label": "Regular Season",
+   "printed_num": 9,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int_0^{10} \\lfloor x \\lfloor x \\rfloor \\rfloor \\, dx$$",
+   "answer": "303",
+   "printed_label": "Regular Season",
+   "printed_num": 10,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int_0^1 e^{-x}\\sqrt{1+\\cot^2\\left(\\arccos\\left(e^{-x}\\right)\\right)}\\,dx$$",
+   "answer": "\\frac{\\pi}{2}-\\arcsin\\left(e^{-1}\\right)",
+   "printed_label": "Regular Season",
+   "printed_num": 11,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int_1^3 \\frac{1 + \\frac{1+\\cdots}{x+\\cdots}}{x + \\frac{1+\\cdots}{x+\\cdots}}\\,dx$$",
+   "answer": "\\sqrt{2} - 1 + \\log(1+\\sqrt{2})",
+   "printed_label": "Regular Season",
+   "printed_num": 12,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int_0^1 \\frac{2x(1-x)^2}{1+x^2}\\,dx$$",
+   "answer": "\\pi - 3",
+   "printed_label": "Regular Season",
+   "printed_num": 13,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int e^{e^x+3x}\\,dx$$",
+   "answer": "(e^{2x}-2e^x+2)e^{e^x}",
+   "printed_label": "Regular Season",
+   "printed_num": 14,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\int_{-\\sqrt{3}/2}^{\\sqrt{3}/2} 2\\left(1-\\frac{|x|}{\\sqrt{3}}\\right)\\,dx$$",
+   "answer": "\\frac{3\\sqrt{3}}{2}",
+   "printed_label": "Regular Season",
+   "printed_num": 15,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int \\frac{\\log(1+x^2)}{x^2}\\,dx$$",
+   "answer": "2\\arctan(x) - \\frac{\\log(1+x^2)}{x}",
+   "printed_label": "Regular Season",
+   "printed_num": 16,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int 2^x x^2 \\,dx$$",
+   "answer": "\\frac{2^x}{\\log^3(2)}\\left(x^2\\log^2(2) - 2x\\log(2) + 2\\right)",
+   "printed_label": "Regular Season",
+   "printed_num": 17,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int_0^1 \\sqrt{x^8 - x^6 + x^4} \\cdot \\sqrt{1 + x^2}\\,dx$$",
+   "answer": "\\frac{1}{6}\\left(\\sqrt{2} + \\log(1 + \\sqrt{2})\\right)",
+   "printed_label": "Regular Season",
+   "printed_num": 18,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int_1^\\infty \\frac{e^x + xe^x}{x^2e^{2x} - 1}\\,dx$$",
+   "answer": "\\frac{1}{2}\\log\\left(\\frac{e+1}{e-1}\\right)",
+   "printed_label": "Regular Season",
+   "printed_num": 19,
+   "source_pdf": "main_2024_regular_season.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int_0^\\infty (80x^3 - 60x^4 + 14x^5 - x^6)e^{-x}\\,dx$$",
+   "answer": "0",
+   "printed_label": "Regular Season",
+   "printed_num": 20,
+   "source_pdf": "main_2024_regular_season.pdf"
+  }
+ ],
+ "warnings": []
+}

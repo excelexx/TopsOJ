@@ -1,0 +1,4 @@
+# Re-derivable from the Náboj archive. manifests/ is kept: it is the parsed
+# output the import actually reads.
+cache/
+__pycache__/

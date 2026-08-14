@@ -1,0 +1,276 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2015,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2015/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2015/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 36,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [
+  "problem 11: answer '\\\\pm 1, \\\\pm 2' will only match as an exact string",
+  "problem 36: answer 'ACGPRES' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 44778,
+  "output_tokens": 6218
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Farmer Yang has a $2015 \\times 2015$ square grid of corn plants. One day, the plant in the very center of the grid becomes diseased. Every day, every plant adjacent to a diseased plant becomes diseased. After how many days will all of Yangs corn plants be diseased?",
+   "answer": "2014",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "The three sides of a right triangle form a geometric sequence. Determine the ratio of the length of the hypotenuse to the length of the shorter leg.",
+   "answer": "\\frac{1+\\sqrt{5}}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "A parallelogram has $2$ sides of length $20$ and $15$. Given that its area is a positive integer, find the minimum possible area of the parallelogram.",
+   "answer": "1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Eric is taking a biology class. His problem sets are worth $100$ points in total, his three midterms are worth $100$ points each, and his final is worth $300$ points. If he gets a perfect score on his problem sets and scores $60\\%, 70\\%$, and $80\\%$ on his midterms respectively, what is the minimum possible percentage he can get on his final to ensure a passing grade? (Eric passes if and only if his overall percentage is at least $70\\%$).",
+   "answer": "60\\%",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "James writes down three integers. Alex picks some two of those integers, takes the average of them, and adds the result to the third integer. If the possible final results Alex could get are $42$, $13$, and $37$, what are the three integers James originally chose?",
+   "answer": "-20, 28, 38",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Let $AB$ be a segment of length $2$ with midpoint $M$. Consider the circle with center $O$ and radius $r$ that is externally tangent to the circles with diameters $AM$ and $BM$ and internally tangent to the circle with diameter $AB$. Determine the value of $r$.",
+   "answer": "\\frac{1}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Let $n$ be the smallest positive integer with exactly $2015$ positive factors. What is the sum of the (not necessarily distinct) prime factors of $n$? For example, the sum of the prime factors of $72$ is $2+2+2+3+3=14$.",
+   "answer": "116",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "For how many pairs of nonzero integers $(c, d)$ with $-2015 \\le c, d \\le 2015$ do the equations $cx = d$ and $dx = c$ both have an integer solution?",
+   "answer": "8060",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Find the smallest positive integer $n$ such that there exists a complex number $z$, with positive real and imaginary part, satisfying $z^n = (\\bar{z})^n$.",
+   "answer": "3",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Call a string of letters S an <em>almost palindrome</em> if S and the reverse of S differ in exactly two places. Find the number of ways to order the letters in $HMMTTHEMETEAM$ to get an almost palindrome.",
+   "answer": "2160",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Find all integers $n$, not necessarily positive, for which there exist positive integers $a, b, c$ satisfying $a^n + b^n = c^n$.",
+   "answer": "\\pm 1, \\pm 2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Let $a$ and $b$ be positive real numbers. Determine the minimum possible value of\n$$\\sqrt{a^2+b^2}+\\sqrt{(a-1)^2+b^2}+\\sqrt{a^2+(b-1)^2}+\\sqrt{(a-1)^2+(b-1)^2}$$",
+   "answer": "2\\sqrt{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Consider a $4 \\times 4$ grid of squares, each of which are originally colored red. Every minute, Piet can jump on one of the squares, changing the color of it and any adjacent squares (two squares are adjacent if they share a side) to blue. What is the minimum number of minutes it will take Piet to change the entire grid to blue?",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Let $ABC$ be an acute triangle with orthocenter $H$. Let $D, E$ be the feet of the $A, B$-altitudes respectively. Given that $AH = 20$ and $HD = 15$ and $BE = 56$, find the length of $BH$.",
+   "answer": "50",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Find the smallest positive integer $b$ such that $1111_b$ ($1111$ in base $b$) is a perfect square. If no such $b$ exists, write \"No solution\".",
+   "answer": "7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "For how many triples $(x, y, z)$ of integers between $-10$ and $10$ inclusive do there exist reals $a, b, c$ that satisfy\n$$ab = x$$\n$$ac = y$$\n$$bc = z?$$",
+   "answer": "4061",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Unit squares $ABCD$ and $EFGH$ have centers $O_1$ and $O_2$ respectively, and are originally situated such that $B$ and $E$ are at the same position and $C$ and $H$ are at the same position. The squares then rotate clockwise about their centers at the rate of one revolution per hour. After $5$ minutes, what is the area of the intersection of the two squares?",
+   "answer": "\\frac{2-\\sqrt{3}}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "A function $f$ satisfies, for all nonnegative integers $x$ and $y$:\n\n- $f(0,x) = f(x,0) = x$\n- If $x \\ge y \\ge 0$, $f(x,y) = f(x-y,y) + 1$\n- If $y \\ge x \\ge 0$, $f(x,y) = f(x,y-x) + 1$\n\nFind the maximum value of $f$ over $0 \\le x, y \\le 100$.",
+   "answer": "101",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Each cell of a $2 \\times 5$ grid of unit squares is to be colored white or black. Compute the number of such colorings for which no $2 \\times 2$ square is a single color.",
+   "answer": "634",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Let $n$ be a three-digit integer with nonzero digits, not all of which are the same. Define $f(n)$ to be the greatest common divisor of the six integers formed by any permutation of $n$s digits. For example, $f(123) = 3$, because $\\gcd(123, 132, 213, 231, 312, 321) = 3$. Let the maximum possible value of $f(n)$ be $k$. Find the sum of all $n$ for which $f(n) = k$.",
+   "answer": "5994",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Consider a $2 \\times 2$ grid of squares. Each of the squares will be colored with one of $10$ colors, and two colorings are considered equivalent if one can be rotated to form the other. How many distinct colorings are there?",
+   "answer": "2530",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Find all the roots of the polynomial $x^5 - 5x^4 + 11x^3 - 13x^2 + 9x - 3$.",
+   "answer": "1, \\frac{3+\\sqrt{3}i}{2}, \\frac{1-\\sqrt{3}i}{2}, \\frac{3-\\sqrt{3}i}{2}, \\frac{1+\\sqrt{3}i}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "Compute the smallest positive integer $n$ for which\n$$0 < \\sqrt[4]{n} - \\lfloor \\sqrt[4]{n} \\rfloor < \\frac{1}{2015}.$$",
+   "answer": "4097",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Three ants begin on three different vertices of a tetrahedron. Every second, they choose one of the three edges connecting to the vertex they are on with equal probability and travel to the other vertex on that edge. They all stop when any two ants reach the same vertex at the same time. What is the probability that all three ants are at the same vertex when they stop?",
+   "answer": "\\frac{1}{16}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Let $ABC$ be a triangle that satisfies $AB = 13$, $BC = 14$, $AC = 15$. Given a point $P$ in the plane, let $P_A, P_B, P_C$ be the reflections of $A, B, C$ across $P$. Call $P$ <em>good</em> if the circumcircle of $P_AP_BP_C$ intersects the circumcircle of $ABC$ at exactly $1$ point. The locus of good points $P$ encloses a region $\\mathcal{S}$. Find the area of $\\mathcal{S}$.",
+   "answer": "\\frac{4225}{64}\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Let $f : \\mathbb{R}^+ \\to \\mathbb{R}$ be a <em>continuous</em> function satisfying $f(xy) = f(x) + f(y) + 1$ for all positive reals $x, y$. If $f(2) = 0$, compute $f(2015)$.",
+   "answer": "\\log_2 2015 - 1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Let $ABCD$ be a quadrilateral with $A = (3,4)$, $B = (9,-40)$, $C = (-5,-12)$, $D = (-7,24)$. Let $P$ be a point in the plane (not necessarily inside the quadrilateral). Find the minimum possible value of $AP + BP + CP + DP$.",
+   "answer": "16\\sqrt{17}+8\\sqrt{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Find the shortest distance between the lines $\\frac{x+2}{2} = \\frac{y-1}{3} = \\frac{z}{1}$ and $\\frac{x-3}{-1} = \\frac{y}{1} = \\frac{z+1}{2}$",
+   "answer": "\\frac{5\\sqrt{3}}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Find the largest real number $k$ such that there exists a sequence of positive reals $\\{a_i\\}$ for which $\\sum_{n=1}^{\\infty} a_n$ converges but $\\sum_{n=1}^{\\infty} \\frac{\\sqrt{a_n}}{n^k}$ does not.",
+   "answer": "\\frac{1}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Find the largest integer $n$ such that the following holds: there exists a set of $n$ points in the plane such that, for any choice of three of them, some two are unit distance apart.",
+   "answer": "7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Two random points are chosen on a segment and the segment is divided at each of these two points. Of the three segments obtained, find the probability that the largest segment is more than three times longer than the smallest segment.",
+   "answer": "\\frac{27}{35}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Find the sum of all positive integers $n \\le 2015$ that can be expressed in the form $\\left\\lceil \\frac{x}{2} \\right\\rceil + y + xy$, where $x$ and $y$ are positive integers.",
+   "answer": "2029906",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "How many ways are there to place four points in the plane such that the set of pairwise distances between the points consists of exactly $2$ elements? (Two configurations are the same if one can be obtained from the other via rotation and scaling.)",
+   "answer": "6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "Let $n$ be the **second** smallest integer that can be written as the sum of two positive cubes in two different ways. Compute $n$. If your guess is $a$, you will receive $\\max\\left(25 - 5 \\cdot \\max\\left(\\frac{a}{n}, \\frac{n}{a}\\right), 0\\right)$ points, rounded up.",
+   "answer": "4104",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "Let $n$ be the smallest positive integer such that any positive integer can be expressed as the sum of $n$ integer 2015th powers. Find $n$. If your answer is $a$, your score will be $\\max(20 - \\frac{1}{5}|\\log_{10}\\frac{a}{n}|, 0)$, rounded up.",
+   "answer": "2^{2015} + \\left\\lfloor \\left(\\frac{3}{2}\\right)^{2015} \\right\\rfloor - 2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Consider the following seven false conjectures with absurdly high counterexamples. Pick any subset of them, and list their labels in order of their smallest counterexample (the smallest $n$ for which the conjecture is false) from smallest to largest. For example, if you believe that the below list is already ordered by counterexample size, you should write \"PECRSGA\".\n\n- P. (**Polya's conjecture**) For any integer $n$, at least half of the natural numbers below $n$ have an odd number of prime factors.\n- E. (**Euler's conjecture**) There is no perfect cube $n$ that can be written as the sum of three positive cubes.\n- C. (**Cyclotomic**) The polynomial with minimal degree whose roots are the primitive $n$th roots of unity has all coefficients equal to -$1$, $0$, or $1$.",
+   "answer": "ACGPRES",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

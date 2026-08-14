@@ -1,0 +1,339 @@
+{
+ "contest_key": "naboj",
+ "year": 2018,
+ "edition": 21,
+ "source_page": "https://math.naboj.org/gb/en/archive/21/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "The picture shows a decagon with all sides meeting at right angle. Lengths of some of the sides (shown as dashed in the picture) are known and given in centimeters.\n\n<img src=\"/static/naboj/silly_decagon-1b42ee398c126ea3.png\" alt=\"Diagram for this problem\">\n\nWhat is the perimeter of the decagon in cm?",
+   "answer": "4444",
+   "figures": 1
+  },
+  {
+   "num": 2,
+   "md": "The minute hand of this clock is missing. How many minutes have passed since the last full hour, if the angle between the hour hand and twelve o’clock is $137^{\\circ}$?\n\n<img src=\"/static/naboj/missing_minute-e1e126dde1c89de8.png\" alt=\"Diagram for this problem\">",
+   "answer": "34",
+   "figures": 1
+  },
+  {
+   "num": 3,
+   "md": "Four students, Kevin, Liam, Madison, and Natalie, took an exam. We know that their scores were 2, 12, 86, and 6 in some order. We also know that\n- Kevin’s score was pampam than Madison’s score,\n- Madison’s score was pampam than Liam’s score,\n- Natalie’s score was pampam than Liam’s score,\n- Kevin’s score was pampam than Natalie’s score.\n\nwhere pampam means either “greater” or “smaller” (the same meaning in all four cases). What was the sum of Madison’s and Natalie’s scores?",
+   "answer": "18",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Jack and John are standing in a square and counting houses around. However, each starts counting (clockwise) at a different house, so Jack’s house no. 4 is John’s 16, and Jack’s 12 is John’s 7. How many houses are there in the square?",
+   "answer": "17",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Doris has to decalcify the coffee machine. According to the instruction manual, she should mix four parts of water and one part of a $10\\%$ vinegar concentrate. Unfortunately, she can only find a bottle of $40\\%$ vinegar concentrate in her cupboard. How many parts of water have to be mixed with one part of $40\\%$ vinegar concentrate in order to get the prescribed concentration for decalcifying the coffee machine?Note: Vinegar concentrate of $n\\%$ consists of $n$ parts of vinegar and $100-n$ parts of water.",
+   "answer": "19",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "If $g$ is parallel to $h$ and the angles at $A$ and $C$ are $105^{\\circ}$ and $145^{\\circ}$ as indicated in the picture, what is the measure of angle $\\angle CBA$?\n\n<img src=\"/static/naboj/parallel_lines-77a2e5c1b20cca20.png\" alt=\"Diagram for this problem\">",
+   "answer": "110^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 7,
+   "md": "If $ABCD$ is a square, what is the measure of angle $\\varepsilon$ (in degrees)?\n\n<img src=\"/static/naboj/angle_inside_square-d5ff3beb0f4f77f5.png\" alt=\"Diagram for this problem\">",
+   "answer": "67.5^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 8,
+   "md": "Cederic was born to his mother when she celebrated her $27$th birthday. At most how many times can it happen that Cederic’s age is the same as his mother’s age read backwards?Note: Possible leading zeros of numbers are ignored, e.g. $470$ read backwards is $74$.",
+   "answer": "7",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Julia uses $32$ white and $32$ black cubes of side length $1$ to form one big cube of dimensions $4\\times 4\\times 4$. She wants that the surface of the new cube contains as many white faces of the unit cubes as possible. What is the maximum possible proportion of the big cube’s surface area that is white?",
+   "answer": "3/4",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "One hundred people took part in the selection of the crew for a flight to Mercury. Each potential astronaut underwent three tests checking certain health, psychological, and experience criteria. Only twenty-six people passed the health check successfully. Moreover, sixty participants failed more than one of the three tests. Finally, there were eighty-three people failing either the psychological or the experience test, but nobody failed these two simultaneously. How many of the participants were chosen for the mission, i.e. passed all the three tests?",
+   "answer": "3",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Square $A$ has two sides that coincide with the radii of a circle, square $B$ has two vertices on the same circle and shares a part of its edge with square $A$. Find the ratio of the area of square $A$ to the area of square $B$.\n\n<img src=\"/static/naboj/two_squares-9e0bb7d6ece86d87.png\" alt=\"Diagram for this problem\">",
+   "answer": "5:4",
+   "figures": 1
+  },
+  {
+   "num": 12,
+   "md": "Determine the last two digits of the product\n\n$2\\cdot 3\\cdot 5\\cdot 7\\cdot 11\\cdot 13\\cdot 17\\cdot 19\\cdot 23\\cdot 29\\cdot 31\\cdot 37.$",
+   "answer": "10",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "A detective interrogated first five of six suspects of a crime. He found out that they have 1, 2, 3, 4, and 5 friends among all the six suspects, respectively. He knows that friendship is symmetric and decided to figure out the number of friends of the last suspect before his interrogation. How many was it?",
+   "answer": "3",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "The die in the picture has a positive integer written on each of its faces. Moreover, the product of the numbers on opposite faces is the same for all such pairs. The numbers on the faces do not have to be distinct. What is the smallest possible value of the sum of all the numbers on the die?\n\n<img src=\"/static/naboj/dice_multiplication-6b5465f356880646.png\" alt=\"Diagram for this problem\">",
+   "answer": "40",
+   "figures": 1
+  },
+  {
+   "num": 15,
+   "md": "If the grey octagon and the striped pentagon are regular, and the striped quadrilateral is a square, determine the measure of the angle between the thick segments.\n\n<img src=\"/static/naboj/polygon_composition-54ff3a7dbce3c980.png\" alt=\"Diagram for this problem\">",
+   "answer": "99^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 16,
+   "md": "The minister has a personal driver who leaves the ministry at fixed time in the morning to pick up the minister at his place and take him to the ministry. The minister wakes up at the same time every day and the car comes exactly when he is ready to go. Today, the minister woke up early and he was ready to leave one hour earlier than usual, so he decided to walk towards the car (which departed from the ministry as usual). He met the car, got in and arrived at the ministry twenty minutes earlier than usual. How many minutes did he spend walking? Assume that the car moves always at the same speed and that it takes no time for the minister to get in the car.",
+   "answer": "50",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "What is the smallest positive integer, which has at least two digits and when its first (i.e. leftmost) digit is erased, the value drops $29$ times?",
+   "answer": "725",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "How often in 24 hours is the minute hand of a clock perpendicular to its hour hand?",
+   "answer": "44",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Find all four-digit palindrome numbers that can be written as a sum of two three-digit palindromes.Note: A palindrome is a number which stays the same when the order of its digits is reversed, e.g. $2018102$ is a palindrome. A number cannot begin with a zero.",
+   "answer": "1111, 1221",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "The sides of an equilateral triangle are divided into two segments that are in the ratio of $6$ to $1$ in such a way that the dividing points also form an equilateral triangle (see figure). Determine the ratio of the area of the smaller equilateral triangle to the area of the larger equilateral triangle.\n\n<img src=\"/static/naboj/equilateral_triangles-694b2472a64f0bfc.png\" alt=\"Diagram for this problem\">",
+   "answer": "31/49",
+   "figures": 1
+  },
+  {
+   "num": 21,
+   "md": "Find all quadruples $(a,b,c,d)$ of positive integers such that when we replace the letters in the table below by the assigned values, then $a$, $b$, $c$, $d$ will be exactly the number of ones, twos, threes, and fours present in the table, respectively.\n\n<img src=\"/static/naboj/self_referential-9a9661b2790c85b7.png\" alt=\"Diagram for this problem\">",
+   "answer": "(2,3,2,1), (3,1,3,1)",
+   "figures": 1
+  },
+  {
+   "num": 22,
+   "md": "Peter forgot his password. He only remembers that the password consisted of nine lower-case latin letters and contained words ‘math’ and ‘drama’. How many passwords do satisfy these requirements?Note: The words are contained as substrings, therefore, for example, ‘martha’ does not contain ‘math’. There are altogether 26 letters in the alphabet.",
+   "answer": "2030",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "If one chooses two arbitrary distinct numbers from the set $\\{1,2,3,\\ldots ,n-1,n\\}$, the probability that the numbers are consecutive positive integers is $\\frac{1}{21}$. Determine $n$.",
+   "answer": "42",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Arthur, Ben and Charlie were playing table tennis using the following rules: Each round, two players played against each other and the remaining one rested. The winner of the round then played in the next round with the rested player. In the first round, Arthur played against Ben. After several rounds, Arthur had scored 17 victories and Ben 22. How many times did Arthur and Ben play against each other?",
+   "answer": "20",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "E-shop customers can express their satisfaction with a purchased item by rating it online using a five-point rating scale (1 star = poor, 5 stars = excellent). The average rating of a newly released smartphone was 3.46 stars last week, however, as two more people submitted their ratings earlier this week, it rose to the current average of 3.5 stars. How many people have rated the smartphone so far?",
+   "answer": "52",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Juliette has four pairs of socks with Monday, Tuesday, Wednesday, Thursday written on each single sock. How many ways are there to wear all of these socks from Monday to Thursday, if the two socks on Juliette’s feet should be different and neither of them showing the current day? None of the socks can be worn repeatedly.Note: Any sock can be worn on any foot, i.e. there are no “right” and “left” socks. Furthermore, wearing a sock on the right foot and another sock on the left foot counts the same as wearing them reversed.",
+   "answer": "9",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "A jury of 26 mathematicians was to nominate (at least) five films for awards at a festival of math-themed films. There were 16 films to choose from. The jury had chosen the following procedure: Each jury member voted for five distinct films and the five films with most votes were nominated; if there was a tie on the fifth place, all these films were nominated. What is the smallest number of votes that a film could have received so that it was nominated no matter the results of other films?",
+   "answer": "21",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "A real function $f$ satisfies $f(x)+xf(1-x)=x$ for every real value of $x$. Find $f(-2)$.",
+   "answer": "4/7",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Two-digit numbers $n$, $a$, $b$, $o$, $j$ are such that their product $naboj$ is divisible by $4420$. Determine the greatest possible value of their sum $n+a+b+o+j$.",
+   "answer": "471",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Naomi ordered eight tennis balls and one handball at an online sports shop. The balls (of a perfect spherical shape) were packed in a cubic box so that each tennis ball was tangent to three of the six faces of the box and to the handball. The radius of a handball is $10\\,cm$ and the radius of each tennis ball is $5\\,cm$. Find the length of the edge of the box in centimeters.",
+   "answer": "10(1+\\sqrt{3})",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Written in the decimal system, the power $2^{29}$ is a nine-digit number whose digits are pairwise distinct. Which digit is missing?",
+   "answer": "4",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "When cleaning the attic, Ben found an old calculator, which showed only the first two digits after the decimal point for each result, but was able to compute square roots. So for example, for $\\sqrt{4}$ the machine displayed $2.00$ and for $\\sqrt{6}=2.44949\\ldots \\,$ it showed $2.44$. What is the smallest positive integer, which is not a square of an integer, but for whose square root would Ben’s calculator show two zeros after the decimal point?",
+   "answer": "2501",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "One of the numbers from $1$ to $9$ is to be written in each cell of a $2018\\times 2018$ board in such a way that within any $3\\times 3$ square, the sum of the inputs is divisible by $9$. In how many different ways can this be accomplished?",
+   "answer": "9^{8068}",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "Find all pairs of positive integers $(n,m)$ fulfilling the equation $4^n+260=m^2$.",
+   "answer": "(3,18), (6,66)",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "In an equilateral triangle $ABC$, a light ray coming from $B$ hit $AC$ at point $D$ satisfying $DC:AC=1:2018$, and it reflected such that the angle of incidence was equal to the angle of reflection. Then it reflected again every time it reached a side of $\\triangle ABC$. How many times did it reflect (including the first reflection) until it reached some vertex of $\\triangle ABC$?",
+   "answer": "4033",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "A rectangular sheet of paper $ABCD$ was folded so that (former) point $A$ ended on side $BC$ and point $M$, where side $CD$ met (former) side $DA$, was exactly in one third of $CD$, i.e. $CD=3CM$. If the area of the gray overlapping triangle is $1$, what is the area of the striped triangle?\n\n<img src=\"/static/naboj/paper_folding-be8089f2cf319d57.png\" alt=\"Diagram for this problem\">",
+   "answer": "9/4",
+   "figures": 1
+  },
+  {
+   "num": 37,
+   "md": "When dividing the polynomial $x^3+x^5+x^7+x^9+x^{11}+x^{2017}+x^{2018}$ by the polynomial $x^2-1$ there is a remainder. Find the value of the variable $x$ for which the numerical value of that remainder is $1111$.",
+   "answer": "185",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "There are ten towns in the country of Pentagonia, each one connected by three railway lines to another three towns according to the diagram below. The antitrust laws of the country require that no two lines having a common stop are operated by the same railway company. In how many ways can the lines be assigned to three railway companies in a lawful way?\n\n<img src=\"/static/naboj/pentagonal_railway-53d46f4589175b16.png\" alt=\"Diagram for this problem\">",
+   "answer": "30",
+   "figures": 1
+  },
+  {
+   "num": 39,
+   "md": "A right triangle contains 25 tangent circles of radius 1 as shown in the picture.\n\n<img src=\"/static/naboj/many_circles-ff2ec59be51a176e.png\" alt=\"Diagram for this problem\">\n\nWhat is the radius of the incircle of the triangle?",
+   "answer": "25-13\\sqrt{2}",
+   "figures": 1
+  },
+  {
+   "num": 40,
+   "md": "Marge has invented the operation marging on a (finite) list of integers: given a list, she takes four copies of it, increases their entries by $0$, $2$, $3$, and $5$, respectively, and concatenates the results, forming again a single list. For example, given the list $(8,3)$, the result after marging is $(8,3,10,5,11,6,13,8)$. If Marge starts with the one-element list $(0)$ and keeps marging it until it has at least $2018$ entries, what will be the $2018$th entry? (The leftmost entry is considered to be the first one.)",
+   "answer": "17",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "Determine the smallest positive integer $n$ such that the equation${(x^2+y^2)}^2+2nx(x^2+y^2)=n^2y^2$\n\nhas a solution $(x,y)$ in positive integers.",
+   "answer": "25",
+   "figures": 0
+  },
+  {
+   "num": 42,
+   "md": "In a rectangular room with dimensions $6\\,m\\times 2.4\\,m\\times 2.4\\,m$ (length $\\times$ width $\\times$ height), a spider is located on one $2.4\\,m\\times 2.4\\,m$ wall $20\\,\\text{cm}$ away from the ceiling and with equal distance to the vertical edges. A fly, sitting on the opposite wall, is on its vertical axis of symmetry, too, but $20\\,\\text{cm}$ away from the floor. If the fly does not move at all, what is the shortest total distance (in meters) the spider must crawl along the surfaces in order to capture the fly?\n\n<img src=\"/static/naboj/spiderfly_en-5e5a52583924596d.png\" alt=\"Diagram for this problem\">",
+   "answer": "8",
+   "figures": 1
+  },
+  {
+   "num": 43,
+   "md": "Find the minimum of${(6+2\\cos (x)-\\cos (y))}^2+{(8+2\\sin (x)-\\sin (y))}^2$\n\nfor $x,y\\in \\mathbb{R}$.",
+   "answer": "49",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "What is the smallest positive integer such that its last (i.e. units) digit is 2, and if we move the last digit in front of the first digit, we get the double of the original number?",
+   "answer": "105263157894736842",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "Mother Berta divides her triangular shaped area of land with two straight lines into four pieces and gives the piece of size $6$ to her daughter Betty, the one of size $4$ to her daughter Barbara and the smallest one with size $3$ to the youngest daughter Francis. She keeps the largest piece for herself. How big is this piece of land?\n\n<img src=\"/static/naboj/land_distribution-2e60fcf3081e1628.png\" alt=\"Diagram for this problem\">",
+   "answer": "19/2",
+   "figures": 1
+  },
+  {
+   "num": 46,
+   "md": "Four brothers have altogether 2018 euros. It is known that the wealth of each of them is a positive integer, no two possess the same amount of euros, and whenever one brother is richer than another one, the wealth of the richer one is a multiple of the wealth of the poorer one. What is the smallest number of euros the richest brother could have had?",
+   "answer": "1152",
+   "figures": 0
+  },
+  {
+   "num": 47,
+   "md": "Andrew drew the symbol $\\clubsuit$ on the blackboard. Then he repeated the following procedure thirteen times: He erased the blackboard and wrote a new sequence of symbols, having the pair $\\clubsuit \\heartsuit$ instead of each $\\heartsuit$ and $\\heartsuit \\clubsuit$ instead of each $\\clubsuit$ in the original sequence. For example, Andrew would replace the sequence $\\clubsuit \\heartsuit \\heartsuit$ with $\\heartsuit \\clubsuit \\clubsuit \\heartsuit \\clubsuit \\heartsuit$. How many pairs $\\heartsuit \\heartsuit$ (with no other symbol in between) were there on the blackboard when Andrew was finished with his task? The counted pairs may overlap, so e.g. in the sequence $\\heartsuit \\heartsuit \\heartsuit \\heartsuit$, there are three $\\heartsuit \\heartsuit$ pairs.",
+   "answer": "1365",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "Let $ABCDEFGHI$ be a regular nonagon with circumcircle $\\varrho$ and center $O$. Let $M$ be the midpoint of the (shorter) arc $AB$ of $\\varrho$, $P$ the midpoint of $MO$, and $N$ the midpoint of $BC$. Let lines $OC$ and $PN$ intersect at $Q$. What is the measure of $\\angle NQC$ (in degrees)?",
+   "answer": "10^{\\circ}",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "Anna picked a triple $(x,y,z)$ of positive integers such that $x+y+z=2018$ and told $x$ to Xena, $y$ to Yena, and $z$ to Zena. None of the three knew the other two numbers, but they were told the information about their sum. The following conversation followed:\n- Xena: I know that Yena and Zena have different numbers.\n- Yena: Thanks to Xena, now I know that all the three of us have different numbers!\n- Zena: Now I can finally tell who was told what number.\n\nFind the triple $(x,y,z)$.",
+   "answer": "(3,2,2013)",
+   "figures": 0
+  },
+  {
+   "num": 50,
+   "md": "Wizards Arithmetix and Combinatorica are engaged in a duel. Both wizards have $100$ hit points (HP). Arithmetix’s spell hits Combinatorica with probability $90\\%$ and deals $60\\,HP$ damage (if it succeeds), Combinatorica’s spell hits Arithmetix with probability $60\\%$ and deals $130\\,HP$ damage. The wizards alternate in spell-casting, Arithmetix starts. The duel ends when a participant runs out of his or her hit points, the remaining wizard being the winner. Determine the probability that Arithmetix wins the duel.",
+   "answer": "45/128",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "Let $a(1),a(2),\\ldots ,a(n),\\ldots \\,$ be an increasing sequence of positive integers satisfying $a(a(n))=3n$ for every positive integer $n$. Compute $a(2018)$.Note: A sequence is increasing if $a(m)whenever $m.",
+   "answer": "3867",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "Equilateral triangle $T$ of side length $2018$ is divided into $2018^2$ small equilateral triangles of side length $1$. We call a set $M$ of vertices of these small triangles independent if for any two distinct points $A,B\\in M$ the segment $AB$ is not parallel to any side of $T$. What is the largest number of elements of an independent set?",
+   "answer": "1346",
+   "figures": 0
+  },
+  {
+   "num": 53,
+   "md": "Let $ABC$ be a triangle with $AB=5$, $AC=6$ and $\\omega$ its circumcircle. Let $F$, $G$ be points on $AC$ such that $AF=1$, $FG=3$, and $GC=2$, and let $BF$ and $BG$ intersect $\\omega$ in $D$ and $E$, respectively. Given that $AC$ and $DE$ are parallel, what is the length of $BC$?",
+   "answer": "5\\sqrt{5/2}",
+   "figures": 0
+  },
+  {
+   "num": 54,
+   "md": "We know that$2^{22000}=\\underset{6623\\text{ digits}}{\\underbrace{4569878\\ldots 229376}}.$\n\nFor how many positive integers $n<22000$ is it also true that the first digit of $2^n$ is $4$?",
+   "answer": "2132",
+   "figures": 0
+  },
+  {
+   "num": 55,
+   "md": "Find rational numbers $a$, $b$, $c$ such that$\\sqrt[3]{\\sqrt[3]{2}-1}=\\sqrt[3]{a}+\\sqrt[3]{b}+\\sqrt[3]{c}.$\n\nNote: A rational number is a quotient of two integers.",
+   "answer": "(1/9,-2/9,4/9)",
+   "figures": 0
+  }
+ ],
+ "warnings": []
+}

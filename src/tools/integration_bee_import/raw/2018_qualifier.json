@@ -1,0 +1,174 @@
+{
+ "source": "qualifier",
+ "year": 2018,
+ "round_slug": "qualifier",
+ "pdf": "qual_2018_test.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2018_test.pdf",
+ "answers_url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2018_answers.pdf",
+ "problems": [
+  {
+   "printed_num": 1,
+   "position": 1,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{e^x}{e^x+2}\\,dx$$",
+   "answer": "\\log(e^x+2)"
+  },
+  {
+   "printed_num": 2,
+   "position": 2,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sqrt{x\\cdot\\sqrt[3]{x\\cdot\\sqrt[4]{x\\cdot\\sqrt[5]{x\\cdots}}}}\\,dx$$",
+   "answer": "\\frac{x^{e-1}}{e-1}"
+  },
+  {
+   "printed_num": 3,
+   "position": 3,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2018\\pi} |\\sin(2018x)|\\,dx$$",
+   "answer": "4036"
+  },
+  {
+   "printed_num": 4,
+   "position": 4,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{\\tan x+\\cot x}$$",
+   "answer": "\\frac{1}{2}\\sin^2(x)"
+  },
+  {
+   "printed_num": 5,
+   "position": 5,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x^5}{2+x^{12}}\\,dx$$",
+   "answer": "\\frac{1}{6\\sqrt{2}}\\arctan(x^6/\\sqrt{2})"
+  },
+  {
+   "printed_num": 6,
+   "position": 6,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int (\\cos x\\cosh x+\\sin x\\sinh x)\\,dx$$",
+   "answer": "\\sin(x)\\cosh(x)"
+  },
+  {
+   "printed_num": 7,
+   "position": 7,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{e^x+\\cos x}{e^x+\\sin x}\\,dx$$",
+   "answer": "\\log(e^x+\\sin x)"
+  },
+  {
+   "printed_num": 8,
+   "position": 8,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sin(\\cos(\\sin x))\\sin(\\sin x)\\cos x\\,dx$$",
+   "answer": "\\cos(\\cos(\\sin(x)))"
+  },
+  {
+   "printed_num": 9,
+   "position": 9,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{1+\\sin(x)}$$",
+   "answer": "\\tan x-\\sec x"
+  },
+  {
+   "printed_num": 10,
+   "position": 10,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{\\cos x}{1-\\cos(2x)}\\,dx$$",
+   "answer": "-\\frac{1}{2}\\csc x"
+  },
+  {
+   "printed_num": 11,
+   "position": 11,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int e^x(1/x+\\log x)\\,dx$$",
+   "answer": "e^x\\log x"
+  },
+  {
+   "printed_num": 12,
+   "position": 12,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\tanh^2(x)\\,dx$$",
+   "answer": "x-\\tanh x"
+  },
+  {
+   "printed_num": 13,
+   "position": 13,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{2017x^{2016}+2018x^{2017}}{1+x^{4034}+2x^{4035}+x^{4036}}\\,dx$$",
+   "answer": "\\arctan(x^{2018}+x^{2017})"
+  },
+  {
+   "printed_num": 14,
+   "position": 14,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{\\sin(2x)-\\sin^2 x}{\\cos(2x)-\\cos^2 x}\\,dx$$",
+   "answer": "x-2\\log(\\sin x)"
+  },
+  {
+   "printed_num": 15,
+   "position": 15,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{x^{\\frac{25}{25}}\\cdot x^{\\frac{16}{25}}+x^{\\frac{9}{25}}}$$",
+   "answer": "\\frac{25}{16}\\arctan\\left(x^{\\frac{16}{25}}\\right)"
+  },
+  {
+   "printed_num": 16,
+   "position": 16,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{\\pi/2} \\frac{\\cos(x)}{2-\\cos^2(x)}\\,dx$$",
+   "answer": "\\frac{\\pi}{4}"
+  },
+  {
+   "printed_num": 17,
+   "position": 17,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{(1+x^2)^{3/2}}$$",
+   "answer": "\\frac{x}{\\sqrt{1+x^2}}"
+  },
+  {
+   "printed_num": 18,
+   "position": 18,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{\\sqrt{x\\sqrt{x}-x^2}}$$",
+   "answer": "4\\arcsin(\\sqrt[4]{x})"
+  },
+  {
+   "printed_num": 19,
+   "position": 19,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x-1}{x+x^2\\log x}\\,dx$$",
+   "answer": "\\log(1/x+\\log x)"
+  },
+  {
+   "printed_num": 20,
+   "position": 20,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\csc(x)\\sec(x)\\,dx$$",
+   "answer": "\\log(\\tan(x))"
+  }
+ ],
+ "tokens": {
+  "input": 19072,
+  "output": 1643
+ }
+}

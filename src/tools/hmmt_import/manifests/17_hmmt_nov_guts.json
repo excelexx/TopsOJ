@@ -1,0 +1,254 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2017,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2017/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2017/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 34,
+  "raster": 2,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [
+  "dropped 3 problem(s) with no short answer: [34, 35, 36]"
+ ],
+ "usage": {
+  "input_tokens": 57795,
+  "output_tokens": 7180
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Suppose $x$ is a rational number such that $x\\sqrt{2}$ is also rational. Find $x$.",
+   "answer": "0",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Regular octagon $CHILDREN$ has area $1$. Find the area of pentagon $CHILD$.",
+   "answer": "\\frac{1}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "The length of a rectangle is three times its width. Given that its perimeter and area are both numerically equal to $k > 0$, find $k$.",
+   "answer": "\\frac{64}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Alec wishes to construct a string of $6$ letters using the letters A, C, G, and N, such that:\n\n- The first three letters are pairwise distinct, and so are the last three letters;\n- The first, second, fourth, and fifth letters are pairwise distinct.\n\nIn how many ways can he construct the string?",
+   "answer": "96",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Define a sequence $\\{a_n\\}$ by $a_1 = 1$ and $a_n = (a_{n-1})! + 1$ for every $n > 1$. Find the least $n$ for which $a_n > 10^{10}$.",
+   "answer": "6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Lunasa, Merlin, and Lyrica each have a distinct hat. Every day, two of these three people, selected randomly, switch their hats. What is the probability that, after $2017$ days, every person has their own hat back?",
+   "answer": "0",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Compute\n$$100^2 + 99^2 - 98^2 - 97^2 + 96^2 + 95^2 - 94^2 - 93^2 + \\ldots + 4^2 + 3^2 - 2^2 - 1^2.$$",
+   "answer": "10100",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Regular octagon $CHILDREN$ has area $1$. Find the area of quadrilateral $LINE$.",
+   "answer": "\\frac{1}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "A malfunctioning digital clock shows the time $9:57$ AM; however, the correct time is $10:10$ AM. There are two buttons on the clock, one of which increases the time displayed by $9$ minutes, and another which decreases the time by $20$ minutes. What is the minimum number of button presses necessary to correctly set the clock to the correct time?",
+   "answer": "24",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Compute $\\dfrac{x}{w}$ if $w \\neq 0$ and $\\dfrac{x+6y-3z}{-3x+4w} = \\dfrac{-2y+z}{x-w} = \\dfrac{2}{3}$.",
+   "answer": "\\frac{2}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Find the sum of all real numbers $x$ for which\n\n$$\\lfloor\\cdots\\lfloor\\lfloor\\lfloor x\\rfloor + x\\rfloor + x\\rfloor\\cdots\\rfloor + x\\rfloor = 2017 \\text{ and } \\{\\{\\cdots\\{\\{\\{x\\} + x\\} + x\\}\\cdots\\} + x\\} = \\frac{1}{2017}$$\n\nwhere there are $2017$ $x$'s in both equations. ($\\lfloor x\\rfloor$ is the integer part of $x$, and $\\{x\\}$ is the fractional part of $x$.) Express your sum as a mixed number.",
+   "answer": "3025\\frac{1}{2017}\\text{ or }\\frac{6101426}{2017}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Trapezoid $ABCD$, with bases $AB$ and $CD$, has side lengths $AB = 28$, $BC = 13$, $CD = 14$, and $DA = 15$. Let diagonals $AC$ and $BD$ intersect at $P$, and let $E$ and $F$ be the midpoints of $AP$ and $BP$, respectively. Find the area of quadrilateral $CDEF$.",
+   "answer": "112",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Fisica and Ritmo discovered a piece of Notalium shaped like a rectangular box, and wanted to find its volume. To do so, Fisica measured its three dimensions using a ruler with infinite precision, multiplied the results and rounded the product to the nearest cubic centimeter, getting a result of $V$ cubic centimeters. Ritmo, on the other hand, measured each dimension to the nearest centimeter and multiplied the rounded measurements, getting a result of $2017$ cubic centimeters. Find the positive difference between the least and greatest possible positive values for $V$.",
+   "answer": "4035",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Points $A$, $B$, $C$, and $D$ lie on a line in that order such that $\\dfrac{AB}{BC} = \\dfrac{DA}{CD}$. If $AC = 3$ and $BD = 4$, find $AD$.",
+   "answer": "6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "On a $3 \\times 3$ chessboard, each square contains a knight with $\\frac{1}{2}$ probability. What is the probability that there are two knights that can attack each other? (In chess, a knight can attack any piece which is two squares away from it in a particular direction and one square away in a perpendicular direction.)",
+   "answer": "\\frac{209}{256}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "A <em>repunit</em> is a positive integer, all of whose digits are 1s. Let $a_1 < a_2 < a_3 < \\ldots$ be a list of all the positive integers that can be expressed as the sum of distinct repunits. Compute $a_{111}$.",
+   "answer": "1223456",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "A standard deck of $54$ playing cards (with four cards of each of thirteen ranks, as well as two Jokers) is shuffled randomly. Cards are drawn one at a time until the first queen is reached. What is the probability that the next card is also a queen?",
+   "answer": "\\frac{2}{27}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Mr. Taf takes his $12$ students on a road trip. Since it takes two hours to walk from the school to the destination, he plans to use his car to expedite the journey. His car can take at most $4$ students at a time, and travels $15$ times as fast as traveling on foot. If they plan their trip optimally, what is the shortest amount of time it takes for them to all reach the destination, in minutes?",
+   "answer": "\\frac{152}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "The skeletal structure of coronene, a hydrocarbon with the chemical formula $\\mathrm{C}_{24}\\mathrm{H}_{12}$, is shown below.\n\n<img src=\"/static/hmmt_nov_guts/2017/crops/17_hmmt_nov_guts_p19_fig.png\">\n\nEach line segment between two atoms is at least a single bond. However, since each carbon (C) requires exactly four bonds connected to it and each hydrogen (H) requires exactly one bond, some of the line segments are actually double bonds. How many arrangements of single/double bonds are there such that the above requirements are satisfied? (Rotations and reflections of the same arrangement are considered distinct.)",
+   "answer": "20",
+   "figure_kind": "raster",
+   "figures": 1
+  },
+  {
+   "num": 20,
+   "md": "Rebecca has four resistors, each with resistance $1$ ohm. Every minute, she chooses any two resistors with resistance of $a$ and $b$ ohms respectively, and combine them into one by one of the following methods:\n\n- Connect them in series, which produces a resistor with resistance of $a + b$ ohms;\n- Connect them in parallel, which produces a resistor with resistance of $\\frac{ab}{a+b}$ ohms;\n- Short-circuit one of the two resistors, which produces a resistor with resistance of either $a$ or $b$ ohms.\n\nSuppose that after three minutes, Rebecca has a single resistor with resistance $R$ ohms. How many possible values are there for $R$?",
+   "answer": "15",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "A box contains three balls, each of a different color. Every minute, Randall randomly draws a ball from the box, notes its color, and then <em>returns it to the box.</em> Consider the following two conditions:\n\n($1$) Some ball has been drawn at least three times (not necessarily consecutively).\n\n($2$) Every ball has been drawn at least once.\n\nWhat is the probability that condition ($1$) is met <em>before</em> condition ($2$)?",
+   "answer": "\\frac{13}{27}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "A sequence of positive integers $a_1, a_2, \\ldots, a_{2017}$ has the property that for all integers $m$ where $1 \\le m \\le 2017$, $3(\\sum_{i=1}^{m} a_i)^2 = \\sum_{i=1}^{m} a_i^3$. Compute $a_{1337}$.",
+   "answer": "4011",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "A string of digits is defined to be <em>similar</em> to another string of digits if it can be obtained by reversing some contiguous substring of the original string. For example, the strings $101$ and $110$ are similar, but the strings $3443$ and $4334$ are not. (Note that a string is always similar to itself.) Consider the string of digits\n\n$$S = 01234567890123456789012345678901234567890123456789,$$\n\nconsisting of the digits from $0$ to $9$ repeated five times. How many distinct strings are similar to $S$?",
+   "answer": "1126",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Triangle $ABC$ has side lengths $AB = 15, BC = 18, CA = 20$. Extend $CA$ and $CB$ to points $D$ and $E$ respectively such that $DA = AB = BE$. Line $AB$ intersects the circumcircle of $CDE$ at $P$ and $Q$. Find the length of $PQ$.",
+   "answer": "37",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Fisica and Ritmo discovered a piece of Notalium shaped like a rectangular box, and wanted to find its volume. To do so, Fisica measured its three dimensions using a ruler with infinite precision, multiplied the results and rounded the product to the nearest cubic centimeter, getting a result of $2017$ cubic centimeters. Ritmo, on the other hand, measured each dimension to the nearest centimeter and multiplied the rounded measurements, getting a result of $V$ cubic centimeters. Find the positive difference between the least and greatest possible positive values for $V$.",
+   "answer": "7174",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Points $A, B, C, D$ lie on a circle in that order such that $\\dfrac{AB}{BC} = \\dfrac{DA}{CD}$. If $AC = 3$ and $BD = BC = 4$, find $AD$.",
+   "answer": "\\frac{3}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "On a $3 \\times 3$ chessboard, each square contains a Chinese knight with $\\frac{1}{2}$ probability. What is the probability that there are two Chinese knights that can attack each other? (In Chinese chess, a Chinese knight can attack any piece which is two squares away from it in a particular direction and one square away in a perpendicular direction, under the condition that there is no other piece immediately adjacent to it in the first direction.)",
+   "answer": "\\frac{79}{256}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Compute the number of functions $f : \\{1, 2, \\ldots, 9\\} \\to \\{1, 2, \\ldots, 9\\}$ which satisfy $f(f(f(f(f(x))))) = x$ for each $x \\in \\{1, 2, \\ldots, 9\\}$.",
+   "answer": "3025",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Consider a sequence $x_n$ such that $x_1 = x_2 = 1$, $x_3 = \\dfrac{2}{3}$. Suppose that $x_n = \\dfrac{x_{n-1}^2 x_{n-2}}{2x_{n-2}^2 - x_{n-1}x_{n-3}}$ for all $n \\geq 4$. Find the least $n$ such that $x_n \\leq \\dfrac{1}{10^6}$.",
+   "answer": "13",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Given complex number $z$, define sequence $z_0, z_1, z_2, \\ldots$ as $z_0 = z$ and $z_{n+1} = 2z_n^2 + 2z_n$ for $n \\geq 0$. Given that $z_{10} = 2017$, find the minimum possible value of $|z|$.",
+   "answer": "\\frac{\\sqrt[1024]{4035}-1}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "In unit square $ABCD$, points $E, F, G$ are chosen on side $BC, CD, DA$ respectively such that $AE$ is perpendicular to $EF$ and $EF$ is perpendicular to $FG$. Given that $GA = \\dfrac{404}{1331}$, find all possible values of the length of $BE$.",
+   "answer": "\\frac{9}{11}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Let $P$ be a polynomial with integer coefficients such that $P(0) + P(90) = 2018$. Find the least possible value for $|P(20) + P(70)|$.",
+   "answer": "782",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Tetrahedron $ABCD$ with volume $1$ is inscribed in circumsphere $\\omega$ such that $AB = AC = AD = 2$ and $BC \\cdot CD \\cdot DB = 16$. Find the radius of $\\omega$.",
+   "answer": "\\frac{5}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

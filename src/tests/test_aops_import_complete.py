@@ -236,7 +236,7 @@ def test_import_problem_validation_backup_write_and_commit(tmp_path, monkeypatch
         "INSERT INTO problems VALUES ('existing','Problem 1',1,'Old','B',1,'',0,1,1,0)")
     connection.commit()
     spec = contests.ContestSpec("tiny", "Test", "{yy}-{nn}", "Problem {n}", 3,
-                                lambda _: 5, "letter")
+                                lambda _, count=None: 5, "letter")
     invalid = [_import_row("existing"), {**_import_row("new", "Clash"), "flag": None, "md": ""}]
     connection.execute(
         "INSERT INTO problems VALUES ('other','Clash',1,'Old','B',1,'',0,1,1,0)")
@@ -281,7 +281,7 @@ def test_import_problem_main_error_dry_run_and_commit(tmp_path, monkeypatch, cap
     _create_import_databases(source)
     monkeypatch.setattr(import_problems, "SRC_DIR", str(source))
     tiny = contests.ContestSpec("tiny", "Tiny", "{yy}_p{nn}", "Tiny {n}", 1,
-                                lambda _: 2, "letter", wiki_template="{year}_Tiny")
+                                lambda _, count=None: 2, "letter", wiki_template="{year}_Tiny")
     monkeypatch.setitem(import_problems.contests.SPECS, "tiny", tiny)
     manifest_path = tmp_path / "manifest.json"
 
@@ -353,7 +353,7 @@ def test_fetch_answers_boxed_candidates_and_disagreement():
 
 def test_fetch_answers_main_all_network_outcomes(tmp_path, monkeypatch, capsys):
     spec = contests.ContestSpec(
-        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 3, lambda _: 1, "letter",
+        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 3, lambda _, count=None: 1, "letter",
         wiki_template="{year}_Tiny")
     monkeypatch.setattr(fetch_answers.contests, "resolve", lambda value: (spec, 2025))
     monkeypatch.setattr(fetch_answers.time, "sleep", lambda delay: None)
@@ -384,7 +384,7 @@ def test_fetch_answers_main_all_network_outcomes(tmp_path, monkeypatch, capsys):
 def test_fetch_answers_wayback_only_default_output_and_complete(tmp_path, monkeypatch,
                                                                  capsys):
     spec = contests.ContestSpec(
-        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 1, lambda _: 1, "letter",
+        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 1, lambda _, count=None: 1, "letter",
         wiki_template="{year}_Tiny")
     monkeypatch.setattr(fetch_answers.contests, "resolve", lambda value: (spec, 2025))
     monkeypatch.setattr(
@@ -402,7 +402,7 @@ def test_fetch_answers_wayback_only_default_output_and_complete(tmp_path, monkey
 
 def test_fetch_answers_rejects_series_without_wiki(monkeypatch):
     spec = contests.ContestSpec(
-        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 1, lambda _: 1, "letter")
+        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 1, lambda _, count=None: 1, "letter")
     monkeypatch.setattr(fetch_answers.contests, "resolve", lambda value: (spec, 2025))
     with pytest.raises(SystemExit):
         fetch_answers.main(["anything"])
@@ -410,7 +410,7 @@ def test_fetch_answers_rejects_series_without_wiki(monkeypatch):
 
 def test_fetch_answers_script_entrypoint(tmp_path, monkeypatch):
     spec = contests.ContestSpec(
-        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 1, lambda _: 1, "letter",
+        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 1, lambda _, count=None: 1, "letter",
         wiki_template="{year}_Tiny")
     monkeypatch.setattr(contests, "resolve", lambda value: (spec, 2025))
     monkeypatch.setattr(
@@ -567,7 +567,7 @@ def test_fetch_aops_page_fallback_preserves_blocked(monkeypatch):
 
 def _tiny_fetch_spec(key="tiny", wiki=True):
     return contests.ContestSpec(
-        key, key.title(), "{yy}-{nn}", "Tiny {n}", 1, lambda _: 1, "letter",
+        key, key.title(), "{yy}-{nn}", "Tiny {n}", 1, lambda _, count=None: 1, "letter",
         wiki_template="{year}_" + key.title() if wiki else None)
 
 
@@ -747,7 +747,7 @@ def test_parse_aops_math_renderer_cleaner_and_answers():
 
 def test_parse_aops_main_warnings_images_and_errors(tmp_path, monkeypatch, capsys):
     spec = contests.ContestSpec(
-        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 4, lambda _: 1, "letter")
+        "tiny", "Tiny", "{yy}-{nn}", "Tiny {n}", 4, lambda _, count=None: 1, "letter")
     monkeypatch.setattr(parse_aops.contests, "resolve", lambda value: (spec, 2025))
     no_problems = tmp_path / "none.html"
     no_problems.write_text("<p>none</p>", encoding="utf-8")

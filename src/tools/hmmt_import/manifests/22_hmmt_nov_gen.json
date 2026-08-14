@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_gen",
+ "year": 2022,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2022/nov/gen/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2022/nov/gen/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 19071,
+  "output_tokens": 1627
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Emily's broken clock runs backwards at five times the speed of a regular clock. Right now, it is displaying the wrong time. How many times will it display the correct time in the next $24$ hours? It is an analog clock (i.e. a clock with hands), so it only displays the numerical time, not AM or PM. Emily's clock also does not tick, but rather updates continuously.",
+   "answer": "12",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "How many ways are there to arrange the numbers $1, 2, 3, 4, 5, 6$ on the vertices of a regular hexagon such that exactly $3$ of the numbers are larger than both of their neighbors? Rotations and reflections are considered the same.",
+   "answer": "8",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Let $ABCD$ be a rectangle with $AB = 8$ and $AD = 20$. Two circles of radius $5$ are drawn with centers in the interior of the rectangle - one tangent to $AB$ and $AD$, and the other passing through both $C$ and $D$. What is the area inside the rectangle and outside of both circles?",
+   "answer": "112-25\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Let $x < 0.1$ be a positive real number. Let the <em>foury series</em> be $4 + 4x + 4x^2 + 4x^3 + \\ldots$, and let the <em>fourier series</em> be $4 + 44x + 444x^2 + 4444x^3 + \\ldots$. Suppose that the sum of the fourier series is four times the sum of the foury series. Compute $x$.",
+   "answer": "\\frac{3}{40}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "An apartment building consists of $20$ rooms numbered $1, 2, \\ldots, 20$ arranged clockwise in a circle. To move from one room to another, one can either walk to the next room clockwise (i.e. from room $i$ to room $(i+1) \\pmod{20}$) or walk across the center to the opposite room (i.e. from room $i$ to room $(i+10) \\pmod{20}$). Find the number of ways to move from room $10$ to room $20$ without visiting the same room twice.",
+   "answer": "257",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "In a plane, equilateral triangle $ABC$, square $BCDE$, and regular dodecagon $DEFGHIJKLMNO$ each have side length $1$ and do not overlap. Find the area of the circumcircle of $\\triangle AFN$.",
+   "answer": "(2+\\sqrt{3})\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "In circle $\\omega$, two perpendicular chords intersect at a point $P$. The two chords have midpoints $M_1$ and $M_2$ respectively, such that $PM_1 = 15$ and $PM_2 = 20$. Line $M_1M_2$ intersects $\\omega$ at points $A$ and $B$, with $M_1$ between $A$ and $M_2$. Compute the largest possible value of $BM_2 - AM_1$.",
+   "answer": "7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Compute the number of sets $S$ such that every element of $S$ is a nonnegative integer less than $16$, and if $x \\in S$ then $(2x \\bmod 16) \\in S$.",
+   "answer": "678",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Call a positive integer $n$ <em>quixotic</em> if the value of\n$$\\operatorname{lcm}(1,2,3,\\ldots,n) \\cdot \\left( \\frac{1}{1} + \\frac{1}{2} + \\frac{1}{3} + \\ldots + \\frac{1}{n} \\right)$$\nis divisible by $45$. Compute the tenth smallest quixotic integer.",
+   "answer": "573",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Compute the number of distinct pairs of the form\n$$(\\text{first three digits of } x,\\ \\text{first three digits of } x^4)$$\nover all integers $x > 10^{10}$.\n\nFor example, one such pair is $(100, 100)$ when $x = 10^{10^{10}}$.",
+   "answer": "4495",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

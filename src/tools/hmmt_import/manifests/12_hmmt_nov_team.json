@@ -1,0 +1,90 @@
+{
+ "contest_key": "hmmt_nov_team",
+ "year": 2012,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2012/nov/team/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2012/nov/team/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "warnings": [],
+ "usage": {
+  "input_tokens": 12176,
+  "output_tokens": 1780
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Find the number of integers between $1$ and $200$ inclusive whose distinct prime divisors sum to $16$. (For example, the sum of the distinct prime divisors of $12$ is $2 + 3 = 5$.)",
+   "answer": "6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Find the number of ordered triples of divisors $(d_1, d_2, d_3)$ of $360$ such that $d_1d_2d_3$ is also a divisor of $360$.",
+   "answer": "800",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Find the largest integer less than $2012$ all of whose divisors have at most two $1$'s in their binary representations.",
+   "answer": "1536",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Let $\\pi$ be a permutation of the numbers from $2$ through $2012$. Find the largest possible value of $\\log_2 \\pi(2) \\cdot \\log_3 \\pi(3) \\cdots \\log_{2012} \\pi(2012)$.",
+   "answer": "1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Let $\\pi$ be a randomly chosen permutation of the numbers from $1$ through $2012$. Find the probability that $\\pi(\\pi(2012)) = 2012$.",
+   "answer": "\\frac{1}{1006}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Let $\\pi$ be a permutation of the numbers from $1$ through $2012$. What is the maximum possible number of integers $n$ with $1 \\le n \\le 2011$ such that $\\pi(n)$ divides $\\pi(n+1)$?",
+   "answer": "1006",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Let $A_1A_2\\ldots A_{100}$ be the vertices of a regular $100$-gon. Let $\\pi$ be a randomly chosen permutation of the numbers from $1$ through $100$. The segments $A_{\\pi(1)}A_{\\pi(2)}, A_{\\pi(2)}A_{\\pi(3)}, \\ldots, A_{\\pi(99)}A_{\\pi(100)}, A_{\\pi(100)}A_{\\pi(1)}$ are drawn. Find the expected number of pairs of line segments that intersect at a point in the interior of the $100$-gon.",
+   "answer": "\\frac{4850}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "$ABC$ is a triangle with $AB = 15$, $BC = 14$, and $CA = 13$. The altitude from $A$ to $BC$ is extended to meet the circumcircle of $ABC$ at $D$. Find $AD$.",
+   "answer": "\\frac{63}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Triangle $ABC$ satisfies $\\angle B > \\angle C$. Let $M$ be the midpoint of $BC$, and let the perpendicular bisector of $BC$ meet the circumcircle of $\\triangle ABC$ at a point $D$ such that points $A$, $D$, $C$, and $B$ appear on the circle in that order. Given that $\\angle ADM = 68^\\circ$ and $\\angle DAC = 64^\\circ$, find $\\angle B$.",
+   "answer": "86^\\circ",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Triangle $ABC$ has $AB = 4$, $BC = 5$, and $CA = 6$. Points $A'$, $B'$, $C'$ are such that $B'C'$ is tangent to the circumcircle of $\\triangle ABC$ at $A$, $C'A'$ is tangent to the circumcircle at $B$, and $A'B'$ is tangent to the circumcircle at $C$. Find the length $B'C'$.",
+   "answer": "\\frac{80}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

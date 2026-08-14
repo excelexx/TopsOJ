@@ -1,0 +1,103 @@
+{
+ "source": "deck",
+ "year": 2026,
+ "round_slug": "semifinal",
+ "pdf": "main_2026_semifinal.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/2026_semifinal.pdf",
+ "problems": [
+  {
+   "label": "Semifinal #1",
+   "printed_num": 1,
+   "round": "semifinal",
+   "statement_page": 2,
+   "answer_page": 3,
+   "position": 1,
+   "md": "$$\\lim_{n\\to\\infty}\\int_0^\\infty \\sqrt{n}\\left(\\frac{e^{x-1}}{x^x}\\right)^n\\,dx$$",
+   "answer": "\\sqrt{2\\pi}"
+  },
+  {
+   "label": "Semifinal #1",
+   "printed_num": 2,
+   "round": "semifinal",
+   "statement_page": 4,
+   "answer_page": 5,
+   "position": 2,
+   "md": "$$\\int \\frac{x^2-2}{(x^2+2)\\sqrt{x^4+4}}\\,dx$$",
+   "answer": "\\frac{1}{2}\\arctan\\left(\\frac{\\sqrt{x^4+4}}{2x}\\right)"
+  },
+  {
+   "label": "Semifinal #1",
+   "printed_num": 3,
+   "round": "semifinal",
+   "statement_page": 6,
+   "answer_page": 7,
+   "position": 3,
+   "md": "$$\\int_0^\\pi \\min_{a\\in\\{0,1\\}} \\max_{b\\in\\{0,1\\}} \\min_{c\\in\\{0,1\\}} \\cos((a+b+c)x)\\,dx$$",
+   "answer": "-\\frac{3\\sqrt{3}}{4}"
+  },
+  {
+   "label": "Semifinal #1",
+   "printed_num": 4,
+   "round": "semifinal",
+   "statement_page": 8,
+   "answer_page": 9,
+   "position": 4,
+   "md": "$$\\left\\lfloor \\int_0^2 100\\left(\\sqrt{-4x^2+8x+16}-\\sqrt{-x^2-2x+9}\\right)\\,dx \\right\\rfloor$$",
+   "answer": "400"
+  },
+  {
+   "label": "Semifinal Tiebreakers",
+   "printed_num": 1,
+   "round": "semifinal",
+   "statement_page": 11,
+   "answer_page": 12,
+   "position": 5,
+   "md": "$$\\int \\left(1+\\frac{1}{x}\\right)\\left(1-\\frac{2}{x}\\right) x^{\\sqrt{3}} e^x \\,dx$$",
+   "answer": "\\left(x^{\\sqrt{3}} - (\\sqrt{3}+1)x^{\\sqrt{3}-1}\\right) e^x"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 1,
+   "round": "semifinal",
+   "statement_page": 13,
+   "answer_page": 14,
+   "position": 6,
+   "md": "$$\\lim_{n\\to\\infty}\\int_{-2}^{2} ((\\underbrace{\\cdots((x^2-2)^2-2)^2\\cdots-2)^2}_{n\\text{ squares}}-2)^4\\,dx$$",
+   "answer": "24"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 2,
+   "round": "semifinal",
+   "statement_page": 15,
+   "answer_page": 16,
+   "position": 7,
+   "md": "$$\\int_{-\\infty}^{\\infty}\\left\\lfloor\\sqrt{\\left|\\frac{(x-1)(x+1)}{(x-2)x(x+2)}\\right|}\\right\\rfloor\\,dx$$",
+   "answer": "\\frac{\\pi^2}{3}"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 3,
+   "round": "semifinal",
+   "statement_page": 17,
+   "answer_page": 18,
+   "position": 8,
+   "md": "$$\\int_0^\\pi \\left( \\begin{matrix} \\cos(2x)\\cos(3x)\\cos(5x)\\cos(7x)\\cos(11x) \\\\ \\cdot\\, \\cos(13x)\\cos(17x)\\cos(19x)\\cos(23x) \\end{matrix} \\right) \\,dx$$",
+   "answer": "\\frac{5\\pi}{256}"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 4,
+   "round": "semifinal",
+   "statement_page": 19,
+   "answer_page": 20,
+   "position": 9,
+   "md": "$$\\int \\frac{dx}{x^4+5x^3+10x^2+9x+3}$$",
+   "answer": "\\frac{1}{2}\\log(x^2+3x+3)-\\log(x+1)-\\frac{1}{x+1}-\\frac{1}{\\sqrt{3}}\\arctan\\left(\\frac{2x+3}{\\sqrt{3}}\\right)"
+  }
+ ],
+ "tokens": {
+  "input": 59175,
+  "output": 1098
+ }
+}

@@ -1,0 +1,8 @@
+# Everything here is re-derivable from the archive, and it is large: the
+# downloaded PDFs are ~6 MB and the page renders ~40 MB. raw/ and manifests/
+# are deliberately not ignored -- they are the transcription output, which
+# costs API calls to reproduce and is what the import actually reads.
+cache/
+work/
+__pycache__/
+transcribe.log

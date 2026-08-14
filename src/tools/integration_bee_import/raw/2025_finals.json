@@ -1,0 +1,63 @@
+{
+ "source": "deck",
+ "year": 2025,
+ "round_slug": "finals",
+ "pdf": "main_2025_finals.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/2025_finals.pdf",
+ "problems": [
+  {
+   "label": "Finals",
+   "printed_num": 1,
+   "round": "finals",
+   "statement_page": 2,
+   "answer_page": 3,
+   "position": 1,
+   "md": "$$\\int \\tan(x)\\sqrt{2+\\sqrt{4+\\cos(x)}}\\,dx$$",
+   "answer": "-4\\sqrt{2+\\sqrt{4+\\cos(x)}}-2\\log\\left(\\frac{\\sqrt{2+\\sqrt{4+\\cos(x)}}-2}{\\sqrt{2+\\sqrt{4+\\cos(x)}}+2}\\right)"
+  },
+  {
+   "label": "Finals",
+   "printed_num": 2,
+   "round": "finals",
+   "statement_page": 4,
+   "answer_page": 5,
+   "position": 2,
+   "md": "$$\\int_0^\\infty \\frac{dx}{(x+1+\\lfloor 2\\sqrt{x}\\rfloor)^2}$$",
+   "answer": "\\frac{2\\pi^2}{3}-\\frac{73}{12}"
+  },
+  {
+   "label": "Finals",
+   "printed_num": 3,
+   "round": "finals",
+   "statement_page": 6,
+   "answer_page": 7,
+   "position": 3,
+   "md": "$$\\int_0^{10} \\left\\lfloor \\left( \\frac{1+\\sqrt{5}}{2} \\right)^{\\lfloor x \\rfloor} \\right\\rfloor \\, dx$$",
+   "answer": "193"
+  },
+  {
+   "label": "Finals",
+   "printed_num": 4,
+   "round": "finals",
+   "statement_page": 8,
+   "answer_page": 9,
+   "position": 4,
+   "md": "$$\\int_0^\\pi \\max\\left(\\left|2\\sin(x)\\right|,\\left|2\\cos(2x)-1\\right|\\right)^2\\cdot\\min\\left(\\left|\\sin(2x)\\right|,\\left|\\cos(3x)\\right|\\right)^2\\,dx$$",
+   "answer": "\\pi"
+  },
+  {
+   "label": "Finals",
+   "printed_num": 5,
+   "round": "finals",
+   "statement_page": 10,
+   "answer_page": 11,
+   "position": 5,
+   "md": "$$\\int_0^1 \\left( \\sqrt{\\frac{1}{4x^2} + \\frac{1}{x} - x} - \\sqrt{\\frac{x^4}{4} - x + 1} - \\frac{1}{2x} \\right)\\,dx$$",
+   "answer": "-\\frac{1}{6}"
+  }
+ ],
+ "tokens": {
+  "input": 32875,
+  "output": 624
+ }
+}

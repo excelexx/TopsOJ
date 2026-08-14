@@ -1,0 +1,6 @@
+# Re-derivable from the HMMT archive and large: ~169 MB of downloaded PDFs and
+# ~68 MB of page renders. manifests/ is kept -- it is the transcription
+# output, which costs API calls to reproduce.
+cache/
+pages/
+__pycache__/

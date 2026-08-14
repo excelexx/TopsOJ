@@ -1,0 +1,113 @@
+{
+ "source": "deck",
+ "year": 2024,
+ "round_slug": "semifinal",
+ "pdf": "main_2024_semifinal.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/2024_semifinal.pdf",
+ "problems": [
+  {
+   "label": "Semifinal #1",
+   "printed_num": 1,
+   "round": "semifinal",
+   "statement_page": 2,
+   "answer_page": 3,
+   "position": 1,
+   "md": "$$\\int_{-\\infty}^{\\infty} \\frac{(x^3-4x)\\sin x+(3x^2-4)\\cos x}{(x^3-4x)^2+\\cos^2 x}\\,dx$$",
+   "answer": "-3\\pi"
+  },
+  {
+   "label": "Semifinal #1",
+   "printed_num": 2,
+   "round": "semifinal",
+   "statement_page": 4,
+   "answer_page": 5,
+   "position": 2,
+   "md": "$$\\int_0^\\infty \\frac{xe^{-2x}}{e^{-x}+1}\\,dx$$",
+   "answer": "1-\\frac{\\pi^2}{12}"
+  },
+  {
+   "label": "Semifinal #1",
+   "printed_num": 3,
+   "round": "semifinal",
+   "statement_page": 6,
+   "answer_page": 7,
+   "position": 3,
+   "md": "$$\\int_0^{\\pi/2} \\sin(\\cot^2(x)) \\sec^2(x)\\,dx$$",
+   "answer": "\\sqrt{\\frac{\\pi}{2}}"
+  },
+  {
+   "label": "Semifinal #1",
+   "printed_num": 4,
+   "round": "semifinal",
+   "statement_page": 8,
+   "answer_page": 9,
+   "position": 4,
+   "md": "$$\\int \\cosh^2(3x)\\tanh(2x)\\,dx$$",
+   "answer": "-\\frac{1}{2}\\cosh(2x)+\\frac{1}{12}\\cosh(6x)+\\frac{1}{4}\\log(\\cosh(2x))"
+  },
+  {
+   "label": "Semifinal Tiebreakers",
+   "printed_num": 1,
+   "round": "semifinal",
+   "statement_page": 11,
+   "answer_page": 12,
+   "position": 5,
+   "md": "$$\\int \\sec^5(x)\\,dx$$",
+   "answer": "\\frac{1}{4}\\sec^3(x)\\tan(x)+\\frac{3}{8}\\sec(x)\\tan(x)+\\frac{3}{8}\\log(\\sec(x)+\\tan(x))"
+  },
+  {
+   "label": "Semifinal Tiebreakers",
+   "printed_num": 2,
+   "round": "semifinal",
+   "statement_page": 13,
+   "answer_page": 14,
+   "position": 6,
+   "md": "$$\\int_{-\\infty}^{\\infty} \\operatorname{sech}\\left(2x+1-\\frac{1}{x-1}-\\frac{2}{x+1}\\right)\\,dx$$",
+   "answer": "\\frac{\\pi}{2}"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 1,
+   "round": "semifinal",
+   "statement_page": 16,
+   "answer_page": 17,
+   "position": 7,
+   "md": "$$\\int_0^\\infty \\frac{\\sin(x)\\sin(2x)\\sin(3x)}{x^3}\\,dx$$",
+   "answer": "\\pi"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 2,
+   "round": "semifinal",
+   "statement_page": 18,
+   "answer_page": 19,
+   "position": 8,
+   "md": "$$\\int (1+\\log x)(1+\\log\\log x)\\,dx$$",
+   "answer": "-x + x\\log x + x\\log x\\log\\log x"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 3,
+   "round": "semifinal",
+   "statement_page": 20,
+   "answer_page": 21,
+   "position": 9,
+   "md": "$$\\int_0^\\infty \\frac{e^{-x^2}}{\\left(x^2+\\frac{1}{2}\\right)^2}\\,dx$$",
+   "answer": "\\sqrt{\\pi}"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 4,
+   "round": "semifinal",
+   "statement_page": 22,
+   "answer_page": 23,
+   "position": 10,
+   "md": "$$\\int \\tan x \\sec^2 x \\cos(2x) e^{2\\cos x} \\,dx$$",
+   "answer": "-\\left(\\sec x + \\frac{\\sec^2 x}{2}\\right) e^{2\\cos x}"
+  }
+ ],
+ "tokens": {
+  "input": 65750,
+  "output": 919
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "contest_key": "intbee_qual",
+ "year": 2019,
+ "category": "MIT Integration Bee Qualifier",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int_0^{2\\pi} \\tan(\\cos(x))\\,dx$$",
+   "answer": "0",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 1,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int \\frac{x+1}{x(x+\\log x)}\\,dx$$",
+   "answer": "\\log(x+\\log x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 2,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int e^{x+e^x} + e^{x-e^x}\\,dx$$",
+   "answer": "e^{e^x}-e^{-e^x}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 3,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_{-1/2}^{1/2} \\frac{dx}{1-x^2}$$",
+   "answer": "\\log 3",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 4,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_0^2 2^{\\log x}\\,dx$$",
+   "answer": "\\frac{2^{1+\\log 2}}{1+\\log 2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 5,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int_{-2\\pi}^{2\\pi} (\\cos 3x + \\sin 2x)(-\\sin 2019x + \\cos 3x)\\,dx$$",
+   "answer": "2\\pi",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 6,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int \\cos x \\cdot \\cos\\sin x \\cdot \\cos\\sin\\sin x\\,dx$$",
+   "answer": "\\sin\\sin\\sin x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 7,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int_0^\\infty \\frac{e^{-\\frac{2019}{4t^2}}}{t^2}\\,dt$$",
+   "answer": "\\sqrt{\\frac{\\pi}{2019}}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 8,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int \\sin(\\sqrt{x})dx$$",
+   "answer": "2\\sin(\\sqrt{x})-2\\sqrt{x}\\cos(\\sqrt{x})",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 9,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int_0^1 \\frac{\\sqrt{x}}{1+x}dx$$",
+   "answer": "2-\\frac{\\pi}{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 10,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int_0^{2\\pi} \\cos(x)\\cos(2x)\\cos(3x)\\,dx$$",
+   "answer": "\\frac{\\pi}{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 11,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\lim_{n\\to\\infty} \\int_{-\\infty}^{\\infty} e^{-x^{2n}}\\,dx$$",
+   "answer": "2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 12,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int_0^e x^{\\frac{1}{\\log x}}\\,dx$$",
+   "answer": "e^2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 13,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int_0^{\\pi/100} \\frac{\\sin(20x)+\\sin(19x)}{\\cos(20x)+\\cos(19x)}\\,dx$$",
+   "answer": "-\\frac{2}{39}\\log\\cos\\frac{39\\pi}{200}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 14,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\int \\left(e^x \\cos^2(x) + e^x \\cos(x)\\sin(x) - e^x \\sin^2(x)\\right)\\,dx$$",
+   "answer": "e^x\\cos(x)\\sin(x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 15,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int_0^{\\pi/2} \\frac{\\sin x}{\\sin(x+\\pi/4)}\\,dx$$",
+   "answer": "\\frac{\\pi}{2\\sqrt{2}}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 16,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int \\frac{dx}{x+\\sqrt[3]{x}}$$",
+   "answer": "\\frac{3}{2}\\log(1+x^{2/3})",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 17,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int_0^2 x^{x^2+1}(2\\log(x)+1)dx$$",
+   "answer": "15",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 18,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int \\frac{2x^3-1}{x(x^3+1)}\\,dx$$",
+   "answer": "\\log(x^3+1)-\\log x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 19,
+   "source_pdf": "qual_2019_test.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int \\cos(\\arctan(x))\\,dx$$",
+   "answer": "\\sinh^{-1} x, \\log\\left(\\sqrt{x^2+1}+x\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 20,
+   "source_pdf": "qual_2019_test.pdf"
+  }
+ ],
+ "warnings": []
+}

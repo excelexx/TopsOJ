@@ -1,6 +1,6 @@
 """Unit tests for services.answers (whitespace-tolerant answer matching)."""
 
-from services.answers import normalize_answer, answers_match
+from services.answers import normalize_answer, answers_match, uses_math_answers
 
 
 def test_exact_match_still_matches():
@@ -24,7 +24,7 @@ def test_newlines_and_tabs_are_significant():
 def test_different_answers_do_not_match():
     assert not answers_match("42", "43")
     assert not answers_match("123", "1 2 3")  # spacing changes the value
-    assert not answers_match("x", "X")        # case is preserved (not folded)
+    assert not answers_match("x", "X")  # case is preserved (not folded)
 
 
 def test_none_is_empty():
@@ -47,3 +47,30 @@ def test_case_insensitive_mode_folds_case():
 def test_case_sensitive_is_the_default():
     assert not answers_match("a", "A")
     assert not answers_match("a", "A", case_insensitive=False)
+
+
+def test_value_answer_categories_are_recognised():
+    # These categories answer with a value rather than a label, so they route
+    # through services.math_answers. Every round in a series must be covered
+    # by its prefix, not just the series name on its own.
+    for category in (
+        "HMMT November Guts",
+        "HMMT February Geometry",
+        "Naboj",
+        "MIT Integration Bee Qualifier",
+        "MIT Integration Bee Finals",
+        "MIT Integration Bee Lightning Round",
+    ):
+        assert uses_math_answers(category)
+
+
+def test_label_answer_categories_are_not_routed_to_math():
+    # Multiple-choice and free-text categories must keep exact comparison; a
+    # stray match here would let "B" score against "\frac{2}{1}".
+    for category in ("AMC 10A", "AIME I", "Gauss 7", "Problem of the Day", "", None):
+        assert not uses_math_answers(category)
+
+
+def test_math_mode_accepts_an_equivalent_form():
+    assert answers_match("1/2", r"\frac{1}{2}", math=True)
+    assert not answers_match("1/3", r"\frac{1}{2}", math=True)

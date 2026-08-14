@@ -1,0 +1,262 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2014,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2014/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2014/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 35,
+  "raster": 1,
+  "latex": 0
+ },
+ "warnings": [
+  "dropped 2 problem(s) with no short answer: [34, 35]",
+  "problem 20: answer '10^{2997}\\\\text{ OR }1000^{999}' will only match as an exact string",
+  "problem 36: answer '\\\\text{HMPCVSE}' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 46878,
+  "output_tokens": 7213
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Solve for $x$ in the equation $20 \\cdot 14 + x = 20 + 14 \\cdot x$.",
+   "answer": "20",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Find the area of a triangle with side lengths $14$, $48$, and $50$.",
+   "answer": "336",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Victoria wants to order at least $550$ donuts from Dunkin' Donuts for the HMMT $2014$ November contest. However, donuts only come in multiples of twelve. Assuming every twelve donuts cost $\\$7.49$, what is the minimum amount Victoria needs to pay, in dollars? (Because HMMT is affiliated with MIT, the purchase is tax exempt. Moreover, because of the size of the order, there is no delivery fee.)",
+   "answer": "344.54",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "How many two-digit prime numbers have the property that both digits are also primes?",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Suppose that $x, y, z$ are real numbers such that\n$$x = y + z + 2, \\quad y = z + x + 1, \\quad \\text{and} \\quad z = x + y + 4.$$\nCompute $x + y + z$.",
+   "answer": "-7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "In the octagon $COMPUTER$ exhibited below, all interior angles are either $90^\\circ$ or $270^\\circ$ and we have $CO = OM = MP = PU = UT = TE = 1$.\n\n<img src=\"/static/hmmt_nov_guts/2014/crops/14_hmmt_nov_guts_p06_fig.png\">\n\nPoint $D$ (not to scale in the diagram) is selected on segment $RE$ so that polygons $COMPUTED$ and $CDR$ have the same area. Find $DR$.",
+   "answer": "2",
+   "figure_kind": "raster",
+   "figures": 1
+  },
+  {
+   "num": 7,
+   "md": "Let $ABCD$ be a quadrilateral inscribed in a circle with diameter $\\overline{AD}$. If $AB = 5$, $AC = 6$, and $BD = 7$, find $CD$.",
+   "answer": "\\sqrt{38}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Find the number of digits in the decimal representation of $2^{41}$.",
+   "answer": "13",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $f$ be a function from the nonnegative integers to the positive reals such that $f(x+y) = f(x) \\cdot f(y)$ holds for all nonnegative integers $x$ and $y$. If $f(19) = 524288k$, find $f(4)$ in terms of $k$.",
+   "answer": "16k^{4/19}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Let $ABC$ be a triangle with $CA = CB = 5$ and $AB = 8$. A circle $\\omega$ is drawn such that the interior of triangle $ABC$ is completely contained in the interior of $\\omega$. Find the smallest possible area of $\\omega$.",
+   "answer": "16\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "How many integers $n$ in the set $\\{4, 9, 14, 19, \\ldots, 2014\\}$ have the property that the sum of the decimal digits of $n$ is even?",
+   "answer": "201",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Sindy writes down the positive integers less than $200$ in increasing order, but skips the multiples of $10$. She then alternately places $+$ and $-$ signs before each of the integers, yielding an expression $+1-2+3-4+5-6+7-8+9-11+12-\\cdots-199$. What is the value of the resulting expression?",
+   "answer": "-100",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Let $ABC$ be a triangle with $AB = AC = \\frac{25}{14}BC$. Let $M$ denote the midpoint of $\\overline{BC}$ and let $X$ and $Y$ denote the projections of $M$ onto $\\overline{AB}$ and $\\overline{AC}$, respectively. If the areas of triangle $ABC$ and quadrilateral $AXMY$ are both positive integers, find the minimum possible sum of these areas.",
+   "answer": "1201",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "How many ways can the eight vertices of a three-dimensional cube be colored red and blue such that no two points connected by an edge are both red? Rotations and reflections of a given coloring are considered distinct.",
+   "answer": "35",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Carl is on a vertex of a regular pentagon. Every minute, he randomly selects an adjacent vertex (each with probability $\\frac{1}{2}$) and walks along the edge to it. What is the probability that after $10$ minutes, he ends up where he had started?",
+   "answer": "\\frac{127}{512}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "A particular coin has a $\\frac{1}{3}$ chance of landing on heads (H), $\\frac{1}{3}$ chance of landing on tails (T), and $\\frac{1}{3}$ chance of landing vertically in the middle (M). When continuously flipping this coin, what is the probability of observing the continuous sequence HMMT before HMT?",
+   "answer": "\\frac{1}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Let $ABC$ be a triangle with $AB = AC = 5$ and $BC = 6$. Denote by $\\omega$ the circumcircle of $ABC$. We draw a circle $\\Omega$ which is externally tangent to $\\omega$ as well as to the lines $AB$ and $AC$ (such a circle is called an <em>$A$-mixtilinear excircle</em>). Find the radius of $\\Omega$.",
+   "answer": "\\frac{75}{8}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "For any positive integer $x$, define $\\text{Accident}(x)$ to be the set of ordered pairs $(s,t)$ with $s \\in \\{0,2,4,5,7,9,11\\}$ and $t \\in \\{1,3,6,8,10\\}$ such that $x+s-t$ is divisible by $12$. For any nonnegative integer $i$, let $a_i$ denote the number of $x \\in \\{0,1,\\ldots,11\\}$ for which $|\\text{Accident}(x)| = i$. Find\n$$a_0^2 + a_1^2 + a_2^2 + a_3^2 + a_4^2 + a_5^2.$$",
+   "answer": "26",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Let a sequence $\\{a_n\\}_{n=0}^{\\infty}$ be defined by $a_0 = \\sqrt{2}, a_1 = 2$, and $a_{n+1} = a_n a_{n-1}^2$ for $n \\geq 1$. The sequence of remainders when $a_0, a_1, a_2, \\cdots$ are divided by $2014$ is eventually periodic with some minimal period $p$ (meaning that $a_m = a_{m+p}$ for all sufficiently large integers $m$, and $p$ is the smallest such positive integer). Find $p$.",
+   "answer": "12",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Determine the number of sequences of sets $S_1$, $S_2$, $\\ldots$, $S_{999}$ such that\n$$S_1 \\subseteq S_2 \\subseteq \\cdots \\subseteq S_{999} \\subseteq \\{1, 2, \\ldots, 999\\}.$$\nHere $A \\subseteq B$ means that all elements of $A$ are also elements of $B$.",
+   "answer": "10^{2997}\\text{ OR }1000^{999}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "If you flip a fair coin $1000$ times, what is the expected value of the product of the number of heads and the number of tails?",
+   "answer": "249750",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Evaluate the infinite sum\n$$\\sum_{n=2}^{\\infty} \\log_2\\left(\\frac{1-\\frac{1}{n}}{1-\\frac{1}{n+1}}\\right).$$",
+   "answer": "-1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "Seven little children sit in a circle. The teacher distributes pieces of candy to the children in such a way that the following conditions hold.\n\n- Every little child gets at least one piece of candy.\n- No two little children have the same number of pieces of candy.\n- The numbers of candy pieces given to any two adjacent little children have a common factor other than $1$.\n- There is no prime dividing every little child's number of candy pieces.\n\nWhat is the smallest number of pieces of candy that the teacher must have ready for the little children?",
+   "answer": "44",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Let $ABC$ be a triangle with $AB = 13$, $BC = 14$, and $CA = 15$. We construct isosceles right triangle $ACD$ with $\\angle ADC = 90^\\circ$, where $D, B$ are on the same side of line $AC$, and let lines $AD$ and $CB$ meet at $F$. Similarly, we construct isosceles right triangle $BCE$ with $\\angle BEC = 90^\\circ$, where $E, A$ are on the same side of line $BC$, and let lines $BE$ and $CA$ meet at $G$. Find $\\cos \\angle AGF$.",
+   "answer": "-\\frac{5}{13}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "What is the smallest positive integer $n$ which cannot be written in any of the following forms?\n\n- $n = 1 + 2 + \\cdots + k$ for a positive integer $k$.\n- $n = p^k$ for a prime number $p$ and integer $k$.\n- $n = p + 1$ for a prime number $p$.\n- $n = pq$ for some distinct prime numbers $p$ and $q$",
+   "answer": "40",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Consider a permutation $(a_1, a_2, a_3, a_4, a_5)$ of $\\{1, 2, 3, 4, 5\\}$. We say the tuple $(a_1, a_2, a_3, a_4, a_5)$ is <em>flawless</em> if for all $1 \\leq i < j < k \\leq 5$, the sequence $(a_i, a_j, a_k)$ is <em>not</em> an arithmetic progression (in that order). Find the number of flawless $5$-tuples.",
+   "answer": "20",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "In triangle $ABC$, let the parabola with focus $A$ and directrix $BC$ intersect sides $AB$ and $AC$ at $A_1$ and $A_2$, respectively. Similarly, let the parabola with focus $B$ and directrix $CA$ intersect sides $BC$ and $BA$ at $B_1$ and $B_2$, respectively. Finally, let the parabola with focus $C$ and directrix $AB$ intersect sides $CA$ and $CB$ at $C_1$ and $C_2$, respectively.\n\nIf triangle $ABC$ has sides of length $5$, $12$, and $13$, find the area of the triangle determined by lines $A_1C_2$, $B_1A_2$ and $C_1B_2$.",
+   "answer": "\\frac{6728}{3375}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Let $x$ be a complex number such that $x + x^{-1}$ is a root of the polynomial $p(t) = t^3 + t^2 - 2t - 1$. Find all possible values of $x^7 + x^{-7}$.",
+   "answer": "2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Let $\\omega$ be a fixed circle with radius $1$, and let $BC$ be a fixed chord of $\\omega$ such that $BC = 1$. The locus of the incenter of $ABC$ as $A$ varies along the circumference of $\\omega$ bounds a region $\\mathcal{R}$ in the plane. Find the area of $\\mathcal{R}$.",
+   "answer": "\\pi\\left(\\frac{3-\\sqrt{3}}{3}\\right)-1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Suppose we keep rolling a fair $2014$-sided die (whose faces are labelled $1, 2, \\ldots, 2014$) until we obtain a value less than or equal to the previous roll. Let $E$ be the expected number of times we roll the die. Find the nearest integer to $100E$.",
+   "answer": "272",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Flat Albert and his buddy Mike are watching the game on Sunday afternoon. Albert is drinking lemonade from a two-dimensional cup which is an isosceles triangle whose height and base measure $9\\text{cm}$ and $6\\text{cm}$; the opening of the cup corresponds to the base, which points upwards. Every minute after the game begins, the following takes place: if $n$ minutes have elapsed, Albert stirs his drink vigorously and takes a sip of height $\\frac{1}{n^2}$ cm. Shortly afterwards, while Albert is busy watching the game, Mike adds cranberry juice to the cup until it's once again full in an attempt to create Mike's cranberry lemonade. Albert takes sips precisely every minute, and his first sip is exactly one minute after the game begins.\n\nAfter an infinite amount of time, let $A$ denote the amount of cranberry juice that has been poured (in square centimeters). Find the integer nearest $\\frac{27}{\\pi^2}A$.",
+   "answer": "26",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Let $f(x) = x^2 - 2$, and let $f^n$ denote the function $f$ applied $n$ times. Compute the remainder when $f^{24}(18)$ is divided by $89$.",
+   "answer": "47",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "How many ways can you remove one tile from a $2014 \\times 2014$ grid such that the resulting figure can be tiled by $1 \\times 3$ and $3 \\times 1$ rectangles?\n\n<em>Warning:</em> The next set of three problems will consist of estimation problems.",
+   "answer": "451584",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Pick a subset of at least four of the following geometric theorems, order them from earliest to latest by publication date, and write down their **labels** (a single capital letter) in that order. If a theorem was discovered multiple times, use the publication date corresponding to the geometer for which the theorem is named.\n\nC. (**Ceva**) Three cevians $AD$, $BE$, $CF$ of a triangle $ABC$ are concurrent if and only if $\\frac{BD}{DC}\\frac{CE}{EA}\\frac{AF}{FB} = 1$.\n\nE. (**Euler**) In a triangle $ABC$ with incenter $I$ and circumcenter $O$, we have $IO^2 = R(R-2r)$, where $r$ is the inradius and $R$ is the circumradius of $ABC$.\n\nH. (**Heron**) The area of a triangle $ABC$ is $\\sqrt{s(s-a)(s-b)(s-c)}$, where $s = \\frac{1}{2}(a+b+c)$.\n\nM. (**Menelaus**) If $D$, $E$, $F$ lie on lines $BC$, $CA$, $AB$, then they are collinear if and only if $\\frac{BD}{DC}\\frac{CE}{EA}\\frac{AF}{FB} = -1$, where the ratios are directed.\n\nP. (**Pascal**) Intersections of opposite sides of cyclic hexagons are collinear.\n\nS. (**Stewart**) Let $ABC$ be a triangle and $D$ a point on $BC$. Set $m = BD$, $n = CD$, $d = AD$. Then $man + dad = bmb + cnc$.\n\nV. (**Varignon**) The midpoints of the sides of any quadrilateral are the vertices of a parallelogram.\n\nIf your answer is a list of $4 \\le N \\le 7$ labels in a correct order, your score will be $(N-2)(N-3)$. Otherwise, your score will be zero.",
+   "answer": "\\text{HMPCVSE}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

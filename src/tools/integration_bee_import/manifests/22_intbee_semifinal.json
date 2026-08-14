@@ -1,0 +1,72 @@
+{
+ "contest_key": "intbee_semifinal",
+ "year": 2022,
+ "category": "MIT Integration Bee Semifinals",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int_0^\\infty \\frac{x(e^{-x}+1)}{e^x-1}\\,dx$$",
+   "answer": "\\frac{\\pi^2}{3}-1",
+   "printed_label": "Semifinal #1",
+   "printed_num": 1,
+   "source_pdf": "main_2022_semifinal.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int_0^\\infty x^5 e^{-x} \\sin x \\,dx$$",
+   "answer": "-15",
+   "printed_label": "Semifinal #1",
+   "printed_num": 2,
+   "source_pdf": "main_2022_semifinal.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_{\\frac{1}{2}}^{2} \\log\\left(\\frac{\\log(x+\\frac{1}{x})}{\\log(x^2-x+\\frac{17}{4})}\\right)\\,dx$$",
+   "answer": "-\\frac{3}{2}\\log 2",
+   "printed_label": "Semifinal #1",
+   "printed_num": 3,
+   "source_pdf": "main_2022_semifinal.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_2^{\\frac{5}{2}} \\frac{(x^3-3x)^3-3(x^3-3x)}{\\sqrt{x^2-4}}\\,dx$$",
+   "answer": "\\frac{2^9-2^{-9}}{9}",
+   "printed_label": "Semifinal #1",
+   "printed_num": 4,
+   "source_pdf": "main_2022_semifinal.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_{-1}^{1} ||||x| - \\frac{2}{3}| - \\frac{2}{3^2}| - \\frac{2}{3^3}| - \\cdots | \\,dx$$",
+   "answer": "\\frac{1}{7}",
+   "printed_label": "Semifinal # 2",
+   "printed_num": 1,
+   "source_pdf": "main_2022_semifinal.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int \\frac{1}{(x^2+1)^3}\\,dx$$",
+   "answer": "\\frac{3}{8}\\arctan(x) + \\frac{3x^3+5x}{8(x^2+1)^2}",
+   "printed_label": "Semifinal # 2",
+   "printed_num": 2,
+   "source_pdf": "main_2022_semifinal.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int_{-\\infty}^{\\infty} \\frac{1}{x^2 - 2x\\cot(x) + \\csc^2(x)}\\,dx$$",
+   "answer": "\\pi",
+   "printed_label": "Semifinal # 2",
+   "printed_num": 3,
+   "source_pdf": "main_2022_semifinal.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int_0^{\\frac{\\pi}{6}} \\log(\\sqrt{3}+\\tan x)\\,dx$$",
+   "answer": "\\frac{\\pi \\log(2)}{6}",
+   "printed_label": "Semifinal # 2",
+   "printed_num": 4,
+   "source_pdf": "main_2022_semifinal.pdf"
+  }
+ ],
+ "warnings": []
+}

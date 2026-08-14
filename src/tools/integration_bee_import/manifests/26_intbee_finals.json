@@ -1,0 +1,48 @@
+{
+ "contest_key": "intbee_finals",
+ "year": 2026,
+ "category": "MIT Integration Bee Finals",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\lim_{n\\to\\infty}\\int_0^1\\left(\\sum_{k=1}^n \\frac{1}{nx^2+kx+n}\\right)\\,dx$$",
+   "answer": "\\frac{5\\pi^2}{72}",
+   "printed_label": "Finals",
+   "printed_num": 1,
+   "source_pdf": "main_2026_finals.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int \\frac{dx}{(x-1)\\sqrt[4]{x^3+x}}$$",
+   "answer": "\\frac{1}{4\\sqrt[4]{2}}\\left(\\log\\left(\\frac{x+1-\\sqrt[4]{8x^3+8x}}{x+1+\\sqrt[4]{8x^3+8x}}\\right)+2\\arctan\\left(\\frac{\\sqrt[4]{8x^3+8x}}{x+1}\\right)\\right)",
+   "printed_label": "Finals",
+   "printed_num": 2,
+   "source_pdf": "main_2026_finals.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\lim_{n\\to\\infty}\\int_0^{2026} \\underbrace{\\log_{\\sqrt{2}}(x+\\log_{\\sqrt{2}}(x+\\cdots\\log_{\\sqrt{2}}(x+2026)\\cdots))}_{n\\,\\text{logs}}\\,dx$$",
+   "answer": "44806 - \\frac{4088}{\\log(2)}",
+   "printed_label": "Finals",
+   "printed_num": 3,
+   "source_pdf": "main_2026_finals.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_0^{1/4}\\left(\\left\\lfloor\\sqrt[4]{\\frac{1}{x}}-4\\right\\rfloor^2+\\left\\lfloor\\sqrt[4]{\\frac{1}{x}}-4\\right\\rfloor\\right)\\,dx$$",
+   "answer": "\\frac{3}{4}",
+   "printed_label": "Finals",
+   "printed_num": 4,
+   "source_pdf": "main_2026_finals.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_{-\\infty}^{\\infty}\\left(\\left(\\frac{1}{x-2}+\\frac{3}{x-4}+\\frac{5}{x-6}\\right)^{-2}+1\\right)^{-1}\\,dx$$",
+   "answer": "9\\pi",
+   "printed_label": "Finals",
+   "printed_num": 5,
+   "source_pdf": "main_2026_finals.pdf"
+  }
+ ],
+ "warnings": []
+}

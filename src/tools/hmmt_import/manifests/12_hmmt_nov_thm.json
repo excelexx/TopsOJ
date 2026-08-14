@@ -1,0 +1,90 @@
+{
+ "contest_key": "hmmt_nov_thm",
+ "year": 2012,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2012/nov/thm/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2012/nov/thm/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 9,
+  "raster": 1,
+  "latex": 0
+ },
+ "warnings": [],
+ "usage": {
+  "input_tokens": 16571,
+  "output_tokens": 2811
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "If $4^{4^4} = \\sqrt[128]{2^{2^{2^n}}}$, find $n$.",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "If $x^x = 2012^{2012^{2013}}$, find $x$.",
+   "answer": "2012^{2012}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Find the smallest positive integer $n$ such that $\\underbrace{2^{2^{\\cdot^{\\cdot^{\\cdot^{2}}}}}}_{n} > 3^{3^{3^3}}$. (The notation $\\underbrace{2^{2^{\\cdot^{\\cdot^{\\cdot^{2}}}}}}_{n}$ is used to denote a power tower with $n$ $2$'s. For example, $\\underbrace{2^{2^{\\cdot^{\\cdot^{\\cdot^{2}}}}}}_{n}$ with $n = 4$ would equal $2^{2^{2^2}}$.)",
+   "answer": "6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Find the sum of all real solutions for $x$ to the equation $(x^2 + 2x + 3)^{(x^2+2x+3)^{(x^2+2x+3)}} = 2012$.",
+   "answer": "-2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Given any positive integer, we can write the integer in base $12$ and add together the digits of its base $12$ representation. We perform this operation on the number $7^{6^{5^{4^{3^{2^{1}}}}}}$ repeatedly until a single base $12$ digit remains. Find this digit.",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "A rectangular piece of paper with vertices $ABCD$ is being cut by a pair of scissors. The pair of scissors starts at vertex $A$, and then cuts along the angle bisector of $DAB$ until it reaches another edge of the paper. One of the two resulting pieces of paper has $4$ times the area of the other piece. What is the ratio of the longer side of the original paper to the shorter side?",
+   "answer": "\\frac{5}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "The game of rock-scissors is played just like rock-paper-scissors, except that neither player is allowed to play paper. You play against a poorly-designed computer program that plays rock with $50\\%$ probability and scissors with $50\\%$ probability. If you play optimally against the computer, find the probability that after $8$ games you have won at least $4$.",
+   "answer": "\\frac{163}{256}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "In the game of rock-paper-scissors-lizard-Spock, rock defeats scissors and lizard, paper defeats rock and Spock, scissors defeats paper and lizard, lizard defeats paper and Spock, and Spock defeats rock and scissors, as shown in the below diagram. As before, if two players choose the same move, then there is a draw. If three people each play a game of rock-paper-scissors-lizard-Spock at the same time by choosing one of the five moves at random, what is the probability that one player beats the other two?\n\n<img src=\"/static/hmmt_nov_thm/2012/crops/12_hmmt_nov_thm_p08_fig.png\">",
+   "answer": "\\frac{12}{25}",
+   "figure_kind": "raster",
+   "figures": 1
+  },
+  {
+   "num": 9,
+   "md": "$64$ people are in a single elimination rock-paper-scissors tournament, which consists of a $6$-round knockout bracket. Each person has a different rock-paper-scissors skill level, and in any game, the person with the higher skill level will always win. For how many players $P$ is it possible that $P$ wins the first four rounds that he plays?\n\n(A <em>$6$-round knockout bracket</em> is a tournament which works as follows:\n\n(a) In the first round, all $64$ competitors are paired into $32$ groups, and the two people in each group play each other. The winners advance to the second round, and the losers are eliminated.\n\n(b) In the second round, the remaining $32$ players are paired into $16$ groups. Again, the winner of each group proceeds to the next round, while the loser is eliminated.\n\n(c) Each round proceeds in a similar way, eliminating half of the remaining players. After the sixth round, only one player will not have been eliminated. That player is declared the champion.)",
+   "answer": "49",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "In a game of rock-paper-scissors with $n$ people, the following rules are used to determine a champion:\n\n(a) In a round, each person who has not been eliminated randomly chooses one of rock, paper, or scissors to play.\n\n(b) If at least one person plays rock, at least one person plays paper, and at least one person plays scissors, then the round is declared a tie and no one is eliminated. If everyone makes the same move, then the round is also declared a tie.\n\n(c) If exactly two moves are represented, then everyone who made the losing move is eliminated from playing in all further rounds (for example, in a game with $8$ people, if $5$ people play rock and $3$ people play scissors, then the $3$ who played scissors are eliminated).\n\n(d) The rounds continue until only one person has not been eliminated. That person is declared the champion and the game ends.\n\nIf a game begins with $4$ people, what is the expected value of the number of rounds required for a champion to be determined?",
+   "answer": "\\frac{45}{14}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

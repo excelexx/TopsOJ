@@ -1,0 +1,168 @@
+{
+ "contest_key": "intbee_qual",
+ "year": 2014,
+ "category": "MIT Integration Bee Qualifier",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int_1^e \\log(x^2)\\,dx$$",
+   "answer": "2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 1,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int_{-9}^9 \\sin(\\sqrt[3]{x})\\,dx$$",
+   "answer": "0",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 2,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_0^\\infty \\frac{d}{dx}\\left[e^{1+x-x^2}\\right]\\,dx$$",
+   "answer": "-e",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 3,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_0^2 \\sqrt{x+\\sqrt{x+\\sqrt{x+\\cdots}}}\\,dx$$",
+   "answer": "\\frac{19}{6}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 4,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int \\sqrt{x}\\,e^{\\sqrt{x}}\\,dx$$",
+   "answer": "2\\,e^{\\sqrt{x}}(x-2\\sqrt{x}+2)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 5,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int \\sin(2x)\\cos(3x)\\,dx$$",
+   "answer": "\\frac{\\cos x}{2}-\\frac{\\cos 5x}{10}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 6,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int_0^{2\\pi} \\left|1+2\\sin x\\right|\\,dx$$",
+   "answer": "\\frac{2\\pi}{3}+4\\sqrt{3}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 7,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int x(1-x)^{2014}\\,dx$$",
+   "answer": "\\frac{(1-x)^{2016}}{2016}-\\frac{(1-x)^{2015}}{2015}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 8,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int \\operatorname{arcsinh}(x)$$",
+   "answer": "x\\operatorname{arcsinh}(x)-\\sqrt{x^2+1}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 9,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int_{-1}^0 \\frac{x^2}{x-1}\\,dx$$",
+   "answer": "\\frac{1}{2}-\\log 2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 10,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int x\\arctan x\\,dx$$",
+   "answer": "\\frac{1}{2}x^2\\arctan(x)-\\frac{x}{2}+\\frac{1}{2}\\arctan(x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 11,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int \\frac{dx}{x^2-15x-2014}$$",
+   "answer": "\\frac{1}{91}\\log\\left|\\frac{x-53}{x+38}\\right|",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 12,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int e^x\\left[\\log(1+x^2)-2(1+x)\\arctan x\\right]\\,dx$$",
+   "answer": "e^x\\left[\\log(1+x^2)-2x\\arctan x\\right]",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 13,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int (\\arcsin x)^2\\,dx$$",
+   "answer": "2\\sqrt{1-x^2}\\arcsin x-2x+x(\\arcsin x)^2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 14,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\int \\frac{\\sqrt{x^2-1}}{x}\\,dx$$",
+   "answer": "\\sqrt{x^2-1}-\\arctan\\sqrt{x^2-1}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 15,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int x\\sec^2(4x)\\,dx$$",
+   "answer": "\\frac{x\\tan(4x)}{4}+\\frac{\\log(\\cos(4x))}{16}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 16,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int \\frac{2}{6-11x+6x^2-x^3}\\,dx$$",
+   "answer": "2\\log(2-x)-\\log(x^2-4x+3)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 17,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int_0^1 \\frac{1}{\\left\\lfloor 1-\\log_2(1-x)\\right\\rfloor}\\,dx$$",
+   "answer": "\\log 2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 18,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int_0^{1/\\sqrt{3}} \\sqrt{x+\\sqrt{x^2+1}}\\,dx$$",
+   "answer": "\\frac{2}{3}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 19,
+   "source_pdf": "qual_2014_test.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int_0^{5\\pi/2} \\frac{dx}{2+\\cos x}$$",
+   "answer": "\\frac{7\\sqrt{3}\\pi}{9}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 20,
+   "source_pdf": "qual_2014_test.pdf"
+  }
+ ],
+ "warnings": []
+}

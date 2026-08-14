@@ -1,0 +1,93 @@
+{
+ "contest_key": "hmmt_nov_gen",
+ "year": 2023,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2023/nov/gen/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2023/nov/gen/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [
+  "problem 7: answer '(12,3,4), (6,5.4,7.6)' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 22631,
+  "output_tokens": 1599
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Four people are playing rock-paper-scissors. They each play one of the three options (rock, paper, or scissors) independently at random, with equal probability of each choice. Compute the probability that someone beats everyone else.\n\n(In rock-paper-scissors, a player that plays rock beats a player that plays scissors, a player that plays paper beats a player that plays rock, and a player that plays scissors beats a player that plays paper.)",
+   "answer": "\\frac{4}{27}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "A regular $n$-gon $P_1P_2\\ldots P_n$ satisfies $\\angle P_1P_7P_8 = 178^\\circ$. Compute $n$.",
+   "answer": "630",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Compute the number of positive four-digit multiples of $11$ whose sum of digits (in base ten) is divisible by $11$.",
+   "answer": "72",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Suppose that $a$ and $b$ are real numbers such that the line $y = ax + b$ intersects the graph of $y = x^2$ at two distinct points $A$ and $B$. If the coordinates of the midpoint of $AB$ are $(5, 101)$, compute $a + b$.",
+   "answer": "61",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "On an $8 \\times 8$ chessboard, $6$ black rooks and $k$ white rooks are placed on different cells so that each rook only attacks rooks of the opposite color. Compute the maximum possible value of $k$.\n\n(Two rooks <em>attack</em> each other if they are in the same row or column and no rooks are between them.)",
+   "answer": "14",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Let $ABCD$ be a square of side length $5$. A circle passing through $A$ is tangent to segment $CD$ at $T$ and meets $AB$ and $AD$ again at $X \\neq A$ and $Y \\neq A$, respectively. Given that $XY = 6$, compute $AT$.",
+   "answer": "\\sqrt{30}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Compute all ordered triples $(x, y, z)$ of real numbers satisfying the following system of equations:\n$$\\begin{array}{c} xy + z = 40 \\\\ xz + y = 51 \\\\ x + y + z = 19. \\end{array}$$",
+   "answer": "(12,3,4), (6,5.4,7.6)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Mark writes the expression $\\sqrt{d}$ for each positive divisor $d$ of $8!$ on the board. Seeing that these expressions might not be worth points on HMMT, Rishabh simplifies each expression to the form $a\\sqrt{b}$, where $a$ and $b$ are integers such that $b$ is not divisible by the square of a prime number. (For example, $\\sqrt{20}$, $\\sqrt{16}$, and $\\sqrt{6}$ simplify to $2\\sqrt{5}$, $4\\sqrt{1}$, and $1\\sqrt{6}$, respectively.) Compute the sum of $a + b$ across all expressions that Rishabh writes.",
+   "answer": "3480",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "An entry in a grid is called a <em>saddle point</em> if it is the largest number in its row and the smallest number in its column. Suppose that each cell in a $3 \\times 3$ grid is filled with a real number, each chosen independently and uniformly at random from the interval $[0,1]$. Compute the probability that this grid has at least one saddle point.",
+   "answer": "\\frac{3}{10}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Let $ABCD$ be a convex trapezoid such that $\\angle ABC = \\angle BCD = 90^\\circ$, $AB = 3$, $BC = 6$, and $CD = 12$. Among all points $X$ inside the trapezoid satisfying $\\angle XBC = \\angle XDA$, compute the minimum possible value of $CX$.",
+   "answer": "\\sqrt{113}-\\sqrt{65}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

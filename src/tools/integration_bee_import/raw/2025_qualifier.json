@@ -1,0 +1,174 @@
+{
+ "source": "qualifier",
+ "year": 2025,
+ "round_slug": "qualifier",
+ "pdf": "qual_2025_test.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2025_test.pdf",
+ "answers_url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2025_answers.pdf",
+ "problems": [
+  {
+   "printed_num": 1,
+   "position": 1,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x+\\sqrt{x}}{1+\\sqrt{x}}\\,dx$$",
+   "answer": "\\frac{2}{3}x^{3/2}"
+  },
+  {
+   "printed_num": 2,
+   "position": 2,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{e^{x+1}}{e^x+1}dx$$",
+   "answer": "e\\log(e^x+1)"
+  },
+  {
+   "printed_num": 3,
+   "position": 3,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sqrt[3]{3\\sin(x)-\\sin(3x)}\\,dx$$",
+   "answer": "-\\sqrt[3]{4}\\cos(x)"
+  },
+  {
+   "printed_num": 4,
+   "position": 4,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_1^{e^e} \\frac{\\log\\left(x^{\\log(x^x)}\\right)}{x^2}\\,dx$$",
+   "answer": "\\frac{e^3}{3}"
+  },
+  {
+   "printed_num": 5,
+   "position": 5,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-\\pi/2}^{\\pi/2} \\cos(20x)\\sin(25x)\\,dx$$",
+   "answer": "0"
+  },
+  {
+   "printed_num": 6,
+   "position": 6,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2\\pi} \\sin(x)\\cos(x)\\tan(x)\\cot(x)\\sec(x)\\csc(x)\\,dx$$",
+   "answer": "2\\pi"
+  },
+  {
+   "printed_num": 7,
+   "position": 7,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x\\log(x)\\cos(x)-\\sin(x)}{x\\log^2(x)}\\,dx$$",
+   "answer": "\\frac{\\sin(x)}{\\log(x)}"
+  },
+  {
+   "printed_num": 8,
+   "position": 8,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_1^2 \\left(2^{x-1}+\\log_2(2x)\\right)dx$$",
+   "answer": "3"
+  },
+  {
+   "printed_num": 9,
+   "position": 9,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 x^{2024}(1-x^{2025})^{2025}\\,dx$$",
+   "answer": "\\frac{1}{2025\\cdot 2026}"
+  },
+  {
+   "printed_num": 10,
+   "position": 10,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{10} x\\left(x-\\frac{1}{2}\\right)(x-1)\\,dx$$",
+   "answer": "2025"
+  },
+  {
+   "printed_num": 11,
+   "position": 11,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{20} \\left\\lceil \\frac{\\lfloor x\\rfloor}{2}\\right\\rceil\\,dx$$",
+   "answer": "100"
+  },
+  {
+   "printed_num": 12,
+   "position": 12,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sqrt[3/1]{x\\sqrt[4/2]{x\\sqrt[5/3]{x\\sqrt[6/4]{\\cdots}}}}\\,dx$$",
+   "answer": "\\frac{x^2}{2}"
+  },
+  {
+   "printed_num": 13,
+   "position": 13,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{e^{2x}\\left(x^2+x\\right)}{(xe^x)^4+1}\\,dx$$",
+   "answer": "\\frac{1}{2}\\arctan(x^2e^{2x})"
+  },
+  {
+   "printed_num": 14,
+   "position": 14,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\left(\\sec^4(x)-\\tan^4(x)\\right)\\,dx$$",
+   "answer": "2\\tan(x)-x"
+  },
+  {
+   "printed_num": 15,
+   "position": 15,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 \\sqrt{x(1-x)}\\,dx$$",
+   "answer": "\\frac{\\pi}{8}"
+  },
+  {
+   "printed_num": 16,
+   "position": 16,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{\\sin(4x)\\cos(x)}{\\cos(2x)\\sin(x)}\\,dx$$",
+   "answer": "2x+\\sin(2x)"
+  },
+  {
+   "printed_num": 17,
+   "position": 17,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sin(x)\\sinh(x)\\,dx$$",
+   "answer": "\\frac{1}{2}(\\sin(x)\\cosh(x)-\\cos(x)\\sinh(x))"
+  },
+  {
+   "printed_num": 18,
+   "position": 18,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{\\pi/3} \\sin(x)\\cos\\left(\\frac{\\pi}{3}-x\\right)\\,dx$$",
+   "answer": "\\frac{\\pi}{4\\sqrt{3}}"
+  },
+  {
+   "printed_num": 19,
+   "position": 19,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\left(\\cos(x)+\\cos\\left(x+\\frac{2\\pi}{3}\\right)+\\cos\\left(x-\\frac{2\\pi}{3}\\right)\\right)^2\\,dx$$",
+   "answer": "0"
+  },
+  {
+   "printed_num": 20,
+   "position": 20,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 \\left(\\sum_{k=1}^{\\infty}(-1)^k x^{2k}\\right)\\,dx$$",
+   "answer": "\\frac{\\pi}{4}-1"
+  }
+ ],
+ "tokens": {
+  "input": 19072,
+  "output": 2293
+ }
+}

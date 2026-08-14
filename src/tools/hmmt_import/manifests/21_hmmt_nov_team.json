@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_team",
+ "year": 2021,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2021/nov/team/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2021/nov/team/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 9,
+  "raster": 0,
+  "latex": 1
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 19654,
+  "output_tokens": 2072
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Let $ABCD$ be a parallelogram. Let $E$ be the midpoint of $AB$ and $F$ be the midpoint of $CD$. Points $P$ and $Q$ are on segments $EF$ and $CF$, respectively, such that $A$, $P$, and $Q$ are collinear. Given that $EP = 5$, $PF = 3$, and $QF = 12$, find $CQ$.",
+   "answer": "8",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Joey wrote a system of equations on a blackboard, where each of the equations was of the form $a + b = c$ or $a \\cdot b = c$ for some variables or integers $a, b, c$. Then Sean came to the board and erased all of the plus signs and multiplication signs, so that the board reads:\n\n$$\\begin{array}{cc} x & z = 15 \\\\ x & y = 12 \\\\ x & x = 36 \\end{array}$$\n\nIf $x, y, z$ are integer solutions to the original system, find the sum of all possible values of $100x + 10y + z$.",
+   "answer": "2037",
+   "figure_kind": "latex",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Suppose $m$ and $n$ are positive integers for which\n\n- the sum of the first $m$ multiples of $n$ is $120$, and\n- the sum of the first $m^3$ multiples of $n^3$ is $4032000$.\n\nDetermine the sum of the first $m^2$ multiples of $n^2$.",
+   "answer": "20800",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Find the number of $10$-digit numbers $\\overline{a_1a_2\\cdots a_{10}}$ which are multiples of $11$ such that the digits are non-increasing from left to right, i.e. $a_i \\geq a_{i+1}$ for each $1 \\leq i \\leq 9$.",
+   "answer": "2001",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "How many ways are there to place $31$ knights in the cells of an $8 \\times 8$ unit grid so that no two attack one another?\n\n(A knight attacks another knight if the distance between the centers of their cells is exactly $\\sqrt{5}$.)",
+   "answer": "68",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "The <em>taxicab distance</em> between points $(x_1, y_1)$ and $(x_2, y_2)$ is $|x_2 - x_1| + |y_2 - y_1|$. A regular octagon is positioned in the $xy$ plane so that one of its sides has endpoints $(0,0)$ and $(1,0)$. Let $S$ be the set of all points inside the octagon whose taxicab distance from some octagon vertex is at most $\\frac{2}{3}$. The area of $S$ can be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$. Find $100m + n$.",
+   "answer": "2309",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Let $f(x) = x^3 + 3x - 1$ have roots $a, b, c$. Given that\n$$\\frac{1}{a^3+b^3} + \\frac{1}{b^3+c^3} + \\frac{1}{c^3+a^3}$$\ncan be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$, find $100m + n$.",
+   "answer": "3989",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Paul and Sara are playing a game with integers on a whiteboard, with Paul going first. When it is Paul's turn, he can pick any two integers on the board and replace them with their product; when it is Sara's turn, she can pick any two integers on the board and replace them with their sum. Play continues until exactly one integer remains on the board. Paul wins if that integer is odd, and Sara wins if it is even.\n\nInitially, there are $2021$ integers on the board, each one sampled uniformly at random from the set $\\{0, 1, 2, 3, \\ldots, 2021\\}$. Assuming both players play optimally, the probability that Paul wins is $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$. Find the remainder when $m + n$ is divided by $1000$.",
+   "answer": "383",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $N$ be the smallest positive integer for which\n$$x^2 + x + 1 \\quad \\text{divides} \\quad 166 - \\sum_{d|N,\\ d>0} x^d.$$\nFind the remainder when $N$ is divided by $1000$.",
+   "answer": "672",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Three faces $\\mathcal{X}$, $\\mathcal{Y}$, $\\mathcal{Z}$ of a unit cube share a common vertex. Suppose the projections of $\\mathcal{X}$, $\\mathcal{Y}$, $\\mathcal{Z}$ onto a fixed plane $\\mathcal{P}$ have areas $x$, $y$, $z$, respectively. If $x : y : z = 6 : 10 : 15$, then $x + y + z$ can be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$. Find $100m + n$.",
+   "answer": "3119",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

@@ -1,0 +1,351 @@
+{
+ "contest_key": "naboj",
+ "year": 2025,
+ "edition": 28,
+ "source_page": "https://math.naboj.org/gb/en/archive/28/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "Let the letters in the rectangles be different non-zero digits. Each intersection of two rectangles contains the sum of the respective letters. Find the value of the five-digit number $NABOJ$.\n\n<img src=\"/static/naboj/simple_sums-f9e64cbbc608a6a7.png\" alt=\"Diagram for this problem\">",
+   "answer": "14325",
+   "figures": 1
+  },
+  {
+   "num": 2,
+   "md": "How many complete rotations must gear $C$ make for all the three gears to return to their original positions?\n\n<img src=\"/static/naboj/gears_abc-369609b450bddff8.png\" alt=\"Diagram for this problem\">",
+   "answer": "14",
+   "figures": 1
+  },
+  {
+   "num": 3,
+   "md": "What is the largest ten-digit number in which every pair of identical digits has at least one smaller digit between them?",
+   "answer": "9897989698",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "What is the smallest sidelength of a square that can be completely covered without overlap using multiple copies of the right-angled L-shape shown below?\n\n<img src=\"/static/naboj/Square_tiling-1604a70f79a08847.png\" alt=\"Diagram for this problem\">",
+   "answer": "6",
+   "figures": 1
+  },
+  {
+   "num": 5,
+   "md": "In an isosceles trapezoid $ABCD$ with bases $AB$ and $CD$, the sidelengths satisfy $BC=CD=AD$. Additionally, let $S$ be the midpoint of $DC$ and $X$ a point on $AB$ such that $XS$ is parallel to $BC$. Given that the perimeter of $ABCD$ is $50$ and the perimeter of $AXSD$ is $38$, find the perimeter of the parallelogram $XBCS$.\n\n<img src=\"/static/naboj/trapezoid_with_cut-8c787fc41ef1f720.png\" alt=\"Diagram for this problem\">",
+   "answer": "36",
+   "figures": 1
+  },
+  {
+   "num": 6,
+   "md": "Elaine selected a two-digit number, with no zeros, and multiplied it by its reverse. The result was a four-digit number that started with $3$ and ended with $7$. What was the larger of the two numbers she multiplied?",
+   "answer": "93",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Kurt is playing a card game with a standard $52$-card deck ($13$ ranks of the $4$ suits). In each turn, a player can either draw a card or play a card from their hand that shares either the same rank or the same suit as the card on top of the playing pile. In the previous rounds, Kurt was very unlucky and ended up drawing many cards, which got him wondering: What is the minimum number of cards $N$ that he must have in his hand such that, no matter which $N$ cards he holds and regardless of the card on top of the playing pile, he is guaranteed to be able to play at least one card?",
+   "answer": "37",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Heptagon $ABCDEFG$ is composed of six polygons sharing a common vertex $S$: three equilateral triangles ($ABS$, $CDS$, $FGS$), two isosceles right triangles ($BCS$, $GAS$ with right angle at $C$, $G$, respectively), and a square ($DEFS$). Find the measure of angle $SAE$ in degrees.\n\n<img src=\"/static/naboj/angle_in_heptagon-04b91553677d5a64.png\" alt=\"Diagram for this problem\">",
+   "answer": "15^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 9,
+   "md": "Consider the given triangular grid, where two tiles are shaded in grey. How many triangles can be drawn along the grid lines such that they do not contain either of the grey tiles?\n\n<img src=\"/static/naboj/many_triangles-b10061b108291892.png\" alt=\"Diagram for this problem\">",
+   "answer": "34",
+   "figures": 1
+  },
+  {
+   "num": 10,
+   "md": "We call a four-digit number intriguing if it has the following property: when its hundreds digit is removed, the resulting three-digit number is one-ninth of the original four-digit number. For example, the number $2025$ is intriguing, since $225=\\frac{1}{9}\\cdot 2025$. Find the largest intriguing four-digit number.",
+   "answer": "6075",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "A cargo ship is designed to carry three types of liquids simultaneously: ethanol, oil, and mercury. Each liquid has its own maximum capacity: $10$ tons of ethanol, $30$ tons of oil, and $60$ tons of mercury. On its journey from Prague to Hamburg, the ship is loaded with a total of $85$ tons of freight, consisting of these liquids. On the return trip, the ship carries the same amount of ethanol, twice the amount of oil, and one-third the amount of mercury compared to the first journey. How much freight, in tons, does the ship carry on its return trip?",
+   "answer": "60",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Determine the number of distinct ways to cover the gray shape in the diagram using non-overlapping dominoes, where each domino covers exactly two adjacent squares. A single domino (shown as a white rectangle for reference) can be rotated to fit.\n\n<img src=\"/static/naboj/domino_coverage-61828346211e7eb5.png\" alt=\"Diagram for this problem\">\n\nNote: Arrangements that differ by rotation or reflection of the entire shape are considered distinct, and no domino may extend beyond the boundaries of the shape.",
+   "answer": "8",
+   "figures": 1
+  },
+  {
+   "num": 13,
+   "md": "A cube-shaped package is wrapped with tape such that the width of the tape is smaller than the package edge. The dark gray regions on the surface (including those not visible in the picture) have a total area of $216\\,{\\text{cm}}^2$. The area of the light gray regions on the surface is half the size of the area not covered by the tape. Determine the edge length of the package in centimeters.\n\n<img src=\"/static/naboj/cube_shaped_package-7a2ee4292e1705c6.png\" alt=\"Diagram for this problem\">",
+   "answer": "30",
+   "figures": 1
+  },
+  {
+   "num": 14,
+   "md": "A shop sells pens, notebooks, and rulers. The price of a notebook is equal to the combined price of a pen and a ruler. If the price of a ruler were increased by $50\\%$, it would equal the combined price of a pen and a notebook. By what percentage should the price of a pen be increased so that it equals the combined price of a notebook and a ruler?",
+   "answer": "800\\%",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Let $\\gcd (a,b)$ and $\\operatorname{lcm}(a,b)$ denote the greatest common divisor and the least common multiple of integers $a$ and $b$, respectively. Evaluate the following expression:$\\operatorname{lcm}(2025,\\operatorname{lcm}(2024,\\gcd (2023,\\gcd (2022,\\ldots \\operatorname{lcm}(4,\\gcd (3,\\gcd (2,1)))\\ldots \\,)))).$\n\nThe operations $\\gcd$ and $\\operatorname{lcm}$ alternate every two steps, with a total of 1012 $\\gcd$ computations and 1012 $\\operatorname{lcm}$ computations in the entire expression. For example, if there were only two occurrences of each operation, the expression would be $\\operatorname{lcm}(5,\\operatorname{lcm}(4,\\gcd (3,\\gcd (2,1))))$.",
+   "answer": "4098600",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "In the picture, there are three rectangles with regularly inscribed congruent circles and a line passing through the upper right corners of the rectangles. The middle part of the picture is hidden. How many circles are there in the gray rectangle?\n\n<img src=\"/static/naboj/too_wide_picture-d289d028a2cfcd7f.png\" alt=\"Diagram for this problem\">",
+   "answer": "12",
+   "figures": 1
+  },
+  {
+   "num": 17,
+   "md": "Tyler ran an $18\\,km$ circuit. He started at a steady pace but, feeling fatigued at some point, he slowed his pace by $25\\%$ for the remainder of the run. After completing the run, Tyler checked his smart watch and discovered that he spent twice as much time running at the slower pace as he did at the faster pace. What distance (in kilometers) did Tyler cover before slowing down?",
+   "answer": "7.2",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Kathy, Laura, Megan, Natalie, and Olivia are arranging themselves into a single line for a group photo in front of a huge Náboj monument. However, there are strict conditions for who can stand where:\n- Natalie must stand to the right of Kathy, Megan, and Olivia,\n- Megan must stand to the left of Kathy, Natalie, and Olivia.\n\nIn how many ways can the five ladies arrange themselves for this fabulous picture?",
+   "answer": "10",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "A castle is constructed with five towers connected by straight walls, with the wall lengths measuring 50 cubits, 70 cubits, 90 cubits, 110 cubits, and 130 cubits. The walls can be arranged in any order. What is the length (in cubits) of the longest possible straight shot an archer could make inside the castle, considering the best arrangement of the walls for this purpose?Note: The thickness of the castle walls and the dimensions of the towers are considered negligible, and the shot distance is measured as a horizontal straight-line distance.",
+   "answer": "220",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Pauline has $8$ cards, each labelled with a unique digit from $1$ to $8$. She arranges all the cards to create two four-digit numbers. What is the smallest possible positive difference between these two numbers?",
+   "answer": "247",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Grandma Joan has decided to plant a hexagonal arrangement of six flower beds using two types of flowers: violets and daisies. Each of the six beds positioned in a regular hexagon can be planted with either violets or daisies. One such arrangement is shown in the picture. In how many ways can she arrange the plantings so that there is at least one pair of adjacent beds with the same type of flower?Note: Arrangements that differ by any symmetry (rotation or reflection) are still considered different. Each of the six flower-bed positions is treated as distinct.\n\n<img src=\"/static/naboj/hexagonal_flower_bed-eae3eed875f3873a.png\" alt=\"Diagram for this problem\">",
+   "answer": "62",
+   "figures": 1
+  },
+  {
+   "num": 22,
+   "md": "From a circular sheet of paper, Erich cut out the rectangular piece so that one corner of the rectangle is located at the center of the circle, the opposite corner lies on the circumference of the circle, and the remaining two corners lie on two distinct radial lines extending from the center, positioned at distances of $1\\,dm$ and $2\\,dm$ from the circumference along these lines. What is the area of the circular sheet that remains after the cut (in ${dm}^2$)?\n\n<img src=\"/static/naboj/viewing_platform_new-6a548d034d102140.png\" alt=\"Diagram for this problem\">",
+   "answer": "25\\pi -12",
+   "figures": 1
+  },
+  {
+   "num": 23,
+   "md": "Grandmaster Náboicus, the unparalleled virtuoso of essence blending, is about to craft the legendary Algemy—a flawless fusion of Algebra and Alchemy, mixed in a perfect $1:1$ ratio. To achieve this, he begins with the following ingredients:\n- Algebry: Composed of $80\\%$ Algebra and $20\\%$ Alchemy, with a total mass of $10\\,mg$,\n- Alchema: Composed of $30\\%$ Algebra and $70\\%$ Alchemy, with a total mass of $14\\,mg$.\n\nWith these resources at his disposal, how much Algemy can Náboicus produce at most (in $mg$)?Note: Náboicus cannot isolate the components of a mixture at any point during the process, he can only further mix the available substances.",
+   "answer": "\\frac{70}{3}",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "A number $K=n^2$ is a $4$-digit perfect square with all its digits less than $7$. If each digit of $K$ is increased by $3$, another perfect square is obtained. Find $n$.",
+   "answer": "34",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Let $X$, $Y$ be two opposite vertices of a cube of sidelength $1$ and let $C$ be a right cylinder whose surface contains all the vertices of the cube so that $X$ and $Y$ are centers of the circular bases of $C$. What is the volume of $C$?",
+   "answer": "\\frac{2\\pi \\sqrt{3}}{3}",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "In a village of 60 people, each person belongs to one of three types: truth-tellers, who always tell the truth; liars, who always lie; and normal people, who are free to answer however they prefer. Everyone in the village knows everyone else’s type. An outsider asked all the villagers two questions:1.“Are there at least 31 truth-tellers?” – and received exactly 43 positive replies.2.“Are there at least 31 liars?” – and received exactly 39 positive replies.What is the minimum number of normal people in the village?",
+   "answer": "13",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Four teams, $A$, $B$, $C$, and $D$, participated in a round-robin tournament where each pair of teams played exactly one match. The winner of each match was awarded either 1 or 2 points, depending on the margin of their victory, while the losing team did not get any points. There were no draws. After all the matches, a table like the example one below was created, showing the results of all the matches. If we know that one team ended with 4 points, while the remaining three teams each had 1 point, how many such tables could fit this final scoring distribution?\n\n<img src=\"/static/naboj/tournament_results-7cbaeb52a832fa38.png\" alt=\"Diagram for this problem\">\n\nNote: The arrangement of the teams ($A$, $B$, $C$, and $D$) in the table is fixed, meaning that the labels for rows and columns do not change.",
+   "answer": "24",
+   "figures": 1
+  },
+  {
+   "num": 28,
+   "md": "Julia wrote the number $2025$ as a sum of $M$ terms, where each term is a power of $10$ (i.e., $10^n$, where $n$ is a non-negative integer). The terms in the sum may repeat. How many different values can $M$ take?",
+   "answer": "225",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Max and Paul are standing back-to-back on a train station platform. A freight train traveling at a constant speed passes by them. The moment the front of the train aligns with their position, both Max and Paul start walking in opposite directions at the same constant speed. The rear of the train reaches Max when he is $45$ meters from his starting point, and shortly afterwards, it reaches Paul when he is $60$ meters from his starting point. How long is the train in meters?",
+   "answer": "360",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "An isosceles right triangle $ABC$ with a right angle at $C$ is folded along a segment $XY$ such that vertex $C$ is mapped to a point $C^{\\prime}$ on side $AB$. Additionally, it is given that $BC^{\\prime}=BX$. Find the measure of angle $C^{\\prime}YX$ in degrees.\n\n<img src=\"/static/naboj/folded_triangle-e80192e85d6cdac6.png\" alt=\"Diagram for this problem\">",
+   "answer": "33.75^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 31,
+   "md": "Consider the sequence of all strictly increasing $4$-tuples with entries in the set $\\{0,1,2,\\ldots ,15\\}$, arranged in lexicographic order:\n\n$(0,1,2,3),(0,1,2,4),(0,1,2,5),\\ldots ,(12,13,14,15).$That is, $(a_1,a_2,a_3,a_4)$ appears earlier than $(b_1,b_2,b_3,b_4)$ in this sequence if and only if\n\n$a_1Find the position of the tuple $(2,4,7,14)$ in the sequence.",
+   "answer": "911",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Two farmers, Adam and Bettina, sold apples at the market. Together, they brought a total of $100$ apples. Adam sold his apples at a price of $a$ coins per apple, while Bettina sold hers at $b$ coins per apple. After selling all their apples, they each earned the same total amount. Adam then remarked that if he had sold his apples at Bettina’s price of $b$ coins per apple, he would have earned $45$ coins. Bettina added that if she had sold her apples at Adam’s price of $a$ coins per apple, she would have earned $20$ coins. What is the number of apples sold by Adam?",
+   "answer": "60",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Sue dreamed of a fascinating number. It is the largest three-digit number with a unique property: it equals the sum of its hundreds digit, the square of its tens digit, and the cube of its units digit. Can you determine the number Sue dreamed of?",
+   "answer": "598",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "Each side of a quadrilateral $ABCD$ is divided into three equal parts by two points. Specifically:\n- Point $E$ lies on segment $AD$, such that $AE:ED=2:1$.\n- Point $H$ lies on segment $CD$, such that $CH:HD=2:1$.\n- Point $F$ lies on segment $AB$, such that $AF:FB=2:1$.\n- Point $G$ lies on segment $CB$, such that $CG:GB=2:1$.\n\nA point $P$ lies inside the quadrilateral, splitting it into four smaller quadrilaterals. The areas of three of these quadrilaterals are given in the diagram. Determine the area of the fourth quadrilateral, $PFBG$.\n\n<img src=\"/static/naboj/quadrangle_trisected-ce33a12aceadb710.png\" alt=\"Diagram for this problem\">",
+   "answer": "42",
+   "figures": 1
+  },
+  {
+   "num": 35,
+   "md": "A ring of twelve squares is formed by removing the four central squares from a $4\\times 4$ board. In how many ways can four squares be chosen in the ring such that at least one square is selected from each side of the ring?Note: Each corner square belongs to two sides. Choices differing only by symmetry (rotations or reflections of the ring) are considered distinct.",
+   "answer": "237",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Three circles with radii 1, 2, and 3, respectively, are externally tangent to each other, as shown in the figure. Determine the area of the triangle formed by the three points of tangency.\n\n<img src=\"/static/naboj/123_circle_triangle-06980624ec3246ea.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{6}{5}",
+   "figures": 1
+  },
+  {
+   "num": 37,
+   "md": "Agnes drew a regular $n$-gon with $n>3$ and counted its diagonals. She observed that the total number of diagonals was a multiple of $2025$. What is the smallest possible value of $n$ that satisfies this condition?Note: The sides of the $n$-gon are not counted as diagonals.",
+   "answer": "300",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "David embarks on a journey along the paths in the diagram below. He starts at node $A$ and ends at node $B$. He must follow the direction of the arrows on the diagram, except for one rebellious move where he deliberately travels against the direction of an arrow. This rebellious move must occur exactly once during his journey, even if it means temporarily leaving the final destination. David is allowed to use any arrow more than once as he navigates the diagram. In how many distinct ways can David complete his journey under these conditions?\n\n<img src=\"/static/naboj/rebel_david_tikz-0562997a26245210.png\" alt=\"Diagram for this problem\">",
+   "answer": "84",
+   "figures": 1
+  },
+  {
+   "num": 39,
+   "md": "In the following computation, different letters stand for different non-zero digits.$\\begin{array}{cccccc} & N & N & N & N & N \\\\ & + & A & A & A & A \\\\ & & + & B & B & B \\\\ & & & + & O & O \\\\ & & & & + & J \\\\ & - & 2 & 0 & 2 & 5 \\\\ & & & & & \\\\ = & N & A & B & O & J \\end{array}$\n\nDetermine the largest possible value of the five-digit number $NABOJ$.",
+   "answer": "18249",
+   "figures": 0
+  },
+  {
+   "num": 40,
+   "md": "Five hundred Náboj organizers were voting on competition problems. For each problem, every organizer present voted either in favour of it or against it. However, after just the first problem, some organizers who voted in favour of the problem found the process so tiresome that they decided to leave the room. At the same time, none of those voting against the first problem left. In the vote on the second problem, the same number of organizers voted in favour of it as in the first vote, but the number of votes against the problem was only one-third of the votes against the first problem. Additionally, it is known that exactly 120 organizers voted in favour of both problems and 70 voted against both problems. How many organizers left the room after the first vote?",
+   "answer": "150",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "Determine the number of pairs $(a,b)$ of positive integers satisfying $a\\le b$ and such that $\\gcd (a,b)$, together with $a$ and $b$, can be arranged into an arithmetic sequence whose sum is $2025$.Note: An arithmetic sequence is a sequence of numbers where the difference between one number and the next one is always the same.",
+   "answer": "12",
+   "figures": 0
+  },
+  {
+   "num": 42,
+   "md": "Each team in Kindergarten Náboj is initially given the first $3$ problems from a pool of $16$ numbered problems. Every team has its own pool but all the pools contain the same $16$ problems numbered in the same way. When a team solves a problem, it gets replaced by the problem from that team’s problem pool with the lowest available number. After the competition, it turned out that no two teams solved exactly the same set of problems. What is the maximal number of teams that took part in this competition?",
+   "answer": "697",
+   "figures": 0
+  },
+  {
+   "num": 43,
+   "md": "Let $a$, $b$, $c$, $d$ be real numbers such that\n\n$\\begin{array}{cccc} 2a+2b-ab & =2025,\\qquad & & \\qquad \\\\ 2b+2c-bc & =47,\\qquad & & \\qquad \\\\ 2c+2d-cd & =5.\\qquad & & \\qquad \\end{array}$Find the value of $2a+2d-ad$.",
+   "answer": "51",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "Let $M$ be the midpoint of the side $AB$ of a regular heptagon $ABCDEFG$. Circle centered at $M$ and passing through $A$ intersects the circumcircle of triangle $AME$ at a point $X$ lying inside the heptagon. What is the size (in degrees) of the acute angle between the tangents to the two circles at $X$?\n\n<img src=\"/static/naboj/Tangents_angle_in_heptagon-f0d4da81f63928b1.png\" alt=\"Diagram for this problem\">",
+   "answer": "540^{\\circ}/7",
+   "figures": 1
+  },
+  {
+   "num": 45,
+   "md": "Compute the sum of the values ${(\\pm 1\\pm 2\\pm 4\\pm \\cdots \\pm 2^{99})}^2$ over all possible choices of the 100 signs.",
+   "answer": "\\frac{2^{100}\\cdot (4^{100}-1)}{3}",
+   "figures": 0
+  },
+  {
+   "num": 46,
+   "md": "Two cars, connected by a rubber band, are traveling along a square-shaped road, as shown in the picture. Initially, both cars start together at one corner of the square. Each car then travels indefinitely at a constant integer speed. The rubber band is extremely elastic but will break if stretched across the exact diagonal of the square. The slower car moves at a speed of $24\\,km/h$, while the faster car travels at a speed of $n\\,km/h$, both in the same direction. Determine the smallest integer value of $n$ greater than 24 such that the rubber band will never break.\n\n<img src=\"/static/naboj/extreme_rubber_band-6e88e991bf233f9e.png\" alt=\"Diagram for this problem\">",
+   "answer": "56",
+   "figures": 1
+  },
+  {
+   "num": 47,
+   "md": "At a table, $2025$ players are playing a game. At the end of each round, the losing player gives each of the other players a number of coins equal to the number they currently possess (so different players can receive different amounts of money). After $2025$ rounds, each player has exactly $2^{3000}$ coins. Moreover, no player had debts at any point during the game. If each player lost exactly one round, determine the initial number of coins held by the player who lost the first round.",
+   "answer": "2^{975}+2025\\cdot 2^{2999}",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "Gleb has three identical paper models of the lateral surface of a right cone (excluding the base). The base of the cone is a circular disc perpendicular to the axis connecting its center to the cone’s vertex, but this disc is not part of the paper models. First, Gleb placed two of the cone surfaces vertex-to-vertex so that they shared a line segment along their lateral surfaces. He cut both along this segment and joined the two surfaces to create a larger cone surface (as shown in the picture). The volume of the full cone corresponding to this larger surface was $10$. Next, Gleb joined this larger cone surface with the third original cone surface in the same way, expecting to measure the volume of the resulting cone. However, he realized the resulting volume was zero. What was the volume of the original cone?\n\n<img src=\"/static/naboj/Joining_cones-43a10eee88caedc3.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\sqrt{10}",
+   "figures": 1
+  },
+  {
+   "num": 49,
+   "md": "For how many positive integers $n$ less or equal to $200$ has the equation$5\\lfloor \\frac{x}{5}\\rfloor -n\\lfloor \\frac{x}{n}\\rfloor =1$\n\nat least one integer solution $x$ with $1\\le x\\le 200$?Note: The symbol $\\lfloor t\\rfloor$ denotes the greatest integer less than or equal to the real number $t$.",
+   "answer": "82",
+   "figures": 0
+  },
+  {
+   "num": 50,
+   "md": "Adam has an unlimited supply of 20-sided dice, each numbered from 1 to 20. He rolls a chosen number of dice at once, aiming to achieve exactly one or two ones in a single throw. What number of dice should Adam roll to maximize his probability of success?",
+   "answer": "28",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "Let $D$ be an inner point of side $AC$ of triangle $ABC$ such that $AD=BC$ and $BD=CD$. Furthermore, $\\angle BAC=30^{\\circ}$. Determine the measure of angle $DBA$ (in degrees).",
+   "answer": "30^{\\circ}, 110^{\\circ} (2 solutions)",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "Let $f$ be a function that assigns a non-negative integer to each pair of non-negative integers and is defined by the following conditions:1.For every $x$: $f(x,x)=0$.2.For every $x,y$: $f(x,y)=f(y,x)$.3.For every $x,y$: $f(2x,2y)=f(x,y)$.4.For every $x,y$: $f(2x+1,2y+1)=f(x,y)$.5.For every $x,y$: $f(2x+1,2y)=f(x,y)+1$.Find the sum of all non-negative integers $t$, $t\\le 60$, satisfying $f(20,t)=2$.",
+   "answer": "415",
+   "figures": 0
+  },
+  {
+   "num": 53,
+   "md": "Becky drew a $45\\times 45$ grid and counted the $1\\times 1$ squares within it, realizing there were 2025. This made her unhappy, as she prefers figures with 2024 small squares for personal reasons. To fix this, she removed one $1\\times 1$ square from the boundary of the grid. Afterwards, she counted all possible squares (not necessarily $1\\times 1$) in the adjusted grid. Since Becky is superstitious and afraid of numbers divisible by 13, she cut off a square such that the total number of squares in the adjusted grid is not divisible by 13. The diagram below illustrates an example: a $5\\times 5$ grid with one boundary square removed and a $2\\times 2$ square in the adjusted grid. Determine how many possible boundary squares Becky could remove to meet her condition.\n\n<img src=\"/static/naboj/almost_a_square-de29e1d3e3a2e6ef.png\" alt=\"Diagram for this problem\">",
+   "answer": "152",
+   "figures": 1
+  },
+  {
+   "num": 54,
+   "md": "Hare and Tortoise are competing in a race. The Tortoise goes slowly but steadily, while the Hare runs 6 times faster, but every time it runs 9 meters forward, it comes back 7 meters to mock the Tortoise. Consider the time interval from the start of the race until the last moment they meet on the track. What fraction of that time was the Tortoise in the lead?",
+   "answer": "\\frac{22}{45}",
+   "figures": 0
+  },
+  {
+   "num": 55,
+   "md": "Mark received a sequence ${\\{a_n\\}}_{n=1}^{\\infty}$ as a gift, defined by the initial terms $a_1=1$, $a_2=3$, and the recurrence relation$a_{n+1}^2+3a_n^2-4a_{n-1}^2=4a_n\\cdot (a_{n+1}-a_{n-1})+2n-1$\n\nfor all $n\\ge 2$. However, the sequence is not uniquely determined by this relation. To resolve any ambiguity, Mark calculated the terms step by step, always choosing the largest value whenever more than one possibility arose. Determine the value of $a_{13}$.",
+   "answer": "12274",
+   "figures": 0
+  },
+  {
+   "num": 56,
+   "md": "The diagram shows a circle divided by two perpendicular chords. Two segment lengths are provided (both shorter than the remaining part of the respective chord), along with the information that the ratio of the gray area to the white area is $\\frac{5\\pi -2}{5\\pi +2}$. Determine the radius of the circle.\n\n<img src=\"/static/naboj/Area_portion_circle-8e0dca9c40cd5cf9.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{5\\sqrt{2}}{2}",
+   "figures": 1
+  },
+  {
+   "num": 57,
+   "md": "A building has $160$ floors. Each floor’s hallway is accessible via either of two main doors and provides access to four rooms. Each room has its own door, with one person living in each room. A single lock will be installed on every door, including the hallway doors, and keys will be distributed so that:\n- Each person can access their own room but not anyone else’s,\n- Each person can access the hallway on their floor, and\n- It is allowed for someone to have access to hallways on other floors.\n\nEach lock is associated with a unique corresponding key and can only be opened by that key. However, the same lock can be used on multiple doors if needed, and any number of copies of its corresponding key can be made and distributed. Individuals can hold as many keys as required. The company responsible for the installation aims to minimize the total cost of producing the keys. Creating a new key costs 3, and making a copy of an existing key costs 2. What is the minimal total cost of all keys while meeting the above conditions?",
+   "answer": "2432",
+   "figures": 0
+  }
+ ],
+ "warnings": []
+}

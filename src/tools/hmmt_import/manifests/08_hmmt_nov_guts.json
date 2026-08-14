@@ -1,0 +1,267 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2008,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2008/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2008/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 35,
+  "raster": 0,
+  "latex": 1
+ },
+ "warnings": [
+  "dropped 1 problem(s) with no short answer: [34]"
+ ],
+ "usage": {
+  "input_tokens": 29876,
+  "output_tokens": 5682
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Find the sum of all solutions for $x$:\n$$\\begin{array}{r} xy = 1 \\\\ x + y = 3 \\end{array}$$",
+   "answer": "3",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Evaluate the sum\n$$1 - 2 + 3 - 4 + \\cdots + 2007 - 2008.$$",
+   "answer": "-1004",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "What is the largest $x$ such that $x^2$ divides $24 \\cdot 35 \\cdot 46 \\cdot 57$?",
+   "answer": "12",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "What is the smallest prime divisor of $5^{7^{10^{7^{10}}}} + 1$?",
+   "answer": "2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "What is the sum of all integers $x$ such that $|x + 2| \\le 10$?",
+   "answer": "-42",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Sarah is deciding whether to visit Russia or Washington, DC for the holidays. She makes her decision by rolling a regular $6$-sided die. If she gets a $1$ or $2$, she goes to DC. If she rolls a $3, 4$, or $5$, she goes to Russia. If she rolls a $6$, she rolls again. What is the probability that she goes to DC?",
+   "answer": "\\frac{2}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Compute $2009^2 - 2008^2$.",
+   "answer": "4017",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Alice rolls two octahedral dice with the numbers $2, 3, 4, 5, 6, 7, 8, 9$. What's the probability the two dice sum to $11$?",
+   "answer": "\\frac{1}{8}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $a_0 = \\frac{6}{7}$, and\n$$a_{n+1} = \\begin{cases} 2a_n & \\text{if } a_n < \\frac{1}{2} \\\\ 2a_n - 1 & \\text{if } a_n \\ge \\frac{1}{2}. \\end{cases}$$\nFind $a_{2008}$.",
+   "answer": "\\frac{5}{7}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Find the sum of all positive integers $n$ such that $n$ divides $n^2 + n + 2$.",
+   "answer": "3",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Al has a rectangle of integer side lengths $a$ and $b$, and area $1000$. What is the smallest perimeter it could have?",
+   "answer": "130",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Solve the following system of equations for $w$.\n\n$$\\begin{array}{rcl}\n2w + x + y + z &=& 1 \\\\\nw + 2x + y + z &=& 2 \\\\\nw + x + 2y + z &=& 2 \\\\\nw + x + y + 2z &=& 1.\n\\end{array}$$",
+   "answer": "\\frac{-1}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Find the number of distinct primes dividing $1 \\cdot 2 \\cdot 3 \\cdots 9 \\cdot 10$.",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "You have a $2 \\times 3$ grid filled with integers between $1$ and $9$. The numbers in each row and column are distinct, the first row sums to $23$, and the columns sum to $14, 16,$ and $17$ respectively.\n\n$$\\begin{array}{c|c|c|c|}\n & 14 & 16 & 17 \\\\\n\\hline\n23 & a & b & c \\\\\n\\hline\n & x & y & z \\\\\n\\hline\n\\end{array}$$\n\nWhat is $x + 2y + 3z$?",
+   "answer": "49",
+   "figure_kind": "latex",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "A cat is going up a stairwell with ten stairs. However, instead of walking up the stairs one at a time, the cat jumps, going either two or three stairs up at each step (though if necessary, it will just walk the last step). How many different ways can the cat go from the bottom to the top?",
+   "answer": "12",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "If $p$ and $q$ are positive integers and $\\frac{2008}{2009} < \\frac{p}{q} < \\frac{2009}{2010}$, what is the minimum value of $p$?",
+   "answer": "4017",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Determine the last two digits of $17^{17}$, written in base $10$.",
+   "answer": "77",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Find the coefficient of $x^6$ in the expansion of\n\n$$(x+1)^6 \\cdot \\sum_{i=0}^{6} x^i$$",
+   "answer": "64",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Let $P$ be a polynomial with $P(1) = P(2) = \\cdots = P(2007) = 0$ and $P(0) = 2009!$. $P(x)$ has leading coefficient $1$ and degree $2008$. Find the largest root of $P(x)$.",
+   "answer": "4034072",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "You have a die with faces labelled $1$ through $6$. On each face, you draw an arrow to an adjacent face, such that if you start on a face and follow the arrows, after $6$ steps you will have passed through every face once and will be back on your starting face. How many ways are there to draw the arrows so that this is true?",
+   "answer": "32",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Call a number <em>overweight</em> if it has at least three positive integer divisors (including $1$ and the number), and call a number <em>obese</em> if it has at least four positive integer divisors (including $1$ and the number). How many positive integers between $1$ and $200$ are overweight, but not obese?",
+   "answer": "6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Sandra the Maverick has $5$ pairs of shoes in a drawer, each pair a different color. Every day for $5$ days, Sandra takes two shoes out and throws them out the window. If they are the same color, she treats herself to a practice problem from a past HMMT. What is the expected value (average number) of practice problems she gets to do?",
+   "answer": "\\frac{5}{9}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "If $x$ and $y$ are real numbers such that $\\frac{(x-4)^2}{4} + \\frac{y^2}{9} = 1$, find the largest possible value of $\\frac{x^2}{4} + \\frac{y^2}{9}$.",
+   "answer": "9",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Let $f(x) = \\frac{1}{1-x}$. Let $f^{k+1}(x) = f(f^k(x))$, with $f^1(x) = f(x)$. What is $f^{2008}(2008)$?",
+   "answer": "\\frac{-1}{2007}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Evaluate the sum\n$$\\cos\\left(\\frac{2\\pi}{18}\\right) + \\cos\\left(\\frac{4\\pi}{18}\\right) + \\cdots + \\cos\\left(\\frac{34\\pi}{18}\\right).$$",
+   "answer": "-1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "John M. is sitting at $(0,0)$, looking across the aisle at his friends sitting at $(i,j)$ for each $1 \\le i \\le 10$ and $0 \\le j \\le 5$. Unfortunately, John can only see a friend if the line connecting them doesn't pass through any other friend. How many friends can John see?",
+   "answer": "36",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "$ABCDE$ is a regular pentagon inscribed in a circle of radius $1$. What is the area of the set of points inside the circle that are farther from $A$ than they are from any other vertex?",
+   "answer": "\\frac{\\pi}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Johnny the grad student is typing all the integers from $1$ to $\\infty$, in order. The $2$ on his computer is broken however, so he just skips any number with a $2$. What's the 2008th number he types?",
+   "answer": "3781",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Let $p(x)$ be the polynomial of degree $4$ with roots $1, 2, 3, 4$ and leading coefficient $1$. Let $q(x)$ be the polynomial of degree $4$ with roots $1, \\frac{1}{2}, \\frac{1}{3}$, and $\\frac{1}{4}$ and leading coefficient $1$. Find $\\lim_{x \\to 1} \\frac{p(x)}{q(x)}$.",
+   "answer": "-24",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Alice has an equilateral triangle $ABC$ of area $1$. Put $D$ on $BC$, $E$ on $CA$, and $F$ on $AB$, with $BD = DC$, $CE = 2EA$, and $2AF = FB$. Note that $AD, BE$, and $CF$ pass through a single point $M$. What is the area of triangle $EMC$?",
+   "answer": "\\frac{1}{6}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Find the sum of all primes $p$ for which there exists a prime $q$ such that $p^2 + pq + q^2$ is a square.",
+   "answer": "8",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Pirate ships Somy and Lia are having a tough time. At the end of the year, they are both one pillage short of the minimum required for maintaining membership in the Pirate Guild, so they decide to pillage each other to bring their counts up. Somy by tradition only pillages $28 \\cdot 3^k$ coins for integers $k$, and Lia by tradition only pillages $82 \\cdot 3^j$ coins for integers $j$. Note that each pillage can have a different $k$ or $j$. Soma and Lia work out a system where Somy pillages Lia $n$ times, Lia pillages Somy $n$ times, and after both sets of pillages Somy and Lia are financially even.\n\nWhat is the smallest $n$ can be?",
+   "answer": "2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "The polynomial $ax^2 - bx + c$ has two distinct roots $p$ and $q$, with $a$, $b$, and $c$ positive integers and with $0 < p, q < 1$. Find the minimum possible value of $a$.",
+   "answer": "5",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "Find $\\max\\{\\text{Perimeter}(T)\\}$ for $T$ a triangle contained in a regular heptagon ($7$-sided figure) of unit edge length. Write your answer $N$ to $2$ places after the decimal. If the correct answer rounded to $2$ decimal places is $A$, you will receive $0$ points if $N > A$ and $\\lfloor \\max\\{0, 25 - 50\\cdot(A-N)\\}\\rfloor$ points otherwise.",
+   "answer": "5.85086",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "How many numbers less than $1{,}000{,}000$ are the product of exactly $2$ distinct primes? You will receive $\\lfloor 25 - 50 \\cdot |\\frac{N}{A} - 1| \\rfloor$ points, if you submit $N$ and the correct answer is $A$.",
+   "answer": "209867",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

@@ -10,3 +10,8 @@ flask-limiter==4.1.1
 tzdata>=2024.1
 numpy>=1.26.4
 bleach>=6.0
+# Value-based answer comparison for free-response contests. services.answers
+# degrades to exact string matching if this is absent, so an existing install
+# keeps working -- but HMMT answers will then only match character for
+# character.
+sympy>=1.12

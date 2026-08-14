@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_team",
+ "year": 2014,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2014/nov/team/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2014/nov/team/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 8,
+  "raster": 2,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 26922,
+  "output_tokens": 1599
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "What is the smallest positive integer $n$ which cannot be written in any of the following forms?\n\n- $n = 1 + 2 + \\cdots + k$ for a positive integer $k$.\n- $n = p^k$ for a prime number $p$ and integer $k$.\n- $n = p + 1$ for a prime number $p$.",
+   "answer": "22",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Let $f(x) = x^2 + 6x + 7$. Determine the smallest possible value of $f(f(f(f(x))))$ over all real numbers $x$.",
+   "answer": "23",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "The side lengths of a triangle are distinct positive integers. One of the side lengths is a multiple of $42$, and another is a multiple of $72$. What is the minimum possible length of the third side?",
+   "answer": "7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "How many ways are there to color the vertices of a triangle red, green, blue, or yellow such that no two vertices have the same color? Rotations and reflections are considered distinct.",
+   "answer": "24",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Let $A, B, C, D, E$ be five points on a circle; some segments are drawn between the points so that each of the $\\binom{5}{2} = 10$ pairs of points is connected by either zero or one segments. Determine the number of sets of segments that can be drawn such that:\n\n- It is possible to travel from any of the five points to any other of the five points along drawn segments.\n- It is possible to divide the five points into two nonempty sets $S$ and $T$ such that each segment has one endpoint in $S$ and the other endpoint in $T$.",
+   "answer": "195",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Find the number of strictly increasing sequences of nonnegative integers with the following properties:\n\n- The first term is $0$ and the last term is $12$. In particular, the sequence has at least two terms.\n- Among any two consecutive terms, exactly one of them is even.",
+   "answer": "144",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Sammy has a wooden board, shaped as a rectangle with length $2^{2014}$ and height $3^{2014}$. The board is divided into a grid of unit squares. A termite starts at either the left or bottom edge of the rectangle, and walks along the gridlines by moving either to the right or upwards, until it reaches an edge opposite the one from which the termite started. Depicted below are two possible paths of the termite.\n\n<img src=\"/static/hmmt_nov_team/2014/crops/14_hmmt_nov_team_p07_fig.png\">\n\nThe termite's path dissects the board into two parts. Sammy is surprised to find that he can still arrange the pieces to form a new rectangle not congruent to the original rectangle. This rectangle has perimeter $P$. How many possible values of $P$ are there?",
+   "answer": "4",
+   "figure_kind": "raster",
+   "figures": 1
+  },
+  {
+   "num": 8,
+   "md": "Let $\\mathcal{H}$ be a regular hexagon with side length one. Peter picks a point $P$ uniformly and at random within $\\mathcal{H}$, then draws the largest circle with center $P$ that is contained in $\\mathcal{H}$. What is this probability that the radius of this circle is less than $\\frac{1}{2}$?",
+   "answer": "\\frac{2\\sqrt{3}-1}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "How many lines pass through exactly two points in the following hexagonal grid?\n\n<img src=\"/static/hmmt_nov_team/2014/crops/14_hmmt_nov_team_p09_fig.png\">",
+   "answer": "60",
+   "figure_kind": "raster",
+   "figures": 1
+  },
+  {
+   "num": 10,
+   "md": "Let $ABCDEF$ be a convex hexagon with the following properties.\n\n(a) $\\overline{AC}$ and $\\overline{AE}$ trisect $\\angle BAF$.\n\n(b) $\\overline{BE} \\parallel \\overline{CD}$ and $\\overline{CF} \\parallel \\overline{DE}$.\n\n(c) $AB = 2AC = 4AE = 8AF$.\n\nSuppose that quadrilaterals $ACDE$ and $ADEF$ have area $2014$ and $1400$, respectively. Find the area of quadrilateral $ABCD$.",
+   "answer": "7295",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

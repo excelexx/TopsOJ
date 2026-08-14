@@ -1,0 +1,174 @@
+{
+ "source": "qualifier",
+ "year": 2017,
+ "round_slug": "qualifier",
+ "pdf": "qual_2017_test.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2017_test.pdf",
+ "answers_url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2017_answers.pdf",
+ "problems": [
+  {
+   "printed_num": 1,
+   "position": 1,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x^2}{\\sqrt{x^3+2}}\\,dx$$",
+   "answer": "\\frac{2\\sqrt{x^3+2}}{3}"
+  },
+  {
+   "printed_num": 2,
+   "position": 2,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_1^\\infty \\frac{\\log x}{x^2}\\,dx$$",
+   "answer": "1"
+  },
+  {
+   "printed_num": 3,
+   "position": 3,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\operatorname{sech}(x)\\,dx$$",
+   "answer": "2\\arctan(e^x)"
+  },
+  {
+   "printed_num": 4,
+   "position": 4,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int x^3 e^{x^2}\\,dx$$",
+   "answer": "\\frac{1}{2}(x^2-1)e^{x^2}"
+  },
+  {
+   "printed_num": 5,
+   "position": 5,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_1^2 \\frac{1}{x\\sqrt{x^2-1}}\\,dx$$",
+   "answer": "\\pi/3"
+  },
+  {
+   "printed_num": 6,
+   "position": 6,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_1^\\infty \\frac{dx}{x(x^2+1)}$$",
+   "answer": "\\frac{\\log 2}{2}"
+  },
+  {
+   "printed_num": 7,
+   "position": 7,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\cosh^{-1} x\\,dx$$",
+   "answer": "x\\cosh^{-1}x-\\sqrt{x^2-1}"
+  },
+  {
+   "printed_num": 8,
+   "position": 8,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-\\infty}^\\infty e^{-2x^2-5x-3}\\,dx$$",
+   "answer": "e^{1/8}\\sqrt{\\pi/2}"
+  },
+  {
+   "printed_num": 9,
+   "position": 9,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sin\\sqrt{x}\\,dx$$",
+   "answer": "2\\sin\\sqrt{x}-2\\sqrt{x}\\cos\\sqrt{x}"
+  },
+  {
+   "printed_num": 10,
+   "position": 10,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^\\infty \\frac{dx}{(x+1/x)^2}$$",
+   "answer": "\\frac{\\pi}{4}"
+  },
+  {
+   "printed_num": 11,
+   "position": 11,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{(2+x)e^{-x}}{x^3}\\,dx$$",
+   "answer": "-\\frac{e^{-x}}{x^2}"
+  },
+  {
+   "printed_num": 12,
+   "position": 12,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 \\frac{dx}{\\sqrt{x(1-x)}}$$",
+   "answer": "\\pi"
+  },
+  {
+   "printed_num": 13,
+   "position": 13,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^\\infty \\frac{\\tanh(x)}{\\exp(x)}\\,dx$$",
+   "answer": "\\frac{\\pi}{2}-1"
+  },
+  {
+   "printed_num": 14,
+   "position": 14,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{\\frac{\\pi}{2}} \\sqrt{\\sin(x)+1}\\,dx$$",
+   "answer": "2"
+  },
+  {
+   "printed_num": 15,
+   "position": 15,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\lim_{n\\to\\infty} I_n,\\ \\text{where } I_1=\\int_0^1 \\frac{dx}{1+\\sqrt{x}},\\quad I_2=\\int_0^1 \\frac{dx}{1+\\frac{1}{1+\\sqrt{x}}},\\quad I_3=\\int_0^1 \\frac{dx}{1+\\frac{1}{1+\\frac{1}{1+\\sqrt{x}}}},\\quad \\cdots$$",
+   "answer": "\\frac{\\sqrt{5}-1}{2}"
+  },
+  {
+   "printed_num": 16,
+   "position": 16,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-\\infty}^\\infty \\frac{\\sin^2(x+\\pi/4)}{e^{x^2}}\\,dx$$",
+   "answer": "\\frac{\\sqrt{\\pi}}{2}"
+  },
+  {
+   "printed_num": 17,
+   "position": 17,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-\\infty}^\\infty 3x^2(x^3+1)^2 e^{-x^6-2x^3}\\,dx$$",
+   "answer": "\\frac{e\\sqrt{\\pi}}{2}"
+  },
+  {
+   "printed_num": 18,
+   "position": 18,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{\\pi/2} \\frac{dx}{1+\\tan^{2017} x}$$",
+   "answer": "\\pi/4"
+  },
+  {
+   "printed_num": 19,
+   "position": 19,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int e^{2x}\\cos(3x)\\,dx$$",
+   "answer": "\\frac{1}{13}e^{2x}(3\\sin(3x)+2\\cos(3x))"
+  },
+  {
+   "printed_num": 20,
+   "position": 20,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int (\\cos(x))^{\\cos(x)+1}\\tan(x)(1+\\log(\\cos(x))\\,dx$$",
+   "answer": "-\\cos(x)^{\\cos(x)}"
+  }
+ ],
+ "tokens": {
+  "input": 19072,
+  "output": 1756
+ }
+}

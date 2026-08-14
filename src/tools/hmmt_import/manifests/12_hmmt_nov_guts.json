@@ -1,0 +1,254 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2012,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2012/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2012/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 36,
+  "raster": 0,
+  "latex": 0
+ },
+ "warnings": [
+  "dropped 3 problem(s) with no short answer: [34, 35, 36]",
+  "problem 28: answer '(0,\\\\frac{1+\\\\sqrt{2}}{2}]' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 33552,
+  "output_tokens": 6348
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Find the number of prime numbers less than $30$.",
+   "answer": "10",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Albert is very hungry, and goes to his favorite burger shop to buy a meal, which consists of a burger, a side, and a drink. Given that there are $5$ different types of burgers offered, $3$ different types of sides, and $12$ different types of drinks, find the number of meals Albert could get.",
+   "answer": "180",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Find the area of the region between two concentric circles that have radii $100$ and $99$.",
+   "answer": "199\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "$ABCD$ is a concave quadrilateral such that $\\angle CBA = 50^\\circ$, $\\angle BAD = 80^\\circ$, $\\angle ADC = 30^\\circ$, and $CB = CD$. Find $\\angle CBD$.",
+   "answer": "10",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "$a$ and $b$ are complex numbers such that $2a + 3b = 10$ and $4a^2 + 9b^2 = 20$. Find $ab$.",
+   "answer": "\\frac{20}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Given the following formulas:\n$$1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}$$\n$$1^2 + 2^2 + \\cdots + n^2 = \\frac{n(n+1)(2n+1)}{6}$$\n$$1^3 + 2^3 + \\cdots + n^3 = \\left(\\frac{n(n+1)}{2}\\right)^2,$$\nfind\n$$(1^3 + 3 \\cdot 1^2 + 3 \\cdot 1) + (2^3 + 3 \\cdot 2^2 + 3 \\cdot 2) + \\cdots + (99^3 + 3 \\cdot 99^2 + 3 \\cdot 99).$$",
+   "answer": "25502400",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Consider the sequence given by $a_0 = 1, a_1 = 1+3, a_2 = 1+3+3^2, a_3 = 1+3+3^2+3^3, \\ldots$. Find the number of terms among $a_0, a_1, a_2, \\ldots, a_{2012}$ that are divisible by $7$.",
+   "answer": "335",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Three cards are drawn from the top of a shuffled standard $52$-card deck. Find the probability that they are all of different suits. (A suit is either spades, clubs, hearts, or diamonds.)",
+   "answer": "\\frac{169}{425}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "How many sets consist of distinct composite numbers that add up to $23$?",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Consider the sequence defined by $a_0 = 0, a_1 = 1$, and $a_n = 2013a_{n-1} + 2012a_{n-2} + n$ for $n \\geq 2$. Find the remainder when $a_{2012}$ is divided by $2012$.",
+   "answer": "1006",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Find the smallest positive integer $n$ such that the number of zeroes that $n!$ ends with is a positive multiple of $5$.",
+   "answer": "45",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Three circles of radius $1$ are drawn, whose centers form the vertices of an equilateral triangle of side length $1$. Find the area of the region common to at least two of the circles.",
+   "answer": "\\frac{2\\pi-\\sqrt{3}}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Triangle $ABC$ has a perimeter of $18$. $\\angle A = 60^\\circ$, and $BC = 7$. Find the area of the triangle.",
+   "answer": "6\\sqrt{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Mark would like to place the numbers $1$ to $7$ on a circle such that the sequences along both arcs going from $1$ to $7$ are increasing. For example, one arc could be $1$, $2$, $4$, $7$ and the other could be $1$, $3$, $5$, $6$, $7$. In how many distinct ways can Mark place the numbers? Two arrangements are distinct if and only if one cannot be rotated to match the other.",
+   "answer": "32",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Find the area of the region in the $xy$-plane consisting of all points $(a,b)$ such that the quadratic $ax^2 + 2(a+b-7)x + 2b = 0$ has fewer than two real solutions for $x$.",
+   "answer": "49\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "Yuhang is making a bracelet for his one true love using beads. How many distinct bracelets can be made from $2$ red beads, $2$ green beads, and $2$ blue beads, if two bracelets are distinct if and only if one cannot be made into the other through rotations and reflections?",
+   "answer": "11",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Given that $x = \\ln 30$, $y = \\ln 360$, and $z = \\ln 270$, and that there are rational numbers $p, q, r$ such that $\\ln 5400 = px + qy + rz$, find the ordered triple $(p, q, r)$.",
+   "answer": "\\left(\\frac{5}{4},\\frac{1}{2},\\frac{1}{4}\\right)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Let $\\triangle ABC$ be a triangle with $AC = 1$ and $\\angle ABC$ obtuse. Let $D$ and $E$ be points on $AC$ such that $\\angle DBC = \\angle ABE = 90^\\circ$. If $AD = DE = EC$, find $AB + AC$.",
+   "answer": "1+\\frac{\\sqrt{3}}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Find the number of triples of nonnegative integers $(x, y, z)$ such that $15x + 21y + 35z = 525$.",
+   "answer": "21",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "An elementary school teacher is taking a class of $20$ students on a field trip. To make sure her students don't get lost, she uses the buddy system—using the complete class roster, she pairs the students into $10$ pairs and leaves if no person reports that someone from his or her pair is missing. In particular, the teacher will not notice if both students from a pair go missing. Suppose each student independently gets lost with probability $\\frac{1}{10}$. Given that the teacher leaves, what is the probability that no student got lost?",
+   "answer": "\\frac{81^{10}}{82^{10}}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "$ABC$ is a triangle with $AB = 7$, $BC = 10$, and $CA = 13$. Point $D$ lies on segment $BC$ such that $DC = 2BD$. Point $E$ lies on segment $AD$ such that $AE = 4ED$. Point $F$ lies on segment $AC$ such that $FC = 5AF$. Find the area of $\\triangle EFC$.",
+   "answer": "\\frac{80\\sqrt{3}}{9}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Alice generates an infinite decimal by rolling a fair $6$-sided die with the numbers $1$, $2$, $3$, $5$, $7$, and $9$ infinitely many times, and appending the resulting numbers after a decimal point. What is the expected value of her number?",
+   "answer": "\\frac{1}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "$ABC$ is a triangle with $AB = 4$, $BC = 6$, and $CA = 7$. Let $\\Omega$ be the circumcircle of $ABC$; the tangent to $\\Omega$ passing through $A$ meets the extension of side $BC$ at $P$. Find the length $PB$.",
+   "answer": "\\frac{32}{11}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "$12$ children sit around a circle. Find the number of ways we can distribute $4$ pieces of candy among them such that each child gets at most one piece of candy and no two adjacent children both get a piece of candy.",
+   "answer": "105",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Triangle $ABC$ satisfies $AB = 8$, $BC = 9$, and $CA = 10$. Evaluate $\\dfrac{\\sin^2 B + \\sin^2 C - \\sin^2 A}{\\sin B \\cdot \\sin C}$.",
+   "answer": "\\frac{83}{80}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "$x_1, x_2, x_3, \\ldots$ is a sequence of real numbers satisfying $x_1 = 1$, $x_2 = 2$, and $x_{n+1} = 2x_n - x_{n-1} + 2^n$ for $n \\geq 2$. Find $x_{2012}$.",
+   "answer": "2^{2013}-6036",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Find the number of ordered triples of positive integers $(a, b, c)$ satisfying $a^2 - b^2 + ac - bc = 2012$.",
+   "answer": "1755",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Find the set of all possible values that can be attained by the expression $\\dfrac{ab + b^2}{a^2 + b^2}$, where $a$ and $b$ are positive real numbers. Express your answer in interval notation.",
+   "answer": "(0,\\frac{1+\\sqrt{2}}{2}]",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Find the sum of the real values of $x$ satisfying $(x+1)(2x+1)(3x+1)(4x+1) = 16x^4$.",
+   "answer": "-\\frac{25+5\\sqrt{17}}{8}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "A monkey forms a string of letters by repeatedly choosing one of the letters $a$, $b$, or $c$ to type at random. Find the probability that he first types the string $aaa$ before he first types the string $abc$.",
+   "answer": "\\frac{3}{7}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Let $ABCD$ be a regular tetrahedron with $AB = 1$, and let $P$ be the center of face $BCD$. Let $M$ be the midpoint of segment $AP$. Ray $BM$ meets face $ACD$ at $Q$. Determine the area of triangle $QDC$.",
+   "answer": "\\frac{3\\sqrt{3}}{20}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Define $f(n)$ to be the remainder when $n^{n^{n^n}}$ is divided by $23$ for each positive integer $n$. Find the smallest positive integer $k$ such that $f(n+k) = f(n)$ for all positive integers $n$.",
+   "answer": "2530",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "You are playing pool on a $1 \\times 1$ table, and the cue ball is at the bottom left corner of the square. Find the smallest angle larger than $45^\\circ$ at which you could shoot the ball such that the ball bounces against walls exactly $2012$ times before arriving at a vertex of the square.",
+   "answer": "\\tan^{-1}\\left(\\frac{1009}{1005}\\right)",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

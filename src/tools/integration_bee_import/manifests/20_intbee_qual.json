@@ -1,0 +1,168 @@
+{
+ "contest_key": "intbee_qual",
+ "year": 2020,
+ "category": "MIT Integration Bee Qualifier",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int \\frac{\\log(2x)}{x\\log x}\\,dx$$",
+   "answer": "\\log x + (\\log 2) \\log\\log x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 1,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int_0^\\infty \\frac{1}{e^x+1}\\,dx$$",
+   "answer": "\\log 2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 2,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_e^{e^e} \\frac{\\log x \\cdot \\log\\left(\\log x\\right)}{x}\\,dx$$",
+   "answer": "\\frac{1}{4}(1+e^2)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 3,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_0^1 \\log\\left(\\frac{1+x}{1-x}\\right)\\,dx$$",
+   "answer": "\\log 4",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 4,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int \\frac{1}{x^2+(x-1)^2}\\,dx$$",
+   "answer": "\\arctan\\left(2x-1\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 5,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int \\sqrt{x\\sqrt{x\\sqrt{x\\cdots}}}\\,dx$$",
+   "answer": "x^2/2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 6,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int \\sin^4 x\\cos^4 x(\\cos x+\\sin x)(\\cos x-\\sin x)\\,dx$$",
+   "answer": "\\frac{1}{5}\\sin^5(x)\\cos^5(x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 7,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int \\log(x^2+1)\\,dx$$",
+   "answer": "x\\log(x^2+1)+2\\arctan(x)-2x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 8,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int_0^{2\\pi} \\cos^{2020}(x)\\,dx$$",
+   "answer": "2^{-2019}\\pi\\binom{2020}{1010}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 9,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int \\frac{2x+1}{2x^2+2x+1}\\,dx$$",
+   "answer": "\\frac{1}{2}\\ln\\left(2x^2+2x+1\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 10,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int_{1/\\sqrt{2}}^1 \\frac{\\arcsin(x)}{x^3}\\,dx$$",
+   "answer": "1/2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 11,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int_0^{\\pi/2} \\sin(2x)\\cos(\\cos(x))\\,dx$$",
+   "answer": "2(\\cos(1)+\\sin(1)-1)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 12,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int_0^{2\\pi} \\sin(\\sin(x)-x)\\,dx$$",
+   "answer": "0",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 13,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int \\frac{1}{x-1}+\\frac{\\sum_{k=0}^{2018}(k+1)x^k}{\\sum_{k=0}^{2019}x^k}\\,dx$$",
+   "answer": "\\log(1-x^{2020})",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 14,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\int_0^{\\frac{\\pi}{2}} \\frac{1}{\\tan^{\\sqrt{2020}}(x)+1}\\,dx$$",
+   "answer": "\\pi/4",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 15,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int x(1-x)^{2020}\\,dx$$",
+   "answer": "\\frac{(1-x)^{2022}}{2022}-\\frac{(1-x)^{2021}}{2021}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 16,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int \\frac{\\sec^4(x)\\tan(x)}{\\sec^4(x)+4}\\,dx$$",
+   "answer": "\\frac{1}{4}\\log\\left(\\sec^4(x)+4\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 17,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int x^{2x}(2\\log(x)+2)\\,dx$$",
+   "answer": "x^{2x}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 18,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int_0^1 \\sqrt{1-x^2}\\,dx$$",
+   "answer": "\\pi/4",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 19,
+   "source_pdf": "qual_2020_test.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int_0^\\infty x^5e^{-x^4}\\,dx$$",
+   "answer": "\\sqrt{\\pi}/8",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 20,
+   "source_pdf": "qual_2020_test.pdf"
+  }
+ ],
+ "warnings": []
+}

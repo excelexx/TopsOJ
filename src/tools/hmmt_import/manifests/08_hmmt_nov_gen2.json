@@ -1,0 +1,62 @@
+{
+ "contest_key": "hmmt_nov_gen2",
+ "year": 2008,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2008/nov/gen2/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2008/nov/gen2/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "warnings": [
+  "problem 6: no answer in the solutions",
+  "problem 7: no answer in the solutions",
+  "problem 8: no answer in the solutions",
+  "problem 9: no answer in the solutions",
+  "problem 10: no answer in the solutions",
+  "dropped 5 problem(s) with no short answer: [6, 7, 8, 9, 10]"
+ ],
+ "usage": {
+  "input_tokens": 8762,
+  "output_tokens": 1804
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "A triangle has sides of length $9$, $40$, and $41$. What is its area?",
+   "answer": "30",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Let $ABC$ be a triangle, and let $M$ be the midpoint of side $AB$. If $AB$ is $17$ units long and $CM$ is $8$ units long, find the maximum possible value of the area of $ABC$.",
+   "answer": "876",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Let $DEF$ be a triangle and $H$ the foot of the altitude from $D$ to $EF$. If $DE = 60$, $DF = 35$, and $DH = 21$, what is the difference between the minimum and the maximum possible values for the area of $DEF$?",
+   "answer": "608",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Right triangle $XYZ$, with hypotenuse $YZ$, has an incircle of radius $\\frac{3}{8}$ and one leg of length $3$. Find the area of the triangle.",
+   "answer": "\\frac{9}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "A triangle has altitudes of length $15$, $21$, and $35$. Find its area.",
+   "answer": "324",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

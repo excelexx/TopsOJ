@@ -1,0 +1,214 @@
+{
+ "source": "qualifier",
+ "year": 2011,
+ "round_slug": "qualifier",
+ "pdf": "qual_2011_test.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2011_test.pdf",
+ "answers_url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2011_answers.pdf",
+ "problems": [
+  {
+   "printed_num": 1,
+   "position": 1,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x^6-1}{x^4+x^3-x-1}\\,dx$$",
+   "answer": "1/3x^3 - 1/2x^2 + x"
+  },
+  {
+   "printed_num": 2,
+   "position": 2,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int 2\\ln(x)+(\\ln(x))^2\\,dx$$",
+   "answer": "x(\\ln(x))^2"
+  },
+  {
+   "printed_num": 3,
+   "position": 3,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int 2\\frac{x}{\\sqrt{1-x^4}}\\,dx$$",
+   "answer": "\\arcsin(x^2)"
+  },
+  {
+   "printed_num": 4,
+   "position": 4,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x^2+1}{x+1}\\,dx$$",
+   "answer": "1/2x^2 - x + 2\\ln(x+1)"
+  },
+  {
+   "printed_num": 5,
+   "position": 5,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{\\sin(x)^3+\\sin(x)^2-2\\sin(x)-2}{\\sin(x)^2+2\\sin(x)+1}\\,dx$$",
+   "answer": "-\\cos(x) - x + \\tan(\\pi/4 - x/2)"
+  },
+  {
+   "printed_num": 6,
+   "position": 6,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sinh(x)^{-2}\\,dx$$",
+   "answer": "-\\coth(x)"
+  },
+  {
+   "printed_num": 7,
+   "position": 7,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sec(x)^4\\tan(x)^2\\,dx$$",
+   "answer": "1/5\\tan(x)^5 + 1/3\\tan(x)^3"
+  },
+  {
+   "printed_num": 8,
+   "position": 8,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sqrt{\\csc(x)-\\sin(x)}\\,dx$$",
+   "answer": "2\\sqrt{\\sin(x)}"
+  },
+  {
+   "printed_num": 9,
+   "position": 9,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\cos(x)^6\\,dx$$",
+   "answer": "1/192\\sin(6x) + 3/64\\sin(4x) + 15/64\\sin(2x) + 5/16x"
+  },
+  {
+   "printed_num": 10,
+   "position": 10,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{1}{1+2x^2+x^4}\\,dx$$",
+   "answer": "\\arctan(x)/2 + x/(2+2x^2)"
+  },
+  {
+   "printed_num": 11,
+   "position": 11,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\cos(\\log(x))\\,dx$$",
+   "answer": "x\\left(\\cos(\\log(x)) + \\sin(\\log(x))\\right)/2"
+  },
+  {
+   "printed_num": 12,
+   "position": 12,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{1}{\\cos(x)}\\,dx$$",
+   "answer": "\\log(\\sec(x) + \\tan(x))"
+  },
+  {
+   "printed_num": 13,
+   "position": 13,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{9\\cos(x)^2+4\\sin(x)^2}$$",
+   "answer": "1/6\\arctan(2x/3)"
+  },
+  {
+   "printed_num": 14,
+   "position": 14,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{x^2(x^4+1)^{3/4}}$$",
+   "answer": "-(1 + x^{-4})^{1/4}"
+  },
+  {
+   "printed_num": 15,
+   "position": 15,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^\\pi \\cos(x)\\cos(3x)\\cos(5x)\\,dx$$",
+   "answer": "0"
+  },
+  {
+   "printed_num": 16,
+   "position": 16,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{1}{\\log(x)}+\\log(\\log(x))\\,dx$$",
+   "answer": "x\\log(\\log(x))"
+  },
+  {
+   "printed_num": 17,
+   "position": 17,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{1}{2+e^x}\\,dx$$",
+   "answer": "-1/2\\log(2e^{-x} + 1)"
+  },
+  {
+   "printed_num": 18,
+   "position": 18,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sqrt{\\frac{x}{1-x^3}}\\,dx$$",
+   "answer": "2/3\\arcsin(x^{3/2})"
+  },
+  {
+   "printed_num": 19,
+   "position": 19,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{4x}{1-x^4}\\,dx$$",
+   "answer": "\\log(1+x^2) - \\log(1-x^2)"
+  },
+  {
+   "printed_num": 20,
+   "position": 20,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int x^x(1+\\log(x))\\,dx$$",
+   "answer": "x^x"
+  },
+  {
+   "printed_num": 21,
+   "position": 21,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^6 \\sqrt{6x-x^2}\\,dx$$",
+   "answer": "9\\pi/2"
+  },
+  {
+   "printed_num": 22,
+   "position": 22,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sin(101x)\\sin(x)^{99}\\,dx$$",
+   "answer": "1/100\\sin(100x)(\\sin(x))^{100}"
+  },
+  {
+   "printed_num": 23,
+   "position": 23,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int xe^{e^{x^2}+x^2}\\,dx$$",
+   "answer": "e^{e^{x^2}}"
+  },
+  {
+   "printed_num": 24,
+   "position": 24,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 \\frac{x^3-3x^2+3x-1}{x^4+4x^3+6x^2+4x+1}\\,dx$$",
+   "answer": "-5/6 + \\ln(2)"
+  },
+  {
+   "printed_num": 25,
+   "position": 25,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sqrt{\\frac{1-x}{1+x}}\\,dx$$",
+   "answer": "\\arcsin(x) + \\sqrt{1-x^2}"
+  }
+ ],
+ "tokens": {
+  "input": 52379,
+  "output": 2965
+ }
+}

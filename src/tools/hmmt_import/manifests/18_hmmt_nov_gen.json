@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_gen",
+ "year": 2018,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2018/nov/gen/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2018/nov/gen/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 15468,
+  "output_tokens": 1217
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "What is the largest factor of $130000$ that does not contain the digit $0$ or $5$?",
+   "answer": "26",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Twenty-seven players are randomly split into three teams of nine. Given that Zack is on a different team from Mihir and Mihir is on a different team from Andrew, what is the probability that Zack and Andrew are on the same team?",
+   "answer": "\\frac{8}{17}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "A square in the $xy$-plane has area $A$, and three of its vertices have $x$-coordinates $2, 0$, and $18$ in some order. Find the sum of all possible values of $A$.",
+   "answer": "1168",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Find the number of eight-digit positive integers that are multiples of $9$ and have all distinct digits.",
+   "answer": "181440",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Compute the smallest positive integer $n$ for which\n$$\\sqrt{100+\\sqrt{n}}+\\sqrt{100-\\sqrt{n}}$$\nis an integer.",
+   "answer": "6156",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Call a polygon <em>normal</em> if it can be inscribed in a unit circle. How many non-congruent normal polygons are there such that the square of each side length is a positive integer?",
+   "answer": "14",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Anders is solving a math problem, and he encounters the expression $\\sqrt{15!}$. He attempts to simplify this radical by expressing it as $a\\sqrt{b}$ where $a$ and $b$ are positive integers. The sum of all possible distinct values of $ab$ can be expressed in the form $q \\cdot 15!$ for some rational number $q$. Find $q$.",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Equilateral triangle $ABC$ has circumcircle $\\Omega$. Points $D$ and $E$ are chosen on minor arcs $AB$ and $AC$ of $\\Omega$ respectively such that $BC = DE$. Given that triangle $ABE$ has area $3$ and triangle $ACD$ has area $4$, find the area of triangle $ABC$.",
+   "answer": "\\frac{37}{7}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "$20$ players are playing in a Super Smash Bros. Melee tournament. They are ranked $1-20$, and player $n$ will always beat player $m$ if $n < m$. Out of all possible tournaments where each player plays $18$ distinct other players exactly once, one is chosen uniformly at random. Find the expected number of pairs of players that win the same number of games.",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Real numbers $x, y$, and $z$ are chosen from the interval $[-1,1]$ independently and uniformly at random. What is the probability that\n$$|x| + |y| + |z| + |x + y + z| = |x + y| + |y + z| + |z + x|?$$",
+   "answer": "\\frac{3}{8}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

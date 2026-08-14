@@ -1,0 +1,168 @@
+{
+ "contest_key": "intbee_qual",
+ "year": 2015,
+ "category": "MIT Integration Bee Qualifier",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int \\left(\\cos^4 x - \\sin^4 x\\right) dx$$",
+   "answer": "\\frac{1}{2}\\sin 2x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 1,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int \\frac{x}{\\sqrt{2+4x}}\\,dx$$",
+   "answer": "\\frac{1}{3}(x-1)\\sqrt{x+\\frac{1}{2}}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 2,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_0^8 \\frac{\\cos\\sqrt{x}}{\\sqrt{x}}\\,dx$$",
+   "answer": "2\\sin(2\\sqrt{2})",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 3,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int \\sec x\\,dx$$",
+   "answer": "\\operatorname{sech}^{-1}\\cos x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 4,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_0^{\\pi/2} \\frac{e^{\\sin x}}{\\tan x \\csc x}\\,dx$$",
+   "answer": "e-1",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 5,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int_1^e x(\\log x)^2 dx$$",
+   "answer": "\\frac{e^2}{4}-\\frac{1}{4}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 6,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int \\frac{1}{5+4\\sqrt{x}+x}\\,dx$$",
+   "answer": "\\log(x+4\\sqrt{x}+5)-4\\tan^{-1}(\\sqrt{x}+2)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 7,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int (2015)^x\\,dx$$",
+   "answer": "\\frac{(2015)^x}{\\log(2015)}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 8,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int_0^2 \\frac{x}{(x-3)(x+5)^2}\\,dx$$",
+   "answer": "\\frac{1}{28}-\\frac{3}{64}\\log\\left(\\frac{21}{5}\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 9,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int \\frac{\\log(1+\\log x)}{x}\\,dx$$",
+   "answer": "\\log(1+\\log x)+\\log x(\\log(1+\\log x)-1)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 10,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int \\sqrt{\\csc x - \\sin x}\\,dx$$",
+   "answer": "2^{3/4}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 11,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int \\frac{1}{\\sqrt{x^2+25}}\\,dx$$",
+   "answer": "\\log\\left|x+\\sqrt{x^2+25}\\right|",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 12,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int_2^e \\frac{\\log^2 x - 1}{x\\log^2 x}\\,dx$$",
+   "answer": "-\\frac{(\\log 2-1)^2}{\\log 2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 13,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int e^{3x}\\arctan e^x dx$$",
+   "answer": "\\frac{e^{3x}\\arctan(e^x)}{3}-\\frac{e^{2x}}{6}+\\frac{\\log(1+e^{2x})}{6}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 14,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\int_0^4 \\frac{|x-1|}{|x-2|+|x-3|}$$",
+   "answer": "2+\\frac{9}{4}\\log 3-\\frac{3}{4}\\log 5",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 15,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int_0^{2\\pi} \\frac{1}{\\sin^4 x + \\cos^4 x}\\,dx$$",
+   "answer": "2\\pi\\sqrt{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 16,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int \\frac{1+e^x}{1-e^x}\\,dx$$",
+   "answer": "x-2\\log\\left|1-e^x\\right|",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 17,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int \\tan^4 x\\,dx$$",
+   "answer": "\\frac{\\tan^3 x}{3}-\\tan x+x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 18,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int \\sin x \\tan^2 x\\,dx$$",
+   "answer": "\\cos x+\\frac{1}{\\cos x}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 19,
+   "source_pdf": "qual_2015_test.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int \\frac{x+1}{x^2+2x+3}\\,dx$$",
+   "answer": "\\frac{1}{2}\\log(x^2+2x+3)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 20,
+   "source_pdf": "qual_2015_test.pdf"
+  }
+ ],
+ "warnings": []
+}

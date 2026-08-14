@@ -1,0 +1,5 @@
+# Extra dependencies for the HMMT import tools only -- the web app does not
+# need these. sympy is the exception: it is also imported at runtime by
+# services.math_answers, so it belongs in src/requirements.txt as well.
+anthropic>=0.116.0
+sympy>=1.12

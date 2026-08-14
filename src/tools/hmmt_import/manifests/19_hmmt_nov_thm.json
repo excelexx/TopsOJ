@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_thm",
+ "year": 2019,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2019/nov/thm/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2019/nov/thm/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 16522,
+  "output_tokens": 2240
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "For breakfast, Mihir always eats a bowl of Lucky Charms cereal, which consists of oat pieces and marshmallow pieces. He defines the <em>luckiness</em> of a bowl of cereal to be the ratio of the number of marshmallow pieces to the total number of pieces. One day, Mihir notices that his breakfast cereal has exactly $90$ oat pieces and $9$ marshmallow pieces, and exclaims, \"This is such an unlucky bowl!\" How many marshmallow pieces does Mihir need to add to his bowl to double its luckiness?",
+   "answer": "11",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Sandy likes to eat waffles for breakfast. To make them, she centers a circle of waffle batter of radius $3\\text{cm}$ at the origin of the coordinate plane and her waffle iron imprints non-overlapping unit-square holes **centered** at each lattice point. How many of these holes are contained entirely within the area of the waffle?",
+   "answer": "21",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "For breakfast, Milan is eating a piece of toast shaped like an equilateral triangle. On the piece of toast rests a single sesame seed that is one inch away from one side, two inches away from another side, and four inches away from the third side. He places a circular piece of cheese on top of the toast that is tangent to each side of the triangle. What is the area of this piece of cheese?",
+   "answer": "\\frac{49\\pi}{9}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "To celebrate $2019$, Faraz gets four sandwiches shaped in the digits $2$, $0$, $1$, and $9$ at lunch. However, the four digits get reordered (but not flipped or rotated) on his plate and he notices that they form a $4$-digit multiple of $7$. What is the greatest possible number that could have been formed?",
+   "answer": "1092",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Alison is eating $2401$ grains of rice for lunch. She eats the rice in a very peculiar manner: every step, if she has only one grain of rice remaining, she eats it. Otherwise, she finds the smallest positive integer $d > 1$ for which she can group the rice into equal groups of size $d$ with none left over. She then groups the rice into groups of size $d$, eats one grain from each group, and puts the rice back into a single pile. How many steps does it take her to finish all her rice?",
+   "answer": "17",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Wendy eats sushi for lunch. She wants to eat six pieces of sushi arranged in a $2 \\times 3$ rectangular grid, but sushi is sticky, and Wendy can only eat a piece if it is adjacent to (not counting diagonally) at most two other pieces. In how many orders can Wendy eat the six pieces of sushi, assuming that the pieces of sushi are distinguishable?",
+   "answer": "360",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Carl only eats food in the shape of equilateral pentagons. Unfortunately, for dinner he receives a piece of steak in the shape of an equilateral triangle. So that he can eat it, he cuts off two corners with straight cuts to form an equilateral pentagon. The set of possible perimeters of the pentagon he obtains is exactly the interval $[a, b)$, where $a$ and $b$ are positive real numbers. Compute $\\frac{a}{b}$.",
+   "answer": "4\\sqrt{3}-6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Omkar, Krit$_1$, Krit$_2$, and Krit$_3$ are sharing $x > 0$ pints of soup for dinner. Omkar always takes $1$ pint of soup (unless the amount left is less than one pint, in which case he simply takes all the remaining soup). Krit$_1$ always takes $\\frac{1}{6}$ of what is left, Krit$_2$ always takes $\\frac{1}{5}$ of what is left, and Krit$_3$ always takes $\\frac{1}{4}$ of what is left. They take soup in the order of Omkar, Krit$_1$, Krit$_2$, Krit$_3$, and then cycle through this order until no soup remains. Find all $x$ for which everyone gets the same amount of soup.",
+   "answer": "\\frac{49}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "For dinner, Priya is eating grilled pineapple spears. Each spear is in the shape of the quadrilateral $PINE$, with $PI = 6\\text{cm}$, $IN = 15\\text{cm}$, $NE = 6\\text{cm}$, $EP = 25\\text{cm}$, and $\\angle NEP + \\angle EPI = 60^\\circ$. What is the area of each spear, in $\\text{cm}^2$?",
+   "answer": "\\frac{100\\sqrt{3}}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "For dessert, Melinda eats a spherical scoop of ice cream with diameter $2$ inches. She prefers to eat her ice cream in cube-like shapes, however. She has a special machine which, given a sphere placed in space, cuts it through the planes $x = n$, $y = n$, and $z = n$ for every integer $n$ (not necessarily positive). Melinda centers the scoop of ice cream uniformly at random inside the cube $0 \\le x, y, z \\le 1$, and then cuts it into pieces using her machine. What is the expected number of pieces she cuts the ice cream into?",
+   "answer": "7+\\frac{13\\pi}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

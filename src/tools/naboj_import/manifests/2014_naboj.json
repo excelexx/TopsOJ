@@ -1,0 +1,351 @@
+{
+ "contest_key": "naboj",
+ "year": 2014,
+ "edition": 17,
+ "source_page": "https://math.naboj.org/gb/en/archive/17/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "Peter has a gold bar of size $2\\times 3\\times 4$. Being an amateur blacksmith, he melted down the bar and created three identical cubes from the liquid gold. What is the common sidelength of Peter’s cubes?",
+   "answer": "2",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "A new Year’s Eve celebration was attended by 43 people. The bar was selling juice, beer, and champagne. During the night 25 people drank beer, 19 people drank champagne, and 12 people drank both beer and champagne. The others were drivers, so they drank only juice. How many people drank only juice?",
+   "answer": "11",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "By drinking a cup of black tea, one gets enough caffeine for one hour. By drinking a cup of coffee, one gets caffeine for 4 hours. In what ratio should we mix black tea and coffee in order to have a full cup containing caffeine for two hours?",
+   "answer": "2:1",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "The mirrors $v$ and $h$ in the picture are perpendicular to each other. The angle between the mirrors $h$ and $s$ is $75^{\\circ}$. A light ray was incident on the mirror $v$, from which it reflected to $h$, then to $s$, and finally back to $v$ again. The initial angle of incidence on $v$ was $50\\circ$. What was the angle of incidence on $v$ after reflecting from $s$?Note: The angle of reflection equals the angle of incidence.\n\n<img src=\"/static/naboj/svetelny_luc-3ff5e7aec8896439.png\" alt=\"Diagram for this problem\">",
+   "answer": "80^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 5,
+   "md": "A shop sold 235 intergalactic spaceships during the year 2013. In each month, 20, 16, or 25 spaceships were sold. Determine in how many months the shop sold exactly 20, 16, and 25 spaceships, respectively.",
+   "answer": "4, 5, 3",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Two circles have radii 5 and 26. The centre of the larger circle lies on the circumference of the smaller one. Consider the longest and the shortest chord of the larger circle which are tangent to the smaller circle. What is the difference between the lengths of these extremal chords?",
+   "answer": "4",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Collin Farrel was born in the last century in Sleepy Hollow. We know that his age in 1999 was the same as the sum of the digits of the year when he was born. What is Collin’s year of birth?",
+   "answer": "1976",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Four circles of radius 1 are pairwise tangent (except for the top and the bottom one) as in the figure below. A tight band is wrapped around them, as shown in the figure. What is the length of the band?\n\n<img src=\"/static/naboj/tankove_pasy-d9b1a5b3dc3f3f19.png\" alt=\"Diagram for this problem\">",
+   "answer": "8+2\\pi",
+   "figures": 1
+  },
+  {
+   "num": 9,
+   "md": "A certain sports teacher always orders his class of bugs by the number of their legs. In the last sports session, only Buggy and four other bugs, who have 6, 3, 10, and 9 legs, were present. We know that when they stood in the correct order, the number of legs of the middle bug was the arithmetic mean of the numbers of legs of all five bugs. Find all possible numbers of Buggy’s legs.",
+   "answer": "2, 7, 17",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "For non-zero digits $X$ and $Y$, denote $\\overline{XY}$ the number whose decimal representation is $XY$. Assuming non-zero digits $A$, $B$, $C$ satisfy $\\overline{AA}+\\overline{BB}+\\overline{CC}=\\overline{ABC}$, determine $\\overline{ABC}$.",
+   "answer": "198",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "The famous celestial object collector Buggo was forced to sell one third of his collection due to the financial crisis. Immediately afterwards he gave three of his Solar System planets to his daughter. Later, he sold one third of the rest of his collection, and, furthermore, he also gave two moons of Jupiter and two moons of Saturn to his wife. Finally he sold one third of the rest of his objects followed by Mars with both its moons, and after that there were only 9 planets in the Alpha Centauri system left in his collection. How many objects did Buggo have at the beginning?",
+   "answer": "54",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Find the least positive integer greater than 2014 that cannot be written as a sum of two palindromes.Note: A palindrome is a number whose digits (in decimal representation) are the same read backward.",
+   "answer": "2019",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Vodka gave Ondro a number puzzle. He chose a digit $X$ and said: “I am thinking of a three digit number that is divisible by 11. The hundreds digit is $X$ and the tens digit is 3. Find the units digit.” Ondro soon realised that he had been cheated and there is no such number. Which digit $X$ did Vodka choose?",
+   "answer": "4",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "The real numbers $a$, $b$, $c$, $d$ satisfy $a<b<c<d$. If we pick all six possible pairs of these numbers and compute their sums, we obtain six distinct numbers, the smallest four being 1, 2, 3, and 4. Determine all possible values of $d$.",
+   "answer": "3.5, 4",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Jack is twice as old as Jill was when Jack was as old as Jill is today. When Jill is as old as Jack is now, the sum of their ages will be 90. How old is Jack now?",
+   "answer": "40",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "Positive integers $a_1,a_2,a_3,\\ldots$ form an arithmetic progression. If $a_1=10$ and $a_{a_2}=100$, find $a_{a_{a_3}}$.",
+   "answer": "820",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Natali’s favorite number has the following properties:\n- it has 8 digits;\n- its digits are pairwise distinct and decreasing when read from left to right; and\n- it is divisible by 180.\n\nWhat is Natali’s favorite number?",
+   "answer": "97654320",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Kika likes to build models of three-dimensional objects from square ruled paper. Last time she scissored out a shape as shown in the figure below. Then she glued it together in such a way that no two squares were overlapping, there were no holes in the surface of the resultant object and it had nonzero volume. How many vertices did this object have? Note that by a vertex we mean a vertex of the three-dimensional object, not a lattice point on the paper.\n\n<img src=\"/static/naboj/plast_telesa-c69f832b8832ce07.png\" alt=\"Diagram for this problem\">",
+   "answer": "12",
+   "figures": 1
+  },
+  {
+   "num": 19,
+   "md": "Find all pairs of positive integers $a$, $b$ such that $ab=\\gcd (a,b)+\\operatorname{lcm}(a,b)$, where $\\gcd (a,b)$ and $\\operatorname{lcm}(a,b)$ are the greatest common divisor and the least common multiple of $a$ and $b$, respectively.",
+   "answer": "(2,2)",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "There are 29 unit squares in the diagram below. A frog starts in one of the five (unit) squares in the bottom row. Each second, it jumps either to the square directly above its current position (if such a square exists), or to the square that is one above and one to the right from its current square (if such a square exists). The frog jumps every second until it reaches the top. How many distinct paths from the bottom row to the top row can the frog take?\n\n<img src=\"/static/naboj/zaba-08641721da7830e5.png\" alt=\"Diagram for this problem\">",
+   "answer": "256",
+   "figures": 1
+  },
+  {
+   "num": 21,
+   "md": "Palo is walking along the diagonals of a regular octagon. His walk begins in a fixed vertex of the octagon, and should continue along all the diagonals in such a way that he walks along each diagonal exactly once. How many different walks can Palo take?",
+   "answer": "0",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Consider a $2014\\times 2014$ grid of unit squares with the lower left corner in the point $(0,0)$ and upper right corner in $(2014,2014)$. A line $p$ passes through the points $(0,0)$ and $(2014,2019)$. How many squares of the grid does $p$ cross?Note: A line crosses a square if they have at least two points in common. For example, the diagonal crosses $2014$ squares of the grid.",
+   "answer": "4023",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "A convex $n$-gon has one interior angle of an arbitrary measure and all the remaining $n-1$ angles have a measure of $150^{\\circ}$. What are the possible values of $n$? List all possibilities.",
+   "answer": "8, 9, 10, 11, 12",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "If the sides $a$, $b$, $c$ of a triangle satisfy$\\frac{3}{a+b+c}=\\frac{1}{a+b}+\\frac{1}{a+c},$\n\nwhat is the angle between the sides $b$ and $c$?",
+   "answer": "60^{\\circ}",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Find all integers between 1 and 200, whose distinct prime divisors sum up to 16. (For example, the sum of the distinct prime divisors of 12 is $2+3=5$.)",
+   "answer": "66, 132, 198, 55, 39, 117",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "The lengths of line segments in the figure satisfy $DA=AB=BE$, $GA=AC=CF$ and $IC=CB=BH$. Moreover, $EF=DI=5$ and $GH=6$. What is the area of triangle $ABC$?\n\n<img src=\"/static/naboj/trosku_trojuholniky-7f9a8e422622dc02.png\" alt=\"Diagram for this problem\">",
+   "answer": "3",
+   "figures": 1
+  },
+  {
+   "num": 27,
+   "md": "We call a prime $p$ strong if one of the following conditions holds:\n- $p$ is a one-digit prime; or\n- if we remove its first digit, we obtain another strong prime, and the same holds for the last digit.\n\nFor example, 37 is a strong prime, since by removing its first digit we get 7 and by removing its last digit we get 3 and both 3 and 7 are strong primes. Find all strong primes.",
+   "answer": "2, 3, 5, 7, 23, 37, 53, 73, 373",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Let $k$ and $l$ be two circles of radius 16 such that each of them passes through the centre of the other. A circle $m$ is internally tangent to both $k$ and $l$ and also tangent to the line $p$ passing through their centres. Find the radius of the circle $m$.\n\n<img src=\"/static/naboj/kruhy_16-3f3c2fa608ea2676.png\" alt=\"Diagram for this problem\">",
+   "answer": "6",
+   "figures": 1
+  },
+  {
+   "num": 29,
+   "md": "How many six-digit positive integers satisfy that each of their digits occurs the same number of times as is the value of the digit? An example of such an integer is 133232.",
+   "answer": "82",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "True to his reputation as a cool guy, E.T. glued together 4 balls of radius 1 so that they were pairwise tangent. What is the radius of the smallest sphere containing E.T.’s 4 balls?\n\n<img src=\"/static/naboj/cdckove_gule-9931ea9880c0ec60.png\" alt=\"Diagram for this problem\">",
+   "answer": "1+\\frac{\\sqrt{6}}{2}",
+   "figures": 1
+  },
+  {
+   "num": 31,
+   "md": "Determine the number of pairs of positive integers $(x,y)$ with $y<x\\le 100$ such that the numbers $x^2-y^2$ and $x^3-y^3$ are coprime.",
+   "answer": "99",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Consider a number that starts with $122333444455555\\ldots$ and continues in such a way that we write each positive integer as many times as its value indicates. We stop after writing 2014 digits. What is the last digit of this number?",
+   "answer": "4",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "What is the smallest positive integer $N$ for which the equation $(x^2-1)(y^2-1)=N$ has at least two distinct integer solutions $(x,y)$ such that $0<x\\le y$?",
+   "answer": "360",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "Let two circles of radii 1 and 3 be tangent at point $A$ and tangent to a common straight line (not passing through $A$) at points $B$ and $C$. Find $AB^2+BC^2+AC^2$.",
+   "answer": "24",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "Find the largest prime $p$ such that $p^p\\mid 2014!$.",
+   "answer": "43",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Consider an array of 2 columns and 2014 rows. Using 3 different colours, we paint each cell of the array with a colour so that if the cells share a wall, they are of different colours. How many different colourings are there?",
+   "answer": "6\\cdot 3^{2013}",
+   "figures": 0
+  },
+  {
+   "num": 37,
+   "md": "Find the smallest positive integer $m$ such that $5m$ is the fifth power of an integer, $6m$ is the sixth power of an integer and $7m$ is the seventh power of an integer.",
+   "answer": "5^{84}6^{35}7^{90}",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "We fold a rectangular piece of paper in such a way that two diagonally opposite vertices are touching, thus creating a fold, i.e. a line segment across the paper. After folding, the length of the fold line has the same length as the longer side of the rectangle. What is the ratio of the length of a longer side to the length of a shorter side of the rectangle?",
+   "answer": "\\sqrt{\\frac{1+\\sqrt{5}}{2}}",
+   "figures": 0
+  },
+  {
+   "num": 39,
+   "md": "We have 20 marbles, each of which is either yellow, blue, green, or red. Assuming marbles of the same colour are indistinguishable, how many marbles can be blue at most if the number of ways we can arrange the marbles into a straight line at most is 1140?",
+   "answer": "17",
+   "figures": 0
+  },
+  {
+   "num": 40,
+   "md": "Find all integers $n\\ge 3$ such that the regular $n$-gon can be divided into at least two regular polygons.",
+   "answer": "3, 4, 6, 12",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "A rook is standing in the bottom left corner of a $5\\times 5$ chessboard. In how many ways can the rook reach the top right corner of the board, provided that it is limited to move only up or to the right? We consider two paths to be distinct if the sequences of the visited squares are different.",
+   "answer": "838",
+   "figures": 0
+  },
+  {
+   "num": 42,
+   "md": "What is the digit in the place of hundreds in $11^{2014}$?",
+   "answer": "2",
+   "figures": 0
+  },
+  {
+   "num": 43,
+   "md": "A grasshopper is jumping on vertices of an equilateral triangle. Whenever it sits on a vertex, it randomly chooses one of the other two vertices as the destination for its next jump. What is the probability that it returns to the starting vertex with its tenth jump?",
+   "answer": "\\frac{171}{512}",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "Parsley is a lumberjack. His work is strictly divided into minutes, in which he may choose one of the following actions:\n- He cuts down $n$ trees, where $n$ is his current power. This wears him out, so his power decreases by one.\n- He takes a rest and restores one point of power.\n\nWhat is the maximal number of trees he may cut down in 60 minutes, if his initial power is $100$?",
+   "answer": "4293",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "Denote by $\\sqrt{\\mathbb{N}}$ the set $\\{\\sqrt{1},\\sqrt{2},\\sqrt{3},\\sqrt{4},\\ldots \\,\\}$, i.e. the set of all square roots of positive integers. Let $S$ be the set of real numbers $a$ for which both $a\\in \\sqrt{\\mathbb{N}}$ and $36/a\\in \\sqrt{\\mathbb{N}}$ hold. What is the product of the elements of the set $S$?",
+   "answer": "6^{25}",
+   "figures": 0
+  },
+  {
+   "num": 46,
+   "md": "What is the probability that the product of 2014 randomly chosen digits is a multiple of $10$?",
+   "answer": "1-{(\\frac{5}{10})}^{2014}-{(\\frac{8}{10})}^{2014}+{(\\frac{4}{10})}^{2014}",
+   "figures": 0
+  },
+  {
+   "num": 47,
+   "md": "Evaluate the expression\n\n$\\lfloor 2014\\sqrt[3]{-2014}\\rfloor +\\lfloor 2014\\sqrt[3]{-2013}\\rfloor +\\cdots +\\lfloor 2014\\sqrt[3]{2014}\\rfloor .$Note: The symbol $\\lfloor x\\rfloor$ denotes the integral part of $x$, i.e. the greatest integer not exceeding $x$.",
+   "answer": "-2002",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "Boris counted the sum $1+2+\\cdots +2012$. However, he forgot to add some numbers and got a number divisible by $2011$. Ann counted the sum $A=1+2+\\cdots +2013$. However, she missed the same numbers as Boris and got a number $N$ divisible by $2014$. What is the ratio $N/A$?",
+   "answer": "2/3",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "A game is played with 16 cards laid in a row. Each card has one side black and the other side red. A move consists of taking a consecutive sequence of cards (possibly only containing 1 card) in which the leftmost card has its black side face-up and the rest of the cards have red side face-up, and flipping all of these cards over. The game ends when a move can no longer be made. What is the maximum possible number of moves that can be made before the game ends?",
+   "answer": "2^{16}-1",
+   "figures": 0
+  },
+  {
+   "num": 50,
+   "md": "We have a right-angled triangle with sides of integral lengths such that one of the catheti is $2014^{14}$ in length. How many such triangles exist up to congruence?",
+   "answer": "\\frac{27\\cdot 29^2-1}{2}",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "What is the smallest positive integer that cannot be written as a sum of 11 or fewer (not necessarily distinct) factorials?",
+   "answer": "359",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "In a chess tournament, each participant plays against every other participant, and there are no draws. Call a group of four chess players ordered if there is a clear winner and a clear loser, that is, one person who beat the other three and one person who lost to the other three. Find the smallest integer $n$ for which any chess tournament with $n$ people has a group of four chess players that is ordered.",
+   "answer": "8",
+   "figures": 0
+  },
+  {
+   "num": 53,
+   "md": "I chose two numbers from the set $\\{1,2,\\ldots ,9\\}$. Then I told Peter their product and Dominic their sum. The following conversation ensued:\n- Peter: “I don’t know the numbers.”\n- Dominic: “I don’t know the numbers.”\n- Peter: “I don’t know the numbers.”\n- Dominic: “I don’t know the numbers.”\n- Peter: “I don’t know the numbers.”\n- Dominic: “I don’t know the numbers.”\n- Peter: “I don’t know the numbers.”\n- Dominic: “I don’t know the numbers.”\n- Peter: “Now I know the numbers.”\n\nWhat numbers did I choose?",
+   "answer": "2, 8",
+   "figures": 0
+  },
+  {
+   "num": 54,
+   "md": "Three identical cones are placed in the space in such a way that their bases are pairwise incident and all three bases completely lie in a single plane. We place a sphere between the cones so that the top of the sphere is in the same height as the vertices of the cones. What is the radius of the ball if each cone has base of radius 50 cm and height 120 cm?\n\n<img src=\"/static/naboj/gula_medzi_kuzelmi-b4c515b7fa19efc9.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{200\\sqrt{3}}{9}",
+   "figures": 1
+  },
+  {
+   "num": 55,
+   "md": "Imagine a rabbit hutch formed by $7\\times 7$ cell grid. In how many ways can we accommodate 8 indistinguishable grumpy rabbits in such a fashion that every two rabbits are at least either 3 columns or 3 rows apart?",
+   "answer": "51",
+   "figures": 0
+  },
+  {
+   "num": 56,
+   "md": "Given noncollinear points $A$, $B$, $C$, the segment $AB$ is trisected by points $D$ and $E$. Furthermore, $F$ is the midpoint of the segment $AC$, and $EF$ and $BF$ intersect $CD$ at $G$ and $H$, respectively. Compute $[FGH]$ provided that $[DEG]$ = 18. Note that by $[XYZ]$ we denote the area of $\\triangle XYZ$.\n\n<img src=\"/static/naboj/vyzera_menelaos-ea1cb70a6425f719.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{9}{5}",
+   "figures": 1
+  },
+  {
+   "num": 57,
+   "md": "The surface of a solid consists of two equilateral triangles with sides of length 1 and of six isosceles triangles with legs of length $x$ and the base of length 1, as shown below. What is the value of $x$ given that the volume of the object is 6?\n\n<img src=\"/static/naboj/pan_teleso-471bf95c7388ad23.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{5\\sqrt{39}}{3}",
+   "figures": 1
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,363 @@
+{
+ "contest_key": "naboj",
+ "year": 2017,
+ "edition": 20,
+ "source_page": "https://math.naboj.org/gb/en/archive/20/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "The windows on an old tram look like shown in the picture. All curves forming the round corners are arcs of a quarter circle with radius $10\\,\\text{cm}$. A portion of the sliding window is opened $10\\,\\text{cm}$ as you can see in the second picture. The height of the open section is $13\\,\\text{cm}$. What is the area of the opening in ${\\text{cm}}^2$?\n\n<img src=\"/static/naboj/windows_tram-a32c02ca8b9d0206.png\" alt=\"Diagram for this problem\">",
+   "answer": "130",
+   "figures": 1
+  },
+  {
+   "num": 2,
+   "md": "A rectangle is subdivided into nine smaller rectangles as shown in the picture. The number written inside a small rectangle denotes its perimeter. Find the perimeter of the large rectangle.\n\n<img src=\"/static/naboj/rectangles-9b1d651d82de2d59.png\" alt=\"Diagram for this problem\">",
+   "answer": "42",
+   "figures": 1
+  },
+  {
+   "num": 3,
+   "md": "Peter deleted one digit from a four-digit prime number and obtained $630$. What was the prime number?",
+   "answer": "6301",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Star architect Pegi wants to build a very modern pentagonal mansion on a rectangular lot of land having side lengths $35\\,\\text{m}$ and $25\\,\\text{m}$. The floor area of the mansion fits into the lot as can be seen in the picture:\n\n<img src=\"/static/naboj/covered_area-5ec770b04b7becab.png\" alt=\"Diagram for this problem\">\n\n(The dots on the boundary mark $5\\,\\text{m}$ distance.) What fraction of the area of the lot does the floor area of the mansion cover?",
+   "answer": "\\frac{41}{70}",
+   "figures": 1
+  },
+  {
+   "num": 5,
+   "md": "A square grid of $16$ dots, as can be seen in the picture, contains the corners of nine $1\\times 1$-squares, four $2\\times 2$-squares, and one $3\\times 3$-square, for a total of $14$ squares whose sides are parallel to the sides of the grid. What is the smallest possible number of dots you can remove so that, after removing those dots, each of the $14$ squares is missing at least one corner?\n\n<img src=\"/static/naboj/removed_dots-5ca9aa378159805f.png\" alt=\"Diagram for this problem\">",
+   "answer": "4",
+   "figures": 1
+  },
+  {
+   "num": 6,
+   "md": "Find the digit at the units place of the sum of squares$1^2+2^2+3^2+\\cdots +2017^2.$",
+   "answer": "5",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Express the quotient$\\frac{0.\\overline{2}}{0.\\overline{24}}$\n\nas a fraction $\\frac{a}{b}$ in lowest terms with positive integers $a$ and $b$.Note: The overline denotes periodic decimal expansion, for example $0.\\overline{123}=0.123123\\ldots$.",
+   "answer": "\\frac{11}{12}",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Passau has a railway station in the form of a triangle. Anna, Boris, and Cathy observe the railway traffic in Linz, Regensburg, and Waldkirchen, respectively, on the rails coming from Passau. Anna counts $190$, Boris $208$ and Cathy $72$ incoming and outgoing trains in total. How many trains went from Linz to Regensburg or vice versa if no train starts, ends or reverses its direction in Passau?\n\n<img src=\"/static/naboj/railway-b56deca70d619f7e.png\" alt=\"Diagram for this problem\">",
+   "answer": "163",
+   "figures": 1
+  },
+  {
+   "num": 9,
+   "md": "Find all positive integers $x<10\\,000$ such that $x$ is a fourth power of some even integer and one can permute the digits of $x$ in order to obtain a fourth power of some odd integer. The result of permuting may not begin with zero.",
+   "answer": "256",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "In parallelogram $ABCD$ a line through point $C$ meets side $AB$ in point $E$ such that $EB=\\frac{1}{5}\\,AE$. The line segment $CE$ intersects the diagonal $BD$ in point $F$. Find the ratio $BF:BD$.\n\n<img src=\"/static/naboj/similar_triangles_parallelogram-43a95361294c1b6d.png\" alt=\"Diagram for this problem\">",
+   "answer": "1:7",
+   "figures": 1
+  },
+  {
+   "num": 11,
+   "md": "A big house consists of $100$ numbered flats. In every flat, there lives one person or there live two or three persons. The total number of people living in the flats No. 1 to No. 52 is $56$ and the total number of people living in the flats No. 51 to No. 100 is $150$. How many people live in this house?",
+   "answer": "200",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "In the first stage, Nicholas wrote the number 3 with a red pencil and 2 with a green pencil on a sheet of paper. In the following stages, he used the red pencil for writing the sum of the two numbers from the previous stage and the green pencil for their (positive) difference. What number did he write in red in the 2017th stage?",
+   "answer": "3\\cdot 2^{1008}",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Little Red Riding Hood finds herself at the entrance of the “Rectangular Forest”. Starting at point $A$, she has to reach point $B$ as fast as possible. One possibility is to walk along the edges of the woods which will be $140\\,\\text{m}$ in total. Of course, she knows that according to the triangle inequality a direct path would be shorter. Unfortunately, there is only a path which has the form of a zigzag with two right-angled turns as can be seen in the picture. If she knew that this way was shorter than $140\\,\\text{m}$, she would dare to take the shortcut. Find the length (in meters) of the zigzag through the forest!\n\n<img src=\"/static/naboj/little_red_riding_hood-4d7e815fde5b3053.png\" alt=\"Diagram for this problem\">",
+   "answer": "124",
+   "figures": 1
+  },
+  {
+   "num": 14,
+   "md": "Eight-digit palindromes are numbers of the form $\\overline{abcddcba}$ where $a$, $b$, $c$, and $d$ are not necessarily distinct digits. How many eight-digit palindromes have the property that we can delete some digits in such a way that the resulting number would be $2017$?",
+   "answer": "8",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "For a positive integer $n$ the sum of its digits is denoted by $S(n)$, and the product of its digits by $P(n)$. How many positive integers $n$ are there having the property $n=S(n)+P(n)$?",
+   "answer": "9",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "A factory owner hires $100$ employees. Each work team leader earns €$5\\,000$ per month, each labourer €$1\\,000$ per month and each part-time worker earns €$50$ per month. In total, the factory owner pays €$100\\,000$ monthly to his employees and there is at least one employee of each type. How many work team leaders are there in his factory?",
+   "answer": "19",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "The mosaic below is composed of regular polygons. The hexagon and the dark grey triangle are inscribed in the same circle. If the area of a striped triangle is $17$, determine the area of the dark grey triangle.\n\n<img src=\"/static/naboj/mosaic-7b7428722d743654.png\" alt=\"Diagram for this problem\">",
+   "answer": "51",
+   "figures": 1
+  },
+  {
+   "num": 18,
+   "md": "In the course of renovating the train station of Passau, special paving for visually handicapped people is being built in. The shape of the paving is shown in the picture below. Unfortunately, only tiles of the size $1\\times 2$ are available. In how many ways can the paving be filled with tiles? The tiles are indistinguishable and two pavings are considered to be different if at some spot tiles are in a different position.\n\n<img src=\"/static/naboj/railway_paving-5ae98094ff5fb27b.png\" alt=\"Diagram for this problem\">",
+   "answer": "15",
+   "figures": 1
+  },
+  {
+   "num": 19,
+   "md": "Michael picked a positive integer $n$. Then he chose a (positive) divisor of $n$, multiplied it by $4$, and subtracted this result from $n$, getting $2017$. Find all numbers that Michael could have picked.",
+   "answer": "2021, 10085",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Grisha and Vanechka are very good friends, so whenever they sit next to each other they begin chatting. Five students (including Grisha and Vanechka) want to have a constructive discussion, so they want to take five chairs around a round table in such a way that Grisha and Vanechka are not neighbours. In how many ways can they do it? Arrangements that differ by rotations are different.",
+   "answer": "60",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "In the figure, $AB$ is a diameter of a circle with center $M$. The two points $D$ and $C$ are on the circle in such a way that $AC\\perp DM$ and $\\angle MAC=56^{\\circ}$. Find the size of the acute angle between the lines $AC$ and $BD$ in degrees.\n\n<img src=\"/static/naboj/chasing_semicircle-3f32d9abb6355d9e.png\" alt=\"Diagram for this problem\">",
+   "answer": "73^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 22,
+   "md": "An object is built from unit squares by successively composing its copies as indicated in the figure below. What is the length of the thick boundary of the object in the stage 6?\n\n<img src=\"/static/naboj/upstairs-01873c1f050f5211.png\" alt=\"Diagram for this problem\">",
+   "answer": "488",
+   "figures": 1
+  },
+  {
+   "num": 23,
+   "md": "All the $2017$ seats around a very large round table are occupied by superheroes and villains. The superheroes always tell the truth, whereas the villains always lie. Each person sitting at the table reported that he or she was sitting between a superhero and a villain. For unknown reasons, exactly one superhero made a mistake. How many superheroes are there?",
+   "answer": "1345",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Find all positive real numbers $x$ such that$x^{2017x}={(2017x)}^x.$",
+   "answer": "\\sqrt[2016]{2017}",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Leo wants to colour the edges of a regular dodecahedron in a special way: He chooses a felt pen of one colour, starts at one vertex of the dodecahedron and moves along connected edges without lifting his pen and without colouring any edge twice until he wants to or is forced to stop. Then he takes another felt pen and begins colouring some connected uncoloured edges. He continues this procedure using one colour at a time until every edge of the dodecahedron is coloured exactly once. What is the minimum number of colours which can be used?Note: Regular dodecahedron is a regular solid with twelve pentagonal faces as shown in the picture:\n\n<img src=\"/static/naboj/dodecahedron-318af7f0de20c7f9.png\" alt=\"Diagram for this problem\">",
+   "answer": "10",
+   "figures": 1
+  },
+  {
+   "num": 26,
+   "md": "Landscape gardener Joe designed a new gravel path around a lake. The triangle $ABC$ marks the middle of the path, its side lengths are $a=80\\,\\text{m}$, $b=100\\,\\text{m}$ and $c=120\\,\\text{m}$. The borders of the path have distance $1\\,\\text{m}$ from this triangle, as can be seen in the following picture. How many ${\\text{m}}^3$ of fine loose gravel must Joe order if the covering with gravel should be of height $4\\,\\text{cm}$ in average?\n\n<img src=\"/static/naboj/gravel_path-63aa11c611e6481c.png\" alt=\"Diagram for this problem\">",
+   "answer": "24",
+   "figures": 1
+  },
+  {
+   "num": 27,
+   "md": "Find all four-digit squares of integers such that the first two digits are equal and the last two digits are also equal.",
+   "answer": "7744",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "At a fun fair there is a lottery drawing with the following rules: a participant has to choose one of four indistinguishable boxes and afterwards he draws one ball out of the chosen box. If this ball is white, the participant is a winner, if it is black, he loses. For example, if the distribution of the balls in the four boxes is$(6,6),\\,(5,3),\\,(4,0),\\,(3,5),$\n\nwhere each pair $(w,b)$ represents a box with $w$ white and $b$ black balls inside, then a participant wins with a probability of $\\frac{5}{8}$. Every $1000^{\\text{th}}$ participant receives a super-joker: he or she is allowed to redistribute all the balls among the boxes arbitrarily, putting at least one ball in each box. Then the boxes are mixed again and the participant can choose a box and draw one ball. Johanna is a lucky girl and has won the super-joker. What is the largest probability for a win she can achieve by using an appropriate distribution of the balls given in the example?",
+   "answer": "\\frac{51}{58}",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "A bus, a truck, and a motorcycle move at constant speeds and pass a stationary observer in this order at equal time intervals. They pass another observer farther down the road at the same equal time intervals, but in different order: this time the order is bus, motorcycle, truck. Find the speed of the bus in $\\text{km/h}$, if the speed of the truck is $60\\,\\text{km/h}$, and the speed of the motorcycle is $120\\,\\text{km/h}$.",
+   "answer": "80",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Find all ways to fill all gaps in the statement below with positive integers in order to make the statement true: “In this statement, $\\boxed{}\\,\\%$of digits is greater than $4$, $\\boxed{}\\,\\%$of digits is less than $5$, and $\\boxed{}\\,\\%$of digits is equal to either $4$ or $5$”.",
+   "answer": "50, 50, 60",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Paul’s cattle grazes on a triangular meadow $ABC$. Since his spotted cows and those without spots did not go well together, Paul built a twenty-meter long fence perpendicular to the side $AC$, starting at point $P$ on this side and ending in $B$, dividing the meadow into two right-angled triangles. However, this was soon met with protests from the spotted cows (grazing in the part with point $A$), which pointed out that $AP:PC=2:7$ and demanded a fairer division. Consequently, Paul replaced the fence with a new one, parallel to the old one and with ends on the borders of the meadow, but dividing the meadow into two parts of equal area. What was the length of the new fence in meters?",
+   "answer": "30\\sqrt{\\frac{2}{7}}",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "There were five (not necessarily distinct) real numbers written on a blackboard. For every pair of these numbers, Wendy calculated their sum and wrote the ten results\n\n$1,\\;2,\\;3,\\;5,\\;5,\\;6,\\;7,\\;8,\\;9,\\;10$on the blackboard, erasing the initial numbers. Determine all possible values of the product of the erased numbers.",
+   "answer": "-144",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Write $333$ as the sum of squares of (arbitrarily many) distinct positive odd integers.",
+   "answer": "3^2+5^2+7^2+9^2+13^2",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "Ellen picked three real numbers $a$, $b$, $c$ and defined the operation $\\odot$ as $x\\odot y=ax+by+cxy$. As an exercise, she computed that $1\\odot 2=3$ and $2\\odot 3=4$. After further investigation, she noticed that there was a non-zero real number $u$ such that $z\\odot u=z$ for every real $z$. What was the value of $u$?",
+   "answer": "4",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "Three circles of radius $r$ and one circle of radius $1$ touch each other and a straight line as shown in the picture. Find $r$.\n\n<img src=\"/static/naboj/tangencies-0d82e6cb5f419eb8.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{1+\\sqrt{5}}{2}",
+   "figures": 1
+  },
+  {
+   "num": 36,
+   "md": "On an old concrete wall, someone had sprayed five (not necessarily distinct) real numbers, the sum of which was $20$. For each pair of these numbers, Harry computed their sum and rounded it down (i.e. took the greatest non-exceeding nearest integer), thus obtaining ten integers. Finally, he added together all these new numbers. What was the smallest possible value of the sum that Harry could get?",
+   "answer": "72",
+   "figures": 0
+  },
+  {
+   "num": 37,
+   "md": "For a composite positive integer $n$, let $\\xi (n)$ denote the sum of the least three divisors of $n$, and $\\theta (n)$ the sum of the greatest two divisors of $n$. Find all composite numbers $n$ such that $\\theta (n)={(\\xi (n))}^4$.Note: By a divisor we mean a positive, not necessarily proper divisor.",
+   "answer": "864",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "On a $3\\times 3$ board, a mouse sits in the bottom left square. Its goal is to get to a piece of cheese in the top right square using only moves between adjacent squares. In how many ways can we fill some (possibly none) of the free squares with obstacles so that the mouse is still able to reach the cheese?\n\n<img src=\"/static/naboj/cheesy_blocking-c7f85031900e9742.png\" alt=\"Diagram for this problem\">",
+   "answer": "51",
+   "figures": 1
+  },
+  {
+   "num": 39,
+   "md": "Among all the pairs $(x,y)$ of real numbers satisfying$x^2y^2+6x^2y+10x^2+y^2+6y=42,$\n\nlet $(x_0,y_0)$ be the one with minimal $x_0$. Find $y_0$.",
+   "answer": "-3",
+   "figures": 0
+  },
+  {
+   "num": 40,
+   "md": "Let $\\triangle ABC$ be a right-angled triangle with right angle at $C$. Let $D$ and $E$ be points on $AB$ with $D$ between $A$ and $E$ such that $CD$ and $CE$ trisect $\\angle ACB$. If $DE:BE=8:15$, find $AC:BC$.",
+   "answer": "\\frac{4\\sqrt{3}}{11}",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "Mike plays the following game: His task is to find an integer between $1$ and $N$ (inclusive). In each turn, he picks an integer from this interval; if it is the correct one, the game ends, otherwise he is told if his choice was too large or too small. However, if the picked number is too large, he has to pay € 1, and if it is too small, he pays € 2 (and he pays nothing if his choice is correct). What is the largest integer $N$ such that Mike can always finish the game provided that he can spend at most € 10?",
+   "answer": "232",
+   "figures": 0
+  },
+  {
+   "num": 42,
+   "md": "Positive integers $a$, $b$, $c$ satisfy $a\\ge b\\ge c$ and$a+b+c+2ab+2bc+2ca+4abc=2017.$\n\nFind all possible values of $a$.",
+   "answer": "134",
+   "figures": 0
+  },
+  {
+   "num": 43,
+   "md": "An alien spacecraft has the shape of a perfect ball of radius $R$, supported by three parallel vertical straight legs of length $1\\,\\text{af}$ (alien fathom) and negligible width. The lower ends of the legs form an equilateral triangle of side length $9\\,\\text{af}$ and when the spacecraft rests on a flat surface, the lowest point of the ball precisely touches the surface. What is the radius $R$ (in $\\text{af}$)?\n\n<img src=\"/static/naboj/ball_on_sticks-0bced1d49502406a.png\" alt=\"Diagram for this problem\">",
+   "answer": "14",
+   "figures": 1
+  },
+  {
+   "num": 44,
+   "md": "Four brothers, Allan, Bert, Charlie, and Daniel, had collected a large amount of hazelnuts in a forest. At night, Allan woke up with the irrestible urge to eat, so he decided to eat some of them. After counting the hazelnuts, he found out that if one hazelnut was removed, the rest could have been divided into four equal parts, so he discarded the extra hazelnut and ate his share (one fourth of the rest); then he returned to bed. Later that night, Bert woke up because of hunger, too, and found out that there was again an extra nut, which he removed and ate one fourth of the remaining nuts. Until morning, exactly the same happened to Charile and Daniel. When all brothers met in the morning, they found out that the number of the remaining nuts was still such that it was divisible by four after removing one nut. What was the minimal number of hazelnuts the brothers could have collected?",
+   "answer": "1021",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "We call a positive integer convenient if all its prime divisors are among $2$, $3$, and $7$. How many convenient numbers are among $1000,1001,\\ldots ,2000$?",
+   "answer": "19",
+   "figures": 0
+  },
+  {
+   "num": 46,
+   "md": "Emperor Decimus has banned using the digit $0$ (introduced by his predecessor Nullus) and ordered the digit $D$, representing the quantity $10$, to be used instead, thereby founding the Decimus notation. Each positive integer still has a unique representation, e.g.$3DD6=3\\cdot 1000+10\\cdot 100+10\\cdot 10+6\\cdot 1=4106.$\n\nTo smoothen the transfer to the new system, a list of all integers from $1$ to $DDD$ (inclusive) has been written down. How many occurrences of the new digit $D$ are there in the list? Multiple occurrences in a single number are counted with multiplicity, so e.g. $DD$ is counted as two $D$’s.",
+   "answer": "321",
+   "figures": 0
+  },
+  {
+   "num": 47,
+   "md": "Square $ABCD$ has inscribed circle $\\omega$, which touches the square at points $W$, $X$, $Y$, $Z$ lying on sides $AB$, $BC$, $CD$, $DA$ respectively. Let $E$ be an inner point of the (shorter) arc of $\\omega$ between $W$ and $X$ and $F$ the intersection of $BC$ and $EY$. Provided that $EF=5$ and $EY=7$, determine the area of triangle $FYC$.",
+   "answer": "21",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "In the cryptogram\n\n$WE\\cdot LIKE=NABOJ$different letters stand for different digits. Furthermore, we are given $S(WE)=11$, $S(LIKE)=23$, and $S(NABOJ)=19$, where $S(n)$ denotes the sum of digits of a positive integer $n$. None of the three numbers may start with zero. Find the five-digit number $NABOJ$.",
+   "answer": "60724",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "Find all positive integers $n$ with the property that the sum of all non-trivial divisors is $63$.Note: A non-trivial divisor $d$ of $n$ fulfils $1.",
+   "answer": "56, 76, 122",
+   "figures": 0
+  },
+  {
+   "num": 50,
+   "md": "Bob has a cool car with square-shaped rear wheels (the front wheels are the standard round ones). Such a car would usually be rather unpleasant to drive, but Bob has installed very good shock absorbers for the rear wheels so that the car stays in a fixed position parallel to the surface while driving on a flat road. The side length of the rear wheel is $40\\,\\text{cm}$ and its axle is fixed with respect to the car in the horizontal direction. What is the radius of the front wheel (in cm) provided that when the car is moving with constant forward speed, the axle of the rear wheel is exactly half of the time lower and half of the time higher from the surface than the axle of the front wheel?\n\n<img src=\"/static/naboj/car_with_square_wheel-6b1bab91bc641e61.png\" alt=\"Diagram for this problem\">",
+   "answer": "10\\sqrt{7}",
+   "figures": 1
+  },
+  {
+   "num": 51,
+   "md": "The City of the Future has the shape of a regular $2017$-gon. In vertices of the city there are $2017$ metro stations, labelled $1,2,\\ldots ,2017$ counterclockwise on the city map. There are two metro lines: side and diagonal. The side line provides direct connection from station $a$ to $b$ (but not in the opposite direction) if and only if $a-b+1$ is divisible by $2017$ and one such ride lasts $1$ minute. The diagonal line provides direct connection from station $a$ to $b$ if and only if $2b-2a+1$ is divisible by $2017$ and one ride lasts $15$ minutes. Ferdinand is an avid metro traveller and starting from station $1$ he wants to get to the station $n$ with the following property: the shortest possible time needed for getting to this station is the longest among all the stations. Find values $n$ of all possible destinations of Ferdinand.",
+   "answer": "1984, 1985",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "Let $f(n)$ be the number of positive integers that have exactly $n$ digits and whose digits have a sum of $5$. Determine, how many of the $2017$ integers $f(1),f(2),\\ldots ,f(2017)$ have the units digit equal to $1$.",
+   "answer": "202",
+   "figures": 0
+  },
+  {
+   "num": 53,
+   "md": "The picture shows two (indirectly) similar hexangular figures having some sides of length $a$, $b$, $c$, $d$ and $A$, $B$, $C$, $D$, respectively. If these two figures are put together as in the picture, we get a new hexangular figure being similar to each of the two smaller ones (directly similar to the right-hand one). Find the ratio $A:a$.\n\n<img src=\"/static/naboj/golden_bee-c96e86719a4b9ecc.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\sqrt{\\frac{1+\\sqrt{5}}{2}}",
+   "figures": 1
+  },
+  {
+   "num": 54,
+   "md": "Determine all pairs of positive integers $(a,b)$ such that all the roots of both the equations\n\n$\\begin{array}{cccc} x^2-ax+a+b-3 & =0,\\qquad & & \\qquad \\\\ x^2-bx+a+b-3 & =0\\qquad & & \\qquad \\end{array}$are also positive integers.",
+   "answer": "(2,2), (6,6), (7,8), (8,7)",
+   "figures": 0
+  },
+  {
+   "num": 55,
+   "md": "Triangle $ABC$ with $AB=3$, $BC=7$, and $AC=5$ is inscribed in circle $\\omega$. The bisector of angle $\\angle BAC$ meets side $BC$ at $D$ and circle $\\omega$ at a second point $E$. Let $\\gamma$ be the circle with diameter $DE$. Circles $\\omega$ and $\\gamma$ meet at $E$ and a second point $F$. Determine the length of $AF$.",
+   "answer": "\\frac{30}{\\sqrt{19}}",
+   "figures": 0
+  },
+  {
+   "num": 56,
+   "md": "Determine the number of ordered triples $(x,y,z)$, where $x$, $y$, $z$ are non-negative integers smaller than $2017$ such that${(x+y+z)}^2-704xyz$\n\nis divisible by $2017$.",
+   "answer": "4068290",
+   "figures": 0
+  },
+  {
+   "num": 57,
+   "md": "Jane and Thomas play a game with a fair dice, which has two faces painted red, two green, and two blue. They alternately roll the dice until one of them has seen all three colors during his/her turns, this player being declared the winner. With what probability does Jane win the game, provided that she is the first one to roll the dice?",
+   "answer": "81/140",
+   "figures": 0
+  },
+  {
+   "num": 58,
+   "md": "Given the equation\n\n$k(k+1)(k+3)(k+6)=n(n+1),$find the largest integer $n$ for which there exists an integer solution $(k,n)$.",
+   "answer": "104",
+   "figures": 0
+  },
+  {
+   "num": 59,
+   "md": "The Quarter-Pizzeria delivers pizza in special pentagonal boxes, which are suitable both for a quarter of a big pizza and for three quarters of a small pizza (as shown in the picture). What is the radius of a small pizza (in $\\text{cm}$) if the radius of a big pizza is $30\\,\\text{cm}$?\n\n<img src=\"/static/naboj/quarter_pizza-735688d41c592b54.png\" alt=\"Diagram for this problem\">",
+   "answer": "5(1+\\sqrt{7}-\\sqrt{2\\sqrt{7}-4})",
+   "figures": 1
+  }
+ ],
+ "warnings": []
+}

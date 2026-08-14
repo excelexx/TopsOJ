@@ -1,0 +1,168 @@
+{
+ "contest_key": "intbee_qual",
+ "year": 2025,
+ "category": "MIT Integration Bee Qualifier",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int \\frac{x+\\sqrt{x}}{1+\\sqrt{x}}\\,dx$$",
+   "answer": "\\frac{2}{3}x^{3/2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 1,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int \\frac{e^{x+1}}{e^x+1}dx$$",
+   "answer": "e\\log(e^x+1)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 2,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int \\sqrt[3]{3\\sin(x)-\\sin(3x)}\\,dx$$",
+   "answer": "-\\sqrt[3]{4}\\cos(x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 3,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_1^{e^e} \\frac{\\log\\left(x^{\\log(x^x)}\\right)}{x^2}\\,dx$$",
+   "answer": "\\frac{e^3}{3}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 4,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_{-\\pi/2}^{\\pi/2} \\cos(20x)\\sin(25x)\\,dx$$",
+   "answer": "0",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 5,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int_0^{2\\pi} \\sin(x)\\cos(x)\\tan(x)\\cot(x)\\sec(x)\\csc(x)\\,dx$$",
+   "answer": "2\\pi",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 6,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int \\frac{x\\log(x)\\cos(x)-\\sin(x)}{x\\log^2(x)}\\,dx$$",
+   "answer": "\\frac{\\sin(x)}{\\log(x)}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 7,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int_1^2 \\left(2^{x-1}+\\log_2(2x)\\right)dx$$",
+   "answer": "3",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 8,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int_0^1 x^{2024}(1-x^{2025})^{2025}\\,dx$$",
+   "answer": "\\frac{1}{2025\\cdot 2026}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 9,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int_0^{10} x\\left(x-\\frac{1}{2}\\right)(x-1)\\,dx$$",
+   "answer": "2025",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 10,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int_0^{20} \\left\\lceil \\frac{\\lfloor x\\rfloor}{2}\\right\\rceil\\,dx$$",
+   "answer": "100",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 11,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int \\sqrt[3/1]{x\\sqrt[4/2]{x\\sqrt[5/3]{x\\sqrt[6/4]{\\cdots}}}}\\,dx$$",
+   "answer": "\\frac{x^2}{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 12,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int \\frac{e^{2x}\\left(x^2+x\\right)}{(xe^x)^4+1}\\,dx$$",
+   "answer": "\\frac{1}{2}\\arctan(x^2e^{2x})",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 13,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int \\left(\\sec^4(x)-\\tan^4(x)\\right)\\,dx$$",
+   "answer": "2\\tan(x)-x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 14,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\int_0^1 \\sqrt{x(1-x)}\\,dx$$",
+   "answer": "\\frac{\\pi}{8}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 15,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int \\frac{\\sin(4x)\\cos(x)}{\\cos(2x)\\sin(x)}\\,dx$$",
+   "answer": "2x+\\sin(2x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 16,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int \\sin(x)\\sinh(x)\\,dx$$",
+   "answer": "\\frac{1}{2}(\\sin(x)\\cosh(x)-\\cos(x)\\sinh(x))",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 17,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int_0^{\\pi/3} \\sin(x)\\cos\\left(\\frac{\\pi}{3}-x\\right)\\,dx$$",
+   "answer": "\\frac{\\pi}{4\\sqrt{3}}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 18,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int \\left(\\cos(x)+\\cos\\left(x+\\frac{2\\pi}{3}\\right)+\\cos\\left(x-\\frac{2\\pi}{3}\\right)\\right)^2\\,dx$$",
+   "answer": "0",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 19,
+   "source_pdf": "qual_2025_test.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int_0^1 \\left(\\sum_{k=1}^{\\infty}(-1)^k x^{2k}\\right)\\,dx$$",
+   "answer": "\\frac{\\pi}{4}-1",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 20,
+   "source_pdf": "qual_2025_test.pdf"
+  }
+ ],
+ "warnings": []
+}

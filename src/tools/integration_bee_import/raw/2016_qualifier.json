@@ -1,0 +1,174 @@
+{
+ "source": "qualifier",
+ "year": 2016,
+ "round_slug": "qualifier",
+ "pdf": "qual_2016_test.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2016_test.pdf",
+ "answers_url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2016_answers.pdf",
+ "problems": [
+  {
+   "printed_num": 1,
+   "position": 1,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\tanh x \\,dx$$",
+   "answer": "\\log(\\cosh x)"
+  },
+  {
+   "printed_num": 2,
+   "position": 2,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-4}^{4} |x^3 - x| \\,dx$$",
+   "answer": "113"
+  },
+  {
+   "printed_num": 3,
+   "position": 3,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{1}^{e} \\log(\\sqrt{x}) \\,dx$$",
+   "answer": "\\frac{1}{2}"
+  },
+  {
+   "printed_num": 4,
+   "position": 4,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\left( e^{e^x + e^{-x} + x} - e^{e^x + e^{-x} - x} \\right) \\,dx$$",
+   "answer": "e^{e^x+e^{-x}}"
+  },
+  {
+   "printed_num": 5,
+   "position": 5,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{\\log(\\log(x))}{x \\log(x)} \\,dx$$",
+   "answer": "\\frac{1}{2}\\log(\\log(x))^2"
+  },
+  {
+   "printed_num": 6,
+   "position": 6,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{0}^{\\pi/3} \\frac{dx}{1 + \\tan^2(x)}$$",
+   "answer": "\\frac{\\pi}{6}+\\frac{\\sqrt{3}}{8}"
+  },
+  {
+   "printed_num": 7,
+   "position": 7,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-27}^{27} \\arcsin\\left( \\frac{x^{1/3}}{3} \\right) \\,dx$$",
+   "answer": "0"
+  },
+  {
+   "printed_num": 8,
+   "position": 8,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{50}^{100} \\lfloor \\log_2 x \\rfloor \\,dx$$",
+   "answer": "286"
+  },
+  {
+   "printed_num": 9,
+   "position": 9,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\left( e^x \\cos x - e^x \\sin x \\right) \\,dx$$",
+   "answer": "e^x\\cos x"
+  },
+  {
+   "printed_num": 10,
+   "position": 10,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{0}^{\\infty} x^3 e^{-x^2} \\,dx$$",
+   "answer": "\\frac{1}{2}"
+  },
+  {
+   "printed_num": 11,
+   "position": 11,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\left( \\left( 2e^{x^2} x + 1 \\right) \\cos x - \\left( e^{x^2} + x \\right) \\sin x \\right) \\,dx$$",
+   "answer": "\\left(x+e^{x^2}\\right)\\cos x"
+  },
+  {
+   "printed_num": 12,
+   "position": 12,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int (1 + x^{1/2} + x^{1/3})(1 + x^{-1/2} + x^{-1/3}) \\,dx$$",
+   "answer": "\\frac{2}{3}x^{3/2}+\\frac{3}{4}x^{4/3}+\\frac{6}{7}x^{7/6}+3x+\\frac{6}{5}x^{5/6}+\\frac{3}{2}x^{2/3}+2x^{1/2}"
+  },
+  {
+   "printed_num": 13,
+   "position": 13,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sin(\\sin(x)) \\cos(\\sin(x)) \\cos(x) \\,dx$$",
+   "answer": "\\frac{1}{2}\\sin^2(\\sin(x))"
+  },
+  {
+   "printed_num": 14,
+   "position": 14,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\left( \\frac{\\cos(x) + \\sin(x)}{x^2} + \\frac{\\sin(x) - \\cos(x)}{x} \\right) \\,dx$$",
+   "answer": "-\\frac{\\sin x+\\cos x}{x}"
+  },
+  {
+   "printed_num": 15,
+   "position": 15,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int x^3 \\sqrt{x^2 + 1} \\,dx$$",
+   "answer": "\\frac{1}{15}(x^2+1)^{3/2}(3x^2-2)"
+  },
+  {
+   "printed_num": 16,
+   "position": 16,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{x}{x^4 + x^2 + 1} \\,dx$$",
+   "answer": "\\frac{1}{\\sqrt{3}}\\arctan\\left(\\frac{2x^2+1}{\\sqrt{3}}\\right)"
+  },
+  {
+   "printed_num": 17,
+   "position": 17,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int e^{e^{2016x} + 6048x} \\,dx$$",
+   "answer": "\\frac{1}{2016}(e^{4032x}-2e^{2016x}+2)e^{e^{2016x}}"
+  },
+  {
+   "printed_num": 18,
+   "position": 18,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{\\pi/3}^{\\pi/2} \\frac{1 - \\cos x}{\\sin x} \\,dx$$",
+   "answer": "\\log(3/2)"
+  },
+  {
+   "printed_num": 19,
+   "position": 19,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{1 - x + x^2 - x^3}$$",
+   "answer": "\\frac{1}{2}\\left(\\arctan(x)-\\log(1-x)+\\log\\sqrt{1+x^2}\\right)"
+  },
+  {
+   "printed_num": 20,
+   "position": 20,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{0}^{\\infty} \\frac{dx}{2 + \\cosh x}$$",
+   "answer": "\\frac{\\log(2+\\sqrt{3})}{\\sqrt{3}}"
+  }
+ ],
+ "tokens": {
+  "input": 19072,
+  "output": 1861
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "source": "qualifier",
+ "year": 2020,
+ "round_slug": "qualifier",
+ "pdf": "qual_2020_test.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2020_test.pdf",
+ "answers_url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2020_answers.pdf",
+ "problems": [
+  {
+   "printed_num": 1,
+   "position": 1,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{\\log(2x)}{x\\log x}\\,dx$$",
+   "answer": "\\log x + (\\log 2) \\log\\log x"
+  },
+  {
+   "printed_num": 2,
+   "position": 2,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^\\infty \\frac{1}{e^x+1}\\,dx$$",
+   "answer": "\\log 2"
+  },
+  {
+   "printed_num": 3,
+   "position": 3,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_e^{e^e} \\frac{\\log x \\cdot \\log\\left(\\log x\\right)}{x}\\,dx$$",
+   "answer": "\\frac{1}{4}(1+e^2)"
+  },
+  {
+   "printed_num": 4,
+   "position": 4,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 \\log\\left(\\frac{1+x}{1-x}\\right)\\,dx$$",
+   "answer": "\\log 4"
+  },
+  {
+   "printed_num": 5,
+   "position": 5,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{1}{x^2+(x-1)^2}\\,dx$$",
+   "answer": "\\arctan\\left(2x-1\\right)"
+  },
+  {
+   "printed_num": 6,
+   "position": 6,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sqrt{x\\sqrt{x\\sqrt{x\\cdots}}}\\,dx$$",
+   "answer": "x^2/2"
+  },
+  {
+   "printed_num": 7,
+   "position": 7,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sin^4 x\\cos^4 x(\\cos x+\\sin x)(\\cos x-\\sin x)\\,dx$$",
+   "answer": "\\frac{1}{5}\\sin^5(x)\\cos^5(x)"
+  },
+  {
+   "printed_num": 8,
+   "position": 8,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\log(x^2+1)\\,dx$$",
+   "answer": "x\\log(x^2+1)+2\\arctan(x)-2x"
+  },
+  {
+   "printed_num": 9,
+   "position": 9,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2\\pi} \\cos^{2020}(x)\\,dx$$",
+   "answer": "2^{-2019}\\pi\\binom{2020}{1010}"
+  },
+  {
+   "printed_num": 10,
+   "position": 10,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{2x+1}{2x^2+2x+1}\\,dx$$",
+   "answer": "\\frac{1}{2}\\ln\\left(2x^2+2x+1\\right)"
+  },
+  {
+   "printed_num": 11,
+   "position": 11,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{1/\\sqrt{2}}^1 \\frac{\\arcsin(x)}{x^3}\\,dx$$",
+   "answer": "1/2"
+  },
+  {
+   "printed_num": 12,
+   "position": 12,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{\\pi/2} \\sin(2x)\\cos(\\cos(x))\\,dx$$",
+   "answer": "2(\\cos(1)+\\sin(1)-1)"
+  },
+  {
+   "printed_num": 13,
+   "position": 13,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2\\pi} \\sin(\\sin(x)-x)\\,dx$$",
+   "answer": "0"
+  },
+  {
+   "printed_num": 14,
+   "position": 14,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{1}{x-1}+\\frac{\\sum_{k=0}^{2018}(k+1)x^k}{\\sum_{k=0}^{2019}x^k}\\,dx$$",
+   "answer": "\\log(1-x^{2020})"
+  },
+  {
+   "printed_num": 15,
+   "position": 15,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{\\frac{\\pi}{2}} \\frac{1}{\\tan^{\\sqrt{2020}}(x)+1}\\,dx$$",
+   "answer": "\\pi/4"
+  },
+  {
+   "printed_num": 16,
+   "position": 16,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int x(1-x)^{2020}\\,dx$$",
+   "answer": "\\frac{(1-x)^{2022}}{2022}-\\frac{(1-x)^{2021}}{2021}"
+  },
+  {
+   "printed_num": 17,
+   "position": 17,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{\\sec^4(x)\\tan(x)}{\\sec^4(x)+4}\\,dx$$",
+   "answer": "\\frac{1}{4}\\log\\left(\\sec^4(x)+4\\right)"
+  },
+  {
+   "printed_num": 18,
+   "position": 18,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int x^{2x}(2\\log(x)+2)\\,dx$$",
+   "answer": "x^{2x}"
+  },
+  {
+   "printed_num": 19,
+   "position": 19,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 \\sqrt{1-x^2}\\,dx$$",
+   "answer": "\\pi/4"
+  },
+  {
+   "printed_num": 20,
+   "position": 20,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^\\infty x^5e^{-x^4}\\,dx$$",
+   "answer": "\\sqrt{\\pi}/8"
+  }
+ ],
+ "tokens": {
+  "input": 19072,
+  "output": 1657
+ }
+}

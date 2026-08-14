@@ -1,0 +1,254 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2021,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2021/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2021/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 35,
+  "raster": 1,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [
+  "dropped 3 problem(s) with no short answer: [34, 35, 36]"
+ ],
+ "usage": {
+  "input_tokens": 63784,
+  "output_tokens": 6859
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "The graphs of the equations\n$$\\begin{array}{r} y = -x + 8 \\\\ 173y = -289x + 2021 \\end{array}$$\non the Cartesian plane intersect at $(a, b)$. Find $a + b$.",
+   "answer": "8",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "There are $8$ lily pads in a pond numbered $1, 2, \\ldots, 8$. A frog starts on lily pad $1$. During the $i$-th second, the frog jumps from lily pad $i$ to $i+1$, falling into the water with probability $\\frac{1}{i+1}$. The probability that the frog lands safely on lily pad $8$ without having fallen into the water at any point can be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$. Find $100m + n$.",
+   "answer": "108",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Suppose\n$$h \\cdot a \\cdot r \\cdot v \\cdot a \\cdot r \\cdot d = m \\cdot i \\cdot t = h \\cdot m \\cdot m \\cdot t = 100.$$\nFind $(r \\cdot a \\cdot d) \\cdot (t \\cdot r \\cdot i \\cdot v \\cdot i \\cdot a)$.",
+   "answer": "10000",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Find the number of ways in which the letters in \"HMMTHMMT\" can be rearranged so that each letter is adjacent to another copy of the same letter. For example, \"MMMMTTHH\" satisfies this property, but \"HHTMMMTM\" does not.",
+   "answer": "12",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "A <em>perfect power</em> is an integer $n$ that can be represented as $a^k$ for some positive integers $a \\geq 1$ and $k \\geq 2$. Find the sum of all prime numbers $0 < p < 50$ such that $p$ is $1$ less than a perfect power.",
+   "answer": "41",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Let $ABCD$ be a parallelogram with $AB = 480$, $AD = 200$, and $BD = 625$. The angle bisector of $\\angle BAD$ meets side $CD$ at point $E$. Find $CE$.",
+   "answer": "280",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Two unit squares $S_1$ and $S_2$ have horizontal and vertical sides. Let $x$ be the minimum distance between a point in $S_1$ and a point in $S_2$, and let $y$ be the maximum distance between a point in $S_1$ and a point in $S_2$. Given that $x = 5$, the difference between the maximum and minimum possible values for $y$ can be written as $a + b\\sqrt{c}$, where $a$, $b$, and $c$ are integers and $c$ is positive and square-free. Find $100a + 10b + c$.",
+   "answer": "472",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Let $p$, $q$, $r$ be primes such that $2p + 3q = 6r$. Find $p + q + r$.",
+   "answer": "7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $n$ be an integer and\n$$m = (n - 1001)(n - 2001)(n - 2002)(n - 3001)(n - 3002)(n - 3003).$$\nGiven that $m$ is positive, find the minimum number of digits of $m$.",
+   "answer": "11",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Squares $ABCD$ and $DEFG$ have side lengths $1$ and $\\frac{1}{3}$, respectively, where $E$ is on $\\overline{CD}$ and points $A$, $D$, $G$ lie on a line in that order. Line $CF$ meets line $AG$ at $X$. The length $AX$ can be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m,n) = 1$. Find $100m + n$.",
+   "answer": "302",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Let $n$ be a positive integer. Given that $n^n$ has $861$ positive divisors, find $n$.",
+   "answer": "20",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Alice draws three cards from a standard $52$-card deck with replacement. Ace through $10$ are worth $1$ to $10$ points respectively, and the face cards King, Queen, and Jack are each worth $10$ points. The probability that the sum of the point values of the cards drawn is a multiple of $10$ can be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m,n) = 1$. Find $100m + n$.",
+   "answer": "26597",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Find the number of ways in which the nine numbers\n$$1,\\; 12,\\; 123,\\; 1234,\\; \\ldots,\\; 123456789$$\ncan be arranged in a row so that adjacent numbers are relatively prime.",
+   "answer": "0",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "In a $k \\times k$ chessboard, a set $S$ of $25$ cells that are in a $5 \\times 5$ square is chosen uniformly at random. The probability that there are more black squares than white squares in $S$ is $48\\%$. Find $k$.",
+   "answer": "9",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Tetrahedron $ABCD$ has side lengths $AB = 6, BD = 6\\sqrt{2}, BC = 10, AC = 8, CD = 10$, and $AD = 6$. The distance from vertex $A$ to face $BCD$ can be written as $\\frac{a\\sqrt{b}}{c}$, where $a, b, c$ are positive integers, $b$ is square-free, and $\\gcd(a, c) = 1$. Find $100a + 10b + c$.",
+   "answer": "2851",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "A counter begins at $0$. Then, every second, the counter either increases by $1$ or resets back to $0$ with equal probability. The expected value of the counter after ten seconds can be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$. Find $100m + n$.",
+   "answer": "103324",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Let $ABCDEFGH$ be an equilateral octagon with $\\angle A \\cong \\angle C \\cong \\angle E \\cong \\angle G$ and $\\angle B \\cong \\angle D \\cong \\angle F \\cong \\angle H$. If the area of $ABCDEFGH$ is three times the area of $ACEG$, then $\\sin B$ can be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m,n) = 1$. Find $100m + n$.",
+   "answer": "405",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Let $x, y, z$ be real numbers satisfying\n$$\\frac{1}{x} + y + z = x + \\frac{1}{y} + z = x + y + \\frac{1}{z} = 3.$$\nThe sum of all possible values of $x + y + z$ can be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$. Find $100m + n$.",
+   "answer": "6106",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Integers $0 \\le a, b, c, d \\le 9$ satisfy\n$$6a + 9b + 3c + d = 88$$\n$$a - b + c - d = -6$$\n$$a - 9b + 3c - d = -46$$\nFind $1000a + 100b + 10c + d$.",
+   "answer": "6507",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "On a chessboard, a queen attacks every square it can reach by moving from its current square along a row, column, or diagonal without passing through a different square that is occupied by a chess piece. Find the number of ways in which three indistinguishable queens can be placed on an $8 \\times 8$ chess board so that each queen attacks both others.",
+   "answer": "864",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Circle $\\omega$ is inscribed in rhombus $HM_1M_2T$ so that $\\omega$ is tangent to $\\overline{HM_1}$ at $A$, $\\overline{M_1M_2}$ at $I$, $\\overline{M_2T}$ at $M$, and $\\overline{TH}$ at $E$. Given that the area of $HM_1M_2T$ is $1440$ and the area of $EMT$ is $405$, find the area of $AIME$.",
+   "answer": "540",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Two distinct squares on a $4 \\times 4$ chessboard are chosen, with each pair of squares equally likely to be chosen. A knight is placed on one of the squares. The expected value of the minimum number of moves it takes for the knight to reach the other squarecan be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$. Find $100m + n$.",
+   "answer": "1205",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "Side $\\overline{AB}$ of $\\triangle ABC$ is the diameter of a semicircle, as shown below. If $AB = 3 + \\sqrt{3}$, $BC = 3\\sqrt{2}$, and $AC = 2\\sqrt{3}$, then the area of the shaded region can be written as $\\frac{a+(b+c\\sqrt{d})\\pi}{e}$, where $a, b, c, d, e$ are integers, $e$ is positive, $d$ is square-free, and $\\gcd(a,b,c,e) = 1$. Find $10000a + 1000b + 100c + 10d + e$.\n\n<img src=\"/static/hmmt_nov_guts/2021/crops/21_hmmt_nov_guts_p23_fig.png\">",
+   "answer": "147938",
+   "figure_kind": "raster",
+   "figures": 1
+  },
+  {
+   "num": 24,
+   "md": "Find the number of subsets $S$ of $\\{1,2,\\ldots,48\\}$ satisfying both of the following properties:\n\n- For each integer $1 \\le k \\le 24$, exactly one of $2k-1$ and $2k$ is in $S$.\n- There are exactly nine integers $1 \\le m \\le 47$ so that both $m$ and $m+1$ are in $S$.",
+   "answer": "177100",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Let $x, y, z$ be real numbers satisfying\n$$\\begin{array}{rcrcrcrcr}\n2x &+& y &+& 4xy &+& 6xz &=& -6 \\\\\ny &+& 2z &+& 2xy &+& 6yz &=& 4 \\\\\nx &-& z &+& 2xz &-& 4yz &=& -3\n\\end{array}$$\nFind $x^2 + y^2 + z^2$.",
+   "answer": "29",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Let $X$ be the number of sequences of positive integers $a_1, a_2, \\ldots, a_{2047}$ that satisfy all of the following properties:\n\n- Each $a_i$ is either $0$ or a power of $2$.\n- $a_i = a_{2i} + a_{2i+1}$ for $1 \\le i \\le 1023$.\n- $a_1 = 1024$.\n\nFind the remainder when $X$ is divided by $100$.",
+   "answer": "15",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "$O$ is the center of square $ABCD$, and $M$ and $N$ are the midpoints of $\\overline{BC}$ and $\\overline{AD}$, respectively. Points $A', B', C', D'$ are chosen on $\\overline{AO}, \\overline{BO}, \\overline{CO}, \\overline{DO}$, respectively, so that $A'B'MC'D'N$ is an equiangular hexagon. The ratio $\\frac{[A'B'MC'D'N]}{[ABCD]}$ can be written as $\\frac{a+b\\sqrt{c}}{d}$, where $a, b, c, d$ are integers, $d$ is positive, $c$ is square-free, and $\\gcd(a,b,d) = 1$. Find $1000a + 100b + 10c + d$.",
+   "answer": "8634",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Find the smallest positive integer $n$ such that the divisors of $n$ can be partitioned into three sets with equal sums.",
+   "answer": "120",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Kevin writes down the positive integers $1, 2, \\ldots, 15$ on a blackboard. Then, he repeatedly picks two random integers $a, b$ on the blackboard, erases them, and writes down $\\gcd(a,b)$ and $\\operatorname{lcm}(a,b)$. He does this until he is no longer able to change the set of numbers written on the board. Find the maximum sum of the numbers on the board after this process.",
+   "answer": "360864",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "The function $f : \\mathbb{Z}^2 \\to \\mathbb{Z}$ satisfies\n\n- $f(x,0) = f(0,y) = 0$, and\n- $f(x,y) = f(x-1,y) + f(x,y-1) + x + y$\n\nfor all nonnegative integers $x$ and $y$. Find $f(6,12)$.",
+   "answer": "77500",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "For positive integers $n$, let $f(n)$ be the product of the digits of $n$. Find the largest positive integer $m$ such that\n$$\\sum_{n=1}^{\\infty} \\frac{f(n)}{m^{\\lfloor \\log_{10} n \\rfloor}}$$\nis an integer.",
+   "answer": "2070",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "There are $N$ lockers, labeled from $1$ to $N$, placed in clockwise order around a circular hallway. Initially, all lockers are open. Ansoon starts at the first locker and always moves clockwise. When she is at locker $n$ and there are more than $n$ open lockers, she keeps locker $n$ open and closes the next $n$ open lockers, then repeats the process with the next open locker. If she is at locker $n$ and there are at most $n$ lockers still open, she keeps locker $n$ open and closes all other lockers. She continues this process until only one locker is left open. What is the smallest integer $N > 2021$ such that the last open locker is locker $1$?",
+   "answer": "2046",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Point $P$ lies inside equilateral triangle $ABC$ so that $\\angle BPC = 120^\\circ$ and $AP\\sqrt{2} = BP + CP$. $\\frac{AP}{AB}$ can be written as $\\frac{a\\sqrt{b}}{c}$, where $a, b, c$ are integers, $c$ is positive, $b$ is square-free, and $\\gcd(a, c) = 1$. Find $100a + 10b + c$.",
+   "answer": "255",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

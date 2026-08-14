@@ -1,0 +1,103 @@
+{
+ "source": "deck",
+ "year": 2025,
+ "round_slug": "semifinal",
+ "pdf": "main_2025_semifinal.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/2025_semifinal.pdf",
+ "problems": [
+  {
+   "label": "Semifinal #1",
+   "printed_num": 1,
+   "round": "semifinal",
+   "statement_page": 2,
+   "answer_page": 3,
+   "position": 1,
+   "md": "$$\\int_0^\\infty \\frac{\\sqrt[3]{x}}{1+x^2}\\,dx$$",
+   "answer": "\\frac{\\pi}{\\sqrt{3}}"
+  },
+  {
+   "label": "Semifinal #1",
+   "printed_num": 2,
+   "round": "semifinal",
+   "statement_page": 4,
+   "answer_page": 5,
+   "position": 2,
+   "md": "$$\\int_{-\\pi}^{\\pi} \\log\\left(82+2\\left(\\cos(x)\\sqrt{81-\\sin^2(x)}-\\sin^2(x)\\right)\\right)\\,dx$$",
+   "answer": "2\\pi\\log(80)"
+  },
+  {
+   "label": "Semifinal #1",
+   "printed_num": 3,
+   "round": "semifinal",
+   "statement_page": 6,
+   "answer_page": 7,
+   "position": 3,
+   "md": "$$\\int (3x^2+7x-5)\\left(x+\\frac{1}{x}\\right)e^{x+\\frac{1}{x}}\\,dx$$",
+   "answer": "(3x^3-2x^2+5x)e^{x+\\frac{1}{x}}"
+  },
+  {
+   "label": "Semifinal #1",
+   "printed_num": 4,
+   "round": "semifinal",
+   "statement_page": 8,
+   "answer_page": 9,
+   "position": 4,
+   "md": "$$\\int_0^\\infty \\frac{x}{e^{2x}+1}\\,dx$$",
+   "answer": "\\frac{\\pi^2}{48}"
+  },
+  {
+   "label": "Semifinal Tiebreakers",
+   "printed_num": 1,
+   "round": "semifinal",
+   "statement_page": 11,
+   "answer_page": 12,
+   "position": 5,
+   "md": "$$\\int \\frac{x+24}{x^3+25x^2+144x}\\,dx$$",
+   "answer": "\\frac{1}{6}\\log(x)-\\frac{5}{21}\\log(x+9)+\\frac{1}{14}\\log(x+16)"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 1,
+   "round": "semifinal",
+   "statement_page": 13,
+   "answer_page": 14,
+   "position": 6,
+   "md": "$$\\int \\frac{\\sqrt{(x^6+1)(x^2+1)}}{x^3}\\,dx$$",
+   "answer": "\\frac{1}{2}\\left(\\left(1-\\frac{1}{x^2}\\right)\\sqrt{x^4-x^2+1}+\\operatorname{arctanh}\\left(\\frac{x^2-1}{\\sqrt{x^4-x^2+1}}\\right)\\right)"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 2,
+   "round": "semifinal",
+   "statement_page": 15,
+   "answer_page": 16,
+   "position": 7,
+   "md": "$$\\int_0^1 \\frac{\\log(x)}{\\sqrt{x-x^2}}\\,dx$$",
+   "answer": "-2\\pi\\log(2)"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 3,
+   "round": "semifinal",
+   "statement_page": 17,
+   "answer_page": 18,
+   "position": 8,
+   "md": "$$\\int_1^\\infty \\left(\\sum_{k=0}^\\infty (-1)^k \\max(0, x-k)\\right)^{-2}\\,dx$$",
+   "answer": "1+\\frac{\\pi^2}{6}"
+  },
+  {
+   "label": "Semifinal #2",
+   "printed_num": 4,
+   "round": "semifinal",
+   "statement_page": 19,
+   "answer_page": 20,
+   "position": 9,
+   "md": "$$\\int_0^1 \\left\\lfloor \\log_2\\left(x - 2^{\\left\\lfloor \\log_2 x \\right\\rfloor}\\right) \\right\\rfloor \\, dx$$",
+   "answer": "-4"
+  }
+ ],
+ "tokens": {
+  "input": 59175,
+  "output": 895
+ }
+}

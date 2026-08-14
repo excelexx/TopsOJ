@@ -1,0 +1,168 @@
+{
+ "contest_key": "intbee_qual",
+ "year": 2026,
+ "category": "MIT Integration Bee Qualifier",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int_{-\\pi}^{\\pi} \\sin^{2025}(x)\\cos^{2026}(x)\\,dx$$",
+   "answer": "0",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 1,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int e^{2026e^x + x}\\,dx$$",
+   "answer": "\\frac{e^{2026e^x}}{2026}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 2,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_0^{2026} \\left\\{\\frac{\\lfloor x \\rfloor}{3}\\right\\}\\,dx$$",
+   "answer": "675",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 3,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_{-1}^{1} \\underbrace{\\lfloor x + \\lfloor x + \\lfloor \\cdots + \\lfloor x + \\lfloor x \\rfloor \\rfloor \\cdots \\rfloor \\rfloor \\rfloor}_{2026\\ x\\text{'s}}\\,dx$$",
+   "answer": "1013",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 4,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int \\frac{dx}{\\sqrt{x+1}-\\sqrt{x-1}}$$",
+   "answer": "\\frac{1}{3}((x+1)^{3/2}+(x-1)^{3/2})",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 5,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int \\sqrt{1+\\cosh(x)}\\,dx$$",
+   "answer": "2\\sqrt{2}\\sinh(x/2)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 6,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int \\frac{2^{\\log(x)}}{x^2}\\,dx$$",
+   "answer": "\\frac{x^{\\log(2)-1}}{\\log(2)-1}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 7,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int_0^{1/2} \\left(\\sum_{n=2}^{\\infty} x^n\\right)dx$$",
+   "answer": "\\log(2)-\\frac{5}{8}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 8,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int x^2 \\sin(x)\\,dx$$",
+   "answer": "2x\\sin(x)-(x^2-2)\\cos(x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 9,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int \\frac{(x-1)^2}{2e^x + x^2 + 1}\\,dx$$",
+   "answer": "x-\\log(2e^x+x^2+1)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 10,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int_{-1}^{1} \\max\\left(0, \\sqrt{1-x^2}-\\frac{1}{2}\\right)dx$$",
+   "answer": "\\frac{\\pi}{3}-\\frac{\\sqrt{3}}{4}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 11,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int_0^1 \\sqrt{x^2 + x + \\sqrt{x^2 + x + \\sqrt{\\cdots}}}\\,dx$$",
+   "answer": "\\frac{3}{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 12,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int \\left(\\cos^5(x) - 10\\cos^3(x)\\sin^2(x) + 5\\cos(x)\\sin^4(x)\\right)dx$$",
+   "answer": "\\frac{1}{5}\\sin(5x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 13,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int \\arctan(\\sqrt{x})\\,dx$$",
+   "answer": "(x+1)\\arctan(\\sqrt{x})-\\sqrt{x}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 14,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\int_0^{1000} \\left(\\lfloor \\lceil x \\rceil \\rfloor + \\lceil \\lfloor x \\rfloor \\rceil + \\lfloor \\{x\\} \\rfloor + \\{\\lfloor x \\rfloor\\} + \\lceil \\{x\\} \\rceil + \\{\\lceil x \\rceil\\}\\right)dx$$",
+   "answer": "1001000",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 15,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int \\sqrt{\\frac{\\cos(x)\\cot(x)\\csc(x)}{\\sin(x)\\tan(x)\\sec(x)}}\\,dx$$",
+   "answer": "-x-\\cot(x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 16,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int_{-\\infty}^{\\infty} \\frac{e^{-x^2}}{1+e^{2x}}\\,dx$$",
+   "answer": "\\frac{\\sqrt{\\pi}}{2}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 17,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int \\left(\\frac{\\sin^2(x)}{x^2} - \\frac{\\sin(2x)}{x}\\right)dx$$",
+   "answer": "-\\frac{\\sin^2(x)}{x}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 18,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int \\frac{\\log(\\log(x))\\log(\\log(\\log(x)))}{x\\log(x)}\\,dx$$",
+   "answer": "\\frac{1}{4}\\log(\\log(x))^2(2\\log(\\log(\\log(x)))-1)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 19,
+   "source_pdf": "qual_2026_test.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int_0^{\\pi/2} \\cos^2\\left(\\frac{\\pi}{2}\\cos^2\\left(\\frac{\\pi}{2}\\cos^2(x)\\right)\\right)dx$$",
+   "answer": "\\frac{\\pi}{4}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 20,
+   "source_pdf": "qual_2026_test.pdf"
+  }
+ ],
+ "warnings": []
+}

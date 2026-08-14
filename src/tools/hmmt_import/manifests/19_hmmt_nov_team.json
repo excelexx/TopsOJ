@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_team",
+ "year": 2019,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2019/nov/team/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2019/nov/team/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 9,
+  "raster": 1,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 16299,
+  "output_tokens": 1810
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Each person in Cambridge drinks a (possibly different) $12$ ounce mixture of water and apple juice, where each drink has a positive amount of both liquids. Marc McGovern, the mayor of Cambridge, drinks $\\frac{1}{6}$ of the total amount of water drunk and $\\frac{1}{8}$ of the total amount of apple juice drunk. How many people are in Cambridge?",
+   "answer": "7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "$2019$ students are voting on the distribution of $N$ items. For each item, each student submits a vote on who should receive that item, and the person with the most votes receives the item (in case of a tie, no one gets the item). Suppose that no student votes for the same person twice. Compute the maximum possible number of items one student can receive, over all possible values of $N$ and all possible ways of voting.",
+   "answer": "1009",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "The coefficients of the polynomial $P(x)$ are nonnegative integers, each less than $100$. Given that $P(10) = 331633$ and $P(-10) = 273373$, compute $P(1)$.",
+   "answer": "100",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Two players play a game, starting with a pile of $N$ tokens. On each player's turn, they must remove $2^n$ tokens from the pile for some nonnegative integer $n$. If a player cannot make a move, they lose. For how many $N$ between $1$ and $2019$ (inclusive) does the first player have a winning strategy?",
+   "answer": "1346",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Compute the sum of all positive real numbers $x \\le 5$ satisfying\n$$x = \\frac{\\lceil x^2 \\rceil + \\lceil x \\rceil \\cdot \\lfloor x \\rfloor}{\\lceil x \\rceil + \\lfloor x \\rfloor}.$$",
+   "answer": "85",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Let $ABCD$ be an isosceles trapezoid with $AB = 1$, $BC = DA = 5$, $CD = 7$. Let $P$ be the intersection of diagonals $AC$ and $BD$, and let $Q$ be the foot of the altitude from $D$ to $BC$. Let $PQ$ intersect $AB$ at $R$. Compute $\\sin \\angle RPD$.",
+   "answer": "\\frac{4}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Consider sequences $a$ of the form $a = (a_1, a_2, \\ldots, a_{20})$ such that each term $a_i$ is either $0$ or $1$. For each such sequence $a$, we can produce a sequence $b = (b_1, b_2, \\ldots, b_{20})$, where\n$$b_i = \\begin{cases} a_i + a_{i+1} & i = 1 \\\\ a_{i-1} + a_i + a_{i+1} & 1 < i < 20 \\\\ a_{i-1} + a_i & i = 20. \\end{cases}$$\nHow many sequences $b$ are there that can be produced by more than one distinct sequence $a$?",
+   "answer": "64",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "In $\\triangle ABC$, the external angle bisector of $\\angle BAC$ intersects line $BC$ at $D$. $E$ is a point on ray $\\overrightarrow{AC}$ such that $\\angle BDE = 2\\angle ADB$. If $AB = 10$, $AC = 12$, and $CE = 33$, compute $\\frac{DB}{DE}$.",
+   "answer": "\\frac{2}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Will stands at a point $P$ on the edge of a circular room with perfectly reflective walls. He shines two laser pointers into the room, forming angles of $n^\\circ$ and $(n+1)^\\circ$ with the tangent at $P$, where $n$ is a positive integer less than $90$. The lasers reflect off of the walls, illuminating the points they hit on the walls, until they reach $P$ again. ($P$ is also illuminated at the end.) What is the minimum possible number of illuminated points on the walls of the room?\n\n<img src=\"/static/hmmt_nov_team/2019/crops/19_hmmt_nov_team_p09_fig.png\">",
+   "answer": "28",
+   "figure_kind": "raster",
+   "figures": 1
+  },
+  {
+   "num": 10,
+   "md": "A convex $2019$-gon $A_1A_2\\ldots A_{2019}$ is cut into smaller pieces along its $2019$ diagonals of the form $A_iA_{i+3}$ for $1 \\le i \\le 2019$, where $A_{2020} = A_1$, $A_{2021} = A_2$, and $A_{2022} = A_3$. What is the least possible number of resulting pieces?",
+   "answer": "5049",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

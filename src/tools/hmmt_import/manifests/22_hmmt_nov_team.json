@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_team",
+ "year": 2022,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2022/nov/team/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2022/nov/team/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 22732,
+  "output_tokens": 1617
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Two linear functions $f(x)$ and $g(x)$ satisfy the properties that for all $x$,\n\n- $f(x) + g(x) = 2$\n- $f(f(x)) = g(g(x))$\n\nand $f(0) = 2022$. Compute $f(1)$.",
+   "answer": "1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "What is the smallest $r$ such that three disks of radius $r$ can completely cover up a unit disk?",
+   "answer": "\\frac{\\sqrt{3}}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Find the number of ordered pairs $(A, B)$ such that the following conditions hold:\n\n- $A$ and $B$ are disjoint subsets of $\\{1, 2, \\ldots, 50\\}$.\n- $|A| = |B| = 25$\n- The median of $B$ is $1$ more than the median of $A$.",
+   "answer": "\\binom{24}{12}^2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "You start with a single piece of chalk of length $1$. Every second, you choose a piece of chalk that you have uniformly at random and break it in half. You continue this until you have $8$ pieces of chalk. What is the probability that they all have length $\\frac{1}{8}$?",
+   "answer": "\\frac{1}{63}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "A triple of positive integers $(a, b, c)$ is <em>tasty</em> if $\\operatorname{lcm}(a, b, c) \\mid a + b + c - 1$ and $a < b < c$. Find the sum of $a + b + c$ across all tasty triples.",
+   "answer": "44",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "A triangle $XYZ$ and a circle $\\omega$ of radius $2$ are given in a plane, such that $\\omega$ intersects segment $\\overline{XY}$ at the points $A, B$, segment $\\overline{YZ}$ at the points $C, D$, and segment $\\overline{ZX}$ at the points $E, F$. Suppose that $XB > XA$, $YD > YC$, and $ZF > ZE$. In addition, $XA = 1, YC = 2, ZE = 3$, and $AB = CD = EF$. Compute $AB$.",
+   "answer": "\\sqrt{10}-1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Compute the number of ordered pairs of positive integers $(a, b)$ satisfying the equation\n$$\\gcd(a, b) \\cdot a + b^2 = 10000.$$",
+   "answer": "99",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Consider parallelogram $ABCD$ with $AB > BC$. Point $E$ on $\\overline{AB}$ and point $F$ on $\\overline{CD}$ are marked such that there exists a circle $\\omega_1$ passing through $A, D, E, F$ and a circle $\\omega_2$ passing through $B, C, E, F$. If $\\omega_1, \\omega_2$ partition $\\overline{BD}$ into segments $\\overline{BX}, \\overline{XY}, \\overline{YD}$ in that order, with lengths $200, 9, 80$, respectively, compute $BC$.",
+   "answer": "51",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Call an ordered pair $(a, b)$ of positive integers <em>fantastic</em> if and only if $a, b \\le 10^4$ and\n$$\\gcd(a \\cdot n! - 1, a \\cdot (n+1)! + b) > 1$$\nfor infinitely many positive integers $n$. Find the sum of $a + b$ across all fantastic pairs $(a, b)$.",
+   "answer": "5183",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "There is a unit circle that starts out painted white. Every second, you choose uniformly at random an arc of arclength $1$ of the circle and paint it a new color. You use a new color each time, and new paint covers up old paint. Let $c_n$ be the expected number of colors visible after $n$ seconds. Compute $\\lim_{n\\to\\infty} c_n$.",
+   "answer": "4\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

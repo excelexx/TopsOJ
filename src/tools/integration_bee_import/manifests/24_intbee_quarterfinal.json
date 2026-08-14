@@ -1,0 +1,120 @@
+{
+ "contest_key": "intbee_quarterfinal",
+ "year": 2024,
+ "category": "MIT Integration Bee Quarterfinals",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int \\log(x)\\left(\\left(\\frac{x}{e}\\right)^x+\\left(\\frac{e}{x}\\right)^x\\right)\\,dx$$",
+   "answer": "\\left(\\frac{x}{e}\\right)^x-\\left(\\frac{e}{x}\\right)^x",
+   "printed_label": "Quarterfinal #1",
+   "printed_num": 1,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int_0^\\infty \\frac{\\sin^3(x)}{x}\\,dx$$",
+   "answer": "\\frac{\\pi}{4}",
+   "printed_label": "Quarterfinal #1",
+   "printed_num": 2,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int \\begin{vmatrix} x & 1 & 0 & 0 & 0 \\\\ 1 & x & 1 & 0 & 0 \\\\ 0 & 1 & x & 1 & 0 \\\\ 0 & 0 & 1 & x & 1 \\\\ 0 & 0 & 0 & 1 & x \\end{vmatrix} \\,dx$$",
+   "answer": "\\frac{x^6}{6} - x^4 + \\frac{3x^2}{2}",
+   "printed_label": "Quarterfinal #1",
+   "printed_num": 3,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_0^{2024} x^{2024}\\log_{2024}(x)\\,dx$$",
+   "answer": "\\frac{2024^{2025}}{2025}-\\frac{2024^{2025}}{2025^2\\log(2024)}",
+   "printed_label": "Quarterfinal Tiebreakers",
+   "printed_num": 1,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\lim_{t\\to\\infty}\\int_0^2\\left(x^{-2024t}\\prod_{n=1}^{2024}\\sin(nx^t)\\right)\\,dx$$",
+   "answer": "2024!",
+   "printed_label": "Quarterfinal Tiebreakers",
+   "printed_num": 2,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\lim_{n\\to\\infty}\\left(\\int_0^1 \\sum_{k=1}^{n} \\frac{(kx)^4}{n^5}\\,dx\\right)$$",
+   "answer": "\\frac{1}{25}",
+   "printed_label": "Quarterfinal #2",
+   "printed_num": 1,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int_0^1 \\frac{\\log(1 + x^2 + x^3 + x^4 + x^5 + x^6 + x^7 + x^9)}{x}\\,dx$$",
+   "answer": "\\frac{13\\pi^2}{144}",
+   "printed_label": "Quarterfinal #2",
+   "printed_num": 2,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int_0^1 \\left(1 - \\sqrt[2024]{x}\\right)^{2024} \\,dx$$",
+   "answer": "\\frac{1}{\\binom{4048}{2024}}",
+   "printed_label": "Quarterfinal #2",
+   "printed_num": 3,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int_0^{2\\pi}\\left|\\left\\{\\lfloor \\sin x\\rfloor, \\lfloor \\cos x\\rfloor, \\lfloor \\tan x\\rfloor, \\lfloor \\cot x\\rfloor\\right\\}\\right|\\,dx$$",
+   "answer": "\\frac{11}{2}\\pi",
+   "printed_label": "Quarterfinal #3",
+   "printed_num": 1,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int_0^\\infty \\frac{dx}{(x+1)\\left(\\log^2(x)+\\pi^2\\right)}$$",
+   "answer": "\\frac{1}{2}",
+   "printed_label": "Quarterfinal #3",
+   "printed_num": 2,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\lim_{n\\to\\infty}\\frac{1}{n}\\int_0^n \\max\\left(\\{x\\},\\left\\{\\sqrt{2}x\\right\\},\\left\\{\\sqrt{3}x\\right\\}\\right)\\,dx$$",
+   "answer": "\\frac{3}{4}",
+   "printed_label": "Quarterfinal #3",
+   "printed_num": 3,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int \\frac{e^{2x}}{(1-e^x)^{2024}}\\,dx$$",
+   "answer": "\\frac{1}{2023(1-e^x)^{2023}} - \\frac{1}{2022(1-e^x)^{2022}}",
+   "printed_label": "Quarterfinal #4",
+   "printed_num": 1,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\lim_{n \\to \\infty} \\log_n \\left( \\int_0^1 (1 - x^3)^n \\,dx \\right)$$",
+   "answer": "-\\frac{1}{3}",
+   "printed_label": "Quarterfinal #4",
+   "printed_num": 2,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int \\frac{\\sin x}{1+\\sin x} \\cdot \\frac{\\cos x}{1+\\cos x} \\, dx$$",
+   "answer": "x + \\ln\\left(\\frac{1+\\cos x}{1+\\sin x}\\right)",
+   "printed_label": "Quarterfinal #4",
+   "printed_num": 3,
+   "source_pdf": "main_2024_quarterfinal.pdf"
+  }
+ ],
+ "warnings": []
+}

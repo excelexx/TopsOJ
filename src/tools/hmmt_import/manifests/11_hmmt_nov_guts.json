@@ -1,0 +1,263 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2011,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2011/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2011/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 35,
+  "raster": 1,
+  "latex": 0
+ },
+ "warnings": [
+  "dropped 2 problem(s) with no short answer: [34, 35]",
+  "problem 23: answer '(0,5,5),(4,5,1),(6,4,9)' will only match as an exact string",
+  "problem 32: answer '\\\\frac{1}{2},\\\\frac{-1\\\\pm\\\\sqrt{13}}{4}' will only match as an exact string",
+  "problem 36: answer '\\\\text{IAJCBMHODEFLNGK}' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 56157,
+  "output_tokens": 6901
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Determine the remainder when $1 + 2 + \\cdots + 2014$ is divided by $2012$.",
+   "answer": "1009",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Let $ABCD$ be a rectangle with $AB = 6$ and $BC = 4$. Let $E$ be the point on $BC$ with $BE = 3$, and let $F$ be the point on segment $AE$ such that $F$ lies halfway between the segments $AB$ and $CD$. If $G$ is the point of intersection of $DF$ and $BC$, find $BG$.",
+   "answer": "1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Let $x$ be a real number such that $2^x = 3$. Determine the value of $4^{3x+2}$.",
+   "answer": "11664",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Determine which of the following numbers is smallest in value: $54\\sqrt{3}, 144, 108\\sqrt{6} - 108\\sqrt{2}$.",
+   "answer": "54\\sqrt{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Charlie folds an $\\frac{17}{2}$-inch by $11$-inch piece of paper in half twice, each time along a straight line parallel to one of the paper's edges. What is the smallest possible perimeter of the piece after two such folds?",
+   "answer": "\\frac{39}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "To survive the coming Cambridge winter, Chim Tu doesn't wear one T-shirt, but instead wears up to FOUR T-shirts, all in different colors. An <em>outfit</em> consists of three or more T-shirts, put on one on top of the other in some order, such that two outfits are distinct if the sets of T-shirts used are different or the sets of T-shirts used are the same but the order in which they are worn is different. Given that Chim Tu changes his outfit every three days, and otherwise never wears the same outfit twice, how many days of winter can Chim Tu survive? (Needless to say, he only has four t-shirts.)",
+   "answer": "144",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "How many ordered triples of positive integers $(a, b, c)$ are there for which $a^4b^2c = 54000$?",
+   "answer": "16",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Let $a, b, c$ be not necessarily distinct integers between $1$ and $2011$, inclusive. Find the smallest possible value of $\\dfrac{ab+c}{a+b+c}$.",
+   "answer": "\\frac{2}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Unit circle $\\Omega$ has points $X, Y, Z$ on its circumference so that $XYZ$ is an equilateral triangle. Let $W$ be a point other than $X$ in the plane such that triangle $WYZ$ is also equilateral. Determine the area of the region inside triangle $WYZ$ that lies outside circle $\\Omega$.",
+   "answer": "\\frac{3\\sqrt{3}-\\pi}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Determine the number of integers $D$ such that whenever $a$ and $b$ are both real numbers with $-1/4 < a, b < 1/4$, then $|a^2 - Db^2| < 1$.",
+   "answer": "32",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "For positive integers $m, n$, let $\\gcd(m, n)$ denote the largest positive integer that is a factor of both $m$ and $n$. Compute\n$$\\sum_{n=1}^{91} \\gcd(n, 91).$$",
+   "answer": "325",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Joe has written $5$ questions of different difficulties for a test with problems numbered $1$ though $5$. He wants to make sure that problem $i$ is harder than problem $j$ whenever $i - j \\geq 3$. In how many ways can he order the problems for his test?",
+   "answer": "25",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Tac is dressing his cat to go outside. He has four indistinguishable socks, four indistinguishable shoes, and $4$ indistinguishable show-shoes. In a hurry, Tac randomly pulls pieces of clothing out of a door and tries to put them on a random one of his cat's legs; however, Tac never tries to put more than one of each type of clothing on each leg of his cat. What is the probability that, after Tac is done, the snow-shoe on each of his cat's legs is on top of the shoe, which is on top of the sock?",
+   "answer": "\\frac{1}{1296}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Let $AMOL$ be a quadrilateral with $AM = 10$, $MO = 11$, and $OL = 12$. Given that the perpendicular bisectors of sides $AM$ and $OL$ intersect at the midpoint of segment $AO$, find the length of side",
+   "answer": "\\sqrt{77}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "For positive integers $n$, let $L(n)$ be the largest factor of $n$ other than $n$ itself. Determine the number of ordered pairs of composite positive integers $(m, n)$ for which $L(m)L(n) = 80$.",
+   "answer": "12",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "A small fish is holding $17$ cards, labeled $1$ through $17$, which he shuffles into a random order. Then, he notices that although the cards are not currently sorted in ascending order, he can sort them into ascending order by removing one card and putting it back in a <em>different</em> position (at the beginning, between some two cards, or at the end). In how many possible orders could his cards currently be?",
+   "answer": "256",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "For a positive integer $n$, let $p(n)$ denote the product of the positive integer factors of $n$. Determine the number of factors $n$ of $2310$ for which $p(n)$ is a perfect square.",
+   "answer": "27",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Consider a cube $ABCDEFGH$, where $ABCD$ and $EFGH$ are faces, and segments $AE, BF, CG, DH$ are edges of the cube. Let $P$ be the center of face $EFGH$, and let $O$ be the center of the cube. Given that $AG = 1$, determine the area of triangle $AOP$.",
+   "answer": "\\frac{\\sqrt{2}}{24}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Let $ABCD$ be a rectangle with $AB = 3$ and $BC = 7$. Let $W$ be a point on segment $AB$ such that $AW = 1$. Let $X, Y, Z$ be points on segments $BC, CD, DA$, respectively, so that quadrilateral $WXYZ$ is a rectangle, and $BX < XC$. Determine the length of segment $BX$.",
+   "answer": "\\frac{7-\\sqrt{41}}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "The UEFA Champions League playoffs is a $16$-team soccer tournament in which Spanish teams always win against non-Spanish teams. In each of $4$ rounds, each remaining team is <em>randomly</em> paired against one other team; the winner advances to the next round, and the loser is permanently knocked out of the tournament. If $3$ of the $16$ teams are Spanish, what is the probability that there are $2$ Spanish teams in the final round?",
+   "answer": "\\frac{4}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Let $P(x) = x^4 + 2x^3 - 13x^2 - 14x + 24$ be a polynomial with roots $r_1, r_2, r_3, r_4$. Let $Q$ be the quartic polynomial with roots $r_1^2, r_2^2, r_3^2, r_4^2$, such that the coefficient of the $x^4$ term of $Q$ is $1$. Simplify the quotient $Q(x^2)/P(x)$, leaving your answer in terms of $x$. (You may assume that $x$ is not equal to any of $r_1, r_2, r_3, r_4$).",
+   "answer": "x^4-2x^3-13x^2+14x+24",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Let $ABC$ be a triangle with $AB = 23$, $BC = 24$, and $CA = 27$. Let $D$ be the point on segment $AC$ such that the incircles of triangles $BAD$ and $BCD$ are tangent. Determine the ratio $CD/DA$.",
+   "answer": "\\frac{14}{13}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "Let $N = \\overline{5AB37C2}$, where $A, B, C$ are digits between $0$ and $9$, inclusive, and $N$ is a $7$-digit positive integer. If $N$ is divisible by $792$, determine all possible ordered triples $(A, B, C)$.",
+   "answer": "(0,5,5),(4,5,1),(6,4,9)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Three not necessarily distinct positive integers between $1$ and $99$, inclusive, are written in a row on a blackboard. Then, the numbers, without including any leading zeros, are concatenated to form a new integer $N$. For example, if the integers written, in order, are $25$, $6$, and $12$, then $N = 25612$ (and not $N = 250612$). Determine the number of possible values of $N$.",
+   "answer": "825957",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Let $XYZ$ be an equilateral triangle, and let $K, L, M$ be points on sides $XY, YZ, ZX$, respectively, such that $XK/KY = B$, $YL/LZ = 1/C$, and $ZM/MX = 1$. Determine the ratio of the area of triangle $KLM$ to the area of triangle $XYZ$.",
+   "answer": "\\frac{1}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Determine the positive real value of $x$ for which\n$$\\sqrt{2 + AC + 2Cx} + \\sqrt{AC - 2 + 2Ax} = \\sqrt{2(A + C)x + 2AC}.$$",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "In-Young generates a string of $B$ zeroes and ones using the following method:\n\n- First, she flips a fair coin. If it lands heads, her first digit will be a $0$, and if it lands tails, her first digit will be a $1$.\n- For each subsequent bit, she flips an unfair coin, which lands heads with probability $A$. If the coin lands heads, she writes down the number (zero or one) different from previous digit, while if the coin lands tails, she writes down the previous digit again.\n\nWhat is the expected value of the number of zeroes in her string?",
+   "answer": "2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Determine the value of\n$$\\sum_{k=1}^{2011} \\frac{k-1}{k!(2011-k)!}.$$",
+   "answer": "\\frac{2009\\left(2^{2010}\\right)+1}{2011!}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Let $ABC$ be a triangle with $AB = 4$, $BC = 8$, and $CA = 5$. Let $M$ be the midpoint of $BC$, and let $D$ be the point on the circumcircle of $ABC$ so that segment $AD$ intersects the interior of $ABC$, and $\\angle BAD = \\angle CAM$. Let $AD$ intersect side $BC$ at $X$. Compute the ratio $AX/AD$.",
+   "answer": "\\frac{9}{41}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Let $S$ be a set of consecutive positive integers such that for any integer $n$ in $S$, the sum of the digits of $n$ is not a multiple of $11$. Determine the largest possible number of elements of $S$.",
+   "answer": "38",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Each square in a $3 \\times 10$ grid is colored black or white. Let $N$ be the number of ways this can be done in such a way that no five squares in an 'X' configuration (as shown by the black squares below) are all white or all black. Determine $\\sqrt{N}$.\n\n<img src=\"/static/hmmt_nov_guts/2011/crops/11_hmmt_nov_guts_p31_fig.png\">",
+   "answer": "25636",
+   "figure_kind": "raster",
+   "figures": 1
+  },
+  {
+   "num": 32,
+   "md": "Find all real numbers $x$ satisfying\n$$x^9 + \\frac{9}{8}x^6 + \\frac{27}{64}x^3 - x + \\frac{219}{512} = 0.$$",
+   "answer": "\\frac{1}{2},\\frac{-1\\pm\\sqrt{13}}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Let $ABC$ be a triangle with $AB = 5$, $BC = 8$, and $CA = 7$. Let $\\Gamma$ be a circle internally tangent to the circumcircle of $ABC$ at $A$ which is also tangent to segment $BC$. $\\Gamma$ intersects $AB$ and $AC$ at points $D$ and $E$, respectively. Determine the length of segment $DE$.",
+   "answer": "\\frac{40}{9}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Order any subset of the following twentieth century mathematical achievements chronologically, from earliest to most recent. If you correctly place at least six of the events in order, your score will be $2(n-5)$, where $n$ is the number of events in your sequence; otherwise, your score will be zero. Note: if you order any number of events with one error, your score will be zero.\n\nA). Axioms for Set Theory published by Zermelo\n\nB). Category Theory introduced by Mac Lane and Eilenberg\n\nC). Collatz Conjecture proposed\n\nD). Erdos number defined by Goffman\n\nE). First United States delegation sent to International Mathematical Olympiad\n\nF). Four Color Theorem proven with computer assistance by Appel and Haken\n\nG). Harvard-MIT Math Tournament founded\n\nH). Hierarchy of grammars described by Chomsky\n\nI). Hilbert Problems stated\n\nJ). Incompleteness Theorems published by Godel\n\nK). Million dollar prize for Millennium Problems offered by Clay Mathematics Institute\n\nL). Minimum number of shuffles needed to randomize a deck of cards established by Diaconis\n\nM). Nash Equilibrium introduced in doctoral dissertation\n\nN). Proof of Fermat's Last Theorem completed by Wiles\n\nO). Quicksort algorithm invented by Hoare\n\nWrite your answer as a list of letters, without any commas or parentheses.",
+   "answer": "\\text{IAJCBMHODEFLNGK}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

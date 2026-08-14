@@ -1,0 +1,363 @@
+{
+ "contest_key": "naboj",
+ "year": 2023,
+ "edition": 26,
+ "source_page": "https://math.naboj.org/gb/en/archive/26/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "If the arithmetic mean of four distinct positive integers is equal to $10$, what is the largest possible value of any of these integers?",
+   "answer": "34",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "If $4$ is a solution of the quadratic equation $x^2+mx+2020=0$ with an integer $m$, what is the other solution?",
+   "answer": "505",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Number $95$ gives $4$ as the remainder after division by a positive integer $N$. What is the least possible value of $N$?",
+   "answer": "7",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "A square and a regular pentagon are as in the picture below. Find the angle $\\alpha$ in degrees.\n\n<img src=\"/static/naboj/square_and_pentagon-f0d8df134b7f5674.svg\" alt=\"Diagram for this problem\">",
+   "answer": "54^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 5,
+   "md": "A bus stop is served by three bus lines $A$, $B$, and $C$, which leave the stop in intervals of $12$, $10$, and $8$ minutes, respectively. When Brian walked past the stop, he noticed that the three buses of the three lines had left the stop simultaneously. After how many minutes from that point will that happen again for the first time?",
+   "answer": "120",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "The rhombus flower grows according to the following pattern: In the middle there is a square blossom with two diagonals of length $1$. In the first step the horizontal diagonal is doubled creating a new quadrilateral. In the next step the vertical diagonal is doubled and again a new quadrilateral blossom is generated. This procedure is continued until there is a flower with five quadrilateral blossoms. Find the perimeter of the outer (i.e. the fifth) blossom.\n\n<img src=\"/static/naboj/rhombus_flower-ec496e5ece42ce50.svg\" alt=\"Diagram for this problem\">",
+   "answer": "8\\sqrt{2}",
+   "figures": 1
+  },
+  {
+   "num": 7,
+   "md": "A botanist planted two plants, $P_1$ and $P_2$, of the same species and measured their heights. After a week, during which the plants had grown up by the same percentage, he measured again and noticed that $P_1$ was as big as $P_2$ had been a week before and $P_2$ was by $44\\%$ bigger than $P_1$ had been a week before. By what percentage did the plants grow during the week?",
+   "answer": "20\\%",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "How many parallelograms are there in the picture?\n\n<img src=\"/static/naboj/counting_parallelograms-d23a5ccf75f539cc.svg\" alt=\"Diagram for this problem\">",
+   "answer": "15",
+   "figures": 1
+  },
+  {
+   "num": 9,
+   "md": "A bus company offers buses for $27$ or $36$ passengers. A tour group consisting of $505$ tourists wants to travel with buses of that company. These buses have been selected by the company so that the total number $N$ of empty seats in the buses is as small as possible. Determine $N$.",
+   "answer": "8",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "A fan of animals bought two identical pictures of a wolf and four identical pictures of a fox. He wants to hang them next to each other on six nails on a wall in his living room. Moreover, he wants to change their order every day in such a way that the resulting sequence looks different from the sequences in all the preceding days. Finally, he does not want the two pictures of a wolf to hang next to each other. What is the highest number of days for which he can do it?",
+   "answer": "10",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "A cylinder of height $18\\,cm$ and circumference $8\\,cm$ has a string tightly wound around it three times, starting at the bottom of the cylinder and ending at the top in the point precisely above the starting point. What is the length of the string in $cm$?\n\n<img src=\"/static/naboj/cylinder-9862b5de81e2268f.png\" alt=\"Diagram for this problem\">",
+   "answer": "30",
+   "figures": 1
+  },
+  {
+   "num": 12,
+   "md": "A correctly working calculator displays digits in the following way:\n\n<img src=\"/static/naboj/broken_calculator_digits-3241db9a22542caf.svg\" alt=\"Diagram for this problem\">\n\nAdam’s calculator fell out of a window and now it shows only the horizontal segments. To verify that the calculator still computes correctly, Adam performed the following calculation:\n\n<img src=\"/static/naboj/broken_calculator-f89e120a5ffbb7fe.svg\" alt=\"Diagram for this problem\">\n\nWhat is the sum of all digits appearing in this calculation?",
+   "answer": "33",
+   "figures": 2
+  },
+  {
+   "num": 13,
+   "md": "Ed had to add up two numbers, but he accidentally wrote an additional digit at the end of one number. As a result he got the sum of $44444$ instead of $12345$. What was the smaller of the two numbers that Ed originally wanted to add up?",
+   "answer": "3566",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Peter is given 27 standard dice and asked to glue them together into a larger $3\\times 3\\times 3$ cube, so that the adjacent faces (i.e. the faces glued together) have the same number of dots. What is the maximal number of dots that Peter can leave visible on the outside of his $3\\times 3\\times 3$ cube?Note: Two views of the standard dice are shown below. The faces are arranged so that opposite sides add to 7.\n\n<img src=\"/static/naboj/27_dice-92e566871feb22e8.svg\" alt=\"Diagram for this problem\">",
+   "answer": "189",
+   "figures": 1
+  },
+  {
+   "num": 15,
+   "md": "Antonia drew a small $X$-pentomino made of $5$ congruent squares. Then she drew two perpendicular diagonals of this pentomino with dotted lines. Finally she constructed a bigger $X$-pentomino with some of the sides lying on the diagonals of the small pentomino as in the figure. Find the ratio of the area of Antonia’s big pentomino to the area of the small one.\n\n<img src=\"/static/naboj/x_pentomino-a95927515f8ddbad.svg\" alt=\"Diagram for this problem\">",
+   "answer": "5:2",
+   "figures": 1
+  },
+  {
+   "num": 16,
+   "md": "How many palindromes between $10^3$ and $10^7$ have an even sum of digits?Note: A palindrome is a number which stays the same when the order of its digits is reversed, e.g. $12321$ is a palindrome.",
+   "answer": "5940",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "A women’s choir consists of sixty singers: twenty sopranos, twenty mezzo-sopranos, and twenty altos. Moreover, six singers in each voice are very skilled, so they are able to sing any of the parts if necessary; the rest of the singers can sing their part only. What is the highest number $S$ such that whenever $S$ of the singers fall sick and cannot sing, the remaining singers can rearrange themselves to form a choir with at least ten singers in each voice?",
+   "answer": "22",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "A rectangle with sides of length 3 and 4 is inscribed into a circle. Moreover, four half-circles are glued to its sides from outside as in the picture. What is the area of the shaded region, which consists of points of the half-circles not lying inside the circle?\n\n<img src=\"/static/naboj/rectangle_with_ears-c3eaa93ff2527381.svg\" alt=\"Diagram for this problem\">",
+   "answer": "12",
+   "figures": 1
+  },
+  {
+   "num": 19,
+   "md": "Find the largest three-digit prime number $p_1$ such that the sum of all digits of $p_1$ is a two-digit prime $p_2$ and the sum of the digits of $p_2$ is a one-digit prime $p_3$.",
+   "answer": "977",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "In triangle $ABC$ satisfying $AB=AC$, there is a side axis which meets one of the altitudes in a single point lying on the perimeter of $ABC$. Determine all possible sizes of angle $ACB$ in degrees.",
+   "answer": "45^{\\circ}, 67.5^{\\circ}",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Find the sum of all positive divisors of 3599.Note: Divisors include 1 and 3599.",
+   "answer": "3720",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Sisters Dolly, Holly, and Molly made a campfire and roasted sausages. Dolly bought $17$ sausages, Holly bought $11$, and Molly bought none. When they had eaten all of them, they decided to share the costs equally. How much money should Dolly get, if Molly paid $\\$28$ to her sisters to get rid of her debt?",
+   "answer": "23",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "The legs of a right-angled triangle have lengths $11$ and $23$. A square of side length $t$ has two of its sides lying on the legs of the triangle and one vertex on its hypotenuse as in the picture. Find $t$.\n\n<img src=\"/static/naboj/square_in_triangle-14c27531d37a2491.svg\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{253}{34}",
+   "figures": 1
+  },
+  {
+   "num": 24,
+   "md": "Find the smallest positive integer $n$ for which $11\\cdot 19\\cdot n$ is equal to a product of three consecutive integers.",
+   "answer": "840",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Consider a semi-circle with centre $C$ and diameter $AB$. A point $P$ on $AB$ satisfies the following. A laser beam leaves $P$ in a direction perpendicular to $AB$, bounces off the semicircle at points $D$ and $E$ following the rule of reflection, that is, $\\angle PDC=\\angle EDC$ and $\\angle DEC=\\angle BEC$, and then it hits the point $B$. Determine $\\angle DCP$ in degrees.\n\n<img src=\"/static/naboj/two_reflection_laser-7ddb0e668a1c84fd.svg\" alt=\"Diagram for this problem\">",
+   "answer": "36^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 26,
+   "md": "There are $2020$ towns labelled $1,2,3,\\ldots ,2020$ in a country. The president decided to build a railway network. To save money, he built tracks only between the pairs of cities labelled $a$ and $b$, $a<b$, which satisfied the following condition: Number $b$ is a multiple of $a$ and there is no $c$ such that $a<c<b$, $c$ is a multiple of $a$, and $b$ is a multiple of $c$. With how many other cities is the city labelled $42$ connected?",
+   "answer": "18",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Marek invented a chess piece called the blitzer. The blitzer can move forward like a rook and backward like a knight just as shown in the picture. Marek placed it in the middle square of a different chessboard of dimensions $3\\times 3$ and moved the blitzer 2020 times according to the rules. At most how many times could the blitzer have visited a single square? The initial position of the blitzer does not count as a visit.\n\n<img src=\"/static/naboj/blitzer-119d7db1bb99b238.svg\" alt=\"Diagram for this problem\">",
+   "answer": "673",
+   "figures": 1
+  },
+  {
+   "num": 28,
+   "md": "David raced against a snail on a circuit with start and finish at the same point. They started at the same time, ran in the same direction and met in the finish. However, the snail was faster, so it completed more laps than David, who completed only three laps, and therefore the two met 2020 times, including the meeting at the start and in the finish. The following day, they ran the same race, but David changed the direction in which he ran. Their speeds were the same as the day before. How many times did they meet in the second race?",
+   "answer": "2026",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Noah plays a game, in which his character collects three types of items: support, attack and defence. Each of them can be of a level from $1$ to $10$. It is possible to combine two different items of the same level to obtain an item of the third type of one higher level. For example, combining a defence item of level $3$ with a support item of level $3$ results in an attack item of level $4$. How many attack items of level $1$ must Noah collect in order to obtain an attack item of level $10$ provided he has an unlimited supply of defence and support items of level $1$?",
+   "answer": "170",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Giuseppe bought an ice cream. It had the shape of a ball of radius $4\\,cm$ in an ice cream cone. Giuseppe noticed that the ice cream ball fitted in the cone in the following way: The centre of the ball was precisely $2\\,cm$ above the base of the cone and the cone surface ended exactly where it touched the ball tangentially. What was the volume of the cone?\n\n<img src=\"/static/naboj/icecream-3f2270cf7dbda501.png\" alt=\"Diagram for this problem\">",
+   "answer": "24\\pi",
+   "figures": 1
+  },
+  {
+   "num": 31,
+   "md": "Using each of the digits 1, 2, 3, 4, 6, 7, 8, and 9 exactly once, Bob formed two four-digit numbers, which he subsequently added together. Find the highest possible sum of the digits of the result.",
+   "answer": "31",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "In a single-elimination tennis tournament, eight players are randomly allocated to the eight free ends at the bottom of the graph in the picture. Then three rounds are played according to the graph—it is always the winner of a match who continues to the next round. In our tournament there are two professional players and six amateurs, one of whom is Bono. Any professional player always beats an amateur and every two professionals or two amateurs are evenly matched. What is the probability that Bono will play in the final round?\n\n<img src=\"/static/naboj/tournament-ed7f48c573688578.svg\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{1}{14}",
+   "figures": 1
+  },
+  {
+   "num": 33,
+   "md": "There are numbers$1,\\frac{1}{2},\\frac{1}{3},\\ldots ,\\frac{1}{100}$\n\nwritten on the blackboard. In each step, we take two of the numbers, say $a$ and $b$, erase them and write the number$\\frac{ab}{a+2ab+b}$\n\ninstead of them. This procedure is repeated until there is only one number left on the blackboard. Find all possible values of that number.",
+   "answer": "\\frac{1}{5248}",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "Given a triangle $ABC$ of area $1$, extend its sides $BC$, $CA$, $AB$ to points $D$, $E$, and $F$ respectively, as in the figure, so that $BD=2BC$, $CE=3CA$ and $AF=4AB$. Find the area of the triangle $DEF$.\n\n<img src=\"/static/naboj/enlarged_triangle-fc8f3d35a51a0d6a.svg\" alt=\"Diagram for this problem\">",
+   "answer": "18",
+   "figures": 1
+  },
+  {
+   "num": 35,
+   "md": "The royal tax collectors have collected three bags containing hundreds of golden coins. Each coin in the first, the second and the third bag weighs $10$, $11$ and $12$ grams, respectively. Unfortunately, the labels on the bags got lost. The king has a scale, which shows the weight in grams up to the maximal weight of $N\\in \\mathbb{N}$ grams; if the weight is bigger than $N$, the scale simply shows $N$. The king’s intention is to determine which bag contains which type of coins by taking some coins from the bags and a single weighing. What is the minimum value of $N$ such that he can always achieve this?",
+   "answer": "47",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Emma has decided to go on a pineapple diet. Every day at $1$ pm she checks how many pineapples she has left. If she has at least one, she eats one. If not, she buys one more than she had any day before instead. She bought her first pineapple on day $1$ at $1$ pm. How many pineapples did she have on day $2020$ at $2$ pm?",
+   "answer": "59",
+   "figures": 0
+  },
+  {
+   "num": 37,
+   "md": "Pig farmer Joe has a new pigsty of area $252\\,m^2$ for his young pigs. Inside his pigsty he has flexibly movable dividing walls such that there are $16$ rectangular boxes. These dividing walls can only be moved parallel to the outer walls along the entire length and width of the pigsty. Now he has moved the dividing walls so that some of the boxes have sizes in $m^2$ as in the picture. As an amateur mathematician, he always takes care that the pig boxes have sides of positive integer sizes. Find all possible areas of the pig box in the upper right corner containing the question mark (in $m^2$).\n\n<img src=\"/static/naboj/pigsty_small-f2c35487df46d815.svg\" alt=\"Diagram for this problem\">",
+   "answer": "8, 24",
+   "figures": 1
+  },
+  {
+   "num": 38,
+   "md": "Daniel and Philip both drew a circle on a piece of paper with a grid made by $1\\times 1$ squares. Both circles pass through exactly three grid points. Daniel’s circle has radius $\\frac{5}{4}$, Philip’s circle is even smaller. What is the radius of Philip’s circle?",
+   "answer": "\\frac{5\\sqrt{2}}{6}",
+   "figures": 0
+  },
+  {
+   "num": 39,
+   "md": "Seven imps wear hats of seven distinct colours. A malicious wizard Colorius wants to devise a spell changing the colours of the hats so that\n- the new colour of each hat depends only on its previous colour, not on who wears it or what the other hats look like,\n- after the spell takes effect, all seven original colours are still present, and\n- when Colorius casts the same spell two or three times in a row, in neither case will any of the imps wear a hat of his original colour.\n\nHow many such spells can Colorius devise?",
+   "answer": "720",
+   "figures": 0
+  },
+  {
+   "num": 40,
+   "md": "Mary has a combination lock—but it is no ordinary lock, as each of its rings has a different number of numbers on it. The first ring has numbers from $0$ to $4$, the second one from $0$ to $6$, the third one from $0$ to $10$, and the fourth one from $0$ to $9$. Mary knows that if she sets the lock rings to show $0,0,0,0$ and starts rotating all rings simultaneously (so that the next combination shown is $1,1,1,1$), she will eventually get to a combination which ends with $5,1$. She also knows that when this happens for the second time, the rings show the combination to unlock the lock. Help her and find the unlocking combination.",
+   "answer": "1,6,5,1",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "In some squares of a $4\\times 4$ table four double-sided mirrors have been placed diagonally. From each of the sixteen segments on the boundary of the table, a ray of light has been released perpendicularly to the segment. The ray goes straight and changes its direction by $90^{\\circ}$ every time it hits a mirror. It occurred that exactly four of these rays had one end on the bottom side of the table and the other on the right side, another four had ends on the right and the upper side, another four ended on the upper and the left side and finally, four had one end on the left side and one on the bottom side. For how many different configurations of the four mirrors does this happen? (The picture shows one such configuration with some of the rays.)\n\n<img src=\"/static/naboj/mirrors-a7bab94217dc14f2.svg\" alt=\"Diagram for this problem\">",
+   "answer": "144",
+   "figures": 1
+  },
+  {
+   "num": 42,
+   "md": "Let $x_1=2020$ and let $x_n$ be equal to $x_{n-1}$ multiplied by the smallest prime $p$, which is not a divisor of $x_{n-1}$, and divided by all primes smaller than $p$. Find the number of different prime divisors of $x_{2020}$.",
+   "answer": "9",
+   "figures": 0
+  },
+  {
+   "num": 43,
+   "md": "The medians of triangle $ABC$ dissect it into six sub-triangles. The centroids of these sub-triangles are vertices of hexagon $DEFGHI$. Find the area ratio between the hexagon $DEFGHI$ and the triangle $ABC$.",
+   "answer": "\\frac{13}{36}",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "Let $a_1,a_2,a_3,\\ldots \\,$ be a sequence of real numbers such that $a_{m+1}=m{(-1)}^{m+1}-2a_m$ for all positive integers $m$ and $a_1=a_{2020}$. Find the value of $a_1+a_2+\\cdots +a_{2019}$.",
+   "answer": "\\frac{1010}{3}",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "Sandra holds five identical strings in her hand so that each string has one end on each side of her hand. She asks Will to tie pairs of ends on either side at random until only one end on each side is remaining. At most two ends of strings can be tied together. How likely are the strings to fit together in a single long thread?",
+   "answer": "8/15",
+   "figures": 0
+  },
+  {
+   "num": 46,
+   "md": "Call a number a 2-prime if any pair of its consecutive digits forms a different two digit prime number. For example, $237$ is 2-prime, while $136$ and $1313$ are not. Find the largest 2-prime number.",
+   "answer": "619737131179",
+   "figures": 0
+  },
+  {
+   "num": 47,
+   "md": "Let $O$ be the circumcenter of triangle $ABC$. Let further points $D$ and $E$ lie on the segments $AB$ and $AC$, respectively, so that $O$ is the midpoint of $DE$. If $AD=8$, $BD=3$, and $AO=7$, determine the length of $CE$.",
+   "answer": "\\frac{4\\sqrt{21}}{7}",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "Rectangle of dimensions $7\\times 24$ is divided into squares $1\\times 1$. One of its diagonals cuts triangles from some of the squares. Find the sum of perimeters of all these triangles.",
+   "answer": "\\frac{56}{3}",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "Let us call a positive integer $n$ elevating if it is possible to get from each floor of an $8787$-storey building to any other when it is only allowed to go $2020$ floors down or $n$ floors up. Find the largest elevating number.Note: A $k$-storey building has $k$ floors above the ground level and a ground floor.",
+   "answer": "6763",
+   "figures": 0
+  },
+  {
+   "num": 50,
+   "md": "In the cryptogram$\\begin{array}{cccccccccc} & & & R & E & D \\\\ + & & B & L & U & E \\\\ + & G & R & E & E & N \\\\ & & & & & & & & & \\\\ \\\\ \\\\ \\\\ = & B & R & O & W & N \\end{array}$\n\ndifferent letters represent different digits. None of the four numbers may start with zero. Furthermore, we know that $BLUE$ is a perfect square. Find the five-digit number $BROWN$.",
+   "answer": "85230",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "Find the smallest positive integer $k>1$ such that there is no positive $k$-digit integer $n$ with every digit odd and $S(S(n))=2$, where $S(x)$ denotes the sum of digits of $x$.",
+   "answer": "103",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "Martin bought a chessboard, which was formed by a rectangle consisting of $1010\\times 2020$ squares, out of which a smaller rectangle had been removed as in the figure below. He placed a bug on every square of the chessboard. However, some of the bugs had a cough. To make things worse, the cough was very infectious: Every bug sitting on a square neighbouring at least two squares with coughy bugs got the cough as well. (We say that two squares are neighbouring if they share a side.) Determine the least possible number of bugs that could infect all others. The bugs did not move.\n\n<img src=\"/static/naboj/big_o-cdd93e4821de943a.svg\" alt=\"Diagram for this problem\">",
+   "answer": "2630",
+   "figures": 1
+  },
+  {
+   "num": 53,
+   "md": "A positive integer has $25!$ distinct positive divisors. Find at most how many of them may be the $5$th powers of a prime number.Note: The symbol $n!$ denotes the product of all positive integers less than or equal to $n$.",
+   "answer": "27",
+   "figures": 0
+  },
+  {
+   "num": 54,
+   "md": "Positive real numbers $x$, $y$, $z$ satisfy\n\n$\\begin{array}{cccc} x^2+xy+y^2 & =1,\\qquad & & \\qquad \\\\ y^2+yz+z^2 & =2,\\qquad & & \\qquad \\\\ z^2+zx+x^2 & =3.\\qquad & & \\qquad \\end{array}$Find the value of $xy+yz+zx$.",
+   "answer": "2\\sqrt{2/3}",
+   "figures": 0
+  },
+  {
+   "num": 55,
+   "md": "Let $I$ and $O$ be respectively the incenter and the circumcenter of triangle $ABC$ with the properties $AB=495$, $AC=977$ and $\\angle AIO=90^{\\circ}$. Determine the length of $BC$.",
+   "answer": "736",
+   "figures": 0
+  },
+  {
+   "num": 56,
+   "md": "Find all triples $(a,b,c)$ of positive integers satisfying the equation $3abc=2a+5b+7c$.",
+   "answer": "(1,16,2), (2,11,1), (12,1,1)",
+   "figures": 0
+  },
+  {
+   "num": 57,
+   "md": "At a party, every guest is a friend of exactly fourteen other guests (not including him or her). Every two friends have exactly six other attending friends in common, whereas every pair of non-friends has only two friends in common. How many guests are at the party?",
+   "answer": "64",
+   "figures": 0
+  },
+  {
+   "num": 58,
+   "md": "A point $P$ is located in the interior of triangle $ABC$. If\n\n$AP=\\sqrt{3},\\qquad BP=5,\\qquad CP=2,\\qquad AB:AC=2:1,\\qquad \\text{and}\\qquad \\angle BAC=60^{\\circ},$what is the area of triangle $ABC$?",
+   "answer": "\\frac{6+7\\sqrt{3}}{2}",
+   "figures": 0
+  },
+  {
+   "num": 59,
+   "md": "Let $P(x)=a_nx^n+a_{n-1}x^{n-1}+\\cdots +a_1x+a_0$ be a polynomial with non-negative integer coefficients such that$P(\\frac{\\sqrt{21}-1}{2})=2020.$\n\nFind the minimal possible value of $a_n+a_{n-1}+\\cdots +a_1+a_0$.",
+   "answer": "22",
+   "figures": 0
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,16 @@
+{
+ "contest_key": "intbee_lightning",
+ "year": 2025,
+ "category": "MIT Integration Bee Lightning Round",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int \\frac{\\arctan(x) - x\\arctan(x)}{1 - x + x^2 - x^3}\\,dx$$",
+   "answer": "\\frac{1}{2}(\\arctan(x))^2",
+   "printed_label": "Lightning Round",
+   "printed_num": 1,
+   "source_pdf": "main_2025_quarterfinal.pdf"
+  }
+ ],
+ "warnings": []
+}

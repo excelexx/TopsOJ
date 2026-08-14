@@ -1,0 +1,72 @@
+{
+ "contest_key": "intbee_semifinal",
+ "year": 2023,
+ "category": "MIT Integration Bee Semifinals",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int e^{\\cos x}\\cos(2x+\\sin x)\\,dx$$",
+   "answer": "e^{\\cos x}\\left(\\sin(x+\\sin x)-\\sin(\\sin x)\\right)",
+   "printed_label": "Semifinal #1",
+   "printed_num": 1,
+   "source_pdf": "main_2023_semifinal.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int_0^1 \\left(9x^9-x^{90}+9x^{99}-x^{900}+9x^{909}-x^{990}+9x^{999}-x^{9000}+\\cdots\\right) dx$$",
+   "answer": "1",
+   "printed_label": "Semifinal #1",
+   "printed_num": 2,
+   "source_pdf": "main_2023_semifinal.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_0^\\pi \\frac{2\\cos(x)-\\cos(2021x)-2\\cos(2022x)-\\cos(2023x)+2}{1-\\cos(2x)}\\,dx$$",
+   "answer": "2022\\pi",
+   "printed_label": "Semifinal #1",
+   "printed_num": 3,
+   "source_pdf": "main_2023_semifinal.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int \\frac{3\\log x - 1 + 2x}{x\\log x + x^2 + 2x^4}\\,dx$$",
+   "answer": "3\\log x - \\log(\\log x + x + 2x^3)",
+   "printed_label": "Semifinal #1",
+   "printed_num": 4,
+   "source_pdf": "main_2023_semifinal.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int \\left(\\sqrt{x+1}-\\sqrt{x}\\right)^{\\pi}\\,dx$$",
+   "answer": "\\frac{1}{2}\\left(\\frac{\\left(\\sqrt{x+1}-\\sqrt{x}\\right)^{\\pi+2}}{\\pi+2}-\\frac{\\left(\\sqrt{x+1}-\\sqrt{x}\\right)^{\\pi-2}}{\\pi-2}\\right)",
+   "printed_label": "Semifinal #2",
+   "printed_num": 1,
+   "source_pdf": "main_2023_semifinal.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int_{-2}^{2}\\left(\\left(\\left(\\left(x^2-2\\right)^2-2\\right)^2-2\\right)^2-2\\right)\\,dx$$",
+   "answer": "-\\frac{8}{255}",
+   "printed_label": "Semifinal #2",
+   "printed_num": 2,
+   "source_pdf": "main_2023_semifinal.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int_0^\\infty \\frac{\\tanh(x)}{x\\cosh(2x)}\\,dx$$",
+   "answer": "\\log 2",
+   "printed_label": "Semifinal #2",
+   "printed_num": 3,
+   "source_pdf": "main_2023_semifinal.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int \\sin(4\\arctan(x))\\,dx$$",
+   "answer": "-\\frac{4}{1+x^2}-2\\log(1+x^2)",
+   "printed_label": "Semifinal #2",
+   "printed_num": 4,
+   "source_pdf": "main_2023_semifinal.pdf"
+  }
+ ],
+ "warnings": []
+}

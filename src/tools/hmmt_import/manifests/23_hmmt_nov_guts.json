@@ -1,0 +1,254 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2023,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2023/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2023/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 36,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [
+  "dropped 3 problem(s) with no short answer: [34, 35, 36]"
+ ],
+ "usage": {
+  "input_tokens": 80720,
+  "output_tokens": 6284
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "The formula to convert Celsius to Fahrenheit is\n\n$$F^\\circ = 1.8 \\cdot C^\\circ + 32.$$\n\nIn Celsius, it is $10^\\circ$ warmer in New York right now than in Boston. In Fahrenheit, how much warmer is it in New York than in Boston?",
+   "answer": "18^\\circ",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Compute the number of dates in the year $2023$ such that when put in MM/DD/YY form, the three numbers are in strictly increasing order.\n\nFor example, $06/18/23$ is such a date since $6 < 18 < 23$, while today, $11/11/23$, is not.",
+   "answer": "186",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Let $ABCD$ be a rectangle with $AB = 20$ and $AD = 23$. Let $M$ be the midpoint of $CD$, and let $X$ be the reflection of $M$ across point $A$. Compute the area of triangle $XBD$.",
+   "answer": "575",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "The number $5.6$ may be expressed uniquely (ignoring order) as a product $\\underline{a}.\\underline{b} \\times \\underline{c}.\\underline{d}$ for digits $a, b, c, d$ all nonzero. Compute $\\underline{a}.\\underline{b} + \\underline{c}.\\underline{d}$.",
+   "answer": "5.1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Let $ABCDE$ be a convex pentagon such that\n$$AB + BC + CD + DE + EA = 64 \\text{ and}$$\n$$AC + CE + EB + BD + DA = 72.$$\nCompute the perimeter of the convex pentagon whose vertices are the midpoints of the sides of $ABCDE$.",
+   "answer": "36",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "There are five people in a room. They each simultaneously pick two of the other people in the room independently and uniformly at random and point at them. Compute the probability that there exists a group of three people such that each of them is pointing at the other two in the group.",
+   "answer": "\\frac{5}{108}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Suppose $a$ and $b$ be positive integers not exceeding $100$ such that\n$$ab = \\left(\\frac{\\operatorname{lcm}(a,b)}{\\gcd(a,b)}\\right)^2.$$\nCompute the largest possible value of $a + b$.",
+   "answer": "78",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Six standard fair six-sided dice are rolled and arranged in a row at random. Compute the expected number of dice showing the same number as the sixth die in the row.",
+   "answer": "11/6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "The largest prime factor of $101\\,101\\,101\\,101$ is a four-digit number $N$. Compute $N$.",
+   "answer": "9901",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "A real number $x$ is chosen uniformly at random from the interval $(0,10)$. Compute the probability that $\\sqrt{x}$, $\\sqrt{x+7}$, and $\\sqrt{10-x}$ are the side lengths of a non-degenerate triangle.",
+   "answer": "\\frac{22}{25}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Let $ABCD$ and $WXYZ$ be two squares that share the same center such that $WX \\parallel AB$ and $WX < AB$. Lines $CX$ and $AB$ intersect at $P$, and lines $CZ$ and $AD$ intersect at $Q$. If points $P$, $W$, and $Q$ are collinear, compute the ratio $AB/WX$.",
+   "answer": "\\sqrt{2}+1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "A jar contains $97$ marbles that are either red, green, or blue. Neil draws two marbles from the jar without replacement and notes that the probability that they would be the same color is $\\frac{5}{12}$. After Neil puts his marbles back, Jerry draws two marbles from the jar with replacement. Compute the probability that the marbles that Jerry draws are the same color.",
+   "answer": "\\frac{41}{97}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Suppose $x$, $y$, and $z$ are real numbers greater than $1$ such that\n$$x^{\\log_y z} = 2,$$\n$$y^{\\log_z x} = 4, \\text{ and}$$\n$$z^{\\log_x y} = 8.$$\nCompute $\\log_x y$.",
+   "answer": "\\sqrt{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Suppose that point $D$ lies on side $BC$ of triangle $ABC$ such that $AD$ bisects $\\angle BAC$, and let $\\ell$ denote the line through $A$ perpendicular to $AD$. If the distances from $B$ and $C$ to $\\ell$ are $5$ and $6$, respectively, compute $AD$.",
+   "answer": "\\frac{60}{11}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Lucas writes two distinct positive integers on a whiteboard. He decreases the smaller number by $20$ and increases the larger number by $23$, only to discover the product of the two original numbers is equal to the product of the two altered numbers. Compute the minimum possible sum of the original two numbers on the board.",
+   "answer": "321",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "Compute the number of tuples $(a_0, a_1, a_2, a_3, a_4, a_5)$ of (not necessarily positive) integers such that $a_i \\le i$ for all $0 \\le i \\le 5$ and\n$$a_0 + a_1 + \\cdots + a_5 = 6.$$",
+   "answer": "2002",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Let $ABC$ be an equilateral triangle of side length $15$. Let $A_b$ and $B_a$ be points on side $AB$, $A_c$ and $C_a$ be points on side $AC$, and $B_c$ and $C_b$ be points on side $BC$ such that $\\triangle AA_bA_c$, $\\triangle BB_cB_a$, and $\\triangle CC_aC_b$ are equilateral triangles with side lengths $3$, $4$, and $5$, respectively. Compute the radius of the circle tangent to segments $\\overline{A_bA_c}$, $\\overline{B_aB_c}$, and $\\overline{C_aC_b}$.",
+   "answer": "3\\sqrt{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Over all real numbers $x$ and $y$ such that\n$$x^3 = 3x + y \\quad \\text{and} \\quad y^3 = 3y + x,$$\ncompute the sum of all possible values of $x^2 + y^2$.",
+   "answer": "15",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Suppose $a$, $b$, and $c$ be real numbers such that\n$$\\begin{array}{rl} a^2 - bc = & 14, \\\\ b^2 - ca = & 14, \\text{ and} \\\\ c^2 - ab = & -3. \\end{array}$$\n\nCompute $|a + b + c|$.",
+   "answer": "\\frac{17}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Let $ABCD$ be a square of side length $10$. Point $E$ is on ray $\\overrightarrow{AB}$ such that $AE = 17$, and point $F$ is on ray $\\overrightarrow{AD}$ such that $AF = 14$. The line through $B$ parallel to $CE$ and the line through $D$ parallel to $CF$ meet at $P$. Compute the area of quadrilateral $AEPF$.",
+   "answer": "100",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "An integer $n$ is chosen uniformly at random from the set $\\{1, 2, 3, \\ldots, 2023!\\}$. Compute the probability that\n$$\\gcd(n^n + 50, n + 1) = 1.$$",
+   "answer": "\\frac{265}{357}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "There is a $6 \\times 6$ grid of lights. There is a switch at the top of each column and on the left of each row. A light will only turn on if the switches corresponding to both its column and its row are in the \"on\" position. Compute the number of different configurations of lights.",
+   "answer": "3970",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "The points $A = (4, \\frac{1}{4})$ and $B = (-5, -\\frac{1}{5})$ lie on the hyperbola $xy = 1$. The circle with diameter $AB$ intersects this hyperbola again at points $X$ and $Y$. Compute $XY$.",
+   "answer": "\\sqrt{\\frac{401}{5}}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Compute the smallest positive integer $k$ such that $49$ divides $\\binom{2k}{k}$.",
+   "answer": "25",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "A right triangle and a circle are drawn such that the circle is tangent to the legs of the right triangle. The circle cuts the hypotenuse into three segments of lengths $1$, $24$, and $3$, and the segment of length $24$ is a chord of the circle. Compute the area of the triangle.",
+   "answer": "192",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Compute the smallest multiple of $63$ with an odd number of ones in its base two representation.",
+   "answer": "4221",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Compute the number of ways to color the vertices of a regular heptagon red, green, or blue (with rotations and reflections distinct) such that no isosceles triangle whose vertices are vertices of the heptagon has all three vertices the same color.",
+   "answer": "294",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "There is a unique quadruple of positive integers $(a, b, c, k)$ such that $c$ is not a perfect square and $a + \\sqrt{b + \\sqrt{c}}$ is a root of the polynomial $x^4 - 20x^3 + 108x^2 - kx + 9$. Compute $c$.",
+   "answer": "7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Let $A_1A_2\\ldots A_6$ be a regular hexagon with side length $11\\sqrt{3}$, and let $B_1B_2\\ldots B_6$ be another regular hexagon completely inside $A_1A_2\\ldots A_6$ such that for all $i \\in \\{1, 2, \\ldots, 5\\}$, $A_iA_{i+1}$ is parallel to $B_iB_{i+1}$. Suppose that the distance between lines $A_1A_2$ and $B_1B_2$ is $7$, the distance between lines $A_2A_3$ and $B_2B_3$ is $3$, and the distance between lines $A_3A_4$ and $B_3B_4$ is $8$. Compute the side length of $B_1B_2\\ldots B_6$.",
+   "answer": "3\\sqrt{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "An HMMT party has $m$ MIT students and $h$ Harvard students for some positive integers $m$ and $h$, For every pair of people at the party, they are either friends or enemies. If every MIT student has $16$ MIT friends and $8$ Harvard friends, and every Harvard student has $7$ MIT enemies and $10$ Harvard enemies, compute how many pairs of friends there are at the party.",
+   "answer": "342",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Let $s(n)$ denote the sum of the digits (in base ten) of a positive integer $n$. Compute the number of positive integers $n$ at most $10^4$ that satisfy\n\n$$s(11n) = 2s(n).$$",
+   "answer": "2530",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Compute\n$$\\sum_{\\substack{a+b+c=12 \\\\ a\\geq 6,\\; b,c\\geq 0}} \\frac{a!}{b!c!(a-b-c)!},$$\nwhere the sum runs over all triples of nonnegative integers $(a,b,c)$ such that $a+b+c=12$ and $a \\geq 6$.",
+   "answer": "2731",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Let $\\omega_1$ and $\\omega_2$ be two non-intersecting circles. Suppose the following three conditions hold:\n\n- The length of a common internal tangent of $\\omega_1$ and $\\omega_2$ is equal to $19$.\n- The length of a common external tangent of $\\omega_1$ and $\\omega_2$ is equal to $37$.\n- If two points $X$ and $Y$ are selected on $\\omega_1$ and $\\omega_2$, respectively, uniformly at random, then the expected value of $XY^2$ is $2023$.\n\nCompute the distance between the centers of $\\omega_1$ and $\\omega_2$.",
+   "answer": "38",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

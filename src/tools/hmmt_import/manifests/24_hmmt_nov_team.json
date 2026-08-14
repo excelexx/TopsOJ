@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_team",
+ "year": 2024,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2024/nov/team/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2024/nov/team/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 9,
+  "raster": 1,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 26242,
+  "output_tokens": 1565
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "The integers from $1$ to $9$ are arranged in a $3 \\times 3$ grid. The rows and columns of the grid correspond to $6$ three-digit numbers, reading rows from left to right, and columns from top to bottom. Compute the least possible value of the largest of the $6$ numbers.",
+   "answer": "523",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Compute the sum of all positive integers $x$ such that $(x-17)\\sqrt{x-1}+(x-1)\\sqrt{x+15}$ is an integer.",
+   "answer": "11",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Rectangle $R$ with area $20$ and diagonal of length $7$ is translated $2$ units in some direction to form a new rectangle $R'$. The vertices of $R$ and $R'$ that are not contained in the other rectangle form a convex hexagon. Compute the maximum possible area of this hexagon.",
+   "answer": "34",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Albert writes down all of the multiples of $9$ between $9$ and $999$, inclusive. Compute the sum of the digits he wrote.",
+   "answer": "1512",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Let $ABCD$ be a convex quadrilateral with area $202$, $AB = 4$, and $\\angle A = \\angle B = 90^\\circ$ such that there is exactly one point $E$ on line $CD$ satisfying $\\angle AEB = 90^\\circ$. Compute the perimeter of $ABCD$.",
+   "answer": "206",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "There are $5$ people who start with $1$, $2$, $3$, $4$, and $5$ cookies, respectively. Every minute, two different people are chosen uniformly at random. If they have $a$ and $b$ cookies and $a \\neq b$, the person with more cookies eats $|a - b|$ of their own cookies. If $a = b$, the minute still passes with nothing happening.\n\nCompute the expected number of minutes until all $5$ people have an equal number of cookies.",
+   "answer": "25/3",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "A <em>weird checkerboard</em> is a coloring of an $8\\times 8$ grid constructed by making some (possibly none or all) of the following $14$ cuts:\n\n- the $7$ vertical cuts along a gridline through the entire height of the board,\n\n- and the $7$ horizontal cuts along a gridline through the entire width of the board.\n\nThe divided rectangles are then colored black and white such that the bottom left corner of the grid is black, and no two rectangles adjacent by an edge share a color. Compute the number of weird checkerboards that have an equal amount of area colored black and white.\n\n<img src=\"/static/hmmt_nov_team/2024/crops/24_hmmt_nov_team_p07_fig.png\">",
+   "answer": "7735",
+   "figure_kind": "raster",
+   "figures": 1
+  },
+  {
+   "num": 8,
+   "md": "Compute the unique real number $x < 3$ such that\n$$\\sqrt{(3-x)(4-x)} + \\sqrt{(4-x)(6-x)} + \\sqrt{(6-x)(3-x)} = x.$$",
+   "answer": "23/8",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $P$ be a point inside isosceles trapezoid $ABCD$ with $AB \\parallel CD$ such that\n$$\\angle PAD = \\angle PDA = 90^\\circ - \\angle BPC.$$\nIf $PA = 14$, $AB = 18$, and $CD = 28$, compute the area of $ABCD$.",
+   "answer": "345\\sqrt{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "For each positive integer $n$, let $f(n)$ be either the unique integer $r \\in \\{0, 1, \\ldots, n-1\\}$ such that $n$ divides $15r - 1$, or $0$ if such $r$ does not exist. Compute\n$$f(16) + f(17) + f(18) + \\cdots + f(300).$$",
+   "answer": "11856",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

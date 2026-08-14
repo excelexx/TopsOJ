@@ -1,0 +1,91 @@
+{
+ "contest_key": "hmmt_nov_gen",
+ "year": 2021,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2021/nov/gen/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2021/nov/gen/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 22790,
+  "output_tokens": 1988
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "A domino has a left end and a right end, each of a certain color. Alice has four dominos, colored red-red, red-blue, blue-red, and blue-blue. Find the number of ways to arrange the dominos in a row end-to-end such that adjacent ends have the same color. The dominos cannot be rotated.",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Suppose $a$ and $b$ are positive integers for which $8a^ab^b = 27a^bb^a$. Find $a^2 + b^2$.",
+   "answer": "117",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Let $ABCD$ be a unit square. A circle with radius $\\frac{32}{49}$ passes through point $D$ and is tangent to side $AB$ at point $E$. Then $DE = \\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$. Find $100m + n$.",
+   "answer": "807",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "The sum of the digits of the time $19$ minutes ago is two less than the sum of the digits of the time right now. Find the sum of the digits of the time in $19$ minutes. (Here, we use a standard $12$-hour clock of the form hh:mm.)",
+   "answer": "11",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "A chord is drawn on a circle by choosing two points uniformly at random along its circumference. This is done two more times to obtain three total random chords. The circle is cut along these three lines, splitting it into pieces. The probability that one of the pieces is a triangle is $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m,n) = 1$. Find $100m + n$.",
+   "answer": "115",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Mario has a deck of seven pairs of matching number cards and two pairs of matching Jokers, for a total of $18$ cards. He shuffles the deck, then draws the cards from the top one by one until he holds a pair of matching Jokers. The expected number of complete pairs that Mario holds at the end (including the Jokers) is $\\frac{m}{n}$, where $m, n$ are positive integers and $\\gcd(m, n) = 1$. Find $100m + n$.",
+   "answer": "1003",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Define the function $f : \\mathbb{R} \\to \\mathbb{R}$ by\n$$f(x) = \\begin{cases} \\frac{1}{x^2+\\sqrt{x^4+2x}} & \\text{if } x \\notin (-\\sqrt[3]{2}, 0] \\\\ 0 & \\text{otherwise} \\end{cases}.$$\nThe sum of all real numbers $x$ for which $f^{10}(x) = 1$ can be written as $\\frac{a+b\\sqrt{c}}{d}$, where $a, b, c, d$ are integers, $d$ is positive, $c$ is square-free, and $\\gcd(a, b, d) = 1$. Find $1000a + 100b + 10c + d$.\n\n(Here, $f^n(x)$ is the function $f(x)$ iterated $n$ times. For example, $f^3(x) = f(f(f(x)))$.)",
+   "answer": "932",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Eight points are chosen on the circumference of a circle, labelled $P_1, P_2, \\ldots, P_8$ in clockwise order. A <em>route</em> is a sequence of at least two points $P_{a_1}, P_{a_2}, \\ldots, P_{a_n}$ such that if an ant were to visit these points in their given order, starting at $P_{a_1}$ and ending at $P_{a_n}$, by following $n-1$ straight line segments (each connecting each $P_{a_i}$ and $P_{a_{i+1}}$), it would never visit a point twice or cross its own path. Find the number of routes.",
+   "answer": "8744",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "$ABCDE$ is a cyclic convex pentagon, and $AC = BD = CE$. $AC$ and $BD$ intersect at $X$, and $BD$ and $CE$ intersect at $Y$. If $AX = 6$, $XY = 4$, and $YE = 7$, then the area of pentagon $ABCDE$ can be written as $\\frac{a\\sqrt{b}}{c}$, where $a, b, c$ are integers, $c$ is positive, $b$ is square-free, and $\\gcd(a, c) = 1$. Find $100a + 10b + c$.",
+   "answer": "2852",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Real numbers $x, y, z$ satisfy\n$$x + xy + xyz = 1, \\quad y + yz + xyz = 2, \\quad z + xz + xyz = 4.$$\nThe largest possible value of $xyz$ is $\\frac{a+b\\sqrt{c}}{d}$, where $a, b, c, d$ are integers, $d$ is positive, $c$ is square-free, and $\\gcd(a, b, d) = 1$. Find $1000a + 100b + 10c + d$.",
+   "answer": "5272",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

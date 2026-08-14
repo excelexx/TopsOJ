@@ -38,8 +38,10 @@ PAGE = 'https://artofproblemsolving.com/wiki/index.php/'
 WIKI_URL = 'https://artofproblemsolving.com/wiki/index.php/'
 CDX = 'http://web.archive.org/cdx/search/cdx'
 WAYBACK = 'https://web.archive.org/web/{stamp}id_/{url}'
-BROWSER_UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
-              '(KHTML, like Gecko) Chrome/122.0 Safari/537.36')
+BROWSER_UA = (
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
+    '(KHTML, like Gecko) Chrome/122.0 Safari/537.36'
+)
 
 
 class Blocked(Exception):
@@ -68,11 +70,14 @@ def _decode(raw):
 
 
 def _request(url, user_agent, timeout=45):
-    request = urllib.request.Request(url, headers={
-        'User-Agent': user_agent,
-        'Accept': 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-    })
+    request = urllib.request.Request(
+        url,
+        headers={
+            'User-Agent': user_agent,
+            'Accept': 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.9',
+        },
+    )
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return _decode(response.read())
@@ -93,10 +98,11 @@ def count_problems(markup):
     parser, which is what the import ultimately depends on.
     """
     import parse_aops
+
     try:
         problems = parse_aops.parse_problems(
-            parse_aops.parse_html(markup),
-            parse_aops.ImageFetcher(enabled=False))
+            parse_aops.parse_html(markup), parse_aops.ImageFetcher(enabled=False)
+        )
     except Exception:
         return 0
     return sum(1 for problem in problems if problem['md'].strip())
@@ -104,9 +110,14 @@ def count_problems(markup):
 
 def wayback_captures(title, user_agent, limit=12):
     """Capture timestamps for a wiki page, newest first."""
-    query = urllib.parse.urlencode({
-        'url': WIKI_URL + title, 'output': 'json',
-        'filter': 'statuscode:200', 'limit': str(-limit)})
+    query = urllib.parse.urlencode(
+        {
+            'url': WIKI_URL + title,
+            'output': 'json',
+            'filter': 'statuscode:200',
+            'limit': str(-limit),
+        }
+    )
     for attempt in range(3):
         try:
             rows = json.loads(_request(f"{CDX}?{query}", user_agent) or '[]')
@@ -125,8 +136,9 @@ def fetch_via_wayback(title, user_agent, expected=1, delay=2.0):
     best = None
     for stamp in wayback_captures(title, user_agent):
         try:
-            markup = _request(WAYBACK.format(stamp=stamp, url=WIKI_URL + title),
-                              user_agent)
+            markup = _request(
+                WAYBACK.format(stamp=stamp, url=WIKI_URL + title), user_agent
+            )
         except Exception:
             time.sleep(delay)
             continue
@@ -147,9 +159,15 @@ def fetch_page(title, user_agent=BROWSER_UA, retries=2):
     Tries the API first (a clean, self-contained fragment) and falls back to
     the ordinary page URL, which is what a browser save produces.
     """
-    query = urllib.parse.urlencode({
-        'action': 'parse', 'page': title, 'prop': 'text',
-        'format': 'json', 'formatversion': '2'})
+    query = urllib.parse.urlencode(
+        {
+            'action': 'parse',
+            'page': title,
+            'prop': 'text',
+            'format': 'json',
+            'formatversion': '2',
+        }
+    )
     last_error = None
     for attempt in range(retries + 1):
         try:
@@ -162,9 +180,11 @@ def fetch_page(title, user_agent=BROWSER_UA, retries=2):
             text = payload['parse']['text']
             if isinstance(text, dict):  # formatversion=1 shape
                 text = text['*']
-            return (f"<!DOCTYPE html><html><head><meta charset=\"utf-8\">"
-                    f"<title>{title.replace('_', ' ')} - AoPS Wiki</title></head>"
-                    f"<body>{text}</body></html>")
+            return (
+                f"<!DOCTYPE html><html><head><meta charset=\"utf-8\">"
+                f"<title>{title.replace('_', ' ')} - AoPS Wiki</title></head>"
+                f"<body>{text}</body></html>"
+            )
         except (Blocked, NotFound):
             raise
         except Exception as error:  # transient: JSON/network/shape
@@ -184,11 +204,13 @@ def fetch_page(title, user_agent=BROWSER_UA, retries=2):
 def missing_contests(database_path, through_year):
     """Years each series is missing, by comparing ids already in the database."""
     import sqlite3
+
     connection = sqlite3.connect(database_path)
     try:
         rows = connection.execute(
             "SELECT category, substr(id, 1, 2) FROM problems "
-            "WHERE contest_problem=1 GROUP BY 1, 2").fetchall()
+            "WHERE contest_problem=1 GROUP BY 1, 2"
+        ).fetchall()
     finally:
         connection.close()
 
@@ -196,7 +218,7 @@ def missing_contests(database_path, through_year):
     for category, prefix in rows:
         if not prefix.isdigit():
             continue
-        year = 1900 + int(prefix) if int(prefix) >= 90 else 2000 + int(prefix)
+        year = 1900 + int(prefix) if int(prefix) >= 83 else 2000 + int(prefix)
         present.setdefault(category, set()).add(year)
 
     wanted = []
@@ -211,29 +233,52 @@ def missing_contests(database_path, through_year):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('contest', nargs='*',
-                        help='contests to fetch, e.g. "2025 AMC 10A"')
-    parser.add_argument('-o', '--out', default='aops_pages',
-                        help='directory for the downloaded pages')
-    parser.add_argument('--missing', action='store_true',
-                        help='fetch every year the site does not have yet')
-    parser.add_argument('--through', type=int, default=None,
-                        help='last year to consider for --missing (default: this year)')
-    parser.add_argument('--parse', action='store_true',
-                        help='run parse_aops.py on each downloaded page')
-    parser.add_argument('--delay', type=float, default=2.0,
-                        help='seconds between requests (default: 2)')
-    parser.add_argument('--force', action='store_true',
-                        help='re-download pages already in the output directory')
-    parser.add_argument('--no-wayback', action='store_true',
-                        help='do not fall back to the Wayback Machine')
-    parser.add_argument('--wayback-only', action='store_true',
-                        help='skip the wiki and read archived captures directly '
-                             '(what the server has to do -- the wiki 403s it)')
+    parser.add_argument(
+        'contest', nargs='*', help='contests to fetch, e.g. "2025 AMC 10A"'
+    )
+    parser.add_argument(
+        '-o', '--out', default='aops_pages', help='directory for the downloaded pages'
+    )
+    parser.add_argument(
+        '--missing',
+        action='store_true',
+        help='fetch every year the site does not have yet',
+    )
+    parser.add_argument(
+        '--through',
+        type=int,
+        default=None,
+        help='last year to consider for --missing (default: this year)',
+    )
+    parser.add_argument(
+        '--parse', action='store_true', help='run parse_aops.py on each downloaded page'
+    )
+    parser.add_argument(
+        '--delay', type=float, default=2.0, help='seconds between requests (default: 2)'
+    )
+    parser.add_argument(
+        '--force',
+        action='store_true',
+        help='re-download pages already in the output directory',
+    )
+    parser.add_argument(
+        '--no-wayback',
+        action='store_true',
+        help='do not fall back to the Wayback Machine',
+    )
+    parser.add_argument(
+        '--wayback-only',
+        action='store_true',
+        help='skip the wiki and read archived captures directly '
+        '(what the server has to do -- the wiki 403s it)',
+    )
     parser.add_argument('--user-agent', default=BROWSER_UA)
-    parser.add_argument('--database',
-                        default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                             '..', '..', 'database.db'))
+    parser.add_argument(
+        '--database',
+        default=os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), '..', '..', 'database.db'
+        ),
+    )
     args = parser.parse_args(argv)
 
     targets = []
@@ -252,8 +297,10 @@ def main(argv=None):
     for spec, year in targets:
         title = spec.wiki_title(year)
         if title is None:
-            skipped.append(f"{spec.category} {year}: not on the AoPS wiki "
-                           f"(CEMC publishes it as a PDF)")
+            skipped.append(
+                f"{spec.category} {year}: not on the AoPS wiki "
+                f"(CEMC publishes it as a PDF)"
+            )
             continue
         path = os.path.join(args.out, f"{title}.html")
         if os.path.exists(path) and not args.force:
@@ -271,10 +318,12 @@ def main(argv=None):
                 if args.no_wayback:
                     print(f"  {title}: blocked ({error})")
                     failed.append(title)
-                    print("\nThe wiki is refusing this connection. Run this from a "
-                          "normal machine (not\nthe server), use the archive "
-                          "fallback, or save the pages by hand -- see\nREADME.md. "
-                          "Do not try to work around the block.")
+                    print(
+                        "\nThe wiki is refusing this connection. Run this from a "
+                        "normal machine (not\nthe server), use the archive "
+                        "fallback, or save the pages by hand -- see\nREADME.md. "
+                        "Do not try to work around the block."
+                    )
                     break
                 print(f"  {title}: wiki blocked ({error}), trying the archive")
             except NotFound:
@@ -286,7 +335,8 @@ def main(argv=None):
         if markup is None:
             try:
                 markup, found, stamp = fetch_via_wayback(
-                    title, args.user_agent, spec.count, args.delay)
+                    title, args.user_agent, spec.count_for(year), args.delay
+                )
             except NotFound as error:
                 skipped.append(f"{title}: {error}")
                 continue
@@ -294,9 +344,11 @@ def main(argv=None):
                 print(f"  {title}: archive failed ({error})")
                 failed.append(title)
                 continue
-            if found < spec.count:
-                print(f"  {title}: archive copy has only {found}/{spec.count} "
-                      f"problems (capture {stamp}) -- needs a manual save")
+            if found < spec.count_for(year):
+                print(
+                    f"  {title}: archive copy has only {found}/{spec.count_for(year)} "
+                    f"problems (capture {stamp}) -- needs a manual save"
+                )
                 failed.append(title)
                 continue
             print(f"  {title}: from archive capture {stamp}")
@@ -310,12 +362,14 @@ def main(argv=None):
 
     if args.parse and downloaded:
         import parse_aops
+
         print()
         for spec, year, path in downloaded:
             manifest = os.path.join(args.out, f"{year % 100:02d}_{spec.key}.json")
             try:
-                parse_aops.main([path, '-o', manifest,
-                                 '--contest', f"{year} {spec.category}"])
+                parse_aops.main(
+                    [path, '-o', manifest, '--contest', f"{year} {spec.category}"]
+                )
             except SystemExit as exit_code:  # parse_aops.main errors out per page
                 print(f"  {path}: parse failed ({exit_code})")
 

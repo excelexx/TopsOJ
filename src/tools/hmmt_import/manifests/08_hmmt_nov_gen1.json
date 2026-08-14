@@ -1,0 +1,90 @@
+{
+ "contest_key": "hmmt_nov_gen1",
+ "year": 2008,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2008/nov/gen1/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2008/nov/gen1/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "warnings": [],
+ "usage": {
+  "input_tokens": 8363,
+  "output_tokens": 881
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Find the minimum of $x^2 - 2x$ over all real numbers $x$.",
+   "answer": "-1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "What is the units digit of $7^{2009}$?",
+   "answer": "7",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "How many diagonals does a regular undecagon ($11$-sided polygon) have?",
+   "answer": "44",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "How many numbers between $1$ and $1,000,000$ are perfect squares but not perfect cubes?",
+   "answer": "990",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Joe has a triangle with area $\\sqrt{3}$. What's the smallest perimeter it could have?",
+   "answer": "6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "We say \"$s$ grows to $r$\" if there exists some integer $n > 0$ such that $s^n = r$. Call a real number $r$ \"sparse\" if there are only finitely many real numbers $s$ that grow to $r$. Find all real numbers that are sparse.",
+   "answer": "-1, 0, 1",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Find all ordered pairs $(x, y)$ such that\n$$(x - 2y)^2 + (y - 1)^2 = 0.$$",
+   "answer": "(2,1)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "How many integers between $2$ and $100$ inclusive <em>cannot</em> be written as $m \\cdot n$, where $m$ and $n$ have no common factors and neither $m$ nor $n$ is equal to $1$? Note that there are $25$ primes less than $100$.",
+   "answer": "35",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Find the product of all real $x$ for which\n$$2^{3x+1} - 17 \\cdot 2^{2x} + 2^{x+3} = 0.$$",
+   "answer": "-3",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Find the largest positive integer $n$ such that $n^3 + 4n^2 - 15n - 18$ is the cube of an integer.",
+   "answer": "19",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

@@ -1,0 +1,253 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2010,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2010/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2010/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 36,
+  "raster": 0,
+  "latex": 0
+ },
+ "warnings": [
+  "dropped 3 problem(s) with no short answer: [34, 35, 36]"
+ ],
+ "usage": {
+  "input_tokens": 48575,
+  "output_tokens": 6363
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "David, Delong, and Justin each showed up to a problem writing session at a random time during the session. If David arrived before Delong, what is the probability that he also arrived before Justin?",
+   "answer": "\\frac{2}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "A circle of radius $6$ is drawn centered at the origin. How many squares of side length $1$ and integer coordinate vertices intersect the interior of this circle?",
+   "answer": "132",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Jacob flipped a fair coin five times. In the first three flips, the coin came up heads exactly twice. In the last three flips, the coin also came up heads exactly twice. What is the probability that the third flip was heads?",
+   "answer": "\\frac{4}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Let $x$ be a real number. Find the maximum value of $2^{x(1-x)}$.",
+   "answer": "\\sqrt[4]{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "An icosahedron is a regular polyhedron with twenty faces, all of which are equilateral triangles. If an icosahedron is rotated by $\\theta$ degrees around an axis that passes through two opposite vertices so that it occupies exactly the same region of space as before, what is the smallest possible positive value of $\\theta$?",
+   "answer": "72^\\circ",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "How many ordered pairs $(S, T)$ of subsets of $\\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\\}$ are there whose union contains exactly three elements?",
+   "answer": "3240",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Let $f(x, y) = x^2 + 2x + y^2 + 4y$. Let $(x_1, y_1)$, $(x_2, y_2)$, $(x_3, y_3)$, and $(x_4, y_4)$ be the vertices of a square with side length one and sides parallel to the coordinate axes. What is the minimum value of $f(x_1, y_1) + f(x_2, y_2) + f(x_3, y_3) + f(x_4, y_4)$?",
+   "answer": "-18",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "What is the sum of all four-digit numbers that are equal to the cube of the sum of their digits (leading zeros are not allowed)?",
+   "answer": "10745",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "How many functions $f : \\{1,2,\\ldots,10\\} \\to \\{1,2,\\ldots,10\\}$ satisfy the property that $f(i) + f(j) = 11$ for all values of $i$ and $j$ such that $i + j = 11$.",
+   "answer": "100000",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "What is the smallest integer greater than $10$ such that the sum of the digits in its base $17$ representation is equal to the sum of the digits in its base $10$ representation?",
+   "answer": "153",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "How many nondecreasing sequences $a_1, a_2, \\ldots, a_{10}$ are composed entirely of at most three distinct numbers from the set $\\{1, 2, \\ldots, 9\\}$ (so $1, 1, 1, 2, 2, 2, 3, 3, 3, 3$ and $2, 2, 2, 2, 5, 5, 5, 5, 5, 5$ are both allowed)?",
+   "answer": "3357",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "An ant starts at the origin of a coordinate plane. Each minute, it either walks one unit to the right or one unit up, but it will never move in the same direction more than twice in the row. In how many different ways can it get to the point $(5,5)$?",
+   "answer": "84",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "How many sequences of ten binary digits are there in which neither two zeroes nor three ones ever appear in a row?",
+   "answer": "28",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "The positive integer $i$ is chosen at random such that the probability of a positive integer $k$ being chosen is $\\frac{3}{2}$ times the probability of $k+1$ being chosen. What is the probability that the $i^{\\text{th}}$ digit after the decimal point of the decimal expansion of $\\frac{1}{7}$ is a $2$?",
+   "answer": "\\frac{108}{665}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Distinct points $A, B, C, D$ are given such that triangles $ABC$ and $ABD$ are equilateral and both are of side length $10$. Point $E$ lies inside triangle $ABC$ such that $EA = 8$ and $EB = 3$, and point $F$ lies inside triangle $ABD$ such that $FD = 8$ and $FB = 3$. What is the area of quadrilateral $AEFD$?",
+   "answer": "\\frac{91\\sqrt{3}}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "Triangle $ABC$ is given in the plane. Let $AD$ be the angle bisector of $\\angle BAC$; let $BE$ be the altitude from $B$ to $AD$, and let $F$ be the midpoint of $AB$. Given that $AB = 28, BC = 33, CA = 37$, what is the length of $EF$?",
+   "answer": "14",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "A triangle with side lengths $5, 7, 8$ is inscribed in a circle $C$. The diameters of $C$ parallel to the sides of lengths $5$ and $8$ divide $C$ into four sectors. What is the area of either of the two smaller ones?",
+   "answer": "\\frac{49}{18}\\pi",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Jeff has a $50$ point quiz at $11$ am. He wakes up at a random time between $10$ am and noon, then arrives at class $15$ minutes later. If he arrives on time, he will get a perfect score, but if he arrives more than $30$ minutes after the quiz starts, he will get a $0$, but otherwise, he loses a point for each minute he's late (he can lose parts of one point if he arrives a nonintegral number of minutes late). What is Jeff's expected score on the quiz?",
+   "answer": "\\frac{55}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "How many $8$-digit numbers begin with $1$, end with $3$, and have the property that each successive digit is either one more or two more than the previous digit, considering $0$ to be one more than $9$?",
+   "answer": "21",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Given a permutation $\\pi$ of the set $\\{1,2,\\ldots,10\\}$, define a rotated cycle as a set of three integers $i, j, k$ such that $i < j < k$ and $\\pi(j) < \\pi(k) < \\pi(i)$. What is the total number of rotated cycles over all permutations $\\pi$ of the set $\\{1,2,\\ldots,10\\}$?",
+   "answer": "72576000",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "George, Jeff, Brian, and Travis decide to play a game of hot potato. They begin by arranging themselves clockwise in a circle in that order. George and Jeff both start with a hot potato. On his turn, a player gives a hot potato (if he has one) to a randomly chosen player among the other three (if a player has two hot potatoes on his turn, he only passes one). If George goes first, and play proceeds clockwise, what is the probability that Travis has a hot potato after each player takes one turn?",
+   "answer": "\\frac{5}{27}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Let $g_1(x) = \\frac{1}{3}(1 + x + x^2 + \\cdots)$ for all values of $x$ for which the right hand side converges. Let $g_n(x) = g_1(g_{n-1}(x))$ for all integers $n \\geq 2$. What is the largest integer $r$ such that $g_r(x)$ is defined for some real number $x$?",
+   "answer": "5",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "Let $a_1, a_2, \\ldots$ be an infinite sequence of positive integers such that for integers $n > 2$, $a_n = 3a_{n-1} - 2a_{n-2}$. How many such sequences $\\{a_n\\}$ are there such that $a_{2010} \\le 2^{2012}$?",
+   "answer": "36 \\cdot 2^{2009} + 36",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Let $P(x)$ be a polynomial of degree at most $3$ such that $P(x) = \\frac{1}{1+x+x^2}$ for $x = 1, 2, 3, 4$. What is $P(5)$?",
+   "answer": "\\frac{-3}{91}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Triangle $ABC$ is given with $AB = 13$, $BC = 14$, $CA = 15$. Let $E$ and $F$ be the feet of the altitudes from $B$ and $C$, respectively. Let $G$ be the foot of the altitude from $A$ in triangle $AFE$. Find $AG$.",
+   "answer": "\\frac{396}{65}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "$w, x, y, z$ are real numbers such that\n$$\\begin{array}{r} w + x + y + z = 5 \\\\ 2w + 4x + 8y + 16z = 7 \\\\ 3w + 9x + 27y + 81z = 11 \\\\ 4w + 16x + 64y + 256z = 1 \\end{array}$$\nWhat is the value of $5w + 25x + 125y + 625z$?",
+   "answer": "-60",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Let $f(x) = -x^2 + 10x - 20$. Find the sum of all $2^{2010}$ solutions to $\\underbrace{f(f(\\ldots (x)\\ldots))}_{2010\\, f\\text{s}} = 2$.",
+   "answer": "5 \\cdot 2^{2010}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "In the game of set, each card has four attributes, each of which takes on one of three values. A set deck consists of one card for each of the $81$ possible four-tuples of attributes. Given a collection of $3$ cards, call an attribute <em>good</em> for that collection if the three cards either all take on the same value of that attribute or take on all three different values of that attribute. Call a collection of $3$ cards <em>two-good</em> if exactly two attributes are good for that collection. How many two-good collections of $3$ cards are there? The order in which the cards appear does not matter.",
+   "answer": "25272",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "In the game of Galactic Dominion, players compete to amass cards, each of which is worth a certain number of points. Say you are playing a version of this game with only two kinds of cards, planet cards and hegemon cards. Each planet card is worth $2010$ points, and each hegemon card is",
+   "answer": "503",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "In the game of projective set, each card contains some nonempty subset of six distinguishable dots. A projective set deck consists of one card for each of the $63$ possible nonempty subsets of dots. How many collections of five cards have an even number of each dot? The order in which the cards appear does not matter.",
+   "answer": "109368",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "What is the perimeter of the triangle formed by the points of tangency of the incircle of a $5$-$7$-$8$ triangle with its sides?",
+   "answer": "\\frac{9\\sqrt{21}}{7} + 3",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Let $T$ be the set of numbers of the form $2^a 3^b$ where $a$ and $b$ are integers satisfying $0 \\le a, b \\le 5$. How many subsets $S$ of $T$ have the property that if $n$ is in $S$ then all positive integer divisors of $n$ are in $S$?",
+   "answer": "924",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Convex quadrilateral $BCDE$ lies in the plane. Lines $EB$ and $DC$ intersect at $A$, with $AB = 2$, $AC = 5$, $AD = 200$, $AE = 500$, and $\\cos \\angle BAC = \\frac{7}{9}$. What is the largest number of nonoverlapping circles that can lie in quadrilateral $BCDE$ such that all of them are tangent to both lines $BE$ and $CD$?",
+   "answer": "5",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

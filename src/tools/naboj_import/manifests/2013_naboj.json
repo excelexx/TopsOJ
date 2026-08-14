@@ -1,0 +1,354 @@
+{
+ "contest_key": "naboj",
+ "year": 2013,
+ "edition": 16,
+ "source_page": "https://math.naboj.org/gb/en/archive/16/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "Given that there is exactly one way to write 2013 as a sum of two primes find the product of these primes.",
+   "answer": "4022",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Two circles with radius 1 intersect each other. The area of their intersection equals the sum of the areas of the two outer parts. What is the area of the intersection?\n\n<img src=\"/static/naboj/2kruznice-eps-a6f707f56c85ef0d.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{2}{3}\\pi",
+   "figures": 1
+  },
+  {
+   "num": 3,
+   "md": "We have several pins five of which are yellow, four red, three green, two blue, and the remaining one is orange. In how many ways can we place them in the given triangular grid (see diagram) so that no pair of pins with the same color is in the same row or column? The pins of the same color are considered indistinguishable.\n\n<img src=\"/static/naboj/koliky-eps-9d2f672b6a79ed72.png\" alt=\"Diagram for this problem\">",
+   "answer": "1",
+   "figures": 1
+  },
+  {
+   "num": 4,
+   "md": "Find the smallest positive integer whose product of digits equals $600$.",
+   "answer": "3558",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Positive real numbers $a$ and $b$ satisfy\n\n$a+\\frac{1}{b}=7\\qquad \\text{and}\\qquad b+\\frac{1}{a}=5.$What is the value of $ab+\\frac{1}{ab}$?",
+   "answer": "33",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Luke has a six-digit number which satisfies the following conditions:1.The number reads the same from left to right as from right to left.2.It is divisible by 9.3.After crossing out its first and last digit the only prime factor of the resulting number is 11.What is Luke’s number?",
+   "answer": "513315",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Point $D$ lies on the diameter $AB$ of the semicircle $k$. A perpendicular to $AB$ through point $D$ intersects $k$ at point $C$. The lengths of the arcs $AC$ and $CB$ of $k$ are in the ratio $1:2$. Find $AD:DB$.",
+   "answer": "1:3",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Two spoilt brothers Jim and Tim got a bag of chocolate chips and split them evenly. Both of them eat from two to three chocolate chips a day. Jim finished his chips after fourteen days, Tim after exactly three weeks. How many chocolate chips were there in the bag?",
+   "answer": "84",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "In how many ways can we read the word Náboj in the diagram?\n\n<img src=\"/static/naboj/schema_naboj-eps-c4b11ab3975a187a.png\" alt=\"Diagram for this problem\">",
+   "answer": "16",
+   "figures": 1
+  },
+  {
+   "num": 10,
+   "md": "Inhabitants of an island are either liars or truth-tellers. Twelve of them sit around a table. They all claim to be truth-tellers and also claim that the person to their right is a liar. What is the maximum possible number of liars in such a group?",
+   "answer": "6",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Jane has $11$ congruent square tiles six of which are red, three blue, and two green. In how many ways can she construct a $3\\times 3$ square from 9 of the 11 tiles such that the coloring of the square remains intact if we rotate the square by $90^{\\circ}$ clockwise around its center? Two tiles of the same color are considered indistinguishable.",
+   "answer": "0",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Two fifths of males and three fifths of females living on a certain island are married. What percentage of the island’s inhabitants is married?",
+   "answer": "48\\%",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "What is the maximum side length of an equilateral triangle which can be cut from a rectangular-shaped paper with dimensions $21\\times 29.7\\,\\text{cm}$?",
+   "answer": "14\\sqrt{3}",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Kate took a square piece of paper and repeatedly folded it in half until it was done four times. After every fold, she was left with an isosceles right triangle. How many squares can one see after unfolding the paper?",
+   "answer": "10",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "How many pentagons are there in the figure?\n\n<img src=\"/static/naboj/5uhelniky-eps-4ce052d9b9fd6161.png\" alt=\"Diagram for this problem\">",
+   "answer": "243",
+   "figures": 1
+  },
+  {
+   "num": 16,
+   "md": "Joseph wanted to add two positive integers but accidentally wrote a zero digit to the end of one of them. The result he obtained was $3858$ instead of the correct $2013$. Find the value of the larger summand.",
+   "answer": "1808",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "What is the radius of the smallest circle which can cover a triangle with side lengths $3$, $5$, and $7$?",
+   "answer": "3.5",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Lisa, Mary, Nancy and Susan have $100$ lollipops altogether. Each pair of them has at least $41$ lollipops. What is the minimum number of lollipops that Lisa can have?",
+   "answer": "12",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "The area of a rectangle $ABCD$ is $80$ and the length of its diagonal is $16$. Find the sine of the angle between its diagonals.",
+   "answer": "0.625",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "What is the largest possible value of $a^b+c^d$, where $a$, $b$, $c$, and $d$ are distinct elements of the set $\\{-7,-5,-4,-3,-2,-1\\}$?",
+   "answer": "{(-1)}^{-4}+{(-3)}^{-2}",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "An angle of magnitude $110^{\\circ}$ is placed in the coordinate plane at random. What is the probability that its legs form a graph of some function?",
+   "answer": "\\frac{11}{18}",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "James drew a regular $100$-gon $A_1A_2\\ldots A_{100}$ (numbered clockwise) on the last year’s Náboj (23rd March, 2012) and randomly placed a chip on one of the vertices. Every following day, he moved the chip clockwise by the number of vertices indicated by the number of the current vertex (from $A_3$ he would move it to $A_6$, from $A_{96}$ to $A_{92}$). Now the chip lies on $A_{100}$. What was the probability this would happen?",
+   "answer": "0.04",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "A positive integer is called differential if it can be written as a difference of squares of two integers. How many of the numbers $1,2,\\ldots ,2013$ are differential?",
+   "answer": "1510",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Three non-overlapping regular convex polygons with side length $1$ have point $A$ in common and their union forms a (nonconvex) polygon $M$ which has $A$ in its interior. If one of the regular polygons is a square and another is a hexagon, find the perimeter of $M$.",
+   "answer": "16",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Mike wrote the numbers from $1$ to $100$ in random order. What is the probability that for each $i=1,\\ldots ,50$ the number on the position $2i-1$ is smaller than the number on the position $2i$?",
+   "answer": "2^{-50}",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Pink paint is made up of red and white paint in the ratio $1:1$, cyan paint is made up of blue and white in the ratio $1:2$. Karen intends to paint her room with paint which is made up of pink and cyan in the ratio $2:1$. She has already mixed three tins of blue and one tin of red paint. How many tins does she have to add to the mixture, provided there are only red and white tins left?",
+   "answer": "23",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "We have a hat with several white, gray, and black rabbits. When a magician starts taking them randomly out of the hat (without returning them), the probability of him taking a white rabbit before a gray one is $\\frac{3}{4}$. The probability of him taking a gray rabbit before a black one is $\\frac{3}{4}$ as well. What is the probability of him taking a white rabbit before a black one?",
+   "answer": "\\frac{9}{10}",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Positive integers $a$, $b$ satisfy $49a+99b=2013$. Find the value of $a+b$.",
+   "answer": "37",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "In the corners of a square $PQRS$ with side length $6\\,\\text{cm}$ four smaller squares are placed with side lengths $2\\,\\text{cm}$. Let us denote their vertices $W$, $X$, $Y$, $Z$ like in the picture. A square $ABCD$ is constructed in such a way, that points $W$, $X$, $Y$, $Z$ lie inside the sides $AB$, $BC$, $CD$, $DA$ respectively. Find the largest possible distance between points $P$ and $D$.\n\n<img src=\"/static/naboj/PQRS-eps-994755c87c4ce58b.png\" alt=\"Diagram for this problem\">",
+   "answer": "6",
+   "figures": 1
+  },
+  {
+   "num": 30,
+   "md": "We have twenty boxes of apples that altogether contain $129$ apples. We know that in some of the boxes there are exactly $4$ apples and all the remaining boxes contain exactly $x$ apples. Find all possible values of $x$.",
+   "answer": "11, 53",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Consider real numbers $a$, $b$ such that $a>b>0$ and\n\n$\\frac{a^2+b^2}{ab}=2013.$Find the value of the expression $\\frac{a+b}{a-b}$.",
+   "answer": "\\sqrt{\\frac{2015}{2011}}",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "In how many ways can we fill in individual squares in the pictured heptomino piece with numbers 1 to 7 (each of which should be used once only) so that the sum of numbers in the bottom row is the same as the sum of numbers in the left column?\n\n<img src=\"/static/naboj/heptomino-eps-4b246c3c7aaada27.png\" alt=\"Diagram for this problem\">",
+   "answer": "144",
+   "figures": 1
+  },
+  {
+   "num": 33,
+   "md": "Let $ABC$ be an acute triangle with $AB=4\\pi$, $BC=4\\pi +3$, $CA=4\\pi +6$. Denote by $D$ the foot of the $A$-altitude. Find $CD-BD$.",
+   "answer": "12",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "Trams have the same intervals all day and in both directions. A pedestrian walked along the tram rails and observed that every 12 minutes he was overtaken by a tram, and every 4 minutes one tram coming in the opposite direction passed him. What is the time interval between two trams?",
+   "answer": "6 minutes",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "How many nondegenerate triangles can be formed by means of joining some point triplet from the picture?\n\n<img src=\"/static/naboj/pocet_trojuhelniku_darker_grid-eps-38ec3501901854eb.png\" alt=\"Diagram for this problem\">\n\nNote: Points are aligned in the indicated grid.",
+   "answer": "148",
+   "figures": 1
+  },
+  {
+   "num": 36,
+   "md": "Thomas got a box of chocolates with 30 sweets arranged in three rows by ten. He is eating the sweets one by one in such a way that the number of sweets in two rows always differs at most by one. In how many ways can he eat the whole box?",
+   "answer": "6^{10}\\cdot {(10!)}^3",
+   "figures": 0
+  },
+  {
+   "num": 37,
+   "md": "We call a positive integer with six digits doubling if the first three digits are the same (including the order) as the other three digits. For example the number $227227$ is doubling, but $135153$ is not doubling. How many six-digit doubling numbers are divisible by $2013$?Note: The first digit of a positive integer cannot be $0$.",
+   "answer": "5",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "Suppose that we have $4\\times 4$ chessboard and on each square we draw an arrow aiming right or aiming down at random. We put a robot on the upper left corner and let it move along the chessboard in the directions of the arrows. What is the probability that it will exit the chessboard from the square in the lower right corner?",
+   "answer": "\\frac{5}{16}",
+   "figures": 0
+  },
+  {
+   "num": 39,
+   "md": "Write\n\n$\\frac{212121210}{112121211}$in the basic form (i.e. as the fraction $\\frac{a}{b}$, where $a$ and $b$ are positive integers with no common divisor).",
+   "answer": "\\frac{70}{37}",
+   "figures": 0
+  },
+  {
+   "num": 40,
+   "md": "Let $ABCD$ be a rectangle with side lengths $AB=30$ and $BC=20$. For how many points $X$ on its side $AB$ is the perimeter of the triangle $CDX$ an integer?",
+   "answer": "13",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "In what order should we place the rows $r_1,\\ldots ,r_{11}$ of the table in the picture, if we want the newly created table to be symmetric with respect to the marked diagonal? It is sufficient to find one solution.\n\n<img src=\"/static/naboj/tabulka_bigger-eps-e2b25b6fc5d4e7a4.png\" alt=\"Diagram for this problem\">",
+   "answer": "in the reverse order (eventually complemented by a circular shift), i.e. r_{11},r_{10},r_9,\\ldots ,r_1 or r_{10},r_9,\\ldots ,r_1,r_{11}, …, r_1,r_{11},r_{10},\\ldots ,r_2",
+   "figures": 1
+  },
+  {
+   "num": 42,
+   "md": "For every positive integer $n$ let\n\n$a_n=\\frac{1}{n}\\sqrt[3]{n^3+n^2-n-1}.$Find the smallest integer $k\\ge 2$ such that $a_2\\cdot a_3\\cdots a_k>4$.",
+   "answer": "254",
+   "figures": 0
+  },
+  {
+   "num": 43,
+   "md": "Barbara cut the pizza into $n$ equal slices and then she labeled them with numbers $1,2,\\ldots ,n$ (she used each number exactly once). The numbering had the property that between each two slices with consecutive numbers ($i$ and $i+1$) there was always the same number of other slices. Then came the fatty Paul and ate almost the whole pizza, only the three neighboring slices with numbers 11, 4, and 17 (in this exact order) remained. How many slices did the pizza have?",
+   "answer": "20",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "In one of the lecture halls at Matfyz the seats are arranged in a rectangular grid. During the lecture of analysis there were exactly 11 boys in each row and exactly 3 girls in each column. Moreover, two seats were empty. What is the smallest possible number of the seats in the lecture hall?",
+   "answer": "144",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "Circle $k$ with radius $3$ is internally tangent to circle $l$ with radius 4 at point $T$. Find the greatest possible area of triangle $TKL$, where $K\\in k$ and $L\\in l$.",
+   "answer": "9\\sqrt{3}",
+   "figures": 0
+  },
+  {
+   "num": 46,
+   "md": "Alice and Bob are playing the following game: At the beginning they have a set of numbers $\\{0,1,\\ldots ,1024\\}$. First Alice removes any $2^9$ elements, then Bob removes any of the remaining $2^8$ elements, then Alice removes $2^7$ elements and so on until at last Bob removes one element and there are exactly two numbers remaining. The game ends then and Alice pays to Bob the absolute value of the difference of these two numbers in Czech crowns. How many crowns will Bob get if they both play in the best way they can?",
+   "answer": "32",
+   "figures": 0
+  },
+  {
+   "num": 47,
+   "md": "Some students of Matfyz did not pass the exams and were expelled. They all started to study at SOU (some other university). It had the following consequences:1.The number of students of Matfyz decreased by one sixth.2.The number of students of SOU increased by one third.3.The average IQ on both schools increased by 2%.How many times was the average IQ at Matfyz higher than average IQ at SOU?",
+   "answer": "\\frac{6}{5}",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "A regular tetradecagon $A_1A_2\\ldots A_{14}$ is inscribed in a circle $k$ of radius 1. How large is the part of the disc circumscribed by the circle $k$, which lies inside the angle $\\angle A_1A_4A_{14}$?",
+   "answer": "\\frac{\\pi }{14}",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "Bill and Carol saw the 24-element set $\\{1,2,\\ldots ,24\\}$. Bill wrote down all its 12-element subsets whose sum of the elements was even. Carol wrote down all its 12-element subsets whose sum of the elements was odd. Who wrote more subsets and by how many?",
+   "answer": "Bill, (\\binom{12}{6})=924 subsets more",
+   "figures": 0
+  },
+  {
+   "num": 50,
+   "md": "Jack thought of three distinct positive integers $a$, $b$, $c$ such that the sum of two of them was 800. When he wrote numbers $a$, $b$, $c$, $a+b-c$, $a+c-b$, $b+c-a$ and $a+b+c$ on a sheet of paper, he realized that all of them were primes. Determine the difference between the largest and the smallest number on Jack’s paper.",
+   "answer": "1594",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "Helen stained two randomly chosen places on a one-meter bar. Thereupon Alex came and shattered the bar, just as well randomly, into $2013$ pieces. What is the probability of both stains being now on the same piece?",
+   "answer": "\\frac{1}{1007}",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "How many ten-digit positive integers that are made up of $0,1,\\ldots ,9$ (i.e. each digit is used exactly once) are multiples of $11111$?Note: The first digit of a positive integer cannot be $0$.",
+   "answer": "3456",
+   "figures": 0
+  },
+  {
+   "num": 53,
+   "md": "A polynomial $P(x)$ of degree $2013$ with real coefficients fulfills for $n=0,1,\\ldots ,2013$ the relation $P(n)=3^n$. Evaluate $P(2014)$.",
+   "answer": "3^{2014}-2^{2014}",
+   "figures": 0
+  },
+  {
+   "num": 54,
+   "md": "Inside an isosceles triangle $ABC$ fulfilling $AB=AC$ and $\\angle BAC=99.4^{\\circ}$, a point $D$ is given such that $AD=DB$ and $\\angle BAD=19.7^{\\circ}$. Compute $\\angle BDC$.",
+   "answer": "149.1^{\\circ}",
+   "figures": 0
+  },
+  {
+   "num": 55,
+   "md": "Find the largest positive integer not ending with a zero such that removal of one of its “inner” digits produces its divisor.Note: An “inner” digit denotes any digit except for the first and the last one.",
+   "answer": "180625",
+   "figures": 0
+  },
+  {
+   "num": 56,
+   "md": "Three mutually distinct real numbers $a$, $b$, $c$ satisfy\n\n$a=(b-2)c,\\qquad b=(c-2)a,\\qquad c=(a-2)b.$Compute the product $abc$.",
+   "answer": "3",
+   "figures": 0
+  },
+  {
+   "num": 57,
+   "md": "In a scalene triangle $ABC$, there is an altitude of the same length as one median and another altitude of the same length as another median. In what ratio are the lengths of the third altitude and the third median?",
+   "answer": "\\frac{2}{7}",
+   "figures": 0
+  }
+ ],
+ "warnings": [
+  "problem 41: answer is prose and cannot be graded ('in the reverse order (eventually complemented by a circular shift), i.e. r_{11},r_{10},r_9,\\\\ldots ,r_1 or r_{10},r_9,\\\\ldots ,r_1,r_{11}, …, r_1,r_{11},r_{10},\\\\ldots ,r_2')",
+  "problem 49: answer is prose and cannot be graded ('Bill, (\\\\binom{12}{6})=924 subsets more')"
+ ]
+}

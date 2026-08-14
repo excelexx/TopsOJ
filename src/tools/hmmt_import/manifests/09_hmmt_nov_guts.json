@@ -1,0 +1,254 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2009,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2009/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2009/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 36,
+  "raster": 0,
+  "latex": 0
+ },
+ "warnings": [
+  "dropped 3 problem(s) with no short answer: [34, 35, 36]",
+  "problem 25: answer '-1, i, -i' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 38000,
+  "output_tokens": 5782
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "If $f(x) = x/(x+1)$, what is $f(f(f(f(2009))))$?",
+   "answer": "\\frac{2009}{8037}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "A knight begins on the lower-left square of a standard chessboard. How many squares could the knight end up at after exactly $2009$ legal knight's moves? (A knight's move is $2$ squares either horizontally or vertically, followed by $1$ square in a direction perpendicular to the first.)",
+   "answer": "32",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Consider a square, inside which is inscribed a circle, inside which is inscribed a square, inside which is inscribed a circle, and so on, with the outermost square having side length $1$. Find the difference between the sum of the areas of the squares and the sum of the areas of the circles.",
+   "answer": "2-\\frac{\\pi}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "A cube has side length $1$. Find the product of the lengths of the diagonals of this cube (a diagonal is a line between two vertices that is not an edge).",
+   "answer": "576",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Tanks has a pile of $5$ blue cards and $5$ red cards. Every morning, he takes a card and throws it down a well. What is the probability that the first card he throws down and the last card he throws down are the same color?",
+   "answer": "\\frac{4}{9}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Find the last two digits of $1032^{1032}$. Express your answer as a two-digit number.",
+   "answer": "76",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "A <em>computer program</em> is a function that takes in $4$ bits, where each bit is either a $0$ or a $1$, and outputs TRUE or FALSE. How many computer programs are there?",
+   "answer": "65536",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "The angles of a convex $n$-sided polygon form an arithmetic progression whose common difference (in degrees) is a non-zero integer. Find the largest possible value of $n$ for which this is possible. (A polygon is convex if its interior angles are all less than $180^\\circ$.)",
+   "answer": "27",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Daniel wrote all the positive integers from $1$ to $n$ inclusive on a piece of paper. After careful observation, he realized that the sum of all the digits that he wrote was exactly $10,000$. Find $n$.",
+   "answer": "799",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Admiral Ackbar needs to send a $5$-character message through hyperspace to the Rebels. Each character is a lowercase letter, and the same letter may appear more than once in a message. When the message is beamed through hyperspace, the characters come out in a random order. Ackbar chooses his message so that the Rebels have at least a $\\frac{1}{2}$ chance of getting the same message he sent. How many distinct messages could he send?",
+   "answer": "26",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Lily and Sarah are playing a game. They each choose a real number at random between -$1$ and $1$. They then add the squares of their numbers together. If the result is greater than or equal to $1$, Lily wins, and if the result is less than $1$, Sarah wins. What is the probability that Sarah wins?",
+   "answer": "\\frac{\\pi}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Let $\\omega$ be a circle of radius $1$ centered at $O$. Let $B$ be a point on $\\omega$, and let $l$ be the line tangent to $\\omega$ at $B$. Let $A$ be on $l$ such that $\\angle AOB = 60^\\circ$. Let $C$ be the foot of the perpendicular from $B$ to $OA$. Find the length of line segment $OC$.",
+   "answer": "\\frac{1}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "$8$ students are practicing for a math contest, and they divide into pairs to take a practice test. In how many ways can they be split up?",
+   "answer": "105",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Let $f(x) = x^4 + ax^3 + bx^2 + cx + d$ be a polynomial whose roots are all negative integers. If $a + b + c + d = 2009$, find $d$.",
+   "answer": "528",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "The curves $x^2 + y^2 = 36$ and $y = x^2 - 7$ intersect at four points. Find the sum of the squares of the $x$-coordinates of these points.",
+   "answer": "26",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "Pick a random digit in the decimal expansion of $\\frac{1}{99999}$. What is the probability that it is $0$?",
+   "answer": "\\frac{4}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "A circle passes through the points $(2,0)$ and $(4,0)$ and is tangent to the line $y = x$. Find the sum of all possible values for the $y$-coordinate of the center of the circle.",
+   "answer": "-6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "Let $f$ be a function that takes in a triple of integers and outputs a real number. Suppose that $f$ satisfies the equations\n\n$$\\begin{array}{rcl}\nf(a,b,c) & = & \\dfrac{f(a+1,b,c)+f(a-1,b,c)}{2} \\\\[2mm]\nf(a,b,c) & = & \\dfrac{f(a,b+1,c)+f(a,b-1,c)}{2} \\\\[2mm]\nf(a,b,c) & = & \\dfrac{f(a,b,c+1)+f(a,b,c-1)}{2}\n\\end{array}$$\n\nfor all integers $a,b,c$. What is the minimum number of triples at which we need to evaluate $f$ in order to know its value everywhere?",
+   "answer": "8",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "You are trapped in ancient Japan, and a giant enemy crab is approaching! You must defeat it by cutting off its two claws and six legs and attacking its weak point for massive damage. You cannot cut off any of its claws until you cut off at least three of its legs, and you cannot attack its weak point until you have cut off all of its claws and legs. In how many ways can you defeat the giant enemy crab? (Note that the legs are distinguishable, as are the claws.)",
+   "answer": "14400",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Consider an equilateral triangle and a square both inscribed in a unit circle such that one side of the square is parallel to one side of the triangle. Compute the area of the convex heptagon formed by the vertices of both the triangle and the square.",
+   "answer": "\\frac{3+\\sqrt{3}}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Let $f(x) = x^2 + 2x + 1$. Let $g(x) = f(f(\\cdots f(x)))$, where there are $2009$ $f$s in the expression for $g(x)$. Then $g(x)$ can be written as\n\n$$g(x) = x^{2^{2009}} + a_{2^{2009}-1}x^{2^{2009}-1} + \\cdots + a_1x + a_0,$$\n\nwhere the $a_i$ are constants. Compute $a_{2^{2009}-1}$.",
+   "answer": "2^{2009}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "Five cards labeled A, B, C, D, and E are placed consecutively in a row. How many ways can they be re-arranged so that no card is moved more than one position away from where it started? (Not moving the cards at all counts as a valid re-arrangement.)",
+   "answer": "8",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "Let $a_0, a_1, \\ldots$ be a sequence such that $a_0 = 3$, $a_1 = 2$, and $a_{n+2} = a_{n+1} + a_n$ for all $n \\geq 0$. Find\n$$\\sum_{n=0}^{8} \\frac{a_n}{a_{n+1}a_{n+2}}.$$",
+   "answer": "\\frac{105}{212}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Penta chooses $5$ of the vertices of a unit cube. What is the maximum possible volume of the figure whose vertices are the $5$ chosen points?",
+   "answer": "\\frac{1}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Find all solutions to $x^4 + 2x^3 + 2x^2 + 2x + 1 = 0$ (including non-real solutions).",
+   "answer": "-1, i, -i",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "In how many ways can the positive integers from $1$ to $100$ be arranged in a circle such that the sum of every two integers placed opposite each other is the same? (Arrangements that are rotations of each other count as the same.) Express your answer in the form $a! \\cdot b^c$.",
+   "answer": "49!\\cdot 2^{49}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "$ABCD$ is a regular tetrahedron of volume $1$. Maria glues regular tetrahedra $A'BCD$, $AB'CD$, $ABC'D$, and $ABCD'$ to the faces of $ABCD$. What is the volume of the tetrahedron $A'B'C'D'$?",
+   "answer": "\\frac{125}{27}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Six men and their wives are sitting at a round table with $12$ seats. These men and women are very jealous — no man will allow his wife to sit next to any man except for himself, and no woman will allow her husband to sit next to any woman except for herself. In how many distinct ways can these $12$ people be seated such that these conditions are satisfied? (Rotations of a valid seating are considered distinct.)",
+   "answer": "288000",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "For how many integer values of $b$ does there exist a polynomial function with integer coefficients such that $f(2) = 2010$ and $f(b) = 8$?",
+   "answer": "32",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Regular hexagon $ABCDEF$ has side length $2$. A laser beam is fired inside the hexagon from point $A$ and hits $\\overline{BC}$ at point $G$. The laser then reflects off $\\overline{BC}$ and hits the midpoint of $\\overline{DE}$. Find $BG$.",
+   "answer": "\\frac{2}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "There are two buildings facing each other, each $5$ stories high. How many ways can Kevin string ziplines between the buildings so that:\n\n(a) each zipline starts and ends in the middle of a floor.\n\n(b) ziplines can go up, stay flat, or go down, but can't touch each other (this includes touching at their endpoints).\n\nNote that you can't string a zipline between two floors of the same building.",
+   "answer": "252",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "A circle $\\omega_1$ of radius $15$ intersects a circle $\\omega_2$ of radius $13$ at points $P$ and $Q$. Point $A$ is on line $PQ$ such that $P$ is between $A$ and $Q$. $R$ and $S$ are the points of tangency from $A$ to $\\omega_1$ and $\\omega_2$, respectively, such that the line $AS$ does not intersect $\\omega_1$ and the line $AR$ does not intersect $\\omega_2$. If $PQ = 24$ and $\\angle RAS$ has a measure of $90^\\circ$, compute the length of $AR$.",
+   "answer": "14+\\sqrt{97}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Compute\n$$\\sum_{n=2009}^{\\infty} \\frac{1}{\\binom{n}{2009}}.$$\nNote that $\\binom{n}{k}$ is defined as $\\frac{n!}{k!(n-k)!}$.",
+   "answer": "\\frac{2009}{2008}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

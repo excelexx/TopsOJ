@@ -1,0 +1,10 @@
+# Extra dependencies for the MIT Integration Bee import tools only -- the web
+# app does not need these. sympy is the exception: verify.py checks answers
+# through services.math_answers, which the app imports at runtime, so it
+# belongs in src/requirements.txt as well.
+anthropic>=0.112.0
+sympy>=1.12
+
+# Not installable from here: poppler (pdftoppm, pdftotext, pdfinfo) must be on
+# PATH, and node is needed for the KaTeX render check in verify.py. Both are
+# already required by the CEMC and HMMT imports.

@@ -1,0 +1,92 @@
+{
+ "contest_key": "hmmt_nov_gen",
+ "year": 2013,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2013/nov/gen/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2013/nov/gen/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "warnings": [
+  "problem 9: answer '\\\\frac{\\\\sqrt{6}}{2} \\\\text{ OR } \\\\frac{\\\\sqrt{3}}{\\\\sqrt{2}}' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 8338,
+  "output_tokens": 1441
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "What is the smallest non-square positive integer that is the product of four prime numbers (not necessarily distinct)?",
+   "answer": "24",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Plot points $A, B, C$ at coordinates $(0,0)$, $(0,1)$, and $(1,1)$ in the plane, respectively. Let $S$ denote the union of the two line segments $AB$ and $BC$. Let $X_1$ be the area swept out when Bobby rotates $S$ <em>counterclockwise</em> $45$ degrees about point $A$. Let $X_2$ be the area swept out when Calvin rotates $S$ <em>clockwise</em> $45$ degrees about point $A$. Find $\\frac{X_1+X_2}{2}$.",
+   "answer": "\\frac{\\pi}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "A $24$-hour digital clock shows times $h:m:s$, where $h$, $m$, and $s$ are integers with $0 \\le h \\le 23$, $0 \\le m \\le 59$, and $0 \\le s \\le 59$. How many times $h:m:s$ satisfy $h+m=s$?",
+   "answer": "1164",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "A $50$-card deck consists of $4$ cards labeled \"$i$\" for $i = 1, 2, \\ldots, 12$ and $2$ cards labeled \"$13$\". If Bob randomly chooses $2$ cards from the deck without replacement, what is the probability that his $2$ cards have the same label?",
+   "answer": "\\frac{73}{1225}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Let $ABC$ be an isosceles triangle with $AB = AC$. Let $D$ and $E$ be the midpoints of segments $AB$ and $AC$, respectively. Suppose that there exists a point $F$ on ray $\\overrightarrow{DE}$ outside of $ABC$ such that triangle $BFA$ is similar to triangle $ABC$. Compute $\\frac{AB}{BC}$.",
+   "answer": "\\sqrt{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Find the number of positive integer divisors of $12!$ that leave a remainder of $1$ when divided by $3$.",
+   "answer": "66",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Find the largest real number $\\lambda$ such that $a^2 + b^2 + c^2 + d^2 \\ge ab + \\lambda bc + cd$ for all real numbers $a, b, c, d$.",
+   "answer": "\\frac{3}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "How many of the first $1000$ positive integers can be written as the sum of finitely many distinct numbers from the sequence $3^0, 3^1, 3^2, \\ldots$?",
+   "answer": "105",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $ABC$ be a triangle and $D$ a point on $BC$ such that $AB = \\sqrt{2}$, $AC = \\sqrt{3}$, $\\angle BAD = 30^\\circ$, and $\\angle CAD = 45^\\circ$. Find $AD$.",
+   "answer": "\\frac{\\sqrt{6}}{2} \\text{ OR } \\frac{\\sqrt{3}}{\\sqrt{2}}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "How many functions $f : \\{1,2,\\ldots,2013\\} \\to \\{1,2,\\ldots,2013\\}$ satisfy $f(j) < f(i)+j-i$ for all integers $i,j$ such that $1 \\le i < j \\le 2013$?",
+   "answer": "\\binom{4025}{2013}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

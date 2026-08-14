@@ -1,0 +1,345 @@
+{
+ "contest_key": "naboj",
+ "year": 2019,
+ "edition": 22,
+ "source_page": "https://math.naboj.org/gb/en/archive/22/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "Three years ago the age of Punto’s mum was three times the age of Punto. Now the age of Punto’s dad is three times the age of Punto. What is the difference of ages of Punto’s parents in years?",
+   "answer": "6",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "How many triangles are there in the picture?\n\n<img src=\"/static/naboj/how_many_triangles-a1ad6f48ad8d975d.png\" alt=\"Diagram for this problem\">",
+   "answer": "30",
+   "figures": 1
+  },
+  {
+   "num": 3,
+   "md": "A point $E$ inside a square $ABCD$ is such that $ABE$ is an equilateral triangle. What is the size of the angle $DCE$ in degrees?\n\n<img src=\"/static/naboj/triangle_in_square-95bb3888ef25a05a.png\" alt=\"Diagram for this problem\">",
+   "answer": "15",
+   "figures": 1
+  },
+  {
+   "num": 4,
+   "md": "Little Sandi owns a big treasure chest containing a lot of labelled coins: one coin labelled with 1, two coins labelled with 2, ..., eighteen coins labelled with 18, and nineteen coins labelled with 19. Sandi takes one coin after the other out of her treasure chest without being able to read its label. What is the minimum number of coins Sandi has to take out if she wants to make sure she has ten identically labelled coins?",
+   "answer": "136",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Mr. Sugar bought a big box of his favourite Halloween candies to hand out to trick-or-treaters. However, he ate half of all the candies himself before the first child came and took her share. He ate half of what was left before the second child came, and half of what was left again before the third child came and took all of the remaining candies. If each child received exactly three candies, how many candies did Mr. Sugar originally buy?",
+   "answer": "42",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Let $ABCD$ be a quadrilateral with right angles at $A$ and $C$. Given the lengths $BC=6$, $CD=8$, and $DA=2$, find the area of the quadrilateral $ABCD$.\n\n<img src=\"/static/naboj/area_of_quadrangle-434115c935ae3d9c.png\" alt=\"Diagram for this problem\">",
+   "answer": "24+4\\sqrt{6}",
+   "figures": 1
+  },
+  {
+   "num": 7,
+   "md": "An office printer can print either on one side or on both sides. One-sided printing takes three seconds per page, whereas two-sided takes nine seconds per sheet. Kate wants to print a research paper eighteen pages long, printing on both sides of the paper. She can either print all the pages two-sided or print only the odd pages, manually put the sheets back into the printer, and print the even pages. She quickly realizes that both procedures would take the same time. How many seconds does it take her to put the sheets back into the printer?",
+   "answer": "27",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Find all 9-digit numbers $A$ which satisfy the following conditions:\n- It contains each digit $1,\\ldots ,9$ exactly once.\n- Any two-digit number which is formed of neighbouring digits of $A$ while keeping their order is divisible by 7 or 13.",
+   "answer": "784913526",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Two squares are inside a larger square as in the picture. Find the area of the square $A$ if the area of the square $B$ is $48$.\n\n<img src=\"/static/naboj/squares_in_square-d1f92e87a4ed48d3.png\" alt=\"Diagram for this problem\">",
+   "answer": "54",
+   "figures": 1
+  },
+  {
+   "num": 10,
+   "md": "Fiona has two cubes, one of side length $9\\,cm$ composed of white unit cubes (i.e. cubes of side length $1\\,cm$), and one of side length $10\\,cm$ composed of black unit cubes. With these unit cubes she wants to build up a cube of side length $12\\,cm$. At least how many ${cm}^2$ of the surface have to be black?",
+   "answer": "0",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "After marking a mathematics test, the teacher found out that exactly ten of his pupils could not multiply fractions, fourteen of them could not add them, and seventeen could not rationalise them. Moreover, every student lacked at least one of the skills and there were exactly six pupils who lacked all three of them. At most how many pupils attended the class?",
+   "answer": "29",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "One of the angles of a right-angled triangle is $23^{\\circ}$. Find the angle (in degrees) between the median and the altitude lines both drawn from the right angle.",
+   "answer": "44",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Positive integers $a$ and $b$ satisfy $20a+19b=365$. Find the value of $20b+19a$.",
+   "answer": "376",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "A regular polygon with $2018$ vertices has $2,033,135$ diagonals. How many more diagonals are there in a regular polygon with $2019$ vertices? Note that in both cases, we do not count the sides of the polygon as diagonals.",
+   "answer": "2017",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "Find all real solutions of the equation ${(x^2-4x+5)}^{x^2+x-30}=1$.",
+   "answer": "2, 5, -6",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "How many permutations of numbers $1$, $2$, $3$, $4$ are such that whenever we erase one of the numbers, the remaining sequence of numbers is neither increasing nor decreasing?Note: A permutation is a sequence containing each of the numbers exactly once.",
+   "answer": "4",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Let $ABCD$ be a rectangle with $AB=8\\,cm$ and $BC=6\\,cm$. Further let $X$ and $Y$ be the intersections of the perpendicular bisector of $AC$ with $AB$ and $CD$, respectively. What is the length of $XY$ (in centimeters)?",
+   "answer": "\\frac{15}{2}",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "In the cryptarithm $FOUR+FIVE=NINE$ each letter represents only one digit throughout the problem and different letters represent different digits. Furthermore, it is known that\n- $FOUR$ is divisible by four,\n- $FIVE$ is divisible by five,\n- $NINE$ is divisible by three.\n\nFind all possible values of $NINE$.",
+   "answer": "3435",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Let $ABC$ be an equilateral triangle and $CDEF$ a square such that $E$ lies on segment $AB$ and $F$ on segment $BC$. If the perimeter of the square equals $4$, what is the perimeter of triangle $ABC$?\n\n<img src=\"/static/naboj/perimeter_similarity-87b3afaabd175192.png\" alt=\"Diagram for this problem\">",
+   "answer": "3+\\sqrt{3}",
+   "figures": 1
+  },
+  {
+   "num": 20,
+   "md": "Let $a$, $b$ be real numbers. If $x^3-ax^2+588x-b=0$ has a triple real root, what are the possible values of $a$?",
+   "answer": "42, -42",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Simon is on a trip to islands which are connected by toll bridges as shown in the diagram. There is a unique view from each bridge, so he wants to cross every bridge. Since he likes to save money, he intends to cross every bridge exactly once. In how many ways can he plan the trip if he starts on the square-island? Simon cannot jump from one bridge to another when he is not on an island and he can visit any island any number of times.\n\n<img src=\"/static/naboj/scenic_route-088e2aa618a7d01a.png\" alt=\"Diagram for this problem\">",
+   "answer": "120",
+   "figures": 1
+  },
+  {
+   "num": 22,
+   "md": "How many ordered pairs of positive integers $(m,n)$ are there such that their least common multiple is equal to $2000$?",
+   "answer": "63",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "Let $ABCDEFGH$ be a regular octagon with $AC=7\\sqrt{2}$. Determine its area.",
+   "answer": "98\\sqrt{2}",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Four friends decided to start learning languages. The local language schools offers courses of Arabic, Bengali, Chinese, and Dutch, and each friend wants to learn exactly three of those languages. In how many ways can they pick the courses such that they all attend at least one course together?",
+   "answer": "232",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Having been told a positive integer $n$ with non-zero digits, Abigail multiplied $n$ by a number containing the same digits, but in reversed order. She noticed that the result was one thousand more than the product of the digits of $n$. Find all possible values of $n$.",
+   "answer": "24, 42",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Let $ABCD$ be a parallelogram and let $T$ be an interior point of $AD$ such that the straight line through $T$ and $C$ is the bisector of $\\angle BCD$. Further, let $E$ be a point on $AB$ such that $\\angle AET=40^{\\circ}$. If $\\angle CTE=75^{\\circ}$, what is $\\angle CDA$ (in degrees)?",
+   "answer": "110",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Two large noble houses met at a feast, both represented by at least one male and at least one female member. Each member of a house greeted each member of the other house: When two men greeted each other, they shook hands, whereas two women or a woman and a man bowed to each other. When the greeting was over, altogether $85$ handshakes and $162$ bows had happened. How many women were present at the feast? We count it as one bow when two people bow to each other.",
+   "answer": "10",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Consider a triangle with side lengths $10$, $24$, and $26$. Let $c$ be a circle with its centre on the longest side and tangent to the two shorter sides. Find the radius of the circle $c$.",
+   "answer": "120/17",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "Margarita came to a casino with €$10$. A slot machine in the casino works as follows: The gambler inserts €$1$ using any coins and with probability $p$ she wins the jackpot; otherwise it returns €$0.5$. Help Margarita find the smallest probability $p$ such that if she decides to play this slot machine as long as possible or until winning the jackpot, she will have at least $50\\%$ chance of winning the jackpot.",
+   "answer": "1-\\sqrt[19]{0.5}",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Find all four-digit positive integers $\\overline{abcd}$ which are equal to $a^a+b^b+c^c+d^d$. None of the digits may be zero.",
+   "answer": "3435",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "How many quintuples of two-digit numbers are there such that each of the digits $0$ to $9$ appears exactly once and each of the two-digit numbers is even, but not divisible by three? Quintuples which differ only by the order of numbers are considered equal.",
+   "answer": "16",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Find all positive integers $n$ such that\n\n$\\lfloor \\frac{n}{5}\\rfloor +\\lfloor \\frac{n}{7}\\rfloor +\\lfloor \\frac{n}{35}\\rfloor =2019.$Note: The expression $\\lfloor x\\rfloor$ denotes the integer part of $x$, i.e. the greatest integer not exceeding $x$.",
+   "answer": "5439",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "For how many positive integers $n$ can one find positive integers $x,y\\le 1\\,000\\,000$ (not necessarily distinct) such that$n=S(x)=S(y)=S(x+y),$\n\nwhere $S(a)$ denotes the sum of digits of $a$?",
+   "answer": "6",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "A pentomino composed of five squares of side length $a$ is inscribed in a rectangle of dimensions $7\\times 8$ as in the picture:\n\n<img src=\"/static/naboj/pentomino_in_box-49ad717ad6ad69f9.png\" alt=\"Diagram for this problem\">\n\nFind $a$.",
+   "answer": "\\sqrt{5}",
+   "figures": 1
+  },
+  {
+   "num": 35,
+   "md": "Paul has a rectangular $5$ by $3$ bar of chocolate. He has put extra sugar on the top left square to make it sweeter. He proceeds to eat the chocolate in the following way: In each step he randomly chooses either eating the rightmost column, or the lowest row, both options having the same probability $1/2$. He repeats these steps until he has eaten the whole chocolate. What is the probability that in the very last step, he eats only the sweeter square?",
+   "answer": "15/64",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Using each digit $1,\\ldots ,9$ exactly twice, Greg formed several pairwise distinct prime numbers so that the sum of these primes was the minimal possible. What was the value of the sum?",
+   "answer": "477",
+   "figures": 0
+  },
+  {
+   "num": 37,
+   "md": "Tom and Jerry have two polynomials $T(x)=x^2+2x+10$ and $J(x)=x^2-8x+25$. When each of them substituted their favourite positive integer $t$, $j$ into their respective polynomial they got the same result, i.e. $T(t)=J(j)$. Find all possible values of $|t-j|$.",
+   "answer": "1, 5",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "The altitude from vertex $A$ of triangle $ABC$ has the same length as the median from vertex $B$. Moreover, we know that the angle $ABC$ equals $75^{\\circ}$. Find the ratio $AB:BC$.",
+   "answer": "\\frac{\\sqrt{2}}{2}",
+   "figures": 0
+  },
+  {
+   "num": 39,
+   "md": "In noughts and crosses, two players alternately put noughts and crosses into a $3$ by $3$ table. One of them wins if there are three of his symbols in a row, column, or a diagonal. The game ends in a draw if the table is completely filled and neither of the players won. How many different arrangements of the table are possible in the case of a draw? We do not identify arrangements differing by rotating or reversing the table. Either of the players can start the game.",
+   "answer": "32",
+   "figures": 0
+  },
+  {
+   "num": 40,
+   "md": "Find the largest positive integer $a$ such that no positive integer $b$ satisfies\n\n$\\frac{4}{3}",
+   "answer": "32",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "On a bicycle tour of length $110\\,km$ from Passau to Linz, Heiko and Eva have to overcome three climbs. During their first stop, Heiko, who is excellent at mental arithmetic, says: “If you multiply the three distances from Passau to the peak of each climb, you get a multiple of $2261$.” After thinking about that for a while, Eva responds: “You also get a multiple of $2261$ if you multiply the distances measured from Linz instead of Passau.” After riding $80\\,km$ from the start they make a second stop and Heiko remarks: “Now there is only one climb ahead before we arrive in Linz.” Assuming that all the distances are road distances in kilometres and that they are integers, find the distances from Passau to the peak of each climb in kilometres.",
+   "answer": "68, 76, 91",
+   "figures": 0
+  },
+  {
+   "num": 42,
+   "md": "Let $ABC$ be a right-angled triangle with right angle at $C$ such that $AC=4-\\sqrt{3}$ and $BC=\\sqrt{3}$. Furthermore, let $D$ and $E$ be points such that $ABDE$ is a square not containing point $C$ in its interior, and let $J$ be a point on $DE$ such that $\\angle ACJ=45^{\\circ}$. Finally, let $K$ be a point on $CJ$ such that $AK\\parallel BC$. What is the area of the triangle $JKE$?",
+   "answer": "3\\sqrt{3}/8",
+   "figures": 0
+  },
+  {
+   "num": 43,
+   "md": "Two prisoners are standing in front of two boxes. They know that one box contains two white marbles and one black marble and the other box contains one white marble and two black marbles; however, they do not know which box is which. Each prisoner is to choose a box and randomly draw a marble from it (without replacement). If they draw a white marble, they are free, otherwise they are executed. If the second prisoner witnesses the first one’s choice and its outcome and proceeds in the most logical way, what is the probability of his survival before the first marble is drawn? We assume that the first prisoner picks the box randomly.",
+   "answer": "5/9",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "What is the smallest positive integer $n$ such that among any $n$ (not necessarily distinct) real numbers from the interval $[1,2019]$, there are three numbers representing lengths of sides of a nondegenerate triangle?",
+   "answer": "18",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "Let $\\sigma (k)$ denote the number of all (positive) divisors of a positive integer $k$. Find the smallest positive integer $n$ such that the highest common factor of $\\sigma (n)$ and $\\sigma (n^3)$ is not a power of two (including $1$).",
+   "answer": "432",
+   "figures": 0
+  },
+  {
+   "num": 46,
+   "md": "Let $ABC$ be a right-angled triangle with $\\angle ACB=90^{\\circ}$, $AC=15$, $BC=20$. Let $D$ be the point on the line $AB$ such that $CD\\perp AB$. The circle $t$ inscribed in the triangle $ACD$ touches the line $CD$ at $T$. Another circle $c$ also touches the line $CD$ at $T$, and it touches the line segment $BC$. Denote the two intersections of the circle $c$ with the line $AB$ by $X$ and $Y$. What is the length of $XY$?",
+   "answer": "3\\sqrt{5}",
+   "figures": 0
+  },
+  {
+   "num": 47,
+   "md": "Every square of a $6\\times 7$ chessboard is coloured white, green, red, or blue. We call such a colouring attractive if the four squares of any $2\\times 2$ square have distinct colours. How many attractive colourings are there?",
+   "answer": "1128",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "One hundred children stand in a row. The first child has $4$ grams of chocolate, the second child has $8$ grams of chocolate and so on until the $100$th child has $400$ grams of chocolate. The first child gives one third of their chocolate to the second child (so the second child now has $\\frac{28}{3}$ grams of chocolate). The second child gives one third of their chocolate to the third child and so on until the $99$th child gives one third of their chocolate to the $100$th child. How many grams of chocolate will the $100$th child have in the end?",
+   "answer": "597+3^{-99}",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "Find all integers $n\\ge 3$ for which\n\n$\\frac{{(n-1)}^{n-1}-n^2+2019\\cdot (n-1)}{{(n-2)}^2}$is an integer.",
+   "answer": "3, 4, 5, 6, 8, 14",
+   "figures": 0
+  },
+  {
+   "num": 50,
+   "md": "Let $ABC$ be an equilateral triangle with each vertex on one of three concentric circles with radii $3$, $4$, and $5$, respectively. Find all possible side lengths of the triangle.",
+   "answer": "\\sqrt{25-12\\sqrt{3}}, \\sqrt{25+12\\sqrt{3}}",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "Seven people are sitting (equally-spaced) around a round table, on which seven arrows are drawn so that exactly one starts at each seat and exactly one points to each seat (the starting and the ending seat do not have to be distinct). Every minute, people change their seats, exchanging their current seat for the one where the arrow from their seat points, and the table is rotated by one seat clockwise. What is the maximal number of minutes that will take all the people to get back to their initial seats simultaneously and for the first time?",
+   "answer": "84",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "Let $a_1,a_2,a_3,\\ldots \\,$ be a sequence of positive real numbers. Starting from the second term $a_2$ each number is half the sum of the arithmetic and geometric mean of the two neighbour numbers. Find $a_{333}$ if it is known that $a_1=\\frac{2}{7}$ and $a_{11}=\\frac{7}{2}$.Note: The geometric mean of positive reals $x$ and $y$ is defined as $\\sqrt{xy}$.",
+   "answer": "2016",
+   "figures": 0
+  },
+  {
+   "num": 53,
+   "md": "Adam has a rectangle with perimeter $444$ and sides positive integers $a$, $b$ satisfying $a>b$. He tried to cover it by squares with side length $a-b$ putting the first square into the upper left corner and then following the pattern of a square grid with axes parallel to the sides of the rectangle and the origin being the top left corner of the rectangle. At some point (after putting at least one square) he had to stop because no more squares lying completely in the rectangle could be added. Area of the uncovered part of the rectangle is $1296$. Summing over all such rectangles, find the sum of all possible side lengths of the square used for filling the rectangle.",
+   "answer": "166",
+   "figures": 0
+  },
+  {
+   "num": 54,
+   "md": "Let $P$ be a point inside a triangle $ABC$. Denote by $A^{\\prime}$, $B^{\\prime}$, $C^{\\prime}$ the intersections of $AP$, $BP$, $CP$ with $BC$, $CA$, $AB$, respectively. Assume that$A^{\\prime}P=B^{\\prime}P=C^{\\prime}P=3$\n\nand$AP+BP+CP=25.$\n\nFind $AP\\cdot BP\\cdot CP$.",
+   "answer": "279",
+   "figures": 0
+  },
+  {
+   "num": 55,
+   "md": "Fourteen points $A_1,\\ldots ,A_{14}$ were chosen on a circle $c$ counter-clockwise in this order so that no three distinct segments with endpoints among the given points meet in the interior of $c$. Christine drew all these segments, but seeing that the picture had got too messy, she decided to erase all the sides and all the diagonals of heptagons $A_1A_3A_5A_7A_9A_{11}A_{13}$ and $A_2A_4A_6A_8A_{10}A_{12}A_{14}$. Into how many regions do the remaining segments divide the interior of $c$?",
+   "answer": "295",
+   "figures": 0
+  },
+  {
+   "num": 56,
+   "md": "Find the number of ordered $4$-tuples $(a,b,c,d)$ of positive integers satisfying$a+b+c+d=505\\qquad \\text{and}\\qquad ab=cd.$",
+   "answer": "800",
+   "figures": 0
+  }
+ ],
+ "warnings": []
+}

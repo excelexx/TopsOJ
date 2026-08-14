@@ -1,0 +1,174 @@
+{
+ "source": "qualifier",
+ "year": 2014,
+ "round_slug": "qualifier",
+ "pdf": "qual_2014_test.pdf",
+ "url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2014_test.pdf",
+ "answers_url": "https://math.mit.edu/~yyao1/pdf/qualifying_round_2014_answers.pdf",
+ "problems": [
+  {
+   "printed_num": 1,
+   "position": 1,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_1^e \\log(x^2)\\,dx$$",
+   "answer": "2"
+  },
+  {
+   "printed_num": 2,
+   "position": 2,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-9}^9 \\sin(\\sqrt[3]{x})\\,dx$$",
+   "answer": "0"
+  },
+  {
+   "printed_num": 3,
+   "position": 3,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^\\infty \\frac{d}{dx}\\left[e^{1+x-x^2}\\right]\\,dx$$",
+   "answer": "-e"
+  },
+  {
+   "printed_num": 4,
+   "position": 4,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^2 \\sqrt{x+\\sqrt{x+\\sqrt{x+\\cdots}}}\\,dx$$",
+   "answer": "\\frac{19}{6}"
+  },
+  {
+   "printed_num": 5,
+   "position": 5,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sqrt{x}\\,e^{\\sqrt{x}}\\,dx$$",
+   "answer": "2\\,e^{\\sqrt{x}}(x-2\\sqrt{x}+2)"
+  },
+  {
+   "printed_num": 6,
+   "position": 6,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\sin(2x)\\cos(3x)\\,dx$$",
+   "answer": "\\frac{\\cos x}{2}-\\frac{\\cos 5x}{10}"
+  },
+  {
+   "printed_num": 7,
+   "position": 7,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{2\\pi} \\left|1+2\\sin x\\right|\\,dx$$",
+   "answer": "\\frac{2\\pi}{3}+4\\sqrt{3}"
+  },
+  {
+   "printed_num": 8,
+   "position": 8,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int x(1-x)^{2014}\\,dx$$",
+   "answer": "\\frac{(1-x)^{2016}}{2016}-\\frac{(1-x)^{2015}}{2015}"
+  },
+  {
+   "printed_num": 9,
+   "position": 9,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\operatorname{arcsinh}(x)$$",
+   "answer": "x\\operatorname{arcsinh}(x)-\\sqrt{x^2+1}"
+  },
+  {
+   "printed_num": 10,
+   "position": 10,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_{-1}^0 \\frac{x^2}{x-1}\\,dx$$",
+   "answer": "\\frac{1}{2}-\\log 2"
+  },
+  {
+   "printed_num": 11,
+   "position": 11,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int x\\arctan x\\,dx$$",
+   "answer": "\\frac{1}{2}x^2\\arctan(x)-\\frac{x}{2}+\\frac{1}{2}\\arctan(x)"
+  },
+  {
+   "printed_num": 12,
+   "position": 12,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{dx}{x^2-15x-2014}$$",
+   "answer": "\\frac{1}{91}\\log\\left|\\frac{x-53}{x+38}\\right|"
+  },
+  {
+   "printed_num": 13,
+   "position": 13,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int e^x\\left[\\log(1+x^2)-2(1+x)\\arctan x\\right]\\,dx$$",
+   "answer": "e^x\\left[\\log(1+x^2)-2x\\arctan x\\right]"
+  },
+  {
+   "printed_num": 14,
+   "position": 14,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int (\\arcsin x)^2\\,dx$$",
+   "answer": "2\\sqrt{1-x^2}\\arcsin x-2x+x(\\arcsin x)^2"
+  },
+  {
+   "printed_num": 15,
+   "position": 15,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{\\sqrt{x^2-1}}{x}\\,dx$$",
+   "answer": "\\sqrt{x^2-1}-\\arctan\\sqrt{x^2-1}"
+  },
+  {
+   "printed_num": 16,
+   "position": 16,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int x\\sec^2(4x)\\,dx$$",
+   "answer": "\\frac{x\\tan(4x)}{4}+\\frac{\\log(\\cos(4x))}{16}"
+  },
+  {
+   "printed_num": 17,
+   "position": 17,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int \\frac{2}{6-11x+6x^2-x^3}\\,dx$$",
+   "answer": "2\\log(2-x)-\\log(x^2-4x+3)"
+  },
+  {
+   "printed_num": 18,
+   "position": 18,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^1 \\frac{1}{\\left\\lfloor 1-\\log_2(1-x)\\right\\rfloor}\\,dx$$",
+   "answer": "\\log 2"
+  },
+  {
+   "printed_num": 19,
+   "position": 19,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{1/\\sqrt{3}} \\sqrt{x+\\sqrt{x^2+1}}\\,dx$$",
+   "answer": "\\frac{2}{3}"
+  },
+  {
+   "printed_num": 20,
+   "position": 20,
+   "label": "Qualifying Exam",
+   "round": "qualifier",
+   "md": "$$\\int_0^{5\\pi/2} \\frac{dx}{2+\\cos x}$$",
+   "answer": "\\frac{7\\sqrt{3}\\pi}{9}"
+  }
+ ],
+ "tokens": {
+  "input": 14311,
+  "output": 2216
+ }
+}

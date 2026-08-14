@@ -1,0 +1,208 @@
+{
+ "contest_key": "intbee_qual",
+ "year": 2013,
+ "category": "MIT Integration Bee Qualifier",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int \\log(x^2) - 2\\log(2x)\\,dx$$",
+   "answer": "-x\\log(4)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 1,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int_{-1}^{3} e^{|x|}\\,dx$$",
+   "answer": "e^3+e-2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 2,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int \\frac{(\\log x)(\\cos x) - (\\sin x)(1/x)}{(\\log x)^2}\\,dx$$",
+   "answer": "\\frac{\\sin x}{\\log x}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 3,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_{1}^{11} x^3 - 3x^2 + 3x - 1\\,dx$$",
+   "answer": "2500",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 4,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_{0}^{2} \\sqrt{12 - 3x^2}\\,dx$$",
+   "answer": "\\pi\\sqrt{3}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 5,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int_{0}^{6} x + (x-3)^7 + \\sin(x-3)\\,dx$$",
+   "answer": "18",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 6,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int \\sin x \\sqrt{1 + \\tan^2 x}\\,dx$$",
+   "answer": "-\\log\\cos x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 7,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int \\frac{x^5 - x^3 + x^2 - 1}{x^4 - x^3 + x - 1}\\,dx$$",
+   "answer": "\\frac{x^2}{2}+x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 8,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int_{0}^{1} \\log x\\,dx$$",
+   "answer": "-1",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 9,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int \\frac{1}{1 - e^{-x}}\\,dx$$",
+   "answer": "\\log\\left(1-e^x\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 10,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int_{0}^{\\pi} \\sin^2 x \\cos^2 x\\,dx$$",
+   "answer": "\\pi/8",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 11,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int_{0}^{441} \\frac{\\pi \\sin(\\pi\\sqrt{x})}{\\sqrt{x}}\\,dx$$",
+   "answer": "4",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 12,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int \\tan^2 x\\,dx$$",
+   "answer": "-x+\\tan x",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 13,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\int_{0}^{256} (x - \\lfloor x \\rfloor)^2\\,dx$$",
+   "answer": "256/3",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 14,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\int e^{\\sqrt[4]{x}}\\,dx$$",
+   "answer": "e^{\\sqrt[4]{x}}\\left(4x^{3/4}-12\\sqrt{x}+24\\sqrt[4]{x}-24\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 15,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int \\cos x \\cot x\\,dx$$",
+   "answer": "\\cos x-\\log\\cos(x/2)+\\log\\sin(x/2)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 16,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int 2\\log x + (\\log x)^2\\,dx$$",
+   "answer": "x(\\log x)^2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 17,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int \\frac{x^3}{1 + x^2}\\,dx$$",
+   "answer": "\\frac{x^2}{2}-\\frac{1}{2}\\log\\left(x^2+1\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 18,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int \\frac{1}{2 - 2x + x^2}\\,dx$$",
+   "answer": "-\\tan^{-1}(1-x)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 19,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int \\sin x \\log(\\sin x)\\,dx$$",
+   "answer": "\\cos(x)+\\log\\left(\\tan\\left(\\frac{x}{2}\\right)\\right)-\\cos(x)\\log(\\sin(x))",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 20,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 21,
+   "md": "$$\\int \\frac{x}{1 - x^4}\\,dx$$",
+   "answer": "\\frac{1}{4}(\\log(1+x^2)-\\log(1-x^2))",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 21,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 22,
+   "md": "$$\\int \\sqrt{12 - 3x^2}\\,dx$$",
+   "answer": "\\frac{\\sqrt{3}}{2}\\left(x\\sqrt{4-x^2}+4\\sin^{-1}\\left(\\frac{x}{2}\\right)\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 22,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 23,
+   "md": "$$\\int \\sec^5 x \\tan^3 x\\,dx$$",
+   "answer": "\\frac{1}{35}\\sec^5(x)\\left(5\\sec^2(x)-7\\right)",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 23,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 24,
+   "md": "$$\\int_{-\\pi/4}^{\\pi/4} \\frac{1}{1 - \\sin x}\\,dx$$",
+   "answer": "2",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 24,
+   "source_pdf": "qual_2013_test.pdf"
+  },
+  {
+   "num": 25,
+   "md": "$$\\int \\frac{1}{x\\sqrt{x^2 - 2}}\\,dx$$",
+   "answer": "-\\frac{\\tan^{-1}\\left(\\frac{\\sqrt{2}}{\\sqrt{x^2-2}}\\right)}{\\sqrt{2}}",
+   "printed_label": "Qualifying Exam",
+   "printed_num": 25,
+   "source_pdf": "qual_2013_test.pdf"
+  }
+ ],
+ "warnings": []
+}

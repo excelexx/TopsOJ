@@ -1,0 +1,387 @@
+{
+ "contest_key": "naboj",
+ "year": 2024,
+ "edition": 27,
+ "source_page": "https://math.naboj.org/gb/en/archive/27/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "In a game for five players, one of them gets a point in every round. The game ends as soon as one of the players collects $10$ points. How many rounds at most can the game have?",
+   "answer": "46",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Gleb has four cards with the numbers $1$, $2$, $3$ and $6$ written on them. He wants to arrange all the cards so that they form two numbers $A$ and $B$ such that $A$ is a multiple of $B$, e.g. $A=36$ and $B=12$. In how many ways can he do it?",
+   "answer": "21",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "The picture contains four squares, one of them has an area of $8$. What is the area of the largest one?\n\n<img src=\"/static/naboj/Just_squares-59cd9839af48bcef.svg\" alt=\"Diagram for this problem\">",
+   "answer": "18",
+   "figures": 1
+  },
+  {
+   "num": 4,
+   "md": "There were once several magpies, mathematicians, and centaurs in a park. In particular, there were 15 tails and 94 hands in total. How many legs were there?Note: Magpies have no hands, two legs and one tail, mathematicians have two hands, two legs, but no tail while centaurs have two hands, four legs and one tail.",
+   "answer": "124",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "There are three channels on your TV: $1$st, $2$nd, and $3$rd. From each channel, you can switch only to a channel with the number differing by one, e.g., from the $1$st only to the $2$nd. You start watching the second channel and then switch the channel $11$ times. How many different sequences of channels can you obtain?",
+   "answer": "64",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "There are two congruent rectangles and one given angle size in the picture. Determine the size of the angle labelled by the question mark in degrees.\n\n<img src=\"/static/naboj/Congruent_rectangles-139a762b6ed444f3.svg\" alt=\"Diagram for this problem\">",
+   "answer": "27^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 7,
+   "md": "What is the value of $x^3-14x+2024$ if $x^2-4x+2=0$?",
+   "answer": "2016",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Michal chose a positive integer $n$ and wrote down the number of its even digits, odd digits, and all digits in this order. Reading these three numbers as one positive integer from left to right and ignoring possible zeros on the left, he obtained $n$ again. What is the smallest such $n$?For example, if Michal took the number $2024$, then the number of even digits is $4$, the number of odd digits is $0$, and the number of all digits is also $4$, so he reads the outcome as $404$.",
+   "answer": "123",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "In the following figure, there is a pentagon with several given angles and sidelengths. Determine $a+b$.\n\n<img src=\"/static/naboj/pentagon_of_equilaterals-648bfa7412fceed5.svg\" alt=\"Diagram for this problem\">",
+   "answer": "16",
+   "figures": 1
+  },
+  {
+   "num": 10,
+   "md": "In the Slovak folk song Kopala studienku (“She was digging a well”), a girl checks whether her well is equally deep and wide. By definition, a well is a right cylinder, whose height is the depth of the well and whose base diameter is the width of the well. She knows that she needs a week to dig a well of the desired width but only $\\frac{1}{3}$ of its required depth, while Janko Matúška needs a week to dig a well that is sufficiently deep but half as wide as needed. The effort is proportional to the amount of earth removed. How many days will they need to dig a proper well together?",
+   "answer": "12",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Calculate the number of all segments of length $\\sqrt{5}$ connecting two square corners in a grid of $10\\times 10$ unit squares.",
+   "answer": "360",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "If $M$, $A$, $T$, and $H$ are distinct non-zero digits such that the equation$2024+HAHA=MATH$\n\nholds, what is the largest possible value of the four-digit number $MATH$?",
+   "answer": "5963",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "In the zebra-rectangle with side lengths of $14$ and $8$, the diagonal is dissected into seven line segments of equal length. How large is the shaded area?\n\n<img src=\"/static/naboj/zebra_rectangle-829fe7baee66dc4c.svg\" alt=\"Diagram for this problem\">",
+   "answer": "48",
+   "figures": 1
+  },
+  {
+   "num": 14,
+   "md": "If a new girl joins the math club but $20\\%$ of boys leave it, the numbers of boys and girls would be equal. On the other hand, if one girl leaves the math club and next time the number of girls increases by $30\\%$, the numbers of boys and girls would also be equal. How many children are there in the math club?",
+   "answer": "116",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "The matchsticks in the picture form nine squares. Remove three of them so that there are exactly five squares left and each matchstick remains a part of some square. Find the maximal possible sum of numbers assigned to such a triplet of removed matches.\n\n<img src=\"/static/naboj/matchsticks-8aea7496451c273a.svg\" alt=\"Diagram for this problem\">",
+   "answer": "50",
+   "figures": 1
+  },
+  {
+   "num": 16,
+   "md": "Lukáš has a bottle of height $21$. It consists of a cylinder of height $16$ and an irregular shape at the bottleneck. Lukáš partly filled the bottle with water. He figured out that the water reached a height of $13$. Then he turned the closed bottle upside down and noticed that the water reached a height of $14$. Calculate the percentage of the volume of the bottle that was filled with water.\n\n<img src=\"/static/naboj/rotated_bottle-79454e859b62ec99.svg\" alt=\"Diagram for this problem\">",
+   "answer": "65",
+   "figures": 1
+  },
+  {
+   "num": 17,
+   "md": "Ondra lives in Hexagonia, a city in which all streets are $1\\,\\text{km}$ long sides of three regular hexagons. He wants to pick up his girlfriend first and then go to the cinema with her. On the picture, Ondra starts at point $A$, his girlfriend lives at point $B$ and the cinema is located at point $C$. He does not want to walk any of the streets twice. What is the sum of the lengths of all possible paths he can take (in kilometers)?\n\n<img src=\"/static/naboj/hexagonia-b22da0728cb0cb40.svg\" alt=\"Diagram for this problem\">",
+   "answer": "28",
+   "figures": 1
+  },
+  {
+   "num": 18,
+   "md": "There are two guards patrolling along rectangular routes, as shown in the picture. They walk at a constant speed, passing from one marked checkpoint to its neighbor in one minute. After how many minutes will they meet for the first time?\n\n<img src=\"/static/naboj/Meeting_guards-60fe1d58b1be5924.svg\" alt=\"Diagram for this problem\">",
+   "answer": "44",
+   "figures": 1
+  },
+  {
+   "num": 19,
+   "md": "Positive integers $a$, $b$, and $c$ satisfy the equations\n\n$\\begin{array}{cccc} \\sqrt{a^2+b^2-172} & =c,\\qquad & & \\qquad \\\\ \\sqrt{c^2+b^2-220} & =a.\\qquad & & \\qquad \\end{array}$What is the largest possible value of their sum $a+b+c$?",
+   "answer": "26",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Take a circle, then inscribe and circumscribe two regular hexagons. What part of the area of the circumscribed hexagon is covered by the inscribed hexagon?",
+   "answer": "\\frac{3}{4}",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "We call the $n$-th birthday a square birthday if $n>1$ and whenever a prime number $p$ divides $n$, then also $p^2$ divides $n$. For example, $n=8=2^3$ works, while $n=56=8\\cdot 7$ does not. This year, Grandpa Jefo celebrated his $196$th birthday. How many square birthdays has he lived through?",
+   "answer": "20",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "The rip-off mathematical contest Mathematical Charge has been ongoing for $10$ years. In year $n$, the number of questions in the contest was $n+2$, all being numbered in the usual way from $1$ to $n+2$. For the $11$-th edition of the contest, the organizers want to take one question from each of the previous years so that they can form a test of $10$ questions numbered $1$ to $10$, using the already existing numbers. How many different tests could they create, assuming no two questions from the previous contests are identical?",
+   "answer": "13122",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "Determine the smallest positive integer that has 1 as its first digit and the following property: When the digit 1 is relocated to the end of the number, the resulting number is three times the original number.Here is an example of relocating the first digit: $174\\to 741$.",
+   "answer": "142857",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "The picture shows a configuration of two pairs of congruent squares (of positive sidelengths), with the two marked points having distance one. What is the sum of the areas of the four squares?\n\n<img src=\"/static/naboj/Squares_two_sizes-5315115bc3e18eaf.svg\" alt=\"Diagram for this problem\">",
+   "answer": "58",
+   "figures": 1
+  },
+  {
+   "num": 25,
+   "md": "Climber Christian is being lowered off the top of a vertical wall. This means that he is tied to one end of the rope, which goes through a fixed point on the top of the wall and then down to Lukas, who stands on the ground and lets the rope slip in a controlled way. The rope is elastic, and Christian’s weight makes its loaded part (between him and Lukas) stretch by $20\\,\\%$. The rope has a mark in the middle, and as Christian is being lowered off, he meets that mark at one third of the height of the wall above the ground. He is relieved, as this assures him that the rope is long enough, and he starts wondering how high the wall actually is. When he touches the ground and the rope has not gone slack yet, there are still $10$ meters of loose rope left. Neglecting the heights of the people and lengths of the knots used, what is the height of the wall in meters?",
+   "answer": "18",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "A drawer contains $n$ socks. When two socks are drawn randomly without replacement, the probability that both of them are black is $2/15$. What is the smallest possible value of $n$?",
+   "answer": "10",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Find the largest integer satisfying the following conditions:\n- it has exactly seven digits,\n- no two digits are the same,\n- it is a multiple of $11$.",
+   "answer": "9876504",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "Consider a quadrilateral $ABCD$ with side lengths $AB=5$, $BC=3$, and $CD=10$. The measure of the internal angle at $B$ is $240^{\\circ}$, while the one at $C$ is $60^{\\circ}$. Calculate the length $AD$.",
+   "answer": "13",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "How many ordered quadruples $(a,b,c,d)$ of positive integers satisfy the equation$2024=(2+a)\\cdot (0+b)\\cdot (2+c)\\cdot (4+d)?$",
+   "answer": "18",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Let $x$ and $y$ be positive integers such that$2^x\\cdot 3^y=(24^{\\frac{1}{2}+\\frac{1}{3}+\\frac{1}{4}+\\cdots +\\frac{1}{60}})\\cdot {(24^{\\frac{1}{3}+\\frac{1}{4}+\\frac{1}{5}+\\cdots +\\frac{1}{60}})}^2\\cdot {(24^{\\frac{1}{4}+\\frac{1}{5}+\\frac{1}{6}+\\cdots +\\frac{1}{60}})}^3\\cdots {(24^{\\frac{1}{60}})}^{59}.$\n\nDetermine $x+y$.",
+   "answer": "3540",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "Annie loves apples, especially sequences of red and green apples of length $18$ arranged in such a way that each dozen of consecutive apples contains at least seven green apples. How many such sequences containing at most eight green apples in total exist?",
+   "answer": "21",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Fero has coins with values of $1\\,ct$, $2\\,ct$, and $5\\,ct$. He has $33$ of the $1\\,ct$ type, $106$ of the $2\\,ct$ and $31$ of the $5\\,ct$ type. He wants to split them into two piles with the same number of coins and the same value and give one of the piles to his sister. In how many ways could he do this? Coins of the same value are considered indistinguishable.",
+   "answer": "12",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "In the figure, an equilateral triangle, a regular pentagon, and a rectangle are such that some of their vertices are on a circle (only a part of which is shown). Find the measure of the marked angle in degrees.\n\n<img src=\"/static/naboj/angle_chasing_ellipse-798453360ae316ab.svg\" alt=\"Diagram for this problem\">",
+   "answer": "36^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 34,
+   "md": "In how many ways can we place $9$ rooks on a $4\\times 4$ chessboard such that each rook is attacked by some other rook? Two rooks attack each other if they are in the same row or column.",
+   "answer": "11296",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "Find the largest positive integer $N$ that is not a prime number and all its divisors except for $N$ itself are smaller than $100$.",
+   "answer": "9409",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "In Line City, there are three bus lines, a central station, and bus stops numbered by positive integers $1,2,3,\\ldots \\,$ All three lines start at the central station, denoted as $c$ in the figure, and then pass all the stops in increasing order. Line $A$ stops at all of them (numbers $1,2,3,\\ldots \\,$), line $B$ stops at every second one (numbers $2,4,6,\\ldots \\,$), and line $C$ stops only at every third stop (numbers $3,6,9,\\ldots \\,$). Danko starts his journey at the central station, picks a bus and aims to travel to stop nr. $17$. At every station where his current bus stops, he can either get off the bus and take another one or continue on the same bus to its next stop. In how many ways can Danko reach his final destination if journeys differing only in waiting times are considered to be identical?\n\n<img src=\"/static/naboj/bus_change-473653ae829be9a7.svg\" alt=\"Diagram for this problem\">",
+   "answer": "845",
+   "figures": 1
+  },
+  {
+   "num": 37,
+   "md": "By $\\lfloor x\\rfloor$ we denote the largest integer that is not greater than the real number $x$. Let $a_1,a_2,\\ldots \\,$ be a sequence of real numbers such that $a_1=\\sqrt{3}$ and for each $n\\ge 1$, we have$a_{n+1}=\\lfloor a_n\\rfloor +\\frac{1}{a_n-\\lfloor a_n\\rfloor }.$\n\nWhat is the value of $a_{2024}$?",
+   "answer": "3034+\\frac{\\sqrt{3}+1}{2}",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "There is a square billiard table $10\\times 10$ with two balls, as shown in the picture. Each ball is dimensionless (a point), always moves straight, and when it hits a wall, it bounces off at the same angle. Consider all the paths, in which ball $A$ bounces off exactly two walls before hitting ball $B$ and compute the sum of squares of lengths of these paths.\n\n<img src=\"/static/naboj/Billiard-757deb2abfcfb0b2.svg\" alt=\"Diagram for this problem\">",
+   "answer": "2520",
+   "figures": 1
+  },
+  {
+   "num": 39,
+   "md": "Let $x\\parallel y$ denote a concatenation of two positive integers, that is, a number obtained by first writing out the digits of $x$ as they appear in $x$ and then doing the same for $y$; for example, $3\\parallel 4=34$, $24\\parallel 5=245$, and $20\\parallel 24=2024$. A positive integer $n$ is called threevisible if there exist three pairwise distinct positive integers (without leading zeros) $a$, $b$, and $c$ such that $n=a\\parallel b\\parallel c$ and $a$ divides $b$ and $b$ divides $c$. What is the largest threevisible five-digit number?",
+   "answer": "94590",
+   "figures": 0
+  },
+  {
+   "num": 40,
+   "md": "By writing $S_x$, a string of digits with a subscript $x$ (some positive integer larger than all used digits), we indicate that base $x$ should be used to interpret the string. For example $242_7=2\\cdot 7^2+4\\cdot 7+2=128_{10}=10000000_2$. Find the sum of all integers $x>5$ for which the statement\n\n$2024_x\\text{ is divisible by }15_x$holds true.",
+   "answer": "471",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "We have two boxes: the first one contains five perfect light bulbs and nine faulty ones, whereas the second one contains nine perfect and five faulty bulbs. The perfect bulbs work always, whereas the faulty ones only with a probability $p$ (where $01.A randomly chosen bulb from the first box works.2.Two randomly chosen bulbs from the second box both work.",
+   "answer": "7/20",
+   "figures": 0
+  },
+  {
+   "num": 42,
+   "md": "Determine the volume of the body shown below, formed by three identically trimmed cylindrical tubes. The axes of the cylinders meet at the vertices of an equilateral triangle. The side lengths of the inmost and outmost contours (also equilateral triangles) are given.\n\n<img src=\"/static/naboj/triangle_frame-5473112b4883ef74.svg\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{117\\pi }{4}",
+   "figures": 1
+  },
+  {
+   "num": 43,
+   "md": "Ten pairwise distinct positive integers are written in a row so that\n- the sum of any two consecutive numbers is divisible by $3$,\n- the sum of any three consecutive numbers is divisible by $2$.\n\nWhat is the smallest possible sum of the ten numbers?",
+   "answer": "78",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "Sophia is playing around with fractions. She wants to determine positive integers $a,\\,b$ fulfilling$\\frac{2020}{2024}such that $a+b$ is minimal. Do the same as Sophia and give this minimal sum $a+b$ as the result.",
+   "answer": "553",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "The floor of a tent has the shape of a triangle with side lengths of $1.3$, $2$, and $2.1$ meters. The manufacturer wants to advertise that a person of height $h$ can lie there arbitrarily in the sense that every point of the floor belongs to a possible sleeping position (a segment of length at least $h$ contained in the triangle). How much (in meters) can $h$ be at most?",
+   "answer": "\\frac{126}{65}",
+   "figures": 0
+  },
+  {
+   "num": 46,
+   "md": "Find the largest positive integer $q$ such that for any positive integer $n\\ge 55$, the number $q$ divides the product$n(n+4)(n-23)(n-54)(n+63).$",
+   "answer": "40",
+   "figures": 0
+  },
+  {
+   "num": 47,
+   "md": "Adam, Bea, Charles, Daniel, and Erik are attending two courses. Adam and Bea attend only the first course, Charles and Erik attend only the other one, while Daniel attends both. Roberta knows that each course is attended by three students, but not by which three. So she asks everyone to point a finger randomly at a classmate from any of their courses (i.e., Daniel will choose each of the other four people with probability $\\frac{1}{4}$, etc.). What is the probability that it will be possible for Roberta to figure out that Daniel is the one attending both courses?",
+   "answer": "\\frac{3}{4}",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "Function $f:{\\mathbb{R}}_{\\ge 0}\\to {\\mathbb{R}}_{\\ge 0}$ satisfies1.$f(x)=x^2$ for all $0\\le x2.$f(x+1)=f(x)+x+1$ for all non-negative real $x$.Find all values of $x$ such that $f(x)=482$.",
+   "answer": "15+11\\cdot \\sqrt{2}",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "In the picture, there are two squares and a marked pair of equal angles. Determine the size of the missing angle in degrees.\n\n<img src=\"/static/naboj/Two_squares_angle-b3464f332d0e3b75.svg\" alt=\"Diagram for this problem\">",
+   "answer": "112.5",
+   "figures": 1
+  },
+  {
+   "num": 50,
+   "md": "Ondra got bored of traditional operations like addition and multiplication. So he made up his own operation, starification. This operation, denoted by $a\\star b$, is defined on real numbers and has the following properties:1.$(a+b)\\star c=(a\\star c)+(b\\star c)$,2.$a\\star (b+c)=(a\\star b)\\star c$.Given that $3\\star 2=54$, find the value of $5\\star 4$.",
+   "answer": "1620",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "Marek painted squares of a grid $10\\times 11$ black or white so that each square has at most one neighbouring square (two squares are neighbouring if they share an edge) of the same colour. In how many ways could he do it? Two such coloured grids that look the same only after a rotation are considered different.",
+   "answer": "464",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "Helena learned about moving averages. She took her favourite sequence, the Fibonacci sequence ${\\{F_k\\}}_{k=0}^{\\infty}$, which satisfies $F_n=F_{n-1}+F_{n-2}$ with $F_0=0$ and $F_1=1$, and made a sequence ${\\{m_k\\}}_{k=6}^{2024}$ of moving averages, which satisfies $m_k=\\frac{F_k+F_{k-1}+\\cdots +F_{k-6}}{7}$. How many terms of the sequence ${\\{m_k\\}}_{k=6}^{2024}$ are integers?",
+   "answer": "252",
+   "figures": 0
+  },
+  {
+   "num": 53,
+   "md": "Inside a circular sector with a central angle of $60^{\\circ}$, another circular sector is inscribed, and this is done once more, as in the picture. Determine the ratio of the radii of the smallest and largest sectors.\n\n<img src=\"/static/naboj/sector_inside_sector-9b51b9da8e38eba8.svg\" alt=\"Diagram for this problem\">",
+   "answer": "\\sqrt{39}/8",
+   "figures": 1
+  },
+  {
+   "num": 54,
+   "md": "There are $2024$ hexagonal tiles in the bee hive. In the centre, there is $1\\,ml$ of honey. In a spiral pattern, as shown in the figure, there is an increasing volume of honey until the last tile has $2024\\,ml$ of honey. Queen Bee decides that she wants to build a highway from the centre tile directly outwards, as shown by the grey colour in the figure. To do that, all the honey from the grey tiles needs to be removed. How much honey (in millilitres) needs to be relocated to build this project?\n\n<img src=\"/static/naboj/honey_highway-a622cb507c48ce67.svg\" alt=\"Diagram for this problem\">",
+   "answer": "17928",
+   "figures": 1
+  },
+  {
+   "num": 55,
+   "md": "How many distinct integers occur in the list$\\lfloor \\frac{1^2}{2024}\\rfloor ,\\lfloor \\frac{2^2}{2024}\\rfloor ,\\ldots ,\\lfloor \\frac{2024^2}{2024}\\rfloor ,$\n\nwhere $\\lfloor x\\rfloor$ denotes the greatest integer less than or equal to $x$?",
+   "answer": "1519",
+   "figures": 0
+  },
+  {
+   "num": 56,
+   "md": "How many ordered $4$-tuples $(a,b,c,d)$ of pairwise distinct numbers $a,b,c,d\\in \\{1,2,\\ldots ,17\\}$ are there such that $a-b+c-d$ is divisible by $17$?",
+   "answer": "3808",
+   "figures": 0
+  },
+  {
+   "num": 57,
+   "md": "Let $ABCD$ be a rectangle and a point $E$ on side $CD$, such that $2DE=EC$. Let $F$ be an intersection of segments $BD$ and $AE$. Given that $\\angle DFA=45^{\\circ}$, determine the ratio $\\frac{AD}{AB}$.",
+   "answer": "\\frac{\\sqrt{7}-2}{3}",
+   "figures": 0
+  },
+  {
+   "num": 58,
+   "md": "Let $P(x)$ be a polynomial of degree $10$ with integer coefficients such that it has only real roots and $P(x)$ divides the polynomial $P(P(x)+2x-4)$. Find the value of $\\frac{P(2024)}{P(206)}$.Note: Here we say that a polynomial $P(x)$ divides a polynomial $Q(x)$ if $P(x)$ and $Q(x)$ have integer coefficients and there exists a polynomial $R(x)$ with integer coefficients such that $Q(x)=R(x)\\cdot P(x)$.",
+   "answer": "10000000000",
+   "figures": 0
+  },
+  {
+   "num": 59,
+   "md": "Joe is standing in the circle of $2024$ people labeled clockwise by numbers $1,2,\\ldots ,2024$. They are playing with a frisbee. Person in place $1$ throws it to the person in place $3$, then they throw it to the person in place $5$, and so on. Each person throws the disc to the person next to the one left of them (so they skip one person). The skipped person is now angry that they have not played and leave the circle. This process repeats until the last two people are playing. If Joe wants to be one of those two people in the end, where should he stand in the beginning? Find the sum of numbers of these positions.",
+   "answer": "2978",
+   "figures": 0
+  },
+  {
+   "num": 60,
+   "md": "Ondra is throwing frisbee with his three friends. They obey this rule: You cannot pass the disc back to the person who passed the disk to you in the previous turn. Ondra started the game and after ten turns, the disk was held again by Ondra. In how many ways could the ten passes be completed?",
+   "answer": "414",
+   "figures": 0
+  },
+  {
+   "num": 61,
+   "md": "A point $D$ on side $AB$ of triangle $ABC$ is such that $\\angle ACD=11.3^{\\circ}$ and $\\angle DCB=33.9^{\\circ}$. Furthermore, $\\angle CBA=97.4^{\\circ}$. Find $\\angle AED$, where $E$ is a point on $AC$ such that $EC=BC$.",
+   "answer": "41.3^{\\circ}",
+   "figures": 0
+  },
+  {
+   "num": 62,
+   "md": "The real numbers $a>b>1$ satisfy the inequality${(ab+1)}^2+{(a+b)}^2\\le 2(a+b)(a^2-ab+b^2+1).$\n\nDetermine the minimum possible value of$\\frac{\\sqrt{a-b}}{b-1}.$",
+   "answer": "\\frac{1}{\\sqrt{2}}",
+   "figures": 0
+  },
+  {
+   "num": 63,
+   "md": "Let $x$, $y$, $z$ be distinct non-zero integers such that$\\frac{{(x-1)}^2}{z}+\\frac{{(y-1)}^2}{x}+\\frac{{(z-1)}^2}{y}=\\frac{{(x-1)}^2}{y}+\\frac{{(y-1)}^2}{z}+\\frac{{(z-1)}^2}{x}.$\n\nFind the minimum possible value of $|64x+19y+4z|$.",
+   "answer": "7",
+   "figures": 0
+  }
+ ],
+ "warnings": []
+}

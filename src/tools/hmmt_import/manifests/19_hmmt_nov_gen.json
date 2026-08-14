@@ -1,0 +1,93 @@
+{
+ "contest_key": "hmmt_nov_gen",
+ "year": 2019,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2019/nov/gen/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2019/nov/gen/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [
+  "problem 6: answer '(2,2),(12,17),(17,12)' will only match as an exact string"
+ ],
+ "usage": {
+  "input_tokens": 12151,
+  "output_tokens": 1496
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Dylan has a $100 \\times 100$ square, and wants to cut it into pieces of area at least $1$. Each cut must be a straight line (not a line segment) and must intersect the interior of the square. What is the largest number of cuts he can make?",
+   "answer": "9999",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Meghana writes two (not necessarily distinct) primes $q$ and $r$ in base $10$ next to each other on a blackboard, resulting in the concatenation of $q$ and $r$ (for example, if $q = 13$ and $r = 5$, the number on the blackboard is now $135$). She notices that three more than the resulting number is the square of a prime $p$. Find all possible values of $p$.",
+   "answer": "5",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Katie has a fair $2019$-sided die with sides labeled $1, 2, \\ldots, 2019$. After each roll, she replaces her $n$-sided die with an $(n+1)$-sided die having the $n$ sides of her previous die and an additional side with the number she just rolled. What is the probability that Katie's $2019^{\\text{th}}$ roll is a $2019$?",
+   "answer": "\\frac{1}{2019}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "In $\\triangle ABC$, $AB = 2019$, $BC = 2020$, and $CA = 2021$. Yannick draws three regular $n$-gons in the plane of $\\triangle ABC$ so that each $n$-gon shares a side with a distinct side of $\\triangle ABC$ and no two of the $n$-gons overlap. What is the maximum possible value of $n$?",
+   "answer": "11",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Let $a, b, c$ be positive real numbers such that $a \\le b \\le c \\le 2a$. Find the maximum possible value of\n$$\\frac{b}{a} + \\frac{c}{b} + \\frac{a}{c}.$$",
+   "answer": "\\frac{7}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Find all ordered pairs $(a,b)$ of positive integers such that $2a+1$ divides $3b-1$ and $2b+1$ divides $3a-1$.",
+   "answer": "(2,2),(12,17),(17,12)",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "In Middle-Earth, nine cities form a $3$ by $3$ grid. The top left city is the capital of Gondor and the bottom right city is the capital of Mordor. How many ways can the remaining cities be divided among the two nations such that all cities in a country can be reached from its capital via the grid-lines without passing through a city of the other country?",
+   "answer": "30",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Compute the number of ordered pairs of integers $(x, y)$ such that $x^2 + y^2 < 2019$ and\n$$x^2 + \\min(x, y) = y^2 + \\max(x, y).$$",
+   "answer": "127",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $ABCD$ be an isosceles trapezoid with $AD = BC = 255$ and $AB = 128$. Let $M$ be the midpoint of $CD$ and let $N$ be the foot of the perpendicular from $A$ to $CD$. If $\\angle MBC = 90^\\circ$, compute $\\tan \\angle NBM$.",
+   "answer": "\\frac{120}{353}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "An <em>up-right path</em> between two lattice points $P$ and $Q$ is a path from $P$ to $Q$ that takes steps of $1$ unit either up or to the right. A lattice point $(x, y)$ with $0 \\leq x, y \\leq 5$ is chosen uniformly at random. Compute the expected number of up-right paths from $(0,0)$ to $(5,5)$ not passing through $(x, y)$.",
+   "answer": "175",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

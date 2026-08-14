@@ -1,0 +1,168 @@
+{
+ "contest_key": "intbee_regular",
+ "year": 2022,
+ "category": "MIT Integration Bee Regular Season",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int_0^{100} \\left\\lceil \\sqrt{x} \\right\\rceil \\,dx$$",
+   "answer": "715",
+   "printed_label": "Regular Season",
+   "printed_num": 1,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int \\frac{\\log(1+x)}{x^2}\\,dx$$",
+   "answer": "\\log(x) - \\frac{(x+1)\\log(x+1)}{x}",
+   "printed_label": "Regular Season",
+   "printed_num": 2,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_{\\frac{\\pi}{2}-1}^{\\frac{\\pi}{2}+1} \\cos(\\arcsin(\\arccos(\\sin(x))))\\,dx$$",
+   "answer": "\\frac{\\pi}{2}",
+   "printed_label": "Regular Season",
+   "printed_num": 3,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\int_{-2}^{2}\\left|(x-2)(x-1)x(x+1)(x+2)\\right|\\,dx$$",
+   "answer": "\\frac{19}{3}",
+   "printed_label": "Regular Season",
+   "printed_num": 4,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int 2020\\sin^{2019}(x)\\cos^{2019}(x)-8084\\sin^{2021}(x)\\cos^{2021}(x)\\,dx$$",
+   "answer": "\\sin^{2020}(x)\\cos^{2022}(x)-\\sin^{2022}(x)\\cos^{2020}(x)",
+   "printed_label": "Regular Season",
+   "printed_num": 5,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 6,
+   "md": "$$\\int \\frac{3x^3+2x^2+1}{\\sqrt[3]{x^3+1}}\\,dx$$",
+   "answer": "(x+1)(x^3+1)^{\\frac{2}{3}}",
+   "printed_label": "Regular Season",
+   "printed_num": 6,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 7,
+   "md": "$$\\int \\frac{1}{\\sin^4 x \\cos^4 x}\\,dx$$",
+   "answer": "-8\\cot 2x - \\frac{8}{3}\\cot^3 2x",
+   "printed_label": "Regular Season",
+   "printed_num": 7,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 8,
+   "md": "$$\\int \\frac{x+\\sin x}{1+\\cos x}\\,dx$$",
+   "answer": "x\\tan\\frac{x}{2}",
+   "printed_label": "Regular Season",
+   "printed_num": 8,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 9,
+   "md": "$$\\int \\sinh^3 x \\cosh^2 x \\,dx$$",
+   "answer": "\\frac{1}{5}\\left(\\sinh^2 x - \\frac{2}{3}\\right)\\cosh^3 x",
+   "printed_label": "Regular Season",
+   "printed_num": 9,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 10,
+   "md": "$$\\int 4^x 3^{2^x}\\,dx$$",
+   "answer": "\\frac{3^{2^x}}{\\log 2}\\left(\\frac{2^x}{\\log 3}-\\frac{1}{(\\log 3)^2}\\right)",
+   "printed_label": "Regular Season",
+   "printed_num": 10,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 11,
+   "md": "$$\\int \\frac{\\cos(x)-\\sin(x)}{2+\\sin(2x)}\\,dx$$",
+   "answer": "\\arctan(\\sin(x)+\\cos(x))",
+   "printed_label": "Regular Season",
+   "printed_num": 11,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 12,
+   "md": "$$\\int \\frac{\\sec^2(1+\\log x) - \\tan(1+\\log x)}{x^2}\\,dx$$",
+   "answer": "\\frac{\\tan(1+\\log x)}{x}",
+   "printed_label": "Regular Season",
+   "printed_num": 12,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 13,
+   "md": "$$\\int_0^1 \\sqrt{\\frac{1}{x}\\log\\frac{1}{x}}dx$$",
+   "answer": "\\sqrt{2\\pi}",
+   "printed_label": "Regular Season",
+   "printed_num": 13,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 14,
+   "md": "$$\\sum_{n=2}^{\\infty}\\int_0^{\\infty}\\frac{(x-1)x^n}{1+x^n+x^{n+1}+x^{2n+1}}\\,dx$$",
+   "answer": "\\frac{\\pi}{2}-1",
+   "printed_label": "Regular Season",
+   "printed_num": 14,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 15,
+   "md": "$$\\int_0^{2\\pi} \\left(1-\\cos(x)\\right)^5 \\cos(5x)\\,dx$$",
+   "answer": "-\\frac{\\pi}{16}",
+   "printed_label": "Regular Season",
+   "printed_num": 15,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 16,
+   "md": "$$\\int_0^{10} \\lceil x \\rceil \\left( \\max_{k \\in \\mathbb{Z}_{\\geq 0}} \\frac{x^k}{k!} \\right) \\, dx$$",
+   "answer": "\\frac{10^{10}}{9!}",
+   "printed_label": "Regular Season",
+   "printed_num": 16,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 17,
+   "md": "$$\\int \\frac{4\\sin x + 3\\cos x}{3\\sin x + 4\\cos x}\\,dx$$",
+   "answer": "\\frac{24x - 7\\log(3\\sin x + 4\\cos x)}{25}",
+   "printed_label": "Regular Season",
+   "printed_num": 17,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 18,
+   "md": "$$\\int_{-1}^{1}\\sqrt{4-(1+|x|)^2}-\\left(\\sqrt{3}-\\sqrt{4-x^2}\\right)dx$$",
+   "answer": "2\\pi-2\\sqrt{3}",
+   "printed_label": "Regular Season",
+   "printed_num": 18,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 19,
+   "md": "$$\\int x^2 \\sin(\\log x)\\,dx$$",
+   "answer": "\\frac{x^3}{10}\\left(3\\sin(\\log x) - \\cos(\\log x)\\right)",
+   "printed_label": "Regular Season",
+   "printed_num": 19,
+   "source_pdf": "main_2022_regular_season.pdf"
+  },
+  {
+   "num": 20,
+   "md": "$$\\int_0^\\infty (36x^5 - 12x^6 + x^7)e^{-x}\\,dx$$",
+   "answer": "720",
+   "printed_label": "Regular Season",
+   "printed_num": 20,
+   "source_pdf": "main_2022_regular_season.pdf"
+  }
+ ],
+ "warnings": []
+}

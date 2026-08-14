@@ -1,0 +1,315 @@
+{
+ "contest_key": "naboj",
+ "year": 2021,
+ "edition": 24,
+ "source_page": "https://math.naboj.org/gb/en/archive/24/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "When asked about her age, grandmother Mary gives the answer in a puzzle: I have five children and they are of different age, each $4$ years apart. I had my first child when I was $21$ years old, and now my youngest child is $21$. Find the age of grandma.",
+   "answer": "58",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "An old windmill propeller consisting of five triangular blades is formed by five solid line segments of equal length, whose midpoints all lie at point $S$ and whose endpoints are connected as in the picture. Determine the size of the angle denoted by the question mark in degrees.\n\n<img src=\"/static/naboj/Windmill-a640dc5e52f2990a.png\" alt=\"Diagram for this problem\">",
+   "answer": "56",
+   "figures": 1
+  },
+  {
+   "num": 3,
+   "md": "Students have an opportunity to take part in three different athletics competitions. Each student has to take part in at least one competition. In the end, 22 students have chosen the sprint race, 13 students have gone for the long jump and 15 students have taken part in the shot put competition. Furthermore, we know that 8 students have selected the sprint race and the long jump, 7 students have chosen the sprint race and the shot put, and 6 students have decided in favor of long jump and shot put. There are 3 very ambitious students who have taken part in all three competitions. How many students are there in this class?",
+   "answer": "32",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "A number is called super-even if all of its digits are even. How many five-digit super-even numbers are there such that when added to $24680$ the result is also super-even?",
+   "answer": "90",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Once upon a time there was a wise King. His castle was in the centre of four concentric circular walls of radii $50$, $100$, $150$, $200$ and the land surrounded by the largest wall was used as the castle grounds (including the land inside the other walls). There were peaceful times, so he decided to tear down all four walls and build only one circular wall, again with his castle as the center, of maximal possible radius from the material of the old ones. What is the ratio of the area of the new castle grounds and the area of the old one (as a number greater or equal to one)?",
+   "answer": "\\frac{25}{4}",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "Zoe is trying to open a lock. She knows the following about its four-digit code:\n- all of its digits are different,\n- $137$ and $17$ divide it,\n- the sum of its digits is the smallest possible prime.\n\nWhat is the code?",
+   "answer": "9316",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "There are four polygons on the table – an equilateral triangle with unit side length and three other congruent regular polygons with unit side lengths as well. Every two of the four polygons share exactly one side and no two of them overlap. What is the perimeter of the resulting shape, not counting the shared sides?",
+   "answer": "27",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "There is an equilateral triangle with several marked points (including its three vertices) on its boundary dividing each of its sides into $2021$ congruent segments. Determine the number of all equilateral triangles with vertices in these marked points. The figure shows one of such triangles in case that each side of the given equilateral triangle was divided into $6$ congruent parts.\n\n<img src=\"/static/naboj/Number_eqilateral_trig-1-f7189e806a6a69c9.png\" alt=\"Diagram for this problem\">",
+   "answer": "8081",
+   "figures": 1
+  },
+  {
+   "num": 9,
+   "md": "Veronica cuts off the four corners of a square sheet of paper in such a way that a regular octagon remains. The cut off material has a total area $300$. What is the side length of the regular octagon?",
+   "answer": "\\sqrt{300}",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Find the largest three-digit positive integer $n$ with the following properties:\n- the sum of digits of $n$ is $16$,\n- the product of digits of $n$ is not $0$, but the units digit of this product is $0$,\n- the sum of digits of the product of digits of $n$ is $3$.",
+   "answer": "853",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Exactly five digits are to be removed from the number $6437051928$ so that the resulting five-digit number is the largest possible. What will the resulting number be?",
+   "answer": "75928",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Let $n$ be a positive integer. Now consider the increasing sequence $S_n$ starting with $1$ and having constant difference $n$ between one term and the next term. For instance, $S_2$ is the sequence $1,3,5,\\ldots$ For how many values of $n$ does $S_n$ contain the number $2021$?",
+   "answer": "12",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "There is a straight $90$-meter-long corridor with ten windows, each two neighbouring being $10$ meters apart. Tommy placed seven robots by seven different windows, and switched them all on at the same time. When switched on, each robot moves at a constant speed of $10$ meters in a minute in one of the two directions until it reaches the end of the corridor where it instantly turns and continues in the same manner in the opposite direction. Tommy was measuring the time until the first moment when every robot met all the others. Determine the largest possible value he could have measured in seconds.",
+   "answer": "510",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Inside the parallelogram $ABCD$ there is a point $P$ such that the area of the triangle $CDP$ is three times the area of the triangle $BCP$ and one third the area of the triangle $APD$. Find the area of the triangle $ABP$ if the area of the triangle $CDP$ is $18$.\n\n<img src=\"/static/naboj/parallelogram-a6e98c19260f98fb.png\" alt=\"Diagram for this problem\">",
+   "answer": "42",
+   "figures": 1
+  },
+  {
+   "num": 15,
+   "md": "Dividing $1058$, $1486$ and $2021$ by a certain positive integer $d>1$ leaves always the same remainder. Find the number $d$.",
+   "answer": "107",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "In the football stadium the substitutes’ bench has fourteen single chairs. The new management of the team consisting of coach, assistant coach, manager and physiotherapist wants to become acquainted with all the players. Therefore, during the game they want to sit on the bench among the ten substitute players in such a way that each member of the management sits between two players. In how many ways can the members of the management choose their four chairs to achieve this?Note: Using two different orders on the same four chairs counts as two different ways.",
+   "answer": "3024",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "A regular pyramid has a square base of area $1$. The surface area of the whole pyramid equals $3$. What is its volume?",
+   "answer": "\\frac{\\sqrt{3}}{6}",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "The magical Cana machine transforms liquids. If it gets pure water, it converts $6\\quad \\%$ of it to wine and keeps the remaining $94\\quad \\%$ unchanged. If it gets pure wine, it converts $10\\quad \\%$ of it to water and keeps the remaining $90\\quad \\%$ unchanged. If it gets a mixture, it acts on the components separately as described above. Mary bought water and wine, $6000$ liters in total, and poured everything into her Cana machine. After the machine had stopped, Mary realised that the mixture remained unchanged. How many litres of wine were there?",
+   "answer": "2250",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "The figure shows an equilateral triangle with its incircle and its circumcircle. Find the area of the shaded region, if the area of the circumcircle is $140$.\n\n<img src=\"/static/naboj/circles_2-1f1ab3027f8807f5.png\" alt=\"Diagram for this problem\">",
+   "answer": "35",
+   "figures": 1
+  },
+  {
+   "num": 20,
+   "md": "If the product of $2021$ positive integers equals twice their sum, what is the largest possible value of one of them?",
+   "answer": "4044",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "The nine small triangles in the picture below are to be filled-in with distinct positive integers such that any two numbers in triangles sharing a side have a common divisor greater than 1. What is the smallest possible sum of the nine numbers filled in?\n\n<img src=\"/static/naboj/triangle_cells-c65f8b6f08a60128.png\" alt=\"Diagram for this problem\">",
+   "answer": "59",
+   "figures": 1
+  },
+  {
+   "num": 22,
+   "md": "Lotta is repeatedly drawing the same house: it consists of two congruent squares and an isosceles right-angled triangle serves as the roof. Each new house is put in line next to the existing ones. Here you can see her first three houses:\n\n<img src=\"/static/naboj/triangles_in_houses-d4ed4dcb34d293b2.png\" alt=\"Diagram for this problem\">\n\nWhat is the minimum number of houses she has to draw in order to count at least 2021 triangles in her drawing?",
+   "answer": "93",
+   "figures": 1
+  },
+  {
+   "num": 23,
+   "md": "Each of the five triangles $N$, $\\text{á}$, $b$, $o$, $j$ has the same area. Find $AB$ if $CD=5$.\n\n<img src=\"/static/naboj/naboj_triangle-5331dbf1a764563a.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{15}{4}",
+   "figures": 1
+  },
+  {
+   "num": 24,
+   "md": "Anna has a large rectangular sheet of paper with side lengths $2155$ and $2100$. She cuts off a strip of width $1$ along the longer side, then, continuing clockwise, a strip of width $2$ along the shorter side and again a strip of width $3$ along the longer side. She continues to cut off strips of widths increasing by one as long as this is possible, see the following picture.\n\n<img src=\"/static/naboj/paper_cutting-976715e4342438d1.png\" alt=\"Diagram for this problem\">\n\nEventually, she ends up with a rectangle from which she cannot cut off any strip of increasing width anymore. Find the area of this rectangle.",
+   "answer": "6375",
+   "figures": 1
+  },
+  {
+   "num": 25,
+   "md": "One of two identical rings of radius $4$ and unknown width $w$ lies horizontally on a table while the second one is oriented vertically, it touches the first one at exactly four points (see the figure) and its lowest point lies at the height $1$ above the table. What is $w$?\n\n<img src=\"/static/naboj/rings-5db26c1c03f488ed.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{10}{3}",
+   "figures": 1
+  },
+  {
+   "num": 26,
+   "md": "A polynomial of degree $14$ has integer coefficients, the leading one being positive, and $14$ distinct integer roots. Its value $p$ at zero is positive. Determine the lowest possible $p$.",
+   "answer": "29030400",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Beata writes the digits $4$, $5$ and $7$ using two strokes and every other digit using one stroke. How many strokes does she use when she writes all integers from $1$ to $2021$ including these two numbers?",
+   "answer": "8783",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "The table below should be filled with the numbers $1,1,2,2,\\ldots ,8,8$ in such a way that for every used number $n$ there are exactly $n$ other cells between the two occurrences of $n$. Three of these numbers are already placed in advance:$6$$7$$2$\n\nInsert the remaining numbers according to the rules and give the $4$-digit integer number in the shaded area as a solution. For $1,1,2,2,3,3$ a correctly filled example would be:$3$$1$$2$$1$$3$$2$",
+   "answer": "3845",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "A convex hexagon $ABCDEF$ with intersection $G$ of its diagonals $BE$ and $CF$ satisfies the following properties as indicated in the sketch: $AB=7.5$, $BG=5$, $GE=3$, $GF=4.8$, $\\angle BAF=\\angle CDE$, $\\angle ABG=50^{\\circ}$, $\\angle CBG=65^{\\circ}$, $AB$ is parallel to $CF$, and $CD$ is parallel to $BE$. Determine the length of $CD$.\n\n<img src=\"/static/naboj/strip-ca46e8fbc0317122.png\" alt=\"Diagram for this problem\">",
+   "answer": "5.7",
+   "figures": 1
+  },
+  {
+   "num": 30,
+   "md": "Nadja and Selina are playing the game Battleship. Among other ships, everybody has got a battle cruiser with an airfield for helicopters of the following shape:\n\n<img src=\"/static/naboj/Battleship-f9644821d8436a13.png\" alt=\"Diagram for this problem\">\n\nNadja hides her battle cruiser somewhere in the $12\\times 12$ grid of the playing field. Since they are playing the game using pencil and paper, the above figure of the battle ship can be rotated and flipped over. At least how many times does Selina have to shoot, i.e. to select a square of the grid, to be certain to hit Nadja’s battle ship at least once?",
+   "answer": "36",
+   "figures": 1
+  },
+  {
+   "num": 31,
+   "md": "For a fixed positive integer $a$ we construct an acute-angled triangle $ABC$ such that $BC=a$ and lengths $h_b$, $h_c$ of the corresponding altitudes are integers as well. Given that the greatest possible area of such triangle is $101.4$, determine $a$.",
+   "answer": "13",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Ludwig computed the sum of $1000$ positive integer numbers and got the value $1\\,200\\,500$. If these numbers are arranged in ascending order, then the difference between two consecutive numbers is either $2$ or $7$. The smallest of the numbers is $101$. Now he wants to maximize the largest number within this sum by keeping all other conditions fulfilled. What is the maximum value possible for this number?",
+   "answer": "3099",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "What is the smallest positive integer that can be written using only the digits 2 and 9, has an odd number of digits, and is divisible by 11?",
+   "answer": "29292929292",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "Let $ABCDE$ be a regular pentagon and $F$ be the intersection of diagonals $AD$ and $BE$. The isosceles triangle $AFE$ can be completed to a regular pentagon $AFEXY$, let us denote it $p$. There is another regular pentagon, $q$, the vertices of which are the intersections of all the five diagonals of $ABCDE$. Given that $AF=1$, what is the largest distance between a vertex of $p$ and a vertex of $q$?",
+   "answer": "\\frac{3+\\sqrt{5}}{2}",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "Consider all the triples $(a,b,c)$ of prime numbers solving the equation\n\n$175a+11ab+bc=abc.$What is the sum of all possible values of $c$ in these solutions?",
+   "answer": "281",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Tom and Mary want to buy a house. They look for a perfect place, but their definitions of “perfect” differ. They found $10$ offers and decided to try the following decision process: they both rank the houses randomly (a draw is not allowed) and if the top-three houses of Mary and Tom have exactly one house in common, they buy this house. What is the chance that this process succeeds?",
+   "answer": "\\frac{21}{40}",
+   "figures": 0
+  },
+  {
+   "num": 37,
+   "md": "Let us define polynomials\n\n$p(x)=ax^{2021}+bx^{2020}+\\cdots +ax^{2k-1}+bx^{2k-2}+\\cdots +bx^2+ax+b$and\n\n$q(x)=ax^2+bx+a,$where $a$ and $b$ are positive real numbers. We know that $q(x)$ has precisely one real root. Find the sum of all real roots of $p(x)$.",
+   "answer": "-2",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "Find the sum of all prime numbers $p$ such that there exists some positive integer $n$ such that the decimal expansion of $\\frac{n}{p}$ has the shortest period of length $5$.",
+   "answer": "312",
+   "figures": 0
+  },
+  {
+   "num": 39,
+   "md": "Four people are sitting in a room, each of them speaks exactly three of these five languages: Czech, German, English, Polish, and Hungarian. They don’t speak any other language. We can see that in total there are $10000$ ways to assign the languages to people. In how many of these scenarios can someone give a talk in a language that all of them understand?",
+   "answer": "5680",
+   "figures": 0
+  },
+  {
+   "num": 40,
+   "md": "Julie writes down all the fractions whose numerators and denominators are positive integers smaller or equal to $100$, erases any which are not in lowest terms and then lists the rest from least to greatest. In Julie’s list, which fraction comes immediately before $\\frac{2}{3}$?",
+   "answer": "\\frac{65}{98}",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "Twenty-three black unit cubes are placed in a $6\\times 6\\times 6$ grid. The figure shows what the resulting object looks like from above (the left square) and from the front (the right square). A white square means that there is no black cube in the respective column. The common edge of the two corresponding faces of the grid is marked in red. Determine the surface area of the black object.\n\n<img src=\"/static/naboj/minecraft-033c4a887c5e5e4e.png\" alt=\"Diagram for this problem\">",
+   "answer": "130",
+   "figures": 1
+  },
+  {
+   "num": 42,
+   "md": "A dividing decomposition of the positive integer $N$ is a sequence of positive integers $d_1,d_2,\\ldots ,d_k$ such that $k\\ge 1$, $d_1\\ne 1$, the divisibility conditions $d_1\\mid d_2\\mid d_3\\mid \\cdots \\mid d_k\\mid N$ hold, and $d_1\\cdot d_2\\cdots d_k=N$. We will call the number $d_k$ the leader of the decomposition. What is the arithmetic mean of the leaders among all dividing decompositions of $720$?",
+   "answer": "204",
+   "figures": 0
+  },
+  {
+   "num": 43,
+   "md": "The Scrabboj game set consists of a $5\\times 1$ board and a bag of distinguishable tiles. On each tile exactly one letter out of $N$, $A$, $B$, $O$, $J$ is written. How many different sets of Scrabboj are there for which the total number of ways to compose the word $NABOJ$ is equal to $1440$?",
+   "answer": "9450",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "Find the largest positive integer $n$ such that $4^{2021}+4^n+4^{3500}$ is a perfect square.",
+   "answer": "4978",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "How many coefficients of the polynomial$P(x)=\\prod _{i=2}^{2021}(x^i+{(-1)}^ii)=(x^2+2)(x^3-3)(x^4+4)\\cdots (x^{2021}-2021)$\n\nare positive (strictly bigger than zero)?",
+   "answer": "1021616",
+   "figures": 0
+  },
+  {
+   "num": 46,
+   "md": "The Cube City of Tomorrow has a map that looks like a cubic grid $4\\times 4\\times 4$. Every point with integral coordinates is called a crossroad and every two crossroads of distance $1$ are connected by a straight road. The crossroad in the middle of the city, $(2,2,2)$, is closed due to maintenance. David wants to go from the crossroad $(0,0,0)$ to the crossroad $(4,4,4)$ via the shortest possible path along roads. How many possible paths are there?",
+   "answer": "26550",
+   "figures": 0
+  },
+  {
+   "num": 47,
+   "md": "An equilateral triangle is folded in such a way that one vertex hits exactly the opposite side and the areas of the two newly formed non overlapping triangles are $100$ and $64$ as in the picture. Find the area of the overlapping triangle.\n\n<img src=\"/static/naboj/area_in_eq_tri_stat-fc50283355e20f9b.png\" alt=\"Diagram for this problem\">",
+   "answer": "98",
+   "figures": 1
+  },
+  {
+   "num": 48,
+   "md": "Flip a fair coin repeatedly until the sequence heads-tails-heads occurs. What is the probability that the sequence tails-heads-tails-heads has not yet occurred?",
+   "answer": "\\frac{5}{8}",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "Find the smallest positive real number $x$ with the following property: There exists at least one triple of positive real numbers $(s,t,u)$ such that\n\n$\\begin{array}{cccc} s^2-st+t^2 & =12,\\qquad & & \\qquad \\\\ t^2-tu+u^2 & =x,\\qquad & & \\qquad \\end{array}$and no two triples with this property can differ in the last coordinate only.",
+   "answer": "16",
+   "figures": 0
+  },
+  {
+   "num": 50,
+   "md": "For how many $x\\in \\{1,2,3,\\ldots ,2020\\}$ is it possible that Marek summed $2020$ non-negative consecutive integers, Michal summed $2020+x$ non-negative consecutive integers and they got the same result?",
+   "answer": "1262",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "Circles $k_B$ and $k_C$ touch circle $k_A$ in points $P$ and $Q$, respectively. Find the radius $r_A$ of the circle $k_A$, if the radii of $k_B$ and $k_C$ are $r_B=5$ and $r_C=3$, respectively, $PQ=6$ and the outer tangent segment $TS=12$.\n\n<img src=\"/static/naboj/Touching_circles_stat-4bf3bd64dafe91be.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{4+\\sqrt{61}}{3}",
+   "figures": 1
+  }
+ ],
+ "warnings": []
+}

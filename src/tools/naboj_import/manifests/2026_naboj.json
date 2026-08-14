@@ -1,0 +1,351 @@
+{
+ "contest_key": "naboj",
+ "year": 2026,
+ "edition": 29,
+ "source_page": "https://math.naboj.org/gb/en/archive/29/problems/",
+ "problems": [
+  {
+   "num": 1,
+   "md": "At the fair’s special can-toss game, each can has a number. You may knock down any cans you want, and you win only if the sum of their numbers is exactly 50. Find such a set of cans from those shown in the picture below and list all of its elements in increasing order.\n\n<img src=\"/static/naboj/can_toss-903c7b1f9ed80a2f.png\" alt=\"Diagram for this problem\">",
+   "answer": "6, 16, 28",
+   "figures": 1
+  },
+  {
+   "num": 2,
+   "md": "Teresa has three standard six-sided dice: one red, one blue, and one yellow. Each die has faces numbered 1 through 6. After rolling all three dice once, she adds the three numbers to get the total. In how many different ways can she get a total of 8?",
+   "answer": "21",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Adam has four children. He notices that his current age is equal to the sum of the ages of his three oldest children, while in six years, his age will be equal to the sum of the ages of his three youngest children. What is the age difference between Adam’s youngest and oldest child?",
+   "answer": "12",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "A 24-hour digital clock displays times from 00:00 to 23:59. How many times during a full day does the display show exactly four out of the five digits 1, 2, 3, 4, 5 (in any order)?",
+   "answer": "36",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "If $ABCDEFGH$ is a regular octagon, what is the size of the acute angle between the diagonals $CF$ and $EG$ in degrees?\n\n<img src=\"/static/naboj/octagon_diagonals-a2084999ea0fa8f5.png\" alt=\"Diagram for this problem\">",
+   "answer": "67.5^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 6,
+   "md": "Let $a$, $b$, $c$, $d$, $e$ be five distinct positive integers such that $a<b<c<d<e$ and their arithmetic mean is $16$. Determine the maximum possible value of $d$.",
+   "answer": "36",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "A traveler approached an ancient stone gate in the desert and found a sphinx blocking the way. The sphinx said, “Answer my riddle, and you may pass: I am thinking of a three-digit number with these properties:\n- it is odd;\n- its digits are all distinct and increase from left to right;\n- it is divisible by 9, but removing any single digit makes it no longer divisible by 9;\n- one of its digits is 6.”\n\nWhat number did the sphinx choose?",
+   "answer": "567",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Two equilateral triangles are positioned as shown in the diagram. Their corresponding sides are parallel, and they share the same circumcenter. The side lengths are $17\\,\\text{cm}$ (larger triangle) and $11\\,\\text{cm}$ (smaller triangle). The region common to both triangles is a hexagon (shaded in the diagram). Determine the perimeter of this hexagon (in cm).\n\n<img src=\"/static/naboj/overlapping_equilateral_triangles-e3a35f0f5a9ca37c.png\" alt=\"Diagram for this problem\">",
+   "answer": "28",
+   "figures": 1
+  },
+  {
+   "num": 9,
+   "md": "Anna wants to get dressed for her sports club. She must wear exactly one T-shirt, one pair of shorts, one pair of socks, and one pair of sneakers, and she may optionally wear a ribbon in her hair. Each pair of socks and each pair of sneakers Anna wears is a matching pair (both items in the pair have the same color). She owns T-shirts in white, yellow, green, blue, and red; shorts and ribbons in white, black, and gray; socks in white, red, and orange; and sneakers in white and black. She wears white socks only if her entire outfit is white (including the ribbon, if she wears one). In how many different ways can Anna dress for her sports club?",
+   "answer": "242",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Find a four-digit number satisfying the following properties:\n- its hundreds digit is twice its thousands digit,\n- its units digit is three times its tens digit,\n- if each of its digits is squared, the sum of the resulting squares is 95.",
+   "answer": "1239",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Alice is a positive person, so she wants to fill in the boxes in the expression$\\square 1\\square 2\\square 3\\square 4\\square 5$\n\nwith either a plus sign or a minus sign so that the result is a positive number. In how many ways can she do that?",
+   "answer": "16",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "In the column addition shown below, each letter represents a decimal digit. Identical letters represent the same digit, and different letters represent different digits.$\\begin{array}{cccc} & A & A & A \\\\ + & A & A & B \\\\ + & A & C & C \\\\ & & & \\\\ 2 & 0 & 2 & 6 \\end{array}$\n\nFind the three-digit number $ABC$.",
+   "answer": "619",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "The diagram shows a square of side length $2$ divided into four rectangles. If the rectangles all have equal area, find the sum of their perimeters.\n\n<img src=\"/static/naboj/four_rectangles-c4e373eff2adbb43.png\" alt=\"Diagram for this problem\">\n\nNote: A segment common to two rectangles is included in both perimeters.",
+   "answer": "\\frac{53}{3}",
+   "figures": 1
+  },
+  {
+   "num": 14,
+   "md": "Tim forms a long string of digits by writing the four-digit block $2026$ consecutively $2026$ times, according to the following rules. He begins by writing $2026$, then continues with $6202$, which is $2026$ written in reverse order, omitting the repeated digit $6$ at the junction. He proceeds by alternating between the normal and reversed order of $2026$, each time using the final digit of the preceding block as the initial digit of the next block, so that adjacent blocks overlap in exactly one digit, as illustrated in the scheme below, which shows the first six of the total of $2026$ blocks.\n\n<img src=\"/static/naboj/digit_sum_example-7091de4cc4b21298.png\" alt=\"Diagram for this problem\">\n\nDetermine the sum of the digits of the resulting number.",
+   "answer": "12158",
+   "figures": 1
+  },
+  {
+   "num": 15,
+   "md": "It is 8:00 AM. What time will it be after $260320261998$ hours have passed, assuming there are no clock changes (such as daylight saving time) during this interval?",
+   "answer": "14",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "There is a bunch of grapes arranged as shown in the picture. A grape may be eaten only if all of the grapes directly below it (i.e. the one or two grapes it touches underneath) have already been eaten. For example, grape $D$ must be eaten before $A$ and $B$. In how many different orders can the entire bunch be eaten?\n\n<img src=\"/static/naboj/grapes_of_math-e4fe0ca553e50169.png\" alt=\"Diagram for this problem\">",
+   "answer": "16",
+   "figures": 1
+  },
+  {
+   "num": 17,
+   "md": "Let $x$ be a positive integer such that$\\operatorname{lcm}(x,2^5\\cdot 3^3\\cdot 5^4\\cdot 7^2)=2^6\\cdot 3^3\\cdot 5^4\\cdot 7^2\\qquad \\text{and}\\qquad \\operatorname{lcm}(x,2^8\\cdot 3^4\\cdot 5^3\\cdot 7)=2^8\\cdot 3^4\\cdot 5^3\\cdot 7^2.$\n\nHow many distinct values can $\\gcd (x,2^2\\cdot 3^4\\cdot 5^2\\cdot 7^3)$ take?Note: $\\gcd (a,b)$ and $\\operatorname{lcm}(a,b)$ denote the greatest common divisor and the least common multiple of integers $a$ and $b$, respectively.",
+   "answer": "12",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "A point is located inside a rectangle as shown in the diagram. Three angles are marked. Find the measure of the angle marked with a question mark (in degrees).\n\n<img src=\"/static/naboj/angles_in_rectagle-50a53bbb78ca9488.png\" alt=\"Diagram for this problem\">",
+   "answer": "71^{\\circ}",
+   "figures": 1
+  },
+  {
+   "num": 19,
+   "md": "Alina wants to assemble a necklace using two types of beads. She purchased a total of $100$ beads, with more cheap beads than expensive ones. The total cost of all the cheap beads was $459$ florins. Additionally, each expensive bead costs $13$ florins more than each cheap bead. All prices in florins are positive integers. How many florins did Alina pay for the expensive beads?",
+   "answer": "1078",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "In the equation$\\frac{M\\cdot A\\cdot T\\cdot H}{N\\cdot A\\cdot B\\cdot O\\cdot J}=G\\cdot A\\cdot M\\cdot E,$\n\neach letter represents a digit, distinct letters represent distinct digits, and the symbol $\\cdot$ denotes multiplication. How many different values can the product $M\\cdot A\\cdot N\\cdot G\\cdot O$ take?",
+   "answer": "1",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "Three lighthouses lie on a straight shoreline. The distance between each pair of adjacent lighthouses is 13 km. A ship at sea is 10 km from one of the two end lighthouses and 13 km from the middle lighthouse. How far (in km) is the ship from the other end lighthouse? Disregard the curvature of the Earth.",
+   "answer": "24",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "In how many ways can one assign one of three colors to each of the 10 pieces of a pyramid of height 4 so that each subpyramid of height 2 (oriented upwards) is colored using either all three colors, or only one color? An example of such coloring can be seen in the picture.\n\n<img src=\"/static/naboj/colorful_pyramid-c5390e90f2846e6a.png\" alt=\"Diagram for this problem\">",
+   "answer": "81",
+   "figures": 1
+  },
+  {
+   "num": 23,
+   "md": "Each vertex of a regular 100-gon is assigned a distinct number from $1,2,\\ldots ,100$ so that the absolute value of the difference between the numbers at each pair of opposite vertices is the same fixed number $n$. Find the sum of all possible distinct values of $n$.",
+   "answer": "93",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Take two copies of the right triangle with side lengths 5, 12, and 13 and place them on each other so that they share the vertex with the smallest angle and partially overlap along their edges, as shown in the diagram. What is the area of one of the triangles forming the non-overlapping region?\n\n<img src=\"/static/naboj/overlapping_right_triangles-394a4165f45eb887.png\" alt=\"Diagram for this problem\">",
+   "answer": "1.2",
+   "figures": 1
+  },
+  {
+   "num": 25,
+   "md": "Each of the seven dwarves chose a positive integer. All of them know the numbers chosen by the others. Snow White asked each dwarf what number he had chosen.\n- The 1st dwarf kept silent.\n- The 2nd dwarf said: “My number is equal to the 1st dwarf’s number.”\n- The 3rd dwarf said: “My number is equal to the sum of the 1st and 2nd dwarves’ numbers.”\n- The 4th dwarf said: “My number is equal to the sum of the 1st, 2nd, and 3rd dwarves’ numbers.”\n- $\\text{…}$\n- The 7th dwarf said: “My number is equal to the sum of the numbers of the 1st through 6th dwarves.”\n\nIt is known that the sum of the seven chosen numbers is $46$. It is also known that exactly one dwarf lied; all other dwarves made statements referring to the numbers actually chosen, not to the numbers reported. Find all numbers the lying dwarf could have chosen.",
+   "answer": "7, 14",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "For communication with an orbital satellite, six distinct channels are chosen from the set $\\{1,2,\\ldots ,13\\}$, and only the set of channels matters – two selections are considered the same if they contain the same six channels, regardless of order. To achieve the best transmit rate, the selection must include at least one pair of channels whose numbers differ by an odd integer. How many such sets of channels are possible?",
+   "answer": "1708",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "Let $N$ be a $7$-digit number that is divisible by each of its digits. If all the digits of $N$ are different and non-zero, find the sum of the digits of $N$.",
+   "answer": "36",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "A truncated octahedron is made by cutting off the vertices of a regular octahedron in such a way that what remains is a polyhedron with eight regular hexagonal faces and six square faces. As a fraction of the volume of the original octahedron, what is the volume of the truncated octahedron?\n\n<img src=\"/static/naboj/truncated_octahedron-c1597761b65084ad.png\" alt=\"Diagram for this problem\">\n\nNote: A regular octahedron is a solid with eight identical equilateral triangular faces.",
+   "answer": "\\frac{8}{9}",
+   "figures": 1
+  },
+  {
+   "num": 29,
+   "md": "Find all real solutions of the equation$8(4^x+4^{-x})-54(2^x+2^{-x})+101=0.$",
+   "answer": "\\pm 1, \\pm 2",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "On the cuboidal planet Railbox Prime there are eight cities, one at each corner, and railroads run along every edge so that cities joined by an edge are directly connected; in addition, there are four “tunnel railroads” that bore through the planet, each linking a pair of opposite corner cities. A visitor starts in one corner city $A$ and wants to reach a neighboring corner city $B$ (one edge away) by taking exactly five railroad segments, never visiting any city more than once, and stopping upon arrival; if the visitor wishes to use at least one tunnel railroad along the way, how many such routes are possible? The diagram shows an example of one such route.\n\n<img src=\"/static/naboj/railbox-40cd5e85ae31a8df.png\" alt=\"Diagram for this problem\">",
+   "answer": "28",
+   "figures": 1
+  },
+  {
+   "num": 31,
+   "md": "Consider an election with $2026$ voters and four candidates: $A$, $B$, $C$, and $D$. Candidate $A$ performed the worst, receiving one-sixth as many votes as candidate $B$. Candidate $C$ received exactly $446$ fewer votes than the combined total of all the other candidates. Candidate $D$ won the election with fewer than $800$ votes. Each voter cast exactly one vote for one of the four candidates. How many votes did candidate $A$ receive?",
+   "answer": "63",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Three squares $ABCD$, $EFGH$, and $KGIJ$ are arranged as shown in the figure: Points $E$ and $F$ lie on segment $AB$, points $I$ and $J$ lie on segment $CD$, and point $K$ lies on segment $GH$. Moreover, the centers of the three squares lie on a single straight line. Given that $AD=7$ and $HK=1$, find $FB$.\n\n<img src=\"/static/naboj/collinear_center_squares-c5f94c262d548503.png\" alt=\"Diagram for this problem\">",
+   "answer": "12/7",
+   "figures": 1
+  },
+  {
+   "num": 33,
+   "md": "Several numbers are written on a blackboard, one of which is $2026$. If $2026$ is erased, the arithmetic mean of the numbers on the board decreases by $6$. If instead an additional $2026$ is written on the blackboard, the arithmetic mean increases by $4$. Find the sum of the numbers originally written on the blackboard.",
+   "answer": "10010",
+   "figures": 0
+  },
+  {
+   "num": 34,
+   "md": "A flea jumps along the circumference of a circle. Its first jump subtends a central angle of $1^{\\circ}$ (that is, the angle between the radii to the endpoints of the jump is $1^{\\circ}$). Each subsequent jump is in the same direction and subtends $2^{\\circ}$, then $3^{\\circ}$, and so on. On which jump does the flea first land back at its starting point?",
+   "answer": "80",
+   "figures": 0
+  },
+  {
+   "num": 35,
+   "md": "In the kingdom of Naboia, there are three magical guilds: the Guild of Fire, the Guild of Water, and the Guild of Wind. Each guild consists of two master mages and two apprentice mages. To defend the realm, four battle pairs must be formed, each consisting of one master and one apprentice, but no pair may contain two mages from the same guild. In addition, each guild must contribute at least one master and at least one apprentice to the four pairs. In how many ways can the battle pairs be formed?Note: Each master and apprentice is a distinct individual, so which particular mage appears in each pair matters, but the order in which the four pairs are listed is irrelevant.",
+   "answer": "768",
+   "figures": 0
+  },
+  {
+   "num": 36,
+   "md": "Let $x$, $y$ be non-zero real numbers such that $x+\\frac{1}{y}=\\sqrt[3]{2}$ and $y+\\frac{1}{x}=3\\sqrt[3]{4}$. Determine the value of $x^2y+\\frac{1}{xy^2}$.",
+   "answer": "3\\sqrt[3]{2}",
+   "figures": 0
+  },
+  {
+   "num": 37,
+   "md": "Let $ABCD$ be a cyclic quadrilateral with $\\angle ADB=48^{\\circ}$ and $\\angle BDC=56^{\\circ}$. A point $X$ is chosen inside triangle $ABC$ such that $\\angle XCB=24^{\\circ}$, and the ray $AX$ bisects $\\angle BAC$. Find the measure of $\\angle CBX$ in degrees.Note: A cyclic quadrilateral is a quadrilateral whose four vertices all lie on a single circle.",
+   "answer": "38^{\\circ}",
+   "figures": 0
+  },
+  {
+   "num": 38,
+   "md": "Nabionicula simplex has a very primitive brain divided into left and right hemispheres, each consisting of two types of cells: neurons and glia. No cell is connected to any other cell in the same hemisphere, but between each pair of cells from different hemispheres there is exactly one two-way connection. In one Nabionicula simplex there are 168 neuron–neuron connections, 48 glia–glia connections, and 191 neuron–glia connections. What is the total number of neurons in this specimen?",
+   "answer": "29",
+   "figures": 0
+  },
+  {
+   "num": 39,
+   "md": "Agnes has five identical straight trimino (“I”-shaped) tiles and wishes to form a continuous path on a $7\\times 9$ rectangular grid connecting the bottom-left corner to the top-right corner. Each trimino consists of one central square and two end squares, and the path must be formed so that any two consecutive triminos touch along exactly one shared grid edge, which must be a side common to an end square of each trimino. One such path is shown in the figure below. In how many distinct ways can Agnes form such a path?\n\n<img src=\"/static/naboj/trimino_path-00242e067c3c842b.png\" alt=\"Diagram for this problem\">",
+   "answer": "75",
+   "figures": 1
+  },
+  {
+   "num": 40,
+   "md": "Let $a$, $b$, $c$, $d$ be real numbers such that $a+b+c+d=2$ and $\\frac{a^2}{a+2b}+\\frac{b^2}{b+2c}+\\frac{c^2}{c+2d}+\\frac{d^2}{d+2a}=2026$. Find the value of$\\frac{b^2}{a+2b}+\\frac{c^2}{b+2c}+\\frac{d^2}{c+2d}+\\frac{a^2}{d+2a}.$",
+   "answer": "507",
+   "figures": 0
+  },
+  {
+   "num": 41,
+   "md": "In a cuboid box with a square base of side length $3$ and height $a$, there are two ping-pong balls, each of radius $1$. The first ball is positioned so that it touches two adjacent vertical faces of the box, the bottom face of the box, and the second ball. The second ball is positioned so that it touches the other two adjacent vertical faces of the box, the top face of the box, and the first ball. Determine the height $a$ of the box.",
+   "answer": "2+\\sqrt{2}",
+   "figures": 0
+  },
+  {
+   "num": 42,
+   "md": "In how many ways can a $3\\times 3$ table be filled with digits $0,1,\\ldots ,9$ such that each cell contains exactly one digit, no digit is used more than once, and the six sums formed by the three rows and three columns are either all even or all odd? An example of a valid table in which all row and column sums are even is shown below:$\\begin{array}{ccc} 1 & 2 & 3 \\\\ 5 & 4 & 7 \\\\ 6 & 0 & 8 \\end{array}$",
+   "answer": "259200",
+   "figures": 0
+  },
+  {
+   "num": 43,
+   "md": "The sum of four pairwise distinct positive integers $a$, $b$, $c$ and $d$ is $20000$. Find the smallest possible value of $\\operatorname{lcm}(a,b,c,d)$, where $\\operatorname{lcm}$ denotes the least common multiple.",
+   "answer": "9600",
+   "figures": 0
+  },
+  {
+   "num": 44,
+   "md": "Let $a_1,a_2,a_3,\\ldots \\,$ be a sequence defined by $a_n=\\frac{n^2}{1.001^n}$. Find the value of $n$ at which the sequence attains its maximum.",
+   "answer": "2001",
+   "figures": 0
+  },
+  {
+   "num": 45,
+   "md": "Five friends are choosing seats for a show. They all want to sit in one row, which has the following layout:\n\n<img src=\"/static/naboj/Seats-4a3c6fb4c697668f.png\" alt=\"Diagram for this problem\">\n\nThat is: a wall, four blocks of six seats separated by three aisles, and a second wall. The friends are shy, so they want to choose five seats such that, even if all others are occupied, they can leave their seats without having to ask any strangers to stand up. How many such five-element sets of seats exist?",
+   "answer": "252",
+   "figures": 1
+  },
+  {
+   "num": 46,
+   "md": "Consider an equilateral triangle with sidelength 4. A circle of radius 1 is centered at each vertex of the triangle. Determine the radius of a larger circle that is tangent internally to two of these smaller circles and externally to the third one.\n\n<img src=\"/static/naboj/touching_circles-6736e78295764203.png\" alt=\"Diagram for this problem\">",
+   "answer": "\\frac{3\\sqrt{3}+1}{2}",
+   "figures": 1
+  },
+  {
+   "num": 47,
+   "md": "Consider two rooms, one full of dwarves, each $1.2\\,m$ tall, and the other full of cyclopes, each $4\\,m$ tall. After 35 cyclopes and 24 dwarves moved from their room to the other one, the average height in both the rooms became exactly the same. What was the smallest total number of creatures for this to happen?",
+   "answer": "117",
+   "figures": 0
+  },
+  {
+   "num": 48,
+   "md": "Six pirates enter a tavern and, after a chaotic shuffle, take seats at random around a round table, each having an inherent ferocity rank from 1 to 6 (all distinct) that determines every duel: the higher-ranked pirate always wins. To decide who commands the crew, they follow a clockwise challenge ritual: in each round, one remaining pirate is chosen at random to challenge the nearest remaining pirate in the clockwise direction, skipping any empty seats; the weaker pirate is eliminated and the stronger stays seated. After five rounds only one pirate remains; what is the probability the final duel is between the two strongest pirates, ranks 6 and 5?",
+   "answer": "7/15",
+   "figures": 0
+  },
+  {
+   "num": 49,
+   "md": "An L-shaped tetromino, formed by four congruent squares joined edge to edge, is inscribed in an isosceles right triangle as shown. What is the ratio of the area of the tetromino to the area of the triangle?\n\n<img src=\"/static/naboj/tetromino_in_half_square-e2e11759a021e906.png\" alt=\"Diagram for this problem\">",
+   "answer": "80/169",
+   "figures": 1
+  },
+  {
+   "num": 50,
+   "md": "Consider the sequence ${(a_n)}_{n=1}^{\\infty}$ defined by $a_1=a_2=a_3=1$ and for $n\\ge 1$ by $a_{n+3}=3^{a_{n+2}}+3^{a_{n+1}}+3^{a_n}$. What is the remainder when $a_{22}$ is divided by $49$?",
+   "answer": "11",
+   "figures": 0
+  },
+  {
+   "num": 51,
+   "md": "Max starts with an empty fuel tank at the beginning of an infinite road. For every integer $n\\ge 0$, there is a trader located $n^2$ miles from the starting point. Max can buy an integer number of fuel units from each trader. However, traders are reluctant to sell large amounts of fuel, so the cost per unit increases with each additional unit purchased: at each trader, the first unit costs $1, the second unit costs $2, the third unit costs $3, and so on. Each fuel unit allows Max to drive 1 mile. Both the traders’ supply and Max’s fuel tank capacity are unlimited. Given a budget of $730, what is the maximum distance that Max can travel along the road?",
+   "answer": "123",
+   "figures": 0
+  },
+  {
+   "num": 52,
+   "md": "Let $ABCDEF$ be a regular hexagon with area $420$. Let $M$, $N$, and $P$ be the midpoints of sides $DE$, $FA$, and $BC$, respectively. The segments $AM$, $BM$, $CN$, $DN$, $EP$, and $FP$ are drawn, enclosing a shaded region. Determine the area of this region.\n\n<img src=\"/static/naboj/area_and_hexagon-0e3295653cfd00c1.png\" alt=\"Diagram for this problem\">",
+   "answer": "36",
+   "figures": 1
+  },
+  {
+   "num": 53,
+   "md": "Adele is a master of algebraic manipulation, so she has taken all the expressions $\\pm a\\pm b\\pm c\\pm d$ (altogether, $16$ expressions for all the possible sign combinations) and multiplied them together, obtaining a polynomial in the variables $a$, $b$, $c$, $d$. She then discarded all terms in which at least one of the variables was missing. What was the sum of the coefficients of the remaining terms?",
+   "answer": "-328",
+   "figures": 0
+  },
+  {
+   "num": 54,
+   "md": "Nicky has 9000 congruent equilateral triangles. How many different quadrilaterals can she assemble from them by arranging all 9000 triangles without overlap into a single quadrilateral? Quadrilaterals that are congruent are considered identical.",
+   "answer": "30",
+   "figures": 0
+  },
+  {
+   "num": 55,
+   "md": "Alex hung a Christmas light string with $10$ bulbs in the window, but unfortunately, not all the bulbs were lit. It is known that there are no four consecutive bulbs alternating between lit and unlit (i.e., lit, unlit, lit, unlit or unlit, lit, unlit, lit). How many different possible configurations could there be?",
+   "answer": "548",
+   "figures": 0
+  },
+  {
+   "num": 56,
+   "md": "Solve the following equation for a positive integer $a$:${(\\frac{23+\\sqrt{23^2-4}}{2})}^5={(\\frac{a+\\sqrt{a^2-4}}{2})}^2.$",
+   "answer": "2525",
+   "figures": 0
+  },
+  {
+   "num": 57,
+   "md": "In right triangle $ABC$ with right angle at $C$, a point $D$ lies on segment $BC$ such that $BD=9$ and $DC=5$. If further $\\angle ADC=3\\angle BAD$, determine the length of $AB$.",
+   "answer": "21",
+   "figures": 0
+  }
+ ],
+ "warnings": []
+}

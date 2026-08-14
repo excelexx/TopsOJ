@@ -89,7 +89,7 @@ def main(argv=None):
         parser.error(f"{spec.category} is not on the AoPS wiki")
 
     answers, notes = {}, {}
-    for number in range(1, spec.count + 1):
+    for number in range(1, spec.count_for(year) + 1):
         title = f"{base}/Problem_{number}"
         markup = None
         if not args.wayback_only:
@@ -116,14 +116,14 @@ def main(argv=None):
     out_path = args.out or f"{year % 100:02d}_{spec.key}_answers.txt"
     with open(out_path, 'w', encoding='utf-8') as handle:
         handle.write(f"# {spec.category} {year} -- from AoPS solution pages\n")
-        for number in range(1, spec.count + 1):
+        for number in range(1, spec.count_for(year) + 1):
             if number in answers:
                 handle.write(f"{number}. {answers[number]}\n")
             else:
                 handle.write(f"# {number}. ???  {notes.get(number, 'unresolved')}\n")
 
     print(f"\n{len(answers)}/{spec.count} answers -> {out_path}")
-    if len(answers) < spec.count:
+    if len(answers) < spec.count_for(year):
         print("fill the ??? lines in by hand before importing")
     return 0
 

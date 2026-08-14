@@ -1,0 +1,94 @@
+{
+ "contest_key": "hmmt_nov_gen",
+ "year": 2024,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2024/nov/gen/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2024/nov/gen/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 10,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [],
+ "usage": {
+  "input_tokens": 26028,
+  "output_tokens": 1964
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "Six consecutive positive integers are written on slips of paper. The slips are then handed out to Ethan, Jacob, and Karthik, such that each of them receives two slips. The product of Ethan's numbers is $20$, and the product of Jacob's numbers is $24$. Compute the product of Karthik's numbers.",
+   "answer": "42",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Let $RANDOM$ be a regular hexagon with side length $1$. Points $I$ and $T$ lie on segments $\\overline{RA}$ and $\\overline{DO}$, respectively, such that $MI = MT$ and $\\angle TMI = 90^\\circ$. Compute the area of triangle $MIT$.",
+   "answer": "\\frac{3}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "Suppose that $a$, $b$, and $c$ are <em>distinct</em> positive integers such that $a^b b^c = a^c$. Across all possible values of $a$, $b$, and $c$, compute the minimum value of $a + b + c$.",
+   "answer": "13",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Compute the number of ways to pick a $3$-element subset of\n$$\\{10^1 + 1, 10^2 + 1, 10^3 + 1, 10^4 + 1, 10^5 + 1, 10^6 + 1, 10^7 + 1\\}$$\nsuch that the product of the $3$ numbers in the subset has no digits besides $0$ and $1$ when written in base $10$.",
+   "answer": "26",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Let $f$ be a function on nonnegative integers such that $f(0) = 0$ and\n$$f(3n+2) = f(3n+1) = f(3n) + 1 = 3f(n) + 1$$\nfor all integers $n \\ge 0$. Compute the sum of all nonnegative integers $m$ such that $f(m) = 13$.",
+   "answer": "156",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "A positive integer $n$ is <em>stacked</em> if $2n$ has the same number of digits as $n$ and the digits of $2n$ are multiples of the corresponding digits of $n$. For example, $1203$ is stacked because $2 \\times 1203 = 2406$, and $2, 4, 0, 6$ are multiples of $1, 2, 0, 3$, respectively. Compute the number of stacked integers less than $1000$.",
+   "answer": "135",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "Let triangle $ABC$ have $AB = 5, BC = 8$, and $\\angle ABC = 60^\\circ$. A circle $\\omega$ tangent to segments $\\overline{AB}$ and $\\overline{BC}$ intersects segment $\\overline{CA}$ at points $X$ and $Y$ such that points $C$, $Y$, $X$, and $A$ lie along $\\overline{CA}$ in this order. If $\\omega$ is tangent to $\\overline{AB}$ at point $Z$ and $ZY \\parallel BC$, compute the radius of $\\omega$.",
+   "answer": "\\frac{40}{13\\sqrt{3}}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Let\n$$f(x) = \\bigl|\\cdots\\bigl|\\bigl|\\bigl||x| - 1\\bigr| - 2\\bigr| - 3\\bigr| - \\cdots\\bigr| - 10\\bigr|.$$\nCompute $f(1) + f(2) + \\cdots + f(54) + f(55)$.",
+   "answer": "285",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Let $ABCDEF$ be a regular hexagon with center $O$ and side length $1$. Point $X$ is placed in the interior of the hexagon such that $\\angle BXC = \\angle AXE = 90^\\circ$. Compute all possible values of $OX$.",
+   "answer": "\\frac{1}{2}, \\frac{\\sqrt{7}}{7}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Let $S = \\{1, 2, 3, \\ldots, 64\\}$. Compute the number of ways to partition $S$ into $16$ arithmetic sequences such that each arithmetic sequence has length $4$ and common difference $1$, $4$, or $16$.",
+   "answer": "203",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "repaired": [
+  "24_hmmt_nov_gen_p08"
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}

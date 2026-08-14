@@ -1,0 +1,48 @@
+{
+ "contest_key": "intbee_finals",
+ "year": 2023,
+ "category": "MIT Integration Bee Finals",
+ "problems": [
+  {
+   "num": 1,
+   "md": "$$\\int_0^{\\frac{\\pi}{2}} \\frac{\\sqrt[3]{\\tan x}}{(\\sin x + \\cos x)^2}\\,dx$$",
+   "answer": "\\frac{2\\sqrt{3}\\pi}{9}",
+   "printed_label": "Finals",
+   "printed_num": 1,
+   "source_pdf": "main_2023_finals.pdf"
+  },
+  {
+   "num": 2,
+   "md": "$$\\int_0^\\pi \\left(\\frac{\\sin(2x)\\sin(3x)\\sin(5x)\\sin(30x)}{\\sin(x)\\sin(6x)\\sin(10x)\\sin(15x)}\\right)^2 dx$$",
+   "answer": "7\\pi",
+   "printed_label": "Finals",
+   "printed_num": 2,
+   "source_pdf": "main_2023_finals.pdf"
+  },
+  {
+   "num": 3,
+   "md": "$$\\int_{-1/2}^{1/2} \\sqrt{x^2+1+\\sqrt{x^4+x^2+1}}\\,dx$$",
+   "answer": "\\frac{\\sqrt{7}}{2\\sqrt{2}}+\\frac{3}{4\\sqrt{2}}\\log\\left(\\frac{\\sqrt{7}+2}{\\sqrt{3}}\\right)",
+   "printed_label": "Finals",
+   "printed_num": 3,
+   "source_pdf": "main_2023_finals.pdf"
+  },
+  {
+   "num": 4,
+   "md": "$$\\left\\lfloor 10^{20}\\int_2^\\infty \\frac{x^9}{x^{20}-48x^{10}+575}\\,dx\\right\\rfloor$$",
+   "answer": "10^{16}+\\frac{10^{10}-1}{3}+\\frac{10^4}{5}=10000003333335333",
+   "printed_label": "Finals",
+   "printed_num": 4,
+   "source_pdf": "main_2023_finals.pdf"
+  },
+  {
+   "num": 5,
+   "md": "$$\\int_0^1 \\left( \\sum_{n=1}^{\\infty} \\frac{\\lfloor 2^n x \\rfloor}{3^n} \\right)^2 \\, dx$$",
+   "answer": "\\frac{27}{32}",
+   "printed_label": "Finals",
+   "printed_num": 5,
+   "source_pdf": "main_2023_finals.pdf"
+  }
+ ],
+ "warnings": []
+}

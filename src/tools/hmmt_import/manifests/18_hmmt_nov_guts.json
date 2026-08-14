@@ -1,0 +1,254 @@
+{
+ "contest_key": "hmmt_nov_guts",
+ "year": 2018,
+ "source_problems_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2018/nov/guts/problems.pdf",
+ "source_solutions_pdf": "https://hmmt-archive.s3.amazonaws.com/tournaments/2018/nov/guts/solutions.pdf",
+ "model": "claude-opus-5",
+ "figure_kinds": {
+  "none": 36,
+  "raster": 0,
+  "latex": 0
+ },
+ "unresolved_figures": [],
+ "warnings": [
+  "dropped 3 problem(s) with no short answer: [34, 35, 36]"
+ ],
+ "usage": {
+  "input_tokens": 69756,
+  "output_tokens": 6901
+ },
+ "problems": [
+  {
+   "num": 1,
+   "md": "A positive integer is called <em>primer</em> if it has a prime number of distinct prime factors. Find the smallest primer number.",
+   "answer": "6",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 2,
+   "md": "Pascal has a triangle. In the $n$th row, there are $n + 1$ numbers $a_{n,0}, a_{n,1}, a_{n,2}, \\ldots, a_{n,n}$ where $a_{n,0} = a_{n,n} = 1$. For all $1 \\le k \\le n - 1$, $a_{n,k} = a_{n-1,k} - a_{n-1,k-1}$. What is the sum of all numbers in the 2018th row?",
+   "answer": "2",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 3,
+   "md": "An $n \\times m$ maze is an $n \\times m$ grid in which each cell is one of two things: a wall, or a blank. A maze is <em>solvable</em> if there exists a sequence of adjacent blank cells from the top left cell to the bottom right cell going through no walls. (In particular, the top left and bottom right cells must both be blank.) Determine the number of solvable $2 \\times 2$ mazes.",
+   "answer": "3",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 4,
+   "md": "Let $a$, $b$, $c$, $n$ be positive real numbers such that $\\frac{a+b}{a} = 3$, $\\frac{b+c}{b} = 4$, and $\\frac{c+a}{c} = n$. Find $n$.",
+   "answer": "\\frac{7}{6}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 5,
+   "md": "Jerry has ten distinguishable coins, each of which currently has heads facing up. He chooses one coin and flips it over, so it now has tails facing up. Then he picks another coin (possibly the same one as before) and flips it over. How many configurations of heads and tails are possible after these two flips?",
+   "answer": "46",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 6,
+   "md": "An equilateral hexagon with side length $1$ has interior angles $90^\\circ, 120^\\circ, 150^\\circ, 90^\\circ, 120^\\circ, 150^\\circ$ in that order. Find its area.",
+   "answer": "\\frac{3+\\sqrt{3}}{2}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 7,
+   "md": "At Easter-Egg Academy, each student has two eyes, each of which can be eggshell, cream, or cornsilk. It is known that $30\\%$ of the students have at least one eggshell eye, $40\\%$ of the students have at least one cream eye, and $50\\%$ of the students have at least one cornsilk eye. What percentage of the students at Easter-Egg Academy have two eyes of the same color?",
+   "answer": "80\\%",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 8,
+   "md": "Pentagon $JAMES$ is such that $AM = SJ$ and the internal angles satisfy $\\angle J = \\angle A = \\angle E = 90^\\circ$, and $\\angle M = \\angle S$. Given that there exists a diagonal of $JAMES$ that bisects its area, find the ratio of the shortest side of $JAMES$ to the longest side of $JAMES$.",
+   "answer": "\\frac{1}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 9,
+   "md": "Farmer James has some strange animals. His hens have $2$ heads and $8$ legs, his peacocks have $3$ heads and $9$ legs, and his zombie hens have $6$ heads and $12$ legs. Farmer James counts $800$ heads and $2018$ legs on his farm. What is the number of animals that Farmer James has on his farm?",
+   "answer": "203",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 10,
+   "md": "Abbot writes the letter $A$ on the board. Every minute, he replaces every occurrence of $A$ with $AB$ and every occurrence of $B$ with $BA$, hence creating a string that is twice as long. After $10$ minutes, there are $2^{10} = 1024$ letters on the board. How many adjacent pairs are the same letter?",
+   "answer": "341",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 11,
+   "md": "Let $\\triangle ABC$ be an acute triangle, with $M$ being the midpoint of $\\overline{BC}$, such that $AM = BC$. Let $D$ and $E$ be the intersection of the internal angle bisectors of $\\angle AMB$ and $\\angle AMC$ with $AB$ and $AC$, respectively. Find the ratio of the area of $\\triangle DME$ to the area of $\\triangle ABC$.",
+   "answer": "\\frac{2}{9}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 12,
+   "md": "Consider an unusual biased coin, with probability $p$ of landing heads, probability $q \\le p$ of landing tails, and probability $\\frac{1}{6}$ of landing on its side (i.e. on neither face). It is known that if this coin is flipped twice, the likelihood that both flips will have the same result is $\\frac{1}{2}$. Find $p$.",
+   "answer": "\\frac{2}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 13,
+   "md": "Find the smallest positive integer $n$ for which\n$$1!2!\\cdots (n-1)! > n!^2.$$",
+   "answer": "8",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 14,
+   "md": "Call a triangle <em>nice</em> if the plane can be tiled using congruent copies of this triangle so that any two triangles that share an edge (or part of an edge) are reflections of each other via the shared edge. How many dissimilar nice triangles are there?",
+   "answer": "4",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 15,
+   "md": "On a computer screen is the single character $\\texttt{a}$. The computer has two keys: $\\texttt{c}$ (copy) and $\\texttt{p}$ (paste), which may be pressed in any sequence.\n\nPressing $\\texttt{p}$ increases the number of $\\texttt{a}$'s on screen by the number that were there the last time $\\texttt{c}$ was pressed. $\\texttt{c}$ doesn't change the number of $\\texttt{a}$'s on screen. Determine the fewest number of keystrokes required to attain at least $2018$ $\\texttt{a}$'s on screen. (**Note**: pressing $\\texttt{p}$ before the first press of $\\texttt{c}$ does nothing).",
+   "answer": "21",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 16,
+   "md": "A positive integer is called <em>primer</em> if it has a prime number of distinct prime factors. A positive integer is called <em>primest</em> if it has a primer number of distinct primer factors. Find the smallest primest number.",
+   "answer": "72",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 17,
+   "md": "Pascal has a triangle. In the $n$th row, there are $n + 1$ numbers $a_{n,0}, a_{n,1}, a_{n,2}, \\ldots, a_{n,n}$ where $a_{n,0} = a_{n,n} = 1$. For all $1 \\le k \\le n - 1$, $a_{n,k} = a_{n-1,k} - a_{n-1,k-1}$. What is the sum of the absolute values of all numbers in the 2018th row?",
+   "answer": "\\frac{2^{2018}+2}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 18,
+   "md": "An $n \\times m$ maze is an $n \\times m$ grid in which each cell is one of two things: a wall, or a blank. A maze is <em>solvable</em> if there exists a sequence of adjacent blank cells from the top left cell to the bottom right cell going through no walls. (In particular, the top left and bottom right cells must both be blank.) Determine the number of solvable $2 \\times 5$ mazes.",
+   "answer": "49",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 19,
+   "md": "Let $A$ be the number of unordered pairs of ordered pairs of integers between $1$ and $6$ inclusive, and let $B$ be the number of ordered pairs of unordered pairs of integers between $1$ and $6$ inclusive. (Repetitions are allowed in both ordered and unordered pairs.) Find $A - B$.",
+   "answer": "225",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 20,
+   "md": "Let $z$ be a complex number. In the complex plane, the distance from $z$ to $1$ is $2$, and the distance from $z^2$ to $1$ is $6$. What is the real part of $z$?",
+   "answer": "\\frac{5}{4}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 21,
+   "md": "A function $f : \\{1,2,3,4,5\\} \\to \\{1,2,3,4,5\\}$ is said to be <em>nasty</em> if there do not exist distinct $a, b \\in \\{1,2,3,4,5\\}$ satisfying $f(a) = b$ and $f(b) = a$. How many nasty functions are there?",
+   "answer": "1950",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 22,
+   "md": "In a square of side length $4$, a point on the interior of the square is randomly chosen and a circle of radius $1$ is drawn centered at the point. What is the probability that the circle intersects the square exactly twice?",
+   "answer": "\\frac{\\pi+8}{16}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 23,
+   "md": "Let $S$ be a subset with four elements chosen from $\\{1, 2, \\ldots, 10\\}$. Michael notes that there is a way to label the vertices of a square with elements from $S$ such that no two vertices have the same label, and the labels adjacent to any side of the square differ by at least $4$. How many possibilities are there for the subset $S$?",
+   "answer": "36",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 24,
+   "md": "Let $ABCD$ be a convex quadrilateral so that all of its sides and diagonals have integer lengths. Given that $\\angle ABC = \\angle ADC = 90^\\circ$, $AB = BD$, and $CD = 41$, find the length of $BC$.",
+   "answer": "580",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 25,
+   "md": "Let $a_0, a_1, \\ldots$ and $b_0, b_1, \\ldots$ be geometric sequences with common ratios $r_a$ and $r_b$, respectively, such that\n$$\\sum_{i=0}^{\\infty} a_i = \\sum_{i=0}^{\\infty} b_i = 1 \\quad \\text{and} \\quad \\left( \\sum_{i=0}^{\\infty} a_i^2 \\right) \\left( \\sum_{i=0}^{\\infty} b_i^2 \\right) = \\sum_{i=0}^{\\infty} a_i b_i.$$\nFind the smallest real number $c$ such that $a_0 < c$ must be true.",
+   "answer": "\\frac{4}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 26,
+   "md": "Points $E, F, G, H$ are chosen on segments $AB, BC, CD, DA$, respectively, of square $ABCD$. Given that segment $EG$ has length $7$, segment $FH$ has length $8$, and that $EG$ and $FH$ intersect inside $ABCD$ at an acute angle of $30^\\circ$, then compute the area of square $ABCD$.",
+   "answer": "\\frac{784}{19}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 27,
+   "md": "At lunch, Abby, Bart, Carl, Dana, and Evan share a pizza divided radially into $16$ slices. Each one takes takes one slice of pizza uniformly at random, leaving $11$ slices. The remaining slices of pizza form \"sectors\" broken up by the taken slices, e.g. if they take five consecutive slices then there is one sector, but if none of them take adjacent slices then there will be five sectors. What is the expected number of sectors formed?",
+   "answer": "\\frac{11}{3}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 28,
+   "md": "What is the $3$-digit number formed by the $9998^{\\text{th}}$ through $10000^{\\text{th}}$ digits after the decimal point in the decimal expansion of $\\frac{1}{998}$?\n\nNote: Make sure your answer has exactly three digits, so please include any leading zeroes if necessary.",
+   "answer": "042",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 29,
+   "md": "An isosceles right triangle $ABC$ has area $1$. Points $D, E, F$ are chosen on $BC, CA, AB$ respectively such that $DEF$ is also an isosceles right triangle. Find the smallest possible area of $DEF$.",
+   "answer": "\\frac{1}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 30,
+   "md": "Let $n$ be a positive integer. Let there be $P_n$ ways for Pretty Penny to make exactly $n$ dollars out of quarters, dimes, nickels, and pennies. Also, let there be $B_n$ ways for Beautiful Bill to make exactly $n$ dollars out of one dollar bills, quarters, dimes, and nickels. As $n$ goes to infinity, the sequence of fractions $\\frac{P_n}{B_n}$ approaches a real number $c$. Find $c$.\n\n<em>Note:</em> Assume both Pretty Penny and Beautiful Bill each have an unlimited number of each type of coin. Pennies, nickels, dimes, quarters, and dollar bills are worth $1$, $5$, $10$, $25$, $100$ cents respectively.",
+   "answer": "20",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 31,
+   "md": "David and Evan each repeatedly flip a fair coin. David will stop when he flips a tail, and Evan will stop once he flips $2$ consecutive tails. Find the probability that David flips more total heads than Evan.",
+   "answer": "\\frac{1}{5}",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 32,
+   "md": "Over all real numbers $x$ and $y$, find the minimum possible value of\n$$(xy)^2 + (x+7)^2 + (2y+7)^2.$$",
+   "answer": "45",
+   "figure_kind": "none",
+   "figures": 0
+  },
+  {
+   "num": 33,
+   "md": "Let $ABC$ be a triangle with $AB = 20, BC = 10, CA = 15$. Let $I$ be the incenter of $ABC$, and let $BI$ meet $AC$ at $E$ and $CI$ meet $AB$ at $F$. Suppose that the circumcircles of $BIF$ and $CIE$ meet at a point $D$ different from $I$. Find the length of the tangent from $A$ to the circumcircle of $DEF$.",
+   "answer": "2\\sqrt{30}",
+   "figure_kind": "none",
+   "figures": 0
+  }
+ ],
+ "number_wrapping": "latexnums.wrap_numbers"
+}
