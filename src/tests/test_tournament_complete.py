@@ -20,7 +20,9 @@ def test_tournament_identifier_resolution_and_lazy_columns(monkeypatch):
     view.ensure_tournament_contest_columns()
     assert sum(q.startswith("ALTER TABLE") for q in fake.calls) == 2
     lookup, ids = view.build_user_lookup(team_only=True)
-    assert " WHERE team_account=1" in fake.calls[-1]
+    # Order-independent: build_user_lookup also consults the legacy-name
+    # snapshot afterwards, so the team query is no longer the last call.
+    assert any(" WHERE team_account=1" in q for q in fake.calls)
     assert lookup["[team]-red"] == 1 and ids == {1, 2}
     resolved, missing, invalid = view.resolve_user_inputs(
         ["", "1", "Alice (2)", "999", "plain", "[team]-red", "[team]-missing"],

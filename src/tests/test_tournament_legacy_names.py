@@ -124,3 +124,34 @@ def test_admin_team_user_editor_shows_original_name(client, database):
 
     assert "[TEAM]-Bruce" in body
     assert "__legacy_team_400" not in body
+
+
+def test_admin_can_link_a_migrated_team_by_its_real_name(client, database):
+    """Linking by name broke once the migration released the username.
+
+    ``build_user_lookup`` indexed only the live ``__legacy_team_<id>``
+    placeholder, so an admin typing the name they know got "Teams not found"
+    and could only link by numeric id.
+    """
+    _login_admin(client, database)
+    database.execute(
+        "INSERT INTO tournaments (id, name, status) VALUES (5, 'Upcoming', 2)")
+    database.execute(
+        "INSERT INTO users (id, username, password, email, team_account, account_status) "
+        "VALUES (500, '__legacy_team_500', 'x', 'l500@disabled.invalid', 1, 'disabled')")
+    database.execute(
+        "INSERT INTO legacy_team_accounts (legacy_user_id, original_username, "
+        "disabled_at, disabled_reason) "
+        "VALUES (500, '[TEAM]-Coefficient', '2026-08-14 00:00:00', 'migration')")
+
+    resp = client.post("/tournament/edit", data={
+        "name": "Upcoming",
+        "status": "2",
+        "cidlist[]": "[]",
+        "tidlist[]": '["[TEAM]-Coefficient"]',
+    }, follow_redirects=True)
+
+    assert resp.status_code == 200
+    linked = database.execute(
+        "SELECT team_user_id FROM tournament_teams WHERE tournament_id=5")
+    assert [row["team_user_id"] for row in linked] == [500]

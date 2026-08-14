@@ -49,6 +49,14 @@ def build_user_lookup(team_only=False):
         normalized = normalize_identifier(row["username"])
         lookup[normalized] = row["id"]
         id_set.add(row["id"])
+    if team_only:
+        # A migrated team's username is now a __legacy_team_<id> placeholder, so
+        # an admin typing the name they actually know ("[TEAM]-Coefficient") got
+        # "Teams not found" and could only link by numeric id. Index the
+        # snapshotted original names too. setdefault: a live username always
+        # wins over a released one that someone may have re-registered.
+        for team_id, original in legacy_display_names(db, id_set).items():
+            lookup.setdefault(normalize_identifier(original), team_id)
     return lookup, id_set
 
 def resolve_team_display_names(team_ids):
@@ -324,6 +332,11 @@ def edit_teamusers():
 def edit_multipliers():
     ensure_tournament_contest_columns()
     data = db.execute("SELECT * FROM tournaments WHERE status=2 OR status=0")
+    # Same guard as /edit and /edit/teamusers: indexing data[0] with no active
+    # tournament raised IndexError and returned a 500 instead of redirecting.
+    if not data:
+        flash("There is no active tournament to edit.", "danger")
+        return redirect("/admin/console")
     contests = db.execute("SELECT * FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
 
     if request.method == "GET":

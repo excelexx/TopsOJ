@@ -44,3 +44,11 @@ def test_status_coerced_to_int_and_persisted(client, database):
     assert row["name"] == "Renamed"
     # Stored as the integer 1 (ended), not the string "1".
     assert row["status"] == 1
+
+
+def test_edit_multipliers_with_no_active_tournament_redirects(client, database):
+    """The third editor route indexed data[0] unguarded and 500ed."""
+    _login_admin(client, database)
+    resp = client.get("/tournament/edit/multipliers")
+    assert resp.status_code == 302
+    assert "/admin/console" in resp.headers["Location"]
