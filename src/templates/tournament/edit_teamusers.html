@@ -14,7 +14,9 @@
 
 <!-- Form for managing team-user linkages -->
 <form autocomplete="off" method="post">
-    <p class="ao-form-note mb-0"><b>IMPORTANT: </b>Ensure you input the correct user ID or username.</p>
+    <p class="ao-form-note mb-0"><b>Legacy teams only.</b> These shared-login teams
+        have no captain, so their rosters are maintained here. Enter a user ID or
+        username.</p>
     <div class="row mt-3">
             {% for team in teams %}
             <div class="form-floating col-md-4" id="{{ team.team_user_id }}-form">
@@ -32,7 +34,9 @@
                         {% for user in team.users %}
                             <li class="list-group-item d-flex justify-content-between align-items-center" id="users-{{ team.team_user_id }}">
                                 {{ user.username }} ({{ user.id }})
-                                <img src="../../assets/images/trash.svg" class="svg-brand remove-user ao-trash-icon" alt="Remove" id="{{ team.team_user_id }}-del">
+                                <button type="button" class="btn btn-sm lf-remove" aria-label="Remove {{ user.username }}" title="Remove {{ user.username }}">
+                                    <img src="../../assets/images/trash.svg" class="svg-brand lf-remove-icon" alt="">
+                                </button>
                             </li>
                         {% endfor %}
                     </ul>
@@ -44,6 +48,40 @@
     <input class="btn btn-brand fw-bold" type="submit" id="submit" name="submit" value="Submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
+
+{% if managed_teams %}
+<section class="mt-5" aria-labelledby="captain-managed-title">
+    <h2 id="captain-managed-title" class="ao-section-title">Captain-managed teams</h2>
+    <p class="ao-form-note mb-3">These rosters belong to the teams themselves. A
+        captain adds and removes their own members from the Teams page, and the
+        roster is frozen when the team first enters a contest, so it is shown here
+        for reference only.</p>
+    <div class="row">
+        {% for team in managed_teams %}
+        <div class="col-md-4">
+            <div class="card mb-3 ao-team-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">{{ team.name }}
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis">Read-only</span>
+                    </h5>
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for member in team.members %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>{{ member.username }}</span>
+                        <span class="text-muted small">{{ member.role|replace('_', ' ') }}</span>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item ao-empty">No members yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
 {% endblock %}
 {% block script %}
 <script>

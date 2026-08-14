@@ -636,6 +636,34 @@ button.status-chip:focus-visible {
     cursor: pointer;
 }
 
+/* Remove control on editable list rows. A real <button> so it can be reached by
+   keyboard and announce which row it removes; the padding brings the hit area to
+   the 44px minimum without enlarging the 16px glyph. */
+.lf-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lf-remove:focus-visible {
+    outline: 2px solid var(--brand, #2563eb);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.lf-remove-icon {
+    height: 16px;
+    width: 16px;
+    pointer-events: none;
+}
+
 /* ---------------------------------------------------------------------
    info/team.html — Constructivist people grid
    --------------------------------------------------------------------- */

@@ -158,7 +158,7 @@ def database():
          "'correct' boolean NOT NULL, 'submitted' text NOT NULL DEFAULT(''), "
          "'point_gained' integer NOT NULL DEFAULT(0), "
          "'graded' boolean NOT NULL DEFAULT(0), 'mobile' boolean DEFAULT(0), "
-         "'zen' boolean NOT NULL DEFAULT(0))"))
+         "'zen' boolean NOT NULL DEFAULT(0), 'submitted_by' integer)"))
     db.execute(
         ("CREATE TABLE 'problems' ('id' varchar(64) NOT NULL UNIQUE, "
          "'name' varchar(256) NOT NULL, 'point_value' integer NOT NULL DEFAULT (0), "

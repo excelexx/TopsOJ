@@ -15,6 +15,14 @@ from db import db
 from services.answers import answers_match
 from services.guts import compile_safe_guts_regex, get_guts_rules
 from services.legacy_identity import apply_legacy_names
+from services.tournament_entries import (
+    apply_team_names,
+    approved_team_for,
+    ensure_entry,
+    is_team_contest,
+    lock_roster,
+    scoring_principal,
+)
 from services.scoring import amc_score
 from services.styles import normalize_style
 from services.timeutils import format_hms
@@ -103,14 +111,21 @@ def contest(contest_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
+    # Team contests are entered as a member of an approved team, not by logging
+    # in as one. The old gate tested users.team_account, which the self-service
+    # migration disabled everywhere -- leaving team contests unenterable by
+    # anyone at all. Authorization is now: an administrator linked your team to
+    # this contest's tournament, and you are on its roster.
     team_contest = contest_info[0]["team_contest"]
-    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team']
-    if team_account and not team_contest:
-        flash("You are using a team account, so you aren't allowed to access non-team contests!", "danger")
-        return redirect("/contests")
-    if not team_account and team_contest and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
-        flash("You are using a non-team account, so you aren't allowed to access team contests!", "danger")
-        return redirect("/contests")   
+    entry_team_id = None
+    if team_contest and not check_perm(
+            ["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
+        entry_team_id = approved_team_for(db, contest_id, session["user_id"])
+        if entry_team_id is None:
+            flash(
+                "This is a team contest. Your team must be approved for its "
+                "tournament before you can take part.", "danger")
+            return redirect("/contests")
 
     # Ensure contest started or user is admin
     started = datetime.now(timezone.utc) > datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
@@ -126,7 +141,11 @@ def contest(contest_id):
     
     from_contest_page = request.args.get("fcp", default=False, type=bool)
     if not from_contest_page:
-        in_contest = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session["user_id"])
+        # Look the entry up by the team's scoring principal: a member who is not
+        # the principal owns no row of their own and would otherwise be bounced
+        # back to the landing page forever.
+        seen_uid, _ = scoring_principal(db, contest_id, session["user_id"])
+        in_contest = db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=seen_uid)
         if not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) and len(in_contest) == 0:
             return redirect(f"/contest/{contest_id}/contestpage")
 
@@ -221,9 +240,13 @@ def contest(contest_id):
     id_to_names = {row['problem_id']: row['name'] for row in data}
     submitted = {row['problem_id']: row['submitted'] for row in data}
 
+    # A team plays through one shared entry, so a member joins the team's row
+    # rather than acquiring an individual one. scoring_principal resolves to the
+    # member unchanged outside team contests.
+    entry_uid, _entry_team = scoring_principal(db, contest_id, session["user_id"])
     user_info = db.execute(
         "SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
-        cid=contest_id, uid=session["user_id"])
+        cid=contest_id, uid=entry_uid)
     time_left = 0
     first_time = False
     if len(user_info) == 0 and not ended:
@@ -233,8 +256,17 @@ def contest(contest_id):
             time_left = duration_seconds
         end_time = datetime.now(timezone.utc)+timedelta(seconds=duration_seconds) if started else datetime.strptime(contest_info[0]["start"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)+timedelta(seconds=duration_seconds)
         rating = db.execute("SELECT rating FROM users WHERE id=:uid", uid=session["user_id"])[0]["rating"]
-        db.execute("INSERT INTO contest_users (contest_id, user_id, end_time, rating) VALUES(:cid, :uid, :end_time, :rating)",
-                cid=contest_id, uid=session["user_id"], end_time=end_time, rating=rating)
+        if entry_team_id is not None:
+            # First member through the door freezes the roster and opens the
+            # team's entry; everyone else finds it already there.
+            lock_roster(db, contest_id, entry_team_id)
+            ensure_entry(db, contest_id, entry_team_id, end_time=end_time, rating=rating)
+            user_info = db.execute(
+                "SELECT * FROM contest_users WHERE contest_id=:cid AND team_id=:tid",
+                cid=contest_id, tid=entry_team_id)
+        else:
+            db.execute("INSERT INTO contest_users (contest_id, user_id, end_time, rating) VALUES(:cid, :uid, :end_time, :rating)",
+                    cid=contest_id, uid=session["user_id"], end_time=end_time, rating=rating)
         db.execute("UPDATE users SET contests_completed=contests_completed+1 WHERE id=?",
                 session["user_id"])
         first_time = True
@@ -290,7 +322,13 @@ def contestpage(contest_id):
     if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"]):
         return redirect("/contests")
     
-    in_contest = len(db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session["user_id"])) == 1 if session.get("user_id") else False
+    # Same reasoning as in contest(): resolve through the team's entry so the
+    # landing page offers "continue" rather than "join" to every member.
+    if session.get("user_id"):
+        seen_uid, _ = scoring_principal(db, contest_id, session["user_id"])
+        in_contest = len(db.execute("SELECT * FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=seen_uid)) == 1
+    else:
+        in_contest = False
     logged_in = session.get("user_id") is not None
     
     group_contests = db.execute("SELECT * FROM contests WHERE group_id=:gid AND id!=:cid", gid=contest_info[0]["group_id"], cid=contest_id)
@@ -604,7 +642,13 @@ def contest_problem(contest_id, problem_id):
     if not contest_exists(contest_id):
         return render_template("contest/contest_noexist.html"), 404
     
-    uid = session["user_id"]
+    # In a team contest every member's work scores to the team's one entry,
+    # so `uid` below is the team's scoring principal: a shared submission
+    # limit, and a problem solved by one member solved for the team.
+    # `submitter_id` keeps the human who actually pressed submit. Outside
+    # team contests the two are the same value and nothing changes.
+    submitter_id = session["user_id"]
+    uid, entry_team_id = scoring_principal(db, contest_id, submitter_id)
     
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
     contest_info[0]["style"] = normalize_style(contest_info[0]["style"])
@@ -897,8 +941,9 @@ def contest_problem(contest_id, problem_id):
         )
         if len(submissions) == 0:
             db.execute(
-                "INSERT INTO submissions(user_id, problem_id, contest_id, correct) VALUES(:uid, :pid, :cid, 1)",
-                uid=uid, pid=problem_id, cid=contest_id
+                ("INSERT INTO submissions(user_id, problem_id, contest_id, correct, "
+                 "submitted_by) VALUES(:uid, :pid, :cid, 1, :by)"),
+                uid=uid, pid=problem_id, cid=contest_id, by=submitter_id
             )
         db.execute(
             "UPDATE submissions SET date=datetime('now') WHERE problem_id=:pid AND contest_id=:cid AND user_id=:uid",
@@ -959,9 +1004,10 @@ def contest_problem(contest_id, problem_id):
         # whitespace/case/format normalization.
         is_correct = answers_match(ans, check[0]["flag"])
         db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, "
-             "submitted) VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
+             "submitted, submitted_by) "
+             "VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag, :by)"),
             uid=uid, pid=problem_id, cid=contest_id,
-            correct=is_correct, flag=ans)
+            correct=is_correct, flag=ans, by=submitter_id)
 
         # Check if answer is correct
         if not is_correct:
@@ -1017,9 +1063,10 @@ def contest_preview(contest_id):
 
     privileged = check_perm(
         ["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"])
+    entry_uid, _entry_team = scoring_principal(db, contest_id, session["user_id"])
     participant = db.execute(
         "SELECT submitted, points, end_time FROM contest_users "
-        "WHERE contest_id=? AND user_id=?", contest_id, session["user_id"])
+        "WHERE contest_id=? AND user_id=?", contest_id, entry_uid)
     if not privileged and not participant:
         flash("Join the contest before previewing answers.", "danger")
         return redirect(f"/contest/{contest_id}/contestpage")
@@ -1049,7 +1096,10 @@ def contest_preview(contest_id):
         for pid in problem_ids:
             session['drafts'][contest_id][pid] = request.form.get(pid, "").strip()
         if request.form.get('finalize'):
-            uid = session["user_id"]
+            # A team finalizes once, against its shared entry; submitter_id
+            # keeps the human who pressed the button.
+            submitter_id = session["user_id"]
+            uid = entry_uid
             # Batch every problem's flag/scoring metadata up front (was one
             # query per problem inside the finalize loop).
             prob_meta = {row["problem_id"]: row for row in db.execute(
@@ -1066,9 +1116,10 @@ def contest_preview(contest_id):
                 if not flag_row:  # pragma: no cover
                     continue
                 correct = answers_match(ans, flag_row['flag'])
-                db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, submitted) "
-                            "VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag)"),
-                           uid=uid, pid=pid, cid=contest_id, correct=correct, flag=ans)
+                db.execute(("INSERT INTO submissions(date, user_id, problem_id, contest_id, correct, submitted, submitted_by) "
+                            "VALUES(datetime('now'), :uid, :pid, :cid, :correct, :flag, :by)"),
+                           uid=uid, pid=pid, cid=contest_id, correct=correct, flag=ans,
+                           by=submitter_id)
                 if correct:
                     check1 = db.execute(("SELECT * FROM contest_solved WHERE contest_id=:cid AND user_id=:uid AND problem_id=:pid"),
                                         cid=contest_id, uid=uid, pid=pid)
@@ -1393,7 +1444,7 @@ def contest_scoreboard(contest_id):
         # Recompute points (sum of current problem values for problems first
         # solved before the freeze) and lastAC as of the freeze.
         data = db.execute(
-            ("SELECT cu.user_id, COALESCE(SUM(cp.point_value), 0) AS points, "
+            ("SELECT cu.user_id, cu.team_id, COALESCE(SUM(cp.point_value), 0) AS points, "
              "MAX(fc.first_correct) AS lastAC, users.username, users.rating, "
              "(cu.admin OR users.admin) AS admin "
              "FROM contest_users cu JOIN users ON cu.user_id = users.id "
@@ -1407,12 +1458,12 @@ def contest_scoreboard(contest_id):
              "LEFT JOIN contest_problems cp "
              "  ON cp.contest_id = :cid AND cp.problem_id = fc.problem_id "
              "WHERE cu.contest_id = :cid AND cu.hidden = 0 "
-             "GROUP BY cu.user_id, users.username, users.rating, cu.admin, users.admin "
+             "GROUP BY cu.user_id, cu.team_id, users.username, users.rating, cu.admin, users.admin "
              "ORDER BY points DESC, lastAC ASC"),
             cid=contest_id, freeze=freeze_str)
     else:
         data = db.execute(
-            ("SELECT contest_users.user_id, contest_users.points, contest_users.lastAC, users.username, users.rating, "
+            ("SELECT contest_users.user_id, contest_users.team_id, contest_users.points, contest_users.lastAC, users.username, users.rating, "
             "(contest_users.admin OR users.admin) AS admin "
             "FROM contest_users "
             "JOIN users ON contest_users.user_id = users.id "
@@ -1420,10 +1471,12 @@ def contest_scoreboard(contest_id):
             "ORDER BY contest_users.points DESC, contest_users.lastAC ASC"),
             cid=contest_id)
 
-    # Team contests were historically entered by a shared [TEAM]-* login whose
-    # username the self-service team migration releases, so these rows would
-    # otherwise render the internal __legacy_team_<id> placeholder.
+    # Two kinds of team row need a name that is not users.username:
+    #  - legacy rows, whose shared [TEAM]-* login the migration released;
+    #  - self-service rows, owned by the captain purely to satisfy the non-null
+    #    user_id column, which would otherwise show the captain as the entrant.
     apply_legacy_names(db, data)
+    apply_team_names(db, data)
 
     def custom_sort(row):
         return (-row['points'], row['time_taken'][0])

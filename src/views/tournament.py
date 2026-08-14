@@ -76,6 +76,88 @@ def resolve_team_display_names(team_ids):
     names.update(legacy_display_names(db, team_ids))
     return names
 
+def resolve_team_inputs(inputs):
+    """Resolve what an admin typed into tournament_teams rows.
+
+    Accepts a self-service team name, a legacy ``[TEAM]-*`` name, or a numeric
+    legacy user id. Returns ``(team_ids, legacy_ids, missing)``.
+
+    Self-service teams win a name clash: they are the identities admins manage
+    now, and a legacy name has been released for re-registration anyway.
+    """
+    teams_by_name = {normalize_identifier(row["name"]): row["id"] for row in db.execute(
+        "SELECT id, name FROM teams WHERE status='active'")}
+    legacy_lookup, legacy_id_set = build_user_lookup(team_only=True)
+    team_ids, legacy_ids, missing = set(), set(), []
+    for entry in inputs:
+        raw = (entry or "").strip()
+        if not raw:
+            continue
+        normalized = normalize_identifier(raw)
+        if normalized in teams_by_name:
+            team_ids.add(teams_by_name[normalized])
+            continue
+        numeric = None
+        if raw.isdigit():
+            numeric = int(raw)
+        else:
+            match = re.search(r"\((\d+)\)", raw)
+            if match:
+                numeric = int(match.group(1))
+        if numeric is not None:
+            if numeric in legacy_id_set:
+                legacy_ids.add(numeric)
+            else:
+                missing.append(raw)
+            continue
+        resolved = legacy_lookup.get(normalized)
+        if resolved:
+            legacy_ids.add(resolved)
+        else:
+            missing.append(raw)
+    return team_ids, legacy_ids, missing
+
+
+def linked_team_rows(tournament_id):
+    """Linked teams as display rows: name, kind and roster size.
+
+    The editor used to render bare numeric ids, so an admin reviewing a
+    tournament saw "303, 315, 616" with no way to tell which teams those were.
+    """
+    rows = db.execute(
+        "SELECT team_user_id, team_id FROM tournament_teams WHERE tournament_id=?",
+        tournament_id)
+    legacy_ids = [r["team_user_id"] for r in rows if r["team_user_id"]]
+    team_ids = [r["team_id"] for r in rows if r["team_id"]]
+    legacy_names = resolve_team_display_names(legacy_ids)
+    team_names, team_sizes = {}, {}
+    if team_ids:
+        team_names = {r["id"]: r["name"] for r in db.execute(
+            "SELECT id, name FROM teams WHERE id IN (?)", team_ids)}
+        for r in db.execute(
+                "SELECT team_id, COUNT(*) AS n FROM team_memberships "
+                "WHERE team_id IN (?) AND status='active' GROUP BY team_id", team_ids):
+            team_sizes[r["team_id"]] = r["n"]
+    display = []
+    for row in rows:
+        if row["team_id"]:
+            display.append({
+                "value": team_names.get(row["team_id"], f"Team {row['team_id']}"),
+                "label": team_names.get(row["team_id"], f"Team {row['team_id']}"),
+                "kind": "team",
+                "members": team_sizes.get(row["team_id"], 0),
+            })
+        else:
+            name = legacy_names.get(row["team_user_id"])
+            display.append({
+                "value": name or str(row["team_user_id"]),
+                "label": name or f"Legacy team {row['team_user_id']}",
+                "kind": "legacy",
+                "members": None,
+            })
+    return sorted(display, key=lambda item: item["label"].lower())
+
+
 def resolve_user_inputs(inputs, lookup, id_set, require_team_prefix=False):
     resolved_ids = set()
     missing = []
@@ -136,32 +218,59 @@ def tournament(tournament_id):
     # tournament from forcing unbounded joins and Python aggregation.
     max_scoreboard_teams = 500
     linked_teams = db.execute(
-        "SELECT team_user_id FROM tournament_teams WHERE tournament_id=? LIMIT ?",
+        "SELECT team_user_id, team_id FROM tournament_teams WHERE tournament_id=? LIMIT ?",
         tournament_id, max_scoreboard_teams)
-    linked_team_ids = {row['team_user_id'] for row in linked_teams}
+
+    # A tournament may hold both kinds of row at once: finished tournaments
+    # still name legacy shared-login identities, while new ones name
+    # self-service teams. Namespace the scoreboard keys so a legacy user id and
+    # a team id that happen to share a number stay distinct rows.
+    legacy_ids = [r['team_user_id'] for r in linked_teams if r['team_user_id']]
+    new_team_ids = [r['team_id'] for r in linked_teams if r['team_id']]
     team_user_rows = db.execute(
         "SELECT team_user_id, user_id FROM tournament_team_users "
         "WHERE tournament_id=? AND team_user_id IN (?)",
-        tournament_id, [row['team_user_id'] for row in linked_teams]
-    )
-    linked_team_ids.update({row['team_user_id'] for row in team_user_rows})
-    team_ids = sorted(linked_team_ids)
+        tournament_id, legacy_ids) if legacy_ids else []
+    for row in team_user_rows:
+        if row['team_user_id'] not in legacy_ids:
+            legacy_ids.append(row['team_user_id'])
 
-    # Batch-fetch everything the scoreboard needs; previously this was computed
-    # with O(teams * contests) queries inside nested loops.
     team_members = {}
     for row in team_user_rows:
-        team_members.setdefault(row['team_user_id'], []).append(row['user_id'])
+        team_members.setdefault(f"legacy:{row['team_user_id']}", []).append(row['user_id'])
+    if new_team_ids:
+        for row in db.execute(
+                "SELECT team_id, user_id FROM team_memberships "
+                "WHERE team_id IN (?) AND status='active'", new_team_ids):
+            team_members.setdefault(f"team:{row['team_id']}", []).append(row['user_id'])
 
-    team_names = resolve_team_display_names(team_ids)
+    team_ids = ([f"legacy:{tid}" for tid in sorted(set(legacy_ids))]
+                + [f"team:{tid}" for tid in sorted(set(new_team_ids))])
+    # Give every row a label up front. compute_tournament_scoreboard falls back
+    # to "Team <key>", which would otherwise leak the namespace prefix for a row
+    # whose user or team record has since been deleted.
+    team_names = {key: f"Team {key.split(':', 1)[1]}" for key in team_ids}
+    team_names.update({f"legacy:{tid}": name for tid, name
+                       in resolve_team_display_names(sorted(set(legacy_ids))).items()})
+    if new_team_ids:
+        team_names.update({f"team:{row['id']}": row['name'] for row in db.execute(
+            "SELECT id, name FROM teams WHERE id IN (?)", new_team_ids)})
 
+    # A legacy team scored through its own user row; a self-service team scores
+    # through its single team entry, so key each contest row by whichever
+    # identity owns it.
     points = {}
     contest_ids = [c['contest_id'] for c in linked_contests]
     if contest_ids:
         for r in db.execute(
-                "SELECT contest_id, user_id, points FROM contest_users WHERE contest_id IN (?)",
-                contest_ids):
+                "SELECT contest_id, user_id, team_id, points FROM contest_users "
+                "WHERE contest_id IN (?)", contest_ids):
+            # Two keys per row. The namespaced one scores the team's own rounds;
+            # the raw user id is what individual rounds average over, since
+            # team_members holds member user ids.
             points[(r['contest_id'], r['user_id'])] = r['points']
+            key = f"team:{r['team_id']}" if r['team_id'] else f"legacy:{r['user_id']}"
+            points[(r['contest_id'], key)] = r['points']
 
     scoreboard = compute_tournament_scoreboard(
         team_ids, team_names, team_members, linked_contests, points)
@@ -201,11 +310,10 @@ def edit_tournament():
         return redirect("/admin/console")
     linked_contests = db.execute("SELECT contest_id FROM tournament_contests WHERE tournament_id=?", data[0]['id'])
     linked_contest_ids = [row['contest_id'] for row in linked_contests]
-    linked_teams = db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", data[0]['id'])
-    linked_team_ids = [row['team_user_id'] for row in linked_teams]
+    linked_teams = linked_team_rows(data[0]['id'])
     
     if request.method == "GET":
-        return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_team_ids=linked_team_ids)
+        return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_teams=linked_teams)
     
     new_name = request.form.get("name")
     new_contests_raw = request.form.getlist("cidlist[]")
@@ -223,7 +331,7 @@ def edit_tournament():
 
     if not new_name:
         flash("Name cannot be empty", "danger")
-        return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_team_ids=linked_team_ids)
+        return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_teams=linked_teams)
 
     db.execute("UPDATE tournaments SET name=?, status=? WHERE id=?", new_name, new_status, data[0]['id'])
 
@@ -238,30 +346,34 @@ def edit_tournament():
     for contest_id in new_contests:
         if contest_id not in available_contests:
             flash(f"Contest ID {contest_id} does not exist.", "danger")
-            return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_team_ids=linked_team_ids)
+            return render_template("/tournament/edit_tournament.html", data=data[0], linked_contest_ids=linked_contest_ids, linked_teams=linked_teams)
         if contest_id not in already_linked_contests:
             db.execute("INSERT INTO tournament_contests (contest_id, tournament_id) VALUES (?, ?)", contest_id, tournament_id)
     
     # Update linked teams
-    old_teams = {val["team_user_id"] for val in db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)}
-    team_lookup, available_teams = build_user_lookup(team_only=True)
-    resolved_teams, missing_teams, invalid_teams = resolve_user_inputs(
-        new_teams_input,
-        team_lookup,
-        available_teams,
-        require_team_prefix=True
-    )
-    to_delete = old_teams - resolved_teams
-    if to_delete:
-        db.execute("DELETE FROM tournament_teams WHERE team_user_id IN (?) AND tournament_id=?", list(to_delete), tournament_id)
-    already_linked_teams = {val["team_user_id"] for val in db.execute("SELECT team_user_id FROM tournament_teams WHERE tournament_id=?", tournament_id)}
-    for team_id in resolved_teams:
-        if team_id not in already_linked_teams:
-            db.execute("INSERT INTO tournament_teams (team_user_id, tournament_id) VALUES (?, ?)", team_id, tournament_id)
+    resolved_team_ids, resolved_legacy, missing_teams = resolve_team_inputs(new_teams_input)
+    existing = db.execute(
+        "SELECT team_user_id, team_id FROM tournament_teams WHERE tournament_id=?",
+        tournament_id)
+    old_legacy = {r["team_user_id"] for r in existing if r["team_user_id"]}
+    old_team_ids = {r["team_id"] for r in existing if r["team_id"]}
+
+    drop_legacy = old_legacy - resolved_legacy
+    if drop_legacy:
+        db.execute("DELETE FROM tournament_teams WHERE team_user_id IN (?) AND tournament_id=?",
+                   list(drop_legacy), tournament_id)
+    drop_teams = old_team_ids - resolved_team_ids
+    if drop_teams:
+        db.execute("DELETE FROM tournament_teams WHERE team_id IN (?) AND tournament_id=?",
+                   list(drop_teams), tournament_id)
+    for legacy_id in resolved_legacy - old_legacy:
+        db.execute("INSERT INTO tournament_teams (team_user_id, tournament_id) VALUES (?, ?)",
+                   legacy_id, tournament_id)
+    for team_id in resolved_team_ids - old_team_ids:
+        db.execute("INSERT INTO tournament_teams (team_id, tournament_id) VALUES (?, ?)",
+                   team_id, tournament_id)
     if missing_teams:
         flash(f"Teams not found: {', '.join(sorted(set(missing_teams)))}.", "danger")
-    if invalid_teams:
-        flash(f"Team usernames must start with [TEAM]-: {', '.join(sorted(set(invalid_teams)))}.", "danger")
     
     flash("Tournament successfully updated!", "success")
     if new_status==0:
@@ -280,8 +392,29 @@ def edit_teamusers():
         flash("There is no active tournament to edit.", "danger")
         return redirect("/admin/console")
     tournament_id = data[0]['id']
-    teams = db.execute("SELECT * FROM tournament_teams WHERE tournament_id=?", tournament_id)
+    all_rows = db.execute(
+        "SELECT * FROM tournament_teams WHERE tournament_id=?", tournament_id)
+    # Only legacy identities still need their roster maintained here. A
+    # self-service team's roster belongs to its captain, so this page shows it
+    # read-only rather than offering a second, conflicting way to edit it.
+    teams = [row for row in all_rows if row['team_user_id']]
     team_ids = [team['team_user_id'] for team in teams]
+    managed_teams = []
+    new_team_ids = [row['team_id'] for row in all_rows if row['team_id']]
+    if new_team_ids:
+        names = {r['id']: r['name'] for r in db.execute(
+            "SELECT id, name FROM teams WHERE id IN (?)", new_team_ids)}
+        roster = {}
+        for r in db.execute(
+                "SELECT tm.team_id, tm.role, u.username FROM team_memberships tm "
+                "JOIN users u ON u.id = tm.user_id "
+                "WHERE tm.team_id IN (?) AND tm.status='active' ORDER BY tm.id",
+                new_team_ids):
+            roster.setdefault(r['team_id'], []).append(
+                {"username": r['username'], "role": r['role']})
+        managed_teams = [{"name": names.get(tid, f"Team {tid}"),
+                          "members": roster.get(tid, [])}
+                         for tid in sorted(set(new_team_ids))]
     # Pull every team's membership in one query instead of one per team, then
     # resolve all relevant usernames in a single lookup (was an N+1 per user).
     memberships = db.execute(
@@ -304,7 +437,9 @@ def edit_teamusers():
         team['users'] = members_by_team.get(team['team_user_id'], [])
 
     if request.method == "GET":
-        return render_template("/tournament/edit_teamusers.html", data=data[0], teams=teams, team_ids=team_ids)
+        return render_template("/tournament/edit_teamusers.html", data=data[0],
+                               teams=teams, team_ids=team_ids,
+                               managed_teams=managed_teams)
     
     user_lookup, available_users = build_user_lookup()
     missing_users = []

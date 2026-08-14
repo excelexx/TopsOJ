@@ -146,21 +146,17 @@ def test_team_account_cannot_reach_a_contest_at_all(client, database):
     assert database.execute("SELECT * FROM contest_users WHERE contest_id='c1'") == []
 
 
-def test_team_account_session_cannot_open_individual_contest(
+def test_a_legacy_team_account_can_no_longer_hold_a_session(
     client, database, monkeypatch
 ):
-    """``contest()``'s team gate is defence in depth behind the session guard.
+    """The old gate tested users.team_account on every contest view.
 
-    ``validate_session_account()`` (an app-wide before_request) discards any
-    session belonging to a team account, so the gate inside the view can only
-    be reached if that guard is bypassed. Neutralise just the guard and assert
-    the view still refuses.
+    That gate is gone: the self-service migration disabled every legacy team
+    login, so the account-level guard is what stops them now. Reaching the
+    contest view at all requires bypassing validate_session_account.
     """
-    import application
-
     _add_user(database, 1, "teamacct", team_account=1)
     _add_contest(database, "c1", team_contest=0)
-    monkeypatch.setattr(application, "validate_session_account", lambda: True)
     with client.session_transaction() as sess:
         sess["user_id"] = 1
         sess["username"] = "teamacct"
@@ -168,20 +164,18 @@ def test_team_account_session_cannot_open_individual_contest(
     resp = client.get('/contest/c1')
 
     assert resp.status_code == 302
-    assert resp.headers['Location'].endswith('/contests')
-    assert b"allowed to access non-team contests" in client.get('/contests').data
-    # The blocked user must not have been silently enrolled.
     assert database.execute("SELECT * FROM contest_users WHERE contest_id='c1'") == []
 
 
-def test_individual_account_cannot_open_team_contest(client, database):
+def test_a_user_without_an_approved_team_cannot_open_a_team_contest(client, database):
+    """Authorization is now approval plus roster membership, not account type."""
     _add_user(database, 1, "solo", team_account=0)
     _add_contest(database, "c1", team_contest=1)
     _login(client, "solo")
 
     resp = client.get('/contest/c1', follow_redirects=True)
 
-    assert b"using a non-team account" in resp.data
+    assert b"team contest" in resp.data.lower()
     assert database.execute("SELECT * FROM contest_users WHERE contest_id='c1'") == []
 
 

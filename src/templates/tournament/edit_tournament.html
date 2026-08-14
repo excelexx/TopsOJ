@@ -54,22 +54,40 @@
 
     <a href="/tournament/edit/multipliers" class="btn btn-outline-brand mb-3">Edit Contest Multipliers</a>
 
-    <h2 class="ao-section-title">Link Teams (Put user/team IDs or usernames)</h2>
-    <p class="ao-form-note mb-2"><b>IMPORTANT: </b>Make sure you input the team ID or [TEAM]-username correctly.</p>
+    <h2 class="ao-section-title">Link Teams</h2>
+    <p class="ao-form-note mb-2">Type a team name and press Add. Self-service teams
+        are matched by their team name; older shared-login teams by their
+        <code>[TEAM]-</code> name or numeric user id.</p>
 
     <div class="form-floating" id="tid-form">
         <div class="input-group mb-3">
-            <input id="userinput-tid" type="text" class="form-control" placeholder="Add a team ID or [TEAM]-username..." autocorrect="off" autocapitalize="none">
+            <label class="visually-hidden" for="userinput-tid">Team name</label>
+            <input id="userinput-tid" type="text" class="form-control" placeholder="Add a team by name..." autocorrect="off" autocapitalize="none" aria-describedby="tid-help">
             <div class="input-group-append">
                 <button class="btn btn-outline-brand" id="enter-tid" type="button">Add</button>
             </div>
         </div>
+        <div id="tid-help" class="form-text mb-2">A team must be linked here before
+            any of its members can enter this tournament's team rounds.</div>
         <ul id="tidlist" class="list-group">
-            {% for tid in linked_team_ids %}
-                <li class="list-group-item d-flex justify-content-between align-items-center tid-list-item" id="tid-{{ loop.index }}">
-                    {{ tid }}
-                    <img src="../../assets/images/trash.svg" class="svg-brand ao-trash-icon" alt="Remove" id="tid-{{ loop.index }}-del">
+            {% for team in linked_teams %}
+                <li class="list-group-item d-flex justify-content-between align-items-center gap-2 tid-list-item" data-value="{{ team.value }}">
+                    <span class="d-flex align-items-center gap-2 flex-wrap">
+                        <span>{{ team.label }}</span>
+                        {% if team.kind == 'team' %}
+                        <span class="badge bg-success-subtle text-success-emphasis">Self-service</span>
+                        <span class="text-muted small">{{ team.members }} member{% if team.members != 1 %}s{% endif %}</span>
+                        {% else %}
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis">Legacy</span>
+                        {% endif %}
+                    </span>
+                    <button type="button" class="btn btn-sm lf-remove" aria-label="Remove {{ team.label }}" title="Remove {{ team.label }}">
+                        <img src="../../assets/images/trash.svg" alt="" class="svg-brand lf-remove-icon">
+                    </button>
                 </li>
+            {% else %}
+                <li class="list-group-item ao-empty" data-empty data-value="">No teams linked yet. Until at least
+                    one is linked, nobody can take part in this tournament's team rounds.</li>
             {% endfor %}
         </ul> <br>
     </div>

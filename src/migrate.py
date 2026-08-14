@@ -121,6 +121,10 @@ COLUMN_MIGRATIONS: Dict[str, Dict[str, str]] = {
         "graded": "boolean NOT NULL DEFAULT(0)",
         "mobile": "boolean DEFAULT(0)",
         "zen": "boolean NOT NULL DEFAULT(0)",
+        # In a team contest user_id is the team's scoring principal, so this
+        # records the human who actually submitted. Nullable: every individual
+        # submission leaves it unset and reads user_id as before.
+        "submitted_by": "integer",
     },
     "users": {
         "total_points": "integer NOT NULL DEFAULT(0)",
