@@ -13,14 +13,25 @@
 {% endblock %}
 {% block script %}
 <script>
-    fetch("/api/homepage").then(b => b.text())
-            .then(b => JSON.parse(b)).then(b => {
+    // Reveal the container whatever happens: a failed request used to leave
+    // the homepage stuck as a blank space that never finished loading.
+    function showHomepage(html) {
+        const node = document.getElementById("home");
+        if (!node) return;
+        node.innerHTML = html || "";
+        node.classList.remove("hidden");
+    }
+
+    fetch("/api/homepage").then(b => b.json()).then(b => {
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            showHomepage("");
             return;
         }
-        document.getElementById("home").innerHTML = b["data"]["data_html"];
-        document.getElementById("home").classList.remove("hidden");
+        showHomepage(b["data"]["data_html"]);
+    }).catch(err => {
+        console.log(`Failed to load the homepage: ${err}`);
+        showHomepage("");
     });
 </script>
 {% endblock %}

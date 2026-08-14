@@ -72,20 +72,31 @@
 {% block script %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
 <script>
-    fetch("/api/contests?id={{ contest_info['id'] }}").then(b => b.text())
-            .then(b => JSON.parse(b)).then(b => {
-        if (b["status"] !== "success") {
-            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-            return;
-        }
-	    contest_element = document.querySelector("#contest-desc");
-        b["data"]["{{ contest_info['id'] }}_html"]=DOMPurify.sanitize(b["data"]["{{ contest_info['id'] }}_html"]);
-        contest_element.innerHTML = b["data"]["{{ contest_info['id'] }}_html"];
+    // Show the description block whatever happens: a missing description must
+    // read as missing rather than as a page that never finished loading.
+    function fillContestDescription(html) {
+        const contest_element = document.getElementById("contest-desc");
+        if (!contest_element) return;
+        contest_element.innerHTML = html
+            ? DOMPurify.sanitize(html)
+            : '<p class="desc-unavailable"><i>This contest has no description.</i></p>';
         contest_element.classList.remove("hidden");
         setTimeout(() => {
             renderLatex();
             seeMore();
         }, 1000);
+    }
+
+    fetch("/api/contests?id={{ contest_info['id'] }}").then(b => b.json()).then(b => {
+        if (b["status"] !== "success") {
+            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            fillContestDescription("");
+            return;
+        }
+        fillContestDescription(b["data"]["{{ contest_info['id'] }}_html"]);
+    }).catch(err => {
+        console.log(`Failed to load contest description: ${err}`);
+        fillContestDescription("");
     });
 
     {% if logged_in %}

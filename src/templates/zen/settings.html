@@ -1,150 +1,234 @@
-{% extends "layout.html" %}
-
-{% block title %}Zen Settings{% endblock %}
-
-{% block main %}
+{% extends "layout.html" %} {% block title %}Zen Settings{% endblock %} {% block
+main %}
 <div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-9">
-            <div class="card shadow-sm">
-                <div class="card-body p-4">
-                    <h1 class="h3 fw-bold mb-2">Advanced Zen Settings</h1>
-                    <p class="text-muted mb-4">
-                        Settings are stored locally per session token and applied to Zen requests instantly.
-                    </p>
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h3 fw-bold mb-2">Advanced Zen Settings</h1>
+          <p class="text-muted mb-4">
+            Settings are stored locally per session token and applied to Zen
+            requests instantly.
+          </p>
 
-                    <div class="mb-4">
-                        <h2 class="h5 fw-semibold mb-3">Focus &amp; Variety</h2>
-                        <div class="row g-3 align-items-center">
-                            <div class="col-md-6">
-                                <div class="form-check form-switch">
-                                    <input class="form-check-input" type="checkbox" id="zen-strict-focus">
-                                    <label class="form-check-label" for="zen-strict-focus">Strict focus mode</label>
-                                </div>
-                                <small class="text-muted">Reduce off-topic prompts and stay tightly scoped.</small>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="zen-variety-protection">Variety protection</label>
-                                <div class="d-flex align-items-center gap-3">
-                                    <input class="form-range" type="range" min="0" max="100" id="zen-variety-protection">
-                                    <span class="fw-semibold" id="zen-variety-value">50</span>
-                                </div>
-                                <small class="text-muted">Higher values prevent repeated topics in short streaks.</small>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mb-4">
-                        <h2 class="h5 fw-semibold mb-3">Category exclusions</h2>
-                        <div class="row g-3" id="zen-category-exclusions">
-                            <div class="col-sm-6 col-lg-3">
-                                <div class="form-check form-switch">
-                                    <input class="form-check-input" type="checkbox" data-zen-category="AHSME" id="zen-cat-ahsme">
-                                    <label class="form-check-label" for="zen-cat-ahsme">AHSME</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-6 col-lg-3">
-                                <div class="form-check form-switch">
-                                    <input class="form-check-input" type="checkbox" data-zen-category="Fermat" id="zen-cat-fermat">
-                                    <label class="form-check-label" for="zen-cat-fermat">Fermat</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-6 col-lg-3">
-                                <div class="form-check form-switch">
-                                    <input class="form-check-input" type="checkbox" data-zen-category="Pascal" id="zen-cat-pascal">
-                                    <label class="form-check-label" for="zen-cat-pascal">Pascal</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-6 col-lg-3">
-                                <div class="form-check form-switch">
-                                    <input class="form-check-input" type="checkbox" data-zen-category="Cayley" id="zen-cat-cayley">
-                                    <label class="form-check-label" for="zen-cat-cayley">Cayley</label>
-                                </div>
-                            </div>
-                        </div>
-                        <small class="text-muted d-block mt-2">Toggle categories to keep them out of the Zen queue.</small>
-                    </div>
-
-                    <div>
-                        <h2 class="h5 fw-semibold mb-3">Session controls</h2>
-                        <div class="d-flex flex-wrap gap-2">
-                            <button class="btn btn-outline-primary" type="button" id="zen-replay-tutorial">Replay tutorial</button>
-                            <button class="btn btn-outline-danger" type="button" id="zen-reset-session">Reset Session</button>
-                        </div>
-                        <small class="text-muted d-block mt-2" id="zen-session-status">Use reset if Zen feels stuck or too repetitive.</small>
-                    </div>
+          <div class="mb-4">
+            <h2 class="h5 fw-semibold mb-3">Focus &amp; Variety</h2>
+            <div class="row g-3 align-items-center">
+              <div class="col-md-6">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="zen-strict-focus"
+                  />
+                  <label class="form-check-label" for="zen-strict-focus"
+                    >Strict focus mode</label
+                  >
                 </div>
+                <small class="text-muted"
+                  >Reduce off-topic prompts and stay tightly scoped.</small
+                >
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="zen-variety-protection"
+                  >Variety protection</label
+                >
+                <div class="d-flex align-items-center gap-3">
+                  <input
+                    class="form-range"
+                    type="range"
+                    min="0"
+                    max="100"
+                    id="zen-variety-protection"
+                  />
+                  <span class="fw-semibold" id="zen-variety-value">50</span>
+                </div>
+                <small class="text-muted"
+                  >Higher values prevent repeated topics in short
+                  streaks.</small
+                >
+              </div>
             </div>
+          </div>
+
+          <div class="mb-4">
+            <h2 class="h5 fw-semibold mb-3">Category exclusions</h2>
+            <div class="row g-3" id="zen-category-exclusions">
+              <div class="col-sm-6 col-lg-3">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    data-zen-category="AHSME"
+                    id="zen-cat-ahsme"
+                  />
+                  <label class="form-check-label" for="zen-cat-ahsme"
+                    >AHSME</label
+                  >
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    data-zen-category="AJHSME"
+                    id="zen-cat-ajhsme"
+                  />
+                  <label class="form-check-label" for="zen-cat-ajhsme"
+                    >AJHSME</label
+                  >
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    data-zen-category="Fermat"
+                    id="zen-cat-fermat"
+                  />
+                  <label class="form-check-label" for="zen-cat-fermat"
+                    >Fermat</label
+                  >
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    data-zen-category="Pascal"
+                    id="zen-cat-pascal"
+                  />
+                  <label class="form-check-label" for="zen-cat-pascal"
+                    >Pascal</label
+                  >
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    data-zen-category="Cayley"
+                    id="zen-cat-cayley"
+                  />
+                  <label class="form-check-label" for="zen-cat-cayley"
+                    >Cayley</label
+                  >
+                </div>
+              </div>
+            </div>
+            <small class="text-muted d-block mt-2"
+              >Toggle categories to keep them out of the Zen queue.</small
+            >
+          </div>
+
+          <div>
+            <h2 class="h5 fw-semibold mb-3">Session controls</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <button
+                class="btn btn-outline-primary"
+                type="button"
+                id="zen-replay-tutorial"
+              >
+                Replay tutorial
+              </button>
+              <button
+                class="btn btn-outline-danger"
+                type="button"
+                id="zen-reset-session"
+              >
+                Reset Session
+              </button>
+            </div>
+            <small class="text-muted d-block mt-2" id="zen-session-status"
+              >Use reset if Zen feels stuck or too repetitive.</small
+            >
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>
-{% endblock %}
-
-{% block script %}
+{% endblock %} {% block script %}
 <script>
-    (function() {
-        if (!window.ZenSession || typeof window.ZenSession.getSettings !== "function") {
-            return;
+  (function () {
+    if (
+      !window.ZenSession ||
+      typeof window.ZenSession.getSettings !== "function"
+    ) {
+      return;
+    }
+
+    const defaultSettings = {
+      strict_focus_mode: false,
+      variety_protection: 50,
+      replay_tutorial: 0,
+      exclude_categories: ["AHSME", "AJHSME", "Fermat", "Pascal", "Cayley"],
+    };
+    const settings = {
+      ...defaultSettings,
+      ...(window.ZenSession.getSettings() || {}),
+    };
+
+    const strictFocus = document.getElementById("zen-strict-focus");
+    const varietyProtection = document.getElementById("zen-variety-protection");
+    const varietyValue = document.getElementById("zen-variety-value");
+    const replayTutorial = document.getElementById("zen-replay-tutorial");
+    const resetSession = document.getElementById("zen-reset-session");
+    const sessionStatus = document.getElementById("zen-session-status");
+    const categoryInputs = [
+      ...document.querySelectorAll("[data-zen-category]"),
+    ];
+
+    strictFocus.checked = Boolean(settings.strict_focus_mode);
+    varietyProtection.value =
+      Number(settings.variety_protection) || defaultSettings.variety_protection;
+    varietyValue.textContent = varietyProtection.value;
+
+    categoryInputs.forEach((input) => {
+      const category = input.dataset.zenCategory;
+      input.checked = settings.exclude_categories.includes(category);
+      input.addEventListener("change", () => {
+        const selected = new Set(
+          window.ZenSession.getSettings().exclude_categories || [],
+        );
+        if (input.checked) {
+          selected.add(category);
+        } else {
+          selected.delete(category);
         }
+        window.ZenSession.updateSettings({ exclude_categories: [...selected] });
+      });
+    });
 
-        const defaultSettings = {
-            strict_focus_mode: false,
-            variety_protection: 50,
-            replay_tutorial: 0,
-            exclude_categories: ["AHSME", "Fermat", "Pascal", "Cayley"],
-        };
-        const settings = {
-            ...defaultSettings,
-            ...(window.ZenSession.getSettings() || {}),
-        };
+    strictFocus.addEventListener("change", () => {
+      window.ZenSession.updateSettings({
+        strict_focus_mode: strictFocus.checked,
+      });
+    });
 
-        const strictFocus = document.getElementById("zen-strict-focus");
-        const varietyProtection = document.getElementById("zen-variety-protection");
-        const varietyValue = document.getElementById("zen-variety-value");
-        const replayTutorial = document.getElementById("zen-replay-tutorial");
-        const resetSession = document.getElementById("zen-reset-session");
-        const sessionStatus = document.getElementById("zen-session-status");
-        const categoryInputs = [...document.querySelectorAll("[data-zen-category]")];
+    varietyProtection.addEventListener("input", () => {
+      varietyValue.textContent = varietyProtection.value;
+      window.ZenSession.updateSettings({
+        variety_protection: Number(varietyProtection.value),
+      });
+    });
 
-        strictFocus.checked = Boolean(settings.strict_focus_mode);
-        varietyProtection.value = Number(settings.variety_protection) || defaultSettings.variety_protection;
-        varietyValue.textContent = varietyProtection.value;
+    replayTutorial.addEventListener("click", () => {
+      const stamp = Date.now();
+      window.ZenSession.updateSettings({ replay_tutorial: stamp });
+      const formatted = new Date(stamp).toLocaleString();
+      sessionStatus.textContent = `Tutorial flagged to replay (updated ${formatted}).`;
+    });
 
-        categoryInputs.forEach((input) => {
-            const category = input.dataset.zenCategory;
-            input.checked = settings.exclude_categories.includes(category);
-            input.addEventListener("change", () => {
-                const selected = new Set(window.ZenSession.getSettings().exclude_categories || []);
-                if (input.checked) {
-                    selected.add(category);
-                } else {
-                    selected.delete(category);
-                }
-                window.ZenSession.updateSettings({ exclude_categories: [...selected] });
-            });
-        });
-
-        strictFocus.addEventListener("change", () => {
-            window.ZenSession.updateSettings({ strict_focus_mode: strictFocus.checked });
-        });
-
-        varietyProtection.addEventListener("input", () => {
-            varietyValue.textContent = varietyProtection.value;
-            window.ZenSession.updateSettings({ variety_protection: Number(varietyProtection.value) });
-        });
-
-        replayTutorial.addEventListener("click", () => {
-            const stamp = Date.now();
-            window.ZenSession.updateSettings({ replay_tutorial: stamp });
-            const formatted = new Date(stamp).toLocaleString();
-            sessionStatus.textContent = `Tutorial flagged to replay (updated ${formatted}).`;
-        });
-
-        resetSession.addEventListener("click", () => {
-            window.ZenSession.clearSession();
-            sessionStatus.textContent = "Session reset. Reloading Zen preferences...";
-            window.location.reload();
-        });
-    })();
+    resetSession.addEventListener("click", () => {
+      window.ZenSession.clearSession();
+      sessionStatus.textContent = "Session reset. Reloading Zen preferences...";
+      window.location.reload();
+    });
+  })();
 </script>
 {% endblock %}

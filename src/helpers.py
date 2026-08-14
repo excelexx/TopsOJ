@@ -14,9 +14,17 @@ from datetime import datetime, timedelta, timezone, date, UTC
 from functools import wraps
 
 from services.scoring import dynamic_score
-from services.answers import answers_match
+from services.answers import answers_match, uses_math_answers
 
-from flask import redirect, request, session, flash, make_response, render_template, current_app
+from flask import (
+    redirect,
+    request,
+    session,
+    flash,
+    make_response,
+    render_template,
+    current_app,
+)
 from flask_mail import Message
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -32,7 +40,7 @@ USER_PERM = {
     "ADMIN": 1,
     "PROBLEM_MANAGER": 2,
     "CONTENT_MANAGER": 3,
-    "SITE_TESTER": 4
+    "SITE_TESTER": 4,
 }
 
 _STREAK_COLUMNS_READY = False
@@ -80,7 +88,9 @@ def get_submission_lock_message(returned):
     )
     lock_until = _coerce_datetime(returned.get("lock_until"))
     if lock_until is not None and lock_until > datetime.now(UTC):
-        message += f" You can try again after {lock_until.strftime('%Y-%m-%d %H:%M:%S')} UTC."
+        message += (
+            f" You can try again after {lock_until.strftime('%Y-%m-%d %H:%M:%S')} UTC."
+        )
     return message
 
 
@@ -112,17 +122,21 @@ def ensure_submission_locks_table(db):
     if _SUBMISSION_LOCKS_READY:
         return
     db.execute(
-        ("CREATE TABLE IF NOT EXISTS submission_locks ("
-         "user_id integer NOT NULL, "
-         "problem_id text NOT NULL, "
-         "lock_type text NOT NULL, "
-         "lock_until text NOT NULL, "
-         "created_at text NOT NULL DEFAULT (datetime('now')), "
-         "PRIMARY KEY (user_id, problem_id, lock_type))")
+        (
+            "CREATE TABLE IF NOT EXISTS submission_locks ("
+            "user_id integer NOT NULL, "
+            "problem_id text NOT NULL, "
+            "lock_type text NOT NULL, "
+            "lock_until text NOT NULL, "
+            "created_at text NOT NULL DEFAULT (datetime('now')), "
+            "PRIMARY KEY (user_id, problem_id, lock_type))"
+        )
     )
     db.execute(
-        ("CREATE INDEX IF NOT EXISTS idx_submission_locks_lookup "
-         "ON submission_locks(user_id, problem_id, lock_type, lock_until)")
+        (
+            "CREATE INDEX IF NOT EXISTS idx_submission_locks_lookup "
+            "ON submission_locks(user_id, problem_id, lock_type, lock_until)"
+        )
     )
     _SUBMISSION_LOCKS_READY = True
 
@@ -142,8 +156,10 @@ def refresh_streak_restores(db, user_id, today=None):
         current_restores = STREAK_RESTORES_PER_MONTH
     if stored_month != month_key:
         db.execute(
-            ("UPDATE users SET streak_restores=:count, streak_restore_month=:month "
-             "WHERE id=:uid"),
+            (
+                "UPDATE users SET streak_restores=:count, streak_restore_month=:month "
+                "WHERE id=:uid"
+            ),
             count=STREAK_RESTORES_PER_MONTH,
             month=month_key,
             uid=user_id,
@@ -152,7 +168,7 @@ def refresh_streak_restores(db, user_id, today=None):
     return current_restores
 
 
-def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
+def record_problem_submission(  # data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
     data,
     user_id,
     problem_id,
@@ -175,20 +191,30 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
     } -> indicates user's streak information
     """
 
-    #=========1. check if correct==========
+    # =========1. check if correct==========
     from application import db
+
     # Never infer answer semantics from its value. A free-text answer of "A"
     # is case-sensitive just like any other; only explicitly typed MCQs fold
     # case.
     problem_data = data[0]
     contest_problem = bool(problem_data.get("contest_problem"))
-    is_mcq = (bool(problem_data.get("mcq"))
-              or problem_data.get("problem_type") == "mcq"
-              or contest_problem)
-    check = answers_match(ans, problem_data["flag"], case_insensitive=is_mcq)
+    is_mcq = (
+        bool(problem_data.get("mcq"))
+        or problem_data.get("problem_type") == "mcq"
+        or contest_problem
+    )
+    # Categories that ask for a value rather than a label also accept any
+    # equivalent way of writing it, so 1/24 and \frac{1}{24} both score.
+    is_math = uses_math_answers(problem_data.get("category"))
+    check = answers_match(
+        ans, problem_data["flag"], case_insensitive=is_mcq, math=is_math
+    )
     db.execute(
-        ("INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
-         "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile, :zen)"),
+        (
+            "INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
+            "VALUES (datetime('now'), :user_id, :problem_id, :check, :flag, :mobile, :zen)"
+        ),
         user_id=user_id,
         problem_id=problem_id,
         check=check,
@@ -197,16 +223,18 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
         zen=zen,
     )
 
-    #=========2. check if locked==========
+    # =========2. check if locked==========
     ensure_streak_columns(db)
     ensure_submission_locks_table(db)
-    
+
     locked = False
     returned = {}
 
     non_mcq_lock = db.execute(
-        ("SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
-         "AND lock_type=:lock_type LIMIT 1"),
+        (
+            "SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+            "AND lock_type=:lock_type LIMIT 1"
+        ),
         uid=user_id,
         pid=problem_id,
         lock_type=NON_MCQ_LOCK_TYPE,
@@ -217,8 +245,10 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
             locked = True
         else:
             db.execute(
-                ("DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
-                "AND lock_type=:lock_type"),
+                (
+                    "DELETE FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+                    "AND lock_type=:lock_type"
+                ),
                 uid=user_id,
                 pid=problem_id,
                 lock_type=NON_MCQ_LOCK_TYPE,
@@ -226,17 +256,21 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
 
     if not is_mcq:
         recent_submissions = db.execute(
-            ("SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid AND problem_id=:pid "
-             "AND date >= datetime('now', '-60 seconds')"),
+            (
+                "SELECT COUNT(*) AS cnt FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+                "AND date >= datetime('now', '-60 seconds')"
+            ),
             uid=user_id,
             pid=problem_id,
         )[0]["cnt"]
         if recent_submissions >= (NON_MCQ_MAX_SUBMISSIONS - 1):
             db.execute(
-                ("INSERT INTO submission_locks (user_id, problem_id, lock_type, lock_until) "
-                 "VALUES (:uid, :pid, :lock_type, datetime('now', '+30 minutes')) "
-                 "ON CONFLICT(user_id, problem_id, lock_type) "
-                 "DO UPDATE SET lock_until=datetime('now', '+30 minutes'), created_at=datetime('now')"),
+                (
+                    "INSERT INTO submission_locks (user_id, problem_id, lock_type, lock_until) "
+                    "VALUES (:uid, :pid, :lock_type, datetime('now', '+30 minutes')) "
+                    "ON CONFLICT(user_id, problem_id, lock_type) "
+                    "DO UPDATE SET lock_until=datetime('now', '+30 minutes'), created_at=datetime('now')"
+                ),
                 uid=user_id,
                 pid=problem_id,
                 lock_type=NON_MCQ_LOCK_TYPE,
@@ -252,8 +286,10 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
         if is_mcq:
             # 1. check for MCQ limits
             mcq_lock = db.execute(
-                ("SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
-                 "AND lock_type=:lock_type LIMIT 1"),
+                (
+                    "SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+                    "AND lock_type=:lock_type LIMIT 1"
+                ),
                 uid=user_id,
                 pid=problem_id,
                 lock_type=MCQ_LOCK_TYPE,
@@ -265,7 +301,9 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
                     iso_until = lock_until.isoformat()
                     returned = returned | {
                         "lock_type": MCQ_LOCK_TYPE,
-                        "lock_until": iso_until if iso_until.endswith("Z") else iso_until + "Z",
+                        "lock_until": iso_until
+                        if iso_until.endswith("Z")
+                        else iso_until + "Z",
                     }
                 # Keep an expired row as the boundary for the next attempt
                 # cycle. Deleting it makes the rolling time window exploitable
@@ -275,27 +313,33 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
             if not locked:
                 cycle_boundary = mcq_lock[0]["lock_until"] if mcq_lock else None
                 recent_wrong = db.execute(
-                    ("SELECT date FROM submissions WHERE user_id=:uid AND problem_id=:pid "
-                     "AND correct=0 AND (:boundary IS NULL OR date > :boundary) "
-                     "ORDER BY date DESC LIMIT :limit"),
+                    (
+                        "SELECT date FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+                        "AND correct=0 AND (:boundary IS NULL OR date > :boundary) "
+                        "ORDER BY date DESC LIMIT :limit"
+                    ),
                     uid=user_id,
                     pid=problem_id,
                     boundary=cycle_boundary,
                     limit=MCQ_MAX_INCORRECT,
                 )
                 has_solved = db.execute(
-                    ("SELECT 1 FROM submissions WHERE user_id=:uid AND problem_id=:pid "
-                     "AND correct=1 LIMIT 1"),
+                    (
+                        "SELECT 1 FROM submissions WHERE user_id=:uid AND problem_id=:pid "
+                        "AND correct=1 LIMIT 1"
+                    ),
                     uid=user_id,
                     pid=problem_id,
                 )
                 if len(recent_wrong) >= MCQ_MAX_INCORRECT and len(has_solved) == 0:
                     lock_duration = f"+{MCQ_LOCK_HOURS} hours"
                     db.execute(
-                        ("INSERT INTO submission_locks (user_id, problem_id, lock_type, lock_until) "
-                         "VALUES (:uid, :pid, :lock_type, datetime('now', :lock_duration)) "
-                         "ON CONFLICT(user_id, problem_id, lock_type) "
-                         "DO UPDATE SET lock_until=datetime('now', :lock_duration), created_at=datetime('now')"),
+                        (
+                            "INSERT INTO submission_locks (user_id, problem_id, lock_type, lock_until) "
+                            "VALUES (:uid, :pid, :lock_type, datetime('now', :lock_duration)) "
+                            "ON CONFLICT(user_id, problem_id, lock_type) "
+                            "DO UPDATE SET lock_until=datetime('now', :lock_duration), created_at=datetime('now')"
+                        ),
                         uid=user_id,
                         pid=problem_id,
                         lock_type=MCQ_LOCK_TYPE,
@@ -304,8 +348,10 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
 
                     # 重新查询获取最新落盘的 lock_until 时间
                     new_lock = db.execute(
-                        ("SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
-                         "AND lock_type=:lock_type LIMIT 1"),
+                        (
+                            "SELECT lock_until FROM submission_locks WHERE user_id=:uid AND problem_id=:pid "
+                            "AND lock_type=:lock_type LIMIT 1"
+                        ),
                         uid=user_id,
                         pid=problem_id,
                         lock_type=MCQ_LOCK_TYPE,
@@ -315,18 +361,19 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
                         parsed_until = _coerce_datetime(new_lock[0]["lock_until"])
                         if parsed_until:
                             iso_str = parsed_until.isoformat()
-                            lock_until_str = iso_str if iso_str.endswith("Z") else iso_str + "Z"
-                    
+                            lock_until_str = (
+                                iso_str if iso_str.endswith("Z") else iso_str + "Z"
+                            )
+
                     locked = True
                     returned = returned | {
                         "lock_type": MCQ_LOCK_TYPE,
                         "lock_until": lock_until_str,
                     }
-    
 
-    #=========3. modify database==========
+    # =========3. modify database==========
     if not check:
-        return False, locked, returned #wrong answer
+        return False, locked, returned  # wrong answer
 
     # A correct answer received while a submission lock is active must not
     # mutate solved/streak/points state. The caller still gets the lock details
@@ -337,14 +384,18 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
     # Check if user already solved this problem
     check = db.execute(
         "SELECT * FROM problem_solved WHERE user_id=:uid AND problem_id=:pid",
-        uid=user_id, pid=problem_id)
+        uid=user_id,
+        pid=problem_id,
+    )
     streak_broken, streak_added, first_streak = False, False, False
     new_streak = 0
     points_awarded = 0
     if len(check) == 0:
         points_awarded = int(data[0]["point_value"])
         # Get difference in days between the most recent submission and the current submission
-        streak_data = db.execute("SELECT streak, streak_last_date FROM users WHERE id=:uid", uid=user_id)[0]
+        streak_data = db.execute(
+            "SELECT streak, streak_last_date FROM users WHERE id=:uid", uid=user_id
+        )[0]
         current_streak = streak_data["streak"]
         last_streak_date = streak_data.get("streak_last_date")
         today = datetime.now(timezone.utc).date()
@@ -357,62 +408,100 @@ def record_problem_submission( #data = db.execute("SELECT * FROM problems WHERE 
             diff = (today - last_date).days
             if diff == 1:
                 streak_added = True
-                db.execute("UPDATE users SET streak=streak+1, streak_last_date=:today WHERE id=:uid",
-                           uid=user_id, today=today_str)
+                db.execute(
+                    "UPDATE users SET streak=streak+1, streak_last_date=:today WHERE id=:uid",
+                    uid=user_id,
+                    today=today_str,
+                )
             elif diff > 1 and today <= STREAK_GRACE_END:
                 streak_added = True
-                db.execute("UPDATE users SET streak=streak+1, streak_last_date=:today WHERE id=:uid",
-                           uid=user_id, today=today_str)
+                db.execute(
+                    "UPDATE users SET streak=streak+1, streak_last_date=:today WHERE id=:uid",
+                    uid=user_id,
+                    today=today_str,
+                )
             elif diff > 1 and streak_restores > 0:
                 db.execute(
-                    ("UPDATE users SET streak_last_date=:today, "
-                     "streak_restores=:restores WHERE id=:uid"),
+                    (
+                        "UPDATE users SET streak_last_date=:today, "
+                        "streak_restores=:restores WHERE id=:uid"
+                    ),
                     today=today_str,
                     restores=streak_restores - 1,
                     uid=user_id,
                 )
             elif diff > 1:
                 streak_broken = True
-                db.execute("UPDATE users SET streak=1, streak_last_date=:today WHERE id=:uid",
-                           uid=user_id, today=today_str)
-            new_streak = db.execute("SELECT streak FROM users WHERE id=:uid", uid=user_id)[0]['streak']
+                db.execute(
+                    "UPDATE users SET streak=1, streak_last_date=:today WHERE id=:uid",
+                    uid=user_id,
+                    today=today_str,
+                )
+            new_streak = db.execute(
+                "SELECT streak FROM users WHERE id=:uid", uid=user_id
+            )[0]['streak']
         else:
             if current_streak == 0:
-                db.execute("UPDATE users SET streak=1, streak_last_date=:today WHERE id=:uid",
-                           uid=user_id, today=today_str)
+                db.execute(
+                    "UPDATE users SET streak=1, streak_last_date=:today WHERE id=:uid",
+                    uid=user_id,
+                    today=today_str,
+                )
                 first_streak = True
                 new_streak = 1
             else:
-                db.execute("UPDATE users SET streak_last_date=:today WHERE id=:uid",
-                           uid=user_id, today=today_str)
+                db.execute(
+                    "UPDATE users SET streak_last_date=:today WHERE id=:uid",
+                    uid=user_id,
+                    today=today_str,
+                )
                 new_streak = current_streak
 
-        db.execute("INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
-                   uid=user_id, pid=problem_id)
+        db.execute(
+            "INSERT INTO problem_solved(user_id, problem_id) VALUES(:uid, :pid)",
+            uid=user_id,
+            pid=problem_id,
+        )
 
         # Update total points and problems solved
-        db.execute(("UPDATE users SET total_points=total_points+:pv, "
-                    "problems_solved=problems_solved+1 WHERE id=:uid"),
-                   pv=points_awarded if not locked else 0, uid=user_id)
+        db.execute(
+            (
+                "UPDATE users SET total_points=total_points+:pv, "
+                "problems_solved=problems_solved+1 WHERE id=:uid"
+            ),
+            pv=points_awarded if not locked else 0,
+            uid=user_id,
+        )
 
-    return True, locked, returned | {
-        'streak_broken':streak_broken,
-        'streak_added':streak_added,
-        'first_streak':first_streak,
-        'new_streak':new_streak,
-        'points_awarded': points_awarded if not locked else 0,
-    } #correct answer
+    return (
+        True,
+        locked,
+        returned
+        | {
+            'streak_broken': streak_broken,
+            'streak_added': streak_added,
+            'first_streak': first_streak,
+            'new_streak': new_streak,
+            'points_awarded': points_awarded if not locked else 0,
+        },
+    )  # correct answer
 
-def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
+
+def get_nxt_prev(
+    data, problem_id
+):  # data = db.execute("SELECT * FROM problems WHERE id=:problem_id",problem_id=problem_id)
     from application import db
+
     can_next, can_prev = False, False
     nxt, prev = "", ""
     if not data:
         return can_next, can_prev, nxt, prev
-    contest_rows = db.execute("SELECT contest_problem AS cp FROM problems WHERE id=:pid", pid=problem_id)
+    contest_rows = db.execute(
+        "SELECT contest_problem AS cp FROM problems WHERE id=:pid", pid=problem_id
+    )
     contest_problem = bool(contest_rows[0]['cp']) if contest_rows else False
 
-    if (contest_problem):
+    if contest_problem:
         p_number = int(data[0]['name'].split()[-1])
 
         def increment(s):
@@ -423,13 +512,17 @@ def get_nxt_prev(data, problem_id): #data = db.execute("SELECT * FROM problems W
 
         if p_number > 1:
             can_prev = True
-            prev = "/problem/"+decrement(data[0]['id'])
-        contest_num_rows = db.execute("SELECT contest_problem_num AS cpn FROM problems WHERE id=:pid", pid=problem_id)
+            prev = "/problem/" + decrement(data[0]['id'])
+        contest_num_rows = db.execute(
+            "SELECT contest_problem_num AS cpn FROM problems WHERE id=:pid",
+            pid=problem_id,
+        )
         if contest_num_rows and p_number < int(contest_num_rows[0]['cpn']):
             can_next = True
-            nxt = "/problem/"+increment(data[0]['id'])
+            nxt = "/problem/" + increment(data[0]['id'])
 
     return can_next, can_prev, nxt, prev
+
 
 def sha256sum(string):
     return hashlib.sha256(string.encode("utf-8")).hexdigest()
@@ -467,13 +560,14 @@ def json_success(data: dict) -> str:
     resp.headers['Content-Type'] = 'application/json; charset=utf-8'
     return resp
 
+
 def get_api_key():
-    
+
     # get key from header
     auth_header = request.headers.get("Authorization")
     if auth_header and auth_header.startswith("Bearer "):
         return auth_header[7:]
-    
+
     # API keys in URLs or form bodies leak through browser history, proxy logs,
     # analytics, and referrer headers. Only accept the standard bearer header.
     return None
@@ -485,11 +579,14 @@ def _valid_api_key_row():
     if key is None:
         return None
     from application import db
+
     rows = db.execute(
-        ("SELECT api_keys.* FROM api_keys "
-         "JOIN users ON users.id=api_keys.id "
-         "WHERE api_keys.apikey=? AND users.account_status='active' "
-         "AND users.banned=0 AND users.verified=1 AND users.team_account=0"),
+        (
+            "SELECT api_keys.* FROM api_keys "
+            "JOIN users ON users.id=api_keys.id "
+            "WHERE api_keys.apikey=? AND users.account_status='active' "
+            "AND users.banned=0 AND users.verified=1 AND users.team_account=0"
+        ),
         sha256sum(key),
     )
     if len(rows) != 1:
@@ -505,13 +602,15 @@ def _valid_api_key_row():
         return None
     return rows[0]
 
-def get_user_id():#to be used in both session and api login
+
+def get_user_id():  # to be used in both session and api login
     if session and "user_id" in session and session["user_id"] > 0:
         return session['user_id']
     key_row = _valid_api_key_row()
     if key_row:
         return key_row['id']
     return None
+
 
 def api_logged_in() -> bool:
     """
@@ -535,9 +634,12 @@ def validate_session_account():
     if not user_id:
         return False
     from application import db
+
     rows = db.execute(
-        ("SELECT id,username,banned,verified,team_account,account_status,auth_version "
-         "FROM users WHERE id=?"),
+        (
+            "SELECT id,username,banned,verified,team_account,account_status,auth_version "
+            "FROM users WHERE id=?"
+        ),
         user_id,
     )
     if len(rows) != 1:
@@ -577,9 +679,12 @@ def confirm_password_for_session(password):
     if not user_id or not isinstance(password, str):
         return False
     from application import db
+
     rows = db.execute(
-        ("SELECT password,account_status,auth_version FROM users "
-         "WHERE id=? AND banned=0 AND verified=1 AND team_account=0"),
+        (
+            "SELECT password,account_status,auth_version FROM users "
+            "WHERE id=? AND banned=0 AND verified=1 AND team_account=0"
+        ),
         user_id,
     )
     if (
@@ -606,7 +711,9 @@ def recent_password_required(f):
                 return json_fail("Recent password confirmation required", 403)
             return make_response("Recent password confirmation required", 428)
         return f(*args, **kwargs)
+
     return decorated_function
+
 
 def api_perm(perms) -> bool:
     """
@@ -614,16 +721,19 @@ def api_perm(perms) -> bool:
     """
     return check_perm(perms, api_get_perms())
 
+
 def api_login_required(f):
     """
     Decorate API routes to require login.
     """
+
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if api_logged_in():
             return f(*args, **kwargs)
         else:
             return json_fail("Unauthorized", 401)
+
     return decorated_function
 
 
@@ -631,6 +741,7 @@ def zen_login_required(f):
     """
     Decorate zen routes to require login.
     """
+
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if api_logged_in():
@@ -646,6 +757,7 @@ def zen_login_required(f):
             message=message,
             next_url=next_url,
         ), 401
+
     return decorated_function
 
 
@@ -660,8 +772,10 @@ def api_get_perms() -> set:
     if user is None:
         return set()
     from application import db
+
     perms = db.execute("SELECT * FROM user_perms WHERE user_id=?", user["id"])
     return set([x["perm_id"] for x in perms])
+
 
 def api_admin() -> bool:
     """
@@ -676,6 +790,7 @@ def login_required(f):
 
     http://flask.pocoo.org/docs/1.0/patterns/viewdecorators/
     """
+
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
@@ -684,6 +799,7 @@ def login_required(f):
                 next_url = request.path
             return redirect("/login-required?next=" + urllib.parse.quote(next_url))
         return f(*args, **kwargs)
+
     return decorated_function
 
 
@@ -691,6 +807,7 @@ def admin_required(f):
     """
     Decorate routes to require admin login.
     """
+
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
@@ -701,12 +818,15 @@ def admin_required(f):
         if not check_perm(["ADMIN", "SUPERADMIN"]):
             return redirect("/")
         return f(*args, **kwargs)
+
     return decorated_function
+
 
 def org_admin_required(f):
     """
     Decorate routes to require organization ownership or site admin perms.
     """
+
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
@@ -717,12 +837,15 @@ def org_admin_required(f):
         if not has_org_perms(request.view_args["org_id"]):
             return redirect("/")
         return f(*args, **kwargs)
+
     return decorated_function
+
 
 def perm_required(perms):
     """
     Decorate routes to require admin login.
     """
+
     def decorator(f):
         @wraps(f)
         def decorated_function(*args, **kwargs):
@@ -734,13 +857,17 @@ def perm_required(perms):
             if not check_perm(perms):
                 return redirect("/")
             return f(*args, **kwargs)
+
         return decorated_function
+
     return decorator
+
 
 def cadmin_perm_required(perms):
     """
     Decorate routes to require admin login or contest admin
     """
+
     def decorator(f):
         @wraps(f)
         def decorated_function(*args, **kwargs):
@@ -749,10 +876,14 @@ def cadmin_perm_required(perms):
                 if next_url.endswith("?"):
                     next_url = request.path
                 return redirect("/login-required?next=" + urllib.parse.quote(next_url))
-            if not check_perm(perms) and not has_contest_perms(request.view_args["contest_id"]):
+            if not check_perm(perms) and not has_contest_perms(
+                request.view_args["contest_id"]
+            ):
                 return redirect("/")
             return f(*args, **kwargs)
+
         return decorated_function
+
     return decorator
 
 
@@ -768,6 +899,7 @@ def generate_password():
 
 def send_email(subject, sender, recipients, text, bcc=None):
     from application import app, mail
+
     logger = logging.getLogger("TOPSOJ")
     message = Message(subject, sender=sender, recipients=recipients, html=text, bcc=bcc)
     # flask-mail opens its SMTP connection with smtplib's default (no) timeout,
@@ -794,9 +926,35 @@ import bleach
 # markup). bleach strips everything else, including <script>, event handlers,
 # inline styles, and dangerous URL schemes.
 _SANITIZE_TAGS = set(bleach.sanitizer.ALLOWED_TAGS) | {
-    'p', 'br', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'span', 'div',
-    'img', 'del', 'ins', 'sup', 'sub', 'u', 's', 'dl', 'dt', 'dd',
-    'table', 'thead', 'tbody', 'tr', 'th', 'td'}
+    'p',
+    'br',
+    'hr',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'pre',
+    'span',
+    'div',
+    'img',
+    'del',
+    'ins',
+    'sup',
+    'sub',
+    'u',
+    's',
+    'dl',
+    'dt',
+    'dd',
+    'table',
+    'thead',
+    'tbody',
+    'tr',
+    'th',
+    'td',
+}
 _SANITIZE_ATTRS = {
     '*': ['class'],
     'a': ['href', 'title', 'target', 'rel'],
@@ -815,8 +973,13 @@ def sanitize_html(html):
     """
     if not html:
         return html
-    return bleach.clean(html, tags=_SANITIZE_TAGS, attributes=_SANITIZE_ATTRS,
-                        protocols=_SANITIZE_PROTOCOLS, strip=True)
+    return bleach.clean(
+        html,
+        tags=_SANITIZE_TAGS,
+        attributes=_SANITIZE_ATTRS,
+        protocols=_SANITIZE_PROTOCOLS,
+        strip=True,
+    )
 
 
 def is_safe_next_url(target):
@@ -842,7 +1005,11 @@ def read_file(filename, default=None):
     turn a missing file into a 500.
     """
     try:
-        with open(filename, 'r', errors='ignore') as file:
+        # Explicit utf-8: the importers write metadata as utf-8, but Python
+        # picks the locale codec by default, which is cp1252 on Windows. Without
+        # this a non-ASCII statement or credit line reads back as mojibake
+        # ("Náboj" -> "NÃ¡boj").
+        with open(filename, 'r', encoding='utf-8', errors='replace') as file:
             return file.read()
     except FileNotFoundError:
         if default is None:
@@ -902,9 +1069,14 @@ def is_org_member(org_id, user_id):
     problem/contest/organization handlers.
     """
     from application import db  # local import avoids a circular import
-    return bool(db.execute(
-        "SELECT 1 FROM organization_members WHERE org_id=? AND user_id=?",
-        org_id, user_id))
+
+    return bool(
+        db.execute(
+            "SELECT 1 FROM organization_members WHERE org_id=? AND user_id=?",
+            org_id,
+            user_id,
+        )
+    )
 
 
 def read_problem_metadata(problem_id):
@@ -917,9 +1089,17 @@ def read_problem_metadata(problem_id):
     # Current callers DB-validate it, but guard here too so a future caller
     # can't trigger a path escape (e.g. problem_id == "..").
     if not verify_text(str(problem_id)):
-        return {key: "" for key in (
-            "description_md", "description_html", "hints_md", "hints_html",
-            "editorial_md", "editorial_html")}
+        return {
+            key: ""
+            for key in (
+                "description_md",
+                "description_html",
+                "hints_md",
+                "hints_html",
+                "editorial_md",
+                "editorial_html",
+            )
+        }
     base = f"metadata/problems/{problem_id}"
     editorial_html_path = f"{base}/editorial.html"
     return {
@@ -928,13 +1108,16 @@ def read_problem_metadata(problem_id):
         "hints_md": read_file(f"{base}/hints.md", default=""),
         "hints_html": read_file(f"{base}/hints.html", default=""),
         "editorial_md": read_file(f"{base}/editorial.md", default=""),
-        "editorial_html": (read_file(editorial_html_path)
-                           if os.path.exists(editorial_html_path) else ""),
+        "editorial_html": (
+            read_file(editorial_html_path) if os.path.exists(editorial_html_path) else ""
+        ),
     }
 
 
 def write_file(filename, text):
-    with open(filename, 'w') as file:
+    # Must match read_file: writing in the locale codec would fail outright on
+    # any character cp1252 cannot represent.
+    with open(filename, 'w', encoding='utf-8') as file:
         file.write(text)
     return
 
@@ -964,11 +1147,7 @@ def check_captcha(secret, response, sitekey):
     try:
         captcha = requests.post(
             'https://hcaptcha.com/siteverify',
-            data={
-                'secret': secret,
-                'response': response,
-                'sitekey': sitekey
-            },
+            data={'secret': secret, 'response': response, 'sitekey': sitekey},
             timeout=current_app.config.get("EXTERNAL_REQUEST_TIMEOUT", 8),
         )
         captcha.raise_for_status()
@@ -987,12 +1166,15 @@ def create_jwt(data, secret_key, time=1800):
     """
     Creates a JWT token containing data and encrypted using secret_key
     """
-    data['expiration'] = (datetime.now(timezone.utc) + timedelta(seconds=time)).isoformat()
+    data['expiration'] = (
+        datetime.now(timezone.utc) + timedelta(seconds=time)
+    ).isoformat()
     return jwt.encode(data, secret_key, algorithm='HS256')
 
 
 def update_dyn_score(contest_id, problem_id, update_curr_user=True):
     from application import db
+
     """
     Updates the dynamic scoring of contest_id/problem_id, using the db object
     For details see: https://www.desmos.com/calculator/eifeir81wk
@@ -1000,14 +1182,27 @@ def update_dyn_score(contest_id, problem_id, update_curr_user=True):
     """
     db.execute("BEGIN")
     if update_curr_user:
-        db.execute(("INSERT INTO contest_solved(contest_id, user_id, problem_id) "
-                    "VALUES(:cid, :uid, :pid)"),
-                   cid=contest_id, pid=problem_id, uid=session["user_id"])
-    check = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
-                        "problem_id=:pid"), cid=contest_id, pid=problem_id)
-    solves = len(db.execute(
-        "SELECT user_id FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid",
-        cid=contest_id, pid=problem_id))
+        db.execute(
+            (
+                "INSERT INTO contest_solved(contest_id, user_id, problem_id) "
+                "VALUES(:cid, :uid, :pid)"
+            ),
+            cid=contest_id,
+            pid=problem_id,
+            uid=session["user_id"],
+        )
+    check = db.execute(
+        ("SELECT * FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid"),
+        cid=contest_id,
+        pid=problem_id,
+    )
+    solves = len(
+        db.execute(
+            "SELECT user_id FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid",
+            cid=contest_id,
+            pid=problem_id,
+        )
+    )
     N_min = check[0]["score_min"]
     N_max = check[0]["score_max"]
     N_users = check[0]["score_users"]
@@ -1016,54 +1211,88 @@ def update_dyn_score(contest_id, problem_id, update_curr_user=True):
     point_diff = new_points - old_points
 
     # Set new point value of problem
-    db.execute(("UPDATE contest_problems SET point_value=:pv WHERE "
-                "contest_id=:cid AND problem_id=:pid"),
-               pv=new_points, cid=contest_id, pid=problem_id)
+    db.execute(
+        (
+            "UPDATE contest_problems SET point_value=:pv WHERE "
+            "contest_id=:cid AND problem_id=:pid"
+        ),
+        pv=new_points,
+        cid=contest_id,
+        pid=problem_id,
+    )
 
     if update_curr_user:
-        db.execute(("UPDATE contest_users SET lastAC=datetime('now'), "
-                    "points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
-                   cid=contest_id, points=old_points, uid=session["user_id"])
+        db.execute(
+            (
+                "UPDATE contest_users SET lastAC=datetime('now'), "
+                "points=points+:points WHERE contest_id=:cid AND user_id=:uid"
+            ),
+            cid=contest_id,
+            points=old_points,
+            uid=session["user_id"],
+        )
     # Update points of all users who previously solved the problem
-    db.execute(("UPDATE contest_users SET points=points+:point_change "
-                "WHERE contest_id=:cid AND user_id IN "
-                "(SELECT user_id FROM contest_solved WHERE "
-                "contest_id=:cid AND problem_id=:pid)"),
-               point_change=point_diff, cid=contest_id, pid=problem_id)
+    db.execute(
+        (
+            "UPDATE contest_users SET points=points+:point_change "
+            "WHERE contest_id=:cid AND user_id IN "
+            "(SELECT user_id FROM contest_solved WHERE "
+            "contest_id=:cid AND problem_id=:pid)"
+        ),
+        point_change=point_diff,
+        cid=contest_id,
+        pid=problem_id,
+    )
     db.execute("COMMIT")
 
 
 def contest_exists(contest_id):
     from application import db
+
     """
     Checks if the contest with contest_id exists
     """
     return len(db.execute("SELECT id FROM contests WHERE id=:id", id=contest_id)) == 1
 
+
 def org_exists(org_id):
     from application import db
+
     """
     Checks if the organization with org_id exists
     """
     return len(db.execute("SELECT id FROM organizations WHERE id=:id", id=org_id)) == 1
 
+
 def has_org_perms(org_id):
     from application import db
+
     """
     Checks if the current user has admin perms in an organization (owner or admin)
     """
-    owner_rows = (db.execute(
-        "SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)
-        if session.get("user_id") else [])
+    owner_rows = (
+        db.execute("SELECT owner_id FROM organizations WHERE id=:oid", oid=org_id)
+        if session.get("user_id")
+        else []
+    )
     is_owner = bool(owner_rows and session["user_id"] == owner_rows[0]["owner_id"])
-    cache = db.execute("SELECT admin FROM organization_members WHERE org_id=:oid AND user_id=:uid", oid=org_id, uid=session["user_id"]) if session.get("user_id") else []
-    if len(cache)==0:
-        ans=False
+    cache = (
+        db.execute(
+            "SELECT admin FROM organization_members WHERE org_id=:oid AND user_id=:uid",
+            oid=org_id,
+            uid=session["user_id"],
+        )
+        if session.get("user_id")
+        else []
+    )
+    if len(cache) == 0:
+        ans = False
     else:
-        ans=cache[0]['admin']
+        ans = cache[0]['admin']
 
-    is_owner=is_owner or ans
+    is_owner = is_owner or ans
     return is_owner or check_perm(["ADMIN", "SUPERADMIN"])
+
 
 def can_view_private_entity(private, private_org, extra_perms=None):
     """Whether the current session user may view a private problem/contest.
@@ -1078,6 +1307,7 @@ def can_view_private_entity(private, private_org, extra_perms=None):
     instead of fetching every org the user belongs to.
     """
     from application import db
+
     if not private:
         return True
     perms = ["ADMIN", "SUPERADMIN"]
@@ -1087,20 +1317,32 @@ def can_view_private_entity(private, private_org, extra_perms=None):
         return True
     if not session.get("user_id"):
         return False
-    return len(db.execute(
-        "SELECT 1 FROM organization_members WHERE user_id=:uid AND org_id=:oid",
-        uid=session["user_id"], oid=private_org)) > 0
+    return (
+        len(
+            db.execute(
+                "SELECT 1 FROM organization_members WHERE user_id=:uid AND org_id=:oid",
+                uid=session["user_id"],
+                oid=private_org,
+            )
+        )
+        > 0
+    )
 
 
 def has_contest_perms(contest_id) -> bool:
     from application import db
 
-    #checks if the user has admin perms in a contest
+    # checks if the user has admin perms in a contest
 
-    is_owner = db.execute("SELECT * FROM contest_users WHERE contest_id=? AND user_id=?", contest_id, session['user_id'])
-    if len(is_owner)==0:
+    is_owner = db.execute(
+        "SELECT * FROM contest_users WHERE contest_id=? AND user_id=?",
+        contest_id,
+        session['user_id'],
+    )
+    if len(is_owner) == 0:
         return False
     return int(is_owner[0]['admin'])
+
 
 def login_chk(rows):
     """
@@ -1119,26 +1361,41 @@ def login_chk(rows):
         password_ok = check_password_hash(rows[0]["password"], submitted)
     if not password_ok:
         flash('Incorrect username/password', 'danger')
-        logger.info(f"Incorrect login attempt from IP {request.remote_addr}",
-                    extra={"section": "auth"})
+        logger.info(
+            f"Incorrect login attempt from IP {request.remote_addr}",
+            extra={"section": "auth"},
+        )
         return 401
 
     # Check if user is banned
     if rows[0]["banned"]:
         flash('You are banned! Please message an admin to appeal the ban', 'danger')
-        logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
-                     "but is banned"), extra={"section": "auth"})
+        logger.info(
+            (
+                f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
+                "but is banned"
+            ),
+            extra={"section": "auth"},
+        )
         return 403
 
     # Check if user's account is confirmed
     if not rows[0]["verified"]:
-        flash('You have not confirmed your account yet. Please check your email', 'danger')  # noqa
-        logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
-                     "but has not comfirmed their account"), extra={"section": "auth"})
+        flash(
+            'You have not confirmed your account yet. Please check your email', 'danger'
+        )  # noqa
+        logger.info(
+            (
+                f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
+                "but has not comfirmed their account"
+            ),
+            extra={"section": "auth"},
+        )
         return 403
 
-    if (rows[0].get("account_status", "active") != "active"
-            or rows[0].get("team_account", 0)):
+    if rows[0].get("account_status", "active") != "active" or rows[0].get(
+        "team_account", 0
+    ):
         flash('This account is disabled', 'danger')
         logger.info(
             "Disabled account login attempt for user #%s",
@@ -1148,6 +1405,7 @@ def login_chk(rows):
         return 403
 
     return 0
+
 
 def api_login_chk(rows):
     """
@@ -1163,26 +1421,38 @@ def api_login_chk(rows):
         check_password_hash(_DUMMY_PW_HASH, request.form.get("password") or "")
         return "Incorrect username/password", 401
 
-    if not check_password_hash(rows[0]["password"],
-                                                 request.form.get("password")):
-        logger.info(f"Incorrect login attempt from IP {request.remote_addr}",
-                    extra={"section": "auth"})
+    if not check_password_hash(rows[0]["password"], request.form.get("password")):
+        logger.info(
+            f"Incorrect login attempt from IP {request.remote_addr}",
+            extra={"section": "auth"},
+        )
         return "Incorrect username/password", 401
 
     # Check if user is banned
     if rows[0]["banned"]:
-        logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
-                     "but is banned"), extra={"section": "auth"})
+        logger.info(
+            (
+                f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
+                "but is banned"
+            ),
+            extra={"section": "auth"},
+        )
         return "You are banned! Please message an admin to appeal the ban", 403
 
     # Check if user's account is confirmed
     if not rows[0]["verified"]:
-        logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
-                     "but has not comfirmed their account"), extra={"section": "auth"})
+        logger.info(
+            (
+                f"User #{rows[0]['id']} ({rows[0]['username']}) tried to login "
+                "but has not comfirmed their account"
+            ),
+            extra={"section": "auth"},
+        )
         return "You have not confirmed your account yet. Please check your email", 403
 
-    if (rows[0].get("account_status", "active") != "active"
-            or rows[0].get("team_account", 0)):
+    if rows[0].get("account_status", "active") != "active" or rows[0].get(
+        "team_account", 0
+    ):
         logger.info(
             "Disabled API login attempt for user #%s",
             rows[0]["id"],
@@ -1191,6 +1461,7 @@ def api_login_chk(rows):
         return "This account is disabled", 403
 
     return "login success", 0
+
 
 def register_chk(username, password, confirmation, email):
     """
@@ -1224,53 +1495,88 @@ def register_chk(username, password, confirmation, email):
 
     return 0
 
+
 def contest_ended(info):
     """
     Determine if the contest from db query info has ended
     Returns whether the contest is over or not
     info should be an array (len 1) of a dict representing the contest data from the db
     """
-    end = datetime.strptime(info[0]["end"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    end = datetime.strptime(info[0]["end"], "%Y-%m-%d %H:%M:%S").replace(
+        tzinfo=timezone.utc
+    )
     return datetime.now(timezone.utc) > end
 
 
 def rejudge_contest_problem(contest_id, problem_id, new_flag):
     from application import db
+
     """
     Rejudges a contest problem
     """
     data = db.execute(
         "SELECT * FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid",
-        cid=contest_id, pid=problem_id)[0]
+        cid=contest_id,
+        pid=problem_id,
+    )[0]
 
     # Reset all previously correct submissions
-    db.execute(("UPDATE contest_users SET points=points-:points WHERE user_id IN (SELECT "
-                "user_id FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid)"),
-               points=data["point_value"], cid=contest_id, pid=problem_id)
+    db.execute(
+        (
+            "UPDATE contest_users SET points=points-:points WHERE user_id IN (SELECT "
+            "user_id FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid)"
+        ),
+        points=data["point_value"],
+        cid=contest_id,
+        pid=problem_id,
+    )
     db.execute(
         "UPDATE submissions SET correct=0 WHERE contest_id=:cid AND problem_id=:pid",
-        cid=contest_id, pid=problem_id)
-    db.execute("DELETE FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid",
-               cid=contest_id, pid=problem_id)
+        cid=contest_id,
+        pid=problem_id,
+    )
+    db.execute(
+        "DELETE FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid",
+        cid=contest_id,
+        pid=problem_id,
+    )
     if data["score_users"] >= 0:  # Reset dynamic scoring
         update_dyn_score(contest_id, problem_id, update_curr_user=False)
 
     # Set all new correct submissions
-    db.execute(("UPDATE submissions SET correct=1 WHERE contest_id=:cid AND "
-                "problem_id=:pid AND submitted=:flag"),
-               cid=contest_id, pid=problem_id, flag=new_flag)
-    db.execute(("INSERT INTO contest_solved (user_id, contest_id, problem_id) "
-                "SELECT DISTINCT user_id, contest_id, problem_id FROM submissions WHERE "
-                "contest_id=:cid AND problem_id=:pid AND correct=1"),
-               cid=contest_id, pid=problem_id)
+    db.execute(
+        (
+            "UPDATE submissions SET correct=1 WHERE contest_id=:cid AND "
+            "problem_id=:pid AND submitted=:flag"
+        ),
+        cid=contest_id,
+        pid=problem_id,
+        flag=new_flag,
+    )
+    db.execute(
+        (
+            "INSERT INTO contest_solved (user_id, contest_id, problem_id) "
+            "SELECT DISTINCT user_id, contest_id, problem_id FROM submissions WHERE "
+            "contest_id=:cid AND problem_id=:pid AND correct=1"
+        ),
+        cid=contest_id,
+        pid=problem_id,
+    )
     if data["score_users"] == -1:  # Instructions for static scoring
         old_points = data["point_value"]
     else:  # Instructions for dynamic scoring
         old_points = data["score_max"]
         update_dyn_score(contest_id, problem_id, update_curr_user=False)
-    db.execute(("UPDATE contest_users SET points=points+:points WHERE user_id IN (SELECT "
-                "user_id FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid)"),
-               points=old_points, cid=contest_id, pid=problem_id)
+    db.execute(
+        (
+            "UPDATE contest_users SET points=points+:points WHERE user_id IN (SELECT "
+            "user_id FROM contest_solved WHERE contest_id=:cid AND problem_id=:pid)"
+        ),
+        points=old_points,
+        cid=contest_id,
+        pid=problem_id,
+    )
+
 
 def debug(obj):
     """
@@ -1278,26 +1584,27 @@ def debug(obj):
     """
     write_file("test.txt", str(obj))
 
+
 class bit_array:
-    def __init__(self,a=0):
-        self.a=int(a)
-        self.max_size=20
-    
-    def __getitem__(self,index):
-        if index<0 or index>self.max_size:
+    def __init__(self, a=0):
+        self.a = int(a)
+        self.max_size = 20
+
+    def __getitem__(self, index):
+        if index < 0 or index > self.max_size:
             raise IndexError("Bit Index Out of Range")
         return (self.a >> index) & 1
-    
-    def __setitem__(self,index,value):
-        if index<0 or index>self.max_size:
+
+    def __setitem__(self, index, value):
+        if index < 0 or index > self.max_size:
             raise IndexError("Bit Index Out of Range")
         if value:
-            self.a |= (1<<index)
+            self.a |= 1 << index
         else:
-            self.a &= ~(1<<index)
-    
+            self.a &= ~(1 << index)
+
     def zero(self):
-        self.a=0
-    
+        self.a = 0
+
     def one(self):
-        self.a=(2**self.max_size)-1
+        self.a = (2**self.max_size) - 1

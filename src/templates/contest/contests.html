@@ -310,22 +310,37 @@ The tournament "{{ running_tournaments[0]['name'] }}" is currently running. <a h
     {% for contest in past %}
         idList.push("{{ contest['id'] }}");
     {% endfor %}
-    fetch("/api/contests?id=" + idList).then(b => b.text())
-            .then(b => JSON.parse(b)).then(b => {
-        if (b["status"] !== "success") {
-            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-            return;
-        }
+    // Every description starts hidden and is filled in from the API. A contest
+    // missing from the payload used to throw on the first card and leave every
+    // later one hidden for good, so each is resolved on its own and a missing
+    // description says so instead of rendering as empty space.
+    const NO_DESCRIPTION =
+        '<p class="desc-unavailable"><i>This contest has no description.</i></p>';
+
+    function fillContests(bodyFor) {
         for (let id of idList) {
-	        contest_element = document.querySelector("#contest-" + id);
-            b["data"][id+"_html"]=DOMPurify.sanitize(b["data"][id+"_html"]);
-            contest_element.innerHTML = b["data"][id+"_html"];
+            const contest_element = document.getElementById("contest-" + id);
+            if (!contest_element) continue;
+            const html = bodyFor(id);
+            contest_element.innerHTML = html ? DOMPurify.sanitize(html) : NO_DESCRIPTION;
             contest_element.classList.remove("hidden");
-       	}
+        }
         setTimeout(() => {
             renderLatex();
             seeMore();
         }, 1000);
+    }
+
+    fetch("/api/contests?id=" + idList).then(b => b.json()).then(b => {
+        if (b["status"] !== "success") {
+            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            fillContests(() => "");
+            return;
+        }
+        fillContests(id => b["data"][id+"_html"]);
+    }).catch(err => {
+        console.log(`Failed to load contest descriptions: ${err}`);
+        fillContests(() => "");
     });
     for (let node of document.getElementsByClassName("btn-delete")) {
         node.addEventListener("click", function() {

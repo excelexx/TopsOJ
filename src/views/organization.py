@@ -529,7 +529,7 @@ def createproblem(org_id):
         db.execute(("INSERT INTO problem_tags (tag_id, problem_id) "
                     "VALUES (:tid, :pid)"), tid=tid, pid=problem_id)
 
-    os.makedirs('metadata/problems/' + problem_id)
+    os.makedirs('metadata/problems/' + problem_id, exist_ok=True)
     write_file('metadata/problems/' + problem_id + '/description.md', description_md)
     write_file('metadata/problems/' + problem_id + '/description.html', description_html)
     write_file('metadata/problems/' + problem_id + '/hints.md', hints_md)
@@ -628,7 +628,7 @@ def createcontest(org_id):
          " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
         contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, standard, submission_limit, use_window_timer, window_time, show_verdict, team, export_category, True, org_id)
 
-    os.makedirs('metadata/contests/' + contest_id)
+    os.makedirs('metadata/contests/' + contest_id, exist_ok=True)
     write_file('metadata/contests/' + contest_id + '/description.md', description_md)
     write_file('metadata/contests/' + contest_id + '/description.html', description_html)
 
@@ -705,8 +705,11 @@ def delete_org(org_id):
     db.execute("UPDATE problems SET private_org=0 WHERE private_org=:oid", oid=org_id)
     db.execute("COMMIT")
     
-    os.remove('metadata/organizations/' + org_id + '.md')
-    os.remove('metadata/organizations/' + org_id + '.html')
+    # Already-committed DELETEs above: never fail the request on cleanup.
+    for ext in ('.md', '.html'):
+        path = 'metadata/organizations/' + org_id + ext
+        if os.path.exists(path):
+            os.remove(path)
     
     logger.info((f"User #{session['user_id']} ({session['username']}) deleted "
                  f"organization {org_id}"), extra={"section": "organization"})

@@ -461,6 +461,68 @@ def test_createannouncement_rejects_missing_name(client, database):
     assert database.execute("SELECT COUNT(*) AS c FROM announcements")[0]["c"] == 0
 
 
+def test_createannouncement_writes_content_under_the_inserted_id(client, database):
+    """The new announcement's body lands on *its* id, not the newest-dated row.
+
+    The id used to come from ``ORDER BY date DESC``, so an existing row dated
+    ahead of ``datetime('now')`` won the sort: the new announcement got no
+    content files at all (a blank card on the homepage) and the older one had
+    its body overwritten.
+    """
+    _login_admin(client, database)
+    database.execute(
+        "INSERT INTO announcements (id, name, date) "
+        "VALUES (1, 'Older', datetime('now', '+1 day'))"
+    )
+    os.makedirs("metadata/announcements", exist_ok=True)
+    with open("metadata/announcements/1.html", "w") as file:
+        file.write("<p>original</p>")
+    created = ["metadata/announcements/1.html"]
+
+    try:
+        resp = client.post(
+            "/admin/createannouncement",
+            data={
+                "name": "Newer",
+                "description_md": "new body",
+                "description_html": "<p>new body</p>",
+            },
+        )
+        assert resp.status_code == 302
+
+        aid = database.execute("SELECT id FROM announcements WHERE name='Newer'")[0]["id"]
+        created += [
+            f"metadata/announcements/{aid}.md",
+            f"metadata/announcements/{aid}.html",
+        ]
+
+        with open(f"metadata/announcements/{aid}.html") as file:
+            assert file.read() == "<p>new body</p>"
+        # The future-dated announcement keeps its own body.
+        with open("metadata/announcements/1.html") as file:
+            assert file.read() == "<p>original</p>"
+    finally:
+        for path in created:
+            if os.path.exists(path):
+                os.remove(path)
+
+
+def test_announcements_api_serves_empty_content_when_the_file_is_gone(client, database):
+    """A row whose content file is missing must not break the whole payload."""
+    database.execute(
+        "INSERT INTO announcements (id, name, date) "
+        "VALUES (4242, 'Bodyless', datetime('now'))"
+    )
+
+    resp = client.get("/api/announcements?id=4242")
+
+    assert resp.status_code == 200
+    payload = json.loads(resp.data)
+    assert payload["status"] == "success"
+    assert payload["data"]["4242_md"] == ""
+    assert payload["data"]["4242_html"] == ""
+
+
 def test_delete_announcement_requires_an_id(client, database):
     _login_admin(client, database)
 

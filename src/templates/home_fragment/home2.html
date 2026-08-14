@@ -29,29 +29,55 @@
 {% endblock %}
 {% block script %}
 <script>
-    fetch("/api/homepage").then(b => b.text()).then(b => JSON.parse(b)).then(b => {
+    // Reveal the container whatever happens: a failed request used to leave
+    // the homepage stuck as a blank space that never finished loading.
+    function showHomepage(html) {
+        const node = document.getElementById("home");
+        if (!node) return;
+        node.innerHTML = html || "";
+        node.classList.remove("hidden");
+    }
+
+    fetch("/api/homepage").then(b => b.json()).then(b => {
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            showHomepage("");
             return;
         }
-        document.getElementById("home").innerHTML = b["data"]["data_html"];
-        document.getElementById("home").classList.remove("hidden");
+        showHomepage(b["data"]["data_html"]);
+    }).catch(err => {
+        console.log(`Failed to load the homepage: ${err}`);
+        showHomepage("");
     });
     const idList = []
     {% for announcement in data %}
         idList.push({{ announcement['id'] }})
     {% endfor %}
-    fetch("/api/announcements?id=" + idList).then(b => b.text()).then(b => JSON.parse(b)).
-    then(b => {
-        if (b["status"] !== "success") {
-            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-            return;
-        }
+    // Mirrors index.html: never leave a card as a bare title if the content is
+    // missing or the request fails -- say so instead.
+    const UNAVAILABLE_BODY =
+        '<p class="post-card-unavailable"><i>This announcement has no content.</i></p>';
+
+    function fillAnnouncements(bodyFor) {
         for (let id of idList) {
-            document.getElementById("announcement-" + id).innerHTML = b["data"][id+"_html"];
-            document.getElementById("announcement-" + id).classList.remove("hidden");
+            const node = document.getElementById("announcement-" + id);
+            if (!node) continue;
+            node.innerHTML = bodyFor(id) || UNAVAILABLE_BODY;
+            node.classList.remove("hidden");
         }
         seeMore();
+    }
+
+    fetch("/api/announcements?id=" + idList).then(b => b.json()).then(b => {
+        if (b["status"] !== "success") {
+            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            fillAnnouncements(() => "");
+            return;
+        }
+        fillAnnouncements(id => b["data"][id+"_html"]);
+    }).catch(err => {
+        console.log(`Failed to load announcements: ${err}`);
+        fillAnnouncements(() => "");
     });
 </script>
 {% endblock %}

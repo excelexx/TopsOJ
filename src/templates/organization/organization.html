@@ -242,13 +242,25 @@
 {% endblock %}
 {% block script %}
 <script>
-    fetch("/api/organizations?id="+{{ data['id'] }}).then(b => b.text()).then(b => JSON.parse(b)).then(b => {
+    // A missing description must read as missing rather than as empty space.
+    function fillOrgDescription(html) {
+        const node = document.getElementById("org-description");
+        if (!node) return;
+        node.innerHTML = html
+            || '<p class="desc-unavailable"><i>This organization has no description.</i></p>';
+        renderLatex();
+    }
+
+    fetch("/api/organizations?id="+{{ data['id'] }}).then(b => b.json()).then(b => {
         if (b["status"] !== "success") {
             console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            fillOrgDescription("");
             return;
         }
-        document.getElementById("org-description").innerHTML = b["data"]["description_html"];
-        renderLatex();
+        fillOrgDescription(b["data"]["description_html"]);
+    }).catch(err => {
+        console.log(`Failed to load organization description: ${err}`);
+        fillOrgDescription("");
     });
 
     let confirmDiv = document.getElementById("confirm");

@@ -8,10 +8,21 @@
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-        <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
-        <link href="/assets/css/style.css" rel="stylesheet">
+        <link href="{{ asset_url('/assets/css/bootstrap.min.css') }}" rel="stylesheet">
+        <link href="{{ asset_url('/assets/css/style.css') }}" rel="stylesheet">
         <link href="/static/favicon.png" rel="icon">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.7.1/katex.min.css">
+        <!-- Must match the version of /assets/js/katex.min.js: KaTeX stylesheets
+             and scripts are only compatible within the same release. -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.18.4/katex.min.css">
+        <!-- Start the 265KB KaTeX download while the page is still parsing;
+             it is the one script standing between a reader and rendered math.
+             The two fonts cover almost every glyph a statement uses, so
+             fetching them up front avoids a flash of fallback serif. -->
+        <link rel="preload" as="script" href="{{ asset_url('/assets/js/katex.min.js') }}">
+        <link rel="preload" as="font" type="font/woff2" crossorigin
+              href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.18.4/fonts/KaTeX_Main-Regular.woff2">
+        <link rel="preload" as="font" type="font/woff2" crossorigin
+              href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.18.4/fonts/KaTeX_Math-Italic.woff2">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
         <title>{% block title %}{% endblock %} &middot; TopsOJ</title>
@@ -224,20 +235,25 @@
             </p>
         </footer>
 
-        <script src="/assets/js/nav.js"></script>
-        <script src="/assets/js/zen_session.js"></script>
-        <script src="/assets/js/stackedit.min.js"></script>
-        <script src="/assets/js/katex.min.js"></script>
-        <script src="/assets/js/auto-render.min.js"></script>
-        <script src="/assets/js/renderKatex.js"></script>
-        <script src="/assets/js/convertMD.js"></script>
-        <script src="/assets/js/seeMore.js"></script>
-        <script src="/assets/js/newPagination.js"></script>
-        <script src="/assets/js/dateConvert.js"></script>
-        <script src="/assets/js/grow.js"></script>
-        <script src="/assets/js/bootstrap.bundle.min.js"></script>
-        <script src="/assets/js/listformhandler.js"></script>
-        <script src="/assets/js/jquery.min.js"></script>
+        {# KaTeX runs first and typesets straight away. Statements are in the
+           server's HTML, so the only thing between a reader and rendered math
+           is this one script -- waiting for jQuery, Bootstrap and two CDN
+           scripts further down left the math as raw LaTeX for over a second. #}
+        <script src="{{ asset_url('/assets/js/katex.min.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/renderKatex.js') }}"></script>
+        <script>renderLatex();</script>
+        <script src="{{ asset_url('/assets/js/nav.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/zen_session.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/stackedit.min.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/answerPreview.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/convertMD.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/seeMore.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/newPagination.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/dateConvert.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/grow.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/listformhandler.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/jquery.min.js') }}"></script>
         {# Plotly (~3.5MB) is only used by pages that include it themselves
            (e.g. the profile rating graph) — it is deliberately not loaded here. #}
         <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>

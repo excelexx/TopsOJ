@@ -16,12 +16,23 @@ from urllib.parse import urlencode
 UTC = timezone.utc
 
 import warnings
-warnings.filterwarnings("ignore", category=DeprecationWarning) 
+
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 import jwt
 import time
-from flask import (abort, Flask, flash, g, redirect, render_template, request,
-                   send_from_directory, session, url_for)
+from flask import (
+    abort,
+    Flask,
+    flash,
+    g,
+    redirect,
+    render_template,
+    request,
+    send_from_directory,
+    session,
+    url_for,
+)
 from flask_mail import Mail
 from flask_session import Session
 from flask_wtf.csrf import CSRFProtect
@@ -34,12 +45,15 @@ from helpers import *  # noqa
 from db import *
 from middlewares import ProxyFix
 from database_structure_indicator import *
+from services.answers import uses_math_answers
 from services.cache import query_cache
 from services.leaderboard import competition_rank
 from services.mock import plan_mock_save, ordered_answers
 from services.search import problem_ids_for_keywords, index_problem_keywords
 from services.problem_feedback import (
-    ensure_problem_upvotes_table, ensure_difficulty_votes_table)
+    ensure_problem_upvotes_table,
+    ensure_difficulty_votes_table,
+)
 from services.submission_visibility import public_submission_predicate
 import problem_recommend
 import threading
@@ -64,9 +78,11 @@ app = Flask(__name__)
 # backend (e.g. redis://host:6379) in multi-worker deployments so limits are
 # enforced globally. Read from the env here because the limiter is constructed
 # before app.config is populated.
-limiter = Limiter(get_remote_address,
-                  app=app,
-                  storage_uri=os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://"))
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    storage_uri=os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://"),
+)
 
 # Load an optional deployment-specific settings.py first, then default_settings.
 # default_settings is loaded unconditionally (and last) so the app always boots
@@ -82,6 +98,9 @@ app.config.from_object('default_settings')
 app.jinja_env.globals['CLUB_NAME'] = app.config['CLUB_NAME']
 app.jinja_env.globals['USE_CAPTCHA'] = app.config['USE_CAPTCHA']
 app.jinja_env.globals.update(check_perm=check_perm)
+# Lets a template ask whether a problem's category accepts any equivalent
+# form of an answer, so the answer box can offer a LaTeX preview there.
+app.jinja_env.globals.update(uses_math_answers=uses_math_answers)
 
 
 def parse_expiration(value):
@@ -111,11 +130,13 @@ def user_has_annual_report(user_id, year):
         return False
     start_date, end_date = annual_report_window(year)
     rows = db.execute(
-        ("SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions "
-         "WHERE correct = 1 AND user_id = ? AND date >= ? AND date <= ?"),
+        (
+            "SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions "
+            "WHERE correct = 1 AND user_id = ? AND date >= ? AND date <= ?"
+        ),
         user_id,
         start_date,
-        end_date
+        end_date,
     )
     return rows and rows[0]["cnt"] > 0
 
@@ -153,10 +174,13 @@ def inject_wrapped_context():
     return dict(
         wrapped_release_enabled=release_enabled,
         wrapped_available=bool(eligible),
-        wrapped_pending=bool(session.get("wrapped_pending") and eligible and release_enabled),
+        wrapped_pending=bool(
+            session.get("wrapped_pending") and eligible and release_enabled
+        ),
         wrapped_seen=bool(session.get("wrapped_seen")),
-        wrapped_year=report_year
+        wrapped_year=report_year,
     )
+
 
 # Add middlewares
 if app.config["USE_X_FORWARDED_FOR"]:
@@ -171,8 +195,10 @@ LOG_HANDLER = RotatingFileHandler(
     backupCount=int(os.environ.get("TOPSOJ_LOG_BACKUP_COUNT", 10)),
 )
 LOG_HANDLER.setFormatter(
-    logging.Formatter(fmt="[TOPSOJ] [{section}] [{levelname}] [{asctime}] {message}",
-                      style='{'))
+    logging.Formatter(
+        fmt="[TOPSOJ] [{section}] [{levelname}] [{asctime}] {message}", style='{'
+    )
+)
 
 
 class _SectionDefaultFilter(logging.Filter):
@@ -181,6 +207,7 @@ class _SectionDefaultFilter(logging.Filter):
     The handler format references ``{section}``; records logged without
     ``extra={"section": ...}`` would otherwise raise during formatting.
     """
+
     def filter(self, record):
         if not hasattr(record, "section"):
             record.section = "general"
@@ -209,6 +236,7 @@ if SENTRY_DSN:
     try:
         import sentry_sdk
         from sentry_sdk.integrations.flask import FlaskIntegration
+
         def _scrub_sentry_event(event, hint):
             request_data = event.get("request")
             if isinstance(request_data, dict):
@@ -217,8 +245,12 @@ if SENTRY_DSN:
                 headers = request_data.get("headers")
                 if isinstance(headers, dict):
                     for key in list(headers):
-                        if key.lower() in {"authorization", "cookie", "x-api-key",
-                                           "x-zen-session-token"}:
+                        if key.lower() in {
+                            "authorization",
+                            "cookie",
+                            "x-api-key",
+                            "x-zen-session-token",
+                        }:
                             headers[key] = "[Filtered]"
                 # Query strings can contain legacy API keys/reset tokens.
                 request_data.pop("query_string", None)
@@ -257,6 +289,7 @@ from views.organization import api as view_organization  # noqa
 from views.tournament import api as view_tournament
 from views.zen import zen as view_zen
 from views.teams import teams as view_teams
+
 app.register_blueprint(view_api, url_prefix="/api")
 app.register_blueprint(view_contest, url_prefix="/contest")
 app.register_blueprint(view_course)
@@ -266,6 +299,7 @@ app.register_blueprint(view_organization, url_prefix="/organization")
 app.register_blueprint(view_tournament, url_prefix="/tournament")
 app.register_blueprint(view_zen)
 app.register_blueprint(view_teams, url_prefix="/teams")
+
 
 # Validate settings.
 #
@@ -279,11 +313,16 @@ app.register_blueprint(view_teams, url_prefix="/teams")
 def _validate_settings():
     with app.app_context():
         try:
-            send_email('TOPSOJ Email Setup', app.config['MAIL_DEFAULT_SENDER'],
-                       [app.config['MAIL_DEFAULT_SENDER']],
-                       ('This email tests your configured email settings for TOPSOJ. '
-                        '<b>Please note that HTML is supported.</b> '
-                        'Please ignore this email.'))
+            send_email(
+                'TOPSOJ Email Setup',
+                app.config['MAIL_DEFAULT_SENDER'],
+                [app.config['MAIL_DEFAULT_SENDER']],
+                (
+                    'This email tests your configured email settings for TOPSOJ. '
+                    '<b>Please note that HTML is supported.</b> '
+                    'Please ignore this email.'
+                ),
+            )
         except Exception as error:
             logging.warning("Settings validation: Email credentials invalid.")
             logging.warning(str(error))
@@ -296,7 +335,7 @@ def _validate_settings():
                     data={
                         'secret': app.config['HCAPTCHA_SECRET'],
                         'response': "placeholder",
-                        'sitekey': app.config['HCAPTCHA_SITE']
+                        'sitekey': app.config['HCAPTCHA_SITE'],
                     },
                     timeout=app.config.get("EXTERNAL_REQUEST_TIMEOUT", 8),
                 )
@@ -306,7 +345,9 @@ def _validate_settings():
                 logging.warning("Settings validation: hCaptcha request failed.")
                 logging.warning(str(error))
             else:
-                if len(captcha_payload.get("error-codes", [])) == 1:  # only error is invalid input
+                if (
+                    len(captcha_payload.get("error-codes", [])) == 1
+                ):  # only error is invalid input
                     logging.debug("Settings validation: hCaptcha credentials valid.")
                 else:
                     logging.warning("Settings validation: hCaptcha credentials invalid.")
@@ -333,8 +374,11 @@ def enforce_session_authorization_version():
 @app.before_request
 def check_for_maintenance():
     # Don't prevent login, asset fetches, or health checks
-    if (request.path == '/login' or request.path.startswith('/assets/')
-            or request.path == '/healthz'):
+    if (
+        request.path == '/login'
+        or request.path.startswith('/assets/')
+        or request.path == '/healthz'
+    ):
         return
 
     maintenance_mode = bool(os.path.exists('maintenance_mode'))
@@ -351,10 +395,12 @@ def check_for_maintenance():
         else:
             flash("Maintenance mode is enabled", "maintenance")
 
+
 @app.before_request
 def check_for_testing():
     if check_perm(["SITE_TESTER"]):
         flash("You are in site testing mode, some features may be broken.", "testing")
+
 
 @app.before_request
 def check_for_team():
@@ -362,8 +408,10 @@ def check_for_team():
         # Cache the team-account flag in the session so we don't query the
         # users table on every single request (cleared on logout).
         if "team_account" not in session:
-            row = db.execute("SELECT team_account AS team FROM users WHERE username=?",
-                             session.get("username"))
+            row = db.execute(
+                "SELECT team_account AS team FROM users WHERE username=?",
+                session.get("username"),
+            )
             session["team_account"] = bool(row and row[0]['team'])
         if session["team_account"]:
             flash("You are using a team account, most features are disabled.", "team")
@@ -388,9 +436,14 @@ def _log_slow_request(response):
     if start is not None:
         elapsed_ms = (time.monotonic() - start) * 1000
         if _is_slow(elapsed_ms, SLOW_REQUEST_MS):
-            logger.warning("Slow request: %s %s -> %s in %.0f ms",
-                           request.method, request.path, response.status_code,
-                           elapsed_ms, extra={"section": "perf"})
+            logger.warning(
+                "Slow request: %s %s -> %s in %.0f ms",
+                request.method,
+                request.path,
+                response.status_code,
+                elapsed_ms,
+                extra={"section": "perf"},
+            )
     return response
 
 
@@ -398,8 +451,10 @@ def _log_slow_request(response):
 logger.info(
     "TOPSOJ startup config: ratelimit_storage=%s, slow_request_ms=%s, "
     "log_max_bytes=%s, log_backups=%s, sentry=%s",
-    (os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://").split(":", 1)[0]
-     + "://[redacted]"),
+    (
+        os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://").split(":", 1)[0]
+        + "://[redacted]"
+    ),
     SLOW_REQUEST_MS,
     os.environ.get("TOPSOJ_LOG_MAX_BYTES", 10 * 1024 * 1024),
     os.environ.get("TOPSOJ_LOG_BACKUP_COUNT", 10),
@@ -413,7 +468,8 @@ def index():
     page = (parse_page(request.args.get("page")) - 1) * 10
 
     data = db.execute(
-        "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page)
+        "SELECT * FROM announcements ORDER BY id DESC LIMIT 10 OFFSET ?", page
+    )
     announcement_tags = set()
     for announcement in data:
         title = announcement.get("name", "")
@@ -430,9 +486,13 @@ def index():
         announcement["tags"] = sorted(set(tags))
         announcement_tags.update(announcement["tags"])
     length = db.execute("SELECT COUNT(*) AS cnt FROM announcements")[0]["cnt"]
-    homepage_org_ids = [row["org_id"] for row in db.execute(
-        "SELECT org_id FROM organization_members WHERE user_id=?",
-        session.get("user_id", 0))]
+    homepage_org_ids = [
+        row["org_id"]
+        for row in db.execute(
+            "SELECT org_id FROM organization_members WHERE user_id=?",
+            session.get("user_id", 0),
+        )
+    ]
     if check_perm(["ADMIN", "SUPERADMIN"]):
         contest_visibility = ""
         contest_visibility_args = []
@@ -441,17 +501,24 @@ def index():
         contest_visibility_args = [homepage_org_ids]
     contests_happening_soon = db.execute(
         "SELECT * FROM contests WHERE start > datetime('now') "
-        "AND start <= datetime('now', '+3 days')" + contest_visibility +
-        " ORDER BY start ASC", *contest_visibility_args)
-    points_all_time = db.execute("SELECT username, rating, total_points FROM users ORDER BY total_points DESC LIMIT 3")
+        "AND start <= datetime('now', '+3 days')"
+        + contest_visibility
+        + " ORDER BY start ASC",
+        *contest_visibility_args,
+    )
+    points_all_time = db.execute(
+        "SELECT username, rating, total_points FROM users ORDER BY total_points DESC LIMIT 3"
+    )
     # The weekly leaderboard is an expensive 7-day aggregate that's identical for
     # every visitor. Compute the full ranked list once (cached briefly), then
     # serve both the global top-3 and an individual user's rank from it in Python
     # -- this replaces a second, per-user RANK() query that ran on every
     # logged-in load. A few seconds of staleness on a leaderboard is acceptable.
     weekly_leaderboard = query_cache.get_or_set(
-        "homepage_weekly_leaderboard", 60,
-        lambda: db.execute(f"""SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
+        "homepage_weekly_leaderboard",
+        60,
+        lambda: (
+            db.execute(f"""SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points FROM users u
                          JOIN (SELECT DISTINCT s.problem_id, s.user_id
                              FROM submissions s
                              LEFT JOIN contests visibility_contest
@@ -463,24 +530,44 @@ def index():
                          WHERE u.banned = 0
                          GROUP BY u.id, u.username, u.rating, u.admin
                          ORDER BY total_points DESC;
-                         """))
+                         """)
+        ),
+    )
     points_last_week = weekly_leaderboard[:3]
     # select all current ongoing contests
     is_ongoing_contest = False
     if check_perm(["ADMIN", "SUPERADMIN"]):
-        is_ongoing_contest = len(db.execute(
-            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-            "start <= datetime('now') ORDER BY end DESC")))
+        is_ongoing_contest = len(
+            db.execute(
+                (
+                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+                    "start <= datetime('now') ORDER BY end DESC"
+                )
+            )
+        )
     else:
-        org_ids = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
-        is_ongoing_contest = len(db.execute(
-            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-            "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
-            orgs=org_ids))
+        org_ids = [
+            row["org_id"]
+            for row in db.execute(
+                "SELECT org_id FROM organization_members WHERE user_id=:uid",
+                uid=session.get("user_id", 0),
+            )
+        ]
+        is_ongoing_contest = len(
+            db.execute(
+                (
+                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+                    "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"
+                ),
+                orgs=org_ids,
+            )
+        )
     recent_contests = db.execute(
-        "SELECT * FROM contests WHERE end < datetime('now')" +
-        contest_visibility + " ORDER BY end DESC LIMIT 3",
-        *contest_visibility_args)
+        "SELECT * FROM contests WHERE end < datetime('now')"
+        + contest_visibility
+        + " ORDER BY end DESC LIMIT 3",
+        *contest_visibility_args,
+    )
     if not session.get("username"):
         return render_template("homepage.html")
     else:
@@ -494,9 +581,13 @@ def index():
         # window-function query.
         uid = session.get("user_id")
         user_points_last_week = [
-            {"username": row["username"], "rating": row["rating"],
-             "admin": row["admin"], "total_points": row["total_points"],
-             "rank": row["rank"]}
+            {
+                "username": row["username"],
+                "rating": row["rating"],
+                "admin": row["admin"],
+                "total_points": row["total_points"],
+                "rank": row["rank"],
+            }
             for row in competition_rank(weekly_leaderboard)
             if str(row["id"]) == str(uid)
         ]
@@ -520,6 +611,7 @@ def index():
 @app.route("/tools/clock-tool")
 def clock_tool():
     return render_template("tools/clock_tool.html")
+
 
 @app.route("/year-in-review")
 @login_required
@@ -575,6 +667,33 @@ def about():
     return render_template("about.html")
 
 
+_ASSET_VERSIONS = {}
+
+
+def asset_url(path):
+    """``/assets/js/katex.min.js`` -> ``/assets/js/katex.min.js?v=<stamp>``.
+
+    Editing a cached script used to leave readers on the old copy until the
+    week-long cache expired -- upgrading katex.min.js against a new
+    stylesheet broke every fraction on the site for exactly that reason.
+    Putting the file's fingerprint in the URL means a changed file is a new
+    URL and is picked up on the next load, which in turn lets the response
+    keep a long cache lifetime instead of revalidating on every page.
+    """
+    stamp = _ASSET_VERSIONS.get(path)
+    if stamp is None:
+        try:
+            info = os.stat(os.path.join(app.root_path, path.lstrip('/')))
+            stamp = f"{int(info.st_mtime):x}{info.st_size:x}"
+        except OSError:
+            stamp = ''  # missing file: let the normal 404 surface it
+        _ASSET_VERSIONS[path] = stamp
+    return f"{path}?v={stamp}" if stamp else path
+
+
+app.jinja_env.globals.update(asset_url=asset_url)
+
+
 @app.route("/assets/<path:filename>")
 def get_asset(filename):
     resp = send_from_directory("assets/", filename)
@@ -591,40 +710,46 @@ def cache_static_files(resp):
         resp.headers['Cache-Control'] = 'max-age=604800, must-revalidate'
     return resp
 
+
 def update_pr_calc():
-    #put simultaneous running restrictions here
+    # put simultaneous running restrictions here
     problem_recommend.update_interest()
+
 
 @app.route("/updateproblemrecommend")
 @admin_required
-@limiter.limit("1 per day", key_func=lambda:"global")
-def update_pr():    
+@limiter.limit("1 per day", key_func=lambda: "global")
+def update_pr():
     thread = threading.Thread(target=update_pr_calc)
     thread.daemon = True
     thread.start()
 
-    flash("Successfully started","success")
-    
+    flash("Successfully started", "success")
+
     return redirect("/admin/console")
+
 
 @app.route("/database")
 def dbase():
-    if not check_perm(["ADMIN","SUPERADMIN"]):
+    if not check_perm(["ADMIN", "SUPERADMIN"]):
         return redirect('/')
-    database="database: "+cdb("database.db").replace('\n','<br>')
-    pdb1="problem database: "+cdb("problemdatabase.db").replace('\n','<br>')
+    database = "database: " + cdb("database.db").replace('\n', '<br>')
+    pdb1 = "problem database: " + cdb("problemdatabase.db").replace('\n', '<br>')
 
-    return render_template("database.html",database=database, problemdatabase=pdb1)
+    return render_template("database.html", database=database, problemdatabase=pdb1)
 
 
 @app.route("/dl/<problem_id>.zip")
 @login_required
 def dl_file(problem_id):
     problem = db.execute("SELECT * FROM problems WHERE id=?", problem_id)
-    if len(problem) == 0 or (problem[0]["draft"] and not
-                             check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])):
+    if len(problem) == 0 or (
+        problem[0]["draft"]
+        and not check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
+    ):
         return abort(404)
     return send_from_directory("dl/", f"{problem_id}.zip", as_attachment=True)
+
 
 @app.route("/subfile/<contest_id>/<problem_id>/<uid>")
 @login_required
@@ -633,40 +758,61 @@ def sub_file(problem_id, contest_id, uid):
     if not contest_exists(contest_id):
         return render_template("contest/contest_noexist.html"), 404
 
-    if str(uid) != str(session["user_id"]) and not check_perm(["ADMIN","SUPERADMIN","PROBLEM_MANAGER","CONTENT_MANAGER","SITE_TESTER"]) and not has_contest_perms(contest_id):
+    if (
+        str(uid) != str(session["user_id"])
+        and not check_perm(
+            ["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER", "SITE_TESTER"]
+        )
+        and not has_contest_perms(contest_id)
+    ):
         return abort(404)
-    
-    #Ensure user exists
-    check=db.execute("SELECT * FROM users WHERE id=:uid",uid=uid)
-    if len(check)==0:
+
+    # Ensure user exists
+    check = db.execute("SELECT * FROM users WHERE id=:uid", uid=uid)
+    if len(check) == 0:
         return abort(404)
-        
+
     contest_info = db.execute("SELECT * FROM contests WHERE id=:cid", cid=contest_id)
-    org_data = db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
+    org_data = (
+        db.execute(
+            "SELECT org_id FROM organization_members WHERE user_id=:uid",
+            uid=session["user_id"],
+        )
+        if session.get("user_id")
+        else []
+    )
     organizations = set([row["org_id"] for row in org_data])
-    if contest_info[0]["private"] and contest_info[0]["private_org"] not in organizations and not check_perm(["ADMIN", "SUPERADMIN"]):
+    if (
+        contest_info[0]["private"]
+        and contest_info[0]["private_org"] not in organizations
+        and not check_perm(["ADMIN", "SUPERADMIN"])
+    ):
         return abort(404)
 
-    check = db.execute(("SELECT * FROM contest_problems WHERE contest_id=:cid AND "
-                        "problem_id=:pid"),
-                        cid=contest_id, pid=problem_id)
-    if len(check) != 1 or (check[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
+    check = db.execute(
+        ("SELECT * FROM contest_problems WHERE contest_id=:cid AND problem_id=:pid"),
+        cid=contest_id,
+        pid=problem_id,
+    )
+    if len(check) != 1 or (
+        check[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    ):
         return abort(404)
 
-    #construct folder name
+    # construct folder name
     filepath = f"dl/{contest_id}/{uid}/{problem_id}"
 
     BASE_DIR = os.path.abspath("dl")
     if not os.path.commonpath([BASE_DIR, os.path.abspath(filepath)]) == BASE_DIR:
-        return abort(403)#no files outside "dl"
+        return abort(403)  # no files outside "dl"
 
     if not os.path.exists(filepath):
         return abort(404)
 
-    files=os.listdir(filepath)
-    quicksort.quicksort(files,0,len(files)-1)
+    files = os.listdir(filepath)
+    quicksort.quicksort(files, 0, len(files) - 1)
 
-    if len(files) >= 1 and os.path.isfile(os.path.join(filepath,files[-1])):
+    if len(files) >= 1 and os.path.isfile(os.path.join(filepath, files[-1])):
         return send_from_directory(filepath, files[-1])
     else:
         return abort(404)
@@ -680,15 +826,22 @@ def dl_contest(contest_id, problem_id):
         return abort(404)
     # Ensure contest started or user is admin
     start = datetime.strptime(contest[0]["start"], "%Y-%m-%d %H:%M:%S")
-    if datetime.now(timezone.utc) < start.replace(tzinfo=timezone.utc) and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+    if datetime.now(timezone.utc) < start.replace(tzinfo=timezone.utc) and not check_perm(
+        ["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]
+    ):
         return abort(404)
-    problem = db.execute(("SELECT * FROM contest_problems WHERE contest_id=? "
-                          "AND problem_id=?"), contest_id, problem_id)
-    if len(problem) == 0 or (problem[0]["draft"] and
-                             not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])):
+    problem = db.execute(
+        ("SELECT * FROM contest_problems WHERE contest_id=? AND problem_id=?"),
+        contest_id,
+        problem_id,
+    )
+    if len(problem) == 0 or (
+        problem[0]["draft"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
+    ):
         return abort(404)
-    return send_from_directory("dl/", f"{contest_id}/{problem_id}.zip",
-                               as_attachment=True)
+    return send_from_directory(
+        "dl/", f"{contest_id}/{problem_id}.zip", as_attachment=True
+    )
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -706,24 +859,31 @@ def login():
     # Ensure username and password were submitted
     if not request.form.get("username") or not request.form.get("password"):
         flash('Username and password cannot be blank', 'danger')
-        return render_template("auth/login.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
+        return render_template(
+            "auth/login.html", site_key=app.config['HCAPTCHA_SITE']
+        ), 400
 
     # Ensure captcha is valid
     if app.config['USE_CAPTCHA']:
-        if not check_captcha(app.config['HCAPTCHA_SECRET'],
-                             request.form.get('h-captcha-response'),
-                             app.config['HCAPTCHA_SITE']):
-            return render_template("auth/login.html",
-                                   site_key=app.config['HCAPTCHA_SITE']), 400
+        if not check_captcha(
+            app.config['HCAPTCHA_SECRET'],
+            request.form.get('h-captcha-response'),
+            app.config['HCAPTCHA_SITE'],
+        ):
+            return render_template(
+                "auth/login.html", site_key=app.config['HCAPTCHA_SITE']
+            ), 400
 
     # Ensure user is allowed to log in
-    rows = db.execute("SELECT * FROM users WHERE username=:username",
-                      username=request.form.get("username"))
+    rows = db.execute(
+        "SELECT * FROM users WHERE username=:username",
+        username=request.form.get("username"),
+    )
     code = login_chk(rows)
     if code != 0:
-        return render_template("auth/login.html",
-                               site_key=app.config['HCAPTCHA_SITE']), code
+        return render_template(
+            "auth/login.html", site_key=app.config['HCAPTCHA_SITE']
+        ), code
 
     perms = db.execute("SELECT perm_id FROM user_perms WHERE user_id=?", rows[0]["id"])
 
@@ -742,8 +902,13 @@ def login():
     if annual_report_release_enabled():
         session["wrapped_eligible"] = user_has_annual_report(rows[0]["id"], report_year)
 
-    logger.info((f"User #{session['user_id']} ({session['username']}) logged in "
-                 f"on IP {request.remote_addr}"), extra={"section": "auth"})
+    logger.info(
+        (
+            f"User #{session['user_id']} ({session['username']}) logged in "
+            f"on IP {request.remote_addr}"
+        ),
+        extra={"section": "auth"},
+    )
     # Redirect user to next page
     next_url = request.form.get("next")
     if is_safe_next_url(next_url):
@@ -783,39 +948,64 @@ def register():
 
     code = register_chk(username, password, confirmation, email)
     if code:
-        return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), code
+        return render_template(
+            "auth/register.html", site_key=app.config['HCAPTCHA_SITE']
+        ), code
     email = email.strip().lower()
 
     if password == '12345678':
         flash("Please choose a password better than that.", "danger")
-        return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 400
-  
+        return render_template(
+            "auth/register.html", site_key=app.config['HCAPTCHA_SITE']
+        ), 400
+
     # Ensure captcha is valid
     if app.config['USE_CAPTCHA']:
-        if not check_captcha(app.config['HCAPTCHA_SECRET'],
-                             request.form.get('h-captcha-response'),
-                             app.config['HCAPTCHA_SITE']):
-            return render_template("auth/register.html",
-                                   site_key=app.config['HCAPTCHA_SITE']), 400
+        if not check_captcha(
+            app.config['HCAPTCHA_SECRET'],
+            request.form.get('h-captcha-response'),
+            app.config['HCAPTCHA_SITE'],
+        ):
+            return render_template(
+                "auth/register.html", site_key=app.config['HCAPTCHA_SITE']
+            ), 400
 
     # Create entry & check for duplicate
     try:
-        db.execute(("INSERT INTO users(username, password, email, join_date, verified) "
-                    "VALUES(?, ?, ?, datetime('now'), 1)"),
-                   username, generate_password_hash(password), email)
+        db.execute(
+            (
+                "INSERT INTO users(username, password, email, join_date, verified) "
+                "VALUES(?, ?, ?, datetime('now'), 1)"
+            ),
+            username,
+            generate_password_hash(password),
+            email,
+        )
     except ValueError:
-        if db.execute("SELECT COUNT(*) AS cnt FROM users WHERE username=?", username)[0]["cnt"] > 0:
+        if (
+            db.execute("SELECT COUNT(*) AS cnt FROM users WHERE username=?", username)[0][
+                "cnt"
+            ]
+            > 0
+        ):
             flash('Username already exists', 'danger')
-        elif db.execute("SELECT COUNT(*) AS cnt FROM users WHERE email=?", email)[0]["cnt"] > 0:
+        elif (
+            db.execute("SELECT COUNT(*) AS cnt FROM users WHERE email=?", email)[0]["cnt"]
+            > 0
+        ):
             flash('Email already exists', 'danger')
-        return render_template("auth/register.html",
-                               site_key=app.config['HCAPTCHA_SITE']), 409
+        return render_template(
+            "auth/register.html", site_key=app.config['HCAPTCHA_SITE']
+        ), 409
 
     flash('Your account has been created and verified.', 'success')
-    logger.info((f"User {username} ({email}) has been auto-verified on registration "
-                 f"from IP {request.remote_addr}"), extra={"section": "auth"})
+    logger.info(
+        (
+            f"User {username} ({email}) has been auto-verified on registration "
+            f"from IP {request.remote_addr}"
+        ),
+        extra={"section": "auth"},
+    )
     return render_template("auth/register.html", site_key=app.config['HCAPTCHA_SITE'])
 
 
@@ -831,12 +1021,17 @@ def confirm_register(token):
         return redirect("/register")
     if parse_expiration(token["expiration"]) < datetime.now(timezone.utc):
         db.execute(
-            "DELETE FROM users WHERE verified=0 and email=:email", email=token['email'])
-        flash("Email verification link expired. Please register again using the same email.",  # noqa
-              "danger")
+            "DELETE FROM users WHERE verified=0 and email=:email", email=token['email']
+        )
+        flash(
+            "Email verification link expired. Please register again using the same email.",  # noqa
+            "danger",
+        )
         return redirect("/register")
 
-    r = db.execute("UPDATE users SET verified=1 WHERE email=? AND verified=0", token['email'])
+    r = db.execute(
+        "UPDATE users SET verified=1 WHERE email=? AND verified=0", token['email']
+    )
     if r == 0:
         flash("Email verification link invalid", "danger")
         return redirect("/register")
@@ -860,12 +1055,17 @@ def confirm_register(token):
     if annual_report_release_enabled():
         session["wrapped_eligible"] = user_has_annual_report(user["id"], report_year)
 
-    os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok = True)
+    os.makedirs("metadata/users/" + str(session["user_id"]), exist_ok=True)
     open('metadata/users/' + str(session["user_id"]) + '/profile.md', 'w').close()
     open('metadata/users/' + str(session["user_id"]) + '/profile.html', 'w').close()
 
-    logger.info((f"User #{session['user_id']} ({session['username']}) has successfully "
-                 f"registered on IP {request.remote_addr}"), extra={"section": "auth"})
+    logger.info(
+        (
+            f"User #{session['user_id']} ({session['username']}) has successfully "
+            f"registered on IP {request.remote_addr}"
+        ),
+        extra={"section": "auth"},
+    )
     return redirect("/problem/helloworld")
 
 
@@ -880,16 +1080,23 @@ def cancel_register(token):
         flash("Email verification link invalid", "danger")
         return redirect("/register")
     if parse_expiration(token["expiration"]) < datetime.now(timezone.utc):
-        flash("Email verification link expired. Please register again using the same email.",  # noqa
-              "danger")
+        flash(
+            "Email verification link expired. Please register again using the same email.",  # noqa
+            "danger",
+        )
         return redirect("/register")
     r = db.execute("DELETE FROM users WHERE verified=0 and email=?", token['email'])
     if r == 0:
         flash("Email verification link invalid", "danger")
         return redirect("/register")
     flash("Your registration has been successfully removed from our database.", "success")
-    logger.info((f"User with email {token['email']} has cancelled "
-                 f"registration on IP {request.remote_addr}"), extra={"section": "auth"})
+    logger.info(
+        (
+            f"User with email {token['email']} has cancelled "
+            f"registration on IP {request.remote_addr}"
+        ),
+        extra={"section": "auth"},
+    )
     return redirect("/register")
 
 
@@ -897,9 +1104,19 @@ def cancel_register(token):
 @login_required
 def settings():
     highlight_tags = bool(request.args.get("highlight_tags"))
-    show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags']
-    timed_mode = db.execute("SELECT timed_mode FROM users WHERE id=:uid", uid=session["user_id"])[0]['timed_mode']
-    return render_template("settings.html", show_tags=show_tags, highlight_tags=highlight_tags, timed_mode=timed_mode)
+    show_tags = db.execute(
+        "SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"]
+    )[0]['show_global_tags']
+    timed_mode = db.execute(
+        "SELECT timed_mode FROM users WHERE id=:uid", uid=session["user_id"]
+    )[0]['timed_mode']
+    return render_template(
+        "settings.html",
+        show_tags=show_tags,
+        highlight_tags=highlight_tags,
+        timed_mode=timed_mode,
+    )
+
 
 @app.route("/settings/apikeys")
 @api_login_required
@@ -907,16 +1124,21 @@ def getapikeys():
     user_id = get_user_id()
 
     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    apikeys = db.execute("""SELECT
+    apikeys = db.execute(
+        """SELECT
                                 apikeycreationdate,
                                 platform,
                                 apikey,
                                 julianday(?)-julianday(apikeycreationdate) > 14 AS is_expired
                             FROM api_keys WHERE id=?
-                            ORDER BY apikeycreationdate DESC""",now, user_id)
+                            ORDER BY apikeycreationdate DESC""",
+        now,
+        user_id,
+    )
 
     return json_success(apikeys)
-    
+
+
 @app.route("/settings/delapikey/<apikey>")
 @api_login_required
 def delapikey(apikey):
@@ -925,6 +1147,7 @@ def delapikey(apikey):
     db.execute("""DELETE FROM api_keys WHERE id=? AND apikey=?""", user_id, apikey)
 
     return json_success("Successfully deleted")
+
 
 @app.route("/settings/changepassword", methods=["GET", "POST"])
 # Limit before the login check so it also caps unauthenticated hits; guards the
@@ -958,8 +1181,11 @@ def changepassword():
         flash('Incorrect password', 'danger')
         return render_template("auth/changepassword.html"), 401
 
-    db.execute("UPDATE users SET password=:new,auth_version=auth_version+1 WHERE id=:id",
-               new=generate_password_hash(new_password), id=session["user_id"])
+    db.execute(
+        "UPDATE users SET password=:new,auth_version=auth_version+1 WHERE id=:id",
+        new=generate_password_hash(new_password),
+        id=session["user_id"],
+    )
     db.execute("DELETE FROM api_keys WHERE id=:id", id=session["user_id"])
     session["auth_version"] = db.execute(
         "SELECT auth_version FROM users WHERE id=:id", id=session["user_id"]
@@ -967,8 +1193,13 @@ def changepassword():
     session.pop("password_confirmed_at", None)
     app.session_interface.regenerate(session)
 
-    logger.info((f"User #{session['user_id']} ({session['username']}) has changed "
-                 "their password"), extra={"section": "auth"})
+    logger.info(
+        (
+            f"User #{session['user_id']} ({session['username']}) has changed "
+            "their password"
+        ),
+        extra={"section": "auth"},
+    )
     flash("Password change successful", "success")
     return redirect("/settings")
 
@@ -976,25 +1207,40 @@ def changepassword():
 @app.route("/settings/toggletags", methods=["POST"])
 @login_required
 def toggletags():
-    show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags']
-    db.execute("UPDATE users SET show_global_tags=:new_show_tags WHERE id=:uid", new_show_tags=not show_tags,uid=session["user_id"])
+    show_tags = db.execute(
+        "SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"]
+    )[0]['show_global_tags']
+    db.execute(
+        "UPDATE users SET show_global_tags=:new_show_tags WHERE id=:uid",
+        new_show_tags=not show_tags,
+        uid=session["user_id"],
+    )
     flash("Successfully changed tag showing setting.", "success")
     return redirect("/settings")
+
 
 @app.route("/settings/toggletimed", methods=["POST"])
 @login_required
 def toggletimed():
-    timed_mode = db.execute("SELECT timed_mode FROM users WHERE id=:uid", uid=session["user_id"])[0]['timed_mode']
-    db.execute("UPDATE users SET timed_mode=:new_timed_mode WHERE id=:uid", new_timed_mode=not timed_mode,uid=session["user_id"])
+    timed_mode = db.execute(
+        "SELECT timed_mode FROM users WHERE id=:uid", uid=session["user_id"]
+    )[0]['timed_mode']
+    db.execute(
+        "UPDATE users SET timed_mode=:new_timed_mode WHERE id=:uid",
+        new_timed_mode=not timed_mode,
+        uid=session["user_id"],
+    )
     flash("Successfully changed timed mode setting.", "success")
     return redirect("/settings")
+
 
 @app.route("/forgotpassword", methods=["GET", "POST"])
 @limiter.limit("10 per hour", methods=["POST"])
 def forgotpassword():
     if request.method == "GET":
-        return render_template("auth/forgotpassword.html",
-                               site_key=app.config['HCAPTCHA_SITE'])
+        return render_template(
+            "auth/forgotpassword.html", site_key=app.config['HCAPTCHA_SITE']
+        )
 
     # Reached via POST
 
@@ -1005,31 +1251,51 @@ def forgotpassword():
 
     # Ensure captcha is valid
     if app.config['USE_CAPTCHA']:
-        if not check_captcha(app.config['HCAPTCHA_SECRET'],
-                             request.form.get('h-captcha-response'),
-                             app.config['HCAPTCHA_SITE']):
-            return render_template("auth/forgotpassword.html",
-                                   site_key=app.config['HCAPTCHA_SITE']), 400
+        if not check_captcha(
+            app.config['HCAPTCHA_SECRET'],
+            request.form.get('h-captcha-response'),
+            app.config['HCAPTCHA_SITE'],
+        ):
+            return render_template(
+                "auth/forgotpassword.html", site_key=app.config['HCAPTCHA_SITE']
+            ), 400
 
-    rows = db.execute("SELECT * FROM users WHERE email = :email",
-                      email=request.form.get("email"))
+    rows = db.execute(
+        "SELECT * FROM users WHERE email = :email", email=request.form.get("email")
+    )
 
     if len(rows) == 1:
         token = create_jwt({'user_id': rows[0]["id"]}, app.config['SECRET_KEY'])
-        text = render_template('email/reset_password.html',
-                               username=rows[0]["username"], token=token)
-        logger.info((f"User #{rows[0]['id']} ({rows[0]['username']}) initiated a "
-                     f"password reset from IP {request.remote_addr}"),
-                    extra={"section": "auth"})
+        text = render_template(
+            'email/reset_password.html', username=rows[0]["username"], token=token
+        )
+        logger.info(
+            (
+                f"User #{rows[0]['id']} ({rows[0]['username']}) initiated a "
+                f"password reset from IP {request.remote_addr}"
+            ),
+            extra={"section": "auth"},
+        )
         if not app.config['TESTING']:
-            if not send_email('TopsOJ Password Reset',
-                              app.config['MAIL_DEFAULT_SENDER'], [email], text):
-                flash(('We were unable to send the password reset email. '
-                       'Please contact support or try again later.'), 'danger')
+            if not send_email(
+                'TopsOJ Password Reset', app.config['MAIL_DEFAULT_SENDER'], [email], text
+            ):
+                flash(
+                    (
+                        'We were unable to send the password reset email. '
+                        'Please contact support or try again later.'
+                    ),
+                    'danger',
+                )
                 return render_template("auth/forgotpassword.html"), 503
 
-    flash(('If there is an account associated with that email, a password reset email '
-           'has been sent'), 'success')
+    flash(
+        (
+            'If there is an account associated with that email, a password reset email '
+            'has been sent'
+        ),
+        'success',
+    )
     return render_template("auth/forgotpassword.html")
 
 
@@ -1061,11 +1327,15 @@ def reset_password_user(token):
 
     db.execute(
         "UPDATE users SET password=:new,auth_version=auth_version+1 WHERE id=:id",
-               new=generate_password_hash(password), id=user_id)
+        new=generate_password_hash(password),
+        id=user_id,
+    )
     db.execute("DELETE FROM api_keys WHERE id=:id", id=user_id)
 
-    logger.info((f"User #{user_id} completed a password reset from "
-                 f"IP {request.remote_addr}"), extra={"section": "auth"})
+    logger.info(
+        (f"User #{user_id} completed a password reset from IP {request.remote_addr}"),
+        extra={"section": "auth"},
+    )
     flash('Your password has been successfully reset', 'success')
     return redirect("/login")
 
@@ -1103,33 +1373,42 @@ def contests():
     )
 
     past_all = db.execute(
-        contests_base_query +
-        "WHERE end < datetime('now') ORDER BY end DESC")
+        contests_base_query + "WHERE end < datetime('now') ORDER BY end DESC"
+    )
     current_all = db.execute(
-        contests_base_query +
-        "WHERE end > datetime('now') AND start <= datetime('now') ORDER BY end DESC")
+        contests_base_query
+        + "WHERE end > datetime('now') AND start <= datetime('now') ORDER BY end DESC"
+    )
     future_all = db.execute(
-        contests_base_query +
-        "WHERE start > datetime('now') ORDER BY start ASC")
+        contests_base_query + "WHERE start > datetime('now') ORDER BY start ASC"
+    )
 
     contest_rows = past_all + current_all + future_all
 
     def table_exists(name):
-        return bool(db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name=:name", name=name))
+        return bool(
+            db.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name=:name",
+                name=name,
+            )
+        )
 
     contest_tags_map = {}
     available_tags = []
     if table_exists('contest_tags') and table_exists('tags') and contest_rows:
         tag_rows = db.execute(
             "SELECT ct.contest_id, t.name FROM contest_tags ct "
-            "JOIN tags t ON ct.tag_id = t.id")
+            "JOIN tags t ON ct.tag_id = t.id"
+        )
         for row in tag_rows:
             tag_name = row['name']
             contest_id = row['contest_id']
             if not tag_name:
                 continue
             contest_tags_map.setdefault(contest_id, set()).add(tag_name)
-        available_tags = sorted({tag for tags in contest_tags_map.values() for tag in tags})
+        available_tags = sorted(
+            {tag for tags in contest_tags_map.values() for tag in tags}
+        )
 
     for contest in contest_rows:
         contest['tags'] = sorted(contest_tags_map.get(contest['id'], set()))
@@ -1177,7 +1456,9 @@ def contests():
             if not set(selected_tags).issubset(contest_tags):
                 return False
 
-        if start_from_date and (not contest_start or contest_start.date() < start_from_date):
+        if start_from_date and (
+            not contest_start or contest_start.date() < start_from_date
+        ):
             return False
 
         if start_to_date and (not contest_start or contest_start.date() > start_to_date):
@@ -1191,37 +1472,68 @@ def contests():
 
         return True
 
-    organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
+    organizations = {
+        row["org_id"]
+        for row in db.execute(
+            "SELECT org_id FROM organization_members WHERE user_id=:uid",
+            uid=session.get("user_id", 0),
+        )
+    }
     is_admin = check_perm(["ADMIN", "SUPERADMIN"])
 
     def filter_contests(data):
         if is_admin:
             return data
-        return [contest for contest in data if not (contest['private'] and contest['private_org'] not in organizations)]
+        return [
+            contest
+            for contest in data
+            if not (contest['private'] and contest['private_org'] not in organizations)
+        ]
 
-    past_filtered = [contest for contest in filter_contests(past_all) if matches_filters(contest)]
-    current_filtered = [contest for contest in filter_contests(current_all) if matches_filters(contest)]
-    future_filtered = [contest for contest in filter_contests(future_all) if matches_filters(contest)]
+    past_filtered = [
+        contest for contest in filter_contests(past_all) if matches_filters(contest)
+    ]
+    current_filtered = [
+        contest for contest in filter_contests(current_all) if matches_filters(contest)
+    ]
+    future_filtered = [
+        contest for contest in filter_contests(future_all) if matches_filters(contest)
+    ]
 
-    past, past_total_pages, past_total_items, past_page = paginate_list(past_filtered, past_page)
-    current, current_total_pages, current_total_items, current_page = paginate_list(current_filtered, current_page)
-    future, future_total_pages, future_total_items, future_page = paginate_list(future_filtered, future_page)
+    past, past_total_pages, past_total_items, past_page = paginate_list(
+        past_filtered, past_page
+    )
+    current, current_total_pages, current_total_items, current_page = paginate_list(
+        current_filtered, current_page
+    )
+    future, future_total_pages, future_total_items, future_page = paginate_list(
+        future_filtered, future_page
+    )
 
     # One batched lookup of the viewer's window per current contest, instead of
     # a query per contest (was N+1 over the page of current contests).
     current_ids = [contest['id'] for contest in current]
     user_windows = {}
     if session.get("user_id") and current_ids:
-        user_windows = {row['contest_id']: row['end_time'] for row in db.execute(
-            "SELECT contest_id, end_time FROM contest_users WHERE user_id=:uid AND contest_id IN (:cids)",
-            uid=session['user_id'], cids=current_ids)}
+        user_windows = {
+            row['contest_id']: row['end_time']
+            for row in db.execute(
+                "SELECT contest_id, end_time FROM contest_users WHERE user_id=:uid AND contest_id IN (:cids)",
+                uid=session['user_id'],
+                cids=current_ids,
+            )
+        }
     for contest in current:
         contest['first_time'] = contest['id'] not in user_windows
         if not contest['first_time']:
             contest['window_ended'] = None
             if contest['use_window_timer']:
                 end_t = user_windows[contest['id']]
-                contest['window_ended'] = end_t is not None and datetime.now(timezone.utc) > datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+                contest['window_ended'] = end_t is not None and datetime.now(
+                    timezone.utc
+                ) > datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(
+                    tzinfo=timezone.utc
+                )
 
     filter_query_params = {}
     for key in request.args:
@@ -1261,8 +1573,12 @@ def contests():
             links['next'] = build_link(section, next_page, anchor)
         return links
 
-    current_links = pagination_links('current', current_page, current_total_pages, '#ongoing-contests')
-    future_links = pagination_links('future', future_page, future_total_pages, '#future-contests')
+    current_links = pagination_links(
+        'current', current_page, current_total_pages, '#ongoing-contests'
+    )
+    future_links = pagination_links(
+        'future', future_page, future_total_pages, '#future-contests'
+    )
     past_links = pagination_links('past', past_page, past_total_pages, '#past-contests')
 
     return render_template(
@@ -1313,8 +1629,11 @@ def create_contest():
     scoreboard_key = request.form.get("scoreboard_key")
 
     # Ensure contest doesn't already exist
-    check = db.execute("SELECT * FROM contests WHERE id=:cid OR name=:contest_name",
-                       cid=contest_id, contest_name=contest_name)
+    check = db.execute(
+        "SELECT * FROM contests WHERE id=:cid OR name=:contest_name",
+        cid=contest_id,
+        contest_name=contest_name,
+    )
     if len(check) != 0:
         flash('A contest with that name or ID already exists', 'danger')
         return render_template("contest/create.html"), 409
@@ -1330,7 +1649,9 @@ def create_contest():
         return render_template("contest/create.html"), 400
 
     description_md = (request.form.get("description_md") or "").replace('\r', '')
-    description_html = (sanitize_html(request.form.get("description_html")) or "").replace('\r', '')
+    description_html = (
+        sanitize_html(request.form.get("description_html")) or ""
+    ).replace('\r', '')
     scoreboard_visible = bool(request.form.get("scoreboard_visible"))
     style = request.form.get("style")
     use_window_timer = bool(request.form.get("use_window_timer"))
@@ -1350,7 +1671,7 @@ def create_contest():
     export_category = request.form.get("export_category")
     weight = float(request.form.get("weight")) if rated else 0
     group_id = request.form.get("group_id")
-    
+
     if use_window_timer:
         window_time = request.form.get("window_time")
 
@@ -1363,28 +1684,56 @@ def create_contest():
         return render_template("contest/create.html"), 400
 
     if style == 'full_solution':
-        show_verdict=False
+        show_verdict = False
 
     if not description_md:
         flash('Description cannot be empty', 'danger')
         return render_template("contest/create.html"), 400
-    
+
     if not (0 <= weight <= 1):
         flash('Contest weight must be between 0 and 1, inclusive.', 'danger')
         return render_template("contest/create.html"), 400
 
-    db.execute(("INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category, rated, weight, group_id)"
-         " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
-        contest_id, contest_name, start, end, scoreboard_visible, scoreboard_key, style, submission_limit, use_window_timer, window_time, team, show_verdict, export_category, rated, weight, group_id)
+    db.execute(
+        (
+            "INSERT INTO contests (id, name, start, end, scoreboard_visible, scoreboard_key, style, default_submission_limit, use_window_timer, window_time_seconds, team_contest, show_verdict, export_category, rated, weight, group_id)"
+            " VALUES (?, ?, datetime(?), datetime(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        ),
+        contest_id,
+        contest_name,
+        start,
+        end,
+        scoreboard_visible,
+        scoreboard_key,
+        style,
+        submission_limit,
+        use_window_timer,
+        window_time,
+        team,
+        show_verdict,
+        export_category,
+        rated,
+        weight,
+        group_id,
+    )
 
-    os.makedirs('metadata/contests/' + contest_id)
+    # exist_ok: a directory left behind by an earlier failed delete would
+    # otherwise raise FileExistsError here -- after the contest row is already
+    # inserted -- leaving a contest with no description.
+    os.makedirs('metadata/contests/' + contest_id, exist_ok=True)
     write_file('metadata/contests/' + contest_id + '/description.md', description_md)
     write_file('metadata/contests/' + contest_id + '/description.html', description_html)
 
-    logger.info((f"User #{session['user_id']} ({session['username']}) created "
-                 f"contest {contest_id}"), extra={"section": "contest"})
+    logger.info(
+        (
+            f"User #{session['user_id']} ({session['username']}) created "
+            f"contest {contest_id}"
+        ),
+        extra={"section": "contest"},
+    )
     flash('Contest successfully created', 'success')
     return redirect("/contest/" + contest_id)
+
 
 def _ongoing_contest_exists():
     """Whether the viewer can see an in-progress contest (drives gym banners).
@@ -1393,62 +1742,118 @@ def _ongoing_contest_exists():
     those private to an org they belong to. Safe for anonymous callers.
     """
     if check_perm(["ADMIN", "SUPERADMIN"]):
-        return len(db.execute(
-            "SELECT id FROM contests WHERE end > datetime('now') "
-            "AND start <= datetime('now')")) > 0
-    org_ids = [row["org_id"] for row in db.execute(
-        "SELECT org_id FROM organization_members WHERE user_id=:uid",
-        uid=session.get("user_id", 0))]
-    return len(db.execute(
-        ("SELECT id FROM contests WHERE end > datetime('now') "
-         "AND start <= datetime('now') AND (private = 0 OR private_org IN (:orgs))"),
-        orgs=org_ids)) > 0
+        return (
+            len(
+                db.execute(
+                    "SELECT id FROM contests WHERE end > datetime('now') "
+                    "AND start <= datetime('now')"
+                )
+            )
+            > 0
+        )
+    org_ids = [
+        row["org_id"]
+        for row in db.execute(
+            "SELECT org_id FROM organization_members WHERE user_id=:uid",
+            uid=session.get("user_id", 0),
+        )
+    ]
+    return (
+        len(
+            db.execute(
+                (
+                    "SELECT id FROM contests WHERE end > datetime('now') "
+                    "AND start <= datetime('now') AND (private = 0 OR private_org IN (:orgs))"
+                ),
+                orgs=org_ids,
+            )
+        )
+        > 0
+    )
 
 
 @app.route("/mathgym")
 def math_gym():
-    team_account = db.execute("SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"])[0]['team'] if session.get("user_id") else False
+    team_account = (
+        db.execute(
+            "SELECT team_account AS team FROM users WHERE id=:id", id=session["user_id"]
+        )[0]['team']
+        if session.get("user_id")
+        else False
+    )
     if team_account:
-        flash("You are using a team account, so you aren't allowed to access the math gym!", "danger")
+        flash(
+            "You are using a team account, so you aren't allowed to access the math gym!",
+            "danger",
+        )
         return redirect("/")
-    mcp_raw = db.execute("SELECT id FROM problems WHERE id LIKE 'potd%' AND draft=0 ORDER BY id;")
+    mcp_raw = db.execute(
+        "SELECT id FROM problems WHERE id LIKE 'potd%' AND draft=0 ORDER BY id;"
+    )
     all_potds = [val['id'] for val in mcp_raw]
     is_ongoing_contest = False
     if check_perm(["ADMIN", "SUPERADMIN"]):
-        is_ongoing_contest = len(db.execute(
-            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-            "start <= datetime('now') ORDER BY end DESC")))
+        is_ongoing_contest = len(
+            db.execute(
+                (
+                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+                    "start <= datetime('now') ORDER BY end DESC"
+                )
+            )
+        )
     else:
-        org_ids = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
-        is_ongoing_contest = len(db.execute(
-            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-            "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
-            orgs=org_ids))
-    return render_template("gym/gym.html", potd_count=len(all_potds), most_recent_potd=all_potds[-1] if all_potds else None, is_ongoing_contest=is_ongoing_contest)
+        org_ids = [
+            row["org_id"]
+            for row in db.execute(
+                "SELECT org_id FROM organization_members WHERE user_id=:uid",
+                uid=session.get("user_id", 0),
+            )
+        ]
+        is_ongoing_contest = len(
+            db.execute(
+                (
+                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+                    "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"
+                ),
+                orgs=org_ids,
+            )
+        )
+    return render_template(
+        "gym/gym.html",
+        potd_count=len(all_potds),
+        most_recent_potd=all_potds[-1] if all_potds else None,
+        is_ongoing_contest=is_ongoing_contest,
+    )
+
 
 def get_problem_name(problem_id):
-    name=db.execute("SELECT name FROM problems WHERE id = :problem_id",problem_id=problem_id)
+    name = db.execute(
+        "SELECT name FROM problems WHERE id = :problem_id", problem_id=problem_id
+    )
 
     if name:
         return name[0]['name']
     else:
         return None
 
+
 @app.route("/mathgym/potdrankings")
 def potd_rankings():
     ranking_rows = db.execute(
-        ("SELECT u.id AS user_id, u.username, u.rating, u.admin, "
-         "SUM(CASE WHEN ps.problem_id LIKE 'potd%' AND "
-         "(ps.problem_id LIKE '%normal' OR ps.problem_id GLOB '*[0-9]') "
-         "THEN 1 ELSE 0 END) AS one_pointers, "
-         "SUM(CASE WHEN ps.problem_id LIKE 'potd%' AND ps.problem_id LIKE '%challenge' "
-         "THEN 1 ELSE 0 END) AS two_pointers, "
-         "COALESCE(MAX(s.date), '') AS most_recent_sub "
-         "FROM users u "
-         "JOIN problem_solved ps ON ps.user_id = u.id AND ps.problem_id LIKE 'potd%' "
-         "LEFT JOIN submissions s ON s.user_id = u.id AND s.problem_id LIKE 'potd%' "
-         "GROUP BY u.id "
-         "ORDER BY (one_pointers + 2 * two_pointers) DESC, most_recent_sub ASC")
+        (
+            "SELECT u.id AS user_id, u.username, u.rating, u.admin, "
+            "SUM(CASE WHEN ps.problem_id LIKE 'potd%' AND "
+            "(ps.problem_id LIKE '%normal' OR ps.problem_id GLOB '*[0-9]') "
+            "THEN 1 ELSE 0 END) AS one_pointers, "
+            "SUM(CASE WHEN ps.problem_id LIKE 'potd%' AND ps.problem_id LIKE '%challenge' "
+            "THEN 1 ELSE 0 END) AS two_pointers, "
+            "COALESCE(MAX(s.date), '') AS most_recent_sub "
+            "FROM users u "
+            "JOIN problem_solved ps ON ps.user_id = u.id AND ps.problem_id LIKE 'potd%' "
+            "LEFT JOIN submissions s ON s.user_id = u.id AND s.problem_id LIKE 'potd%' "
+            "GROUP BY u.id "
+            "ORDER BY (one_pointers + 2 * two_pointers) DESC, most_recent_sub ASC"
+        )
     )
     result_list = [
         {
@@ -1460,20 +1865,28 @@ def potd_rankings():
         }
         for row in ranking_rows
     ]
-    return render_template("gym/potd_rankings.html", rank_data=result_list, is_ongoing_contest=_ongoing_contest_exists())
+    return render_template(
+        "gym/potd_rankings.html",
+        rank_data=result_list,
+        is_ongoing_contest=_ongoing_contest_exists(),
+    )
+
 
 def add_problem_into_pdatabase(pid):
     """Index a problem's description words for keyword search
     (see services.search.index_problem_keywords)."""
     index_problem_keywords(problem_db, pid)
 
+
 def get_user_name(user_id):
-    name=db.execute("SELECT username FROM users WHERE id = :user_id",user_id=user_id)
+    name = db.execute("SELECT username FROM users WHERE id = :user_id", user_id=user_id)
 
     if name:
         return name[0]['username']
     else:
         return None
+
+
 '''
 @app.route("/problemranking/<problem_id>")
 def problem_rankings(problem_id):
@@ -1490,6 +1903,8 @@ def problem_rankings(problem_id):
     result_list.sort(key=lambda x: x['potd_points'], reverse=False)
     return render_template("problem/problem_rankings.html", rank_data=result_list, problem_name=get_problem_name(problem_id), problem_id=problem_id)
 '''
+
+
 @app.route("/mathgym/mentalmathrankings")
 def mental_math_rankings():
     rank_data = db.execute("""
@@ -1499,45 +1914,61 @@ def mental_math_rankings():
         WHERE gl.game_type = 'mentalmath'
         ORDER BY gl.score ASC
     """)
-    return render_template("gym/mentalmath_rankings.html", rank_data=rank_data, is_ongoing_contest=_ongoing_contest_exists())
+    return render_template(
+        "gym/mentalmath_rankings.html",
+        rank_data=rank_data,
+        is_ongoing_contest=_ongoing_contest_exists(),
+    )
 
-@app.route("/add",methods=['POST'])#add problem todo
+
+@app.route("/add", methods=['POST'])  # add problem todo
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def add_t():
     try:
-        data=request.get_json()
-        contest=str(data.get('contest'))
-        start=data.get('start')
-        end=data.get('end')
-        cnt=data.get('cnt')
+        data = request.get_json()
+        contest = str(data.get('contest'))
+        start = data.get('start')
+        end = data.get('end')
+        cnt = data.get('cnt')
 
-        if contest is None or start is None or end is None or cnt is None or not isinstance(start, int) or not isinstance(end,int) or not isinstance(cnt,int):
+        if (
+            contest is None
+            or start is None
+            or end is None
+            or cnt is None
+            or not isinstance(start, int)
+            or not isinstance(end, int)
+            or not isinstance(cnt, int)
+        ):
             raise ValueError("Invalid submission value")
 
-        for i in range(start,end+1):
+        for i in range(start, end + 1):
             for j in range(cnt):
-                pid=str(i)+'_'+contest
-                pid+='_'+str(j+1)
+                pid = str(i) + '_' + contest
+                pid += '_' + str(j + 1)
 
-                pname=str(i)+' '+contest
-                pname+=' '+str(j+1)
+                pname = str(i) + ' ' + contest
+                pname += ' ' + str(j + 1)
 
-                find=db.execute("SELECT * FROM problem_todo WHERE id=:pid",pid=pid)
+                find = db.execute("SELECT * FROM problem_todo WHERE id=:pid", pid=pid)
 
-                if len(find)==0:
-                    db.execute("INSERT INTO problem_todo (id,name) VALUES (?,?)",pid,pname)
+                if len(find) == 0:
+                    db.execute(
+                        "INSERT INTO problem_todo (id,name) VALUES (?,?)", pid, pname
+                    )
 
         return "", 200
     except Exception as e:
         print(f"Error processing timeTaken: {e}")
         return "", 400
 
-@app.route("/done",methods=['POST'])
+
+@app.route("/done", methods=['POST'])
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
 def del_t():
     try:
-        data=request.get_json()
-        pid=str(data.get('pid'))
+        data = request.get_json()
+        pid = str(data.get('pid'))
         print(pid)
 
         # Dead guard: the str() above always yields a str, so pid is never
@@ -1547,14 +1978,17 @@ def del_t():
         if pid is None:  # pragma: no cover
             raise ValueError("Invalid submission value")
 
-        if pid=="all":
-            keywords=str(data.get('keywords'))
-            db.execute("DELETE FROM problem_todo WHERE LOWER(id) LIKE ? OR LOWER(name) LIKE ?",
-                            '%'+keywords.lower()+'%','%'+keywords.lower()+'%')
+        if pid == "all":
+            keywords = str(data.get('keywords'))
+            db.execute(
+                "DELETE FROM problem_todo WHERE LOWER(id) LIKE ? OR LOWER(name) LIKE ?",
+                '%' + keywords.lower() + '%',
+                '%' + keywords.lower() + '%',
+            )
             print("deleted all")
         else:
-            pid=pid.replace('%20',' ')
-            db.execute("DELETE FROM problem_todo WHERE id=:pid",pid=pid)
+            pid = pid.replace('%20', ' ')
+            db.execute("DELETE FROM problem_todo WHERE id=:pid", pid=pid)
 
         return "", 200
     except Exception as e:
@@ -1562,63 +1996,117 @@ def del_t():
         return "", 400
 
 
-@app.route("/submit-time",methods=['POST'])
+@app.route("/submit-time", methods=['POST'])
 @api_login_required
 def submit_time():
     try:
         data = request.get_json(silent=True) or {}
         raw_time = data.get('timeTaken')
-        if (isinstance(raw_time, bool) or not isinstance(raw_time, (int, float))
-                or not math.isfinite(raw_time) or raw_time <= 0
-                or raw_time > 3600):
+        if (
+            isinstance(raw_time, bool)
+            or not isinstance(raw_time, (int, float))
+            or not math.isfinite(raw_time)
+            or raw_time <= 0
+            or raw_time > 3600
+        ):
             raise ValueError("Invalid timeTaken value")
         time_taken = int(raw_time * 1000)
 
         # Update the user's time_taken_on_mental_math value
         user_id = get_user_id()
 
-        current_time=db.execute("SELECT * FROM game_leaderboard WHERE user_id=? AND game_type='mentalmath'",user_id)
-        
-        if len(current_time)!=0:
-            score=int((time_taken+current_time[0]['score']*2)/3)
+        current_time = db.execute(
+            "SELECT * FROM game_leaderboard WHERE user_id=? AND game_type='mentalmath'",
+            user_id,
+        )
+
+        if len(current_time) != 0:
+            score = int((time_taken + current_time[0]['score'] * 2) / 3)
         else:
-            score=time_taken
-        
-        play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'", uid=user_id)
-        if len(play_time)==0 or datetime.now(UTC) - datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) >= timedelta(hours=4):
-            if len(play_time)==0:
-                db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'mentalmath')", user_id)
+            score = time_taken
+
+        play_time = db.execute(
+            "SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'",
+            uid=user_id,
+        )
+        if len(play_time) == 0 or datetime.now(UTC) - datetime.strptime(
+            play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"
+        ).replace(tzinfo=timezone.utc) >= timedelta(hours=4):
+            if len(play_time) == 0:
+                db.execute(
+                    "INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'mentalmath')",
+                    user_id,
+                )
             else:
-                db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'", uid=user_id)
-            if len(current_time)!=0:
-                db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'", score=score, uid=user_id)
+                db.execute(
+                    "UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='mentalmath'",
+                    uid=user_id,
+                )
+            if len(current_time) != 0:
+                db.execute(
+                    "UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='mentalmath'",
+                    score=score,
+                    uid=user_id,
+                )
             else:
-                db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')", user_id, score)
+                db.execute(
+                    "INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'mentalmath')",
+                    user_id,
+                    score,
+                )
 
         return json_success({})
     except Exception as e:
         print(f"Error processing timeTaken: {e}")
         return "", 400
 
+
 @app.route("/mathgym/mentalmath")
 @login_required
 def mental_math():
-    play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'", uid=session["user_id"])
-    if len(play_time)==0 or datetime.now(UTC) - datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) >= timedelta(hours=4):
-        return render_template("gym/mentalmath.html",ranked=True)
+    play_time = db.execute(
+        "SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='mentalmath'",
+        uid=session["user_id"],
+    )
+    if len(play_time) == 0 or datetime.now(UTC) - datetime.strptime(
+        play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"
+    ).replace(tzinfo=timezone.utc) >= timedelta(hours=4):
+        return render_template("gym/mentalmath.html", ranked=True)
     else:
-        return render_template("gym/mentalmath.html",ranked=False, mins=int(4*60-(datetime.now(UTC) - datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)).total_seconds()/60))
+        return render_template(
+            "gym/mentalmath.html",
+            ranked=False,
+            mins=int(
+                4 * 60
+                - (
+                    datetime.now(UTC)
+                    - datetime.strptime(
+                        play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"
+                    ).replace(tzinfo=timezone.utc)
+                ).total_seconds()
+                / 60
+            ),
+        )
+
 
 @app.route("/mathgym/triangulate", methods=["GET", "POST"])
 def triangulate():
     if session.get("username"):
-        last_play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid", uid=session["user_id"])
-        best_score = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+        last_play_time = db.execute(
+            "SELECT last_play_time FROM game_times WHERE user_id=:uid",
+            uid=session["user_id"],
+        )
+        best_score = db.execute(
+            "SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'",
+            uid=session["user_id"],
+        )
         best_score = "N/A" if not best_score else best_score[0]['score']
         time_left = None
         rated = False
         if last_play_time:
-            last_play_time = datetime.strptime(last_play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+            last_play_time = datetime.strptime(
+                last_play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"
+            ).replace(tzinfo=timezone.utc)
             if datetime.now(UTC) - last_play_time > timedelta(hours=3):
                 rated = True
             time_left = timedelta(hours=3) - (datetime.now(UTC) - last_play_time)
@@ -1631,29 +2119,68 @@ def triangulate():
                 minutes, seconds = divmod(remainder, 60)
                 end_time = datetime.now(UTC) + time_left
                 time_left = f"{hours}:{minutes}:{seconds}"
-                return render_template("gym/triangulate.html", rated=rated, time_left=time_left, end_time=end_time, best_score=best_score)
-            return render_template("gym/triangulate.html", rated=rated, best_score=best_score)
+                return render_template(
+                    "gym/triangulate.html",
+                    rated=rated,
+                    time_left=time_left,
+                    end_time=end_time,
+                    best_score=best_score,
+                )
+            return render_template(
+                "gym/triangulate.html", rated=rated, best_score=best_score
+            )
         else:
             return render_template("gym/triangulate.html", rated=False, no_account=True)
     if session.get("username"):
         score = float(request.form.get("score"))
-        play_time = db.execute("SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+        play_time = db.execute(
+            "SELECT last_play_time FROM game_times WHERE user_id=:uid AND game_type='triangulate'",
+            uid=session["user_id"],
+        )
         if play_time:
-            if datetime.now(UTC) - datetime.strptime(play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) >= timedelta(hours=4):
-                db.execute("UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
-                user_lb_info = db.execute("SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'", uid=session["user_id"])
+            if datetime.now(UTC) - datetime.strptime(
+                play_time[0]['last_play_time'], "%Y-%m-%d %H:%M:%S"
+            ).replace(tzinfo=timezone.utc) >= timedelta(hours=4):
+                db.execute(
+                    "UPDATE game_times SET last_play_time=datetime('now') WHERE user_id=:uid AND game_type='triangulate'",
+                    uid=session["user_id"],
+                )
+                user_lb_info = db.execute(
+                    "SELECT score FROM game_leaderboard WHERE user_id=:uid AND game_type='triangulate'",
+                    uid=session["user_id"],
+                )
                 if user_lb_info:
                     if score < user_lb_info[0]['score']:
-                        db.execute("UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='triangulate'", score=score, uid=session["user_id"])
+                        db.execute(
+                            "UPDATE game_leaderboard SET score=:score WHERE user_id=:uid AND game_type='triangulate'",
+                            score=score,
+                            uid=session["user_id"],
+                        )
                 else:
-                    db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')", session["user_id"], score)
+                    db.execute(
+                        "INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')",
+                        session["user_id"],
+                        score,
+                    )
         else:
-            db.execute("INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'triangulate')", session["user_id"])
-            db.execute("INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')", session["user_id"], score)
-        logger.info((f"User #{session['user_id']} ({session['username']}) played a game of triangulate."))
+            db.execute(
+                "INSERT INTO game_times (user_id, last_play_time, game_type) VALUES (?, datetime('now'), 'triangulate')",
+                session["user_id"],
+            )
+            db.execute(
+                "INSERT INTO game_leaderboard (user_id, score, game_type) VALUES (?, ?, 'triangulate')",
+                session["user_id"],
+                score,
+            )
+        logger.info(
+            (
+                f"User #{session['user_id']} ({session['username']}) played a game of triangulate."
+            )
+        )
     else:
         logger.info(("A user without an account has played a game of triangulate."))
     return redirect("/mathgym/triangulate")
+
 
 @app.route("/mathgym/triangulate/leaderboard")
 def triangulate_leaderboard():
@@ -1664,16 +2191,22 @@ def triangulate_leaderboard():
         WHERE gl.game_type = 'triangulate'
         ORDER BY gl.score ASC
     """)
-    return render_template("gym/triangulate_rankings.html", rank_data=rank_data,
-                           is_ongoing_contest=_ongoing_contest_exists())
+    return render_template(
+        "gym/triangulate_rankings.html",
+        rank_data=rank_data,
+        is_ongoing_contest=_ongoing_contest_exists(),
+    )
+
 
 @app.route("/mathgym/beperfect")
 def be_perfect():
     return render_template("gym/beperfect.html")
 
+
 @app.route("/mathgym/resources")
 def resources():
     return render_template("gym/resources.html")
+
 
 def get_random_files(directory, num_files):
     png_files = [f for f in os.listdir(directory) if f.endswith('.png')]
@@ -1709,12 +2242,18 @@ def _scan_mock_years():
         available[ctype] = {
             year: present
             for year in _year_dirs(root)
-            if (present := [v for v in ("A", "B")
-                            if _has_problem_images(f"{root}/{year}/{v}")])
+            if (
+                present := [
+                    v for v in ("A", "B") if _has_problem_images(f"{root}/{year}/{v}")
+                ]
+            )
         }
 
-    available["amc8"] = {year: [] for year in _year_dirs("static/AMC/8")
-                         if _has_problem_images(f"static/AMC/8/{year}")}
+    available["amc8"] = {
+        year: []
+        for year in _year_dirs("static/AMC/8")
+        if _has_problem_images(f"static/AMC/8/{year}")
+    }
 
     aime = {}
     for variant in ("I", "II"):
@@ -1726,10 +2265,11 @@ def _scan_mock_years():
             aime.setdefault(year, [])
     available["aime"] = aime
 
-    for ctype in ("pascal", "cayley", "fermat"):
+    for ctype in ("pascal", "cayley", "fermat", "gauss7", "gauss8"):
         root = f"static/{ctype}"
-        available[ctype] = {year: [] for year in _year_dirs(root)
-                            if _has_problem_images(f"{root}/{year}")}
+        available[ctype] = {
+            year: [] for year in _year_dirs(root) if _has_problem_images(f"{root}/{year}")
+        }
     return available
 
 
@@ -1747,8 +2287,11 @@ def _mock_problem_files(base_directory):
 
 
 def _mock_set_unavailable():
-    flash("We don't have that contest's problems on file yet. "
-          "Please pick a different year, or try a unique mock.", "danger")
+    flash(
+        "We don't have that contest's problems on file yet. "
+        "Please pick a different year, or try a unique mock.",
+        "danger",
+    )
     return redirect("/mathgym/mockgenerator")
 
 
@@ -1761,42 +2304,63 @@ def mockgenerator():
     type = request.args.get("type-form")
     if request.method == "GET":
         time_map = {
-            "amc10" : "01:15:00",
-            "amc12" : "01:15:00",
-            "amc8" : "00:40:00",
-            "aime" : "03:00:00",
-            "pascal" : "01:00:00",
-            "cayley" : "01:00:00",
-            "fermat" : "01:00:00"
+            "amc10": "01:15:00",
+            "amc12": "01:15:00",
+            "amc8": "00:40:00",
+            "aime": "03:00:00",
+            "pascal": "01:00:00",
+            "cayley": "01:00:00",
+            "fermat": "01:00:00",
+            # CEMC gives Gauss one hour, same as the Pascal/Cayley/Fermat papers.
+            "gauss7": "01:00:00",
+            "gauss8": "01:00:00",
         }
-        
+
         year_map = {
-            "amc10" : [2002, 2023],
-            "amc12" : [2002, 2023],
-            "amc8" : [2002, 2024],
-            "aime" : [1983, 2024],
-            "pascal" : [1997, 2023],
-            "cayley" : [1997, 2023],
-            "fermat" : [1997, 2023]
+            "amc10": [2002, 2023],
+            "amc12": [2002, 2023],
+            "amc8": [2002, 2024],
+            "aime": [1983, 2024],
+            # 2026 is deliberately excluded: CEMC published that year as HTML,
+            # so those problems have diagram crops but no whole-page
+            # images, and the by-year mock is built from page images.
+            "pascal": [1997, 2025],
+            "cayley": [1997, 2025],
+            "fermat": [1997, 2025],
+            "gauss7": [1998, 2025],
+            "gauss8": [1998, 2025],
         }
-        
+
         problem_cnt_map = {
-            "amc10" : 25,
-            "amc12" : 25,
-            "amc8" : 25,
-            "aime" : 15,
-            "pascal" : 25,
-            "cayley" : 25,
-            "fermat" : 25
+            "amc10": 25,
+            "amc12": 25,
+            "amc8": 25,
+            "aime": 15,
+            "pascal": 25,
+            "cayley": 25,
+            "fermat": 25,
+            "gauss7": 25,
+            "gauss8": 25,
         }
 
         problems, answers, pids, problem_type = [], [], [], []
         if not contest_type or not mock_type or not year_type:
-            return render_template("gym/mock_generator.html", generate=False, year_map=year_map,
-                                   time_map=time_map, available_years=mock_available_years())
-        
+            return render_template(
+                "gym/mock_generator.html",
+                generate=False,
+                year_map=year_map,
+                time_map=time_map,
+                available_years=mock_available_years(),
+            )
+
         ranges_1 = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12], [13, 14, 15]]
-        ranges_2 = [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10], [11, 12, 13, 14, 15], [16, 17, 18, 19, 20], [21, 22, 23, 24, 25]]
+        ranges_2 = [
+            [1, 2, 3, 4, 5],
+            [6, 7, 8, 9, 10],
+            [11, 12, 13, 14, 15],
+            [16, 17, 18, 19, 20],
+            [21, 22, 23, 24, 25],
+        ]
 
         time = time_map[contest_type]
         if mock_type == "unique":
@@ -1806,7 +2370,10 @@ def mockgenerator():
             available = mock_available_years().get(contest_type, {})
             if not available:
                 return _mock_set_unavailable()
-            picks = [random.choice(list(available.items())) for _ in range(problem_cnt_map[contest_type])]
+            picks = [
+                random.choice(list(available.items()))
+                for _ in range(problem_cnt_map[contest_type])
+            ]
             years = [year for year, _ in picks]
 
             if contest_type == "amc10" or contest_type == "amc12":
@@ -1815,47 +2382,98 @@ def mockgenerator():
                     random.shuffle(group)
                 problems = [problem for group in ranges_2 for problem in group]
                 base_path = f"static/AMC/{contest_type[-2:]}/"
-                file_names = [f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png" for year, tp, problem in zip(years, types, problems)]
-                pids = [f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}" for year, tp, problem in zip(years, types, problems)]
-                problems = [os.path.join(base_path, f"{year}/{tp}/{fname}") for year, tp, fname in zip(years, types, file_names)]
-                problem_type = ['mc' for i in range(problem_cnt_map[contest_type])] #mc for multiple choice
-            
+                file_names = [
+                    f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png"
+                    for year, tp, problem in zip(years, types, problems)
+                ]
+                pids = [
+                    f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}"
+                    for year, tp, problem in zip(years, types, problems)
+                ]
+                problems = [
+                    os.path.join(base_path, f"{year}/{tp}/{fname}")
+                    for year, tp, fname in zip(years, types, file_names)
+                ]
+                problem_type = [
+                    'mc' for i in range(problem_cnt_map[contest_type])
+                ]  # mc for multiple choice
+
             elif contest_type == "amc8":
                 for group in ranges_2:
                     random.shuffle(group)
                 problems = [problem for group in ranges_2 for problem in group]
                 base_path = "static/AMC/8/"
-                file_names = [f"{str(year)[-2:]}_{contest_type}_p{problem}.png" for year, problem in zip(years, problems)]
-                pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
-                problems = [os.path.join(base_path, f"{year}/{fname}") for year, fname in zip(years, file_names)]
+                file_names = [
+                    f"{str(year)[-2:]}_{contest_type}_p{problem}.png"
+                    for year, problem in zip(years, problems)
+                ]
+                pids = [
+                    f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}"
+                    for year, problem in zip(years, problems)
+                ]
+                problems = [
+                    os.path.join(base_path, f"{year}/{fname}")
+                    for year, fname in zip(years, file_names)
+                ]
                 problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
-            
+
             elif contest_type == "aime":
                 for group in ranges_1:
                     random.shuffle(group)
                 problems = [problem for group in ranges_1 for problem in group]
                 base_path = "static/AIME/"
-                types = [f"_{random.choice(papers)}" if papers else "" for _, papers in picks]
-                file_names = [f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png" for year, tp, problem in zip(years, types, problems)]
-                pids = [f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}" for year, tp, problem in zip(years, types, problems)]
-                problems = [os.path.join(base_path, f"{tp[1:]}/{year}/{fname}" if year >= 2000 else f"pre_2000/{year}/{fname}") for year, tp, fname in zip(years, types, file_names)]
-                problem_type = ['fb' for i in range(problem_cnt_map[contest_type])] #fb for fill in the blank
-            
+                types = [
+                    f"_{random.choice(papers)}" if papers else "" for _, papers in picks
+                ]
+                file_names = [
+                    f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png"
+                    for year, tp, problem in zip(years, types, problems)
+                ]
+                pids = [
+                    f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}"
+                    for year, tp, problem in zip(years, types, problems)
+                ]
+                problems = [
+                    os.path.join(
+                        base_path,
+                        f"{tp[1:]}/{year}/{fname}"
+                        if year >= 2000
+                        else f"pre_2000/{year}/{fname}",
+                    )
+                    for year, tp, fname in zip(years, types, file_names)
+                ]
+                problem_type = [
+                    'fb' for i in range(problem_cnt_map[contest_type])
+                ]  # fb for fill in the blank
+
             elif contest_type in ["pascal", "cayley", "fermat"]:
                 for group in ranges_2:
                     random.shuffle(group)
                 problems = [problem for group in ranges_2 for problem in group]
                 for i in range(problem_cnt_map[contest_type]):
-                    if years[i]>=2022 and problems[i]>=21:
+                    if years[i] >= 2022 and problems[i] >= 21:
                         problem_type.append('fb')
                     else:
                         problem_type.append('mc')
                 base_path = f"static/{contest_type}/"
-                file_names = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}.png" for year, problem in zip(years, problems)]
-                pids = [f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}" for year, problem in zip(years, problems)]
-                problems = [os.path.join(base_path, f"{year}/{fname}") for year, fname in zip(years,file_names)]
+                file_names = [
+                    f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}.png"
+                    for year, problem in zip(years, problems)
+                ]
+                pids = [
+                    f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}"
+                    for year, problem in zip(years, problems)
+                ]
+                problems = [
+                    os.path.join(base_path, f"{year}/{fname}")
+                    for year, fname in zip(years, file_names)
+                ]
 
-            answer_rows = db.execute("SELECT id, flag FROM problems WHERE id IN (?)", pids) if pids else []
+            answer_rows = (
+                db.execute("SELECT id, flag FROM problems WHERE id IN (?)", pids)
+                if pids
+                else []
+            )
             answers = ordered_answers(answer_rows, pids)
         elif mock_type == "year":
             if contest_type in ["amc8", "amc10", "amc12"]:
@@ -1873,7 +2491,10 @@ def mockgenerator():
                     parts = f.split('_')
                     num = parts[-1][1:-4].zfill(2)
                     raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
-                problems = [p.replace("_p0", "_p") for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])]
+                problems = [
+                    p.replace("_p0", "_p")
+                    for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])
+                ]
                 pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
                 problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
 
@@ -1887,10 +2508,13 @@ def mockgenerator():
                     parts = f.split('_')
                     num = parts[-1][1:-4].zfill(2)
                     raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
-                problems = [p.replace("_p0", "_p") for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])]
+                problems = [
+                    p.replace("_p0", "_p")
+                    for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])
+                ]
                 pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
                 problem_type = ['fb' for i in range(problem_cnt_map[contest_type])]
-                
+
             elif contest_type in ["pascal", "cayley", "fermat"]:
                 raw_pnames = []
                 base_directory = f"static/{contest_type}/{year_type}"
@@ -1901,16 +2525,22 @@ def mockgenerator():
                     parts = f.split('_')
                     num = parts[-1][1:-4].zfill(2)
                     raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
-                problems = [p for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])]
+                problems = [
+                    p for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])
+                ]
                 pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
-                if int(year_type)>=2022:
+                if int(year_type) >= 2022:
                     problem_type = ['mc' for i in range(20)]
                     for i in range(5):
                         problem_type.append('fb')
                 else:
                     problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
-            
-            answer_rows = db.execute("SELECT id, flag FROM problems WHERE id IN (?)", pids) if pids else []
+
+            answer_rows = (
+                db.execute("SELECT id, flag FROM problems WHERE id IN (?)", pids)
+                if pids
+                else []
+            )
             answers = ordered_answers(answer_rows, pids)
         formatted_contest_type = ""
         mx_score = 0
@@ -1921,7 +2551,7 @@ def mockgenerator():
             "aime": ("AIME", 15),
             "pascal": ("Pascal", 150),
             "cayley": ("Cayley", 150),
-            "fermat": ("Fermat", 150)
+            "fermat": ("Fermat", 150),
         }
         formatted_contest_type, mx_score = contest_types.get(contest_type, ("", 0))
         title = f"Mock {formatted_contest_type}"
@@ -1932,7 +2562,21 @@ def mockgenerator():
                 title += " "
             title += f"{type} ({year_type})"
         flash("Here are your problems! The timer has started.", "success")
-        return render_template("gym/mock_generator.html", problem_type=problem_type, problems=problems, answers=answers, generate=True, time=time, contest_type=formatted_contest_type, mock_type=mock_type, year_type=year_type, max_score=mx_score, type=type, title=title, pids=pids)
+        return render_template(
+            "gym/mock_generator.html",
+            problem_type=problem_type,
+            problems=problems,
+            answers=answers,
+            generate=True,
+            time=time,
+            contest_type=formatted_contest_type,
+            mock_type=mock_type,
+            year_type=year_type,
+            max_score=mx_score,
+            type=type,
+            title=title,
+            pids=pids,
+        )
 
     correct = request.form.getlist("correct[]")
     wrong = request.form.getlist("wrong[]")
@@ -1943,8 +2587,9 @@ def mockgenerator():
     wrong = (wrong[0].split(',') if wrong[0] else []) if wrong else []
     user_answers = user_answers[0].split(',') if user_answers and user_answers[0] else []
     pid_list = pid_list[0].split(',') if pid_list and pid_list[0] else []
-    pid_to_user_answers = {pid_list[i]: user_answers[i]
-                           for i in range(min(len(pid_list), len(user_answers)))}
+    pid_to_user_answers = {
+        pid_list[i]: user_answers[i] for i in range(min(len(pid_list), len(user_answers)))
+    }
 
     uid = session["user_id"]
     # Two batched reads replace the per-correct-problem flag/point lookup and
@@ -1953,15 +2598,24 @@ def mockgenerator():
     already_solved = set()
     if correct:
         for row in db.execute(
-                "SELECT id, flag, point_value FROM problems WHERE id IN (?)", correct):
-            problem_info[row["id"]] = {"flag": row["flag"],
-                                       "point_value": row["point_value"]}
-        already_solved = {row["problem_id"] for row in db.execute(
-            "SELECT problem_id FROM problem_solved WHERE user_id=? AND problem_id IN (?)",
-            uid, correct)}
+            "SELECT id, flag, point_value FROM problems WHERE id IN (?)", correct
+        ):
+            problem_info[row["id"]] = {
+                "flag": row["flag"],
+                "point_value": row["point_value"],
+            }
+        already_solved = {
+            row["problem_id"]
+            for row in db.execute(
+                "SELECT problem_id FROM problem_solved WHERE user_id=? AND problem_id IN (?)",
+                uid,
+                correct,
+            )
+        }
 
-    plan = plan_mock_save(correct, wrong, pid_to_user_answers, problem_info,
-                          already_solved)
+    plan = plan_mock_save(
+        correct, wrong, pid_to_user_answers, problem_info, already_solved
+    )
 
     # Apply all effects atomically and in O(1) statements: a multi-row insert
     # for newly-solved problems, a single summed points update, and a multi-row
@@ -1976,44 +2630,60 @@ def mockgenerator():
                 for pid in plan.newly_solved:
                     solved_params += [uid, pid]
                 # `rows` is only "(?, ?)" repeated; every value is bound below.
-                solved_sql = "INSERT INTO problem_solved (user_id, problem_id) VALUES " + rows  # noqa: E501  # nosec B608
+                solved_sql = (
+                    "INSERT INTO problem_solved (user_id, problem_id) VALUES " + rows
+                )  # noqa: E501  # nosec B608
                 db.execute(solved_sql, *solved_params)
                 db.execute(
-                    ("UPDATE users SET total_points=total_points+:pv, "
-                     "problems_solved=problems_solved+:n WHERE id=:uid"),
-                    pv=plan.points_delta, n=len(plan.newly_solved), uid=uid)
+                    (
+                        "UPDATE users SET total_points=total_points+:pv, "
+                        "problems_solved=problems_solved+:n WHERE id=:uid"
+                    ),
+                    pv=plan.points_delta,
+                    n=len(plan.newly_solved),
+                    uid=uid,
+                )
             if plan.submissions:
-                rows = ", ".join(["(datetime('now'), ?, ?, ?, ?)"] * len(plan.submissions))
+                rows = ", ".join(
+                    ["(datetime('now'), ?, ?, ?, ?)"] * len(plan.submissions)
+                )
                 sub_params = []
                 for pid, is_correct, submitted in plan.submissions:
                     sub_params += [uid, pid, is_correct, submitted]
                 # `rows` is only value-placeholder tuples; every value is bound.
-                sub_sql = "INSERT INTO submissions (date, user_id, problem_id, correct, submitted) VALUES " + rows  # noqa: E501  # nosec B608
+                sub_sql = (
+                    "INSERT INTO submissions (date, user_id, problem_id, correct, submitted) VALUES "
+                    + rows
+                )  # noqa: E501  # nosec B608
                 db.execute(sub_sql, *sub_params)
             db.execute("COMMIT")
         except Exception:
             db.execute("ROLLBACK")
             raise
 
-    flash("Mock Saved! New problems have been added to your profiles and submissions.", "success")
+    flash(
+        "Mock Saved! New problems have been added to your profiles and submissions.",
+        "success",
+    )
     return redirect("/mathgym/mockgenerator")
+
 
 @app.route('/problems')
 def problems():
-    silly=request.args.get("silly",default="false")
-    if silly=='true':
-        silly=True
+    silly = request.args.get("silly", default="false")
+    if silly == 'true':
+        silly = True
     else:
-        silly=False
+        silly = False
 
-    bookmarked=request.args.get("bookmarked",default="false")
-    if bookmarked=='true':
-        bookmarked=True
+    bookmarked = request.args.get("bookmarked", default="false")
+    if bookmarked == 'true':
+        bookmarked = True
     else:
-        bookmarked=False
+        bookmarked = False
 
-    keywords=request.args.get("keywords",default="")
-    original=keywords
+    keywords = request.args.get("keywords", default="")
+    original = keywords
 
     page = (parse_page(request.args.get("page")) - 1) * 50
 
@@ -2057,7 +2727,7 @@ def problems():
             tags = None
         else:
             tags = parsed_tags
-    
+
     nosolve = request.args.get("nosolves")
     if not nosolve:
         nosolve = None
@@ -2078,33 +2748,48 @@ def problems():
     if any(user_data_filters.values()) and not session.get('user_id'):
         flash("You need to log in to use user-specific filters.", "danger")
         return redirect("/login")
-    
+
     order_type = request.args.get("order")
     if not order_type:
         order_type = None
 
-    solved_data = db.execute("SELECT problem_id FROM problem_solved WHERE user_id=:uid",
-                             uid=session["user_id"]) if session.get("user_id") else []
+    solved_data = (
+        db.execute(
+            "SELECT problem_id FROM problem_solved WHERE user_id=:uid",
+            uid=session["user_id"],
+        )
+        if session.get("user_id")
+        else []
+    )
     solved = set()
     selected_tags = set()
     for row in solved_data:
         solved.add(row["problem_id"])
-    
-    organizations = {row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))}
-    
+
+    organizations = {
+        row["org_id"]
+        for row in db.execute(
+            "SELECT org_id FROM organization_members WHERE user_id=:uid",
+            uid=session.get("user_id", 0),
+        )
+    }
+
     # create query
     args = []
     query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
     count_query = "SELECT COUNT(*) AS cnt FROM problems p"
     selectable_query = "SELECT DISTINCT p.id FROM problems p"
-    CTE=[]
+    CTE = []
     modifier = " WHERE (draft=0"
 
     if silly:
-        CTE.insert(0,"""wrong AS (
+        CTE.insert(
+            0,
+            """wrong AS (
                 SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
                 FROM submissions
-                GROUP BY user_id, problem_id)""")
+                GROUP BY user_id, problem_id)""",
+        )
         query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
         count_query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
         selectable_query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
@@ -2112,16 +2797,19 @@ def problems():
         modifier += " AND wrong.correct=0 AND wrong.user_id=?"
 
     if bookmarked:
-        CTE.insert(0,"""bm AS (
-                SELECT pid FROM bookmarks WHERE uid=?)""")
-        query+=" INNER JOIN bm ON bm.pid=p.id"
-        count_query+=" INNER JOIN bm ON bm.pid=p.id"
-        selectable_query+=" INNER JOIN bm ON bm.pid=p.id"
-        args.insert(0,session['user_id'])
+        CTE.insert(
+            0,
+            """bm AS (
+                SELECT pid FROM bookmarks WHERE uid=?)""",
+        )
+        query += " INNER JOIN bm ON bm.pid=p.id"
+        count_query += " INNER JOIN bm ON bm.pid=p.id"
+        selectable_query += " INNER JOIN bm ON bm.pid=p.id"
+        args.insert(0, session['user_id'])
 
-    if keywords!="":
-        original=keywords
-        keywords=keywords.split(" ")
+    if keywords != "":
+        original = keywords
+        keywords = keywords.split(" ")
 
         # Case-insensitive keyword match (keywords are stored verbatim), matching
         # the title search below which also LOWER()s both sides.
@@ -2155,14 +2843,17 @@ def problems():
         selectable_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
         modifier += " AND problem_solved.problem_id IS NULL"
     if clienthidesolves is not None and clienthidesolves:
-        CTE.insert(0,"""user_solved AS (
-                        SELECT * FROM problem_solved WHERE user_id=?)""")
-        args.insert(0,session['user_id'])
-        count_query+=" LEFT JOIN user_solved ON user_solved.problem_id=p.id"
-        query+=" LEFT JOIN user_solved ON user_solved.problem_id=p.id"
-        selectable_query+=" LEFT JOIN user_solved ON user_solved.problem_id=p.id"
+        CTE.insert(
+            0,
+            """user_solved AS (
+                        SELECT * FROM problem_solved WHERE user_id=?)""",
+        )
+        args.insert(0, session['user_id'])
+        count_query += " LEFT JOIN user_solved ON user_solved.problem_id=p.id"
+        query += " LEFT JOIN user_solved ON user_solved.problem_id=p.id"
+        selectable_query += " LEFT JOIN user_solved ON user_solved.problem_id=p.id"
         modifier += " AND user_solved.problem_id IS NULL"
-            
+
     if not check_perm(["ADMIN", "SUPERADMIN"]):
         modifier += " AND (p.private=0"
         if organizations:
@@ -2171,21 +2862,21 @@ def problems():
         else:
             modifier += ")"
 
-    query += modifier+')'
-    count_query += modifier+')'
-    selectable_query += modifier+')'
+    query += modifier + ')'
+    count_query += modifier + ')'
+    selectable_query += modifier + ')'
     query += " GROUP BY p.id"
-    string_CTE="WITH"
+    string_CTE = "WITH"
 
-    if len(CTE)>0:
+    if len(CTE) > 0:
         for i in CTE:
-            string_CTE+=' '+i
-            if i!=CTE[-1]:
-                string_CTE+=','
-            string_CTE+=' '
-        count_query=string_CTE+count_query
-        query=string_CTE+query
-        selectable_query=string_CTE+selectable_query
+            string_CTE += ' ' + i
+            if i != CTE[-1]:
+                string_CTE += ','
+            string_CTE += ' '
+        count_query = string_CTE + count_query
+        query = string_CTE + query
+        selectable_query = string_CTE + selectable_query
 
     if order_type:
         reverse = order_type[0] == '-'
@@ -2204,17 +2895,20 @@ def problems():
             # fan out the existing COUNT(sols) aggregate; use order=-upvotes
             # for most-upvoted first.
             ensure_problem_upvotes_table(db)
-            query += (" ORDER BY (SELECT COUNT(*) FROM problem_upvotes "
-                      "WHERE problem_id=p.id)")
+            query += (
+                " ORDER BY (SELECT COUNT(*) FROM problem_upvotes WHERE problem_id=p.id)"
+            )
         elif order_type == "difficulty":
             # Community difficulty; order=-difficulty for hardest first
             # (unrated problems sort last under DESC).
             ensure_difficulty_votes_table(db)
-            query += (" ORDER BY (SELECT AVG(difficulty) FROM "
-                      "problem_difficulty_votes WHERE problem_id=p.id)")
+            query += (
+                " ORDER BY (SELECT AVG(difficulty) FROM "
+                "problem_difficulty_votes WHERE problem_id=p.id)"
+            )
         query += " DESC" if reverse else " ASC"
     else:
-        reverse=False
+        reverse = False
         query += " ORDER BY p.id ASC"
 
     selectable_problems = [row['id'] for row in db.execute(selectable_query, *args)]
@@ -2224,21 +2918,23 @@ def problems():
     paged_args.append(page)
     data = db.execute(query, *paged_args)
     length = db.execute(count_query, *args)
-    
+
     # Dead guard: db.execute() returns a list of row dicts, so this compares a
     # list against an int and is never true (further down the same list is
     # unpacked with length[0]['cnt']). An empty result set is handled by the
     # template's empty state instead.
-    if (length == 0):  # pragma: no cover
+    if length == 0:  # pragma: no cover
         flash('No such problems exist.', 'warning')
         return redirect("/problems")
 
     if data:
         problem_ids = [row['id'] for row in data]
         tag_rows = db.execute(
-            ("SELECT pt.problem_id, t.name FROM problem_tags pt "
-             "JOIN tags t ON pt.tag_id = t.id "
-             "WHERE pt.problem_id IN (?)"),
+            (
+                "SELECT pt.problem_id, t.name FROM problem_tags pt "
+                "JOIN tags t ON pt.tag_id = t.id "
+                "WHERE pt.problem_id IN (?)"
+            ),
             problem_ids,
         )
         tag_map = {}
@@ -2250,15 +2946,25 @@ def problems():
         ensure_difficulty_votes_table(db)
         ensure_problem_upvotes_table(db)
         diff_map = {
-            r['problem_id']: (r['avg'], r['cnt']) for r in db.execute(
-                ("SELECT problem_id, AVG(difficulty) AS avg, COUNT(*) AS cnt "
-                 "FROM problem_difficulty_votes WHERE problem_id IN (?) "
-                 "GROUP BY problem_id"), problem_ids)
+            r['problem_id']: (r['avg'], r['cnt'])
+            for r in db.execute(
+                (
+                    "SELECT problem_id, AVG(difficulty) AS avg, COUNT(*) AS cnt "
+                    "FROM problem_difficulty_votes WHERE problem_id IN (?) "
+                    "GROUP BY problem_id"
+                ),
+                problem_ids,
+            )
         }
         upvote_map = {
-            r['problem_id']: r['cnt'] for r in db.execute(
-                ("SELECT problem_id, COUNT(*) AS cnt FROM problem_upvotes "
-                 "WHERE problem_id IN (?) GROUP BY problem_id"), problem_ids)
+            r['problem_id']: r['cnt']
+            for r in db.execute(
+                (
+                    "SELECT problem_id, COUNT(*) AS cnt FROM problem_upvotes "
+                    "WHERE problem_id IN (?) GROUP BY problem_id"
+                ),
+                problem_ids,
+            )
         }
         for row in data:
             row['tags'] = sorted(tag_map.get(row['id'], []))
@@ -2275,29 +2981,63 @@ def problems():
             row['difficulty_count'] = 0
             row['upvotes'] = 0
 
-    categories = db.execute("SELECT DISTINCT category FROM problems WHERE draft=0 OR private_org IN (?)", list(organizations))
+    categories = db.execute(
+        "SELECT DISTINCT category FROM problems WHERE draft=0 OR private_org IN (?)",
+        list(organizations),
+    )
     categories.sort(key=lambda x: x['category'])
 
     is_ongoing_contest = False
     if check_perm(["ADMIN", "SUPERADMIN"]):
-        is_ongoing_contest = len(db.execute(
-            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-            "start <= datetime('now') ORDER BY end DESC")))
+        is_ongoing_contest = len(
+            db.execute(
+                (
+                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+                    "start <= datetime('now') ORDER BY end DESC"
+                )
+            )
+        )
     else:
-        org_ids = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
-        is_ongoing_contest = len(db.execute(
-            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-            "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
-            orgs=org_ids))
-    
-    attempted = db.execute("SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
-                           "AND user_id=:uid", uid=session["user_id"]) if session.get("user_id") else []
-    incorrect = set([val['problem_id'] for val in attempted if val['problem_id'] not in solved])
-    tags_raw = db.execute(("SELECT DISTINCT tags.name FROM tags "
-                           "JOIN problem_tags ON tags.id = problem_tags.tag_id;"))
-    all_tags = ["None"]+sorted([val['name'] for val in tags_raw])
+        org_ids = [
+            row["org_id"]
+            for row in db.execute(
+                "SELECT org_id FROM organization_members WHERE user_id=:uid",
+                uid=session.get("user_id", 0),
+            )
+        ]
+        is_ongoing_contest = len(
+            db.execute(
+                (
+                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+                    "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"
+                ),
+                orgs=org_ids,
+            )
+        )
+
+    attempted = (
+        db.execute(
+            "SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
+            "AND user_id=:uid",
+            uid=session["user_id"],
+        )
+        if session.get("user_id")
+        else []
+    )
+    incorrect = set(
+        [val['problem_id'] for val in attempted if val['problem_id'] not in solved]
+    )
+    tags_raw = db.execute(
+        (
+            "SELECT DISTINCT tags.name FROM tags "
+            "JOIN problem_tags ON tags.id = problem_tags.tag_id;"
+        )
+    )
+    all_tags = ["None"] + sorted([val['name'] for val in tags_raw])
     length = length[0]['cnt']
-    total_problems = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0")[0]['cnt']
+    total_problems = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0")[0][
+        'cnt'
+    ]
     public_stats_from = (
         " FROM submissions s LEFT JOIN contests visibility_contest "
         "ON visibility_contest.id=s.contest_id WHERE "
@@ -2310,11 +3050,17 @@ def problems():
         "SELECT COUNT(DISTINCT s.user_id) AS cnt" + public_stats_from
     )[0]['cnt']
     subs = db.execute("SELECT COUNT(*) AS cnt" + public_stats_from)[0]['cnt']
-    empty_problems = total_problems-submitted_problems
+    empty_problems = total_problems - submitted_problems
     plb = points_lb if points_lb else 1
     pub = points_ub if points_ub else 10
-    show_tags = db.execute("SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"])[0]['show_global_tags'] if session.get("user_id") else True
-    
+    show_tags = (
+        db.execute(
+            "SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"]
+        )[0]['show_global_tags']
+        if session.get("user_id")
+        else True
+    )
+
     # Get top 5 problems by most recent submissions in the past 7 days
     top_5_problems = db.execute(f"""
         SELECT p.*, COUNT(*) AS cnt 
@@ -2344,18 +3090,19 @@ def problems():
     )
     recent_problems = db.execute(recent_problems_query, *visibility_args)
 
+    # Single-pass first-attempt lookup: with a lone MIN() aggregate, SQLite
+    # takes the bare s.correct from the row holding the minimum, i.e. the
+    # user's first submission. The former self-join re-scanned the whole CTE
+    # per incorrect submission (O(N*M)), which stalled this page for minutes
+    # once submissions grew past ~100k rows.
     most_sillied_query = f"""
-        WITH first_submissions AS (
-            SELECT MIN(s.rowid) AS first_rowid, s.user_id, s.problem_id
+        WITH first_attempts AS (
+            SELECT s.problem_id, s.user_id, MIN(s.rowid) AS first_rowid,
+                   s.correct AS correct
             FROM submissions s
             LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
             WHERE {public_submission_predicate('s', 'visibility_contest')}
             GROUP BY s.user_id, s.problem_id
-        ),
-        first_attempts AS (
-            SELECT s.problem_id, s.user_id, s.correct
-            FROM submissions s
-            JOIN first_submissions fs ON s.rowid = fs.first_rowid
         )
         SELECT p.id, p.name, p.category, p.point_value, COUNT(*) AS cnt
         FROM first_attempts fa
@@ -2371,18 +3118,41 @@ def problems():
     mobile_submit_count = db.execute(
         "SELECT COUNT(*) AS cnt" + public_stats_from + " AND s.mobile=1"
     )[0]['cnt']
-    
-    recommended_problems=[]
+
+    recommended_problems = []
     if session.get('user_id'):
-        recommended_problems = problem_recommend.fetch_user_interest(session.get('user_id'))
-    
-    return render_template('problem/problems.html', recommended_problems = recommended_problems, 
-                           data=data, solved=solved, length=-(-length // 50), mobile_submit_count=mobile_submit_count,
-                           categories=categories, selected=category, is_ongoing_contest=is_ongoing_contest, incorrect=incorrect, title=title, tags=all_tags, selected_tags=selected_tags,
-                           total_problems=total_problems, submitted_problems=submitted_problems,
-                           submitted_users=submitted_users, empty_problems=empty_problems, subs=subs, plb=plb, pub=pub, show_tags=show_tags, top_5_problems=top_5_problems,
-                           recent_problems=recent_problems, most_sillied_problems=most_sillied_problems,
-                           selectable_problems=selectable_problems, default=original)
+        recommended_problems = problem_recommend.fetch_user_interest(
+            session.get('user_id')
+        )
+
+    return render_template(
+        'problem/problems.html',
+        recommended_problems=recommended_problems,
+        data=data,
+        solved=solved,
+        length=-(-length // 50),
+        mobile_submit_count=mobile_submit_count,
+        categories=categories,
+        selected=category,
+        is_ongoing_contest=is_ongoing_contest,
+        incorrect=incorrect,
+        title=title,
+        tags=all_tags,
+        selected_tags=selected_tags,
+        total_problems=total_problems,
+        submitted_problems=submitted_problems,
+        submitted_users=submitted_users,
+        empty_problems=empty_problems,
+        subs=subs,
+        plb=plb,
+        pub=pub,
+        show_tags=show_tags,
+        top_5_problems=top_5_problems,
+        recent_problems=recent_problems,
+        most_sillied_problems=most_sillied_problems,
+        selectable_problems=selectable_problems,
+        default=original,
+    )
 
 
 @app.route("/problems/create", methods=["GET", "POST"])
@@ -2410,8 +3180,14 @@ def create_problem():
         flag_hint = ""
     instanced = bool(request.form.get("instanced"))
 
-    if (not problem_id or not name or not description_md or not point_value
-            or not category or not ans):
+    if (
+        not problem_id
+        or not name
+        or not description_md
+        or not point_value
+        or not category
+        or not ans
+    ):
         flash('You have not entered all required fields', 'danger')
         return render_template("problem/create.html"), 400
 
@@ -2430,8 +3206,11 @@ def create_problem():
         hints_md = ""
 
     # Ensure problem does not already exist
-    problem_info = db.execute("SELECT id FROM problems WHERE id=:problem_id OR name=:name",
-                              problem_id=problem_id, name=name)
+    problem_info = db.execute(
+        "SELECT id FROM problems WHERE id=:problem_id OR name=:name",
+        problem_id=problem_id,
+        name=name,
+    )
     if len(problem_info) != 0:
         flash('A problem with this name or ID already exists', 'danger')
         return render_template("problem/create.html"), 409
@@ -2444,12 +3223,22 @@ def create_problem():
         description_md += f'\n\n[{filename}](/dl/{filename})'
 
     # Modify problems table
-    db.execute(("INSERT INTO problems (id, name, point_value, category, flag, draft, "
-                "flag_hint, instanced) VALUES (:id, :name, :point_value, :category, "
-                ":flag, :draft, :fhint, :inst)"),
-               id=problem_id, name=name, point_value=point_value, category=category,
-               flag=ans, draft=draft, fhint=flag_hint, inst=instanced)
-    
+    db.execute(
+        (
+            "INSERT INTO problems (id, name, point_value, category, flag, draft, "
+            "flag_hint, instanced) VALUES (:id, :name, :point_value, :category, "
+            ":flag, :draft, :fhint, :inst)"
+        ),
+        id=problem_id,
+        name=name,
+        point_value=point_value,
+        category=category,
+        flag=ans,
+        draft=draft,
+        fhint=flag_hint,
+        inst=instanced,
+    )
+
     # Add to tags table
     tags_raw = db.execute("SELECT name FROM tags")
     curr_tags = [] if not tags_raw else set([val['name'] for val in tags_raw])
@@ -2457,20 +3246,29 @@ def create_problem():
         if tag not in curr_tags:
             db.execute("INSERT INTO tags (name) VALUES (:name)", name=tag)
         tid = db.execute("SELECT id FROM tags WHERE name=:name", name=tag)[0]['id']
-        db.execute(("INSERT INTO problem_tags (tag_id, problem_id) "
-                    "VALUES (:tid, :pid)"), tid=tid, pid=problem_id)
+        db.execute(
+            ("INSERT INTO problem_tags (tag_id, problem_id) VALUES (:tid, :pid)"),
+            tid=tid,
+            pid=problem_id,
+        )
 
-    os.makedirs('metadata/problems/' + problem_id)
+    os.makedirs('metadata/problems/' + problem_id, exist_ok=True)
     write_file('metadata/problems/' + problem_id + '/description.md', description_md)
     write_file('metadata/problems/' + problem_id + '/description.html', description_html)
     write_file('metadata/problems/' + problem_id + '/hints.md', hints_md)
     write_file('metadata/problems/' + problem_id + '/hints.html', hints_html)
     add_problem_into_pdatabase(problem_id)
     open('metadata/problems/' + problem_id + '/editorial.md', 'w').close()
-    logger.info((f"User #{session['user_id']} ({session['username']}) created "
-                 f"problem {problem_id}"), extra={"section": "problem"})
+    logger.info(
+        (
+            f"User #{session['user_id']} ({session['username']}) created "
+            f"problem {problem_id}"
+        ),
+        extra={"section": "problem"},
+    )
     flash('Problem successfully created', 'success')
     return redirect("/problem/" + problem_id)
+
 
 @app.route('/problems/draft')
 @perm_required(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"])
@@ -2480,32 +3278,45 @@ def draft_problems():
     data = db.execute("SELECT * FROM problems WHERE draft=1 LIMIT 50 OFFSET ?", page)
     length = db.execute("SELECT COUNT(*) AS cnt FROM problems WHERE draft=1")[0]["cnt"]
 
-    return render_template('problem/draft_problems.html',
-                           data=data, length=-(-length // 50))
+    return render_template(
+        'problem/draft_problems.html', data=data, length=-(-length // 50)
+    )
+
 
 @app.route("/users/<username>/profile")
 def profile(username):
-    user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
+    user_info = db.execute(
+        "SELECT * FROM users WHERE username=:username", username=username
+    )
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
     user_info[0]["streak_restores"] = refresh_streak_restores(db, user_info[0]["id"])
     user_info[0]["streak_rank"] = db.execute(
-        ("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
-         "WHERE streak > :streak AND banned=0 AND verified=1"),
+        (
+            "SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
+            "WHERE streak > :streak AND banned=0 AND verified=1"
+        ),
         streak=user_info[0]["streak"],
     )[0]["cnt"]
     user_info[0]["streak_grace_end"] = STREAK_GRACE_END.isoformat()
     user_info[0]["streak_grace_active"] = datetime.now(UTC).date() <= STREAK_GRACE_END
-    organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
+    organizations = db.execute(
+        "SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC",
+        uid=user_info[0]["id"],
+    )
 
     # Category breakdown + solved-problem list. Private problems are only shown
     # to the profile owner and admins; everyone else sees the public catalog.
     uid = user_info[0]["id"]
     is_admin_profile_viewer = check_perm(["ADMIN", "SUPERADMIN"])
     is_self = session.get("username") == user_info[0]["username"]
-    viewer_org_ids = [row["org_id"] for row in db.execute(
-        "SELECT org_id FROM organization_members WHERE user_id=?",
-        session.get("user_id", 0))]
+    viewer_org_ids = [
+        row["org_id"]
+        for row in db.execute(
+            "SELECT org_id FROM organization_members WHERE user_id=?",
+            session.get("user_id", 0),
+        )
+    ]
     if is_admin_profile_viewer:
         private_clause, private_args = "", []
     else:
@@ -2515,16 +3326,22 @@ def profile(username):
         "SELECT COALESCE(p.category, 'Uncategorized') AS category, "
         "COUNT(*) AS solved, COALESCE(SUM(p.point_value), 0) AS points "
         "FROM problem_solved ps JOIN problems p ON ps.problem_id=p.id "
-        "WHERE ps.user_id=? AND p.draft=0" + private_clause +
-        " GROUP BY p.category ORDER BY points DESC, solved DESC",
-        uid, *private_args)
+        "WHERE ps.user_id=? AND p.draft=0"
+        + private_clause
+        + " GROUP BY p.category ORDER BY points DESC, solved DESC",
+        uid,
+        *private_args,
+    )
     solved_problems = db.execute(
         "SELECT p.id, p.name, COALESCE(p.category, 'Uncategorized') AS category, "
         "p.point_value, p.private FROM problem_solved ps "
         "JOIN problems p ON ps.problem_id=p.id "
-        "WHERE ps.user_id=? AND p.draft=0" + private_clause +
-        " ORDER BY p.category ASC, p.point_value DESC, p.name ASC",
-        uid, *private_args)
+        "WHERE ps.user_id=? AND p.draft=0"
+        + private_clause
+        + " ORDER BY p.category ASC, p.point_value DESC, p.name ASC",
+        uid,
+        *private_args,
+    )
     category_points_total = sum(row["points"] for row in category_breakdown) or 0
 
     # Recent activity: the user's most recently first-solved problems with dates
@@ -2534,116 +3351,196 @@ def profile(username):
         "p.point_value, MIN(s.date) AS solved_at FROM submissions s "
         "JOIN problems p ON s.problem_id = p.id "
         "WHERE s.user_id=? AND s.correct=1 AND s.contest_id IS NULL "
-        "AND p.draft=0" + private_clause +
-        " GROUP BY p.id ORDER BY solved_at DESC LIMIT 10",
-        uid, *private_args)
+        "AND p.draft=0"
+        + private_clause
+        + " GROUP BY p.id ORDER BY solved_at DESC LIMIT 10",
+        uid,
+        *private_args,
+    )
 
-    return render_template("profile/profile.html", user_data=user_info[0],
-                           organizations=organizations,
-                           category_breakdown=category_breakdown,
-                           solved_problems=solved_problems,
-                           category_points_total=category_points_total,
-                           recent_activity=recent_activity,
-                           viewing_private=(is_self or is_admin_profile_viewer))
+    return render_template(
+        "profile/profile.html",
+        user_data=user_info[0],
+        organizations=organizations,
+        category_breakdown=category_breakdown,
+        solved_problems=solved_problems,
+        category_points_total=category_points_total,
+        recent_activity=recent_activity,
+        viewing_private=(is_self or is_admin_profile_viewer),
+    )
+
 
 @app.route("/users/<username>/profile/userinfo")
 def userinfo(username):
-    user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
+    user_info = db.execute(
+        "SELECT * FROM users WHERE username=:username", username=username
+    )
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
     user_info[0]["streak_restores"] = refresh_streak_restores(db, user_info[0]["id"])
     user_info[0]["streak_rank"] = db.execute(
-        ("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
-         "WHERE streak > :streak AND banned=0 AND verified=1"),
+        (
+            "SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
+            "WHERE streak > :streak AND banned=0 AND verified=1"
+        ),
         streak=user_info[0]["streak"],
     )[0]["cnt"]
     user_info[0]["streak_grace_end"] = STREAK_GRACE_END.isoformat()
     user_info[0]["streak_grace_active"] = datetime.now(UTC).date() <= STREAK_GRACE_END
-    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[0]["id"]
-    submissions = db.execute(("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid"), uid=uid)[0]["cnt"]
+    uid = db.execute("SELECT id FROM users WHERE username=:username", username=username)[
+        0
+    ]["id"]
+    submissions = db.execute(
+        ("SELECT COUNT(*) as cnt FROM submissions WHERE user_id=:uid"), uid=uid
+    )[0]["cnt"]
 
-    better_points_users = db.execute("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE total_points > (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
-    worse_points_users = db.execute("SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE total_points < (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
+    better_points_users = db.execute(
+        "SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE total_points > (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1",
+        uid,
+    )[0]['cnt']
+    worse_points_users = db.execute(
+        "SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE total_points < (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1",
+        uid,
+    )[0]['cnt']
     total_points = better_points_users + worse_points_users
 
-    better_solves_users = db.execute("SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE problems_solved > (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
-    worse_solves_users = db.execute("SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE problems_solved < (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1", uid)[0]['cnt']
+    better_solves_users = db.execute(
+        "SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE problems_solved > (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1",
+        uid,
+    )[0]['cnt']
+    worse_solves_users = db.execute(
+        "SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE problems_solved < (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1",
+        uid,
+    )[0]['cnt']
     total_solves = better_solves_users + worse_solves_users
-    
+
     total_problems = db.execute("SELECT COUNT(*) AS cnt FROM problems")[0]["cnt"]
     percentage_solved = round(user_info[0]['problems_solved'] / total_problems * 100, 2)
-    percentage_by_points = round((total_points - better_points_users + 1) / total_points * 100, 2)
-    percentage_by_solved = round((total_solves - better_solves_users + 1) / total_solves * 100, 2)
+    percentage_by_points = round(
+        (total_points - better_points_users + 1) / total_points * 100, 2
+    )
+    percentage_by_solved = round(
+        (total_solves - better_solves_users + 1) / total_solves * 100, 2
+    )
 
     points_gradient, solved_gradient = "", ""
     if better_points_users == 1:
-        points_gradient = "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
+        points_gradient = (
+            "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
+        )
     elif better_points_users == 2:
-        points_gradient = "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
+        points_gradient = (
+            "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
+        )
     elif better_points_users == 3:
-        points_gradient = "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
+        points_gradient = (
+            "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
+        )
     elif better_points_users == 4:
-        points_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+        points_gradient = (
+            "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+        )
     elif better_points_users == 5:
-        points_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+        points_gradient = (
+            "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+        )
 
     if better_solves_users == 1:
-        solved_gradient = "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
+        solved_gradient = (
+            "linear-gradient(90deg, rgba(255,218,0,1) 0%, rgba(255,255,255,1) 100%);"
+        )
     elif better_solves_users == 2:
-        solved_gradient = "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
+        solved_gradient = (
+            "linear-gradient(90deg, rgba(181,181,181,1) 0%, rgba(255,255,255,1) 100%);"
+        )
     elif better_solves_users == 3:
-        solved_gradient = "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
+        solved_gradient = (
+            "linear-gradient(90deg, rgba(223,141,60,1) 0%, rgba(255,255,255,1) 100%);"
+        )
     elif better_solves_users == 4:
-        solved_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+        solved_gradient = (
+            "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+        )
     elif better_solves_users == 5:
-        solved_gradient = "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+        solved_gradient = (
+            "linear-gradient(90deg, rgb(116, 31, 34) 0%, rgba(255,255,255,1) 100%);"
+        )
 
-    organizations = db.execute("SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC", uid=user_info[0]["id"])
-    rating_updates = db.execute("SELECT * FROM rating_updates WHERE user_id=:uid ORDER BY date DESC", uid=user_info[0]["id"])
-
+    organizations = db.execute(
+        "SELECT o.id, o.name FROM organization_members om JOIN organizations o ON om.org_id=o.id WHERE om.user_id=:uid ORDER BY o.name ASC",
+        uid=user_info[0]["id"],
+    )
+    rating_updates = db.execute(
+        "SELECT * FROM rating_updates WHERE user_id=:uid ORDER BY date DESC",
+        uid=user_info[0]["id"],
+    )
 
     one_year_ago = datetime.now() - timedelta(days=365)
     one_year_ago = one_year_ago.strftime('%Y-%m-%d %H:%M:%S')
-    contributions = db.execute("SELECT strftime('%s', date) AS date, COUNT() AS count FROM submissions WHERE date>=? AND user_id=? GROUP BY DATE(date)", one_year_ago, uid)
-    contributions = {a['date']:a['count'] for a in contributions}
+    contributions = db.execute(
+        "SELECT strftime('%s', date) AS date, COUNT() AS count FROM submissions WHERE date>=? AND user_id=? GROUP BY DATE(date)",
+        one_year_ago,
+        uid,
+    )
+    contributions = {a['date']: a['count'] for a in contributions}
     customization = db.execute("SELECT profile_customize FROM users WHERE id=?", uid)[0]
     customization = bit_array(int(customization['profile_customize']))
-    
-    return render_template("profile/userinfo.html", user_data=user_info[0],
-                           submissions=int(submissions), rank_by_points=better_points_users, rank_by_solved=better_solves_users,
-                           points_gradient=points_gradient, solved_gradient=solved_gradient, percentage_solved=percentage_solved,
-                           percentage_by_points=percentage_by_points, percentage_by_solved=percentage_by_solved, organizations=organizations,
-                           rating_updates=rating_updates, contributions=contributions, customization = customization)
+
+    return render_template(
+        "profile/userinfo.html",
+        user_data=user_info[0],
+        submissions=int(submissions),
+        rank_by_points=better_points_users,
+        rank_by_solved=better_solves_users,
+        points_gradient=points_gradient,
+        solved_gradient=solved_gradient,
+        percentage_solved=percentage_solved,
+        percentage_by_points=percentage_by_points,
+        percentage_by_solved=percentage_by_solved,
+        organizations=organizations,
+        rating_updates=rating_updates,
+        contributions=contributions,
+        customization=customization,
+    )
+
 
 @app.route("/users/<username>/profile/customize/<num>")
 @login_required
-def customize_profile(username,num):
-    num=int(num)
-    user_info = db.execute("SELECT * FROM users WHERE username=:username", username=username)
+def customize_profile(username, num):
+    num = int(num)
+    user_info = db.execute(
+        "SELECT * FROM users WHERE username=:username", username=username
+    )
     if len(user_info) == 0:
         return render_template("error/404.html"), 404
-    
-    if(session.get('user_id')!=user_info[0]['id']):
-        flash("You cannot customize other people's profile page","danger")
+
+    if session.get('user_id') != user_info[0]['id']:
+        flash("You cannot customize other people's profile page", "danger")
         return redirect('/')
-    
-    customize=bit_array(int(user_info[0]['profile_customize']))
-    customize[num]=1-customize[num]
 
-    db.execute("UPDATE users SET profile_customize=? WHERE id=?", customize.a, user_info[0]['id'])
+    customize = bit_array(int(user_info[0]['profile_customize']))
+    customize[num] = 1 - customize[num]
 
-    flash("Successfully changed visibility","success")
+    db.execute(
+        "UPDATE users SET profile_customize=? WHERE id=?", customize.a, user_info[0]['id']
+    )
+
+    flash("Successfully changed visibility", "success")
     return redirect(f"/users/{username}/profile/userinfo")
 
 
 @app.route("/users/<username>/profile/edit", methods=["GET", "POST"])
 @login_required
 def editprofile(username):
-    user_data = db.execute("SELECT id FROM users WHERE username=:username", username=username)
+    user_data = db.execute(
+        "SELECT id FROM users WHERE username=:username", username=username
+    )
     if len(user_data) == 0:
         return render_template("error/404.html"), 404
     uid = user_data[0]["id"]
-    if (session["username"] != username or session["user_id"] != uid) and not check_perm(["SUPERADMIN"]):
+    if (session["username"] != username or session["user_id"] != uid) and not check_perm(
+        ["SUPERADMIN"]
+    ):
         return render_template("error/404.html"), 404
     if request.method == "GET":
         return render_template('profile/edit_profile.html', user_data=user_data[0])
@@ -2654,10 +3551,13 @@ def editprofile(username):
         return render_template('profile/edit_profile.html', user_data=user_data[0]), 400
     write_file('metadata/users/' + str(uid) + '/profile.md', new_profile_md)
     write_file('metadata/users/' + str(uid) + '/profile.html', new_profile_html)
-    logger.info((f"User #{session['user_id']} ({session['username']}) updated their profile."),
-                extra={"section": "profile"})
+    logger.info(
+        (f"User #{session['user_id']} ({session['username']}) updated their profile."),
+        extra={"section": "profile"},
+    )
     flash('Profile successfully edited', 'success')
     return redirect(f"/users/{username}/profile")
+
 
 @app.route("/rankings")
 def rankings():
@@ -2676,11 +3576,15 @@ def rankings():
         ORDER BY o.name ASC
         """
         data = db.execute(query, private=1 if org_private else 0)
-        owned_organizations_data = db.execute(
-            "SELECT id FROM organizations WHERE owner_id=:uid AND private=:private",
-            uid=session["user_id"],
-            private=1 if org_private else 0,
-        ) if session.get("user_id") else []
+        owned_organizations_data = (
+            db.execute(
+                "SELECT id FROM organizations WHERE owner_id=:uid AND private=:private",
+                uid=session["user_id"],
+                private=1 if org_private else 0,
+            )
+            if session.get("user_id")
+            else []
+        )
         owned = {org["id"] for org in owned_organizations_data}
         return render_template(
             "rankings.html",
@@ -2702,39 +3606,74 @@ def rankings():
     # set before LIMIT/OFFSET, so paginated rows still show their true rank and
     # equal scores share one (consistent with the weekly board / competition_rank).
     leaderboard_points = db.execute(
-        f"SELECT *, RANK() OVER (ORDER BY total_points DESC) AS rank FROM users {modifier} ORDER BY total_points DESC LIMIT 30 OFFSET ?", *args, page)
+        f"SELECT *, RANK() OVER (ORDER BY total_points DESC) AS rank FROM users {modifier} ORDER BY total_points DESC LIMIT 30 OFFSET ?",
+        *args,
+        page,
+    )
 
     # Leaderboard ordered by rating
     leaderboard_rating = db.execute(
-        f"SELECT *, RANK() OVER (ORDER BY rating DESC) AS rank FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?", *args, page)
+        f"SELECT *, RANK() OVER (ORDER BY rating DESC) AS rank FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?",
+        *args,
+        page,
+    )
 
     leaderboard_streak = db.execute(
-        f"SELECT *, RANK() OVER (ORDER BY streak DESC) AS rank FROM users {modifier} ORDER BY streak DESC, streak_last_date DESC LIMIT 30 OFFSET ?", *args, page)
-    
+        f"SELECT *, RANK() OVER (ORDER BY streak DESC) AS rank FROM users {modifier} ORDER BY streak DESC, streak_last_date DESC LIMIT 30 OFFSET ?",
+        *args,
+        page,
+    )
+
     length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
-    banned_users = db.execute("SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC")
-    
+    banned_users = db.execute(
+        "SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC"
+    )
+
     is_ongoing_contest = False
     if check_perm(["ADMIN", "SUPERADMIN"]):
-        is_ongoing_contest = len(db.execute(
-            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-            "start <= datetime('now') ORDER BY end DESC")))
+        is_ongoing_contest = len(
+            db.execute(
+                (
+                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+                    "start <= datetime('now') ORDER BY end DESC"
+                )
+            )
+        )
     else:
-        org_ids = [row["org_id"] for row in db.execute("SELECT org_id FROM organization_members WHERE user_id=:uid", uid=session.get("user_id", 0))]
-        is_ongoing_contest = len(db.execute(
-            ("SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-            "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"),
-            orgs=org_ids))
+        org_ids = [
+            row["org_id"]
+            for row in db.execute(
+                "SELECT org_id FROM organization_members WHERE user_id=:uid",
+                uid=session.get("user_id", 0),
+            )
+        ]
+        is_ongoing_contest = len(
+            db.execute(
+                (
+                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
+                    "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"
+                ),
+                orgs=org_ids,
+            )
+        )
 
     if page <= 1 and not query:
         # Decorate the top entries with medal images/titles, guarding against
         # leaderboards that have fewer than five users.
-        _medal_images = ["../assets/images/gold.png", "../assets/images/silver.png",
-                         "../assets/images/bronze.png", "../assets/images/star.png",
-                         "../assets/images/star.png"]
-        _medal_titles = ["This user is first place.", "This user is second place.",
-                         "This user is third place.", "This user is fourth place.",
-                         "This user is fifth place."]
+        _medal_images = [
+            "../assets/images/gold.png",
+            "../assets/images/silver.png",
+            "../assets/images/bronze.png",
+            "../assets/images/star.png",
+            "../assets/images/star.png",
+        ]
+        _medal_titles = [
+            "This user is first place.",
+            "This user is second place.",
+            "This user is third place.",
+            "This user is fourth place.",
+            "This user is fifth place.",
+        ]
         for board in (leaderboard_points, leaderboard_rating, leaderboard_streak):
             for row in board:
                 r = row["rank"]
@@ -2762,7 +3701,8 @@ def rankings():
                          """)
 
     if session.get('username'):
-        user_points_last_week = db.execute(f"""WITH RankedPoints AS (
+        user_points_last_week = db.execute(
+            f"""WITH RankedPoints AS (
                             SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
                                    RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
                             FROM users u
@@ -2778,9 +3718,11 @@ def rankings():
                         )
                         SELECT username, rating, admin, total_points, rank
                         FROM RankedPoints
-                        WHERE id = :user_id""", user_id=session.get('user_id'))
+                        WHERE id = :user_id""",
+            user_id=session.get('user_id'),
+        )
     else:
-        user_points_last_week=[]
+        user_points_last_week = []
 
     # The viewer's all-time points standing, computed over the whole board so
     # it's correct even when they're not on the current page. Tie-aware RANK().
@@ -2792,7 +3734,8 @@ def rankings():
                           RANK() OVER (ORDER BY total_points DESC) AS rank
                    FROM users WHERE verified=1 AND banned=0)
                SELECT rank, total_points FROM Ranked WHERE id=:uid""",
-            uid=session.get('user_id'))
+            uid=session.get('user_id'),
+        )
         if overall:
             user_overall_rank = {
                 "rank": overall[0]["rank"],
@@ -2800,32 +3743,38 @@ def rankings():
                 "total_users": length,
             }
 
-    return render_template("rankings.html",
-                           active_tab="rankings",
-                           leaderboard_points=leaderboard_points,
-                           yes_login=session.get('username'),
-                           user_points_last_week=user_points_last_week,
-                           user_overall_rank=user_overall_rank,
-                           leaderboard_rating=leaderboard_rating,
-                           leaderboard_streak=leaderboard_streak,
-                           is_ongoing_contest=is_ongoing_contest, 
-                           banned_users=banned_users, 
-                           length=-(-length // 30), 
-                           page=page, 
-                           client_username=session['username'] if session.get("username") else None, 
-                           points_last_week=points_last_week)
+    return render_template(
+        "rankings.html",
+        active_tab="rankings",
+        leaderboard_points=leaderboard_points,
+        yes_login=session.get('username'),
+        user_points_last_week=user_points_last_week,
+        user_overall_rank=user_overall_rank,
+        leaderboard_rating=leaderboard_rating,
+        leaderboard_streak=leaderboard_streak,
+        is_ongoing_contest=is_ongoing_contest,
+        banned_users=banned_users,
+        length=-(-length // 30),
+        page=page,
+        client_username=session['username'] if session.get("username") else None,
+        points_last_week=points_last_week,
+    )
+
 
 @app.route("/organizations")
 def organizations():
     return redirect("/rankings?tab=organizations&org_tab=public")
 
+
 @app.route("/organizations/public")
 def organizations_public():
     return redirect("/rankings?tab=organizations&org_tab=public")
 
+
 @app.route("/organizations/private")
 def organizations_private():
     return redirect("/rankings?tab=organizations&org_tab=private")
+
 
 @app.route("/organizations/create", methods=["GET", "POST"])
 @admin_required
@@ -2836,13 +3785,15 @@ def create_organization():
     name = request.form.get("name")
     owner_id = request.form.get("owner")
     description_md = (request.form.get("description_md") or "").replace('\r', '')
-    description_html = (sanitize_html(request.form.get("description_html")) or "").replace('\r', '')
+    description_html = (
+        sanitize_html(request.form.get("description_html")) or ""
+    ).replace('\r', '')
     private = request.form.get("private_org")
-    
+
     if not name or not owner_id or not description_md:
         flash('You have not entered all required fields.', 'danger')
         return render_template("organization/createorganization.html"), 400
-    
+
     private = bool(private)
     password_hash = None
     if private:
@@ -2859,18 +3810,36 @@ def create_organization():
             return render_template("organization/createorganization.html"), 400
         password_hash = generate_password_hash(password)
 
-    db.execute("INSERT INTO organizations (name, owner_id, private, join_code) VALUES (:name, :owner_id, :private, :password)", name=name, owner_id=owner_id, private=private, password=password_hash)
-    org_id = db.execute("SELECT id FROM organizations WHERE name=:name", name=name)[0]["id"]
-    db.execute("INSERT INTO organization_members (org_id, user_id, admin) VALUES (:org_id, :owner_id, 1)", org_id=org_id, owner_id=owner_id)
-    
+    db.execute(
+        "INSERT INTO organizations (name, owner_id, private, join_code) VALUES (:name, :owner_id, :private, :password)",
+        name=name,
+        owner_id=owner_id,
+        private=private,
+        password=password_hash,
+    )
+    org_id = db.execute("SELECT id FROM organizations WHERE name=:name", name=name)[0][
+        "id"
+    ]
+    db.execute(
+        "INSERT INTO organization_members (org_id, user_id, admin) VALUES (:org_id, :owner_id, 1)",
+        org_id=org_id,
+        owner_id=owner_id,
+    )
+
     write_file('metadata/organizations/' + str(org_id) + '.md', description_md)
     write_file('metadata/organizations/' + str(org_id) + '.html', description_html)
 
-    logger.info((f"User #{session['user_id']} ({session['username']}) created "
-                 f"organization {org_id}"), extra={"section": "organization"})
+    logger.info(
+        (
+            f"User #{session['user_id']} ({session['username']}) created "
+            f"organization {org_id}"
+        ),
+        extra={"section": "organization"},
+    )
 
     flash('Organization successfully created', 'success')
     return redirect("/organizations")
+
 
 @app.route("/team")
 def team():
@@ -2894,20 +3863,26 @@ def team():
         if section is not None:
             section["members"].append(member_map[member["id"]])
 
-    ordered_sections = [section_map[section["id"]] for section in sections if section["id"] in section_map]
+    ordered_sections = [
+        section_map[section["id"]] for section in sections if section["id"] in section_map
+    ]
     return render_template("info/team.html", sections=ordered_sections)
+
 
 @app.route("/changelog")
 def changelog():
     return render_template("info/changelog.html")
 
+
 @app.route("/discordserver")
 def discordserver():
     return render_template("info/discordserver.html")
 
+
 @app.route("/uptime")
 def uptime():
     return render_template("info/uptime.html")
+
 
 @app.route("/submissions")
 def user_submissions():
@@ -2949,6 +3924,7 @@ def user_submissions():
         "info/submissions_user.html", data=submissions, length=-(-length // 50)
     )
 
+
 @app.route("/courses/create", methods=["GET", "POST"])
 @perm_required(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
 def create_course():
@@ -2965,8 +3941,14 @@ def create_course():
     description_html = sanitize_html(request.form.get("description_html"))
     public = bool(request.form.get("public"))
 
-    if (not course_id or not name or not summary_md or not summary_html
-            or not description_md or not description_html):
+    if (
+        not course_id
+        or not name
+        or not summary_md
+        or not summary_html
+        or not description_md
+        or not description_html
+    ):
         flash('You have not entered all required fields', 'danger')
         return render_template("course/create.html"), 400
 
@@ -2979,24 +3961,38 @@ def create_course():
     description_md = description_md.replace('\r', '')
 
     # Ensure course does not already exist
-    course_info = db.execute("SELECT id FROM courses WHERE id=:course_id OR name=:name",
-                              course_id=course_id, name=name)
+    course_info = db.execute(
+        "SELECT id FROM courses WHERE id=:course_id OR name=:name",
+        course_id=course_id,
+        name=name,
+    )
     if len(course_info) != 0:
         flash('A course with this name or ID already exists', 'danger')
         return render_template("course/create.html"), 409
 
     # Modify courses table
-    db.execute(("INSERT INTO courses (id, name, public, date_created)"
-                " VALUES (?, ?, ?, datetime('now'))"),
-                course_id, name, public)
+    db.execute(
+        (
+            "INSERT INTO courses (id, name, public, date_created)"
+            " VALUES (?, ?, ?, datetime('now'))"
+        ),
+        course_id,
+        name,
+        public,
+    )
 
-    os.makedirs('metadata/courses/' + course_id)
+    os.makedirs('metadata/courses/' + course_id, exist_ok=True)
     write_file('metadata/courses/' + course_id + '/summary.md', summary_md)
     write_file('metadata/courses/' + course_id + '/summary.html', summary_html)
     write_file('metadata/courses/' + course_id + '/description.md', description_md)
     write_file('metadata/courses/' + course_id + '/description.html', description_html)
-    logger.info((f"User #{session['user_id']} ({session['username']}) created "
-                 f"course {course_id}"), extra={"section": "problem"})
+    logger.info(
+        (
+            f"User #{session['user_id']} ({session['username']}) created "
+            f"course {course_id}"
+        ),
+        extra={"section": "problem"},
+    )
     flash('Course successfully created', 'success')
     return redirect("/course/" + course_id)
 
@@ -3040,6 +4036,7 @@ def import_courses():
     flash(f"Imported {len(imported_ids)} courses successfully.", "success")
     return redirect("/courses")
 
+
 # Error handling
 def errorhandler(e):
     tb = traceback.format_exc()
@@ -3048,9 +4045,13 @@ def errorhandler(e):
     # Log server errors so they're visible in the (rotated) log and to Sentry,
     # not just shown on the admin-facing 500 page.
     if e.code == 500:
-        logger.error("Unhandled exception on %s %s:\n%s",
-                     request.method, request.path, tb,
-                     extra={"section": "error"})
+        logger.error(
+            "Unhandled exception on %s %s:\n%s",
+            request.method,
+            request.path,
+            tb,
+            extra={"section": "error"},
+        )
     a = tb.replace('\n', '<br>')
     if request.path.startswith('/api/'):
         if e.code == 500:
@@ -3059,9 +4060,9 @@ def errorhandler(e):
     if e.code == 404:
         return render_template("error/404.html"), 404
     if e.code == 500:
-        if not check_perm(['ADMIN','SUPERADMIN','SITE_TESTER','CONTENT_MANAGER']):
-            a=''
-        return render_template("error/500.html",a=a), 500
+        if not check_perm(['ADMIN', 'SUPERADMIN', 'SITE_TESTER', 'CONTENT_MANAGER']):
+            a = ''
+        return render_template("error/500.html", a=a), 500
     return render_template("error/generic.html", e=e), e.code
 
 
@@ -3085,8 +4086,7 @@ def healthz():
     try:
         db.execute("SELECT 1")
     except Exception as exc:
-        logger.error("Health check DB ping failed: %s", exc,
-                     extra={"section": "general"})
+        logger.error("Health check DB ping failed: %s", exc, extra={"section": "general"})
         return {"status": "unhealthy"}, 503
     return {"status": "ok"}, 200
 
@@ -3096,26 +4096,39 @@ def healthz():
 # Phase 4 frontend work should remove these and move to nonces. The host
 # allowlist below covers every external origin currently referenced by the
 # templates (scripts, styles, fonts, iframes), so this should not break the UI.
-CSP_POLICY = "; ".join([
-    "default-src 'self'",
-    ("script-src 'self' 'unsafe-inline' 'unsafe-eval' "
-     "https://cdn.jsdelivr.net https://cdn.plot.ly https://cdnjs.cloudflare.com "
-     "https://d3js.org https://unpkg.com https://static.hetrix.io "
-     "https://www.googletagmanager.com https://www.google-analytics.com "
-     "https://hcaptcha.com https://*.hcaptcha.com"),
-    ("style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net "
-     "https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com "
-     "https://hcaptcha.com https://*.hcaptcha.com"),
-    "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com",
-    "img-src 'self' data: blob: https:",
-    "connect-src 'self' https:",
-    "frame-src https:",
-    "worker-src 'self' blob:",
-    "object-src 'none'",
-    "base-uri 'self'",
-    "frame-ancestors 'self'",
-    "form-action 'self'",
-])
+CSP_POLICY = "; ".join(
+    [
+        "default-src 'self'",
+        (
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' "
+            "https://cdn.jsdelivr.net https://cdn.plot.ly https://cdnjs.cloudflare.com "
+            "https://d3js.org https://unpkg.com https://static.hetrix.io "
+            "https://www.googletagmanager.com https://www.google-analytics.com "
+            "https://hcaptcha.com https://*.hcaptcha.com"
+        ),
+        (
+            "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net "
+            "https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com "
+            "https://hcaptcha.com https://*.hcaptcha.com"
+        ),
+        # jsdelivr serves the Bootstrap Icons webfonts that its own stylesheet
+        # (already allowed under style-src) asks for; without it the homepage's
+        # social icons are blocked and render as blank boxes. It is the same
+        # origin already trusted for scripts, so this grants no new reach.
+        (
+            "font-src 'self' data: https://fonts.gstatic.com "
+            "https://cdnjs.cloudflare.com https://cdn.jsdelivr.net"
+        ),
+        "img-src 'self' data: blob: https:",
+        "connect-src 'self' https:",
+        "frame-src https:",
+        "worker-src 'self' blob:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "frame-ancestors 'self'",
+        "form-action 'self'",
+    ]
+)
 
 
 # Security headers
@@ -3132,11 +4145,11 @@ def security_policies(response):
     # content could request.
     response.headers['Permissions-Policy'] = (
         'geolocation=(), microphone=(), camera=(), payment=(), usb=(), '
-        'magnetometer=(), gyroscope=(), accelerometer=()')
+        'magnetometer=(), gyroscope=(), accelerometer=()'
+    )
     response.headers['Content-Security-Policy'] = CSP_POLICY
     return response
 
 
 if __name__ == "__main__":
     app.run(threaded=True, debug=os.environ.get("FLASK_DEBUG") == "1", port=5000)
-    

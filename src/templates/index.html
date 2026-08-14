@@ -376,16 +376,32 @@
     {% for announcement in data %}
         idList.push({{ announcement['id'] }})
     {% endfor %}
-    fetch("/api/announcements?id="+idList).then(b => b.text()).then(b => JSON.parse(b)).then(b => {
-        if (b["status"] !== "success") {
-            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-            return;
-        }
+    // The body of every card starts hidden and is filled in from the API. Any
+    // failure below used to leave every card stuck as a bare title with no
+    // explanation, so each path reveals the body with a message instead.
+    const UNAVAILABLE_BODY =
+        '<p class="post-card-unavailable"><i>This announcement has no content.</i></p>';
+
+    function fillAnnouncements(bodyFor) {
         for (let id of idList) {
-            document.getElementById("announcement-" + id).innerHTML = b["data"][id+"_html"];
-            document.getElementById("announcement-" + id).classList.remove("hidden");
+            const node = document.getElementById("announcement-" + id);
+            if (!node) continue;
+            node.innerHTML = bodyFor(id) || UNAVAILABLE_BODY;
+            node.classList.remove("hidden");
         }
         seeMore();
+    }
+
+    fetch("/api/announcements?id="+idList).then(b => b.json()).then(b => {
+        if (b["status"] !== "success") {
+            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
+            fillAnnouncements(() => "");
+            return;
+        }
+        fillAnnouncements(id => b["data"][id+"_html"]);
+    }).catch(err => {
+        console.log(`Failed to load announcements: ${err}`);
+        fillAnnouncements(() => "");
     });
     for (let node of document.getElementsByClassName("btn-delete")) {
         node.addEventListener("click", function() {

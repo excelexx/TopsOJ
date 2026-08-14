@@ -4,7 +4,6 @@
 {% block active %}Practice{% endblock %}
 
 {% block preload %}
-    <link rel="preload" href="/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id={{ request.path.split('/')[2] }}" as="fetch" crossorigin="anonymous">
     <link href="/assets/css/pages/problems.css" rel="stylesheet">
 {% endblock %}
 
@@ -65,12 +64,12 @@
 {% endif %}
 <div class="flex">
     <div class="problem-main">
-        <div id="problem-description"></div>
-        <div id="hint-container">
+        <div id="problem-description">{{ data['description_html']|safe }}</div>
+        <div id="hint-container"{% if not data['hints_html'] %} style="display: none"{% endif %}>
             <button type="button" class="btn btn-secondary fw-bold" id="togglehint">
                 Show/Hide Hints
             </button>
-            <div id="hint" class="card hidden"></div>
+            <div id="hint" class="card hidden">{{ data['hints_html']|safe }}</div>
         </div> <br>
         <details class="problem-detail-tags">
             <summary class="btn btn-secondary fw-bold">Show/Hide Problem Tags</summary> <br><br>
@@ -115,6 +114,10 @@
                    name="answer"
                    id="answer"
                    placeholder="Answer"
+                   {% if uses_math_answers(data['category']) %}
+                   data-answer-preview
+                   title="Any equivalent form is accepted -- 1/2, \frac{1}{2} and 0.5 all count."
+                   {% endif %}
                    required>
             <input {% if not team_account %}class="btn btn-brand problem-submit-button growable" type="submit" id="submit" value="Submit"{% endif %} {% if team_account %}class="btn btn-brand problem-submit-button growable problem-submit-button--disabled" type="button" title="You cannot submit as you are using a team account" data-toggle="tooltip" value="Cannot Submit"{% endif %}>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
@@ -198,25 +201,13 @@
 </div>
 {% endblock %}
 {% block script %}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
 <script>
     const problemId = "{{ request.path.split('/')[2] }}";
     const hints = document.getElementById("hint");
-    fetch("/api/{% if data['private'] %}private{% else %}public{% endif %}problem?id=" + problemId).then(b => b.text())
-            .then(b => JSON.parse(b)).then(b => {
-        if (b["status"] !== "success") {
-            console.log(`API fail: status: ${b["status"]}, message: ${b["message"]}`);
-            return;
-        } 
-        b["data"]["description_html"]=DOMPurify.sanitize(b["data"]["description_html"]);
-        document.getElementById("problem-description").innerHTML = b["data"]["description_html"];
-        renderLatex();
-        if (b["data"]["hints_html"] != "") {
-            document.getElementById("hint-container").style.display = "block";
-            hints.innerHTML = b["data"]["hints_html"];
-            renderLatex();
-        }
-    });
+    // The statement and hints are already in the document (rendered by the
+    // server and sanitized there), so the math can be typeset straight away
+    // instead of after a CDN download and an API round trip.
+    renderLatex();
     document.getElementById("togglehint").addEventListener("click", function() {
         hints.classList.toggle("hidden");
     });

@@ -1076,7 +1076,12 @@ def createannouncement():
 
     db.execute("INSERT INTO announcements (name, date) VALUES (:name, datetime('now'))",
                name=name)
-    aid = db.execute("SELECT * FROM announcements ORDER BY date DESC")[0]["id"]
+    # Take the id from the insert itself. "ORDER BY date DESC" resolved ties
+    # arbitrarily, so two announcements created in the same second (or any row
+    # whose stored date is ahead of datetime('now')) made this pick the *wrong*
+    # announcement: the new one got no content files and an existing one had its
+    # content overwritten.
+    aid = db.execute("SELECT last_insert_rowid() AS id")[0]["id"]
 
     write_file('metadata/announcements/' + str(aid) + '.md', description_md)
     write_file('metadata/announcements/' + str(aid) + '.html', description_html)

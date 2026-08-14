@@ -11,6 +11,7 @@ rendered page content or the database rows the route is supposed to change.
 """
 
 import os
+import shutil
 
 from datetime import datetime, timedelta, timezone
 
@@ -1454,3 +1455,83 @@ def test_reset_timer_restarts_the_window(client, database):
     )
     expected = datetime.now(timezone.utc) + timedelta(seconds=3600)
     assert abs((new_end - expected).total_seconds()) < 60
+# ---------------------------------------------------------------------------
+# metadata / database consistency
+# ---------------------------------------------------------------------------
+
+
+def test_delete_contest_completes_when_its_metadata_is_already_gone(client, database):
+    """Cleanup runs after the DELETEs commit, so it must never fail the request.
+
+    shutil.rmtree() raised FileNotFoundError for a contest whose metadata
+    directory was missing -- after the rows were gone. The admin saw a 500 and
+    read it as "the delete failed", while the contest had in fact been deleted.
+    """
+    _add_user(database, 1, "admin", perms=["ADMIN"])
+    _add_contest(database, "c1")
+    _add_problem(database, "c1", "p01")
+    _login(client, "admin")
+    shutil.rmtree(os.path.join("metadata", "contests", "c1"), ignore_errors=True)
+
+    resp = client.post("/contest/c1/delete")
+
+    assert resp.status_code == 302
+    assert database.execute("SELECT * FROM contests WHERE id='c1'") == []
+    assert database.execute("SELECT * FROM contest_problems WHERE contest_id='c1'") == []
+
+
+def test_create_contest_writes_its_description_over_a_leftover_directory(
+    client, database
+):
+    """A stale metadata directory must not strand a contest with no description.
+
+    os.makedirs() ran after the INSERT, so a directory left behind by an earlier
+    failed delete raised FileExistsError: the contest row survived with its
+    description never written, rendering as a title with an empty body.
+    """
+    _add_user(database, 1, "admin", perms=["ADMIN"])
+    _login(client, "admin")
+    _meta("leftovercontest")  # simulate the directory an earlier delete left behind
+
+    resp = client.post(
+        "/contests/create",
+        data={
+            "contest_id": "leftovercontest",
+            "contest_name": "Leftover Contest",
+            "start": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
+            "end": (datetime.now(timezone.utc) + timedelta(days=1)).strftime(
+                "%Y-%m-%dT%H:%M:%S.%fZ"
+            ),
+            "description_md": "the description",
+            "description_html": "<p>the description</p>",
+            "style": "standard",
+            "scoreboard_visible": True,
+        },
+    )
+
+    assert resp.status_code == 302
+    assert len(database.execute("SELECT * FROM contests WHERE id='leftovercontest'")) == 1
+    with open("metadata/contests/leftovercontest/description.md") as file:
+        assert file.read() == "the description"
+
+
+def test_export_contest_problem_survives_missing_contest_metadata(client, database):
+    """Export must not 500 once it has already awarded points to solvers.
+
+    The DB writes -- including UPDATE users SET total_points -- are committed
+    before the metadata is copied, so a contest problem whose description files
+    are missing used to leave a half-exported problem behind.
+    """
+    _add_user(database, 1, "admin", perms=["ADMIN"])
+    _add_contest(database, "c1", start="-2 hour", end="-1 hour")
+    _add_problem(database, "c1", "p01", point_value=3)
+    _login(client, "admin")
+    shutil.rmtree(os.path.join("metadata", "contests", "c1"), ignore_errors=True)
+
+    resp = client.post("/contest/c1/problem/p01/export")
+
+    assert resp.status_code == 302
+    assert len(database.execute("SELECT * FROM problems WHERE id='c1-p01'")) == 1
+    # The exported problem still has the files the problem page reads.
+    for name in ("description.md", "description.html", "hints.md", "hints.html"):
+        assert os.path.exists(f"metadata/problems/c1-p01/{name}")

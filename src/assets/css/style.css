@@ -654,6 +654,19 @@ thead.table-dark th {
     color: var(--dark-muted) !important;
 }
 
+/* Shown in place of a description/body whose content file is missing or whose
+   API call failed, so a card is never just a title with empty space. */
+.post-card-unavailable,
+.desc-unavailable {
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.dark .post-card-unavailable,
+.dark .desc-unavailable {
+    color: var(--dark-muted);
+}
+
 /* "See More" sits on a soft fade so clipped announcements read as clipped */
 .post-card .see-more-wrapper {
     left: 0;

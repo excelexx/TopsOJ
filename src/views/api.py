@@ -1221,11 +1221,21 @@ def announcement():
     if "id" not in request.args:
         return json_fail("Must specify ids", 400)
     nums = [int(e) for e in request.args["id"].split(",") if e.isdigit()][:10]
-    res = db.execute("SELECT * FROM announcements WHERE id IN (?)", nums)
+    res = db.execute("SELECT * FROM announcements WHERE id IN (?)", nums) if nums else []
     returns = {}
     for item in res:
-        returns[str(item["id"])+"_md"] = read_file(f"metadata/announcements/{item['id']}.md", default="")
-        returns[str(item["id"])+"_html"] = read_file(f"metadata/announcements/{item['id']}.html", default="")
+        aid = str(item["id"])
+        description_md = read_file(f"metadata/announcements/{aid}.md", default="")
+        description_html = read_file(f"metadata/announcements/{aid}.html", default="")
+        # A row with no content file renders as a card with a title and nothing
+        # else, which reads as "the page is broken" rather than "this content is
+        # missing". Surface it so the homepage can say so and so the loss shows
+        # up in the logs instead of silently.
+        if not description_html:
+            logger.warning("Announcement %s has no content file on disk", aid,
+                           extra={"section": "announcement"})
+        returns[aid + "_md"] = description_md
+        returns[aid + "_html"] = description_html
     return json_success(returns)
 
 @api.route("/organizations")

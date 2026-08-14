@@ -379,7 +379,9 @@ def delete_contest(contest_id):
     db.execute("DELETE FROM contest_problems WHERE contest_id=:cid", cid=contest_id)
     db.execute("COMMIT")
 
-    shutil.rmtree('metadata/contests/' + contest_id)
+    # The DELETEs above are already committed; a metadata directory that is
+    # missing (or partly removed) must not turn a completed delete into a 500.
+    shutil.rmtree('metadata/contests/' + contest_id, ignore_errors=True)
 
     logger.info((f"User #{session['user_id']} ({session['username']}) deleted "
                  f"contest {contest_id}"), extra={"section": "contest"})
@@ -2022,7 +2024,7 @@ def contest_add_problem(contest_id):
         file.save(filepath + filename)
         description_md += f'\n\n[{filename}](/{filepath + filename})'
 
-    os.makedirs(f'metadata/contests/{contest_id}/{problem_id}')
+    os.makedirs(f'metadata/contests/{contest_id}/{problem_id}', exist_ok=True)
     write_file(f'metadata/contests/{contest_id}/{problem_id}/description.md', description_md)
     write_file(f'metadata/contests/{contest_id}/{problem_id}/description.html', description_html)
     write_file(f'metadata/contests/{contest_id}/{problem_id}/hints.md', hints_md)
@@ -2214,15 +2216,20 @@ def export_contest_problem(contest_id, problem_id):
                 "contest_solved WHERE contest_id=:cid AND problem_id=:pid)"),
                 nv=new_points, cid=contest_id, pid=problem_id)
 
-    os.makedirs(f'metadata/problems/{new_id}')
-    shutil.copy(f'metadata/contests/{contest_id}/{problem_id}/description.md',
-                f'metadata/problems/{new_id}/description.md')
-    shutil.copy(f'metadata/contests/{contest_id}/{problem_id}/hints.md',
-                f'metadata/problems/{new_id}/hints.md')
-    shutil.copy(f'metadata/contests/{contest_id}/{problem_id}/description.html',
-                f'metadata/problems/{new_id}/description.html')
-    shutil.copy(f'metadata/contests/{contest_id}/{problem_id}/hints.html',
-                f'metadata/problems/{new_id}/hints.html')
+    os.makedirs(f'metadata/problems/{new_id}', exist_ok=True)
+    # Everything above is already committed, including the points awarded to
+    # solvers, so a contest problem whose metadata is missing must not 500 and
+    # strand a half-exported problem. Copy what exists; write an empty file for
+    # the rest so the exported problem still has a readable shape.
+    for name in ('description.md', 'description.html', 'hints.md', 'hints.html'):
+        source = f'metadata/contests/{contest_id}/{problem_id}/{name}'
+        destination = f'metadata/problems/{new_id}/{name}'
+        if os.path.exists(source):
+            shutil.copy(source, destination)
+        else:
+            logger.warning("Exporting %s/%s: %s is missing", contest_id,
+                           problem_id, name, extra={"section": "problem"})
+            write_file(destination, '')
     open(f'metadata/problems/{new_id}/editorial.md', 'w').close()
 
     logger.info((f"User #{session['user_id']} ({session['username']}) exported problem "

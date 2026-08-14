@@ -53,3 +53,32 @@ src/coverage.xml
 src/coverage.json
 src/htmlcov/
 *-cov.json
+# Coverage report dumps written by the import/audit tooling at the repo root.
+*-coverage.json
+coverage-*.json
+25_tiny.json
+
+# Secrets. These are generated per-deployment and must never be committed.
+secret_key.txt
+
+# Local database backups and scratch copies made by the import tooling.
+src/*.db.bak-*
+src/*.db.new
+src/metadata.incomplete-*/
+/database_test.db
+/database_test.db-shm
+/database_test.db-wal
+/problemdatabase_test.db
+
+# Runtime artifacts written when the app is launched from the repo root
+# instead of src/ (strays that mirror src/metadata and src/static).
+/metadata/
+/static/
+/backups/
+/logs/*.log
+!/logs/application.log
+
+# Scratch output from local agent/dev tooling.
+.superpowers/
+.brainstorm-server.*
+relocation-local.*.log
