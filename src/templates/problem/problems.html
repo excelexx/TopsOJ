@@ -36,65 +36,65 @@
     </div>
 </div>
 <div id="pagination" class="pagination-slot" data-pages="{{ length }}"></div>
-<div class="text-muted small mt-1" id="pagination-meta" data-total="{{ total_problems }}"></div>
-<div class="d-flex flex-wrap gap-2 mb-3">
-    <button class="btn filter-btn filter-btn--outline quick-filter" type="button" data-param="clienthidesolves" data-value="true">Unsolved</button>
-    <button class="btn filter-btn filter-btn--outline quick-filter" type="button" data-param="nosolves" data-value="true">Zero solves</button>
-    <button class="btn filter-btn filter-btn--outline quick-filter" type="button" data-order="-points">High value</button>
-</div>
+<div class="text-muted small mt-1" id="pagination-meta" data-total="{{ matching_problems }}"></div>
+{# Quick filters are plain links so they survive a JS error, and each one is a
+   toggle: following it a second time removes the filter it added. #}
+<nav class="quick-filters" aria-label="Quick filters">
+    <span class="quick-filters__label">Quick filters</span>
+    {% if session.get("user_id") %}
+        <a class="quick-chip{% if clienthidesolves %} is-active{% endif %}"
+           {% if clienthidesolves %}aria-current="true"{% endif %}
+           href="{{ problems_url(clienthidesolves=None if clienthidesolves else 'true') }}">Unsolved by me</a>
+        <a class="quick-chip{% if silly %} is-active{% endif %}"
+           {% if silly %}aria-current="true"{% endif %}
+           href="{{ problems_url(silly=None if silly else 'true') }}">I sillied</a>
+        <a class="quick-chip{% if bookmarked %} is-active{% endif %}"
+           {% if bookmarked %}aria-current="true"{% endif %}
+           href="{{ problems_url(bookmarked=None if bookmarked else 'true') }}">Bookmarked</a>
+    {% endif %}
+    <a class="quick-chip{% if nosolves %} is-active{% endif %}"
+       {% if nosolves %}aria-current="true"{% endif %}
+       href="{{ problems_url(nosolves=None if nosolves else 'true') }}">Zero solves</a>
+    <a class="quick-chip{% if order == '-points' %} is-active{% endif %}"
+       {% if order == '-points' %}aria-current="true"{% endif %}
+       href="{{ problems_url(order=None if order == '-points' else '-points') }}">Highest value</a>
+</nav>
 <span class="sort-hint">Click on a column title to sort by that column.</span>
 {% set has_category_filter = selected %}
 {% set has_title_filter = title %}
 {% set has_text_filter = default %}
 {% set has_tag_filter = selected_tags and selected_tags|length > 0 %}
-{% set has_points_filter = (plb|int != 1 or pub|int != 10) %}
-{% if has_category_filter or has_title_filter or has_text_filter or has_tag_filter or has_points_filter %}
-    {% set active_filters = namespace(count=0) %}
-    {% if has_category_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
-    {% if has_title_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
-    {% if has_text_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
-    {% if has_tag_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
-    {% if has_points_filter %}{% set active_filters.count = active_filters.count + 1 %}{% endif %}
+{% set has_points_filter = (plb|int != points_min or pub|int != points_max) %}
+{% set active_chips = [] %}
+{% if has_category_filter %}{% set _ = active_chips.append(("Category", selected, ["category"])) %}{% endif %}
+{% if has_title_filter %}{% set _ = active_chips.append(("Title", title, ["title"])) %}{% endif %}
+{% if has_text_filter %}{% set _ = active_chips.append(("Text", default, ["keywords"])) %}{% endif %}
+{% if has_tag_filter %}{% set _ = active_chips.append(("Tags", selected_tags|join(", "), ["tags"])) %}{% endif %}
+{% if has_points_filter %}{% set _ = active_chips.append(("Points", plb ~ "–" ~ pub, ["plb", "pub"])) %}{% endif %}
+{% if clienthidesolves %}{% set _ = active_chips.append(("Progress", "Unsolved by me", ["clienthidesolves"])) %}{% endif %}
+{% if silly %}{% set _ = active_chips.append(("Progress", "I sillied", ["silly"])) %}{% endif %}
+{% if bookmarked %}{% set _ = active_chips.append(("Progress", "Bookmarked", ["bookmarked"])) %}{% endif %}
+{% if nosolves %}{% set _ = active_chips.append(("Solves", "Zero solves", ["nosolves"])) %}{% endif %}
+{% if active_chips %}
     <div class="filter-chips-panel">
         <div class="filter-chips-header">
-            <div class="d-flex align-items-center gap-2">
-                <span class="filter-chip__label">Active filters</span>
-                <span class="badge rounded-pill bg-primary filter-badge">{{ active_filters.count }}</span>
-            </div>
-            <button type="button" class="btn btn-sm filter-btn filter-btn--outline" id="clear-all-filters">Clear all</button>
+            <span class="filter-chip__label">
+                Active filters
+                <span class="filter-badge">{{ active_chips|length }}</span>
+            </span>
+            <a class="filter-chips__clear-all" href="/problems">Clear all</a>
         </div>
-        <div class="filter-chips-row">
-            {% if has_category_filter %}
-                <div class="filter-chip">
-                    <span>Category: {{ selected }}</span>
-                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear category filter" data-clear-filter="category"></button>
-                </div>
-            {% endif %}
-            {% if has_title_filter %}
-                <div class="filter-chip">
-                    <span>Title: {{ title }}</span>
-                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear title filter" data-clear-filter="title"></button>
-                </div>
-            {% endif %}
-            {% if has_text_filter %}
-                <div class="filter-chip">
-                    <span>Text: {{ default }}</span>
-                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear text filter" data-clear-filter="keywords"></button>
-                </div>
-            {% endif %}
-            {% if has_tag_filter %}
-                <div class="filter-chip">
-                    <span>Tags: {{ selected_tags|join(", ") }}</span>
-                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear tag filter" data-clear-filter="tags"></button>
-                </div>
-            {% endif %}
-            {% if has_points_filter %}
-                <div class="filter-chip">
-                    <span>Points: {{ plb }}–{{ pub }}</span>
-                    <button type="button" class="btn-close filter-chip__clear" aria-label="Clear points filter" data-clear-filter="points"></button>
-                </div>
-            {% endif %}
-        </div>
+        <ul class="filter-chips-row">
+            {% for label, value, params in active_chips %}
+                <li class="filter-chip">
+                    <span class="filter-chip__key">{{ label }}</span>
+                    <span class="filter-chip__value">{{ value }}</span>
+                    <a class="filter-chip__clear"
+                       href="{{ problems_url(drop=params) }}"
+                       aria-label="Remove {{ label|lower }} filter {{ value }}"><span aria-hidden="true">&times;</span></a>
+                </li>
+            {% endfor %}
+        </ul>
     </div>
 {% endif %}
 {% if has_tag_filter %}
@@ -115,8 +115,8 @@
                         <th scope="col" class="col-tags">Tags <a class="badge tag-pill tag-pill--action growable" target="_blank" href="/settings?&highlight_tags=1">{% if show_tags %}Hide Tags{% else %}Show Tags{% endif %}</a></th>
                         <th scope="col" id="cat-col" data-sort="category" class="col-cat">Category</th>
                         <th scope="col" id="points-col" data-sort="points" class="col-value cell-num">Value</th>
-                        <th scope="col" id="difficulty-col" data-sort="difficulty" class="col-rating cell-num" title="Community difficulty rating" data-toggle="tooltip">Rating</th>
-                        <th scope="col" id="upvotes-col" data-sort="upvotes" class="col-likes cell-num" title="Community likes" data-toggle="tooltip">Likes</th>
+                        <th scope="col" id="difficulty-col" data-sort="difficulty" class="col-rating cell-num" title="Community difficulty rating" data-bs-toggle="tooltip">Rating</th>
+                        <th scope="col" id="upvotes-col" data-sort="upvotes" class="col-likes cell-num" title="Community likes" data-bs-toggle="tooltip">Likes</th>
                         <th scope="col" id="solved-col" data-sort="solves" class="col-users cell-num">Users</th>
                     </tr>
                 </thead>
@@ -127,21 +127,21 @@
                             {% if row["id"] in solved %}
                                 <img class="icon growable solve-status-icon"
                                     src="/assets/images/checkmark.png"
-                                    data-toggle="tooltip"
+                                    data-bs-toggle="tooltip"
                                     alt="Solved"
                                     title="You have solved this problem."
                                     onerror="this.src='/assets/images/check.png'">
                             {% elif row["id"] in incorrect %}
                                 <img class="icon growable solve-status-icon"
                                     src="/assets/images/blank.png"
-                                    data-toggle="tooltip"
+                                    data-bs-toggle="tooltip"
                                     alt="Attempted"
                                     title="You have attempted this problem."
                                     onerror="this.src='/assets/images/blank.png'">
                             {% else %}
                                 <img class="icon growable solve-status-icon"
                                     src="/assets/images/wrong.png"
-                                    data-toggle="tooltip"
+                                    data-bs-toggle="tooltip"
                                     alt="Did not attempt"
                                     title="You have not attempted this problem."
                                     onerror="this.src='/assets/images/times.png'">
@@ -149,7 +149,7 @@
                         </td>
                         <td>
                             <a href="/problem/{{ row["id"] }}">{{ row["name"] }}</a>
-                            {% if row["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-toggle="tooltip">Private</span>{% endif %}
+                            {% if row["private"] %}<span class="badge bg-secondary mx-1" title="This is a private problem." data-bs-toggle="tooltip">Private</span>{% endif %}
                         </td>
                         <td>
                             {% if show_tags %}
@@ -168,7 +168,7 @@
                         <td class="cell-num">{{ row["point_value"] }}</td>
                         <td class="cell-num">
                             {% if row["difficulty_avg"] is not none %}
-                                <span title="{{ row['difficulty_count'] }} vote{{ '' if row['difficulty_count'] == 1 else 's' }}" data-toggle="tooltip">
+                                <span title="{{ row['difficulty_count'] }} vote{{ '' if row['difficulty_count'] == 1 else 's' }}" data-bs-toggle="tooltip">
                                     <span class="rating-star">&#9733;</span> {{ row["difficulty_avg"] }}<span class="text-muted">/5</span>
                                 </span>
                             {% else %}
@@ -177,7 +177,7 @@
                         </td>
                         <td class="cell-num">
                             {% if row["upvotes"] %}
-                                <span title="{{ row['upvotes'] }} like{{ '' if row['upvotes'] == 1 else 's' }}" data-toggle="tooltip">&#9829; {{ row["upvotes"] }}</span>
+                                <span title="{{ row['upvotes'] }} like{{ '' if row['upvotes'] == 1 else 's' }}" data-bs-toggle="tooltip">&#9829; {{ row["upvotes"] }}</span>
                             {% else %}
                                 <span class="text-muted">&mdash;</span>
                             {% endif %}
@@ -215,106 +215,137 @@
             </div>
         {% endif %}
     </div>
-    <div class="problem-sidebar">
-        <div class="card sticky problem-filter-card">
-            <div class="card-header text-center">
-                <h2 class="fw-bold mb-1">Filter Problems</h2>
-                <p class="text-muted small mb-0">Refine your practice set with precision controls.</p>
-            </div>
-            <div class="card-body pt-2">
-                <button class="btn filter-btn filter-btn--outline w-100 mb-2" id="save-filter">Save Filter</button>
-                <div class="filter-advanced">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="stack-filters-toggle">
-                        <label class="form-check-label" for="stack-filters-toggle">Stack filters (advanced)</label>
+    <aside class="problem-sidebar">
+        {# One form, one submit. Every control below is a plain form field, so
+           filtering keeps working with JavaScript disabled or broken -- which is
+           what the old per-field "Filter" buttons and the "stack filters"
+           workaround existed to paper over. #}
+        <details class="filter-panel" id="filter-panel" open>
+            <summary class="filter-panel__summary">
+                <span class="filter-panel__title">Filter problems</span>
+                {% if active_chips %}<span class="filter-badge">{{ active_chips|length }}</span>{% endif %}
+                <span class="filter-panel__count">{{ matching_problems }} match{{ "" if matching_problems == 1 else "es" }}</span>
+            </summary>
+            <form class="filter-form" method="get" action="/problems" id="problem-filter-form">
+                <div class="filter-group">
+                    <label class="filter-label" for="filter-category">Category</label>
+                    <div class="filter-select-wrap">
+                        <select class="filter-select" name="category" id="filter-category">
+                            <option value="">All categories</option>
+                            {% for family, names in category_groups %}
+                                <optgroup label="{{ family }}">
+                                    {% for name in names %}
+                                        <option value="{{ name }}"{% if selected == name %} selected{% endif %}>{{ name }}</option>
+                                    {% endfor %}
+                                </optgroup>
+                            {% endfor %}
+                        </select>
                     </div>
-                    <p class="text-muted small mb-2">Stage multiple filters, then apply them in one request.</p>
-                    <button class="btn filter-btn filter-btn--primary w-100" id="apply-stacked-filters" type="button" disabled>Apply staged filters</button>
-                    <div class="small text-muted mt-2" id="stacked-filters-status">Staging is off.</div>
+                    <p class="filter-help">Grouped by contest family &mdash; start typing to jump.</p>
                 </div>
-            <div class="filter-section">
-                <h5 class="filter-section-title">Category</h5>
-                <div class="dropdown mb-2">
-                    <button class="btn filter-btn filter-btn--outline dropdown-toggle p-2 w-100" id="filter-cate" data-toggle="dropdown"><b>Filter Category<span class="caret bg-white"></span></b></button>
-                    <div class="dropdown-menu w-100 category-menu" aria-labelledby="filter-cate">
-                        <a class="dropdown-item category-select" id="filter-no-categories"><option>All</option></a>
-                        <li><div class="dropdown-divider"></div></li>
-                        {% for category in categories %}
-                            {% if selected == category['category'] %}
-                                <a title="You are currently filtering this category." class="dropdown-item"><option disabled class="category-option--current">{{ category['category'] }}</option></a>
-                            {% else %}
-                                <a class="dropdown-item category-select"><option>{{ category['category'] }}</option></a>
-                            {% endif %}
-                        {% endfor %}
+
+                <div class="filter-group">
+                    <label class="filter-label" for="filter-title">Title or ID</label>
+                    <input class="filter-input" type="search" id="filter-title" name="title"
+                           value="{{ title or '' }}" placeholder="25_naboj_p01" autocomplete="off">
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label" for="filter-keywords">Statement text</label>
+                    <input class="filter-input" type="search" id="filter-keywords" name="keywords"
+                           value="{{ default or '' }}" placeholder="isosceles triangle" autocomplete="off">
+                    <p class="filter-help">Searches the full text of each problem.</p>
+                </div>
+
+                <fieldset class="filter-group">
+                    <legend class="filter-label">Point value</legend>
+                    <div class="filter-range">
+                        <span class="filter-range__field">
+                            <label for="filter-plb">Min</label>
+                            <input class="filter-input filter-input--num" type="number" id="filter-plb"
+                                   name="plb" min="{{ points_min }}" max="{{ points_max }}" step="1"
+                                   value="{{ plb }}" inputmode="numeric">
+                        </span>
+                        <span class="filter-range__sep" aria-hidden="true">&ndash;</span>
+                        <span class="filter-range__field">
+                            <label for="filter-pub">Max</label>
+                            <input class="filter-input filter-input--num" type="number" id="filter-pub"
+                                   name="pub" min="{{ points_min }}" max="{{ points_max }}" step="1"
+                                   value="{{ pub }}" inputmode="numeric">
+                        </span>
                     </div>
-                </div>
-            </div>
-            <div class="filter-section" id="title-search">
-                <h5 class="filter-section-title">Title / ID</h5>
-                <div class="filter-field-row">
-                    <div class="form-floating">
-                        <input class="form-control mb-3" type="text" id="search-by-title" placeholder=""{% if title %} value="{{ title }}"{% endif %}>
-                        <label for="search-by-title">Title / ID</label>
-                    </div>
-                    <button class="btn filter-btn filter-btn--primary" id="filter-problem-name" type="button">Filter</button>
-                </div>
-            </div>
-            <div class="filter-section" id="search">
-                <h5 class="filter-section-title">Full Text</h5>
-                <div class="filter-field-row">
-                    <div class="form-floating">
-                        <input value="{{default}}" class="form-control mb-3" type="text" id="searchProblem" placeholder="Full Text Search">
-                        <label for="searchProblem">Full Text Search</label>
-                    </div>
-                    <button onclick="search_problems()" class="btn filter-btn filter-btn--primary" id="search-problem" type="button">Search</button>
-                </div>
-            </div>
-            <div class="filter-section" id="points-search">
-                <h5 class="filter-section-title">Points</h5>
-                <button class="btn filter-btn filter-btn--primary w-100 d-block mb-3" id="filter-points" type="button">Filter by Points</button>
-                <div class="points-range-row">
-                    <span class="points-range-label">Points Range:</span>
-                    <span class="values">
-                        <span id="range1">1</span>
-                        <span>&dash;</span>
-                        <span id="range2">10</span>
-                    </span>
-                </div>
-                <div class="slider-container">
-                    <div class="slider-track"></div>
-                    <div class="slider-container">
-                        <input type="range" min="1" max="10" value="{{ plb }}" id="slider-1" oninput="slideOne()">
-                        <input type="range" min="1" max="10" value="{{ pub }}" id="slider-2" oninput="slideTwo()">
-                        <div class="slider-track"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="filter-section" id="tag-search">
-                <h5 class="filter-section-title">Tags</h5>
-                <button class="btn filter-btn filter-btn--primary w-100 d-block mb-3" id="filter-tags">Filter by Tags</button> 
-                <div id="tags" class="tag-list-panel">
-                    <ul id="taglist" class="list-group">
+                </fieldset>
+
+                <fieldset class="filter-group">
+                    <legend class="filter-label">Tags</legend>
+                    <div class="filter-checks filter-checks--tags">
                         {% for tag in tags %}
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <label class="check-container">
-                                    <input type="checkbox" {{ 'checked' if selected_tags and tag in selected_tags }} id="{{ tag }}">
-                                    <span class="checkmark"></span>
-                                    <span class="tag-label">{{ tag }}</span>
-                                </label>
-                            </li>
+                            <label class="filter-check">
+                                <input type="checkbox" name="tags" value="{{ tag }}"
+                                       {% if selected_tags and tag in selected_tags %}checked{% endif %}>
+                                <span class="filter-check__text">{{ tag }}</span>
+                            </label>
                         {% endfor %}
-                    </ul>
-                    <br>
+                    </div>
+                </fieldset>
+
+                {% if session.get("user_id") %}
+                <fieldset class="filter-group">
+                    <legend class="filter-label">My progress</legend>
+                    <div class="filter-checks">
+                        <label class="filter-check">
+                            <input type="checkbox" name="clienthidesolves" value="true"{% if clienthidesolves %} checked{% endif %}>
+                            <span class="filter-check__text">Hide problems I&rsquo;ve solved</span>
+                        </label>
+                        <label class="filter-check">
+                            <input type="checkbox" name="silly" value="true"{% if silly %} checked{% endif %}>
+                            <span class="filter-check__text">Only ones I sillied</span>
+                        </label>
+                        <label class="filter-check">
+                            <input type="checkbox" name="bookmarked" value="true"{% if bookmarked %} checked{% endif %}>
+                            <span class="filter-check__text">Only bookmarked</span>
+                        </label>
+                    </div>
+                </fieldset>
+                {% endif %}
+
+                <fieldset class="filter-group">
+                    <legend class="filter-label">Solves</legend>
+                    <div class="filter-checks">
+                        <label class="filter-check">
+                            <input type="checkbox" name="nosolves" value="true"{% if nosolves %} checked{% endif %}>
+                            <span class="filter-check__text">Nobody has solved it yet</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="filter-group">
+                    <label class="filter-label" for="filter-order">Sort by</label>
+                    <div class="filter-select-wrap">
+                        <select class="filter-select" name="order" id="filter-order">
+                            {% for value, label in sort_options %}
+                                <option value="{{ value }}"{% if (order or "") == value %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
                 </div>
+
+                <div class="filter-actions">
+                    <button class="filter-btn filter-btn--primary" type="submit">Apply filters</button>
+                    <a class="filter-btn filter-btn--ghost" href="/problems">Reset</a>
+                </div>
+            </form>
+            <div class="filter-panel__extras">
+                <button class="filter-btn filter-btn--ghost filter-btn--block" type="button" id="get-random-item">
+                    Random problem from these results
+                </button>
+                {# Revealed by script only when a previous filter URL was stored. #}
+                <button class="filter-btn filter-btn--ghost filter-btn--block" type="button" id="restore-filter" hidden>
+                    Back to my last filter
+                </button>
             </div>
-            <div class="filter-section">
-                <h5 class="filter-section-title">Random &amp; Reset</h5>
-                <button class="btn filter-btn filter-btn--outline w-100 mb-2" id="get-random-item">Get Random Problem</button>
-                <a href="/problems" class="btn filter-btn filter-btn--danger w-100" id="reset-filters">Reset Filters</a>
-            </div>
-            </div>
-        </div>
-    </div>
+        </details>
+    </aside>
 </div>
 <div class="modal fade" id="smartSuggestionsModal" tabindex="-1" aria-labelledby="smartSuggestionsModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
@@ -332,10 +363,14 @@
                         <h5 class="mb-2">Quick Filters</h5>
                         <p class="smart-widget__meta mb-3">Jump straight to the practice set you want.</p>
                         <div class="smart-widget__actions d-grid gap-2">
-                            <button class="btn filter-btn filter-btn--outline quick-filter" id="zero-solves" data-param="nosolves" data-value="true" data-bs-dismiss="modal">Problems with Zero Solves</button>
-                            <button class="btn filter-btn filter-btn--outline quick-filter" id="client-hide-solves" data-param="clienthidesolves" data-value="true" data-bs-dismiss="modal">Problems I Haven't Solved</button>
-                            <button class="btn filter-btn filter-btn--outline quick-filter" id="silly" data-param="silly" data-value="true" data-bs-dismiss="modal">Problems I Sillied</button>
-                            <button class="btn filter-btn filter-btn--outline quick-filter" id="bookmark" data-param="bookmarked" data-value="true" data-bs-dismiss="modal">Problems I Bookmarked</button>
+                            <a class="btn filter-btn filter-btn--ghost" href="{{ problems_url(nosolves='true') }}">Problems with Zero Solves</a>
+                            {% if session.get("user_id") %}
+                                <a class="btn filter-btn filter-btn--ghost" href="{{ problems_url(clienthidesolves='true') }}">Problems I Haven&rsquo;t Solved</a>
+                                <a class="btn filter-btn filter-btn--ghost" href="{{ problems_url(silly='true') }}">Problems I Sillied</a>
+                                <a class="btn filter-btn filter-btn--ghost" href="{{ problems_url(bookmarked='true') }}">Problems I Bookmarked</a>
+                            {% else %}
+                                <p class="smart-widget__meta mb-0">Log in to filter by your own solves and bookmarks.</p>
+                            {% endif %}
                         </div>
                     </div>
                     <div class="card smart-widget p-3">
@@ -351,7 +386,7 @@
                                         </div>
                                         <span class="badge bg-light text-dark">{{ problem['sols'] }} solves</span>
                                     </div>
-                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--outline mt-2">View Problem</a>
+                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--ghost mt-2">View Problem</a>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -369,7 +404,7 @@
                                                 <div class="smart-widget__meta">Problem {{ problem['pid'] }}</div>
                                             </div>
                                         </div>
-                                        <a href="/problem/{{ problem['pid'] }}" class="btn btn-sm filter-btn filter-btn--outline mt-2">View Problem</a>
+                                        <a href="/problem/{{ problem['pid'] }}" class="btn btn-sm filter-btn filter-btn--ghost mt-2">View Problem</a>
                                     </li>
                                 {% endfor %}
                             </ul>
@@ -389,7 +424,7 @@
                                             <div class="smart-widget__meta">{{ problem['category'] }}</div>
                                         </div>
                                     </div>
-                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--outline mt-2">View Problem</a>
+                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--ghost mt-2">View Problem</a>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -407,7 +442,7 @@
                                         </div>
                                         <span class="badge bg-warning text-dark">{{ problem['cnt'] }} first misses</span>
                                     </div>
-                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--outline mt-2">View Problem</a>
+                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--ghost mt-2">View Problem</a>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -424,394 +459,130 @@
     </div>
 </div>
 <script>
-    const initial_items={{ selectable_problems | tojson }};
-    let items=[...initial_items];
-    let stackFiltersEnabled = false;
-    let pendingUrl = new URL(document.location.href);
-    // Filter by points
-    let sliderOne = document.getElementById("slider-1");
-    let sliderTwo = document.getElementById("slider-2");
-    let displayValOne = document.getElementById("range1");
-    let displayValTwo = document.getElementById("range2");
-    let minGap = 0;
-    let sliderTrack = document.querySelector(".slider-track");
-    let sliderMaxValue = 10; // Update the maximum value here
+  // Progressive enhancement only. Every filter on this page is a real form
+  // control inside #problem-filter-form, so the page stays fully usable if
+  // any of the below throws -- the previous version wired a listener onto a
+  // "#None" tag checkbox that never existed, and the resulting TypeError
+  // silently killed the tag filter, the points filter, the chip clear
+  // buttons and the random-problem button all at once.
+  (function () {
+      "use strict";
 
-    const prev_url = localStorage.getItem('problems_link');
-    if(prev_url!=null){
-        const button = document.createElement('button');
+      const selectableProblems = {{ selectable_problems | tojson }};
 
-        button.innerText = 'Previous Filter';
-        button.id = "prev-filter";
-        button.className = "btn filter-btn filter-btn--outline w-100 mb-1";
+      // The panel is rendered open so it still works with scripting off. On a
+      // phone an open panel would push the results off screen, so collapse it
+      // there unless the visitor arrived with filters already applied.
+      const panel = document.getElementById("filter-panel");
+      if (panel && window.matchMedia("(max-width: 991.98px)").matches) {
+          panel.open = {{ "true" if active_chips else "false" }};
+      }
 
-        button.addEventListener('click', function() {
-            window.location.href = prev_url;
-        });
+      // Jump to a random problem from the current, filtered result set.
+      const randomButton = document.getElementById("get-random-item");
+      if (randomButton) {
+          if (!selectableProblems.length) {
+              randomButton.disabled = true;
+              randomButton.textContent = "No problems to pick from";
+          } else {
+              randomButton.addEventListener("click", function () {
+                  const pick = selectableProblems[
+                      Math.floor(Math.random() * selectableProblems.length)
+                  ];
+                  window.location.href = "/problem/" + encodeURIComponent(pick);
+              });
+          }
+      }
 
-        document.querySelector('#save-filter').insertAdjacentElement('Afterend',button);
-    }
+      // Column headers sort. Clicking the column already sorted flips the
+      // direction; everything else keeps the current filters untouched.
+      document.querySelectorAll("th[data-sort]").forEach(function (th) {
+          th.addEventListener("click", function () {
+              const key = th.dataset.sort;
+              const url = new URL(window.location.href);
+              const current = url.searchParams.get("order");
+              url.searchParams.set("order", current === key ? "-" + key : key);
+              url.searchParams.delete("page");
+              window.location.href = url.toString();
+          });
+      });
 
-    document.querySelector("#save-filter").addEventListener("click", function () {
-        const url = new URL(document.location.href);
-        localStorage.setItem('problems_link',url.toString());
-        location.reload(false);
-    });
+      // Keep the two point-range inputs from crossing over.
+      const pointsMin = document.getElementById("filter-plb");
+      const pointsMax = document.getElementById("filter-pub");
+      if (pointsMin && pointsMax) {
+          const clamp = function (changed) {
+              const lo = parseInt(pointsMin.value, 10);
+              const hi = parseInt(pointsMax.value, 10);
+              if (Number.isNaN(lo) || Number.isNaN(hi) || lo <= hi) {
+                  return;
+              }
+              if (changed === pointsMin) {
+                  pointsMax.value = pointsMin.value;
+              } else {
+                  pointsMin.value = pointsMax.value;
+              }
+          };
+          pointsMin.addEventListener("change", function () { clamp(pointsMin); });
+          pointsMax.addEventListener("change", function () { clamp(pointsMax); });
+      }
 
-    const stackToggle = document.getElementById("stack-filters-toggle");
-    const applyStackedFiltersButton = document.getElementById("apply-stacked-filters");
-    const stackedFiltersStatus = document.getElementById("stacked-filters-status");
+      // Submitting with empty fields would append ?title=&keywords= and make
+      // the URL look filtered when it is not, so drop the empty ones. The
+      // form still submits normally if this handler never runs.
+      const form = document.getElementById("problem-filter-form");
+      if (form) {
+          form.addEventListener("submit", function () {
+              form.querySelectorAll("input[type='search'], select").forEach(function (field) {
+                  if (field.value === "") {
+                      field.disabled = true;
+                  }
+              });
+              const lo = form.querySelector("#filter-plb");
+              const hi = form.querySelector("#filter-pub");
+              if (lo && hi && lo.value === "{{ points_min }}" && hi.value === "{{ points_max }}") {
+                  lo.disabled = true;
+                  hi.disabled = true;
+              }
+          });
+      }
 
-    const updateStackedFiltersStatus = () => {
-        if (!stackToggle || !applyStackedFiltersButton || !stackedFiltersStatus) {
-            return;
-        }
-        if (!stackFiltersEnabled) {
-            applyStackedFiltersButton.disabled = true;
-            stackedFiltersStatus.textContent = "Staging is off.";
-            return;
-        }
-        const paramsCount = Array.from(pendingUrl.searchParams.keys()).length;
-        applyStackedFiltersButton.disabled = false;
-        stackedFiltersStatus.textContent = paramsCount
-            ? `Staged ${paramsCount} parameter${paramsCount === 1 ? "" : "s"}.`
-            : "No filters staged yet.";
-    };
+      // Remember the last filter the user applied so they can step back to it.
+      const savedFilter = window.localStorage.getItem("problems_link");
+      const restoreButton = document.getElementById("restore-filter");
+      if (restoreButton) {
+          if (savedFilter && savedFilter !== window.location.href) {
+              restoreButton.hidden = false;
+              restoreButton.addEventListener("click", function () {
+                  window.location.href = savedFilter;
+              });
+          }
+      }
+      if (window.location.search) {
+          window.localStorage.setItem("problems_link", window.location.href);
+      }
 
-    const applyOrQueue = (url) => {
-        if (stackFiltersEnabled) {
-            pendingUrl = url;
-            updateStackedFiltersStatus();
-            return;
-        }
-        window.location.href = url.toString();
-    };
-
-    if (stackToggle) {
-        stackToggle.addEventListener("change", function () {
-            stackFiltersEnabled = stackToggle.checked;
-            pendingUrl = new URL(document.location.href);
-            updateStackedFiltersStatus();
-        });
-    }
-
-    if (applyStackedFiltersButton) {
-        applyStackedFiltersButton.addEventListener("click", function () {
-            if (!stackFiltersEnabled) {
-                return;
-            }
-            window.location.href = pendingUrl.toString();
-        });
-    }
-
-    updateStackedFiltersStatus();
-
-    function search_problems(){
-        var inputText = document.getElementById("searchProblem").value;
-
-        const url = new URL(document.location.href);
-        if (url.searchParams.has('keywords')) {
-            url.searchParams.set('keywords', inputText);
-        } else {
-            if (url.search) {
-                url.search += '&keywords='+inputText;
-            } else {
-                url.search = '?keywords='+inputText;
-            }
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-
-        applyOrQueue(url);
-    }
-
-    function get_random_item(){
-        if(items.length==0){
-            alert("no problems available");
-            return;
-        }
-
-        const randomItem = items[Math.floor(Math.random() * items.length)];
-        const link = "/problem/" + encodeURIComponent(randomItem);
-        window.location.href = link;
-
-        return;
-    }
-    
-    function slideOne(){
-        if(parseInt(sliderTwo.value) - parseInt(sliderOne.value) <= minGap){
-            sliderOne.value = parseInt(sliderTwo.value) - minGap;
-        }
-        displayValOne.textContent = sliderOne.value;
-        fillColor();
-    }
-
-    function slideTwo(){
-        if(parseInt(sliderTwo.value) - parseInt(sliderOne.value) <= minGap){
-            sliderTwo.value = parseInt(sliderOne.value) + minGap;
-        }
-        displayValTwo.textContent = sliderTwo.value;
-        fillColor();
-    }
-
-    function fillColor(){
-        percent1 = (sliderOne.value / sliderMaxValue) * 100;
-        percent2 = (sliderTwo.value / sliderMaxValue) * 100;
-        sliderTrack.style.background = `linear-gradient(to right, #eadfda ${percent1}% , #8b2f2f ${percent1}% , #8b2f2f ${percent2}%, #eadfda ${percent2}%)`;
-    }
-
-    window.addEventListener("load", function(){
-        slideOne();
-        slideTwo();
-    });
-
-    document.querySelectorAll('.category-select').forEach(function(item) {
-        const categoryValue = item.textContent.trim();
-        const url = new URL(document.location.href);
-
-        if (url.searchParams.has('category')) {
-            url.searchParams.set('category', categoryValue);
-        } else {
-            if (url.search) {
-                url.search += '&category=' + categoryValue;
-            } else {
-                url.search = '?category=' + categoryValue;
-            }
-        } if (item.textContent == "All") {
-            url.searchParams.delete('category')
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        } if (url.searchParams.has('title')) {
-            url.searchParams.delete('title')
-        }
-        
-        item.href = url.toString();
-        item.addEventListener("click", function (event) {
-            if (!stackFiltersEnabled) {
-                return;
-            }
-            event.preventDefault();
-            applyOrQueue(new URL(item.href));
-        });
-    });
-
-    const applyQuickFilter = ({ param, value, order }) => {
-        const url = new URL(document.location.href);
-        if (param) {
-            url.searchParams.set(param, value || 'true');
-        }
-        if (order) {
-            url.searchParams.set('order', order);
-        }
-        if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-
-        applyOrQueue(url);
-    };
-
-    document.querySelectorAll(".quick-filter").forEach((button) => {
-        button.addEventListener("click", function () {
-            applyQuickFilter({
-                param: button.dataset.param,
-                value: button.dataset.value,
-                order: button.dataset.order,
-            });
-        });
-    });
-
-    // One generic sort handler for every column carrying a data-sort key:
-    // first click sorts ascending, clicking the active column flips to
-    // descending (key -> -key). Replaces four near-identical handlers.
-    document.querySelectorAll("th[data-sort]").forEach(function (th) {
-        th.addEventListener("click", function () {
-            const key = th.dataset.sort;
-            const url = new URL(document.location.href);
-            const current = url.searchParams.get('order');
-            url.searchParams.set('order', current === key ? '-' + key : key);
-            url.searchParams.delete('page');
-            window.location.href = url.toString();
-        });
-    });
-
-    filter_btn = document.querySelector("#filter-problem-name");
-    title_search = document.querySelector("#search-by-title");
-
-    filter_btn.addEventListener("click", handleTitleFilter);
-    title_search.addEventListener("keypress", function (event) {
-        if (event.key === 'Enter') {
-            handleTitleFilter();
-        }
-    });
-    
-    function handleTitleFilter() {
-        const search = title_search.value.trim();
-        const url = new URL(document.location.href);
-    
-        if (url.searchParams.has('title')) {
-            url.searchParams.set('title', search);
-        } else {
-            if (url.search) {
-                url.search += '&title=' + search;
-            } else {
-                url.search = '?title=' + search;
-            }
-        } if (search == "") {
-            url.searchParams.delete('title');
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        applyOrQueue(url);
-    }
-
-    const url = new URL(document.location.href);
-    url.searchParams.delete('category');
-    document.querySelector("#filter-no-categories").href = url.toString();
-
-    function updatePaginationMeta() {
-        const meta = document.getElementById('pagination-meta');
-        if (!meta) {
-            return;
-        }
-        const totalResults = meta.dataset.total;
-        const pageParam = url.searchParams.get('page');
-        const currentPage = pageParam ? pageParam : '1';
-        const orderParam = url.searchParams.get('order');
-        const orderMap = {
-            name: 'Name',
-            category: 'Category',
-            points: 'Value',
-            difficulty: 'Rating',
-            upvotes: 'Likes',
-            solves: 'Users'
-        };
-        let sortLabel = 'Default';
-        if (orderParam) {
-            const direction = orderParam.startsWith('-') ? 'desc' : 'asc';
-            const key = orderParam.replace('-', '');
-            if (orderMap[key]) {
-                sortLabel = `${orderMap[key]} (${direction})`;
-            }
-        }
-        meta.textContent = `Total results: ${totalResults} • Page: ${currentPage} • Sort: ${sortLabel}`;
-    }
-    updatePaginationMeta();
-
-    var no_tag = document.querySelector('#None');
-    var other_tags = document.querySelectorAll('input[type="checkbox"]:not(#None)');
-    no_tag.addEventListener('change', function () {
-        other_tags.forEach(function (checkbox) {
-            checkbox.disabled = no_tag.checked;
-            if (no_tag.checked) {
-                checkbox.checked = false;
-            } if (checkbox.disabled) {
-                checkbox.parentNode.style.color = '#808080';
-                checkbox.parentNode.style.textDecoration = 'line-through';
-                checkbox.parentNode.style.cursor = 'not-allowed';
-                checkbox.parentNode.title = 'You cannot select this because you have selected the "None" value.';
-            } else {
-                checkbox.parentNode.style.color = '';
-                checkbox.parentNode.style.textDecoration = '';
-                checkbox.parentNode.style.cursor = '';
-                checkbox.parentNode.title = '';
-            }
-        });
-    });
-
-    document.querySelector("#filter-tags").addEventListener("click", function () {
-        let checked_values = JSON.stringify([...document.querySelectorAll('#taglist input:checked')].map(checkbox => checkbox.id)).trim();
-        if (checked_values == "[\"None\"]") {
-            checked_values = "[]";
-        } const tagsearch = encodeURIComponent(checked_values);
-        const url = new URL(document.location.href);
-    
-        if (url.searchParams.has('tags')) {
-            url.searchParams.set('tags', tagsearch);
-        } else {
-            if (url.search) {
-                url.search += '&tags=' + tagsearch;
-            } else {
-                url.search = '?tags=' + tagsearch;
-            }
-        } if (checked_values == "[]") {
-            url.searchParams.delete('tags');
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-
-        applyOrQueue(new URL(decodeURIComponent(url.toString())));
-    });
-
-    document.querySelector("#filter-points").addEventListener("click", function () {
-        const url = new URL(document.location.href);
-        const range1 = document.getElementById("range1").textContent;
-        const range2 = document.getElementById("range2").textContent;
-
-    
-        if (url.searchParams.has('plb')) {
-            url.searchParams.set('plb', range1);
-        } else {
-            if (url.search) {
-                url.search += '&plb=' + range1;
-            } else {
-                url.search = '?plb=' + range1;
-            }
-        }
-        
-        if (url.searchParams.has('pub')) {
-            url.searchParams.set('pub', range2);
-        } else {
-            if (url.search) {
-                url.search += '&pub=' + range2;
-            } else {
-                url.search = '?pub=' + range2;
-            }
-        }
-        
-        if (range1 == "0" && range2 == "10") {
-            url.searchParams.delete('points');
-        } if (url.searchParams.has('page')) {
-            url.searchParams.delete('page')
-        }
-    
-        applyOrQueue(url);
-    });
-
-    document.querySelectorAll('[data-clear-filter]').forEach((button) => {
-        button.addEventListener('click', function () {
-            const url = new URL(document.location.href);
-            const param = this.dataset.clearFilter;
-
-            if (param === 'points') {
-                url.searchParams.delete('plb');
-                url.searchParams.delete('pub');
-            } else {
-                url.searchParams.delete(param);
-            }
-
-            if (url.searchParams.has('page')) {
-                url.searchParams.delete('page');
-            }
-
-            applyOrQueue(url);
-        });
-    });
-
-    const clearAllFiltersButton = document.getElementById("clear-all-filters");
-    if (clearAllFiltersButton) {
-        clearAllFiltersButton.addEventListener("click", function () {
-            const url = new URL(document.location.href);
-            ["category", "title", "keywords", "tags", "plb", "pub"].forEach((param) => {
-                url.searchParams.delete(param);
-            });
-            if (url.searchParams.has("page")) {
-                url.searchParams.delete("page");
-            }
-            applyOrQueue(url);
-        });
-    }
-
-    document.getElementById('get-random-item').addEventListener('click', get_random_item);
+      // Result summary under the pagination control.
+      const meta = document.getElementById("pagination-meta");
+      if (meta) {
+          const params = new URL(window.location.href).searchParams;
+          const orderLabels = {
+              name: "Name", category: "Category", points: "Value",
+              difficulty: "Rating", upvotes: "Likes", solves: "Solves"
+          };
+          const order = params.get("order");
+          let sortLabel = "Default";
+          if (order) {
+              const key = order.replace("-", "");
+              if (orderLabels[key]) {
+                  sortLabel = orderLabels[key] +
+                      (order.charAt(0) === "-" ? " (desc)" : " (asc)");
+              }
+          }
+          meta.textContent = "Total results: " + meta.dataset.total +
+              " • Page: " + (params.get("page") || "1") +
+              " • Sort: " + sortLabel;
+      }
+  })();
 </script>
 {% endblock %}

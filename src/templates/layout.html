@@ -260,8 +260,18 @@
         <script src="https://cdn.jsdelivr.net/npm/showdown/dist/showdown.min.js"></script>
         {% block script %}{% endblock %}
     <script>
-        $(function () {
-            $('[data-toggle="tooltip"]').tooltip()
+        // Bootstrap 5 dropped the jQuery plugin bridge, so $(...).tooltip() has
+        // been a no-op since the upgrade and no tooltip on the site initialised.
+        // Both attribute spellings are matched because templates still carry a
+        // mix of the Bootstrap 4 (data-toggle) and 5 (data-bs-toggle) names.
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!window.bootstrap || !window.bootstrap.Tooltip) {
+                return;
+            }
+            var selector = '[data-bs-toggle="tooltip"],[data-toggle="tooltip"]';
+            document.querySelectorAll(selector).forEach(function (el) {
+                window.bootstrap.Tooltip.getOrCreateInstance(el);
+            });
         });
 
         window.onload = function() { renderLatex(); };

@@ -420,6 +420,30 @@ def check_for_team():
 # Slow-request logging for observability. Disabled when the threshold is <= 0.
 SLOW_REQUEST_MS = int(os.environ.get("TOPSOJ_SLOW_REQUEST_MS", 1500))
 
+# Bounds of the point-value filter on /problems. The filter form renders its
+# range inputs from these, and the route clamps incoming bounds to them.
+POINTS_MIN = 1
+POINTS_MAX = 10
+
+# (value, label) pairs for the /problems sort control. The values are the same
+# ones the column headers emit, so picking a sort here and clicking a column
+# header stay interchangeable. A leading "-" means descending.
+PROBLEM_SORT_OPTIONS = (
+    ("", "Default"),
+    ("name", "Name (A–Z)"),
+    ("-name", "Name (Z–A)"),
+    ("category", "Category (A–Z)"),
+    ("-category", "Category (Z–A)"),
+    ("points", "Value (low first)"),
+    ("-points", "Value (high first)"),
+    ("difficulty", "Rating (easy first)"),
+    ("-difficulty", "Rating (hard first)"),
+    ("solves", "Solves (fewest)"),
+    ("-solves", "Solves (most)"),
+    ("upvotes", "Likes (fewest)"),
+    ("-upvotes", "Likes (most)"),
+)
+
 
 def _is_slow(elapsed_ms, threshold_ms):
     return threshold_ms > 0 and elapsed_ms >= threshold_ms
@@ -2668,6 +2692,88 @@ def mockgenerator():
     return redirect("/mathgym/mockgenerator")
 
 
+# The category filter now lists 55+ entries, which is far too many to scan as a
+# flat list. Each entry is bucketed into the contest family it belongs to so the
+# picker can render <optgroup>s; order here is the order shown to the user.
+CATEGORY_FAMILIES = (
+    ("AMC", lambda c: c.startswith("AMC")),
+    ("AIME", lambda c: c.startswith("AIME")),
+    ("AHSME / AJHSME", lambda c: c in ("AHSME", "AJHSME")),
+    (
+        "CEMC (Waterloo)",
+        lambda c: (
+            c.split()[0]
+            in (
+                "Gauss",
+                "Cayley",
+                "Fermat",
+                "Pascal",
+                "Euclid",
+                "Fryer",
+                "Galois",
+                "Hypatia",
+            )
+        ),
+    ),
+    ("HMMT", lambda c: c.startswith("HMMT")),
+    ("MIT Integration Bee", lambda c: c.startswith("MIT Integration Bee")),
+    ("Naboj", lambda c: c.startswith("Naboj")),
+    ("Mock contests", lambda c: c.startswith("Mock")),
+    (
+        "TopsOJ contests",
+        lambda c: c.split()[0] in ("Christmas", "Holiday", "TxO", "March", "GAME"),
+    ),
+    ("Private", lambda c: c.startswith("[PRIVATE]")),
+)
+
+
+def group_categories(categories):
+    """Bucket category names into contest families for the filter <optgroup>s.
+
+    Anything that matches no family lands in a trailing "Other" group, so a
+    newly imported contest is always reachable even before it gets a rule.
+    """
+    groups = {name: [] for name, _ in CATEGORY_FAMILIES}
+    groups["Other"] = []
+    for row in categories:
+        name = row["category"] if not isinstance(row, str) else row
+        if not name:
+            continue
+        for family, matches in CATEGORY_FAMILIES:
+            try:
+                hit = matches(name)
+            except IndexError:  # a blank-ish name has no first token
+                hit = False
+            if hit:
+                groups[family].append(name)
+                break
+        else:
+            groups["Other"].append(name)
+    return [(family, sorted(names)) for family, names in groups.items() if names]
+
+
+def problems_url(drop=(), **changes):
+    """Current /problems URL with `drop` removed and `changes` applied.
+
+    Lets the filter chips and quick filters render as ordinary links, so
+    removing a filter keeps working when JavaScript fails. Any change resets
+    pagination, since page 7 of the old result set means nothing in the new one.
+    """
+    args = request.args.to_dict(flat=False)
+    for key in drop:
+        args.pop(key, None)
+    for key, value in changes.items():
+        if value is None:
+            args.pop(key, None)
+        else:
+            args[key] = [value]
+    args.pop("page", None)
+    return url_for("problems", **args)
+
+
+app.jinja_env.globals.update(problems_url=problems_url)
+
+
 @app.route('/problems')
 def problems():
     silly = request.args.get("silly", default="false")
@@ -2695,38 +2801,54 @@ def problems():
     if not title:
         title = None
 
+    # A half-open range is a normal thing for a user to ask for, so fill in the
+    # missing side from the slider bounds instead of rejecting the request. A
+    # non-numeric bound used to raise ValueError here and return a 500.
     points_ub = request.args.get("pub")
     points_lb = request.args.get("plb")
-    if (points_ub and not points_lb) or (not points_ub and points_lb):
-        flash("Invalid point range, must have both upperbound and lowerbound", "danger")
-        return redirect(url_for("problems"))
     if not points_ub and not points_lb:
         points_ub = None
         points_lb = None
     else:
-        points_ub = int(points_ub)
-        points_lb = int(points_lb)
-
-    tags = request.args.get("tags")
-    if not tags:
-        tags = None
-    else:
-        parsed_tags = None
         try:
-            parsed_tags = json.loads(tags)
-        except json.JSONDecodeError:
-            parsed_tags = None
-        if isinstance(parsed_tags, str):
-            parsed_tags = [parsed_tags]
-        if parsed_tags is None:
-            parsed_tags = [tag.strip() for tag in tags.split(",") if tag.strip()]
-        if not isinstance(parsed_tags, list):
-            flash("Invalid tags filter provided.", "danger")
+            points_lb = int(points_lb) if points_lb else POINTS_MIN
+            points_ub = int(points_ub) if points_ub else POINTS_MAX
+        except ValueError:
+            flash("Point range must be whole numbers.", "danger")
             return redirect(url_for("problems"))
-        if not parsed_tags or parsed_tags == ["None"]:
+        points_lb = max(POINTS_MIN, min(POINTS_MAX, points_lb))
+        points_ub = max(POINTS_MIN, min(POINTS_MAX, points_ub))
+        if points_lb > points_ub:
+            points_lb, points_ub = points_ub, points_lb
+
+    # The filter form submits one `tags` pair per checked box, so a plain
+    # getlist() is the common case. Single-value links stay on the older
+    # JSON / comma-separated path so bookmarks and saved filters keep working.
+    tag_values = request.args.getlist("tags")
+    if len(tag_values) > 1:
+        parsed_tags = [tag.strip() for tag in tag_values if tag.strip()]
+        tags = parsed_tags or None
+    else:
+        tags = request.args.get("tags")
+        if not tags:
             tags = None
         else:
-            tags = parsed_tags
+            parsed_tags = None
+            try:
+                parsed_tags = json.loads(tags)
+            except json.JSONDecodeError:
+                parsed_tags = None
+            if isinstance(parsed_tags, str):
+                parsed_tags = [parsed_tags]
+            if parsed_tags is None:
+                parsed_tags = [tag.strip() for tag in tags.split(",") if tag.strip()]
+            if not isinstance(parsed_tags, list):
+                flash("Invalid tags filter provided.", "danger")
+                return redirect(url_for("problems"))
+            if not parsed_tags or parsed_tags == ["None"]:
+                tags = None
+            else:
+                tags = parsed_tags
 
     nosolve = request.args.get("nosolves")
     if not nosolve:
@@ -3131,8 +3253,13 @@ def problems():
         data=data,
         solved=solved,
         length=-(-length // 50),
+        # How many problems the active filters actually matched. total_problems
+        # is the site-wide count and does not move when a filter is applied, so
+        # using it for "total results" reported 13k matches on a 5-row page.
+        matching_problems=length,
         mobile_submit_count=mobile_submit_count,
         categories=categories,
+        category_groups=group_categories(categories),
         selected=category,
         is_ongoing_contest=is_ongoing_contest,
         incorrect=incorrect,
@@ -3146,6 +3273,18 @@ def problems():
         subs=subs,
         plb=plb,
         pub=pub,
+        points_min=POINTS_MIN,
+        points_max=POINTS_MAX,
+        sort_options=PROBLEM_SORT_OPTIONS,
+        # Echoed back so the filter form can re-check its own boxes without JS.
+        # Read from request.args rather than order_type: the latter has already
+        # had its leading "-" stripped while building the ORDER BY clause, so it
+        # no longer carries the sort direction the form needs to re-select.
+        order=request.args.get("order"),
+        silly=silly,
+        bookmarked=bookmarked,
+        nosolves=bool(nosolve),
+        clienthidesolves=bool(clienthidesolves),
         show_tags=show_tags,
         top_5_problems=top_5_problems,
         recent_problems=recent_problems,

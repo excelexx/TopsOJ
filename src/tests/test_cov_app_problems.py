@@ -5,7 +5,7 @@ The listing route builds three parallel SQL strings (the paged SELECT, the
 COUNT and the "selectable ids" SELECT) out of a shared ``modifier`` clause, so
 every filter has to be exercised end-to-end to prove the three stay in sync.
 The template renders the selectable id list verbatim as
-``const initial_items=[...]``, which gives a precise, order-independent handle
+``const selectableProblems = [...]``, which gives a precise, order-independent handle
 on "which problems did this filter actually match".
 """
 
@@ -81,14 +81,26 @@ def _tag(database, tag_id, name, *pids):
         )
 
 
-_ITEMS_RE = re.compile(r"const initial_items=(\[.*?\]);")
+_ITEMS_RE = re.compile(r"const selectableProblems\s*=\s*(\[.*?\]);")
+
+
+def _field_value(body, field_id):
+    """Value attribute of a form control, tolerant of attribute line wrapping."""
+    match = re.search(r'id="%s"[^>]*?value="([^"]*)"' % re.escape(field_id), body, re.S)
+    return match.group(1) if match else None
+
+
+def _tag_checked(body, tag):
+    """True when the filter form rendered `tag`'s checkbox pre-ticked."""
+    pattern = r'name="tags"\s+value="%s"\s*[^>]*?checked' % re.escape(tag)
+    return re.search(pattern, body, re.S) is not None
 
 
 def _selectable(response):
     """The set of problem ids the listing's filters actually matched."""
     assert response.status_code == 200, response.status_code
     match = _ITEMS_RE.search(response.data.decode())
-    assert match, "problems.html did not render initial_items"
+    assert match, "problems.html did not render selectableProblems"
     return set(json.loads(match.group(1)))
 
 
@@ -111,31 +123,51 @@ def _basic_catalog(database):
 # --------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("query", ["pub=8", "plb=2"])
-def test_half_a_point_range_is_rejected(client, database, query):
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [("pub=8", {"alpha", "bravo"}), ("plb=2", {"alpha", "bravo", "delta"})],
+)
+def test_half_a_point_range_fills_in_the_missing_bound(client, database, query, expected):
+    """One-sided ranges used to be bounced back with a flash. Asking for
+    "at most 8 points" is a reasonable request, so the open end now falls back
+    to the slider bound instead."""
     _basic_catalog(database)
     response = client.get(f"/problems?{query}")
-    assert response.status_code == 302
-    assert response.headers["Location"].endswith("/problems")
-    body = client.get(f"/problems?{query}", follow_redirects=True).data
-    assert b"must have both upperbound and lowerbound" in body
+    assert response.status_code == 200
+    assert _selectable(response) == expected
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("plb=abc&pub=6", None),  # non-numeric used to raise ValueError -> 500
+        ("plb=9&pub=2", {"alpha", "bravo", "delta"}),  # reversed gets swapped
+        ("plb=-5&pub=99", {"alpha", "bravo", "delta"}),  # clamped to 1..10
+    ],
+)
+def test_malformed_point_ranges_do_not_error(client, database, query, expected):
+    _basic_catalog(database)
+    response = client.get(f"/problems?{query}", follow_redirects=True)
+    assert response.status_code == 200
+    if expected is not None:
+        assert _selectable(response) == expected
 
 
 def test_point_range_filters_and_echoes_bounds(client, database):
     _basic_catalog(database)
     response = client.get("/problems?plb=4&pub=6")
     assert _selectable(response) == {"bravo"}
-    # The slider inputs are re-seeded with the submitted bounds.
+    # The range inputs come back carrying the submitted bounds.
     body = response.data.decode()
-    assert 'value="4" id="slider-1"' in body
-    assert 'value="6" id="slider-2"' in body
+    assert _field_value(body, "filter-plb") == "4"
+    assert _field_value(body, "filter-pub") == "6"
 
 
-def test_no_point_range_defaults_the_slider(client, database):
+def test_no_point_range_defaults_to_the_full_span(client, database):
     _basic_catalog(database)
     body = client.get("/problems").data.decode()
-    assert 'value="1" id="slider-1"' in body
-    assert 'value="10" id="slider-2"' in body
+    assert _field_value(body, "filter-plb") == "1"
+    assert _field_value(body, "filter-pub") == "10"
 
 
 # --------------------------------------------------------------------------
@@ -154,7 +186,7 @@ def test_tags_as_json_list(client, database):
     response = client.get('/problems?tags=["circles"]')
     assert _selectable(response) == {"bravo", "delta"}
     # The matching tag checkbox comes back pre-ticked.
-    assert 'checked id="circles"' in response.data.decode()
+    assert _tag_checked(response.data.decode(), "circles")
 
 
 def test_tags_as_bare_json_string(client, database):
@@ -328,7 +360,7 @@ def test_keyword_search_uses_the_keyword_index(client, database):
     response = client.get("/problems?keywords=vieta")
     assert _selectable(response) == {"bravo"}
     # The raw search text is echoed back into the search box.
-    assert 'value="vieta" class="form-control mb-3" type="text"' in response.data.decode()
+    assert _field_value(response.data.decode(), "filter-keywords") == "vieta"
 
 
 def test_category_filter(client, database):
