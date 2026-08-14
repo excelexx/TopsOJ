@@ -897,10 +897,28 @@ def generate_password():
     return password
 
 
+def email_disabled():
+    """Whether this deployment sends no mail at all.
+
+    Set TOPSOJ_DISABLE_EMAIL=1 where SMTP credentials are absent or broken.
+    Without it a dead mail server turns every send into a logged traceback,
+    which buries real errors. Team events are unaffected either way: they are
+    delivered in-app, never by mail. This only suppresses password-reset and
+    contest mail, which then fail visibly rather than silently.
+    """
+    return os.environ.get("TOPSOJ_DISABLE_EMAIL", "").strip().lower() in (
+        "1", "true", "yes", "on")
+
+
 def send_email(subject, sender, recipients, text, bcc=None):
     from application import app, mail
 
     logger = logging.getLogger("TOPSOJ")
+    if email_disabled():
+        logger.info(
+            "Email suppressed (TOPSOJ_DISABLE_EMAIL): %s", subject,
+            extra={"section": "general"})
+        return False
     message = Message(subject, sender=sender, recipients=recipients, html=text, bcc=bcc)
     # flask-mail opens its SMTP connection with smtplib's default (no) timeout,
     # so an unreachable or slow mail server would block the calling worker
