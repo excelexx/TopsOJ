@@ -154,63 +154,57 @@ def test_error_response_maps_each_domain_error_to_its_status(client, database):
     assert views_teams._error_response(TeamError("boom")) == ("boom", 400)
 
 
-def test_notify_user_delivers_to_reachable_account(client, database, monkeypatch):
+def test_notify_user_records_an_in_app_notification(client, database):
     seed_user(1, "captain")
-    sent = []
-    monkeypatch.setitem(app.config, "TESTING", False)
-    monkeypatch.setattr(
-        views_teams,
-        "send_email",
-        lambda subject, sender, recipients, html: (
-            sent.append((subject, sender, recipients, html)) or True
-        ),
-    )
     with app.test_request_context("/teams/"):
         delivered = views_teams._notify_user(
             1, 7, "member.removed", "Roster change", "You were removed."
         )
     assert delivered is True
-    assert len(sent) == 1
-    subject, sender, recipients, html = sent[0]
-    assert subject == "Roster change"
-    assert sender == app.config["MAIL_DEFAULT_SENDER"]
-    assert recipients == ["captain@example.test"]
-    assert "You were removed." in html
-    assert "captain" in html
-    assert "/teams" in html
+    rows = db.execute("SELECT * FROM user_notifications WHERE user_id=1")
+    assert len(rows) == 1
+    assert rows[0]["team_id"] == 7
+    assert rows[0]["event"] == "member.removed"
+    assert rows[0]["subject"] == "Roster change"
+    assert rows[0]["message"] == "You were removed."
+    assert rows[0]["read_at"] is None
 
 
-def test_notify_user_reports_failed_delivery(client, database, monkeypatch):
+def test_notify_user_needs_no_email_address(client, database):
+    """Delivery must not depend on mail at all.
+
+    Production SMTP is unreliable, and an invited member who never receives
+    mail would have no way to learn they were invited.
+    """
     seed_user(1, "captain")
-    monkeypatch.setitem(app.config, "TESTING", False)
-    monkeypatch.setattr(views_teams, "send_email", lambda *args, **kwargs: False)
+    db.execute("UPDATE users SET email=NULL, verified=0 WHERE id=1")
     with app.test_request_context("/teams/"):
-        assert (
-            views_teams._notify_user(
-                1, 7, "member.removed", "Roster change", "You were removed."
-            )
-            is False
-        )
+        assert views_teams._notify_user(1, 7, "e", "s", "m") is True
+    assert len(db.execute("SELECT id FROM user_notifications WHERE user_id=1")) == 1
 
 
-def test_notify_user_skips_unreachable_accounts(client, database, monkeypatch):
-    seed_user(1, "captain")
-    seed_user(2, "unverified")
+def test_notify_user_skips_inactive_accounts(client, database):
+    """A disabled principal cannot read the page, so storing rows is noise."""
     seed_user(3, "disabled")
-    db.execute("UPDATE users SET verified=0 WHERE id=2")
     db.execute("UPDATE users SET account_status='disabled' WHERE id=3")
-    db.execute("UPDATE users SET email=NULL WHERE id=1")
-    sent = []
-    monkeypatch.setitem(app.config, "TESTING", False)
-    monkeypatch.setattr(
-        views_teams, "send_email", lambda *args, **kwargs: sent.append(args) or True
-    )
     with app.test_request_context("/teams/"):
-        assert views_teams._notify_user(1, 7, "e", "s", "m") is False  # no email
-        assert views_teams._notify_user(2, 7, "e", "s", "m") is False  # unverified
-        assert views_teams._notify_user(3, 7, "e", "s", "m") is False  # disabled
-        assert views_teams._notify_user(999, 7, "e", "s", "m") is False  # no row
-    assert sent == []
+        assert views_teams._notify_user(3, 7, "e", "s", "m") is False
+        assert views_teams._notify_user(999, 7, "e", "s", "m") is False
+    assert db.execute("SELECT COUNT(*) AS n FROM user_notifications")[0]["n"] == 0
+
+
+def test_notify_user_never_raises_into_a_committed_transition(
+    client, database, monkeypatch
+):
+    """The roster change already committed; delivery must not undo it."""
+    seed_user(1, "captain")
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("storage down")
+
+    monkeypatch.setattr(views_teams, "record_notification", boom)
+    with app.test_request_context("/teams/"):
+        assert views_teams._notify_user(1, 7, "e", "s", "m") is False
 
 
 def test_version_field_must_be_an_integer(client, database):

@@ -1,0 +1,20 @@
+{# Team events are delivered here rather than by email, so this list is the only
+place a member learns they were invited, promoted or removed. Opening the page
+marks them seen, so they render once. #} {% if notifications %}
+<section class="mb-4" aria-labelledby="team-notifications-title">
+  <h2 id="team-notifications-title" class="h5">What's new</h2>
+  <ul class="list-group">
+    {% for note in notifications %}
+    <li class="list-group-item">
+      <div class="d-flex justify-content-between align-items-start gap-3">
+        <div>
+          <strong>{{ note.subject }}</strong>
+          <div class="text-muted">{{ note.message }}</div>
+        </div>
+        <span class="text-muted text-nowrap small">{{ note.created_at }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

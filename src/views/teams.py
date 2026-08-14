@@ -26,7 +26,6 @@ from helpers import (
     is_safe_next_url,
     login_required,
     password_confirmation_is_recent,
-    send_email,
 )
 from services.team_repository import TeamRepository
 from services.team_security import InvalidTeamNameError, digest_network_value
@@ -40,7 +39,11 @@ from services.teams import (
     TeamStateError,
     UserNotEligibleError,
 )
-from services.team_notifications import deliver_team_notification
+from services.notifications import (
+    mark_read as mark_notifications_read,
+    record as record_notification,
+    unread_for as unread_notifications,
+)
 
 
 teams = Blueprint("teams", __name__)
@@ -87,36 +90,30 @@ def _sync_session_authorization():
 
 
 def _notify_user(user_id, team_id, event, subject, message):
-    """Notify only after the domain transaction has committed."""
-    if current_app.config.get("TESTING"):
-        return True
-    rows = db.execute(
-        "SELECT username,email,verified,account_status FROM users WHERE id=?", user_id
-    )
-    if (
-        len(rows) != 1
-        or not rows[0]["email"]
-        or not rows[0]["verified"]
-        or rows[0]["account_status"] != "active"
-    ):
+    """Notify only after the domain transaction has committed.
+
+    In-app, never email. Production SMTP is unreliable, and roster building is
+    precisely the flow that must not depend on it: an invited member who never
+    receives mail has no way to learn they were invited. The recipient sees
+    this the next time they open the Teams page.
+
+    Never raises. The team transition has already committed, so a delivery
+    problem must not surface to the actor as a failed request.
+    """
+    rows = db.execute("SELECT account_status FROM users WHERE id=?", user_id)
+    if len(rows) != 1 or rows[0]["account_status"] != "active":
         return False
-    html = render_template(
-        "email/team_event.html",
-        username=rows[0]["username"],
-        message=message,
-        dashboard_url=url_for("teams.dashboard", _external=True),
-    )
-    return deliver_team_notification(
-        send_email,
-        sender=current_app.config["MAIL_DEFAULT_SENDER"],
-        recipient=rows[0]["email"],
-        subject=subject,
-        html=html,
-        logger=logger,
-        team_id=team_id,
-        event=event,
-        recipient_user_id=user_id,
-    )
+    try:
+        return record_notification(db, user_id, team_id, event, subject, message)
+    except Exception:
+        logger.error(
+            "Team notification failed: team=%s event=%s recipient_user=%s",
+            team_id,
+            event,
+            user_id,
+            extra={"section": "team"},
+        )
+        return False
 
 
 def _error_response(error):
@@ -166,7 +163,15 @@ def dashboard():
     template = "teams/dashboard.html" if context["team"] else "teams/no_team.html"
     if context["team"]:
         context["competition_team"] = context.pop("team")
-    return render_template(template, new_join_code=new_code, **context)
+    # This page is the only delivery channel for team events, so reading it is
+    # what marks them seen. Render the rows fetched *before* marking, otherwise
+    # the notification that brought the user here would never be shown.
+    notifications = unread_notifications(db, session["user_id"])
+    if notifications:
+        mark_notifications_read(
+            db, session["user_id"], [row["id"] for row in notifications])
+    return render_template(
+        template, new_join_code=new_code, notifications=notifications, **context)
 
 
 @teams.post("/<int:team_id>/invitations")

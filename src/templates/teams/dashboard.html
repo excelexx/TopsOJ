@@ -10,6 +10,8 @@
         <span class="badge bg-secondary text-uppercase">{{ membership.role|replace('_', ' ') }}</span>
     </header>
 
+    {% include "teams/_notifications.html" %}
+
     {% if new_join_code %}
     <aside class="alert alert-warning" role="status">
         <strong>Copy this code now. It will not be shown again:</strong>

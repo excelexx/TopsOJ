@@ -282,6 +282,14 @@ TABLE_MIGRATIONS: Sequence[str] = (
      "original_email text, disabled_at text NOT NULL, disabled_reason text NOT NULL, "
      "linked_team_id integer, linked_by_user_id integer, linked_reason text, "
      "linked_at text)"),
+    # In-app delivery for team events. Production SMTP is unreliable and the
+    # roster flows must not depend on it, so a notification is a durable row the
+    # recipient sees on /teams rather than an email that may never arrive.
+    ("CREATE TABLE IF NOT EXISTS user_notifications ("
+     "id INTEGER PRIMARY KEY AUTOINCREMENT, user_id integer NOT NULL, "
+     "team_id integer, event text NOT NULL, subject text NOT NULL, "
+     "message text NOT NULL, "
+     "created_at text NOT NULL DEFAULT(datetime('now')), read_at text)"),
     # Who was on a team when a contest locked. A later roster change must not
     # retroactively alter who was authorized to submit during that contest.
     ("CREATE TABLE IF NOT EXISTS contest_team_roster ("
@@ -300,6 +308,8 @@ INDEX_MIGRATIONS: Sequence[str] = (
      "ON contest_users(contest_id, team_id) WHERE team_id IS NOT NULL"),
     ("CREATE INDEX IF NOT EXISTS idx_contest_team_roster_user "
      "ON contest_team_roster(contest_id, user_id)"),
+    ("CREATE INDEX IF NOT EXISTS idx_user_notifications_unread "
+     "ON user_notifications(user_id, read_at, id)"),
     "CREATE INDEX IF NOT EXISTS idx_users_total_points ON users(total_points DESC, id ASC)",
     "CREATE INDEX IF NOT EXISTS idx_users_rating ON users(rating DESC, id ASC)",
     "CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)",
