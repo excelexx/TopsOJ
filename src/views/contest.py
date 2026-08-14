@@ -14,6 +14,7 @@ from helpers import *  # noqa
 from db import db
 from services.answers import answers_match
 from services.guts import compile_safe_guts_regex, get_guts_rules
+from services.legacy_identity import apply_legacy_names
 from services.scoring import amc_score
 from services.styles import normalize_style
 from services.timeutils import format_hms
@@ -1418,6 +1419,11 @@ def contest_scoreboard(contest_id):
             "WHERE contest_users.contest_id = :cid AND contest_users.hidden = 0 "
             "ORDER BY contest_users.points DESC, contest_users.lastAC ASC"),
             cid=contest_id)
+
+    # Team contests were historically entered by a shared [TEAM]-* login whose
+    # username the self-service team migration releases, so these rows would
+    # otherwise render the internal __legacy_team_<id> placeholder.
+    apply_legacy_names(db, data)
 
     def custom_sort(row):
         return (-row['points'], row['time_taken'][0])

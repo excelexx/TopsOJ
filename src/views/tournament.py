@@ -5,6 +5,7 @@ import json
 
 from helpers import *  # noqa
 from db import db
+from services.legacy_identity import legacy_display_names
 from services.tournament import compute_tournament_scoreboard
 
 api = Blueprint("tournament", __name__)
@@ -49,6 +50,23 @@ def build_user_lookup(team_only=False):
         lookup[normalized] = row["id"]
         id_set.add(row["id"])
     return lookup, id_set
+
+def resolve_team_display_names(team_ids):
+    """``{team_user_id: display name}`` for tournament team rows.
+
+    ``tournament_teams`` points at *user* rows, and the self-service team
+    migration releases a legacy shared-login team's username, leaving a
+    ``__legacy_team_<id>`` placeholder on the row. Reading the live username
+    alone therefore renders placeholders on every historical scoreboard, so
+    overlay the snapshotted original name on top.
+    """
+    team_ids = list(team_ids)
+    if not team_ids:
+        return {}
+    names = {row["id"]: row["username"] for row in db.execute(
+        "SELECT id, username FROM users WHERE id IN (?)", team_ids)}
+    names.update(legacy_display_names(db, team_ids))
+    return names
 
 def resolve_user_inputs(inputs, lookup, id_set, require_team_prefix=False):
     resolved_ids = set()
@@ -127,10 +145,7 @@ def tournament(tournament_id):
     for row in team_user_rows:
         team_members.setdefault(row['team_user_id'], []).append(row['user_id'])
 
-    team_names = {}
-    if team_ids:
-        team_names = {r['id']: r['username'] for r in db.execute(
-            "SELECT id, username FROM users WHERE id IN (?)", team_ids)}
+    team_names = resolve_team_display_names(team_ids)
 
     points = {}
     contest_ids = [c['contest_id'] for c in linked_contests]
@@ -273,8 +288,11 @@ def edit_teamusers():
     for m in memberships:
         members_by_team.setdefault(m['team_user_id'], []).append(
             {"id": m['user_id'], "username": username_map.get(m['user_id'])})
+    # Members keep their live usernames; the team row itself may be a released
+    # legacy identity, so resolve it through the snapshot table.
+    team_display_names = resolve_team_display_names(team_ids)
     for team in teams:
-        team['name'] = username_map.get(team['team_user_id'])
+        team['name'] = team_display_names.get(team['team_user_id'])
         team['users'] = members_by_team.get(team['team_user_id'], [])
 
     if request.method == "GET":
