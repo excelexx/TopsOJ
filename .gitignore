@@ -69,6 +69,12 @@ src/metadata.incomplete-*/
 /database_test.db-shm
 /database_test.db-wal
 /problemdatabase_test.db
+/problemdatabase_test.db-shm
+/problemdatabase_test.db-wal
+# Scratch files the upload tests drop in the repo root when the suite is run
+# from here rather than from src/.
+/test.txt
+/test_upload.txt
 
 # Runtime artifacts written when the app is launched from the repo root
 # instead of src/ (strays that mirror src/metadata and src/static).

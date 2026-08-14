@@ -69,3 +69,38 @@ def answers_match(submitted, correct, case_insensitive=False, math=False):
         if verdict is not None:
             return verdict
     return False
+
+
+def is_mcq_problem(problem_data):
+    """True when this problem's answers are choice labels rather than free text.
+
+    Never infer this from the answer's *value*: a free-text answer of "A" is
+    case-sensitive like any other. Only an explicitly typed MCQ -- or a contest
+    problem, which is always choice-style -- folds case.
+    """
+    return (
+        bool(problem_data.get("mcq"))
+        or problem_data.get("problem_type") == "mcq"
+        or bool(problem_data.get("contest_problem"))
+    )
+
+
+def submission_is_correct(submitted, problem_data):
+    """Grade one answer against a ``problems`` row.
+
+    The single place that decides *how* a practice answer is compared, so that
+    live submission and rejudge cannot drift apart. They previously did: rejudge
+    compared with a raw SQL ``submitted = flag``, which is byte-exact, so every
+    correct solver of a value-graded category (HMMT, Náboj, MIT Integration Bee)
+    was marked wrong and had their points removed.
+
+    ``problem_data`` is a row-like mapping; only ``flag``, ``category`` and the
+    MCQ markers are read, so a caller rejudging against an edited answer can
+    pass a copy with ``flag``/``category`` replaced.
+    """
+    return answers_match(
+        submitted,
+        problem_data["flag"],
+        case_insensitive=is_mcq_problem(problem_data),
+        math=uses_math_answers(problem_data.get("category")),
+    )

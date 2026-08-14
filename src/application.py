@@ -45,10 +45,10 @@ from helpers import *  # noqa
 from db import *
 from middlewares import ProxyFix
 from database_structure_indicator import *
-from services.answers import uses_math_answers
+from services.answers import submission_is_correct, uses_math_answers
 from services.cache import query_cache
 from services.leaderboard import competition_rank
-from services.mock import plan_mock_save, ordered_answers
+from services.mock import NO_ANSWER, plan_mock_save, ordered_answers
 from services.search import problem_ids_for_keywords, index_problem_keywords
 from services.problem_feedback import (
     ensure_problem_upvotes_table,
@@ -56,6 +56,7 @@ from services.problem_feedback import (
 )
 from services.submission_visibility import public_submission_predicate
 import problem_recommend
+import changelog_data
 import threading
 from curriculum import (
     CurriculumValidationError,
@@ -2585,6 +2586,11 @@ def mockgenerator():
             if contest_type == "aime":
                 title += " "
             title += f"{type} ({year_type})"
+        # The page embeds the answer key and grades in the browser, so the
+        # verdict it posts back cannot be trusted. Remember which problems this
+        # session actually issued; the POST re-grades against exactly these ids
+        # and ignores everything else the client claims to have solved.
+        session["mock_pending_pids"] = pids
         flash("Here are your problems! The timer has started.", "success")
         return render_template(
             "gym/mock_generator.html",
@@ -2602,32 +2608,67 @@ def mockgenerator():
             pids=pids,
         )
 
-    correct = request.form.getlist("correct[]")
-    wrong = request.form.getlist("wrong[]")
+    # `correct[]` and `wrong[]` are deliberately NOT read. Grading happens in
+    # the browser against an embedded answer key, so those fields are
+    # attacker-controlled: trusting them let any user POST arbitrary problem
+    # ids and collect their point value, solve credit and rating movement.
+    # Only the submitted answers are taken from the form; the verdict is
+    # recomputed below.
     user_answers = request.form.getlist("user_answers[]")
     pid_list = request.form.getlist("pid_list[]")
-
-    correct = (correct[0].split(',') if correct[0] else []) if correct else []
-    wrong = (wrong[0].split(',') if wrong[0] else []) if wrong else []
     user_answers = user_answers[0].split(',') if user_answers and user_answers[0] else []
     pid_list = pid_list[0].split(',') if pid_list and pid_list[0] else []
-    pid_to_user_answers = {
-        pid_list[i]: user_answers[i] for i in range(min(len(pid_list), len(user_answers)))
-    }
+
+    issued_pids = session.pop("mock_pending_pids", None)
+    if not issued_pids:
+        flash(
+            "That mock was already submitted, or was not generated in this session.",
+            "danger",
+        )
+        return redirect("/mathgym/mockgenerator")
+    issued = set(issued_pids)
+
+    # Keep display order, drop any id this session did not issue, and ignore a
+    # repeated id after its first answer.
+    pid_to_user_answers = {}
+    for i in range(min(len(pid_list), len(user_answers))):
+        pid = pid_list[i]
+        if pid in issued and pid not in pid_to_user_answers:
+            pid_to_user_answers[pid] = user_answers[i]
 
     uid = session["user_id"]
-    # Two batched reads replace the per-correct-problem flag/point lookup and
-    # solved-check that previously ran in a loop.
-    problem_info = {}
+    graded_rows = {}
+    if pid_to_user_answers:
+        for row in db.execute(
+            (
+                "SELECT id, flag, point_value, category, contest_problem "
+                "FROM problems WHERE id IN (?)"
+            ),
+            list(pid_to_user_answers),
+        ):
+            graded_rows[row["id"]] = row
+
+    # Server-side verdict, using the same comparison a normal practice
+    # submission uses so a mock grades identically to the problem page.
+    correct, wrong = [], []
+    for pid, submitted in pid_to_user_answers.items():
+        row = graded_rows.get(pid)
+        if row is None:
+            continue
+        if submitted and submitted != NO_ANSWER and submission_is_correct(submitted, row):
+            correct.append(pid)
+        else:
+            wrong.append(pid)
+
+    problem_info = {
+        pid: {
+            "flag": graded_rows[pid]["flag"],
+            "point_value": graded_rows[pid]["point_value"],
+        }
+        for pid in correct
+    }
     already_solved = set()
     if correct:
-        for row in db.execute(
-            "SELECT id, flag, point_value FROM problems WHERE id IN (?)", correct
-        ):
-            problem_info[row["id"]] = {
-                "flag": row["flag"],
-                "point_value": row["point_value"],
-            }
         already_solved = {
             row["problem_id"]
             for row in db.execute(
@@ -4010,7 +4051,14 @@ def team():
 
 @app.route("/changelog")
 def changelog():
-    return render_template("info/changelog.html")
+    return render_template(
+        "info/changelog.html",
+        releases=changelog_data.RELEASES,
+        categories=changelog_data.CATEGORIES,
+        counts=changelog_data.categoryCounts(),
+        years=changelog_data.releaseYears(),
+        total_items=changelog_data.totalItems(),
+    )
 
 
 @app.route("/discordserver")

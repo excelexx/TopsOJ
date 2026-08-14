@@ -22,6 +22,7 @@ from services.problem_feedback import (
     ensure_problem_upvotes_table,
 )
 from services.search import index_problem_keywords
+from services.answers import submission_is_correct
 
 api = Blueprint("problem", __name__)
 
@@ -721,14 +722,36 @@ def editproblem(problem_id):
                 pid=problem_id,
             )
             db.execute("DELETE FROM problem_solved WHERE problem_id=:pid", pid=problem_id)
-            db.execute(
-                (
-                    "UPDATE submissions SET correct=1 WHERE "
-                    "problem_id=:pid AND submitted=:flag"
-                ),
-                pid=problem_id,
-                flag=new_answer,
-            )
+            # Regrade with the same comparison live submission uses. A raw SQL
+            # `submitted = flag` is byte-exact, so every correct solver of a
+            # value-graded category (HMMT, Náboj, MIT Integration Bee) was
+            # marked wrong here and permanently lost their points. Grade
+            # against the problem as it is being saved -- the new answer and
+            # the new category, both of which may be changing in this request.
+            rejudged_problem = dict(data[0])
+            rejudged_problem["flag"] = new_answer
+            rejudged_problem["category"] = new_category
+            submitted_values = [
+                row["submitted"]
+                for row in db.execute(
+                    "SELECT DISTINCT submitted FROM submissions WHERE problem_id=:pid",
+                    pid=problem_id,
+                )
+            ]
+            correct_values = [
+                value
+                for value in submitted_values
+                if submission_is_correct(value, rejudged_problem)
+            ]
+            if correct_values:
+                db.execute(
+                    (
+                        "UPDATE submissions SET correct=1 WHERE "
+                        "problem_id=? AND submitted IN (?)"
+                    ),
+                    problem_id,
+                    correct_values,
+                )
             db.execute(
                 (
                     "INSERT INTO problem_solved (user_id, problem_id) "

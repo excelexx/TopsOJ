@@ -14,7 +14,12 @@ from datetime import datetime, timedelta, timezone, date, UTC
 from functools import wraps
 
 from services.scoring import dynamic_score
-from services.answers import answers_match, uses_math_answers
+from services.answers import (
+    answers_match,
+    is_mcq_problem,
+    submission_is_correct,
+    uses_math_answers,
+)
 
 from flask import (
     redirect,
@@ -194,22 +199,14 @@ def record_problem_submission(  # data = db.execute("SELECT * FROM problems WHER
     # =========1. check if correct==========
     from application import db
 
-    # Never infer answer semantics from its value. A free-text answer of "A"
-    # is case-sensitive just like any other; only explicitly typed MCQs fold
-    # case.
+    # Both the semantics (which comparison applies) and the comparison itself
+    # live in services.answers, so that rejudge grades exactly the way live
+    # submission does. Categories that ask for a value rather than a label
+    # accept any equivalent way of writing it, so 1/24 and \frac{1}{24} both
+    # score.
     problem_data = data[0]
-    contest_problem = bool(problem_data.get("contest_problem"))
-    is_mcq = (
-        bool(problem_data.get("mcq"))
-        or problem_data.get("problem_type") == "mcq"
-        or contest_problem
-    )
-    # Categories that ask for a value rather than a label also accept any
-    # equivalent way of writing it, so 1/24 and \frac{1}{24} both score.
-    is_math = uses_math_answers(problem_data.get("category"))
-    check = answers_match(
-        ans, problem_data["flag"], case_insensitive=is_mcq, math=is_math
-    )
+    is_mcq = is_mcq_problem(problem_data)
+    check = submission_is_correct(ans, problem_data)
     db.execute(
         (
             "INSERT INTO submissions (date, user_id, problem_id, correct, submitted, mobile, zen) "
@@ -902,9 +899,9 @@ def email_disabled():
 
     Set TOPSOJ_DISABLE_EMAIL=1 where SMTP credentials are absent or broken.
     Without it a dead mail server turns every send into a logged traceback,
-    which buries real errors. Team events are unaffected either way: they are
-    delivered in-app, never by mail. This only suppresses password-reset and
-    contest mail, which then fail visibly rather than silently.
+    which buries real errors. Team events do not use mail at all -- they are
+    delivered in-app -- so this only affects password reset and contest mail,
+    which degrade to a visible failure rather than a silent one.
     """
     return os.environ.get("TOPSOJ_DISABLE_EMAIL", "").strip().lower() in (
         "1", "true", "yes", "on")
@@ -1561,16 +1558,35 @@ def rejudge_contest_problem(contest_id, problem_id, new_flag):
     if data["score_users"] >= 0:  # Reset dynamic scoring
         update_dyn_score(contest_id, problem_id, update_curr_user=False)
 
-    # Set all new correct submissions
-    db.execute(
-        (
-            "UPDATE submissions SET correct=1 WHERE contest_id=:cid AND "
-            "problem_id=:pid AND submitted=:flag"
-        ),
-        cid=contest_id,
-        pid=problem_id,
-        flag=new_flag,
-    )
+    # Set all new correct submissions, using the same comparison the live
+    # contest submit path uses (views/contest.py) rather than a byte-exact SQL
+    # `submitted = flag`. The SQL form ignored the normalization answers_match
+    # applies, so a submission differing only by surrounding whitespace was
+    # marked wrong on rejudge and its solver lost the points.
+    submitted_values = [
+        row["submitted"]
+        for row in db.execute(
+            (
+                "SELECT DISTINCT submitted FROM submissions "
+                "WHERE contest_id=:cid AND problem_id=:pid"
+            ),
+            cid=contest_id,
+            pid=problem_id,
+        )
+    ]
+    correct_values = [
+        value for value in submitted_values if answers_match(value, new_flag)
+    ]
+    if correct_values:
+        db.execute(
+            (
+                "UPDATE submissions SET correct=1 WHERE contest_id=? AND "
+                "problem_id=? AND submitted IN (?)"
+            ),
+            contest_id,
+            problem_id,
+            correct_values,
+        )
     db.execute(
         (
             "INSERT INTO contest_solved (user_id, contest_id, problem_id) "

@@ -779,6 +779,16 @@ def test_year_cemc_set_missing_from_disk_redirects_with_a_flash(gym):
 # ---------------------------------------------------------------------------
 
 
+def _issue_mock(client, pids):
+    """Record ``pids`` as the mock this session generated.
+
+    The GET branch stores this; the POST grades on the server and will only
+    score ids that appear here, so a direct POST has to seed it.
+    """
+    with client.session_transaction() as sess:
+        sess["mock_pending_pids"] = list(pids)
+
+
 def _seed_mock_problems(database):
     for pid, flag, pv in (
         ("m1", "A", 6),
@@ -799,6 +809,7 @@ def test_saving_a_mock_records_solves_points_and_submissions(client, database):
     _add_user(database, 1, "solver")
     _seed_mock_problems(database)
     _login(client, "solver")
+    _issue_mock(client, ["m1", "m2", "m3", "m4"])
 
     resp = client.post(
         MOCK_URL,
@@ -837,6 +848,7 @@ def test_saving_only_wrong_answers_records_submissions_but_no_points(client, dat
     _add_user(database, 1, "misser")
     _seed_mock_problems(database)
     _login(client, "misser")
+    _issue_mock(client, ["m1", "m2"])
 
     client.post(
         MOCK_URL,
@@ -870,6 +882,7 @@ def test_saving_an_empty_form_writes_nothing(client, database):
     _add_user(database, 1, "quitter")
     _seed_mock_problems(database)
     _login(client, "quitter")
+    _issue_mock(client, ["m1", "m2", "m3", "m4"])
 
     # No answer fields at all -- the "submit" arriving with an empty body.
     resp = client.post(MOCK_URL, data={}, follow_redirects=True)
@@ -888,6 +901,7 @@ def test_saving_a_mock_rolls_back_when_the_submission_insert_fails(
     _add_user(database, 1, "unlucky")
     _seed_mock_problems(database)
     _login(client, "unlucky")
+    _issue_mock(client, ["m1", "m2"])
 
     real_execute = application.db.execute
 
