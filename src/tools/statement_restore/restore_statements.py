@@ -437,6 +437,102 @@ Reduce the exponent modulo $30$ first.
 
 
 # --------------------------------------------------------------------------
+# Munch Series
+#
+# Replaced with the author's permission. These sit at 5, 8 and 7 points, the
+# top of the site's scale, so they are pitched to match the surviving four
+# rather than written down to the answer.
+# --------------------------------------------------------------------------
+
+MUNCH_BYLINE = "**Author:** munch\n\n"
+
+
+def munch_fun_sum():
+    """Sum 4^x/(4^x+2) over x = k/1251, k = 1..1250.
+
+    Individual terms are irrational, so this evaluates the sum at high
+    precision and only accepts an integer that the precision actually
+    supports -- it does not assume the f(x)+f(1-x)=1 pairing that solves it.
+    """
+    from decimal import Decimal, getcontext
+
+    getcontext().prec = 60
+    total = Decimal(0)
+    for k in range(1, 1251):
+        a = Decimal(4) ** (Decimal(k) / Decimal(1251))
+        total += a / (a + 2)
+    nearest = int(total.to_integral_value())
+    assert abs(total - nearest) < Decimal("1e-30"), "sum is not integral: %s" % total
+    return nearest
+
+
+def munch_hidden_polynomial():
+    """All four roots positive with sum 8; AM-GM caps the product at (8/4)^4."""
+    return (8 // 4) ** 4
+
+
+def munch_fe_moment():
+    """f(x+y)=f(x)+f(y)+3xy(x+y) with f(1)=545 forces f(n)=n^3+544n."""
+    f = {0: 0, 1: 545}
+    for n in range(1, 13):
+        f[n + 1] = f[n] + f[1] + 3 * n * (n + 1)
+    return f[13]
+
+
+problem(
+    "munch5",
+    munch_fun_sum(),
+    MUNCH_BYLINE
+    + r"""
+Let
+$$f(x) = \frac{4^{x}}{4^{x}+2}.$$
+Compute
+$$\sum_{k=1}^{1250} f\!\left(\frac{k}{1251}\right).$$
+""",
+    r"""
+Do not try to evaluate a single term.
+Work out $f(x) + f(1-x)$ first, and then look at which pairs $k$ and
+$1251-k$ form in the sum.
+""",
+)
+
+problem(
+    "munch6",
+    munch_hidden_polynomial(),
+    MUNCH_BYLINE
+    + r"""
+Let
+$$P(x) = x^{4} - 8x^{3} + ax^{2} + bx + c$$
+be a polynomial with real coefficients, all four of whose roots are positive
+real numbers (counted with multiplicity).
+
+Compute the maximum possible value of $P(0)$.
+""",
+    r"""
+$P(0)$ and the coefficient $-8$ are both symmetric functions of the roots, so
+write each in terms of the roots and forget the polynomial.
+One of them is fixed; the other is what you are maximising.
+""",
+)
+
+problem(
+    "munch7",
+    munch_fe_moment(),
+    MUNCH_BYLINE
+    + r"""
+A function $f : \mathbb{Z} \to \mathbb{Z}$ satisfies $f(1) = 545$ and
+$$f(x+y) = f(x) + f(y) + 3xy(x+y)$$
+for all integers $x$ and $y$. Compute $f(13)$.
+""",
+    r"""
+The cubic term on the right is the obstruction. Find a familiar function that
+produces exactly $3xy(x+y)$ when you expand it, subtract it off, and see what
+equation the remainder satisfies.
+""",
+)
+
+
+# --------------------------------------------------------------------------
 # verify against the database, then optionally write
 # --------------------------------------------------------------------------
 
@@ -445,9 +541,7 @@ def main():
     con = sqlite3.connect("file:%s?mode=ro" % DB_PATH.replace("\\", "/"), uri=True)
     stored = {
         pid: (name, flag)
-        for pid, name, flag in con.execute(
-            "SELECT id, name, flag FROM problems WHERE category='Classics'"
-        )
+        for pid, name, flag in con.execute("SELECT id, name, flag FROM problems")
     }
 
     ok, bad = [], []
