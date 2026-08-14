@@ -82,8 +82,14 @@ def _login(client, username):
 
 
 def _imgs(body):
-    """Problem image paths the mock runner rendered, in display order."""
-    return re.findall(r'<img src="/([^"]+)" class="card-img-top"', body)
+    """Problem image paths the mock runner rendered, in display order.
+
+    The attributes are matched with \\s+ between them so the assertion tracks
+    the rendered markup rather than the template's line wrapping: the tag is
+    formatted across several lines, and hard-coding single spaces here made
+    every mock-runner test fail on a whitespace-only template change.
+    """
+    return re.findall(r'<img\s+src="/([^"]+)"\s+class="card-img-top"', body)
 
 
 def _pids(body):
@@ -99,7 +105,7 @@ def _fb_boxes(body):
     return [
         int(n)
         for n in re.findall(
-            r'<input type="text" class="form-control answer-choice"'
+            r'<input\s+type="text"\s+class="form-control answer-choice"'
             r'[^>]*id="answer-choice-(\d+)"',
             body,
         )
