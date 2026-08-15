@@ -1,0 +1,66 @@
+{
+  "_source": "TxO_Individual_round_B_QAS.pdf",
+  "_note": "One problem per page; page N holds problem 1.N. Every boxed answer was checked against the problems.flag column.",
+  "problems": {
+    "txo2024indivsB-p01": {
+      "answer": "25",
+      "md": "Find the sum of the squares of all integer solutions of $x$ to the following inequality.\n\n$$\\sqrt{x-3} + \\sqrt{4-x} > \\sqrt{x-1} - \\sqrt{6-x}$$"
+    },
+    "txo2024indivsB-p02": {
+      "answer": "10",
+      "md": "Find the value of $\\left(\\csc\\left(\\cos^{-1}\\left(\\sin\\left(\\tan^{-1}(3)\\right)\\right)\\right)\\right)^2$."
+    },
+    "txo2024indivsB-p03": {
+      "answer": "220",
+      "md": "Compute the number of ways to choose $3$ integers between $1$ and $20$, inclusive, such that the positive difference between any two of the $3$ integers chosen is at least $5$."
+    },
+    "txo2024indivsB-p04": {
+      "answer": "4",
+      "md": "Let $a, b, c, d$ be distinct integers in the set $\\{1, 2, \\dots, 9, 10\\}$. They satisfy the following equations:\n\n$$\\begin{cases} a + c + d = b \\\\ c = 2a \\\\ a \\equiv 0 \\pmod 3 \\end{cases}$$\n\nIf the sum of all rational roots of the equation $ax^3 + bx^2 + cx + d = 0$ can be expressed as $-\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers, find the value of $m + n$."
+    },
+    "txo2024indivsB-p05": {
+      "answer": "8",
+      "md": "In $\\triangle ABC$, let points $D$ and $E$ be on $AC$ such that $BD$ and $BE$ trisect $\\angle ABC$ and $D$ is between $A$ and $E$. Let $F$ be a point on the extension of $CA$ such that $\\angle FBA = \\frac{1}{3}\\left(180^\\circ - \\angle ABC\\right)$. Given that $BC = 6$, $EC = 3$, $DE = 2$, $FD = 4\\sqrt{3}$, compute the length of $BF$."
+    },
+    "txo2024indivsB-p06": {
+      "answer": "2024",
+      "md": "Let $N$ be the number of subsets $S$ of $\\{1, 2, 3, \\dots, 2024\\}$ such that $|S|$ has a remainder of $1$ when divided by $4$. Given that $N$ can be expressed as $a^b$, where $a$ and $b$ are positive integers such that $a$ is prime, find $a + b$.\n\nNote: $|S|$ denotes the number of elements in the set $S$."
+    },
+    "txo2024indivsB-p07": {
+      "answer": "18",
+      "md": "How many three-digit numbers divisible by $7$ satisfy the property that the sum of its digits is also divisible by $7$?"
+    },
+    "txo2024indivsB-p08": {
+      "answer": "366",
+      "md": "Let $S : \\mathbb{Z}^+ \\to \\mathbb{Z}^+$ be a function such that:\n\n$$S(x) = \\sum_{n=1}^{60} n(1+x)^n$$\n\nIf $60^2 \\cdot S(60) = a\\left(b^b\\right) + b$, where $b$ is maximized and $a, b \\in \\mathbb{Z}^+$, find $\\left\\lfloor \\frac{a+b}{10} \\right\\rfloor$."
+    },
+    "txo2024indivsB-p09": {
+      "answer": "675",
+      "md": "How many integer sequences $a_i$ are there such that $0 \\le a_i \\le 8$ for all $i$, and $\\sum_{i=0}^{\\infty} a_i \\cdot 3^i = 2024$?"
+    },
+    "txo2024indivsB-p10": {
+      "answer": "7",
+      "md": "Let $x, y, z$ be rational numbers satisfying:\n\n$$\\begin{cases} x^3 + 6x^2y + 3x^2z + 9xyz = 152 \\\\ 2y^3 + 3xy^2 + 3y^2z = 20 \\\\ z^3 + 3xz^2 + 6yz^2 + 3xyz = 280 \\end{cases}$$\n\nCompute $x + y + z$."
+    },
+    "txo2024indivsB-p11": {
+      "answer": "204",
+      "md": "The silver ratio $\\varepsilon$ is defined as $\\varepsilon = \\sqrt{2} + 1$. Consider the sequence\n\n$$a_n = \\left\\lfloor \\varepsilon^n - \\frac{1}{(-\\varepsilon)^n} \\right\\rfloor$$\n\nfor all positive integers $n$. What is the sum of the first $3$ terms in the sequence that are prime?"
+    },
+    "txo2024indivsB-p12": {
+      "answer": "12",
+      "md": "If $x$, $y$, and $z$ are positive integers that satisfy\n\n$$3^z + \\log_3(16x+17) = y$$\n\n$$\\log_{27}(128) - y\\log_{27}(2) = \\log_3\\left(\\sqrt[3]{8x-5}\\right) - 3^{z-1}$$\n\nFind the sum of all possible values of $x + y + z$."
+    },
+    "txo2024indivsB-p13": {
+      "answer": "726",
+      "md": "Find the largest possible integer $x < 1000$ such that $601 \\mid x^2 + 1$ given that $601$ is prime."
+    },
+    "txo2024indivsB-p14": {
+      "answer": "493",
+      "md": "In acute $\\triangle ABC$, let $D, E, F$ lie on $BC, CA, AB$ respectively such that $DE \\perp AC$, $EF \\perp AB$, and $FD \\perp BC$. Let $D', E', F'$ be the intersections of the circumcircle of $\\triangle DEF$ with $BC, CA, AB$ respectively. If $[AE'F] = 4[CD'E] = 9[BDF'] = 16$, find the area of $\\triangle ABC$.\n\nNote: $[ABC]$ denotes the area of $ABC$."
+    },
+    "txo2024indivsB-p15": {
+      "answer": "16",
+      "md": "Let $\\triangle ABC$ be a triangle with $AB = 7$, $AC = 8$, and $BC = 9$ with point $D$ on $AB$ and $E$ on $AC$ such that $BD = 3$ and $CE = 6$. Let $O$ be the intersection of the perpendicular bisector of $DE$ with the angle bisector of $\\angle A$. Let $\\omega$ be the circle centered at $O$ with radius $OD$. Given that $F$ and $G$ are the two intersections of $\\omega$ with $BC$ and $FG = N$, find $N^4$."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_source": "TxO_Individual_round_A_QAS.pdf",
+  "_note": "One problem per page; page N holds problem 1.N. Every boxed answer was checked against the problems.flag column.",
+  "problems": {
+    "txo2024indivsA-p01": {
+      "answer": "69",
+      "md": "There are 2 types of vehicles in a parking lot: cars, which have 4 wheels, and motorcycles, which have 2 wheels. Assume that all cars and motorcycles are standard with no wheels removed or added. There are $200$ vehicles in total. Bavinesh counts $538$ wheels in total. How many cars are there?"
+    },
+    "txo2024indivsA-p02": {
+      "answer": "18",
+      "md": "Consider a quadrilateral $ABCD$ (vertices are in order) with $\\cos A = -\\sin\\left(90^\\circ - C\\right)$. The diagonals of $ABCD$ intersect at point $I$. If $BI = 6\\sqrt{6}$, $\\angle CDB = 45^\\circ$, and $\\angle ABD = 60^\\circ$, find the length of $AI$."
+    },
+    "txo2024indivsA-p03": {
+      "answer": "3840",
+      "md": "Bazif can paint a room in $6$ hours, Eric can paint a room in $8$ hours, and Ziwen can paint a room in $12$ hours. How long, in minutes, would it take the $3$ of them to paint $24$ rooms together, assuming each room is identical, that they do not need to rest, and that they work at a constant speed."
+    },
+    "txo2024indivsA-p04": {
+      "answer": "340",
+      "md": "Let $P(x)$ be a degree $5$ polynomial with a leading coefficient of $1$ and real coefficients. $P(x)$ has complex roots $3 + 4i$ and $4 - i$, and a remainder of $600$ when divided by $(x-1)$. Evaluate $P(2)$."
+    },
+    "txo2024indivsA-p05": {
+      "answer": "0",
+      "md": "What is the remainder when $2024^{2025} + 2026^{2025}$ is divided by $2025^2$?"
+    },
+    "txo2024indivsA-p06": {
+      "answer": "24",
+      "md": "Jonas writes down three real numbers on a blackboard that sum to $24$. Jonah then replaces every number on the board with the result when rounded to the nearest integer. What is the expected value of the new sum over all possible triples of numbers?"
+    },
+    "txo2024indivsA-p07": {
+      "answer": "92",
+      "md": "If $x^2 + y^2 = 25$ for real numbers $x$ and $y$, the minimum value of\n\n$$\\frac{50}{(7x)^2} + \\frac{(3x)^2}{y^2 + 25}$$\n\ncan be expressed as $\\frac{m}{n}$, where $m$ and $n$ are relatively prime, positive integers. Compute $m + n$."
+    },
+    "txo2024indivsA-p08": {
+      "answer": "31",
+      "md": "Alice and Bob play a game with a fair die numbered $1$ to $6$. In this game, someone possesses the <em>advantage</em>, and this alternates between players each round. The only way for the game to end is if the player with the <em>advantage</em> wins the round. To win the round, the player must roll a number strictly higher than their opponent's.\n\nFor example, if Alice has the <em>advantage</em> and she and Bob both roll a $5$, Bob now has the <em>advantage</em> in the next turn and Alice does not win. If, in the turn immediately after this, Bob rolls a $6$ and Alice rolls a $4$, Bob wins the game. If Alice starts with the <em>advantage</em>, let the probability that she wins the game be $\\frac{m}{n}$, where $m$ and $n$ are relatively prime, positive integers. Compute $m + n$."
+    },
+    "txo2024indivsA-p09": {
+      "answer": "601",
+      "md": "A sequence $a_1, a_2, a_3, \\dots$ is defined as follows: $a_1 = 1$, $a_2 = 3$, and $a_n = 2a_{n-1} - a_{n-2} + 2$ for $n \\ge 3$. Find $a_{25}$."
+    },
+    "txo2024indivsA-p10": {
+      "answer": "111",
+      "md": "In $\\triangle ABC$, $AB = 3$, $BC = 5$, and $AC = 7$. Let the incircle of $ABC$ be $\\omega_0$. Circle $\\omega_1$ is drawn inside $\\triangle ABC$ and outside $\\omega_0$, such that $\\omega_1$ is tangent to $\\omega_0$, $BC$, and $AC$. If the radius of $\\omega_1$ can be expressed as $\\frac{a\\sqrt{b} - c\\sqrt{d}}{e}$, where $a, b, c, d, e \\in \\mathbb{Z}^+$, $b$ and $d$ are not divisible by the square of any prime, and $\\gcd(a, c, e) = 1$, find $a + b + c + d + e$."
+    },
+    "txo2024indivsA-p11": {
+      "answer": "1107",
+      "md": "$\\triangle ABC$ satisfies $AB = AC$, and has circumcircle $\\omega$. A point $P$ lies on the arc $BC$ not containing $A$ such that $PB < PC$. Let $Q$ be the reflection of $P$ over point $B$, and suppose that $\\overline{AQ} \\perp \\overline{BQ}$. Given that $AB = 7$ and $AQ = 5$, the area of $\\triangle ABC$ can be expressed as $\\frac{a\\sqrt{b}}{c}$, where $a$, $b$, and $c$ are positive integers such that $a$ and $c$ are relatively prime, and $b$ is not divisible by the square of any prime, find $a + b + c$."
+    },
+    "txo2024indivsA-p12": {
+      "answer": "24",
+      "md": "Let $F_n$ be defined recursively such that $F_n = F_{n-1} + F_{n-2}$ (the Fibonacci sequence), and $F_1 = F_2 = 1$.\n\nNow define $S_n$ such that:\n\n$$S_n = \\sum_{i=1}^{n} F_i^2$$\n\nFind the least $n$ such that $100 \\mid S_n$."
+    },
+    "txo2024indivsA-p13": {
+      "answer": "102",
+      "md": "Circles $\\omega_1$ and $\\omega_2$ intersect at points $X_1$ and $X_2$. A line tangent to circles $\\omega_1$ and $\\omega_2$ at $A$ and $B$, respectively, is closer to $X_1$ than $X_2$. The line through $X_1$ parallel to $AB$ intersect $\\omega_1$ and $\\omega_2$ at $D$ and $C$, respectively, different from $X_1$. $E$ is the intersection of $DA$ and $CB$. If $EC = 12$, $CD = 18$, $DE = 10$. If the length of $X_1X_2$ can be expressed as $\\frac{a\\sqrt{b}}{c}$, where $a, b$, and $c$ are positive integers and $\\gcd(a, c) = 1$, find $a + b + c$."
+    },
+    "txo2024indivsA-p14": {
+      "answer": "56",
+      "md": "Let $N$ be the number of strings of length $7$ such that each character is in the set $\\{A, B, C, D\\}$, and that given any four consecutive characters from the string, they are not all distinct. Find the remainder when $N$ is divided by $100$.\n\n(For example, $ABCBBDA$ is valid, as out of $ABCB$, $BCBB$, $CBBD$, and $BBDA$, each of them contain at least one duplicate letter, but $ABCDABB$ is invalid, because the letters in $BCDA$ are all distinct.)"
+    },
+    "txo2024indivsA-p15": {
+      "answer": "81",
+      "md": "A set $\\mathcal{S}$ has $2024$ elements. Suppose that the number of tuples of sets $(S_1, S_2, \\dots, S_{15})$ that satisfy the following conditions is $k$:\n\n<ul><li>Each set $S_i$ is a subset of $\\mathcal{S}$.</li><li>For every even $i$, $S_i$ contains both $S_{i-1}$ and $S_{i+1}$.</li></ul>\n\nFind the remainder when $k$ is divided by $100$."
+    }
+  }
+}

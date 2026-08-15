@@ -1,0 +1,62 @@
+{
+  "_source": "TxO_team_round_QAS.pdf",
+  "_note": "Problems 17-30. The answers on p11/p19/p20/p21 disagree with problems.flag; the value recorded here is the one printed in the source document, and verify.py reports the difference rather than hiding it.",
+  "problems": {
+    "txo2024team-p17": {
+      "answer": "22",
+      "md": "There exist $N$ functions $P : \\{1, 2, 3, \\dots, 9\\} \\to \\{1, 2, 3, \\dots, 9\\}$ such that\n\n$$P(1)^1 \\cdot P(2)^2 \\cdot P(3)^3 \\cdot P(4)^4 = 2025.$$\n\nFind the number of factors of $N$."
+    },
+    "txo2024team-p18": {
+      "answer": "66",
+      "md": "Let $\\mathcal{S}$ be the set of ordered pairs $(a, b)$ such that $a$ and $b$ are positive integers and\n\n$$a^2 + 7a + 26 = ab + 2b.$$\n\nFind\n\n$$\\sum_{(a,b) \\in \\mathcal{S}} (a+b).$$"
+    },
+    "txo2024team-p19": {
+      "answer": "3184",
+      "md": "Two quadratics $p(x)$ and $q(x)$ have all of their coefficients selected from the set $\\{1, 2, 3, \\dots, 10\\}$ such that $p(a) \\equiv q(a) \\pmod 3$ for all integers $a$. Given that $p(x) - q(x)$ has exactly one real root, how many pairs $(p(x), q(x))$ exist?"
+    },
+    "txo2024team-p20": {
+      "answer": "5",
+      "md": "Charlie is in a slap battle with $4$ other people. Starting from Charlie, they take turns choosing someone to slap. When the players decide who to slap, each other player has an equal chance to get slapped, except for the player who just slapped them, who is half as likely as the others to get slapped. What is the expected number of slaps that will occur before Charlie gets slapped for the first time (not counting the slap on Charlie)?"
+    },
+    "txo2024team-p21": {
+      "answer": "10",
+      "md": "In a room, there are $5$ light bulbs turned off, each paired up with a button. At the end of every minute, Alice presses a button and turns the corresponding light bulb on. The button can be pressed even if the light is currently on. If $n$ is the total number of times a button was pressed, the corresponding light bulb will inexplicably switch back off $n^2$ minutes after the latest button press. Following optimal strategy, what is the minimum amount of time until Alice is able to turn on all lights, even if just for a moment?"
+    },
+    "txo2024team-p22": {
+      "answer": "16",
+      "md": "Compute:\n\n$$\\left| 2\\left( \\frac{1 + \\sin\\frac{2\\pi}{9} + i\\cos\\frac{2\\pi}{9}}{1 + \\sin\\frac{2\\pi}{9} - i\\cos\\frac{2\\pi}{9}} \\right)^3 \\right|^4$$"
+    },
+    "txo2024team-p23": {
+      "answer": "3",
+      "md": "One vertex of a square with side length $5$ is also the center of an equilateral triangle with side length $4$. If the expected value of the overlap area between the two shapes is $E$, compute $E^2$."
+    },
+    "txo2024team-p24": {
+      "answer": "2530",
+      "md": "Find the value of\n\n$$\\sum_{\\substack{x,y \\in \\mathbb{N} \\\\ 2 \\mid x+y}} \\frac{2024}{3^x 5^y},$$\n\nwhere $\\mathbb{N}$ is the set of nonnegative integers."
+    },
+    "txo2024team-p25": {
+      "answer": "37",
+      "md": "In triangle $ABC$, $AB = 24$ and $\\angle C = 60^\\circ$. The largest value of $2AC + BC$ can be written as $a\\sqrt{b}$, where $a$ and $b$ are positive integers and $b$ is not divisible by the square of any prime. Find $a + b$."
+    },
+    "txo2024team-p26": {
+      "answer": "0",
+      "md": "The bottom layer of a number pyramid is constructed using the numbers\n\n$$\\sin^2(90^\\circ), \\sin^2(89^\\circ), \\sin^2(88^\\circ) \\dots \\sin^2(0^\\circ)$$\n\nin that order. Each subsequent row above is constructed by taking the absolute value of the difference of adjacent elements in the previous row. Find the value at the top of the pyramid."
+    },
+    "txo2024team-p27": {
+      "answer": "10",
+      "md": "An easter egg is hidden within a cell of the $6 \\times 6$ grid. You are trying to find it, so on any move you can dig up a cell in the grid. If the egg is in that cell, you win. If the cell is directly adjacent (sharing exactly one edge) to the cell with the egg, then you see a footprint. What is the minimum number of digs you have to make to guarantee a win?"
+    },
+    "txo2024team-p28": {
+      "answer": "26",
+      "md": "$N$ students take the OIME, which has $10$ questions, each of which a student can either get right or wrong. If no two students answered the exact same set of questions correctly, and in every group of $5$ students at least one of them answered each question correctly, what is the maximum value of $N$?"
+    },
+    "txo2024team-p29": {
+      "answer": "1044",
+      "md": "Let $a_1$, $a_2$, $a_3$, $\\dots$, $a_n$ be a sequence satisfying the following properties:\n\n<ul><li>$a_1 = 1$</li><li>For each positive integer $n > 1$, $a_n$ is the smallest positive integer such that there do not exist (not necessarily distinct) positive integers $i, j < n$ with $a_i - a_j = a_j - a_n$.</li></ul>\n\nFind the sum of the first $24$ terms in this sequence."
+    },
+    "txo2024team-p30": {
+      "answer": "380",
+      "md": "Suppose there is a sequence of numbers $S = \\{a_1, a_2, a_3, \\cdots, a_n\\}$. Define $\\Delta S = \\{a_2 - a_1, a_3 - a_2, \\cdots, a_n - a_{n-1}\\}$. If all elements of $\\Delta(\\Delta(\\Delta S)) = 1$ and $a_4 = a_9 = a_{96} = 0$, find $|a_1|$."
+    }
+  }
+}

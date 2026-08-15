@@ -1,0 +1,70 @@
+{
+  "_source": "TxO_team_round_QAS.pdf",
+  "_note": "One problem per page; page N holds problem 1.N. Split across two files only to keep each readable. Answers checked against problems.flag.",
+  "problems": {
+    "txo2024team-p01": {
+      "answer": "185",
+      "md": "Given that $\\gcd(10101, 407) = 37$, find $2 \\cdot \\left[\\gcd\\left(407, 10101^{407}\\right) + \\gcd\\left(10101, 407^{10101}\\right)\\right] + \\gcd(10101, 9694)$."
+    },
+    "txo2024team-p02": {
+      "answer": "251",
+      "md": "A positive $3$-digit base ten integer is chosen randomly. The probability that this base-10 string is not valid in base $7$ (For example the string $547_7$ is invalid) can be expressed as $\\frac{a}{b}$, where $a$ and $b$ are relatively prime positive integers. Compute $a + b$."
+    },
+    "txo2024team-p03": {
+      "answer": "19",
+      "md": "In $\\triangle TXO$, points $G$ and $L$ are on sides $TO$ and $XO$, respectively, and points $E$ and $B$ are on side $TX$ with $E$ closer to $X$. Cevians $OB$ and $XG$ intersect at $P$, and $XG$ intersects transversal $EL$ at $Q$. As well, $BE = 3$, $TG = TB = XL = LO = 6$, and $EX = OG = 9$. If the value of $\\frac{QX}{PG}$ can be expressed as $\\frac{a}{b}$, where $a$ and $b$ are relatively prime, positive integers, compute $a + b$."
+    },
+    "txo2024team-p04": {
+      "answer": "1764",
+      "md": "Let $x$ be a positive, even, four digit integer such that the sum of the digits of $x$ is equal to $26$. Find the maximum possible product of digits of $x$."
+    },
+    "txo2024team-p05": {
+      "answer": "52",
+      "md": "Consider a circle with radius $2$ and center $O$. The center of a second circle $P$ with radius $1$ is picked inside the first circle at random. Given that the two circles intersect at $2$ points, the probability that the distance between the two points of intersection is more than $1$ can be expressed as $\\frac{\\sqrt{a}-b}{c}$, where $a$, $b$, and $c$ are positive integers with $b$ and $c$ relatively prime. Find $a + b + c$."
+    },
+    "txo2024team-p06": {
+      "answer": "1",
+      "md": "$f$ is a function over the real numbers satisfying $f(xy) + f(f(x)y) + f(f(y)x) = 3$. Find $f(1)$."
+    },
+    "txo2024team-p07": {
+      "answer": "246",
+      "md": "Compute the absolute value of the coefficient of $x^6$ in the expression\n\n$$\\left(1 - 3x^2\\right)^5 \\cdot \\left(1 + 2x^3\\right)^4$$"
+    },
+    "txo2024team-p08": {
+      "answer": "17",
+      "md": "Consider the open interval from $0$ to $5$ on a number line. Two distinct points $x$ and $y$ are chosen at random on the open interval with no restrictions. These points divide the number line into $3$ regions $a$, $b$, and $c$ from left to right. The probability that $a < 2b < c$ can be expressed as $\\frac{m}{n}$, where $m$ and $n$ are relatively prime, positive integers. Compute the value of $m + n$."
+    },
+    "txo2024team-p09": {
+      "answer": "1",
+      "md": "The function $6x^{12} + 3x^3 + 2$ is divided by $x + 2$, producing a quotient and a remainder. The quotient is then divided by $x + 2$ again to produce another quotient and remainder. This process is repeated until the new quotient is a constant. Compute the absolute value of the sum of all the remainders that appear during this process."
+    },
+    "txo2024team-p10": {
+      "answer": "1166",
+      "md": "Let $\\triangle ABC$ have side lengths $10$, $17$, and $21$. Suppose that square $ABX_1X_2$ is constructed such that $X_1$ and $C$ lie on the opposite side of $\\overleftrightarrow{AB}$. Construct $BCY_1Y_2$, and $CAZ_1Z_2$ similarly.\n\nDenote the pairwise intersections of $\\overleftrightarrow{X_1X_2}$, $\\overleftrightarrow{Y_1Y_2}$, $\\overleftrightarrow{Z_1Z_2}$ as $J, K, L$, and denote pairwise intersections of $\\overleftrightarrow{X_1Y_2}$, $\\overleftrightarrow{Y_1Z_2}$, $\\overleftrightarrow{Z_1X_2}$ as $P, Q, R$.\n\nFind the shared area between triangles $JKL$ and $PQR$."
+    },
+    "txo2024team-p11": {
+      "answer": "41",
+      "md": "How many non-empty subsets $\\mathcal{S}$ of $\\{1, 2, 3, 4, 5, 6, 7, 8, 9\\}$ are there such that no element of $\\mathcal{S}$ is relatively prime to all other elements in $\\mathcal{S}$?\n\nNote: one element sets do not satisfy these conditions."
+    },
+    "txo2024team-p12": {
+      "answer": "1011",
+      "md": "Given a polynomial $x^5 + ax^3 + bx^2 + cx + 2024$ with only integer roots, find the sum of all possible values of $a + b + c$."
+    },
+    "txo2024team-p13": {
+      "answer": "60",
+      "md": "Let $a, b, c, d$ be non-negative reals such that $a + b + c + d = 12$. If the sum of the maximum and the minimum value of:\n\n$$\\sqrt{a+1} + \\sqrt{2b+1} + \\sqrt{3c+1} + \\sqrt{6d+1}$$\n\ncan be expressed as $p + \\sqrt{q} + r\\sqrt{s}$, where $p$, $q$, $r$, and $s$ are positive integers, and $q$ and $s$ are not divisible by the square of any prime, compute $p + q + r + s$."
+    },
+    "txo2024team-p14": {
+      "answer": "756",
+      "md": "In cyclic quadrilateral $ABCD$, we have $AB = AD$ and $AC = BC$. Denote the incenter of $\\triangle ABC$ as $I$. Suppose that $I$ lies on $\\overline{BD}$ and that $AI = 24$. Then, $BC$ can be expressed as $p + \\sqrt{q}$ where $p$ and $q$ are positive integers. Compute $p + q$."
+    },
+    "txo2024team-p15": {
+      "answer": "3969",
+      "md": "Let $n = \\frac{\\left(2^{11}\\right)!}{\\left(2^{6}\\right)!}$ and let $k$ be a randomly chosen positive factor of $n$. The probability that $k$ is even can be expressed as $\\frac{a}{b}$, where $a$ and $b$ are relatively prime positive integers. Compute $a + b$."
+    },
+    "txo2024team-p16": {
+      "answer": "5",
+      "md": "Cities $A$, $B$, $C$, $D$, $W$, and $L$ are located in the country of Portaland. A one-way magic portal exists in each of the cities $A$, $B$, $C$, and $D$. A portal code shows a portal's destinations and their corresponding probability. The format of portal codes is Portal $M$: $(N, P, Q)$, which represents that by taking the portal in city $M$, the probability of travelling to cities $N$, $P$, $Q$ are $\\frac{1}{2}$, $\\frac{1}{3}$, and $\\frac{1}{6}$, respectively. The portal codes of the four portals are as follows:\n\n<ul><li>Portal $A$: $(B, C, D)$</li><li>Portal $B$: $(C, W, L)$</li><li>Portal $C$: $(D, W, L)$</li><li>Portal $D$: $(A, W, L)$</li></ul>\n\nIf Mike starts in city $A$ and continually takes portals until he reaches a city without a portal, the probability that he ends up in city $W$ can be expressed as $\\frac{x}{y}$, where $x$ and $y$ are relatively prime positive integers. Compute $x + y$."
+    }
+  }
+}

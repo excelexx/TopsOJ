@@ -1,0 +1,42 @@
+{
+  "_source": "TxO_Guts_Round.pdf",
+  "_note": "Sets 1-3, PDF pages 1-9. Answers checked against problems.flag.",
+  "problems": {
+    "txo2024guts-s1p1": {
+      "answer": "80",
+      "md": "In acute $\\triangle ABC$, let $O$ be its circumcenter. Let $\\angle ABC = 30^\\circ$ and let $D$ be a point on $AB$ such that $\\angle DCO = \\angle OCB = 20^\\circ$. Find the measure of $\\angle ODC$ in degrees."
+    },
+    "txo2024guts-s1p2": {
+      "answer": "20",
+      "md": "Anna is performing some scientific experiments. For reasons unknown to mankind, she has $100$ litres of water. She starts by replacing $20$ litres of water with pure vinegar. Next, Anna replaces $25$ litres of the new mixture with pure water. If the ratio of vinegar to water in the final mixture is $\\frac{a}{b}$, where $a$ and $b$ are relatively prime, positive integers, find $a + b$.\n\n(Assume that the vinegar is uniformly spread across the mixture)."
+    },
+    "txo2024guts-s1p3": {
+      "answer": "17",
+      "md": "Equilateral triangles $AWX$ and $BXY$ are constructed outside of a square $WXYZ$. Given that $WX = 2$ and that the area of $ABYZW$ can be expressed as $a + \\sqrt{b}$ for positive integers $a$ and $b$, compute $a + b$."
+    },
+    "txo2024guts-s2p1": {
+      "answer": "24",
+      "md": "How many terms in the expansion of\n\n$$\\left(x\\sqrt[88]{5} + \\frac{\\sqrt[44]{10}}{x^2}\\right)^{2024}$$\n\nhave integer coefficients?"
+    },
+    "txo2024guts-s2p2": {
+      "answer": "875",
+      "md": "Two positive integers $m$ and $n$, with $m < n$, satisfy $m^2 + n^2 = 1850$. If $m + n$ is divisible by $5$, compute $mn$."
+    },
+    "txo2024guts-s2p3": {
+      "answer": "91",
+      "md": "Positive primes $p, q$, and $r$ satisfy $p^3 - 7qr = 189$. Compute $p(q+r)$."
+    },
+    "txo2024guts-s3p1": {
+      "answer": "90",
+      "md": "Lines $l_1$, $l_2$, and $l_3$ pass through the centroid of $\\triangle ABC$ and are parallel to $AB$, $BC$, and $CA$ respectively. These lines intersect $\\triangle ABC$ at six distinct points, which form hexagon $PIEYON$. If the area of $PIEYON$ is $60$, what is the area of $\\triangle ABC$?"
+    },
+    "txo2024guts-s3p2": {
+      "answer": "10",
+      "md": "A frog is sitting on the first of $9$ lily pads in a straight line. The frog is able to make jumps (only forward) of lengths $1$, $2$, or $3$. In how many different ways can the frog jump from the first pad to the last, given that the order does not matter? (i.e. a jump sequence of $3, 2, 3$ is the exact same as a jump sequence of $2, 3, 3$)."
+    },
+    "txo2024guts-s3p3": {
+      "answer": "44",
+      "md": "Let there be $6$ magical fish that in a tank, $3$ of them are male, and $3$ of them are female. A breeder arbitrarily puts the $6$ fish into $3$ fish bowls such that each bowl houses $2$ fish. If the two fish in each bowl are of opposite sex, they instantly fall in love (W Rizz) and immediately give birth to a baby fish. Otherwise, nothing will happen. If the expected value of the total number of fish, after they are placed into their bowls, allowed to fall in love, and give birth, can be expressed as $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers, find $m + n$."
+    }
+  }
+}

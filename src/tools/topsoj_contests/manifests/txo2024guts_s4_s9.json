@@ -1,0 +1,78 @@
+{
+  "_source": "TxO_Guts_Round.pdf",
+  "_note": "Sets 4-9, PDF pages 10-28. s4p1 and s6p1 disagree with problems.flag; the value here is the one printed in the source and verify.py reports the difference. s9p1's figure is staged as /static/txoguts-s9p1.png and attached by sources.FIGURES.",
+  "problems": {
+    "txo2024guts-s4p1": {
+      "answer": "96",
+      "md": "A cat walks from $(0,0)$ to $(11,7)$ on the coordinate plane in $20$ steps. On each step, the cat walks one unit in the positive or negative, $x$ or $y$ direction (so it can walk in all $4$ cardinal directions). Let $m$ be the number of possible paths that the cat could take if it cannot turn $180^\\circ$ while changing direction. Compute the number of positive factors of $m$."
+    },
+    "txo2024guts-s4p2": {
+      "answer": "60",
+      "md": "If $x$ is a positive integer that satisfies $37 \\mid 3x^2 + 5x + 9$, find the sum of all possible remainders of $x$ when it is divided by $37$."
+    },
+    "txo2024guts-s4p3": {
+      "answer": "6",
+      "md": "For all positive integers $n$, let the $n^{\\text{th}}$ golden circle be the circle with diameter $(0,0)$ to $\\left(\\frac{1}{2^{n-1}}, 0\\right)$. If the area of the region of points that are enclosed within an odd number of golden circles can be written as $\\frac{m\\pi}{n}$, where $m$ and $n$ are relatively prime positive integers, find $m + n$."
+    },
+    "txo2024guts-s5p1": {
+      "answer": "50",
+      "md": "Find the area of the region bounded by the graph of $\\left|x + |y|\\right| + |x| = 5$."
+    },
+    "txo2024guts-s5p2": {
+      "answer": "120",
+      "md": "Kayla is learning about triangle congruence, but has not learned about SSA yet. She is given two triangles $\\triangle ABC$ and $\\triangle DEF$ such that $AB = DE = 25$, $BC = EF = 17$, and $\\angle A = \\angle D$. When calculating the positive difference between the areas of the two triangles, she gets an answer of $0$. However, Kayla's teacher informs her of her mistake, and states, \u201cTriangle $ABC$ and triangle $DEF$ can be different, and in fact, the length of one of $AC$ and $DF$ is exactly $16$ greater than the other!\u201d With this information, help Kayla calculate the desired answer."
+    },
+    "txo2024guts-s5p3": {
+      "answer": "12",
+      "md": "Two circles centered at $O_1$ and $O_2$ intersect at $A$ and $B$, and a common external tangent closer to $A$ intersects the two circles at $C$, $D$, where $C$ is on the circle with center $O_1$. The extension of segment $BA$ intersects $CD$ at $E$. If $O_1O_2 = 10$, $O_1C = 6$, and $O_2D = 14$, then $AE$ can be written as $a - b\\sqrt{c}$, where $a$, $b$, and $c$ are positive integers with $c$ not divisible by the square of any prime. Find $a + b + c$."
+    },
+    "txo2024guts-s6p1": {
+      "answer": "36",
+      "md": "Find the number of ways to write $0, 1, 2, \\dots, 8$ in a $3 \\times 3$ grid such that the numbers in each row and each column sum to a multiple of $6$."
+    },
+    "txo2024guts-s6p2": {
+      "answer": "7840",
+      "md": "An apple orchard has several types of apple trees, specifically: two different red species, and one green species. Every tree in the orchard must produce one and only one of these $3$ types of apples. $50\\%$ of the trees in the orchard produce one of the red apple species, and $20\\%$ produce the other red species. Apples of the same colour are indistinguishable and there are always enough apples on each tree for them to pick from. If someone were to pick a tree three times, and pick one apple from the tree each time it was chosen, let $P$ be the probability they get at least two red apples. Find the value of $10000P$."
+    },
+    "txo2024guts-s6p3": {
+      "answer": "3072",
+      "md": "In rectangle $ABCD$, denote $O$ as the center of the circle circumscribing $ABCD$, and let $E \\neq B$ be the point on $\\overline{AB}$ such that $E$ lies on the circumcircle of $\\triangle OBC$. Given that $OE = 3$ and $AE = 5$, and the area of $ABCD$ is $K$, compute $100K$."
+    },
+    "txo2024guts-s7p1": {
+      "answer": "16",
+      "md": "An equilateral triangle $ABC$ with side length $\\sqrt{3}$ is drawn in the plane. Two congruent circles $\\omega_1$ and $\\omega_2$ are drawn internally tangent to the circumcircle of $ABC$ at $B$ and $C$, respectively. As well, $\\omega_1$ and $\\omega_2$ are externally tangent at some point. Circle $\\omega_3$ is drawn in the interior of $ABC$ such that it is tangent to $AB$, $AC$ and externally tangent to $\\omega_1$, and $\\omega_2$. The radius of $\\omega_3$ can be written as $a - \\sqrt{\\sqrt{b} - c}$, where $a$, $b$, and $c$ are positive integers. Find the value of $a + b + c$."
+    },
+    "txo2024guts-s7p2": {
+      "answer": "18",
+      "md": "Given\n\n$$x = 3 + \\cfrac{2x^2 - 1}{3 + \\cfrac{2x^3 - x}{3x + 2x^2 - 1}}$$\n\nthe largest real solution can be written as $\\frac{\\sqrt{a} - b}{c}$, where $a$, $b$, and $c$ are positive integers with $a$ not divisible by the square of any prime. Compute $a + b + c$."
+    },
+    "txo2024guts-s7p3": {
+      "answer": "72",
+      "md": "Compute the number of integer solutions $(x, y)$ such that $x^3 - y^3 + x^2y - xy^2 = 162 \\cdot 10^6$."
+    },
+    "txo2024guts-s8p1": {
+      "answer": "44",
+      "md": "Consider a tangential quadrilateral $ABCD$ with $AB = 4$, $BC = 9$, $CD = 13$, and $DA = 8$. Let $I$ be the center of the inscribed quadrilateral. Draw perpendiculars from $I$ to $AB$, $BC$, $CD$, $DA$, and let them be $H_A, H_B, H_C, H_D$ respectively. If the length of $AH_A$ to maximize $[ABCD]^2$ can be written as $\\frac{m}{n}$, where $\\gcd(m,n) = 1$, find $m + n$."
+    },
+    "txo2024guts-s8p2": {
+      "answer": "19",
+      "md": "Real numbers $x$, $y$, $z$ satisfy the following conditions:\n\n<ol><li>$-1 \\le x \\le y \\le z \\le 1$</li><li>$x \\ge \\frac{1}{2}$, or $x + y \\ge \\frac{2}{3}$, or $x + y + z \\ge \\frac{3}{2}$</li></ol>\n\nLet $\\max\\left(\\min\\left(\\{y-x, z-y, 1-z\\}\\right)\\right) = \\frac{p}{q}$, for relatively prime positive integers $p$ and $q$. Compute $p + q$."
+    },
+    "txo2024guts-s8p3": {
+      "answer": "19",
+      "md": "Munch wants to scam people in a carnival game! However, all the people are smart, so he has to make the game fair (by fair, the expected amount of money Munch makes is $0$). Jerry, being bored, decides to play the game. The game is played as shown below:\n\n<ol><li>Jerry chooses a polygon (or line) $\\Gamma$.</li><li>Jerry pays some amount of money to Munch.</li><li>Jerry throws the polygon onto an infinite square grid of horizontal lines spaced $1$ unit apart and vertical lines spaced $1$ unit apart.</li><li>Munch pays Jerry the number of intersections of $\\Gamma$ with the lines on the grid.</li></ol>\n\nFirst, Jerry gives Munch an equilateral triangle with side length $1$, and pays $\\frac{6}{\\pi}$. Then, Jerry gives Munch a regular octagon, and pays $\\frac{32}{\\pi}$. If the area of the octagon is $K$, find $\\lfloor K \\rfloor$."
+    },
+    "txo2024guts-s9p1": {
+      "answer": "462",
+      "md": "Several $1 \\times 1 \\times 1$ cubes are stacked into an <em>isosceles 6-staircase</em> where each layer is a staircase pattern (see below) of size one less than the one below it.\n\nThe entire shape is depicted on the right. How many rectangular prisms can be formed by taking a subset of the cubes in this shape?"
+    },
+    "txo2024guts-s9p2": {
+      "answer": "52",
+      "md": "Let $ABC$ be a triangle with $AB = 16$, $CA = 11$, $BC = 7$. The incircle touches $AB$ and $BC$ at $F$ and $D$, respectively. Let $X$ be a point on segment $AF$ and let $DX$ intersect $CF$ at $G$. Let $BG$ and $AC$ intersect at $H$. $XH$ is parallel to $FC$. Let $HC$ be $\\frac{a}{b}$ where $a$ and $b$ are relatively prime positive integers. Find $a + b$."
+    },
+    "txo2024guts-s9p3": {
+      "answer": "15309",
+      "md": "Let $a > b$ be positive integers such that $\\gcd(2b+1, 2a-1) = 3$ and $3^8 \\mid (a-b)^{a+b} - 1$. Compute the minimum possible value of $a^2 - b^2$."
+    }
+  }
+}

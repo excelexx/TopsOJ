@@ -1,0 +1,106 @@
+{
+  "_source": "TopsOJ_Mock_AMC_12_2024.pdf",
+  "_note": "2024 Mock AMC 12 (DB ids 2024_mock_amc12-*), one problem per page. Several problems are shared with the 2024 Mock AMC 10, as is normal for an AMC pair. Problem 23 is the same statement as Mock AMC 10 problem 25 and carries the same erratum; both are stored with flag 'F', i.e. voided.",
+  "problems": {
+    "2024_mock_amc12-p01": {
+      "answer": "C",
+      "md": "Find the number of terms in the following arithmetic sequence:\n\n$$4.75, 5.25, 5.75, 6.25, \\dots, 100.25$$\n\n$\\textbf{(A) }96\\qquad\\textbf{(B) }191\\qquad\\textbf{(C) }192\\qquad\\textbf{(D) }193\\qquad\\textbf{(E) }100$"
+    },
+    "2024_mock_amc12-p02": {
+      "answer": "B",
+      "md": "Points $A$ and $B$ are on a circle with center $O$ such that $AB = 20$. Point $M$ is the midpoint of the chord $AB$. The perpendicular bisector of $AB$ intersects the circle at $C$ and $D$. If $CM = 10$, find $MD$.\n\n$\\textbf{(A) }8\\qquad\\textbf{(B) }10\\qquad\\textbf{(C) }12\\qquad\\textbf{(D) }14\\qquad\\textbf{(E) }16$"
+    },
+    "2024_mock_amc12-p03": {
+      "answer": "E",
+      "md": "Ivan and Owen are playing a game, where the goal is to move a cart from the top-left cell to the bottom-right cell of an $80 \\times 80$ board without moving the cart out of the board. Without changing columns, Ivan can move the cart down $1, 2$, or $3$ rows. Owen can move the cart right $1, 2$, or $3$ columns without changing rows. If a player can't move, they lose. Given that Ivan moves first and both play optimally, find the minimum number of moves that Ivan can make to guarantee his win.\n\n$\\textbf{(A) }39\\qquad\\textbf{(B) }40\\qquad\\textbf{(C) }77\\qquad\\textbf{(D) }78\\qquad\\textbf{(E) }\\text{It is impossible for Ivan to win the game.}$"
+    },
+    "2024_mock_amc12-p04": {
+      "answer": "B",
+      "md": "Consider sets $\\mathcal{A}$ and $\\mathcal{B}$. Set $\\mathcal{A}$ contains $12$ elements, exactly $4$ of which are also in $\\mathcal{B}$. If the union of $\\mathcal{A}$ and $\\mathcal{B}$ contains $24$ elements, find the number of elements in $\\mathcal{B}$ but not $\\mathcal{A}$.\n\n$\\textbf{(A) }20\\qquad\\textbf{(B) }12\\qquad\\textbf{(C) }24\\qquad\\textbf{(D) }8\\qquad\\textbf{(E) }0$"
+    },
+    "2024_mock_amc12-p05": {
+      "answer": "E",
+      "md": "Shiro has $26$ unique blocks arranged in a circle and wants to add $5$ stickers to the blocks, labelled $1, 2, 3, 4, 5$. He starts by choosing any starting block to add the first sticker to. Each subsequent sticker must be separated from the previous one by no more than $4$ blocks. A block may have multiple stickers but the same block cannot be chosen consecutively. How many distinct combinations of blocks and stickers are possible?\n\n$\\textbf{(A) }16250\\qquad\\textbf{(B) }2600000\\qquad\\textbf{(C) }100000\\qquad\\textbf{(D) }11881376\\qquad\\textbf{(E) }260000$"
+    },
+    "2024_mock_amc12-p06": {
+      "answer": "A",
+      "md": "Sandy is a zookeeper in charge of the monkey enclosures. She has three types of monkeys: red, green, and blue. Blue monkeys are aggressive towards other blue monkeys, red monkeys are aggressive towards any non-red monkey, green monkeys are neutral, and if any monkey is aggressive towards another, they will attack and start a fight. Given that Sandy has at least one of each monkey, what is the maximum amount of blue monkeys Sandy can own such that they can be placed into $2024$ enclosures without any fights breaking out?\n\n$\\textbf{(A) }2023\\qquad\\textbf{(B) }2024\\qquad\\textbf{(C) }4048\\qquad\\textbf{(D) }8096\\qquad\\textbf{(E) }\\text{Sandy can own an infinite amount of blue monkeys}$"
+    },
+    "2024_mock_amc12-p07": {
+      "answer": "D",
+      "md": "Let $A(0,0)$ and $B(10,0)$ be two adjacent vertices of a regular dodecagon (12-sided polygon). There exists a third vertex $C \\neq A$ that is adjacent to $B$. The coordinates of $C$ can be either $\\left(a + b\\sqrt{c}, d\\right)$ or $\\left(a + b\\sqrt{c}, e\\right)$, where $a, b, c, d, e$ are integers and $c$ is not divisible by the square of any prime. Find $a + b + c + d + e$.\n\n$\\textbf{(A) }12\\qquad\\textbf{(B) }28\\qquad\\textbf{(C) }23\\qquad\\textbf{(D) }18\\qquad\\textbf{(E) }13$"
+    },
+    "2024_mock_amc12-p08": {
+      "answer": "C",
+      "md": "Two distinct tiles are chosen on an empty chessboard (an $8 \\times 8$ grid). If two identical rooks are placed on these tiles, find the probability that they attack each other. (Two rooks attack each other if and only if they are in the same row or same column).\n\n$\\textbf{(A) }\\frac{3}{7}\\qquad\\textbf{(B) }\\frac{7}{9}\\qquad\\textbf{(C) }\\frac{2}{9}\\qquad\\textbf{(D) }\\frac{16}{63}\\qquad\\textbf{(E) }\\frac{7}{32}$"
+    },
+    "2024_mock_amc12-p09": {
+      "answer": "C",
+      "md": "Find the sum of the digits of $N$, if $N$ is the number of positive integer divisors of $202^{49999}$ (including itself) that are not divisors of $202^{49998}$.\n\n$\\textbf{(A) }1\\qquad\\textbf{(B) }44\\qquad\\textbf{(C) }45\\qquad\\textbf{(D) }40\\qquad\\textbf{(E) }5$"
+    },
+    "2024_mock_amc12-p10": {
+      "answer": "C",
+      "md": "How many permutations of the word $TOPSOJ$ do not contain the words “$TOPS$” or “$OJ$” in them? For example, $TOPSJO$ and $TOJPOS$ are invalid, while $TOSPJO$ is valid.\n\n$\\textbf{(A) }216\\qquad\\textbf{(B) }234\\qquad\\textbf{(C) }236\\qquad\\textbf{(D) }594\\qquad\\textbf{(E) }596$"
+    },
+    "2024_mock_amc12-p11": {
+      "answer": "B",
+      "md": "The polynomial expression $x^4 - 14x^3 + ax^2 - bx + 36$ has exactly two positive integer roots of multiplicity $2$, for $a, b \\in \\mathbb{R}$. What is $a + b$?\n\n$\\textbf{(A) }132\\qquad\\textbf{(B) }145\\qquad\\textbf{(C) }168\\qquad\\textbf{(D) }185\\qquad\\textbf{(E) }200$"
+    },
+    "2024_mock_amc12-p12": {
+      "answer": "B",
+      "md": "Find the area of the region bounded by the following graphs\n\n$$f(x) = |x-1| + |x-3| + |x-4|$$\n\n$$g(x) = -x + 8$$\n\n$\\textbf{(A) }6\\sqrt{2}\\qquad\\textbf{(B) }6\\qquad\\textbf{(C) }3\\sqrt{2}\\qquad\\textbf{(D) }4\\sqrt{2}\\qquad\\textbf{(E) }3$"
+    },
+    "2024_mock_amc12-p13": {
+      "answer": "D",
+      "md": "In $\\triangle ABC$, $\\angle ABC = 65^\\circ$ and $\\angle ACB = 35^\\circ$. Let $O$ be its circumcenter and let $D$ be the base of the altitude from $A$. If $E$ is the intersection point of $AD$ and $OB$, find the measure of $\\angle OED$ in degrees.\n\n$\\textbf{(A) }65^\\circ\\qquad\\textbf{(B) }80^\\circ\\qquad\\textbf{(C) }95^\\circ\\qquad\\textbf{(D) }100^\\circ\\qquad\\textbf{(E) }120^\\circ$"
+    },
+    "2024_mock_amc12-p14": {
+      "answer": "D",
+      "md": "Suppose that $d_1$ is a divisor of $2024^4$ such that if a second divisor $d_2 \\neq d_1$ were chosen at random, there would be a $\\frac{1}{3}$ chance that $d_1d_2$ is a factor of $2024^4$ as well. Given that the sum of all possible $d_1$ is $S$, how many factors does $S$ have?\n\n$\\textbf{(A) }18\\qquad\\textbf{(B) }36\\qquad\\textbf{(C) }48\\qquad\\textbf{(D) }96\\qquad\\textbf{(E) }150$"
+    },
+    "2024_mock_amc12-p15": {
+      "answer": "A",
+      "md": "Define the <em>number complement</em> of a positive integer $n$ in base $b$ as a new number $(n')_b$, where the sum of the corresponding digits of $n$ and $n'$ is equal to $b-1$. For example, the number complement of $(126)_9$ is $(762)_9$ because $1 + 7 = 2 + 6 = 6 + 2 = 8$. Find the number of base $8$ positive integers $k$ with a digit sum of $32$ and each digit $d \\in \\{1,2,3,4,5,6\\}$, such the digit sum of $k$'s number complement is equal to $10$.\n\n$\\textbf{(A) }126\\qquad\\textbf{(B) }210\\qquad\\textbf{(C) }84\\qquad\\textbf{(D) }252\\qquad\\textbf{(E) }462$"
+    },
+    "2024_mock_amc12-p16": {
+      "answer": "D",
+      "md": "An ant is placed randomly in a $50 \\times 20$ rectangle. It then walks $n$ units north, south, east, or west (chosen at random with a $\\frac{1}{4}$ chance for each direction) once, and then stops. Find the minimum positive integer value of $n$, such that the probability that the ant leaves the rectangle is greater than $\\frac{1}{2}$.\n\n$\\textbf{(A) }11\\qquad\\textbf{(B) }12\\qquad\\textbf{(C) }14\\qquad\\textbf{(D) }15\\qquad\\textbf{(E) }18$"
+    },
+    "2024_mock_amc12-p17": {
+      "answer": "A",
+      "md": "In the equation $\\cos\\left(x^2\\right) = \\log_b x$, for some positive integer $b$, we are given that there are at least $2024$ real solutions. What is the minimum value of $b$?\n\n$\\textbf{(A) }80\\qquad\\textbf{(B) }81\\qquad\\textbf{(C) }82\\qquad\\textbf{(D) }83\\qquad\\textbf{(E) }84$"
+    },
+    "2024_mock_amc12-p18": {
+      "answer": "E",
+      "md": "Find the sum of the digits of the largest prime factor $p$ of $7^8 + 7^7 + 7^4 + 7 + 1$, given that $p > 2500$.\n\n$\\textbf{(A) }5\\qquad\\textbf{(B) }7\\qquad\\textbf{(C) }8\\qquad\\textbf{(D) }10\\qquad\\textbf{(E) }11$"
+    },
+    "2024_mock_amc12-p19": {
+      "answer": "B",
+      "md": "Each time a Clash Royale chest is opened, a card is randomly selected (the chance of each distinct card being selected is equal) from set $\\mathcal{S}$, which contains $N \\ge 2$ distinct cards, for some positive integer $N$. Then, a copy of the selected card is given to the player (Set $\\mathcal{S}$ remains unchanged, and there is an ample supply of each card). Given that the cards “Hog Rider” and “Ram Rider” are in $\\mathcal{S}$, and that the expected number of chests opened until a Hog Rider and a Ram Rider are drawn in that order is between $275$ and $300$, find the sum of the digits of $N$.\n\n$\\textbf{(A) }7\\qquad\\textbf{(B) }8\\qquad\\textbf{(C) }10\\qquad\\textbf{(D) }11\\qquad\\textbf{(E) }14$"
+    },
+    "2024_mock_amc12-p20": {
+      "answer": "E",
+      "md": "Square $ABCD$ has side length $13$ and point $E$ is constructed such that $BE = 7$ and $DE = 17$. If the sum of all possible values of $AE$ is $k$, find $k^2$.\n\n$\\textbf{(A) }50\\qquad\\textbf{(B) }98\\qquad\\textbf{(C) }288\\qquad\\textbf{(D) }338\\qquad\\textbf{(E) }578$"
+    },
+    "2024_mock_amc12-p21": {
+      "answer": "B",
+      "md": "Let $f\\colon \\mathbb{Z}^+ \\to \\mathbb{Z}^+$ be a function satisfying $f(x) = x^4 + 6x^2 + 2x - 5$. Let $S$ be the sum of all positive integers $n$ such that $f(n)$ is a perfect square. What is the sum of the digits of $S^2$?\n\n$\\textbf{(A) }1\\qquad\\textbf{(B) }10\\qquad\\textbf{(C) }11\\qquad\\textbf{(D) }13\\qquad\\textbf{(E) }16$"
+    },
+    "2024_mock_amc12-p22": {
+      "answer": "C",
+      "md": "Given an acute triangle $ABC$ with $AB = 7$, construct a point $D$ on the interior of segment $AC$ such that $CD = 7$. Then, let points $E$ and $F$ be the midpoints of $AD$ and $BC$, respectively. Given that $EF = 5$ and the area of $ABC$ is $18\\sqrt{6}$, find the square of the area of $BEF$.\n\n$\\textbf{(A) }16+7\\sqrt{6}\\qquad\\textbf{(B) }288\\qquad\\textbf{(C) }294\\qquad\\textbf{(D) }600\\qquad\\textbf{(E) }24-3\\sqrt{15}$"
+    },
+    "2024_mock_amc12-p23": {
+      "answer": "F",
+      "md": "Let $n$ be a positive integer. If for any distinct $x_1, x_2, \\dots, x_n \\in \\mathbb{R}$, we can always find $1 \\le i < j \\le n$ such that\n\n$$\\frac{x_ix_j + 1}{x_j - x_i} \\ge \\sqrt{3}$$\n\nwhat is the minimum value of $n$?\n\n$\\textbf{(A) }4\\qquad\\textbf{(B) }5\\qquad\\textbf{(C) }6\\qquad\\textbf{(D) }7\\qquad\\textbf{(E) }8$\n\n___\n\n**Erratum.** As printed, this problem states $i < j$; the intended condition was $i \\neq j$. This problem was voided and no answer choice is accepted."
+    },
+    "2024_mock_amc12-p24": {
+      "answer": "A",
+      "md": "Let $\\mathcal{P}$ be the image when the parabola $y = x^2$ is rotated $45^\\circ$ clockwise around the origin. Then, the equation $x^2 + y^2 - \\sqrt{2}x - \\sqrt{2}y = k$ intersects $\\mathcal{P}$ at more than $2$ points. The values of $k$ that satisfy this form a half-open interval with length $\\ell$. What is $\\ell$?\n\n$\\textbf{(A) }\\frac{1}{4}\\qquad\\textbf{(B) }\\frac{1}{2}\\qquad\\textbf{(C) }1\\qquad\\textbf{(D) }2\\qquad\\textbf{(E) }4$"
+    },
+    "2024_mock_amc12-p25": {
+      "answer": "E",
+      "md": "Triangle $ABC$ is constructed such that $\\angle A = 60^\\circ$, $AC = 8\\sqrt{7}$, and $BC = 25$. Denoting the incenter as $I$ and orthocenter as $H$, the value of $\\sin(\\angle AHI)$ can be expressed as $\\frac{m}{n}$ for relatively prime, positive integers $m$ and $n$. Given that $AB > AC$, find $m + n$.\n\n$\\textbf{(A) }7\\qquad\\textbf{(B) }169\\qquad\\textbf{(C) }196\\qquad\\textbf{(D) }242\\qquad\\textbf{(E) }243$"
+    }
+  }
+}
