@@ -36,7 +36,7 @@ else:
 
 
 class _Sink:
-    """Counting stand-in for generate.Inserter (keeps rows in memory)."""
+    """Counting stand-in for generate.SchemaInserter (keeps rows in memory)."""
 
     total = 0
 

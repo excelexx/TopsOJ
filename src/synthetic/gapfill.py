@@ -48,7 +48,7 @@ if __package__ in (None, ""):  # pragma: no cover - direct-file import bootstrap
 else:
     from . import config, schema, generate
 
-Inserter = generate.Inserter
+SchemaInserter = generate.SchemaInserter
 NameFactory = generate.NameFactory
 ProblemSampler = generate.ProblemSampler
 fmt = generate.fmt
@@ -199,7 +199,8 @@ def apply_existing_ratings(existing_users, contests_by_id, contest_part_by_user,
             delta = int(clamp(round(72 * (perf - expected)), -110, 110))
             snaps[cid] = int(cur)                       # rating at registration
             cur = int(clamp(cur + delta, config.RATING_MIN, config.RATING_MAX))
-            rating_ins.add((u["id"], cid, cur, fmt(contest["end"])))
+            rating_ins.add({"user_id": u["id"], "contest_id": cid,
+                        "rating": cur, "date": fmt(contest["end"])})
         u["rating"] = cur
         changed[u["id"]] = cur
     return changed
@@ -439,13 +440,13 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         if seeded_fresh:
             # Mirror the freshly-seeded practice catalogue into the keyword
             # search DB so the new problems are searchable.
-            kw_ins = Inserter(pconn,
-                              "INSERT INTO problems (problem_id, keyword) VALUES (?,?)",
-                              config.BATCH_SIZE)
+            kw_ins = SchemaInserter(pconn, "problems", ["problem_id", "keyword"],
+                                    config.BATCH_SIZE, conflict="IGNORE")
             for i in range(problems["n"]):
                 for tok in problems["names"][i].lower().split():
-                    kw_ins.add((problems["ids"][i], tok))
-                kw_ins.add((problems["ids"][i], problems["cats"][i].lower()))
+                    kw_ins.add({"problem_id": problems["ids"][i], "keyword": tok})
+                kw_ins.add({"problem_id": problems["ids"][i],
+                            "keyword": problems["cats"][i].lower()})
             kw_ins.flush()
             pconn.commit()
         sampler = ProblemSampler(problems)
@@ -506,18 +507,16 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
                             and rng.random() < jp]
 
         # --- activity simulation (reused, identical to a normal top-up) ---
-        sub_ins = Inserter(
-            conn,
-            ("INSERT INTO submissions (date, user_id, problem_id, contest_id, correct, "
-             "submitted, point_gained, graded, mobile, zen) VALUES (?,?,?,?,?,?,?,?,?,?)"),
+        sub_ins = SchemaInserter(
+            conn, "submissions",
+            ["date", "user_id", "problem_id", "contest_id", "correct", "submitted",
+             "point_gained", "graded", "mobile", "zen"],
             config.BATCH_SIZE)
-        solved_ins = Inserter(
-            conn, "INSERT OR IGNORE INTO problem_solved (user_id, problem_id) VALUES (?,?)",
-            config.BATCH_SIZE)
-        csolved_ins = Inserter(
-            conn,
-            "INSERT OR IGNORE INTO contest_solved (contest_id, user_id, problem_id) VALUES (?,?,?)",
-            config.BATCH_SIZE)
+        solved_ins = SchemaInserter(conn, "problem_solved", ["user_id", "problem_id"],
+                                    config.BATCH_SIZE, conflict="IGNORE")
+        csolved_ins = SchemaInserter(conn, "contest_solved",
+                                     ["contest_id", "user_id", "problem_id"],
+                                     config.BATCH_SIZE, conflict="IGNORE")
         contest_part: dict = {}
         contest_part_by_user: dict = {}
 
@@ -544,8 +543,8 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         log(f"[gapfill] submissions written: {sub_ins.total:,}")
 
         # --- ratings ------------------------------------------------------
-        rating_ins = Inserter(
-            conn, "INSERT INTO rating_updates (user_id, contest_id, rating, date) VALUES (?,?,?,?)",
+        rating_ins = SchemaInserter(
+            conn, "rating_updates", ["user_id", "contest_id", "rating", "date"],
             config.BATCH_SIZE)
         # Existing users move FIRST: their real ratings shift through the rated
         # gap contests, which changes the real min/max the band is derived from.
@@ -578,11 +577,10 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         generate.finalize_contests(conn, users_by_id, contests, contest_part)
 
         # --- engagement extras for new users ------------------------------
-        bookmark_ins = Inserter(conn, "INSERT INTO bookmarks (uid, pid) VALUES (?,?)",
-                                config.BATCH_SIZE)
-        interest_ins = Inserter(
-            conn, "INSERT OR IGNORE INTO interest (uid, pid, interest) VALUES (?,?,?)",
-            config.BATCH_SIZE)
+        bookmark_ins = SchemaInserter(conn, "bookmarks", ["uid", "pid"],
+                                      config.BATCH_SIZE)
+        interest_ins = SchemaInserter(conn, "interest", ["uid", "pid", "interest"],
+                                      config.BATCH_SIZE, conflict="IGNORE")
         generate.generate_extras(new_users, problems, rng, bookmark_ins, interest_ins)
         bookmark_ins.flush()
         interest_ins.flush()

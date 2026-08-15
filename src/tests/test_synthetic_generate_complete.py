@@ -16,9 +16,11 @@ def test_numeric_tiers_inserter_and_names(monkeypatch):
 
     connection = sqlite3.connect(":memory:")
     connection.execute("CREATE TABLE x(v INTEGER)")
-    inserter = generate.Inserter(connection, "INSERT INTO x VALUES (?)", 2)
-    inserter.add((1,)); inserter.add((2,))
+    # SchemaInserter resolves columns against the live table and takes dict rows.
+    inserter = generate.SchemaInserter(connection, "x", ["v"], 2)
+    inserter.add({"v": 1}); inserter.add({"v": 2})
     assert inserter.total == 2 and not inserter.buf
+    assert connection.execute("SELECT COUNT(*) FROM x").fetchone()[0] == 2
 
     names = generate.NameFactory(random.Random(1))
     monkeypatch.setattr(names, "_candidate", lambda: "duplicate")
