@@ -3,38 +3,23 @@ from problem_recommend import fetch_user_interest
 
 def test_tag_based_fallback(database):
     """Ensure tag based fallback returns problems when interest table is empty."""
-    # Create tables used by recommendation code
+    # tags / problem_tags / interest are created by the `database` fixture.
     database.execute(
-        ("CREATE TABLE tags (id INTEGER PRIMARY KEY NOT NULL, name VARCHAR(256)"
-         " NOT NULL UNIQUE)")
-    )
+        "INSERT INTO users (id, username, password, email, join_date) "
+        "VALUES (1, 'user', 'pw', 'e@example.com', datetime('now'))")
+    for pid, name in (("p1", "prob1"), ("p2", "prob2")):
+        database.execute(
+            "INSERT INTO problems (id, name, point_value, category, flag) "
+            "VALUES (:pid, :name, 0, 'cat', 'flag')", pid=pid, name=name)
+    database.execute("INSERT INTO tags (id, name) VALUES (1, 'math')")
     database.execute(
-        ("CREATE TABLE problem_tags (id INTEGER PRIMARY KEY NOT NULL, tag_id" 
-         " INTEGER NOT NULL, problem_id VARCHAR(64) NOT NULL,"
-         " UNIQUE(tag_id, problem_id) ON CONFLICT IGNORE)")
-    )
+        "INSERT INTO problem_tags (id, tag_id, problem_id) VALUES (1, 1, 'p1')")
     database.execute(
-        ("CREATE TABLE interest (uid INTEGER NOT NULL, pid VARCHAR(64) NOT NULL,"
-         " interest FLOAT, PRIMARY KEY (uid, pid))")
-    )
+        "INSERT INTO problem_tags (id, tag_id, problem_id) VALUES (2, 1, 'p2')")
 
-    # Insert minimal data: one user and two problems sharing a tag
+    # The user solved p1; p2 shares its tag and should be recommended.
     database.execute(
-        ("INSERT INTO users VALUES(1, 'user', 'pw', 'e', datetime('now'), 0, 1,"
-         " 0, NULL, 0, 0, 0)")
-    )
-    database.execute(
-        ("INSERT INTO problems VALUES('p1', 'prob1', 0, 'cat', 'flag', 0, '', 0)")
-    )
-    database.execute(
-        ("INSERT INTO problems VALUES('p2', 'prob2', 0, 'cat', 'flag', 0, '', 0)")
-    )
-    database.execute("INSERT INTO tags VALUES(1, 'math')")
-    database.execute("INSERT INTO problem_tags VALUES(1, 1, 'p1')")
-    database.execute("INSERT INTO problem_tags VALUES(2, 1, 'p2')")
-
-    # The user solved p1; p2 should be recommended via tag fallback
-    database.execute("INSERT INTO problem_solved VALUES(1, 'p1')")
+        "INSERT INTO problem_solved (user_id, problem_id) VALUES (1, 'p1')")
 
     recs = fetch_user_interest(1, k=5)
     assert recs and recs[0]['pid'] == 'p2'
