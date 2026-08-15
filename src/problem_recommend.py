@@ -20,7 +20,14 @@ def _tag_fallback(uid, exclude, limit):
     # cannot be coerced with int() to make them safe to interpolate -- that
     # raised ValueError for every real id. Bind them as a parameter instead.
     exclude = list(exclude)
-    exclude_clause = " AND p.id NOT IN (:exclude_ids)" if exclude else ""
+    # An explicit interest=0 row means the recommender scored the problem as
+    # uninteresting; it stays excluded here too, or the popular-problems path
+    # below would hand back the very problems the interest table ruled out.
+    exclude_clause = (
+        " AND p.id NOT IN (SELECT pid FROM interest WHERE uid=:uid AND interest=0)"
+    )
+    if exclude:
+        exclude_clause += " AND p.id NOT IN (:exclude_ids)"
     params = {"uid": uid, "limit": limit}
     if exclude:
         params["exclude_ids"] = exclude
@@ -101,7 +108,12 @@ def fetch_user_interest(uid, k=10):
         return ans
 
     exclude = [row["pid"] for row in ans]
-    ans.extend(_tag_fallback(uid, exclude, k - len(ans)))
+    seen = set(exclude)
+    for row in _tag_fallback(uid, exclude, k - len(ans)):
+        if row["pid"] in seen:
+            continue
+        seen.add(row["pid"])
+        ans.append(row)
     return ans
 
 def cosine_similarity(a,b):#where a b are one-dimensional numpy vectors with same length
