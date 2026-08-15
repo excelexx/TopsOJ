@@ -1,0 +1,140 @@
+{% extends "layout.html" %} {% block title %}{{ promo.name }}{% endblock %} {%
+block active %}{{ promo.name }}{% endblock %} {% block preload %}
+<link
+  href="{{ asset_url('/assets/css/pages/contest-promo.css') }}"
+  rel="stylesheet"
+/>
+{% endblock %} {% block main %}
+<div class="container px-4 px-lg-5 py-4">
+  <header class="btsp-hero">
+    <span class="con-eyebrow promo-band__eyebrow">{{ promo.eyebrow }}</span>
+    <h1 class="promo-band__title">{{ promo.name }}</h1>
+    <p class="promo-band__tagline">{{ promo.tagline }}</p>
+    <span class="promo-band__status">{{ promo.status_label }}</span>
+
+    {% if promo.starts_at_iso %}
+    <div
+      class="promo-countdown"
+      id="promoCountdown"
+      data-starts="{{ promo.starts_at_iso }}"
+      aria-live="polite"
+    >
+      <div class="promo-countdown__cell">
+        <span class="promo-countdown__num" data-unit="days">--</span>
+        <span class="promo-countdown__unit">Days</span>
+      </div>
+      <div class="promo-countdown__cell">
+        <span class="promo-countdown__num" data-unit="hours">--</span>
+        <span class="promo-countdown__unit">Hours</span>
+      </div>
+      <div class="promo-countdown__cell">
+        <span class="promo-countdown__num" data-unit="minutes">--</span>
+        <span class="promo-countdown__unit">Mins</span>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="promo-actions">
+      <a class="promo-btn promo-btn--solid" href="{{ promo.register_url }}"
+        >Register free</a
+      >
+      <a
+        class="promo-btn promo-btn--outline"
+        href="{{ promo.discord_url }}"
+        rel="noopener"
+        target="_blank"
+        >Questions? Join our Discord</a
+      >
+      {% if promo.contest_url %}
+      <a class="promo-btn promo-btn--outline" href="{{ promo.contest_url }}"
+        >Go to the contest</a
+      >
+      {% endif %}
+    </div>
+    {% if promo.rules_note %}
+    <p class="promo-note">{{ promo.rules_note }}</p>
+    {% endif %}
+  </header>
+
+  <!-- What it is -->
+  <section class="btsp-section">
+    <h2 class="btsp-section__title">What is it?</h2>
+    <div class="btsp-section__rule"></div>
+    <p class="btsp-lead">{{ promo.summary }}</p>
+  </section>
+
+  <!-- Key details -->
+  <section class="btsp-section">
+    <h2 class="btsp-section__title">The details</h2>
+    <div class="btsp-section__rule"></div>
+    <div class="row gx-5">
+      <div class="col-lg-6">
+        <div class="promo-facts">
+          <div class="promo-facts__title">At a glance</div>
+          {% for fact in promo.facts %} {% set tba_class =
+          'promo-facts__value--tba' if fact.value == 'TBA' else '' %}
+          <div class="promo-facts__row">
+            <span class="promo-facts__label">{{ fact.label }}</span>
+            <span class="promo-facts__value {{ tba_class }}"
+              >{{ fact.value }}</span
+            >
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% if promo.schedule %}
+      <div class="col-lg-6 mt-5 mt-lg-0">
+        <div class="btsp-schedule">
+          {% for item in promo.schedule %}
+          <div>
+            <div class="btsp-schedule__label">{{ item.label }}</div>
+            <p class="btsp-schedule__detail">{{ item.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- How to register -->
+  <section class="btsp-section">
+    <h2 class="btsp-section__title">How to register</h2>
+    <div class="btsp-section__rule"></div>
+    <ol class="btsp-steps">
+      {% for step in promo.how_to_register %}
+      <li class="btsp-step">
+        <div class="btsp-step__num" aria-hidden="true"></div>
+        <div>
+          <div class="btsp-step__title">{{ step.title }}</div>
+          <p class="btsp-step__detail">{{ step.detail }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="promo-actions mt-5">
+      <a class="promo-btn promo-btn--solid" href="{{ promo.register_url }}"
+        >Create your free account</a
+      >
+    </div>
+  </section>
+
+  {% if promo.faq %}
+  <section class="btsp-section">
+    <h2 class="btsp-section__title">Questions</h2>
+    <div class="btsp-section__rule"></div>
+    <div class="btsp-faq">
+      {% for item in promo.faq %}
+      <div>
+        <div class="btsp-faq__q">{{ item.q }}</div>
+        <p class="btsp-faq__a">{{ item.a }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+
+{% if promo.starts_at_iso %}
+<script src="{{ asset_url('/assets/js/contest_countdown.js') }}" defer></script>
+{% endif %} {% endblock %}

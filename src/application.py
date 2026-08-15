@@ -57,6 +57,7 @@ from services.problem_feedback import (
 from services.submission_visibility import public_submission_predicate
 import problem_recommend
 import changelog_data
+import contest_promo
 import threading
 from curriculum import (
     CurriculumValidationError,
@@ -160,6 +161,16 @@ def mark_wrapped_seen(user_id, year):
     seen_path = wrapped_seen_path(user_id, year)
     if not os.path.exists(seen_path):
         open(seen_path, "a").close()
+
+
+@app.context_processor
+def inject_contest_promo():
+    """Expose the contest promotion to every template.
+
+    layout.html links to it from the nav on every page, so this cannot be
+    passed per-route. Returns None when the promotion is switched off.
+    """
+    return dict(promo=contest_promo.active())
 
 
 @app.context_processor
@@ -596,6 +607,7 @@ def index():
         *contest_visibility_args,
     )
     if not session.get("username"):
+        # `promo` reaches this template via inject_contest_promo().
         return render_template("homepage.html")
     else:
         user_summary = db.execute(
@@ -4061,6 +4073,20 @@ def changelog():
         years=changelog_data.releaseYears(),
         total_items=changelog_data.totalItems(),
     )
+
+
+@app.route("/backtoschool")
+def backtoschool():
+    """Public contest page -- deliberately NOT login-gated.
+
+    Contest pages under /contest/<id> require an account, so a prospective
+    competitor had no way to read what a contest is or how to enter before
+    signing up. This page is that entry point.
+    """
+    promo = contest_promo.active()
+    if promo is None:
+        return render_template("error/404.html"), 404
+    return render_template("info/backtoschool.html", promo=promo)
 
 
 @app.route("/discordserver")

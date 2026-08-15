@@ -12,6 +12,7 @@
         <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
         <link href="/assets/css/style.css" rel="stylesheet">
         <link href="assets/css/homepage_styles.css" rel="stylesheet" />
+        <link href="{{ asset_url('/assets/css/pages/contest-promo.css') }}" rel="stylesheet" />
         <link href="assets/css/roboto.css" rel="stylesheet">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,6 +109,16 @@
             </div>
         </nav>
         <div class="con-stripe" aria-hidden="true"></div>
+        {% if promo %}
+        <!-- Contest strip: above the hero so the contest is visible without scrolling -->
+        <aside class="promo-strip">
+            <div class="promo-strip__inner">
+                <span class="promo-strip__flag">{{ promo.status_label }}</span>
+                <span class="promo-strip__text">{{ promo.name }} &mdash; {{ promo.tagline }}</span>
+                <a class="promo-strip__link" href="/backtoschool">See details &amp; how to register &rarr;</a>
+            </div>
+        </aside>
+        {% endif %}
         <main class="flex-shrink-0 homepage-main">
             <!-- Hero -->
             <header class="hero-header con-diagonal-b">
@@ -136,6 +147,39 @@
                     </div>
                 </div>
             </header>
+
+            {% if promo %}
+            <!-- Contest band: the big, unmissable pitch for visitors who are not logged in -->
+            <section class="promo-band" id="contest" aria-labelledby="promoBandTitle">
+                <div class="container px-4 px-lg-5">
+                    <div class="promo-band__grid">
+                        <div>
+                            <span class="con-eyebrow promo-band__eyebrow">{{ promo.eyebrow }}</span>
+                            <h2 class="promo-band__title" id="promoBandTitle">{{ promo.name }}</h2>
+                            <p class="promo-band__tagline">{{ promo.tagline }}</p>
+                            <p class="promo-band__summary">{{ promo.summary }}</p>
+                            <div class="promo-actions">
+                                <a class="promo-btn promo-btn--solid" href="{{ promo.register_url }}">Register free</a>
+                                <a class="promo-btn promo-btn--outline" href="{{ promo.discord_url }}" rel="noopener" target="_blank">Questions? Join our Discord</a>
+                            </div>
+                            <p class="promo-note"><a class="promo-strip__link" href="/backtoschool">Full details, schedule and how to register &rarr;</a></p>
+                        </div>
+                        <div>
+                            <div class="promo-facts">
+                                <div class="promo-facts__title">At a glance</div>
+                                {% for fact in promo.facts %}
+                                {% set tba_class = 'promo-facts__value--tba' if fact.value == 'TBA' else '' %}
+                                <div class="promo-facts__row">
+                                    <span class="promo-facts__label">{{ fact.label }}</span>
+                                    <span class="promo-facts__value {{ tba_class }}">{{ fact.value }}</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            {% endif %}
 
             <!-- Features section-->
             <section class="home-section" id="features">
