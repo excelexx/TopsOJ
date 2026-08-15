@@ -25,6 +25,10 @@ def _tag_fallback(uid, exclude, limit):
     # below would hand back the very problems the interest table ruled out.
     exclude_clause = (
         " AND p.id NOT IN (SELECT pid FROM interest WHERE uid=:uid AND interest=0)"
+        # The interest query drops anything the user has submitted to, not just
+        # what they solved; the fallback matches that so an attempted problem
+        # does not reappear through it.
+        " AND p.id NOT IN (SELECT problem_id FROM submissions WHERE user_id=:uid)"
     )
     if exclude:
         exclude_clause += " AND p.id NOT IN (:exclude_ids)"
