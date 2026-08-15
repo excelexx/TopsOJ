@@ -8,8 +8,9 @@ Where this content appears, all of it visible WITHOUT logging in:
 
   * a slim strip across the top of the logged-out homepage,
   * a full-width band on the logged-out homepage,
-  * the standalone ``/backtoschool`` page,
-  * a "Back to School" nav link in the site header.
+  * the standalone contest page (``/summer``, with ``/backtoschool``
+    kept as a redirect because that link was already shared publicly),
+  * a "Summer Contest" nav link in the site header.
 
 Turning it off
 --------------
@@ -47,6 +48,7 @@ Fields
     discord_url    Secondary CTA target.
     contest_url    Set to "/contest/<id>" once the contest row exists, to add a
                    third link straight to the contest page. None hides it.
+    page_path      Canonical URL of the contest page, e.g. "/summer".
     rules_note     Small print under the CTAs. "" hides it.
 
 ``facts`` and ``schedule`` are plain text -- they are NOT rendered with |safe,
@@ -58,11 +60,11 @@ ENABLED = True
 
 PROMO = {
     "eyebrow": "Flagship Contest",
-    "name": "Back to School 2026",
-    "nav_label": "Back to School",
+    "name": "Summer Contest 2026",
+    "nav_label": "Summer Contest",
     "tagline": "Sunday, August 30 — solo or with a team of up to 4.",
     "summary": (
-        "Back to School 2026 is TopsOJ's flagship math competition, and you can "
+        "Summer Contest 2026 is TopsOJ's flagship math competition, and you can "
         "enter on your own or with a team of up to four. The contest runs three "
         "rounds in one afternoon — an Individual round, a Team round, and a "
         "fast-paced Guts round — covering algebra, geometry, number theory and "
@@ -150,6 +152,8 @@ PROMO = {
             "a": "Nothing. TopsOJ is a registered not-for-profit and the contest is free to enter.",
         },
     ],
+    # Canonical page path. /backtoschool stays as a redirect.
+    "page_path": "/summer",
     "register_url": "/register",
     "discord_url": "https://discord.gg/zUdmCWPT3f",
     # Point this at "/contest/<id>" once the contest row has been created.

@@ -31,35 +31,38 @@ endblock %} {% block active %}Mock Generator{% endblock %} {% block preload %}
 
 <div class="mock-steps row row-cols-1 row-cols-lg-3 g-3 g-lg-4">
   <div class="col">
-    <div class="mock-step h-100">
+    <div class="mock-step h-100" id="step-contest">
       <div class="card-body">
         <span class="mock-step__counter">Step 1</span>
         <h3 class="mock-step__title">Pick your contest</h3>
         <p class="mock-step__description">
           Start by selecting the competition you’d like to practice.
         </p>
+        <span class="mock-step__choice" data-choice></span>
       </div>
     </div>
   </div>
   <div class="col">
-    <div class="mock-step h-100">
+    <div class="mock-step h-100" id="step-format">
       <div class="card-body">
         <span class="mock-step__counter">Step 2</span>
         <h3 class="mock-step__title">Choose the format</h3>
         <p class="mock-step__description">
           Decide between a unique generated mock or a past year.
         </p>
+        <span class="mock-step__choice" data-choice></span>
       </div>
     </div>
   </div>
   <div class="col">
-    <div class="mock-step h-100">
+    <div class="mock-step h-100" id="step-details">
       <div class="card-body">
         <span class="mock-step__counter">Step 3</span>
         <h3 class="mock-step__title">Fine-tune details</h3>
         <p class="mock-step__description">
           Lock in the year or version, then generate when you’re ready.
         </p>
+        <span class="mock-step__choice" data-choice></span>
       </div>
     </div>
   </div>
@@ -82,16 +85,16 @@ endblock %} {% block active %}Mock Generator{% endblock %} {% block preload %}
                 id="contest-type"
                 name="contest-type"
               >
-                <option value="" selected>------</option>
-                <option value="amc8">AMC 8</option>
-                <option value="amc10">AMC 10</option>
-                <option value="amc12">AMC 12</option>
-                <option value="aime">AIME</option>
-                <option value="pascal">Pascal</option>
-                <option value="cayley">Cayley</option>
-                <option value="fermat">Fermat</option>
-                <option value="gauss7">Gauss 7</option>
-                <option value="gauss8">Gauss 8</option>
+                <option value="" selected>Choose a contest…</option>
+                {% for family in families %}
+                <optgroup label="{{ family.name }}">
+                  {% for contest in family.contests %}
+                  <option value="{{ contest.key }}">
+                    {{ contest.label }} ({{ contest.years|length }} papers)
+                  </option>
+                  {% endfor %}
+                </optgroup>
+                {% endfor %}
               </select>
             </form>
           </div>
@@ -103,8 +106,11 @@ endblock %} {% block active %}Mock Generator{% endblock %} {% block preload %}
         <div class="card-body">
           <h4 class="mock-panel__title">Configure your mock</h4>
           <p class="mock-panel__hint">
-            These options will unlock after selecting a contest.
+            These options unlock once you pick a contest.
           </p>
+          <div id="configure-empty" class="mock-panel__empty">
+            Nothing to configure yet &mdash; choose a contest on the left.
+          </div>
           <div id="mock-container" class="hidden mock-form-group">
             <label class="mock-panel__label" for="mock-type"
               ><b>Select a mock type</b></label
@@ -134,6 +140,66 @@ endblock %} {% block active %}Mock Generator{% endblock %} {% block preload %}
   // actually on disk. Offering anything else leads to a dead end, so the
   // dropdowns below are built from this rather than from a year range.
   const AVAILABLE_YEARS = {{ available_years | tojson }};
+
+  // ---------------------------------------------------------------------
+  // Step state. The three cards mirror the form rather than describing it, so
+  // it is always clear which step you are on and what you already chose.
+  // ---------------------------------------------------------------------
+  const STEPS = ["step-contest", "step-format", "step-details"];
+
+  function labelOf(select) {
+      if (!select || !select.value) return "";
+      const option = select.options[select.selectedIndex];
+      return option ? option.textContent.trim() : "";
+  }
+
+  function refreshSteps() {
+      const contest = document.querySelector('#contest-type');
+      const mock = document.querySelector('#mock-type');
+      const year = document.querySelector('#year-type');
+      const variant = document.querySelector('#type-form');
+
+      // A step is done once the thing it asks for has been answered.
+      const done = [
+          Boolean(contest && contest.value),
+          Boolean(mock && mock.value),
+          // Step 3 only applies to a by-year mock; a unique mock has nothing
+          // left to pick, so it counts as finished as soon as step 2 is.
+          Boolean(mock && mock.value === "unique") ||
+              Boolean(mock && mock.value === "year" && year && year.value),
+      ];
+      const choices = [
+          labelOf(contest),
+          labelOf(mock),
+          mock && mock.value === "unique"
+              ? "Randomly generated"
+              : [labelOf(year), labelOf(variant)].filter(Boolean).join(" "),
+      ];
+
+      const current = done.indexOf(false);
+      STEPS.forEach(function (id, i) {
+          const card = document.getElementById(id);
+          if (!card) return;
+          card.classList.remove("mock-step--todo", "mock-step--active", "mock-step--done");
+          if (done[i]) {
+              card.classList.add("mock-step--done");
+          } else if (i === current) {
+              card.classList.add("mock-step--active");
+          } else {
+              card.classList.add("mock-step--todo");
+          }
+          const slot = card.querySelector("[data-choice]");
+          if (slot) slot.textContent = done[i] ? choices[i] : "";
+      });
+
+      const empty = document.getElementById("configure-empty");
+      if (empty) empty.classList.toggle("hidden", Boolean(contest && contest.value));
+  }
+
+  // The option forms are rebuilt as innerHTML, so listen on the container.
+  document.addEventListener("change", refreshSteps);
+  document.addEventListener("DOMContentLoaded", refreshSteps);
+  refreshSteps();
 
   function yearsFor(contest_type) {
       return Object.keys(AVAILABLE_YEARS[contest_type] || {}).map(Number).sort((a, b) => b - a);
@@ -283,11 +349,9 @@ endblock %} {% block active %}Mock Generator{% endblock %} {% block preload %}
     <div class="card problem-card mb-4">
       <div class="card-body" id="problem-{{ loop.index }}">
         <h2 class="card-title">Problem {{ loop.index }}</h2>
-        <img
-          src="/{{ problem }}"
-          class="card-img-top"
-          alt="Problem {{ loop.index }}"
-        /><br /><br />
+        <div class="mock-statement problem-statement">
+          {{ problem.statement|safe }}
+        </div>
         <p>
           If you find any bugs: submit this mock and send us this problem as
           found on TopsOJ. Report these bugs in our
@@ -534,11 +598,9 @@ endblock %} {% block active %}Mock Generator{% endblock %} {% block preload %}
       {% endif %}
       var score = 0.0, problemIds = [], correct = [], wrong = [], blank = [];
       {% for problem in problems %}
-          var problemId = "{{ problem.split('/')[-1][:-4] }}";
-          if (problemId.match(/_p\d$/)) {
-              problemId = problemId.replace(/_p(\d)$/, "_p0$1");
-          }
-          problemIds.push(problemId);
+          // The id comes straight from the problems table now; it no longer has
+          // to be recovered from an image filename and re-zero-padded.
+          problemIds.push("{{ problem.pid }}");
       {% endfor %}
 
       var blank_cnt=0;

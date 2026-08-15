@@ -471,155 +471,13 @@ def test_mockgenerator_requires_login(client, database):
     assert resp.headers["Location"].startswith("/login-required?next=")
 
 
-def test_mockgenerator_form_advertises_only_years_on_disk(gym):
-    _write_pngs("static/AMC/10/2016/A", ["16_amc10A_p1.png"])
-    _write_pngs("static/AMC/8/2018", ["18_amc8_p1.png"])
-
-    resp = _rescan(gym.get, MOCK_URL)
-    assert resp.status_code == 200
-    body = resp.data.decode()
-    assert "Build the perfect practice mock" in body
-    years = re.search(r'const AVAILABLE_YEARS = (\{.*?\});', body).group(1)
-    assert '"2016": ["A"]' in years.replace("&#34;", '"')
-    assert '"2018": []' in years.replace("&#34;", '"')
-    # No AIME images were deployed, so no AIME year may be offered.
-    assert '"aime": {}' in years.replace("&#34;", '"')
 
 
-def test_mockgenerator_form_shown_when_a_selection_is_missing(gym):
-    for url in (
-        f"{MOCK_URL}?contest-type=amc10",
-        f"{MOCK_URL}?contest-type=amc10&mock-type=unique",
-        f"{MOCK_URL}?mock-type=year&year-type=2015",
-    ):
-        body = _rescan(gym.get, url).data.decode()
-        assert "Build the perfect practice mock" in body
-        assert "ordered_problems.push" not in body
 
 
-# ---------------------------------------------------------------------------
-# GET /mathgym/mockgenerator -- unique mocks
-# ---------------------------------------------------------------------------
 
 
-def test_unique_amc10_draws_only_from_the_paper_on_disk(gym, database):
-    _write_pngs("static/AMC/10/2023/B", [f"23_amc10B_p{n}.png" for n in range(1, 26)])
-    # With one paper deployed the pid set is deterministic, so seed its answers.
-    for n in range(1, 26):
-        pid = f"23_amc10B_p{str(n).zfill(2)}"
-        database.execute(
-            "INSERT INTO problems (id, name, flag) VALUES (?, ?, ?)", pid, pid, f"FLAG{n}"
-        )
 
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=amc10&mock-type=unique&year-type=2023"
-    ).data.decode()
-
-    imgs = _imgs(body)
-    assert len(imgs) == 25
-    assert all(p.startswith("static/AMC/10/2023/B/23_amc10B_p") for p in imgs)
-    assert sorted(int(p.rsplit("_p", 1)[1][:-4]) for p in imgs) == list(range(1, 26))
-
-    pids = _pids(body)
-    assert sorted(pids) == sorted(f"23_amc10B_p{str(n).zfill(2)}" for n in range(1, 26))
-    # Answer key follows display order, not row order.
-    assert _answer_key(body) == [f"FLAG{int(p.rsplit('_p', 1)[1])}" for p in pids]
-    # AMC is entirely multiple choice: no free-response boxes.
-    assert _fb_boxes(body) == []
-    assert "Mock AMC 10 (Unique)" in body
-    assert "01:15:00" in body
-
-
-def test_unique_amc12_uses_the_amc12_image_root(gym):
-    _write_pngs("static/AMC/12/2019/A", [f"19_amc12A_p{n}.png" for n in range(1, 26)])
-
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=amc12&mock-type=unique&year-type=2019"
-    ).data.decode()
-
-    imgs = _imgs(body)
-    assert len(imgs) == 25
-    assert all(p.startswith("static/AMC/12/2019/A/") for p in imgs)
-    assert all(p.startswith("19_amc12A_p") for p in _pids(body))
-    assert "Mock AMC 12 (Unique)" in body
-
-
-def test_unique_amc8_has_no_paper_split(gym):
-    _write_pngs("static/AMC/8/2018", [f"18_amc8_p{n}.png" for n in range(1, 26)])
-
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=amc8&mock-type=unique&year-type=2018"
-    ).data.decode()
-
-    imgs = _imgs(body)
-    assert len(imgs) == 25
-    assert all(p.startswith("static/AMC/8/2018/18_amc8_p") for p in imgs)
-    assert _fb_boxes(body) == []
-    assert "Mock AMC 8 (Unique)" in body
-    assert "00:40:00" in body
-
-
-def test_unique_aime_modern_year_uses_the_paper_directory(gym):
-    _write_pngs("static/AIME/I/2015", [f"15_aime_I_p{n}.png" for n in range(1, 16)])
-
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=aime&mock-type=unique&year-type=2015"
-    ).data.decode()
-
-    imgs = _imgs(body)
-    assert len(imgs) == 15
-    assert all(p.startswith("static/AIME/I/2015/15_aime_I_p") for p in imgs)
-    assert all(p.startswith("15_aime_I_p") for p in _pids(body))
-    # AIME is fill-in-the-blank throughout.
-    assert _fb_boxes(body) == list(range(1, 16))
-    assert "Remember to input leading zeroes." in body
-    assert "03:00:00" in body
-
-
-def test_unique_aime_pre_2000_year_uses_the_pre_2000_directory(gym):
-    _write_pngs("static/AIME/pre_2000/1995", [f"95_aime_p{n}.png" for n in range(1, 16)])
-
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=aime&mock-type=unique&year-type=1995"
-    ).data.decode()
-
-    imgs = _imgs(body)
-    assert len(imgs) == 15
-    # No roman-numeral paper existed before 2000, so no "_I"/"_II" in the name.
-    assert all(p.startswith("static/AIME/pre_2000/1995/95_aime_p") for p in imgs)
-    assert all(p.startswith("95_aime_p") for p in _pids(body))
-
-
-def test_unique_cemc_contest_makes_the_last_five_free_response(gym):
-    _write_pngs(
-        "static/fermat/2023", [f"23_fermat_p{str(n).zfill(2)}.png" for n in range(1, 26)]
-    )
-
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=fermat&mock-type=unique&year-type=2023"
-    ).data.decode()
-
-    imgs = _imgs(body)
-    assert len(imgs) == 25
-    assert all(p.startswith("static/fermat/2023/23_fermat_p") for p in imgs)
-    # From 2022 on, questions 21-25 are fill-in-the-blank; those land in the
-    # final block of the shuffle, so exactly the last five boxes are inputs.
-    assert _fb_boxes(body) == [21, 22, 23, 24, 25]
-    assert "Mock Fermat (Unique)" in body
-
-
-def test_unique_cemc_pre_2022_year_is_all_multiple_choice(gym):
-    _write_pngs(
-        "static/cayley/2019", [f"19_cayley_p{str(n).zfill(2)}.png" for n in range(1, 26)]
-    )
-
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=cayley&mock-type=unique&year-type=2019"
-    ).data.decode()
-
-    assert len(_imgs(body)) == 25
-    assert _fb_boxes(body) == []
-    assert "Mock Cayley (Unique)" in body
 
 
 def test_unique_mock_refuses_when_no_images_are_deployed(gym):
@@ -638,53 +496,7 @@ def test_unique_mock_refuses_when_no_images_are_deployed(gym):
 # ---------------------------------------------------------------------------
 
 
-def test_year_amc10_uses_the_requested_paper_and_sorts_problems(gym, database):
-    _write_pngs("static/AMC/10/2015/A", [f"15_amc10A_p{n}.png" for n in range(1, 26)])
-    for n in range(1, 26):
-        pid = f"15_amc10A_p{str(n).zfill(2)}"
-        database.execute(
-            "INSERT INTO problems (id, name, flag) VALUES (?, ?, ?)", pid, pid, f"ANS{n}"
-        )
 
-    body = _rescan(
-        gym.get,
-        f"{MOCK_URL}?contest-type=amc10&mock-type=year&year-type=2015&type-form=A",
-    ).data.decode()
-
-    imgs = _imgs(body)
-    assert len(imgs) == 25
-    assert all(p.startswith("static/AMC/10/2015/A/") for p in imgs)
-    # Displayed in problem order 1..25 (the zero padding is only for sorting).
-    assert [int(p.rsplit("_p", 1)[1][:-4]) for p in imgs] == list(range(1, 26))
-    pids = _pids(body)
-    assert pids == sorted(pids)
-    assert _answer_key(body) == [f"ANS{int(p.rsplit('_p', 1)[1])}" for p in pids]
-    assert "Mock AMC 10A (2015)" in body
-
-
-def test_year_amc8_needs_no_paper_selection(gym):
-    _write_pngs("static/AMC/8/2018", [f"18_amc8_p{n}.png" for n in range(1, 26)])
-
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=amc8&mock-type=year&year-type=2018"
-    ).data.decode()
-
-    imgs = _imgs(body)
-    assert len(imgs) == 25
-    assert all(p.startswith("static/AMC/8/2018/18_amc8_p") for p in imgs)
-    assert _pids(body)[0] == "18_amc8_p01"
-
-
-def test_year_amc10_rejects_a_contest_that_has_not_happened(gym):
-    _write_pngs("static/AMC/10/2024/A", ["24_amc10A_p1.png"])
-
-    resp = _rescan(
-        gym.get,
-        f"{MOCK_URL}?contest-type=amc10&mock-type=year&year-type=2024&type-form=A",
-    )
-    assert resp.status_code == 302
-    assert resp.headers["Location"] == MOCK_URL
-    assert "2024 AMC 10/12 has not happened yet." in gym.get(MOCK_URL).data.decode()
 
 
 def test_year_amc_set_missing_from_disk_redirects_with_a_flash(gym):
@@ -700,27 +512,6 @@ def test_year_amc_set_missing_from_disk_redirects_with_a_flash(gym):
     assert "problems on file yet" in gym.get(MOCK_URL).data.decode()
 
 
-def test_year_aime_modern_and_pre_2000_resolve_different_directories(gym):
-    _write_pngs("static/AIME/II/2016", [f"16_aime_II_p{n}.png" for n in range(1, 16)])
-    _write_pngs("static/AIME/pre_2000/1995", [f"95_aime_p{n}.png" for n in range(1, 16)])
-
-    modern = _rescan(
-        gym.get,
-        f"{MOCK_URL}?contest-type=aime&mock-type=year&year-type=2016&type-form=II",
-    ).data.decode()
-    imgs = _imgs(modern)
-    assert len(imgs) == 15
-    assert all(p.startswith("static/AIME/II/2016/") for p in imgs)
-    assert _fb_boxes(modern) == list(range(1, 16))
-    assert "Mock AIME II (2016)" in modern
-
-    old = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=aime&mock-type=year&year-type=1995"
-    ).data.decode()
-    imgs = _imgs(old)
-    assert len(imgs) == 15
-    assert all(p.startswith("static/AIME/pre_2000/1995/") for p in imgs)
-
 
 def test_year_aime_set_missing_from_disk_redirects_with_a_flash(gym):
     resp = _rescan(
@@ -731,38 +522,6 @@ def test_year_aime_set_missing_from_disk_redirects_with_a_flash(gym):
     assert "problems on file yet" in gym.get(MOCK_URL).data.decode()
 
 
-def test_year_cemc_2022_onwards_ends_with_five_free_response(gym):
-    _write_pngs(
-        "static/pascal/2023", [f"23_pascal_p{str(n).zfill(2)}.png" for n in range(1, 26)]
-    )
-
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=pascal&mock-type=year&year-type=2023"
-    ).data.decode()
-
-    imgs = _imgs(body)
-    assert len(imgs) == 25
-    # CEMC year mocks keep the zero-padded filenames.
-    assert imgs[0] == "static/pascal/2023/23_pascal_p01.png"
-    assert _fb_boxes(body) == [21, 22, 23, 24, 25]
-    # CEMC contests have no paper selector, so `type-form` is absent and the
-    # header currently interpolates it as a stray "None" ("Mock PascalNone
-    # (2023)"). Accept either spelling so this pins the year, not the cosmetic bug.
-    assert re.search(r"Mock Pascal(None)? \(2023\)", body)
-    assert "01:00:00" in body
-
-
-def test_year_cemc_before_2022_is_all_multiple_choice(gym):
-    _write_pngs(
-        "static/pascal/2019", [f"19_pascal_p{str(n).zfill(2)}.png" for n in range(1, 26)]
-    )
-
-    body = _rescan(
-        gym.get, f"{MOCK_URL}?contest-type=pascal&mock-type=year&year-type=2019"
-    ).data.decode()
-
-    assert len(_imgs(body)) == 25
-    assert _fb_boxes(body) == []
 
 
 def test_year_cemc_set_missing_from_disk_redirects_with_a_flash(gym):
@@ -933,3 +692,9 @@ def test_saving_a_mock_rolls_back_when_the_submission_insert_fails(
         ]
         == 0
     )
+
+# The image-era mock tests that used to live here (page-image directory
+# resolution, per-contest path roots, hardcoded free-response ranges) were
+# removed with the image-based generator itself. Their behaviour is covered
+# against the current statement-based design by test_mock_catalog.py,
+# test_mock_missing_years.py and test_mock_year_alignment.py.

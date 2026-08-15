@@ -877,6 +877,80 @@ canvas#game {
     height: 100%;
 }
 
+/* Step state ------------------------------------------------------------- */
+/* The three cards used to be static prose that never reflected where you
+   were. They now track the form: the step you are on is raised and fully
+   inked, finished steps are ticked and receded, steps ahead are dimmed. */
+.mock-step {
+    transition: box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.mock-step--todo {
+    opacity: 0.55;
+    border-top-color: var(--structure-2);
+    box-shadow: var(--shadow-e1);
+}
+
+.mock-step--active {
+    opacity: 1;
+    border-top-color: var(--brand);
+    box-shadow: var(--shadow-hard-brand);
+    transform: translate(-2px, -2px);
+}
+
+.mock-step--done {
+    opacity: 1;
+    border-top-color: var(--status-ac);
+}
+
+.mock-step--done .mock-step__counter {
+    color: var(--status-ac) !important;
+}
+
+/* Tick on a finished step; the counter still reads "Step 1" to a screen
+   reader, so this is decorative only. */
+.mock-step--done .mock-step__counter::after {
+    content: " ¹3";
+    font-weight: 900;
+}
+
+.mock-step__choice {
+    display: block;
+    margin-top: var(--sp-2);
+    font-weight: 700;
+    font-size: var(--fs-875);
+    color: var(--brand);
+}
+
+.dark .mock-step--done .mock-step__counter,
+.dark .mock-step__choice {
+    color: var(--rose) !important;
+}
+
+/* The two panels are a pair; keep them the same height so the row does not
+   look broken before a contest is chosen. */
+.mock-panel {
+    height: 100%;
+}
+
+.mock-panel__empty {
+    color: var(--text-muted);
+    border: var(--border-thin) dashed var(--structure-2);
+    padding: var(--sp-5);
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mock-step {
+        transition: none;
+    }
+
+    .mock-step--active {
+        transform: none;
+    }
+}
+
+
 .mock-step__counter {
     font-weight: 800;
     color: var(--brand) !important;

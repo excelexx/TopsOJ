@@ -1,23 +1,11 @@
-"""Regression tests for mocks whose problem images aren't on disk.
+"""The generator must only offer contests and years it can actually build.
 
-The gym's problem images live under static/, which is not tracked in git, so a
-year's image set can disappear from a server without any code change -- this is
-what happened to the entire AMC 12 set. By-year mode then called os.listdir on
-the missing directory, raising FileNotFoundError and serving a 500, while
-unique mode quietly rendered a paper of broken <img> tags. Both now degrade to
-an explanatory redirect, and the dropdowns are built from what is present so
-users don't reach the dead end in the first place.
-
-The conftest clears query_cache around every test, so the cached availability
-map is always rebuilt from the directories a test creates.
+This used to be decided by scanning ``static/`` for page images, which let the
+picker and the code drift apart in both directions: Gauss 7/8 were listed with
+images but no code path (an empty mock), and AMC 12 was listed with a code path
+but no images at all. Availability is now read from the problems table, so the
+picker and the generator cannot disagree.
 """
-
-import os
-import re
-import shutil
-
-import application
-from services.cache import query_cache
 
 PW_HASH = ("pbkdf2:sha256:150000$XoLKRd3I$2dbdacb6a37de2168298e419c6c54e768d2"
            "42aee475aadf1fa9e6c30aa02997f")  # 'CTFOJadmin'
@@ -30,89 +18,91 @@ def _login(client, database):
     client.post('/login', data={'username': 'u', 'password': 'CTFOJadmin'})
 
 
-def _make_paper(directory, prefix, count=25):
-    os.makedirs(directory, exist_ok=True)
+def _seed(database, prefix, category, count=25):
     for n in range(1, count + 1):
-        open(f"{directory}/{prefix}_p{n}.png", "w").close()
+        pid = f"{prefix}_p{str(n).zfill(2)}"
+        database.execute(
+            "INSERT INTO problems (id, name, category, flag, point_value) "
+            "VALUES (?, ?, ?, 'A', 6)", pid, pid, category)
 
 
-def test_missing_year_redirects_instead_of_500(client, database):
+def _body(resp):
+    return resp.data.decode("utf-8", errors="replace")
+
+
+def test_form_offers_only_contests_that_have_problems(client, database):
     _login(client, database)
-    resp = client.get("/mathgym/mockgenerator"
-                      "?contest-type=amc12&mock-type=year&year-type=2013&type-form=B")
-    assert resp.status_code == 302
-    assert "/mathgym/mockgenerator" in resp.headers["Location"]
+    _seed(database, "07_amc8", "AMC 8")
+    body = _body(client.get("/mathgym/mockgenerator"))
+    assert 'value="amc8"' in body
+    # Nothing was seeded for these, so they must not be selectable at all.
+    for key in ("amc12", "gauss7", "ahsme", "aime"):
+        assert f'value="{key}"' not in body
 
 
-def test_missing_year_redirects_for_every_contest_family(client, database):
+def test_form_advertises_only_the_years_it_holds(client, database):
     _login(client, database)
-    for query in (
-        "contest-type=amc8&mock-type=year&year-type=1999",
-        "contest-type=aime&mock-type=year&year-type=2013&type-form=I",
-        "contest-type=pascal&mock-type=year&year-type=1899",
-    ):
-        resp = client.get(f"/mathgym/mockgenerator?{query}")
-        assert resp.status_code == 302, query
+    _seed(database, "07_amc8", "AMC 8")
+    _seed(database, "09_amc8", "AMC 8")
+    body = _body(client.get("/mathgym/mockgenerator"))
+    assert '"2007"' in body and '"2009"' in body
+    assert '"2008"' not in body
 
 
-def test_present_year_still_generates(client, database):
+def test_a_year_with_no_problems_does_not_generate(client, database):
     _login(client, database)
-    try:
-        _make_paper("static/AMC/12/2013/B", "13_amc12B")
-        resp = client.get("/mathgym/mockgenerator"
-                          "?contest-type=amc12&mock-type=year&year-type=2013&type-form=B")
-        assert resp.status_code == 200
-        assert "13_amc12B_p1.png" in resp.data.decode()
-    finally:
-        shutil.rmtree("static/AMC/12", ignore_errors=True)
-
-
-def test_dropdown_only_offers_years_present_on_disk(client, database):
-    _login(client, database)
-    try:
-        _make_paper("static/AMC/12/2013/B", "13_amc12B")
-        resp = client.get("/mathgym/mockgenerator")
-        assert resp.status_code == 200
-        # 2013 has a B paper only, and no other AMC 12 year exists.
-        assert '"amc12": {"2013": ["B"]}' in resp.data.decode()
-    finally:
-        shutil.rmtree("static/AMC/12", ignore_errors=True)
-
-
-def test_unique_mode_only_draws_papers_on_disk(client, database):
-    _login(client, database)
-    try:
-        _make_paper("static/AMC/12/2013/B", "13_amc12B")
-        resp = client.get(
-            "/mathgym/mockgenerator?contest-type=amc12&mock-type=unique&year-type=-1")
-        assert resp.status_code == 200
-        srcs = re.findall(r'static/AMC/12/[^"\']+\.png', resp.data.decode())
-        assert srcs, "expected the mock to reference AMC 12 images"
-        for src in srcs:
-            assert src.startswith("static/AMC/12/2013/B/"), src
-    finally:
-        shutil.rmtree("static/AMC/12", ignore_errors=True)
-
-
-def test_unique_mode_redirects_when_contest_has_no_papers(client, database):
-    _login(client, database)
+    _seed(database, "07_amc8", "AMC 8")
     resp = client.get(
-        "/mathgym/mockgenerator?contest-type=amc12&mock-type=unique&year-type=-1")
-    assert resp.status_code == 302
+        "/mathgym/mockgenerator?contest-type=amc8&mock-type=year&year-type=2008",
+        follow_redirects=True)
+    assert resp.status_code == 200
+    assert "07_amc8_p01" not in _body(resp)
 
 
-def test_scan_reports_only_papers_that_exist():
-    try:
-        _make_paper("static/AMC/12/2013/A", "13_amc12A")
-        os.makedirs("static/AMC/12/2013/B", exist_ok=True)  # empty -> not offered
-        os.makedirs("static/AMC/12/2014", exist_ok=True)    # no papers -> year absent
-        assert application._scan_mock_years()["amc12"] == {2013: ["A"]}
-    finally:
-        shutil.rmtree("static/AMC/12", ignore_errors=True)
+def test_a_year_that_is_present_generates(client, database):
+    _login(client, database)
+    _seed(database, "07_amc8", "AMC 8")
+    body = _body(client.get(
+        "/mathgym/mockgenerator?contest-type=amc8&mock-type=year&year-type=2007"))
+    assert "07_amc8_p01" in body
 
 
-def test_availability_map_is_cached_then_refreshable():
-    first = application.mock_available_years()
-    assert application.mock_available_years() is first  # served from cache
-    query_cache.invalidate("mock_available_years")
-    assert application.mock_available_years() is not first
+def test_unique_mode_draws_only_from_seeded_papers(client, database):
+    _login(client, database)
+    _seed(database, "07_amc8", "AMC 8")
+    body = _body(client.get(
+        "/mathgym/mockgenerator?contest-type=amc8&mock-type=unique"))
+    # Every drawn problem has to come from the one paper that exists.
+    assert "07_amc8_p" in body
+    assert "08_amc8_p" not in body
+
+
+def test_an_unknown_contest_key_does_not_generate(client, database):
+    _login(client, database)
+    _seed(database, "07_amc8", "AMC 8")
+    resp = client.get(
+        "/mathgym/mockgenerator?contest-type=not-a-contest&mock-type=unique",
+        follow_redirects=True)
+    assert resp.status_code == 200
+    assert "07_amc8_p01" not in _body(resp)
+
+
+def test_gauss_generates_once_its_problems_exist(client, database):
+    """Gauss was listed but unreachable; it must work like any other contest."""
+    _login(client, database)
+    _seed(database, "25_gauss7", "Gauss 7")
+    body = _body(client.get(
+        "/mathgym/mockgenerator?contest-type=gauss7&mock-type=year&year-type=2025"))
+    assert "25_gauss7_p01" in body
+    assert body.count('id="answer-choice-') == 25
+
+
+def test_amc12_generates_from_statements_with_no_images(client, database):
+    """AMC 12 has no page images anywhere; statements are all it needs."""
+    _login(client, database)
+    _seed(database, "25_amc12A", "AMC 12A")
+    body = _body(client.get(
+        "/mathgym/mockgenerator?contest-type=amc12&mock-type=year"
+        "&year-type=2025&type-form=A"))
+    assert "25_amc12A_p01" in body
+    assert "static/AMC" not in body

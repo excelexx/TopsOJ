@@ -58,6 +58,8 @@ from services.submission_visibility import public_submission_predicate
 import problem_recommend
 import changelog_data
 import contest_promo
+import mock_contests
+from services import mock_catalog
 import threading
 from curriculum import (
     CurriculumValidationError,
@@ -2342,264 +2344,57 @@ def mockgenerator():
     year_type = request.args.get("year-type")
     type = request.args.get("type-form")
     if request.method == "GET":
-        time_map = {
-            "amc10": "01:15:00",
-            "amc12": "01:15:00",
-            "amc8": "00:40:00",
-            "aime": "03:00:00",
-            "pascal": "01:00:00",
-            "cayley": "01:00:00",
-            "fermat": "01:00:00",
-            # CEMC gives Gauss one hour, same as the Pascal/Cayley/Fermat papers.
-            "gauss7": "01:00:00",
-            "gauss8": "01:00:00",
-        }
+        # Everything below is driven by mock_contests.CONTESTS + the problems
+        # table. There is deliberately no per-contest branching left: adding a
+        # contest is one registry entry, and a contest with no problems simply
+        # never appears.
+        index = mock_catalog.build_index(db)
 
-        year_map = {
-            "amc10": [2002, 2023],
-            "amc12": [2002, 2023],
-            "amc8": [2002, 2024],
-            "aime": [1983, 2024],
-            # 2026 is deliberately excluded: CEMC published that year as HTML,
-            # so those problems have diagram crops but no whole-page
-            # images, and the by-year mock is built from page images.
-            "pascal": [1997, 2025],
-            "cayley": [1997, 2025],
-            "fermat": [1997, 2025],
-            "gauss7": [1998, 2025],
-            "gauss8": [1998, 2025],
-        }
-
-        problem_cnt_map = {
-            "amc10": 25,
-            "amc12": 25,
-            "amc8": 25,
-            "aime": 15,
-            "pascal": 25,
-            "cayley": 25,
-            "fermat": 25,
-            "gauss7": 25,
-            "gauss8": 25,
-        }
-
-        problems, answers, pids, problem_type = [], [], [], []
-        if not contest_type or not mock_type or not year_type:
+        if not contest_type or not mock_type:
             return render_template(
                 "gym/mock_generator.html",
                 generate=False,
-                year_map=year_map,
-                time_map=time_map,
-                available_years=mock_available_years(),
+                families=mock_catalog.picker_options(index),
+                available_years=mock_catalog.years_payload(index),
             )
 
-        ranges_1 = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12], [13, 14, 15]]
-        ranges_2 = [
-            [1, 2, 3, 4, 5],
-            [6, 7, 8, 9, 10],
-            [11, 12, 13, 14, 15],
-            [16, 17, 18, 19, 20],
-            [21, 22, 23, 24, 25],
-        ]
+        spec = mock_contests.get(contest_type)
+        if spec is None or contest_type not in index:
+            return _mock_set_unavailable()
 
-        time = time_map[contest_type]
         if mock_type == "unique":
-            # Draw from the papers actually on disk rather than the full year
-            # range: sampling a year whose images are missing doesn't 500 here,
-            # but it silently renders the mock with broken problem images.
-            available = mock_available_years().get(contest_type, {})
-            if not available:
-                return _mock_set_unavailable()
-            picks = [
-                random.choice(list(available.items()))
-                for _ in range(problem_cnt_map[contest_type])
-            ]
-            years = [year for year, _ in picks]
-
-            if contest_type == "amc10" or contest_type == "amc12":
-                types = [random.choice(papers) for _, papers in picks]
-                for group in ranges_2:
-                    random.shuffle(group)
-                problems = [problem for group in ranges_2 for problem in group]
-                base_path = f"static/AMC/{contest_type[-2:]}/"
-                file_names = [
-                    f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png"
-                    for year, tp, problem in zip(years, types, problems)
-                ]
-                pids = [
-                    f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}"
-                    for year, tp, problem in zip(years, types, problems)
-                ]
-                problems = [
-                    os.path.join(base_path, f"{year}/{tp}/{fname}")
-                    for year, tp, fname in zip(years, types, file_names)
-                ]
-                problem_type = [
-                    'mc' for i in range(problem_cnt_map[contest_type])
-                ]  # mc for multiple choice
-
-            elif contest_type == "amc8":
-                for group in ranges_2:
-                    random.shuffle(group)
-                problems = [problem for group in ranges_2 for problem in group]
-                base_path = "static/AMC/8/"
-                file_names = [
-                    f"{str(year)[-2:]}_{contest_type}_p{problem}.png"
-                    for year, problem in zip(years, problems)
-                ]
-                pids = [
-                    f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}"
-                    for year, problem in zip(years, problems)
-                ]
-                problems = [
-                    os.path.join(base_path, f"{year}/{fname}")
-                    for year, fname in zip(years, file_names)
-                ]
-                problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
-
-            elif contest_type == "aime":
-                for group in ranges_1:
-                    random.shuffle(group)
-                problems = [problem for group in ranges_1 for problem in group]
-                base_path = "static/AIME/"
-                types = [
-                    f"_{random.choice(papers)}" if papers else "" for _, papers in picks
-                ]
-                file_names = [
-                    f"{str(year)[-2:]}_{contest_type}{tp}_p{problem}.png"
-                    for year, tp, problem in zip(years, types, problems)
-                ]
-                pids = [
-                    f"{str(year)[-2:]}_{contest_type}{tp}_p{str(problem).zfill(2)}"
-                    for year, tp, problem in zip(years, types, problems)
-                ]
-                problems = [
-                    os.path.join(
-                        base_path,
-                        f"{tp[1:]}/{year}/{fname}"
-                        if year >= 2000
-                        else f"pre_2000/{year}/{fname}",
-                    )
-                    for year, tp, fname in zip(years, types, file_names)
-                ]
-                problem_type = [
-                    'fb' for i in range(problem_cnt_map[contest_type])
-                ]  # fb for fill in the blank
-
-            elif contest_type in ["pascal", "cayley", "fermat"]:
-                for group in ranges_2:
-                    random.shuffle(group)
-                problems = [problem for group in ranges_2 for problem in group]
-                for i in range(problem_cnt_map[contest_type]):
-                    if years[i] >= 2022 and problems[i] >= 21:
-                        problem_type.append('fb')
-                    else:
-                        problem_type.append('mc')
-                base_path = f"static/{contest_type}/"
-                file_names = [
-                    f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}.png"
-                    for year, problem in zip(years, problems)
-                ]
-                pids = [
-                    f"{str(year)[-2:]}_{contest_type}_p{str(problem).zfill(2)}"
-                    for year, problem in zip(years, problems)
-                ]
-                problems = [
-                    os.path.join(base_path, f"{year}/{fname}")
-                    for year, fname in zip(years, file_names)
-                ]
-
-            answer_rows = (
-                db.execute("SELECT id, flag FROM problems WHERE id IN (?)", pids)
-                if pids
-                else []
+            picked = mock_catalog.sample_unique(
+                index, spec, random, mock_catalog.typical_length(index, spec)
             )
-            answers = ordered_answers(answer_rows, pids)
         elif mock_type == "year":
-            if contest_type in ["amc8", "amc10", "amc12"]:
-                raw_pnames = []
-                base_directory = f"static/AMC/{contest_type[3:]}/{year_type}"
-                if contest_type != "amc8":
-                    if int(year_type) == 2024:
-                        flash("2024 AMC 10/12 has not happened yet.", "danger")
-                        return redirect("/mathgym/mockgenerator")
-                    base_directory += f"/{type}"
-                mock_files = _mock_problem_files(base_directory)
-                if mock_files is None:
-                    return _mock_set_unavailable()
-                for f in mock_files:
-                    parts = f.split('_')
-                    num = parts[-1][1:-4].zfill(2)
-                    raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
-                problems = [
-                    p.replace("_p0", "_p")
-                    for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])
-                ]
-                pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
-                problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
+            if not year_type or not str(year_type).isdigit():
+                return _mock_set_unavailable()
+            picked = mock_catalog.paper(index, spec, int(year_type), type)
+        else:
+            return _mock_set_unavailable()
 
-            elif contest_type == "aime":
-                raw_pnames = []
-                base_directory = f"static/AIME/{type if int(year_type) >= 2000 else 'pre_2000'}/{year_type}"
-                mock_files = _mock_problem_files(base_directory)
-                if mock_files is None:
-                    return _mock_set_unavailable()
-                for f in mock_files:
-                    parts = f.split('_')
-                    num = parts[-1][1:-4].zfill(2)
-                    raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
-                problems = [
-                    p.replace("_p0", "_p")
-                    for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])
-                ]
-                pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
-                problem_type = ['fb' for i in range(problem_cnt_map[contest_type])]
+        if not picked:
+            return _mock_set_unavailable()
 
-            elif contest_type in ["pascal", "cayley", "fermat"]:
-                raw_pnames = []
-                base_directory = f"static/{contest_type}/{year_type}"
-                mock_files = _mock_problem_files(base_directory)
-                if mock_files is None:
-                    return _mock_set_unavailable()
-                for f in mock_files:
-                    parts = f.split('_')
-                    num = parts[-1][1:-4].zfill(2)
-                    raw_pnames.append('_'.join(parts[:-1]) + '_p' + num + '.png')
-                problems = [
-                    p for p in sorted([f"{base_directory}/{name}" for name in raw_pnames])
-                ]
-                pids = sorted([p.split('/')[-1][:-4] for p in raw_pnames])
-                if int(year_type) >= 2022:
-                    problem_type = ['mc' for i in range(20)]
-                    for i in range(5):
-                        problem_type.append('fb')
-                else:
-                    problem_type = ['mc' for i in range(problem_cnt_map[contest_type])]
+        # Statements, not screenshots: the mock renders the same LaTeX the
+        # problem pages do, so a contest needs no page images to be mockable.
+        problems = mock_catalog.build_problems(picked, read_file)
+        pids = [problem["pid"] for problem in problems]
+        problem_type = [problem["kind"] for problem in problems]
+        answers = [flag for _number, _pid, flag in picked]
 
-            answer_rows = (
-                db.execute("SELECT id, flag FROM problems WHERE id IN (?)", pids)
-                if pids
-                else []
-            )
-            answers = ordered_answers(answer_rows, pids)
-        formatted_contest_type = ""
-        mx_score = 0
-        contest_types = {
-            "amc10": ("AMC 10", 150),
-            "amc12": ("AMC 12", 150),
-            "amc8": ("AMC 8", 25),
-            "aime": ("AIME", 15),
-            "pascal": ("Pascal", 150),
-            "cayley": ("Cayley", 150),
-            "fermat": ("Fermat", 150),
-        }
-        formatted_contest_type, mx_score = contest_types.get(contest_type, ("", 0))
+        formatted_contest_type = spec["label"]
+        # Scored off the paper's real length, so a contest whose length changed
+        # between years (AHSME) is not scored against a stale constant.
+        mx_score = spec["points"] * len(problems)
+        time = spec["duration"]
+
         title = f"Mock {formatted_contest_type}"
         if mock_type == "unique":
             title += " (Unique)"
-        elif mock_type == "year":
-            if contest_type == "aime":
-                title += " "
-            title += f"{type} ({year_type})"
+        else:
+            title += f" {type} ({year_type})" if type else f" ({year_type})"
+
         # The page embeds the answer key and grades in the browser, so the
         # verdict it posts back cannot be trusted. Remember which problems this
         # session actually issued; the POST re-grades against exactly these ids
@@ -4075,8 +3870,8 @@ def changelog():
     )
 
 
-@app.route("/backtoschool")
-def backtoschool():
+@app.route("/summer")
+def contest_promo_page():
     """Public contest page -- deliberately NOT login-gated.
 
     Contest pages under /contest/<id> require an account, so a prospective
@@ -4086,7 +3881,16 @@ def backtoschool():
     promo = contest_promo.active()
     if promo is None:
         return render_template("error/404.html"), 404
-    return render_template("info/backtoschool.html", promo=promo)
+    return render_template("info/contest_page.html", promo=promo)
+
+
+@app.route("/backtoschool")
+def backtoschool():
+    """The contest was announced under its old name; keep that link working."""
+    promo = contest_promo.active()
+    if promo is None:
+        return render_template("error/404.html"), 404
+    return redirect(promo.get("page_path", "/summer"), code=301)
 
 
 @app.route("/discordserver")

@@ -115,7 +115,7 @@
             <div class="promo-strip__inner">
                 <span class="promo-strip__flag">{{ promo.status_label }}</span>
                 <span class="promo-strip__text">{{ promo.name }} &mdash; {{ promo.tagline }}</span>
-                <a class="promo-strip__link" href="/backtoschool">See details &amp; how to register &rarr;</a>
+                <a class="promo-strip__link" href="{{ promo.page_path }}">See details &amp; how to register &rarr;</a>
             </div>
         </aside>
         {% endif %}
@@ -162,7 +162,7 @@
                                 <a class="promo-btn promo-btn--solid" href="{{ promo.register_url }}">Register free</a>
                                 <a class="promo-btn promo-btn--outline" href="{{ promo.discord_url }}" rel="noopener" target="_blank">Questions? Join our Discord</a>
                             </div>
-                            <p class="promo-note"><a class="promo-strip__link" href="/backtoschool">Full details, schedule and how to register &rarr;</a></p>
+                            <p class="promo-note"><a class="promo-strip__link" href="{{ promo.page_path }}">Full details, schedule and how to register &rarr;</a></p>
                         </div>
                         <div>
                             <div class="promo-facts">
