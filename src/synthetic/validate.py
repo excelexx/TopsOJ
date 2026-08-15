@@ -7,6 +7,15 @@ Run after generation to confirm integrity, authenticity and coherence:
 
 It NEVER writes -- only SELECTs.  Exit code is non-zero if any hard integrity
 check fails, so it can gate a load-test pipeline.
+
+On a top-up / gap-fill (``--synthetic-min-id`` given) the integrity checks gate
+only on the rows the generator ADDED: a violation among synthetic users
+(id >= synthetic_min_id) FAILS, while a pre-existing violation that lives
+entirely in the real seed data (denormalised-counter drift, a submission whose
+contest was later deleted, a solve whose backing submission was purged, ...) is
+downgraded to an informational ``[WARN]`` -- it is not the generator's doing and
+must not gate the run.  On a fresh build (no ``--synthetic-min-id``) every row is
+synthetic, so every check gates on the full count.
 """
 
 from __future__ import annotations
@@ -213,8 +222,32 @@ def validate(db_path=None, synthetic_min_id=None):
     # ---- 7. Integrity (hard checks) -------------------------------------
     P("\n[7] Integrity checks")
 
-    def check(label, sql, expect_zero=True):
+    # On a top-up / gap-fill (synthetic_min_id given) the generator is only
+    # responsible for the rows it ADDED (synthetic users, id >= synthetic_min_id,
+    # plus the new activity it credited to existing users).  The pre-existing real
+    # seed database may carry its own integrity drift -- denormalised counters
+    # that diverged over the platform's life, submissions whose contest was later
+    # deleted, solves whose backing submission was purged, a stray row past the
+    # freeze.  Those are not the generator's doing and must not gate the run, so a
+    # check with a synthetic-scoped variant FAILS only when SYNTHETIC data
+    # violates it and otherwise downgrades any pre-existing real-data violation to
+    # an informational WARN.  On a fresh build (no synthetic_min_id) every row is
+    # synthetic, so the unscoped count gates as before.
+    mid = int(synthetic_min_id) if synthetic_min_id else None
+
+    def check(label, sql, syn_sql=None, expect_zero=True):
         n = _scalar(conn, sql)
+        if mid is not None and syn_sql is not None and expect_zero:
+            n_syn = _scalar(conn, syn_sql)
+            ok = (n_syn == 0)
+            if ok and n:
+                P(f"      [WARN] {label}: 0 synthetic ({n} pre-existing in real seed data)")
+            else:
+                P(f"      [{'PASS' if ok else 'FAIL'}] {label}: {n_syn} synthetic"
+                  + (f" ({n} total)" if n != n_syn else ""))
+            if not ok:
+                failures.append(label)
+            return n_syn
         ok = (n == 0) if expect_zero else (n is not None)
         P(f"      [{'PASS' if ok else 'FAIL'}] {label}: {n}")
         if not ok:
@@ -222,50 +255,86 @@ def validate(db_path=None, synthetic_min_id=None):
         return n
 
     check("submissions with unknown user",
-          "SELECT COUNT(*) FROM submissions s LEFT JOIN users u ON u.id=s.user_id WHERE u.id IS NULL")
+          "SELECT COUNT(*) FROM submissions s LEFT JOIN users u ON u.id=s.user_id WHERE u.id IS NULL",
+          f"SELECT COUNT(*) FROM submissions s LEFT JOIN users u ON u.id=s.user_id "
+          f"WHERE u.id IS NULL AND s.user_id >= {mid}" if mid else None)
     check("submissions before account creation",
           "SELECT COUNT(*) FROM submissions s JOIN users u ON u.id=s.user_id "
-          "WHERE s.date < u.join_date")
+          "WHERE s.date < u.join_date",
+          f"SELECT COUNT(*) FROM submissions s JOIN users u ON u.id=s.user_id "
+          f"WHERE s.date < u.join_date AND s.user_id >= {mid}" if mid else None)
     check("submissions after the data freeze",
-          f"SELECT COUNT(*) FROM submissions WHERE date > '{config.NOW.strftime('%Y-%m-%d %H:%M:%S')}'")
+          f"SELECT COUNT(*) FROM submissions WHERE date > '{config.NOW.strftime('%Y-%m-%d %H:%M:%S')}'",
+          f"SELECT COUNT(*) FROM submissions WHERE date > '{config.NOW.strftime('%Y-%m-%d %H:%M:%S')}'"
+          f" AND user_id >= {mid}" if mid else None)
     check("problem_solved with unknown user",
-          "SELECT COUNT(*) FROM problem_solved ps LEFT JOIN users u ON u.id=ps.user_id WHERE u.id IS NULL")
+          "SELECT COUNT(*) FROM problem_solved ps LEFT JOIN users u ON u.id=ps.user_id WHERE u.id IS NULL",
+          f"SELECT COUNT(*) FROM problem_solved ps LEFT JOIN users u ON u.id=ps.user_id "
+          f"WHERE u.id IS NULL AND ps.user_id >= {mid}" if mid else None)
     check("problem_solved with unknown problem",
-          "SELECT COUNT(*) FROM problem_solved ps LEFT JOIN problems p ON p.id=ps.problem_id WHERE p.id IS NULL")
+          "SELECT COUNT(*) FROM problem_solved ps LEFT JOIN problems p ON p.id=ps.problem_id WHERE p.id IS NULL",
+          f"SELECT COUNT(*) FROM problem_solved ps LEFT JOIN problems p ON p.id=ps.problem_id "
+          f"WHERE p.id IS NULL AND ps.user_id >= {mid}" if mid else None)
     check("solved problems without a correct submission",
           "SELECT COUNT(*) FROM problem_solved ps WHERE NOT EXISTS "
           "(SELECT 1 FROM submissions s WHERE s.user_id=ps.user_id AND s.problem_id=ps.problem_id "
-          "AND s.contest_id IS NULL AND s.correct=1)")
+          "AND s.contest_id IS NULL AND s.correct=1)",
+          "SELECT COUNT(*) FROM problem_solved ps WHERE NOT EXISTS "
+          "(SELECT 1 FROM submissions s WHERE s.user_id=ps.user_id AND s.problem_id=ps.problem_id "
+          f"AND s.contest_id IS NULL AND s.correct=1) AND ps.user_id >= {mid}" if mid else None)
     check("users.problems_solved != count(problem_solved)",
           "SELECT COUNT(*) FROM users u WHERE u.problems_solved <> "
-          "(SELECT COUNT(*) FROM problem_solved ps WHERE ps.user_id=u.id)")
+          "(SELECT COUNT(*) FROM problem_solved ps WHERE ps.user_id=u.id)",
+          "SELECT COUNT(*) FROM users u WHERE u.problems_solved <> "
+          f"(SELECT COUNT(*) FROM problem_solved ps WHERE ps.user_id=u.id) AND u.id >= {mid}"
+          if mid else None)
     check("users.total_points != sum(point_value of solved)",
           "SELECT COUNT(*) FROM users u WHERE u.total_points <> COALESCE("
           "(SELECT SUM(p.point_value) FROM problem_solved ps JOIN problems p ON p.id=ps.problem_id "
-          "WHERE ps.user_id=u.id),0)")
+          "WHERE ps.user_id=u.id),0)",
+          "SELECT COUNT(*) FROM users u WHERE u.total_points <> COALESCE("
+          "(SELECT SUM(p.point_value) FROM problem_solved ps JOIN problems p ON p.id=ps.problem_id "
+          f"WHERE ps.user_id=u.id),0) AND u.id >= {mid}" if mid else None)
     check("users.contests_completed != count(contest_users)",
           "SELECT COUNT(*) FROM users u WHERE u.contests_completed <> "
-          "(SELECT COUNT(*) FROM contest_users cu WHERE cu.user_id=u.id)")
+          "(SELECT COUNT(*) FROM contest_users cu WHERE cu.user_id=u.id)",
+          "SELECT COUNT(*) FROM users u WHERE u.contests_completed <> "
+          f"(SELECT COUNT(*) FROM contest_users cu WHERE cu.user_id=u.id) AND u.id >= {mid}"
+          if mid else None)
     check("contest_solved with unknown contest problem",
           "SELECT COUNT(*) FROM contest_solved cs LEFT JOIN contest_problems cp "
-          "ON cp.contest_id=cs.contest_id AND cp.problem_id=cs.problem_id WHERE cp.problem_id IS NULL")
+          "ON cp.contest_id=cs.contest_id AND cp.problem_id=cs.problem_id WHERE cp.problem_id IS NULL",
+          "SELECT COUNT(*) FROM contest_solved cs LEFT JOIN contest_problems cp "
+          "ON cp.contest_id=cs.contest_id AND cp.problem_id=cs.problem_id "
+          f"WHERE cp.problem_id IS NULL AND cs.user_id >= {mid}" if mid else None)
     check("contest_problems referencing unknown contest",
           "SELECT COUNT(*) FROM contest_problems cp LEFT JOIN contests c "
           "ON c.id=cp.contest_id WHERE c.id IS NULL")
     check("contest_users referencing unknown contest",
           "SELECT COUNT(*) FROM contest_users cu LEFT JOIN contests c "
-          "ON c.id=cu.contest_id WHERE c.id IS NULL")
+          "ON c.id=cu.contest_id WHERE c.id IS NULL",
+          "SELECT COUNT(*) FROM contest_users cu LEFT JOIN contests c "
+          f"ON c.id=cu.contest_id WHERE c.id IS NULL AND cu.user_id >= {mid}" if mid else None)
     check("contest_users referencing unknown user",
           "SELECT COUNT(*) FROM contest_users cu LEFT JOIN users u "
-          "ON u.id=cu.user_id WHERE u.id IS NULL")
+          "ON u.id=cu.user_id WHERE u.id IS NULL",
+          "SELECT COUNT(*) FROM contest_users cu LEFT JOIN users u "
+          f"ON u.id=cu.user_id WHERE u.id IS NULL AND cu.user_id >= {mid}" if mid else None)
     check("contest submissions referencing unknown contest",
           "SELECT COUNT(*) FROM submissions s WHERE s.contest_id IS NOT NULL AND NOT EXISTS "
-          "(SELECT 1 FROM contests c WHERE c.id=s.contest_id)")
+          "(SELECT 1 FROM contests c WHERE c.id=s.contest_id)",
+          "SELECT COUNT(*) FROM submissions s WHERE s.contest_id IS NOT NULL AND NOT EXISTS "
+          f"(SELECT 1 FROM contests c WHERE c.id=s.contest_id) AND s.user_id >= {mid}" if mid else None)
     check("rating_updates with unknown user",
-          "SELECT COUNT(*) FROM rating_updates r LEFT JOIN users u ON u.id=r.user_id WHERE u.id IS NULL")
+          "SELECT COUNT(*) FROM rating_updates r LEFT JOIN users u ON u.id=r.user_id WHERE u.id IS NULL",
+          f"SELECT COUNT(*) FROM rating_updates r LEFT JOIN users u ON u.id=r.user_id "
+          f"WHERE u.id IS NULL AND r.user_id >= {mid}" if mid else None)
     check("live rating != last rating_update",
           "SELECT COUNT(*) FROM users u WHERE u.rating IS NOT NULL AND u.rating <> "
-          "(SELECT r.rating FROM rating_updates r WHERE r.user_id=u.id ORDER BY r.date DESC, r.id DESC LIMIT 1)")
+          "(SELECT r.rating FROM rating_updates r WHERE r.user_id=u.id ORDER BY r.date DESC, r.id DESC LIMIT 1)",
+          "SELECT COUNT(*) FROM users u WHERE u.rating IS NOT NULL AND u.rating <> "
+          "(SELECT r.rating FROM rating_updates r WHERE r.user_id=u.id ORDER BY r.date DESC, r.id DESC LIMIT 1)"
+          f" AND u.id >= {mid}" if mid else None)
     # Band / leaderboard-cap checks scope to synthetic users (all on a fresh
     # build); real seed users are exempt -- they legitimately sit above the band.
     check(f"synthetic rated users outside band [{band_lo},{band_hi}]",

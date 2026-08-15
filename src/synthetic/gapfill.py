@@ -547,13 +547,31 @@ def run_gapfill(db_path=None, problem_db_path=None, seed=None, verbose=True,
         rating_ins = Inserter(
             conn, "INSERT INTO rating_updates (user_id, contest_id, rating, date) VALUES (?,?,?,?)",
             config.BATCH_SIZE)
+        # Existing users move FIRST: their real ratings shift through the rated
+        # gap contests, which changes the real min/max the band is derived from.
+        changed_ratings = apply_existing_ratings(existing, contests_by_id,
+                                                 contest_part_by_user, rng, rating_ins)
+        # Re-derive the band from the existing (real) ratings as they will stand
+        # AFTER the gap, so new synthetic users are confined to exactly the band
+        # the validator computes post-gap (= [0.8*min, 0.9*max] over id < first
+        # synthetic id).  Deriving it from the pre-gap ratings let a new user sit
+        # above the ceiling once a top existing user lost rating in the gap.
+        rows = conn.execute(
+            "SELECT id, rating FROM users WHERE rating IS NOT NULL AND id < ?",
+            (first_new_id,)).fetchall()
+        final_existing = {uid: r for uid, r in rows}     # DB still holds pre-gap values
+        final_existing.update(changed_ratings)            # apply this run's movements
+        if final_existing:
+            rmin, rmax = min(final_existing.values()), max(final_existing.values())
+            band_lo = int(round(config.RATED_BAND_MIN_FACTOR * rmin))
+            band_hi = int(round(config.RATED_BAND_MAX_FACTOR * rmax))
+            if band_hi <= band_lo:                        # pathological -> safe spread
+                band_lo = int(0.8 * config.REF_MIN_RATING)
+                band_hi = int(0.9 * config.REF_MAX_RATING)
         # New users: band-confined, exactly like a normal top-up.
         target_rated_n = int(round(config.RATED_FRACTION * len(new_users)))
         n_rated_new = generate.assign_ratings(new_users, contests_by_id, band_lo, band_hi,
                                               target_rated_n, rng, rating_ins)
-        # Existing users: real ratings move through the rated gap contests.
-        changed_ratings = apply_existing_ratings(existing, contests_by_id,
-                                                 contest_part_by_user, rng, rating_ins)
         rating_ins.flush()
 
         # --- scoreboards --------------------------------------------------
