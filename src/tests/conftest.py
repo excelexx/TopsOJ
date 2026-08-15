@@ -336,7 +336,7 @@ def database():
         "teams", "team_memberships", "team_invitations", "team_join_codes",
         "team_audit_events", "legacy_team_accounts", "contest_team_roster",
         "user_notifications", "contest_registrations",
-        "contest_team_registrations",
+        "contest_team_registrations", "site_config",
     }
     # contest_users is created above rather than by migrate, but its indexes --
     # including the partial unique index guarding one entry per team per

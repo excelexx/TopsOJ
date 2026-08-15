@@ -174,14 +174,52 @@ PROMO = {
 }
 
 
-def active():
-    """Return the promo dict when it should be shown, otherwise ``None``.
+# Key the admin-edited copy is stored under in ``site_config``.
+CONFIG_KEY = "contest_promo"
+
+# List fields, and the two names each of their records uses. The admin form
+# edits these as "left | right" lines.
+LIST_FIELDS = {
+    "facts": ("label", "value"),
+    "schedule": ("label", "detail"),
+    "how_to_register": ("title", "detail"),
+    "faq": ("q", "a"),
+}
+
+
+def defaults():
+    """The shipped promotion, before any admin edits."""
+    promo = dict(PROMO)
+    promo["enabled"] = ENABLED
+    return promo
+
+
+def resolve(db=None):
+    """The promotion as it should appear, admin edits applied.
+
+    Values above are defaults; anything an admin has saved wins. Called with no
+    database (or before the table exists) it returns the shipped values, so an
+    un-migrated install still renders.
+    """
+    promo = defaults()
+    if db is not None:
+        try:
+            from services import site_config
+            stored = site_config.get(db, CONFIG_KEY)
+            if stored:
+                promo = site_config.merged(promo, stored)
+        except Exception:
+            # Never let a config read break every page; defaults are always valid.
+            pass
+    promo.setdefault("nav_label", promo.get("name", ""))
+    return promo
+
+
+def active(db=None):
+    """The promo dict when it should be shown, otherwise ``None``.
 
     Templates use this so a disabled promotion is a single falsy check rather
     than an ``ENABLED`` test repeated on every surface.
     """
-    if not ENABLED:
-        return None
-    promo = dict(PROMO)
-    promo.setdefault("nav_label", promo["name"])
-    return promo
+    promo = resolve(db)
+    return promo if promo.get("enabled") else None

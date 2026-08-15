@@ -315,6 +315,13 @@ TABLE_MIGRATIONS: Sequence[str] = (
      "UNIQUE(contest_id, user_id) ON CONFLICT ABORT)"),
     # A captain confirming the team's entry. Separate from the per-person rows
     # so a team can be confirmed once while its members register individually.
+    # Admin-editable site configuration. One JSON document per key, so the
+    # contest promotion can be retuned from the admin console instead of by
+    # editing contest_promo.py and restarting the container.
+    ("CREATE TABLE IF NOT EXISTS site_config ("
+     "key text PRIMARY KEY, value text NOT NULL, "
+     "updated_at text NOT NULL DEFAULT(datetime('now')), "
+     "updated_by_user_id integer)"),
     ("CREATE TABLE IF NOT EXISTS contest_team_registrations ("
      "contest_id varchar(32) NOT NULL, team_id integer NOT NULL, "
      "registered_by_user_id integer NOT NULL, "

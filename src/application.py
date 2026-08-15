@@ -60,6 +60,7 @@ import problem_recommend
 import changelog_data
 import contest_promo
 from services import registration
+from services import site_config
 import mock_contests
 from services import mock_catalog
 import threading
@@ -174,7 +175,7 @@ def inject_contest_promo():
     layout.html links to it from the nav on every page, so this cannot be
     passed per-route. Returns None when the promotion is switched off.
     """
-    return dict(promo=contest_promo.active())
+    return dict(promo=contest_promo.active(db))
 
 
 @app.context_processor
@@ -3880,7 +3881,7 @@ def contest_promo_page():
     competitor had no way to read what a contest is or how to enter before
     signing up. This page is that entry point.
     """
-    promo = contest_promo.active()
+    promo = contest_promo.active(db)
     if promo is None:
         return render_template("error/404.html"), 404
     return render_template("info/contest_page.html", promo=promo)
@@ -3894,7 +3895,7 @@ def contest_registration():
     This replaces the Google Form. Everyone fills it in for themselves, so the
     details always belong to the person who gave them.
     """
-    promo = contest_promo.active()
+    promo = contest_promo.active(db)
     if promo is None:
         return render_template("error/404.html"), 404
     contest_id = promo["contest_id"]
@@ -3933,7 +3934,7 @@ def contest_registration():
 @login_required
 def contest_registration_team():
     """A captain confirming the team's entry, which also approves it."""
-    promo = contest_promo.active()
+    promo = contest_promo.active(db)
     if promo is None:
         return render_template("error/404.html"), 404
     user_id = session["user_id"]
@@ -3957,6 +3958,58 @@ def contest_registration_team():
     return redirect("/summer/register")
 
 
+@app.route("/admin/contest", methods=["GET", "POST"])
+@perm_required(["ADMIN", "SUPERADMIN"])
+def admin_contest_settings():
+    """Edit the contest promotion without touching code or restarting.
+
+    Everything on the public contest surfaces is editable here: the copy, the
+    dates, the fact grid, the schedule, the registration steps, the FAQ, the
+    links, and whether the promotion is shown at all.
+    """
+    if request.method == "POST":
+        if request.form.get("action") == "reset":
+            site_config.clear(db, contest_promo.CONFIG_KEY)
+            flash("Reset to the shipped defaults.", "success")
+            return redirect("/admin/contest")
+
+        current = contest_promo.resolve(db)
+        saved = dict(current)
+        saved["enabled"] = bool(request.form.get("enabled"))
+        for field in (
+            "name", "nav_label", "eyebrow", "tagline", "summary",
+            "status_label", "date_display", "time_display", "starts_at_iso",
+            "register_url", "discord_url", "discord_invite", "contest_url",
+            "page_path", "contest_id", "rules_note",
+        ):
+            value = (request.form.get(field) or "").strip()
+            # starts_at_iso and contest_url are meaningful when empty: they
+            # switch the countdown and the extra link off.
+            saved[field] = value or (None if field in
+                                     ("starts_at_iso", "contest_url") else "")
+        for field, (left, right) in contest_promo.LIST_FIELDS.items():
+            saved[field] = site_config.text_to_pairs(
+                request.form.get(field), left, right)
+
+        site_config.set(db, contest_promo.CONFIG_KEY, saved,
+                        session.get("user_id"))
+        flash("Contest settings saved.", "success")
+        return redirect("/admin/contest")
+
+    promo = contest_promo.resolve(db)
+    lists = {
+        field: site_config.pairs_to_text(promo.get(field), left, right)
+        for field, (left, right) in contest_promo.LIST_FIELDS.items()
+    }
+    stored = site_config.get(db, contest_promo.CONFIG_KEY)
+    return render_template(
+        "admin/contest_settings.html",
+        promo=promo,
+        lists=lists,
+        customised=stored is not None,
+    )
+
+
 def _csv_cell(value):
     """Quote a value for CSV, doubling any embedded quotes."""
     text = "" if value is None else str(value)
@@ -3970,7 +4023,7 @@ def _csv_cell(value):
 @perm_required(["ADMIN", "SUPERADMIN"])
 def admin_registrations():
     """Who has signed up. This is the replacement for reading form responses."""
-    promo = contest_promo.active()
+    promo = contest_promo.active(db)
     if promo is None:
         return render_template("error/404.html"), 404
     contest_id = promo["contest_id"]
@@ -4000,7 +4053,7 @@ def admin_registrations():
 @app.route("/backtoschool")
 def backtoschool():
     """The contest was announced under its old name; keep that link working."""
-    promo = contest_promo.active()
+    promo = contest_promo.active(db)
     if promo is None:
         return render_template("error/404.html"), 404
     return redirect(promo.get("page_path", "/summer"), code=301)

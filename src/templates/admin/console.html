@@ -62,6 +62,14 @@
     {% endif %}
     {% if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]) %}
     <section class="ao-tile">
+        <h2 class="ao-tile-title">Contest &amp; Registrations</h2>
+        <p class="ao-tile-desc">Edit everything the public contest pages show, and read who has signed up.</p>
+        <div class="ao-tile-actions">
+            <a class="btn btn-sm btn-outline-brand" href="/admin/contest" role="button">Contest Settings</a>
+            <a class="btn btn-sm btn-outline-brand" href="/admin/registrations" role="button">Registrations</a>
+        </div>
+    </section>
+    <section class="ao-tile">
         <h2 class="ao-tile-title">Manage Homepage</h2>
         <p class="ao-tile-desc">Edit and preview your homepage, if enabled in site settings.</p>
         <div class="ao-tile-actions">

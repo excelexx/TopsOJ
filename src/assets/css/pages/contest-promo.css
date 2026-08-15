@@ -431,6 +431,22 @@
     box-shadow: var(--shadow-hard-brand);
 }
 
+/* The outline button is cream-on-maroon for the band; on the admin page's light
+   background it needs the ink colours inverted. */
+.promo-btn--ink {
+    background: transparent;
+    color: var(--structure);
+    border-color: var(--structure);
+    box-shadow: var(--shadow-hard);
+}
+
+.promo-btn--ink:hover,
+.promo-btn--ink:focus-visible {
+    background: var(--brand);
+    color: #f4f1ea;
+    border-color: var(--structure);
+}
+
 .reg-submit {
     justify-self: start;
 }
