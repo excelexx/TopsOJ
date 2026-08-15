@@ -933,3 +933,7 @@ smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepte
 [TOPSOJ] [general] [DEBUG] [2026-08-08 17:20:01,398] API fail (401): Unauthorized
 [TOPSOJ] [general] [DEBUG] [2026-08-08 17:20:01,744] API fail (401): Invalid token
 [TOPSOJ] [general] [DEBUG] [2026-08-08 17:20:02,066] API fail (404): The contest doesn't exist
+[TOPSOJ] [general] [INFO] [2026-08-13 23:18:48,141] TOPSOJ startup config: ratelimit_storage=memory://[redacted], slow_request_ms=1500, log_max_bytes=10485760, log_backups=10, sentry=off
+[TOPSOJ] [problem] [INFO] [2026-08-13 23:19:18,945] User #1 (alice) created problem newprob
+[TOPSOJ] [problem] [INFO] [2026-08-13 23:19:19,616] User #1 (alice) created problem newprob
+[TOPSOJ] [problem] [INFO] [2026-08-13 23:19:20,237] User #1 (alice) created problem newprob
