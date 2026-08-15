@@ -122,17 +122,19 @@ def _run(n_users, sub_target, seed, verbose):
 
     join_by = {u["id"]: g.fmt(u["join"]) for u in users}
     for r in sub_sink.rows:
-        assert r[0] >= join_by[r[1]], "submission before join"
-        assert r[0] <= now_s, "submission after freeze"
+        assert r["date"] >= join_by[r["user_id"]], "submission before join"
+        assert r["date"] <= now_s, "submission after freeze"
 
     solved_by_user = {}
-    for uid, pid in solved_sink.rows:
-        solved_by_user.setdefault(uid, set()).add(pid)
-    practice_correct = {(r[1], r[2]) for r in sub_sink.rows if r[3] is None and r[4] == 1}
+    for r in solved_sink.rows:
+        solved_by_user.setdefault(r["user_id"], set()).add(r["problem_id"])
+    practice_correct = {(r["user_id"], r["problem_id"]) for r in sub_sink.rows
+                        if r["contest_id"] is None and r["correct"] == 1}
     for uid, pids in solved_by_user.items():
         for pid in pids:
             assert (uid, pid) in practice_correct, "solved without AC submission"
-    assert len(solved_sink.rows) == len({tuple(r) for r in solved_sink.rows}), "dup solved"
+    assert len(solved_sink.rows) == len({(r["user_id"], r["problem_id"])
+                                         for r in solved_sink.rows}), "dup solved"
 
     pts = {problems["ids"][i]: problems["points"][i] for i in range(problems["n"])}
     for u in users:
@@ -147,9 +149,9 @@ def _run(n_users, sub_target, seed, verbose):
     n_rated = g.assign_ratings(users, contests_by_id, band_lo, band_hi,
                                target_rated_n, rng, rating_sink)
     last = {}
-    for uid, cid, rating, date in rating_sink.rows:
-        last[uid] = rating
-        assert band_lo <= rating <= band_hi, "rating_update outside band"
+    for r in rating_sink.rows:
+        last[r["user_id"]] = r["rating"]
+        assert band_lo <= r["rating"] <= band_hi, "rating_update outside band"
     for u in users:
         if u["rating"] is not None:
             assert last.get(u["id"]) == u["rating"], "live rating != last update"
@@ -169,8 +171,8 @@ def _run(n_users, sub_target, seed, verbose):
                 fp = dynamic_score(p["score_min"], p["score_max"], p["score_users"], p["solvers"])
                 assert p["score_min"] <= fp <= p["score_max"], "dyn score out of range"
 
-    ac_rate = 100 * sum(r[4] for r in sub_sink.rows) / len(sub_sink.rows)
-    pr = sum(1 for r in sub_sink.rows if r[3] is None)
+    ac_rate = 100 * sum(r["correct"] for r in sub_sink.rows) / len(sub_sink.rows)
+    pr = sum(1 for r in sub_sink.rows if r["contest_id"] is None)
     cn = len(sub_sink.rows) - pr
 
     stats = {

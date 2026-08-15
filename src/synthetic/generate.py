@@ -73,20 +73,37 @@ def rating_tier(rating) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Batched inserter
+# Schema-aware batched inserter
 # ---------------------------------------------------------------------------
-class Inserter:
-    """Buffers rows per table and flushes via executemany in BATCH_SIZE chunks."""
+# Single-row schema-aware insert lives in schema.py (shared with the admin seed).
+_insert_one = schema.insert_row
 
-    def __init__(self, conn: sqlite3.Connection, sql: str, batch: int):
+
+class SchemaInserter:
+    """Batched inserter that adapts to the *actual* table schema.
+
+    The generator describes each row as a ``{column: value}`` dict.  The INSERT
+    is resolved against the live table (``schema.plan_insert``) so it writes only
+    columns that exist, fills any unknown NOT-NULL column with a safe default,
+    and lets the database supply defaults for columns the caller omits.  One
+    generator therefore works against whatever ``database.db`` schema is present
+    -- extra migrated columns and differing defaults are handled automatically."""
+
+    def __init__(self, conn, table, candidate_cols, batch, conflict=None):
+        self.cols, self.fill = schema.plan_insert(conn, table, candidate_cols)
+        verb = "INSERT" if not conflict else f"INSERT OR {conflict}"
+        quoted = ", ".join(f'"{c}"' for c in self.cols)
+        placeholders = ", ".join("?" for _ in self.cols)
+        self.sql = f'{verb} INTO "{table}" ({quoted}) VALUES ({placeholders})'
         self.conn = conn
-        self.sql = sql
         self.batch = batch
         self.buf: list = []
         self.total = 0
 
-    def add(self, row: tuple) -> None:
-        self.buf.append(row)
+    def add(self, row: dict) -> None:
+        # row.get(c, fill): a supplied None (e.g. contest_id) is kept as NULL;
+        # a column absent from the row falls back to the type-safe default.
+        self.buf.append(tuple(row.get(c, self.fill[c]) for c in self.cols))
         if len(self.buf) >= self.batch:
             self.flush()
 
@@ -95,6 +112,7 @@ class Inserter:
             self.conn.executemany(self.sql, self.buf)
             self.total += len(self.buf)
             self.buf.clear()
+
 
 
 # ---------------------------------------------------------------------------
@@ -258,37 +276,36 @@ def build_problems(rng: random.Random):
 
 def write_problems(conn, problems, rng):
     """Insert problems + tags into both databases."""
-    prob_ins = Inserter(
-        conn,
-        ("INSERT INTO problems (id, name, point_value, category, flag, draft, "
-         "flag_hint, instanced, contest_problem, contest_problem_num, private) "
-         "VALUES (?,?,?,?,?,0,'',0,0,0,0)"),
+    prob_ins = SchemaInserter(
+        conn, "problems",
+        ["id", "name", "point_value", "category", "flag", "draft", "flag_hint",
+         "instanced", "contest_problem", "contest_problem_num", "private"],
         config.BATCH_SIZE,
     )
     for i in range(problems["n"]):
-        prob_ins.add((problems["ids"][i], problems["names"][i], problems["points"][i],
-                      problems["cats"][i], problems["flags"][i]))
+        prob_ins.add({
+            "id": problems["ids"][i], "name": problems["names"][i],
+            "point_value": problems["points"][i], "category": problems["cats"][i],
+            "flag": problems["flags"][i], "draft": 0, "flag_hint": "",
+            "instanced": 0, "contest_problem": 0, "contest_problem_num": 0,
+            "private": 0,
+        })
     prob_ins.flush()
 
     # tags table: one tag per category; problem_tags links them.
     tag_ids = {}
     for cat in config.PROBLEM_CATEGORIES:
         cur = conn.execute("SELECT id FROM tags WHERE name=?", (cat,)).fetchone()
-        if cur:
-            tag_ids[cat] = cur[0]
-        else:
-            cur = conn.execute("INSERT INTO tags (name) VALUES (?)", (cat,))
-            tag_ids[cat] = cur.lastrowid
-    ptag_ins = Inserter(conn,
-                        "INSERT INTO problem_tags (tag_id, problem_id) VALUES (?,?)",
-                        config.BATCH_SIZE)
+        tag_ids[cat] = cur[0] if cur else _insert_one(conn, "tags", {"name": cat})
+    ptag_ins = SchemaInserter(conn, "problem_tags", ["tag_id", "problem_id"],
+                              config.BATCH_SIZE)
     for i in range(problems["n"]):
-        ptag_ins.add((tag_ids[problems["cats"][i]], problems["ids"][i]))
+        ptag_ins.add({"tag_id": tag_ids[problems["cats"][i]], "problem_id": problems["ids"][i]})
         # ~30% of problems carry a second, related topic tag.
         if rng.random() < 0.3:
             other = rng.choice(config.PROBLEM_CATEGORIES)
             if other != problems["cats"][i]:
-                ptag_ins.add((tag_ids[other], problems["ids"][i]))
+                ptag_ins.add({"tag_id": tag_ids[other], "problem_id": problems["ids"][i]})
     ptag_ins.flush()
 
 
@@ -323,19 +340,23 @@ def load_existing_problems(conn):
 
 def write_contests(conn, contests):
     """Insert the contest calendar into the ``contests`` table."""
-    ins = Inserter(
-        conn,
-        ("INSERT INTO contests (id, name, start, end, scoreboard_visible, "
-         "scoreboard_key, duration_seconds, window_time_seconds, use_window_timer, "
-         "default_submission_limit, team_contest, show_verdict, export_category, "
-         "private_org, private, style, rated, weight, group_id) "
-         "VALUES (?,?,?,?,1,NULL,?,-1,0,-1,0,1,NULL,NULL,0,'standard',?,?,NULL)"),
+    ins = SchemaInserter(
+        conn, "contests",
+        ["id", "name", "start", "end", "scoreboard_visible", "duration_seconds",
+         "window_time_seconds", "use_window_timer", "default_submission_limit",
+         "team_contest", "show_verdict", "private", "style", "rated", "weight"],
         config.BATCH_SIZE,
     )
     for c in contests:
         dur = int((c["end"] - c["start"]).total_seconds())
-        ins.add((c["id"], c["name"], fmt(c["start"]), fmt(c["end"]), dur,
-                 1 if c["rated"] else 0, float(c["weight"])))
+        ins.add({
+            "id": c["id"], "name": c["name"], "start": fmt(c["start"]),
+            "end": fmt(c["end"]), "scoreboard_visible": 1, "duration_seconds": dur,
+            "window_time_seconds": -1, "use_window_timer": 0,
+            "default_submission_limit": -1, "team_contest": 0, "show_verdict": 1,
+            "private": 0, "style": "standard", "rated": 1 if c["rated"] else 0,
+            "weight": float(c["weight"]),
+        })
     ins.flush()
 
 
@@ -680,13 +701,15 @@ def simulate_practice(user, problems, sampler, sub_ins, solved_ins, rng,
             submitted = correct_ans if correct else make_wrong_answer(rng, correct_ans, is_mcq)
             ts = times[j]
             mobile = 1 if rng.random() < config.MOBILE_FRACTION else 0
-            sub_ins.add((fmt(ts), user["id"], pid, None, correct, submitted, 0, 0, mobile, 0))
+            sub_ins.add({"date": fmt(ts), "user_id": user["id"], "problem_id": pid,
+                         "contest_id": None, "correct": correct, "submitted": submitted,
+                         "point_gained": 0, "graded": 0, "mobile": mobile, "zen": 0})
             if user["last_sub"] is None or ts > user["last_sub"]:
                 user["last_sub"] = ts
         if ac_reached and pid not in user["solved"]:
             user["solved"].add(pid)
             ac_time = times[-1]
-            solved_ins.add((user["id"], pid))
+            solved_ins.add({"user_id": user["id"], "problem_id": pid})
             user["total_points"] += problems["points"][ridx]
             user["problems_solved"] += 1
             if user.get("last_ac") is None or ac_time > user["last_ac"]:
@@ -782,15 +805,19 @@ def simulate_contests(user, contests_by_id, joined, sub_ins, csolved_ins, rng,
                 submitted = (prob["flag"] if correct
                              else make_wrong_answer(rng, prob["flag"], prob["is_mcq"]))
                 ts = min(t, cend)
-                sub_ins.add((fmt(ts), user["id"], prob["pid"], cid, correct,
-                             submitted, 0, 0,
-                             1 if rng.random() < config.MOBILE_FRACTION else 0, 0))
+                sub_ins.add({"date": fmt(ts), "user_id": user["id"],
+                             "problem_id": prob["pid"], "contest_id": cid,
+                             "correct": correct, "submitted": submitted,
+                             "point_gained": 0, "graded": 0,
+                             "mobile": 1 if rng.random() < config.MOBILE_FRACTION else 0,
+                             "zen": 0})
                 if user["last_sub"] is None or ts > user["last_sub"]:
                     user["last_sub"] = ts
                 t = t + timedelta(seconds=rng.uniform(30, max(win_s / 6, 60)))
             if ac_reached:
                 ac_time = min(base + timedelta(seconds=attempts * 30), cend)
-                csolved_ins.add((cid, user["id"], prob["pid"]))
+                csolved_ins.add({"contest_id": cid, "user_id": user["id"],
+                                 "problem_id": prob["pid"]})
                 solves.append((pidx, ac_time))
                 prob["solvers"] += 1
                 if last_ac_time is None or ac_time > last_ac_time:
@@ -911,7 +938,9 @@ def assign_ratings(users, contests_by_id, band_lo, band_hi, target_rated_n,
                 if j == k:
                     new_rating = target          # land exactly on the live rating
                 snapshots[cid] = int(prev) if j > 1 else None
-                rating_ins.add((u["id"], cid, new_rating, fmt(contests_by_id[cid]["end"])))
+                rating_ins.add({"user_id": u["id"], "contest_id": cid,
+                                "rating": new_rating,
+                                "date": fmt(contests_by_id[cid]["end"])})
                 prev = new_rating
     return len(chosen)
 
@@ -928,14 +957,14 @@ def generate_extras(users, problems, rng, bookmark_ins, interest_ins):
             pool = list(u["solved"])
             k = min(len(pool), rng.randint(*config.BOOKMARKS_PER_USER))
             for pid in rng.sample(pool, k):
-                bookmark_ins.add((u["id"], pid))
+                bookmark_ins.add({"uid": u["id"], "pid": pid})
         if rng.random() < config.INTEREST_USER_FRACTION:
             k = rng.randint(*config.INTEREST_ROWS_PER_USER)
             reps = sampler_sample(problems, u["skill"], k, rng)
             for ridx in reps:
                 pid = problems["ids"][ridx]
                 interest = round(rng.uniform(0.1, 1.0), 4)
-                interest_ins.add((u["id"], pid, interest))
+                interest_ins.add({"uid": u["id"], "pid": pid, "interest": interest})
 
 
 def sampler_sample(problems, skill, k, rng):
@@ -952,18 +981,18 @@ def sampler_sample(problems, skill, k, rng):
 def finalize_contests(conn, users_by_id, contests, contest_part):
     """Compute final dynamic scores, write contest_problems + contest_users."""
     # contest_problems rows (with finalised point values).
-    cp_ins = Inserter(
-        conn,
-        ("INSERT INTO contest_problems (contest_id, problem_id, name, point_value, "
-         "category, flag, draft, score_min, score_max, score_users, flag_hint, "
-         "instanced, submission_limit, file_submit) VALUES (?,?,?,?,?,?,0,?,?,?,'',0,-1,0)"),
+    cp_ins = SchemaInserter(
+        conn, "contest_problems",
+        ["contest_id", "problem_id", "name", "point_value", "category", "flag",
+         "draft", "score_min", "score_max", "score_users", "flag_hint",
+         "instanced", "submission_limit", "file_submit"],
         config.BATCH_SIZE,
     )
-    cu_ins = Inserter(
-        conn,
-        ("INSERT OR IGNORE INTO contest_users (contest_id, user_id, lastAC, hidden, end_time, "
-         "submitted, points, rating, admin) VALUES (?,?,?,0,?,?,?,?,0)"),
-        config.BATCH_SIZE,
+    cu_ins = SchemaInserter(
+        conn, "contest_users",
+        ["contest_id", "user_id", "lastAC", "hidden", "end_time", "submitted",
+         "points", "rating", "admin"],
+        config.BATCH_SIZE, conflict="IGNORE",
     )
 
     for contest in contests:
@@ -977,9 +1006,13 @@ def finalize_contests(conn, users_by_id, contests, contest_part):
             else:
                 fp = prob["point_value"]
             final_points[prob["pid"]] = fp
-            cp_ins.add((cid, prob["pid"], prob["name"], fp, prob["category"],
-                        prob["flag"], prob["score_min"], prob["score_max"],
-                        prob["score_users"]))
+            cp_ins.add({
+                "contest_id": cid, "problem_id": prob["pid"], "name": prob["name"],
+                "point_value": fp, "category": prob["category"], "flag": prob["flag"],
+                "draft": 0, "score_min": prob["score_min"], "score_max": prob["score_max"],
+                "score_users": prob["score_users"], "flag_hint": "", "instanced": 0,
+                "submission_limit": -1, "file_submit": 0,
+            })
         # contest_users rows from recorded participation.
         for part in contest_part.get(cid, []):
             uid = part["user_id"]
@@ -988,22 +1021,26 @@ def finalize_contests(conn, users_by_id, contests, contest_part):
             lastac = fmt(part["lastAC"]) if part["lastAC"] else None
             user = users_by_id[uid]
             snap = user.get("rating_snapshots", {}).get(cid)
-            cu_ins.add((cid, uid, lastac, fmt(contest["end"]),
-                        1 if part["made_submission"] else 0, float(pts), snap))
+            cu_ins.add({
+                "contest_id": cid, "user_id": uid, "lastAC": lastac, "hidden": 0,
+                "end_time": fmt(contest["end"]),
+                "submitted": 1 if part["made_submission"] else 0,
+                "points": float(pts), "rating": snap, "admin": 0,
+            })
     cp_ins.flush()
     cu_ins.flush()
 
 
 def write_users(conn, users):
     """Insert finalised user rows."""
-    ins = Inserter(
-        conn,
-        ("INSERT INTO users (id, username, password, email, join_date, banned, "
-         "verified, twofa, api, total_points, contests_completed, problems_solved, "
-         "team_account, show_global_tags, timed_mode, streak, rating, admin, "
-         "profile_customize, zen_onboarding_complete, api_key_create_date, "
-         "streak_last_date, streak_restores, streak_restore_month) "
-         "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,1048575,?,?,?,?,?)"),
+    ins = SchemaInserter(
+        conn, "users",
+        ["id", "username", "password", "email", "join_date", "banned", "verified",
+         "twofa", "api", "total_points", "contests_completed", "problems_solved",
+         "team_account", "show_global_tags", "timed_mode", "streak", "rating",
+         "admin", "profile_customize", "zen_onboarding_complete",
+         "api_key_create_date", "streak_last_date", "streak_restores",
+         "streak_restore_month"],
         config.BATCH_SIZE,
     )
     pw = users["_pw_hash"]
@@ -1021,14 +1058,20 @@ def write_users(conn, users):
             streak = 0
             streak_last = None
         restore_month = (last_ac.strftime("%Y-%m") if last_ac else None)
-        ins.add((
-            u["id"], u["username"], pw, u["email"], fmt(u["join"]),
-            1 if u["banned"] else 0, 1 if u["verified"] else 0,
-            1 if u["twofa"] else 0, None, u["total_points"], contests_completed,
-            u["problems_solved"], 1 if u["team_account"] else 0, 1, 0, streak,
-            u["rating"], 1 if u["zen_onboarded"] else 0, fmt(u["join"]),
-            streak_last, 2, restore_month,
-        ))
+        ins.add({
+            "id": u["id"], "username": u["username"], "password": pw,
+            "email": u["email"], "join_date": fmt(u["join"]),
+            "banned": 1 if u["banned"] else 0, "verified": 1 if u["verified"] else 0,
+            "twofa": 1 if u["twofa"] else 0, "api": None,
+            "total_points": u["total_points"], "contests_completed": contests_completed,
+            "problems_solved": u["problems_solved"],
+            "team_account": 1 if u["team_account"] else 0, "show_global_tags": 1,
+            "timed_mode": 0, "streak": streak, "rating": u["rating"], "admin": 0,
+            "profile_customize": 1048575,
+            "zen_onboarding_complete": 1 if u["zen_onboarded"] else 0,
+            "api_key_create_date": fmt(u["join"]), "streak_last_date": streak_last,
+            "streak_restores": 2, "streak_restore_month": restore_month,
+        })
     ins.flush()
 
 
@@ -1236,13 +1279,13 @@ def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, name
         problems = build_problems(rng)
         write_problems(conn, problems, rng)
         # Mirror published problems into the keyword search database.
-        kw_ins = Inserter(pconn,
-                          "INSERT INTO problems (problem_id, keyword) VALUES (?,?)",
-                          config.BATCH_SIZE)
+        kw_ins = SchemaInserter(pconn, "problems", ["problem_id", "keyword"],
+                                config.BATCH_SIZE, conflict="IGNORE")
         for i in range(problems["n"]):
             for tok in problems["names"][i].lower().split():
-                kw_ins.add((problems["ids"][i], tok))
-            kw_ins.add((problems["ids"][i], problems["cats"][i].lower()))
+                kw_ins.add({"problem_id": problems["ids"][i], "keyword": tok})
+            kw_ins.add({"problem_id": problems["ids"][i],
+                        "keyword": problems["cats"][i].lower()})
         kw_ins.flush()
         pconn.commit()
     else:
@@ -1286,20 +1329,17 @@ def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, name
 
     # --- activity simulation --------------------------------------------------
     log("[4/6] simulating submissions (this is the heavy stage) ...")
-    sub_ins = Inserter(
-        conn,
-        ("INSERT INTO submissions (date, user_id, problem_id, contest_id, correct, "
-         "submitted, point_gained, graded, mobile, zen) VALUES (?,?,?,?,?,?,?,?,?,?)"),
+    sub_ins = SchemaInserter(
+        conn, "submissions",
+        ["date", "user_id", "problem_id", "contest_id", "correct", "submitted",
+         "point_gained", "graded", "mobile", "zen"],
         config.BATCH_SIZE,
     )
-    solved_ins = Inserter(conn,
-                          "INSERT OR IGNORE INTO problem_solved (user_id, problem_id) VALUES (?,?)",
-                          config.BATCH_SIZE)
-    csolved_ins = Inserter(
-        conn,
-        "INSERT OR IGNORE INTO contest_solved (contest_id, user_id, problem_id) VALUES (?,?,?)",
-        config.BATCH_SIZE,
-    )
+    solved_ins = SchemaInserter(conn, "problem_solved", ["user_id", "problem_id"],
+                                config.BATCH_SIZE, conflict="IGNORE")
+    csolved_ins = SchemaInserter(conn, "contest_solved",
+                                 ["contest_id", "user_id", "problem_id"],
+                                 config.BATCH_SIZE, conflict="IGNORE")
     sampler = ProblemSampler(problems)
     contest_part: dict = {}
 
@@ -1324,9 +1364,8 @@ def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, name
 
     # --- ratings + extras -----------------------------------------------------
     log("[5/6] ratings, contest scoreboards, extras ...")
-    rating_ins = Inserter(
-        conn,
-        "INSERT INTO rating_updates (user_id, contest_id, rating, date) VALUES (?,?,?,?)",
+    rating_ins = SchemaInserter(
+        conn, "rating_updates", ["user_id", "contest_id", "rating", "date"],
         config.BATCH_SIZE,
     )
     # Rated population: 40% of generated users get a rating, all inside the
@@ -1346,11 +1385,9 @@ def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, name
 
     finalize_contests(conn, users_by_id, contests, contest_part)
 
-    bookmark_ins = Inserter(conn, "INSERT INTO bookmarks (uid, pid) VALUES (?,?)",
-                            config.BATCH_SIZE)
-    interest_ins = Inserter(conn,
-                            "INSERT OR IGNORE INTO interest (uid, pid, interest) VALUES (?,?,?)",
-                            config.BATCH_SIZE)
+    bookmark_ins = SchemaInserter(conn, "bookmarks", ["uid", "pid"], config.BATCH_SIZE)
+    interest_ins = SchemaInserter(conn, "interest", ["uid", "pid", "interest"],
+                                  config.BATCH_SIZE, conflict="IGNORE")
     generate_extras(user_list, problems, rng, bookmark_ins, interest_ins)
     bookmark_ins.flush()
     interest_ins.flush()

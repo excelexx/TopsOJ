@@ -18,6 +18,7 @@ Two deltas from the raw INSTALL.sh dump are applied so the result matches a
 from __future__ import annotations
 
 import sqlite3
+from datetime import datetime
 
 # Core schema, identical column-for-column to INSTALL.sh.  Only the tables the
 # generator (and the app paths that read its data) touch are recreated here;
@@ -518,15 +519,100 @@ CREATE TABLE IF NOT EXISTS 'problems'(
 );
 """
 
-def _exec_script(conn: sqlite3.Connection, script: str) -> None:
+# Column template for the id=1 admin row.  Inserted schema-aware, so only the
+# columns the live users table actually has are written and any other required
+# column is filled with a safe default.  The password is NOT stored here: it is
+# supplied per run by ``ensure_admin`` so a synthetic database never ships with
+# the known INSTALL.sh default hash.
+ADMIN_ROW = {
+    "id": 1,
+    "username": "admin",
+    "email": "admin@topsoj.local",
+    "banned": 0, "verified": 1, "twofa": 0, "api": None, "total_points": 0,
+    "contests_completed": 0, "problems_solved": 0, "team_account": 0,
+    "show_global_tags": 1, "timed_mode": 0, "streak": 0, "rating": None,
+    "admin": 1, "profile_customize": 1048575, "zen_onboarding_complete": 0,
+    "api_key_create_date": "1970-01-01 00:00:00", "streak_last_date": None,
+    "streak_restores": 2, "streak_restore_month": None,
+}
+
+
+# ---------------------------------------------------------------------------
+# Schema-aware insert helpers (shared with generate.SchemaInserter)
+# ---------------------------------------------------------------------------
+def table_meta(conn, table):
+    """Ordered column metadata: [{name, type, notnull, dflt, pk}, ...]."""
+    return [{"name": r[1], "type": (r[2] or "").upper(), "notnull": r[3],
+             "dflt": r[4], "pk": r[5]}
+            for r in conn.execute(f'PRAGMA table_info("{table}")').fetchall()]
+
+
+def default_for_type(ctype):
+    """A type-safe value for a NOT-NULL column the caller didn't supply."""
+    t = (ctype or "").upper()
+    if "INT" in t or "BOOL" in t:
+        return 0
+    if any(x in t for x in ("REAL", "FLOA", "DOUB", "NUM", "DEC")):
+        return 0.0
+    return ""  # TEXT / VARCHAR / CHAR / CLOB / DATE / DATETIME / etc.
+
+
+def plan_insert(conn, table, candidate_cols):
+    """Resolve the insert columns for ``table`` against its live schema.
+
+    Returns ``(cols, fill)`` where ``cols`` is the ordered list of columns to
+    insert -- the caller's candidates that exist, plus any other NOT-NULL column
+    without a default (so the statement can't fail on an unknown required
+    column) -- and ``fill`` maps every column to a type-safe default."""
+    meta = table_meta(conn, table)
+    if not meta:
+        raise RuntimeError(f'cannot insert: table "{table}" not found in the database')
+    colset = {c["name"] for c in meta}
+    cols = [c for c in candidate_cols if c in colset]
+    chosen = set(cols)
+    for c in meta:
+        if c["name"] in chosen:
+            continue
+        is_auto_pk = c["pk"] and "INT" in c["type"]  # autoincrement rowid
+        if c["notnull"] and c["dflt"] is None and not is_auto_pk:
+            cols.append(c["name"])
+            chosen.add(c["name"])
+    if not cols:
+        raise RuntimeError(f'no insertable columns resolved for table "{table}"')
+    fill = {c["name"]: default_for_type(c["type"]) for c in meta}
+    return cols, fill
+
+
+def insert_row(conn, table, row, conflict=None):
+    """Schema-aware single-row insert; returns lastrowid."""
+    cols, fill = plan_insert(conn, table, list(row.keys()))
+    verb = "INSERT" if not conflict else f"INSERT OR {conflict}"
+    quoted = ", ".join(f'"{c}"' for c in cols)
+    placeholders = ", ".join("?" for _ in cols)
+    sql = f'{verb} INTO "{table}" ({quoted}) VALUES ({placeholders})'
+    cur = conn.execute(sql, tuple(row.get(c, fill[c]) for c in cols))
+    return cur.lastrowid
+
+
+def _exec_script(conn: sqlite3.Connection, script: str, tolerant: bool = False) -> None:
     for statement in filter(str.strip, script.split(";")):
-        conn.execute(statement)
+        if tolerant:
+            try:
+                conn.execute(statement)
+            except sqlite3.OperationalError:
+                pass  # e.g. an index over a column this schema doesn't have
+        else:
+            conn.execute(statement)
 
 
 def ensure_schema(conn: sqlite3.Connection) -> None:
-    """Create every core table + index if absent.  Idempotent."""
+    """Create any missing core table + index.  Idempotent and non-destructive.
+
+    Existing tables are never altered -- the generator adapts to whatever columns
+    they have (see generate.SchemaInserter), so a live database is used exactly
+    as-is.  Index creation is best-effort."""
     _exec_script(conn, SCHEMA_SQL)
-    _exec_script(conn, INDEX_SQL)
+    _exec_script(conn, INDEX_SQL, tolerant=True)
     conn.executescript(TRIGGER_SQL)
     # Older databases may predate submissions.zen -- add it defensively.
     cols = {row[1] for row in conn.execute("PRAGMA table_info(submissions)")}
@@ -541,12 +627,13 @@ def ensure_problem_db(conn: sqlite3.Connection) -> None:
 
 
 def ensure_admin(conn: sqlite3.Connection, password_hash: str) -> None:
-    """Seed a synthetic admin using the current run's unique credential."""
+    """Seed the id=1 admin + SUPERADMIN perm using this run's unique credential.
+
+    Schema-aware, so it works against whatever the ``users`` table looks like."""
     if conn.execute("SELECT 1 FROM users WHERE id=1").fetchone():
         return
-    conn.execute(
-        "INSERT INTO users (id, username, password, email, join_date, verified, admin) "
-        "VALUES (1, 'admin', ?, 'admin@topsoj.local', datetime('now'), 1, 1)",
-        (password_hash,))
-    conn.execute("INSERT INTO user_perms (user_id, perm_id) VALUES (1, 0)")
+    row = dict(ADMIN_ROW, password=password_hash,
+               join_date=datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"))
+    insert_row(conn, "users", row)
+    insert_row(conn, "user_perms", {"user_id": 1, "perm_id": 0}, conflict="IGNORE")
     conn.commit()
