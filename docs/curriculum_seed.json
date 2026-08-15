@@ -3703,6 +3703,212 @@
           ]
         }
       ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "intro-combinatorial-reasoning",
+        "name": "Intro to Combinatorial Reasoning",
+        "summary_md": "Develop core counting and structure-based reasoning for contest problems.",
+        "summary_html": "<p>Develop core counting and structure-based reasoning for contest problems.</p>",
+        "description_md": "**Goal:** Build foundational combinatorial reasoning for contest problem solving.\n\n**Prerequisites:** Comfort with algebra, basic counting, and simple proof reasoning.\n\n**Modules:**\n- Casework\n- Pigeonhole principle (intro)\n- Inclusion-exclusion (basic)\n- Simple graph/network reasoning\n\n**Resources:**\n- AoPS *Introduction to Counting & Probability* (early chapters)\n- AoPS Alcumus AMC practice\n\n**Assessments:**\n- Quick checks after each module\n- Cumulative quiz on core principles\n- Mixed problem set\n\n**Problems:** Placeholder for curated contest-style problems.",
+        "description_html": "<p><strong>Goal:</strong> Build foundational combinatorial reasoning for contest problem solving.</p><p><strong>Prerequisites:</strong> Comfort with algebra, basic counting, and simple proof reasoning.</p><p><strong>Modules:</strong></p><ul><li>Casework</li><li>Pigeonhole principle (intro)</li><li>Inclusion-exclusion (basic)</li><li>Simple graph/network reasoning</li></ul><p><strong>Resources:</strong></p><ul><li>AoPS <em>Introduction to Counting &amp; Probability</em> (early chapters)</li><li>AoPS Alcumus AMC practice</li></ul><p><strong>Assessments:</strong></p><ul><li>Quick checks after each module</li><li>Cumulative quiz on core principles</li><li>Mixed problem set</li></ul><p><strong>Problems:</strong> Placeholder for curated contest-style problems.</p>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "casework",
+          "title": "Casework",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Structured casework",
+              "order": 1,
+              "summary_md": "**Structured casework** builds key skills with guided examples and practice.",
+              "content_md": "# Structured casework\n## Key Ideas\n- Break a problem into exhaustive, disjoint cases.\n- Track counts carefully and avoid double counting.\n- Verify coverage of all possibilities.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Counting & Probability (early chapters)",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/aops-introduction-to-counting"
+                },
+                {
+                  "title": "AoPS Alcumus AMC practice",
+                  "type": "practice",
+                  "url": "https://artofproblemsolving.com/alcumus"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Structured casework Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Problems placeholder: enumerate all valid cases for a simple counting task.",
+                      "solution_md": "Identify disjoint cases and sum the counts.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-01-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Problems placeholder: apply casework to avoid overcounting.",
+                      "solution_md": "Explain the case structure and verify completeness.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pigeonhole-intro",
+          "title": "Pigeonhole Principle",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "lesson-02",
+              "title": "Pigeonhole principle intro",
+              "order": 1,
+              "summary_md": "**Pigeonhole principle intro** builds key skills with guided examples and practice.",
+              "content_md": "# Pigeonhole principle intro\n## Key Ideas\n- Translate a scenario into pigeons and holes.\n- Use minimal counts to force collisions.\n- Strengthen statements with bounds.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Counting & Probability (early chapters)",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/aops-introduction-to-counting"
+                },
+                {
+                  "title": "AoPS Alcumus AMC practice",
+                  "type": "practice",
+                  "url": "https://artofproblemsolving.com/alcumus"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Pigeonhole Principle Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Problems placeholder: apply the basic pigeonhole principle.",
+                      "solution_md": "State pigeons/holes and justify the forced overlap.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-02-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Problems placeholder: use generalized pigeonhole with bounds.",
+                      "solution_md": "Compute the threshold and explain the collision.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inclusion-exclusion",
+          "title": "Inclusion-Exclusion",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "lesson-03",
+              "title": "Inclusion-exclusion basics",
+              "order": 1,
+              "summary_md": "**Inclusion-exclusion basics** builds key skills with guided examples and practice.",
+              "content_md": "# Inclusion-exclusion basics\n## Key Ideas\n- Count unions by adding and subtracting overlaps.\n- Use two- and three-set formulas fluently.\n- Track complements for efficiency.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Counting & Probability (early chapters)",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/aops-introduction-to-counting"
+                },
+                {
+                  "title": "AoPS Alcumus AMC practice",
+                  "type": "practice",
+                  "url": "https://artofproblemsolving.com/alcumus"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "Inclusion-Exclusion Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Problems placeholder: compute a two-set overlap count.",
+                      "solution_md": "Apply the formula and interpret each term.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-03-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Problems placeholder: count elements using complements.",
+                      "solution_md": "Use inclusion-exclusion with a complement argument.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graphs-networks",
+          "title": "Graph & Network Reasoning",
+          "order": 4,
+          "lessons": [
+            {
+              "id": "lesson-04",
+              "title": "Simple graph/network reasoning",
+              "order": 1,
+              "summary_md": "**Simple graph/network reasoning** builds key skills with guided examples and practice.",
+              "content_md": "# Simple graph/network reasoning\n## Key Ideas\n- Model relationships with graphs or networks.\n- Apply degree sums and path reasoning.\n- Use diagrams to simplify counting.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Counting & Probability (early chapters)",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/aops-introduction-to-counting"
+                },
+                {
+                  "title": "AoPS Alcumus AMC practice",
+                  "type": "practice",
+                  "url": "https://artofproblemsolving.com/alcumus"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Graph & Network Reasoning Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Warm-up",
+                      "prompt_md": "Problems placeholder: interpret a simple graph and count configurations.",
+                      "solution_md": "Explain the model and compute the count.",
+                      "difficulty": "easy"
+                    },
+                    {
+                      "id": "lesson-04-p2",
+                      "title": "Challenge",
+                      "prompt_md": "Problems placeholder: apply degree reasoning to a network scenario.",
+                      "solution_md": "Use degree sums or paths to justify the result.",
+                      "difficulty": "medium"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
