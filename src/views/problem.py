@@ -197,68 +197,50 @@ def problem(problem_id):
         data, problem_id
     )  # this function is defined in helpers.py
 
-    if request.method == "GET":
-        return render_template(
-            'problem/problem.html',
+    def render_problem_page(status=None, **extra):
+        """Render the problem page with this view's shared context.
+
+        Each GET/POST branch differs only by a flash and (occasionally) a status
+        code, but previously passed an ad-hoc subset of kwargs -- so error pages
+        dropped the nav/bookmark/username context the happy path included.
+        Centralising it keeps every branch consistent. ``extra`` overrides.
+        """
+        kwargs = dict(
             data=data[0],
             username=session['username'] if session.get("user_id") else "",
-            tags=sorted_tags,
-            can_next=can_next,
-            can_prev=can_prev,
-            nxt=nxt,
-            prev=prev,
-            team_account=team_account,
-            timed_mode=timed_mode,
-            bookmarked=bookmarked,
-            plist_can_prev=plist_can_prev,
-            plist_can_next=plist_can_next,
-            plist_prev=plist_prev,
-            plist_next=plist_next,
-            plist=plist,
-            private_org_name=private_org_name,
-        )
+            tags=sorted_tags, can_next=can_next, can_prev=can_prev, nxt=nxt,
+            prev=prev, team_account=team_account, timed_mode=timed_mode,
+            bookmarked=bookmarked, plist_can_prev=plist_can_prev,
+            plist_can_next=plist_can_next, plist_prev=plist_prev,
+            plist_next=plist_next, plist=plist, private_org_name=private_org_name)
+        kwargs.update(extra)
+        page = render_template('problem/problem.html', **kwargs)
+        return (page, status) if status else page
+
+    if request.method == "GET":
+        return render_problem_page()
 
     if team_account:
         flash(
             "You are using a team account, so you aren't allowed to submit to problems!",
             "danger",
         )
-        return render_template(
-            'problem/problem.html',
-            data=data[0],
-            tags=sorted_tags,
-            timed_mode=timed_mode,
-            private_org_name=private_org_name,
-        ), 400
+        return render_problem_page(status=400)
 
     # Reached via POST
     ans = request.form.get("answer")
 
     if not session.get("user_id"):
         flash('You must be logged in to submit an answer', 'warning')
-        return render_template(
-            'problem/problem.html', data=data[0], tags=sorted_tags
-        ), 400
+        return render_problem_page(status=400)
 
     if not ans:
         flash('Cannot submit an empty answer', 'danger')
-        return render_template(
-            'problem/problem.html',
-            data=data[0],
-            tags=sorted_tags,
-            timed_mode=timed_mode,
-            private_org_name=private_org_name,
-        ), 400
+        return render_problem_page(status=400)
 
     if not verify_flag(ans):
         flash('Invalid answer', 'danger')
-        return render_template(
-            'problem/problem.html',
-            data=data[0],
-            tags=sorted_tags,
-            timed_mode=timed_mode,
-            private_org_name=private_org_name,
-        ), 400
+        return render_problem_page(status=400)
 
     check, locked, returned = record_problem_submission(
         data, session['user_id'], problem_id, ans
@@ -269,37 +251,12 @@ def problem(problem_id):
 
     if not check:
         flash('The answer you submitted was incorrect', 'danger')
-        return render_template(
-            'problem/problem.html',
-            data=data[0],
-            tags=sorted_tags,
-            timed_mode=timed_mode,
-            bookmarked=bookmarked,
-            private_org_name=private_org_name,
-        )
+        return render_problem_page()
 
     data[0]["solved"] = True
     flash('Congratulations! You have solved this problem!', 'success')
 
-    return render_template(
-        'problem/problem.html',
-        data=data[0],
-        username=session['username'],
-        tags=sorted_tags,
-        can_next=can_next,
-        can_prev=can_prev,
-        nxt=nxt,
-        prev=prev,
-        **returned,
-        bookmarked=bookmarked,
-        timed_mode=timed_mode,
-        plist_can_prev=plist_can_prev,
-        plist_can_next=plist_can_next,
-        plist_prev=plist_prev,
-        plist_next=plist_next,
-        plist=plist,
-        private_org_name=private_org_name,
-    )
+    return render_problem_page(**returned)
 
 
 @api.route('<problem_id>/publish', methods=["POST"])
@@ -691,7 +648,13 @@ def editproblem(problem_id):
     new_category = (
         data[0]["category"] if data[0]["private"] else request.form.get("category")
     )
-    new_points = int(request.form.get("point_value"))
+    # Parse defensively: a missing/non-numeric point value used to raise
+    # TypeError/ValueError (500) here, before the required-fields check below.
+    # None falls through to that check and surfaces a clean validation error.
+    try:
+        new_points = int(request.form.get("point_value"))
+    except (TypeError, ValueError):
+        new_points = None
     new_answer = request.form.get("answer")
     new_instanced = bool(request.form.get("instanced"))
     new_taglist_raw = request.form.getlist("taglist[]")
