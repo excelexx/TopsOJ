@@ -1,0 +1,188 @@
+{% extends "layout.html" %} {% block title %}Register &mdash; {{ promo.name }}{%
+endblock %} {% block active %}{{ promo.nav_label }}{% endblock %} {% block
+preload %}
+<link
+  href="{{ asset_url('/assets/css/pages/contest-promo.css') }}"
+  rel="stylesheet"
+/>
+{% endblock %} {% block main %}
+<div class="container px-4 px-lg-5 py-4">
+  <header class="btsp-hero">
+    <span class="con-eyebrow promo-band__eyebrow">{{ promo.eyebrow }}</span>
+    <h1 class="promo-band__title">Register</h1>
+    <p class="promo-band__tagline">
+      {{ promo.name }} &mdash; {{ promo.date_display }}
+    </p>
+    {% if entry %}
+    <span class="promo-band__status">You are registered</span>
+    {% else %}
+    <span class="promo-band__status">{{ promo.status_label }}</span>
+    {% endif %}
+  </header>
+
+  <div class="row gx-5">
+    <div class="col-lg-7">
+      <section class="btsp-section">
+        <h2 class="btsp-section__title">Your details</h2>
+        <div class="btsp-section__rule"></div>
+        <p class="btsp-lead">
+          {% if entry %} You are signed up. Change anything below and save again
+          &mdash; the latest answers are the ones we use. {% else %} Everyone
+          competing fills this in for themselves, including team members. It
+          takes a moment. {% endif %}
+        </p>
+
+        <form method="POST" action="/summer/register" class="reg-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+          <label class="reg-field">
+            <span class="reg-field__label">Full name <b>*</b></span>
+            <input
+              class="form-control"
+              type="text"
+              name="full_name"
+              maxlength="120"
+              required
+              value="{{ entry['full_name'] if entry else '' }}"
+            />
+          </label>
+
+          <label class="reg-field">
+            <span class="reg-field__label">School</span>
+            <input
+              class="form-control"
+              type="text"
+              name="school"
+              maxlength="190"
+              value="{{ entry['school'] if entry and entry['school'] else '' }}"
+            />
+          </label>
+
+          <label class="reg-field">
+            <span class="reg-field__label">Grade / year</span>
+            <input
+              class="form-control"
+              type="text"
+              name="grade"
+              maxlength="40"
+              value="{{ entry['grade'] if entry and entry['grade'] else '' }}"
+            />
+          </label>
+
+          <label class="reg-field">
+            <span class="reg-field__label">Country / region</span>
+            <input
+              class="form-control"
+              type="text"
+              name="country"
+              maxlength="90"
+              value="{{ entry['country'] if entry and entry['country'] else '' }}"
+            />
+          </label>
+
+          <label class="reg-field">
+            <span class="reg-field__label">Discord username</span>
+            <input
+              class="form-control"
+              type="text"
+              name="discord_handle"
+              maxlength="90"
+              value="{{ entry['discord_handle'] if entry and entry['discord_handle'] else '' }}"
+            />
+            <span class="reg-field__hint">
+              We run the contest from Discord.
+              <a href="{{ promo.discord_invite }}" target="_blank" rel="noopener"
+                >Join the TopsOJ server</a
+              >
+              for announcements and to find teammates.
+            </span>
+          </label>
+
+          <label class="reg-field">
+            <span class="reg-field__label">Email for prizes</span>
+            <input
+              class="form-control"
+              type="email"
+              name="prize_email"
+              maxlength="190"
+              value="{{ entry['prize_email'] if entry and entry['prize_email'] else '' }}"
+            />
+            <span class="reg-field__hint">
+              Only used to reach you about the prize pool and the raffle. Leave
+              blank to use your account email.
+            </span>
+          </label>
+
+          <label class="reg-field">
+            <span class="reg-field__label">How did you hear about us?</span>
+            <input
+              class="form-control"
+              type="text"
+              name="heard_from"
+              maxlength="190"
+              value="{{ entry['heard_from'] if entry and entry['heard_from'] else '' }}"
+            />
+          </label>
+
+          <button class="promo-btn promo-btn--solid reg-submit" type="submit">
+            {{ "Save changes" if entry else "Register for the contest" }}
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <div class="col-lg-5">
+      <section class="btsp-section">
+        <h2 class="btsp-section__title">Your team</h2>
+        <div class="btsp-section__rule"></div>
+
+        {% if not team %}
+        <p class="btsp-lead">
+          You are not on a team. That is fine &mdash; you can compete on your
+          own, and a solo entry needs nothing beyond the form.
+        </p>
+        <p class="btsp-lead">
+          To team up (up to 4 people), go to
+          <a href="/teams">My Teams</a> and create a team or join one with a
+          code.
+        </p>
+        {% else %}
+        <div class="promo-facts">
+          <div class="promo-facts__title">{{ team['name'] }}</div>
+          {% for member in readiness['members'] %}
+          <div class="promo-facts__row">
+            <span class="promo-facts__label">{{ member['username'] }}</span>
+            {% set is_ready = member in readiness['registered'] %}
+            {% set ready_class = '' if is_ready else 'promo-facts__value--tba' %}
+            <span class="promo-facts__value {{ ready_class }}">
+              {{ "Registered" if is_ready else "Not yet" }}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+
+        {% if team_entry %}
+        <p class="promo-note mt-4"><b>This team is entered.</b></p>
+        {% elif team['role'] == 'captain' %}
+        <p class="btsp-lead mt-4">
+          {% if readiness['missing'] %} Everyone should register before you
+          confirm, so we have details for the whole team. You can still confirm
+          now and they can register afterwards. {% else %} Everyone has
+          registered. Confirm the team to enter it. {% endif %}
+        </p>
+        <form method="POST" action="/summer/register/team">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button class="promo-btn promo-btn--solid" type="submit">
+            Confirm team entry
+          </button>
+        </form>
+        {% else %}
+        <p class="btsp-lead mt-4">
+          Your captain confirms the team's entry once you have all registered.
+        </p>
+        {% endif %} {% endif %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

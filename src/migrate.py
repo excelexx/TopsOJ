@@ -301,6 +301,25 @@ TABLE_MIGRATIONS: Sequence[str] = (
      "user_id integer NOT NULL, "
      "locked_at text NOT NULL DEFAULT(datetime('now')), "
      "PRIMARY KEY (contest_id, team_id, user_id))"),
+    # Self-service contest sign-up, replacing the Google Form. One row per
+    # person per contest; the details are what the form used to collect and are
+    # deliberately stored here rather than on `users`, because they are answers
+    # given for a particular contest and go stale between them.
+    ("CREATE TABLE IF NOT EXISTS contest_registrations ("
+     "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+     "contest_id varchar(32) NOT NULL, user_id integer NOT NULL, "
+     "full_name text NOT NULL, school text, grade text, country text, "
+     "prize_email text, discord_handle text, heard_from text, "
+     "registered_at text NOT NULL DEFAULT(datetime('now')), "
+     "updated_at text NOT NULL DEFAULT(datetime('now')), "
+     "UNIQUE(contest_id, user_id) ON CONFLICT ABORT)"),
+    # A captain confirming the team's entry. Separate from the per-person rows
+    # so a team can be confirmed once while its members register individually.
+    ("CREATE TABLE IF NOT EXISTS contest_team_registrations ("
+     "contest_id varchar(32) NOT NULL, team_id integer NOT NULL, "
+     "registered_by_user_id integer NOT NULL, "
+     "registered_at text NOT NULL DEFAULT(datetime('now')), "
+     "PRIMARY KEY (contest_id, team_id))"),
 )
 
 # Hot-path indexes -- the union of db.ensure_performance_indexes, INSTALL.sh and
@@ -312,6 +331,10 @@ INDEX_MIGRATIONS: Sequence[str] = (
      "ON contest_users(contest_id, team_id) WHERE team_id IS NOT NULL"),
     ("CREATE INDEX IF NOT EXISTS idx_contest_team_roster_user "
      "ON contest_team_roster(contest_id, user_id)"),
+    ("CREATE INDEX IF NOT EXISTS idx_contest_registrations_contest "
+     "ON contest_registrations(contest_id, registered_at)"),
+    ("CREATE INDEX IF NOT EXISTS idx_contest_registrations_user "
+     "ON contest_registrations(user_id)"),
     ("CREATE INDEX IF NOT EXISTS idx_user_notifications_unread "
      "ON user_notifications(user_id, read_at, id)"),
     "CREATE INDEX IF NOT EXISTS idx_users_total_points ON users(total_points DESC, id ASC)",

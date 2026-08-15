@@ -29,6 +29,7 @@ from flask import (
     redirect,
     render_template,
     request,
+    Response,
     send_from_directory,
     session,
     url_for,
@@ -58,6 +59,7 @@ from services.submission_visibility import public_submission_predicate
 import problem_recommend
 import changelog_data
 import contest_promo
+from services import registration
 import mock_contests
 from services import mock_catalog
 import threading
@@ -3882,6 +3884,117 @@ def contest_promo_page():
     if promo is None:
         return render_template("error/404.html"), 404
     return render_template("info/contest_page.html", promo=promo)
+
+
+@app.route("/summer/register", methods=["GET", "POST"])
+@login_required
+def contest_registration():
+    """Self-service sign-up for the promoted contest.
+
+    This replaces the Google Form. Everyone fills it in for themselves, so the
+    details always belong to the person who gave them.
+    """
+    promo = contest_promo.active()
+    if promo is None:
+        return render_template("error/404.html"), 404
+    contest_id = promo["contest_id"]
+    user_id = session["user_id"]
+
+    if request.method == "POST":
+        try:
+            outcome = registration.register_user(
+                db, contest_id, user_id, request.form)
+        except registration.RegistrationError as error:
+            flash(str(error), "danger")
+            return redirect("/summer/register")
+        flash(
+            "You are registered for the contest!" if outcome == "created"
+            else "Your registration details were updated.", "success")
+        return redirect("/summer/register")
+
+    entry = registration.registration_for(db, contest_id, user_id)
+    team = registration.active_team_for(db, user_id)
+    readiness = None
+    team_entry = None
+    if team:
+        readiness = registration.team_readiness(db, contest_id, team["id"])
+        team_entry = registration.team_registration(db, contest_id, team["id"])
+    return render_template(
+        "info/contest_register.html",
+        promo=promo,
+        entry=entry,
+        team=team,
+        readiness=readiness,
+        team_entry=team_entry,
+    )
+
+
+@app.route("/summer/register/team", methods=["POST"])
+@login_required
+def contest_registration_team():
+    """A captain confirming the team's entry, which also approves it."""
+    promo = contest_promo.active()
+    if promo is None:
+        return render_template("error/404.html"), 404
+    user_id = session["user_id"]
+    team = registration.active_team_for(db, user_id)
+    if not team:
+        flash("You are not on a team.", "danger")
+        return redirect("/summer/register")
+    if team.get("role") != "captain":
+        flash("Only the team captain can confirm the team's entry.", "danger")
+        return redirect("/summer/register")
+    try:
+        outcome = registration.register_team(
+            db, promo["contest_id"], team["id"], user_id)
+    except registration.RegistrationError as error:
+        flash(str(error), "danger")
+        return redirect("/summer/register")
+    flash(
+        "Your team is entered." if outcome == "approved"
+        else "Your team's entry is recorded and will be confirmed automatically.",
+        "success")
+    return redirect("/summer/register")
+
+
+def _csv_cell(value):
+    """Quote a value for CSV, doubling any embedded quotes."""
+    text = "" if value is None else str(value)
+    special = (",", '"', chr(13), chr(10))
+    if any(ch in text for ch in special):
+        return '"' + text.replace('"', '""') + '"'
+    return text
+
+
+@app.route("/admin/registrations")
+@perm_required(["ADMIN", "SUPERADMIN"])
+def admin_registrations():
+    """Who has signed up. This is the replacement for reading form responses."""
+    promo = contest_promo.active()
+    if promo is None:
+        return render_template("error/404.html"), 404
+    contest_id = promo["contest_id"]
+    rows = registration.all_registrations(db, contest_id)
+    if request.args.get("format") == "csv":
+        header = ("username", "full_name", "school", "grade", "country",
+                  "discord_handle", "prize_email", "heard_from", "team_name",
+                  "registered_at")
+        lines = [",".join(header)]
+        for row in rows:
+            lines.append(",".join(_csv_cell(row[column]) for column in header))
+        newline = chr(13) + chr(10)
+        return Response(
+            newline.join(lines) + newline,
+            mimetype="text/csv",
+            headers={"Content-Disposition":
+                     f'attachment; filename="{contest_id}-registrations.csv"'},
+        )
+    return render_template(
+        "admin/registrations.html",
+        promo=promo,
+        rows=rows,
+        summary=registration.summary(db, contest_id),
+    )
 
 
 @app.route("/backtoschool")

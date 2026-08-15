@@ -112,11 +112,11 @@
         {% if promo %}
         <!-- Contest strip: above the hero so the contest is visible without scrolling -->
         <aside class="promo-strip">
-            <div class="promo-strip__inner">
+            <a class="promo-strip__inner" href="{{ promo.page_path }}">
                 <span class="promo-strip__flag">{{ promo.status_label }}</span>
                 <span class="promo-strip__text">{{ promo.name }} &mdash; {{ promo.tagline }}</span>
-                <a class="promo-strip__link" href="{{ promo.page_path }}">See details &amp; how to register &rarr;</a>
-            </div>
+                <span class="promo-strip__link">See details &amp; how to register &rarr;</span>
+            </a>
         </aside>
         {% endif %}
         <main class="flex-shrink-0 homepage-main">

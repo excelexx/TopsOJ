@@ -1,0 +1,69 @@
+{% extends "layout.html" %} {% block title %}Registrations{% endblock %} {% block
+active %}Admin Console{% endblock %} {% block preload %}
+<link
+  href="{{ asset_url('/assets/css/pages/contest-promo.css') }}"
+  rel="stylesheet"
+/>
+{% endblock %} {% block main %}
+<div class="container px-4 px-lg-5 py-4">
+  <span class="con-eyebrow">{{ promo.name }}</span>
+  <h1 class="btsp-section__title">Registrations</h1>
+  <div class="btsp-section__rule"></div>
+
+  <div class="promo-actions mb-4">
+    <span class="promo-facts__label"
+      >{{ summary.people }} people &middot; {{ summary.teams }} teams
+      confirmed</span
+    >
+  </div>
+
+  <p>
+    <a class="promo-btn promo-btn--solid" href="/admin/registrations?format=csv"
+      >Download CSV</a
+    >
+  </p>
+
+  {% if not rows %}
+  <p class="mock-panel__empty">Nobody has registered yet.</p>
+  {% else %}
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Name</th>
+          <th>School</th>
+          <th>Grade</th>
+          <th>Country</th>
+          <th>Discord</th>
+          <th>Prize email</th>
+          <th>Heard from</th>
+          <th>Team</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>
+            <a href="/users/{{ row['username'] }}/profile"
+              >{{ row['username'] }}</a
+            >
+          </td>
+          <td>{{ row['full_name'] }}</td>
+          <td>{{ row['school'] or '' }}</td>
+          <td>{{ row['grade'] or '' }}</td>
+          <td>{{ row['country'] or '' }}</td>
+          <td>{{ row['discord_handle'] or '' }}</td>
+          <td>{{ row['prize_email'] or '' }}</td>
+          <td>{{ row['heard_from'] or '' }}</td>
+          <td>{{ row['team_name'] or '' }}</td>
+          <td>{{ row['registered_at'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

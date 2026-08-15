@@ -49,6 +49,10 @@ Fields
     contest_url    Set to "/contest/<id>" once the contest row exists, to add a
                    third link straight to the contest page. None hides it.
     page_path      Canonical URL of the contest page, e.g. "/summer".
+    contest_id     Key registrations are filed under. Point it at the
+                   contest row's id once that row exists.
+    discord_invite Invite shown on the registration form for finding
+                   teammates.
     rules_note     Small print under the CTAs. "" hides it.
 
 ``facts`` and ``schedule`` are plain text -- they are NOT rendered with |safe,
@@ -96,24 +100,24 @@ PROMO = {
         {
             "title": "Create a free TopsOJ account",
             "detail": (
-                "Takes under a minute and needs nothing but an email address. "
-                "You need an account before you can enter."
+                "Takes under a minute and needs nothing but an email address."
             ),
         },
         {
-            "title": "Enter solo, or form a team",
+            "title": "Fill in the registration form",
             "detail": (
-                "Teams are 1 to 4 people, so competing on your own is completely "
-                "fine. To team up, go to My Teams and either create a team and "
-                "share its join code, or enter a teammate's code to join theirs. "
-                "You can only be on one team at a time."
+                "Everyone competing registers themselves at /summer/register, "
+                "including team members. It asks for your name, school, grade "
+                "and Discord so we can reach you about the contest and prizes."
             ),
         },
         {
-            "title": "Show up on August 30",
+            "title": "Enter solo, or confirm your team",
             "detail": (
-                "The contest opens at 2:00 PM EDT and runs about five hours. "
-                "Your entry is automatic once you have an account and a team."
+                "Teams are 1 to 4 people, so competing on your own is "
+                "completely fine. To team up, create or join a team on My "
+                "Teams, then the captain confirms the team's entry on the "
+                "registration page. You can only be on one team at a time."
             ),
         },
     ],
@@ -154,6 +158,11 @@ PROMO = {
     ],
     # Canonical page path. /backtoschool stays as a redirect.
     "page_path": "/summer",
+    # Key registrations are filed under. Set this to the contest row's id
+    # once that row exists, so sign-ups and the contest line up.
+    "contest_id": "summer2026",
+    # Where people find teammates; shown on the registration form.
+    "discord_invite": "https://discord.gg/zUdmCWPT3f",
     "register_url": "/register",
     "discord_url": "https://discord.gg/zUdmCWPT3f",
     # Point this at "/contest/<id>" once the contest row has been created.
