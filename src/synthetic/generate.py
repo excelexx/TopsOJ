@@ -1,9 +1,13 @@
 """TopsOJ synthetic-data generator.
 
-Builds (or tops up) a TopsOJ ``database.db`` to a target scale of
-``config.USER_TARGET`` users / ``config.SUBMISSION_TARGET`` submissions with
-behaviourally-coherent histories.  See ``README.md`` for the data-model
-discovery and the modelling rationale; see ``config.py`` for every knob.
+Builds (or tops up) a TopsOJ ``database.db`` to a target of
+``config.USER_TARGET`` users with behaviourally-coherent histories.  The
+submission volume is, by default, derived dynamically from the live database
+(``config.SUBMISSION_TARGET is None`` -> reproduce the existing population's
+real submissions-per-user density for the new accounts); set an explicit
+``SUBMISSION_TARGET`` / ``--submissions`` to pin an absolute total instead.  See
+``README.md`` for the data-model discovery and the modelling rationale; see
+``config.py`` for every knob.
 
 The pipeline (each stage streams to SQLite in batches):
 
@@ -509,6 +513,33 @@ def build_users(n_users: int, start_id: int, rng: random.Random, names: NameFact
             "contests": [], "rating": None, "last_sub": None,
         })
     return users
+
+
+def scale_cohorts_to_density(density, base_density=None):
+    """Return (scaled ``COHORTS`` copy, scale factor) for a measured *density*.
+
+    The unscaled cohorts are calibrated for a ~``DEFAULT_SUBMISSION_DENSITY``
+    (=100) submissions-per-user platform -- the load-test design point.  When a
+    top-up derives a *different* real density from the live data, every cohort's
+    submission floor/cap is scaled by ``density / base_density`` so the new
+    population is reproduced at the instance's ACTUAL volume while each cohort
+    keeps its RELATIVE size.  That preserves the power-law shape
+    (casual << regular << active << competitive << legendary) and the derived
+    volume's position inside the feasible band, so a low-activity instance
+    restores faithfully instead of being forced up to the design floors.  Only
+    the activity magnitude is touched; the behavioural knobs (accuracy, contest
+    affinity, lifecycle window, rating distribution) are left exactly as-is.
+    """
+    base = float(base_density or getattr(config, "DEFAULT_SUBMISSION_DENSITY", 100) or 100)
+    s = density / base if base else 1.0
+    scaled = {}
+    for name, spec in config.COHORTS.items():
+        new = dict(spec)
+        floor = max(1, int(round(spec["floor"] * s)))
+        cap = max(floor + 1, int(round(spec["cap"] * s)))
+        new["floor"], new["cap"] = floor, cap
+        scaled[name] = new
+    return scaled, s
 
 
 def allocate_budgets(users, rng: random.Random, sub_target: int):
@@ -1118,6 +1149,10 @@ def _targets_met(db_path):
         return False
     finally:
         conn.close()
+    # SUBMISSION_TARGET is None in dynamic mode (volume derived from live data),
+    # so the user headcount alone decides whether there is anything left to do.
+    if config.SUBMISSION_TARGET is None:
+        return u >= config.USER_TARGET
     return u >= config.USER_TARGET or s >= config.SUBMISSION_TARGET
 
 
@@ -1187,6 +1222,7 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
 
     conn = sqlite3.connect(db_path)
     pconn = sqlite3.connect(problem_db_path)
+    saved_cohorts = config.COHORTS  # restored in finally (dynamic mode rescales)
     try:
         _tune_for_bulk_load(conn)
         schema.ensure_schema(conn)
@@ -1198,9 +1234,38 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
         existing_subs = conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0]
         max_uid = conn.execute("SELECT COALESCE(MAX(id), 0) FROM users").fetchone()[0]
         n_users = max(0, config.USER_TARGET - existing_users)
-        sub_target = max(0, config.SUBMISSION_TARGET - existing_subs)
         log(f"[plan] existing users={existing_users} submissions={existing_subs}")
-        log(f"[plan] generating users={n_users} submissions={sub_target}")
+
+        # How many submissions to give the new accounts.  In dynamic mode
+        # (SUBMISSION_TARGET is None) we do NOT hard-code a number we cannot know
+        # ahead of time -- we measure the live population's real average
+        # submissions-per-user (the SQL COUNTs above) and reproduce that density
+        # for the new users, so the restored activity matches whatever the
+        # instance actually looks like.  We then rescale the cohort activity
+        # ranges to that same density (scale_cohorts_to_density) so the derived
+        # volume sits naturally inside the feasible band and every cohort keeps
+        # its relative size -- a low-activity instance restores faithfully rather
+        # than being forced up to the design floors.  An explicit
+        # SUBMISSION_TARGET (or --submissions) instead pins an absolute total and
+        # keeps the original design cohorts + strict floor/cap guard.
+        dynamic_subs = config.SUBMISSION_TARGET is None
+        if dynamic_subs:
+            if existing_users > 0 and existing_subs > 0:
+                density = existing_subs / existing_users
+                dsrc = "live data"
+            else:
+                density = float(config.DEFAULT_SUBMISSION_DENSITY)
+                dsrc = "config.DEFAULT_SUBMISSION_DENSITY (empty platform)"
+            sub_target = int(round(n_users * density))
+            log(f"[plan] dynamic submission volume from {dsrc}: "
+                f"density={density:.1f}/user -> ~{sub_target} new submissions")
+            config.COHORTS, dens_scale = scale_cohorts_to_density(density)
+            if abs(dens_scale - 1.0) > 0.01:
+                log(f"[plan] scaled cohort activity ranges x{dens_scale:.2f} to "
+                    f"match live density (population shape preserved)")
+        else:
+            sub_target = max(0, config.SUBMISSION_TARGET - existing_subs)
+        log(f"[plan] generating users={n_users} submissions~={sub_target}")
         if n_users == 0 or sub_target == 0:
             log("[plan] targets already met; nothing to do.")
             conn.commit()
@@ -1244,7 +1309,7 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
         stats = _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target,
                           max_uid, names, points_cap, solved_cap, band_lo, band_hi,
                           ref_min, ref_max, band_derived, caps_derived, first_synth_id,
-                          verbose)
+                          verbose, clamp_target=dynamic_subs)
         conn.commit()
         _restore_pragmas(conn)
         conn.commit()
@@ -1259,14 +1324,21 @@ def run(db_path=None, problem_db_path=None, seed=None, verbose=True,
             pass
         raise
     finally:
+        config.COHORTS = saved_cohorts  # undo any dynamic-density rescale
         conn.close()
         pconn.close()
 
 
 def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, names,
               points_cap, solved_cap, band_lo, band_hi, ref_min, ref_max,
-              band_derived, caps_derived, first_synth_id, verbose):
-    """Heavy generation stages (run inside run()'s transaction)."""
+              band_derived, caps_derived, first_synth_id, verbose,
+              clamp_target=False):
+    """Heavy generation stages (run inside run()'s transaction).
+
+    ``clamp_target`` is set in dynamic mode.  The cohorts have already been
+    rescaled to the measured density, so the derived volume normally lands well
+    inside the feasible band; this just clamps away any residual rounding drift
+    (rather than raising) so the run is always allocatable."""
 
     # --- catalogue + calendar -------------------------------------------------
     # Seed a fresh catalogue + calendar only when the platform is empty; against
@@ -1311,6 +1383,17 @@ def _generate(conn, pconn, rng, log, pw_hash, n_users, sub_target, max_uid, name
     # --- users ---------------------------------------------------------------
     log("[3/6] creating users ...")
     user_list = build_users(n_users, max_uid + 1, rng, names)
+    if clamp_target:
+        # Cohorts were already rescaled to the measured density, so the derived
+        # volume lands inside the band; this clamps away residual rounding drift
+        # (and reports it) rather than letting allocate_budgets raise.
+        floor_sum = sum(config.COHORTS[u["cohort"]]["floor"] for u in user_list)
+        cap_sum = sum(config.COHORTS[u["cohort"]]["cap"] for u in user_list)
+        eff_target = int(clamp(sub_target, floor_sum, cap_sum))
+        if eff_target != sub_target:
+            log(f"        derived volume {sub_target} clamped to cohort-feasible "
+                f"[{floor_sum}, {cap_sum}] -> {eff_target} submissions")
+        sub_target = eff_target
     allocate_budgets(user_list, rng, sub_target)
     users_by_id = {u["id"]: u for u in user_list}
     for u in user_list:

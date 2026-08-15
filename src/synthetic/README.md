@@ -1,11 +1,19 @@
 # TopsOJ synthetic data generator
 
 Generates a realistic, behaviourally-coherent dataset to grow a TopsOJ instance
-from a small seed to **10,043 users / 1,006,809 submissions** for load testing
-and benchmarking. The goal is authentic *user journeys* — stratified cohorts,
-skill-matched problem selection, multi-attempt solving trajectories,
+up to a **target headcount** (`config.USER_TARGET`, default **2,500** — the
+platform's real pre-rollback size) with authentic *user journeys* — stratified
+cohorts, skill-matched problem selection, multi-attempt solving trajectories,
 contest-driven activity bursts and a Codeforces-style rating ladder — not shallow
 bot accounts.
+
+The number of **submissions** the new accounts receive is, by default, **derived
+dynamically from the live database** rather than hard-coded: the generator
+measures the existing population's real submissions-per-user via SQL and
+reproduces that density for the new users, so the restored activity matches
+whatever the instance actually looks like. Pass `--submissions N` (or set
+`config.SUBMISSION_TARGET`) to instead pin an absolute total for load testing
+(e.g. `--users 10043 --submissions 1006809`).
 
 > The generator writes only into a SQLite `database.db` (+ the keyword
 > `problemdatabase.db`). It never calls the running app and is **idempotent /
@@ -104,12 +112,14 @@ Algebra, Geometry, Number theory, Counting and probability): a heavy power-law i
 per-user activity, steep problem-popularity skew, accuracy that rises with skill,
 multi-attempt solving before AC, and contest clusters in the timeline.
 
-> *Note on the starting scale.* The brief frames this as scaling **from 2,500
-> users / 130,000 submissions**. A freshly-cloned repo ships no `database.db`
-> (it's git-ignored and symlinked to a data dir at install), so by default the
-> generator builds the **entire** 10,043 / 1,006,809 target from a clean schema.
-> Run it against a populated database and it instead generates only the delta
-> needed to reach the targets.
+> *Note on scale.* The default `USER_TARGET` is **2,500** — the platform's real
+> size before the database was rolled back. Run against the live (post-rollback,
+> ~1,400-user) database and the generator adds only the missing delta
+> (`2,500 − existing_users` accounts) needed to reach it, giving each new account
+> the same average submissions-per-user the live population already shows (see
+> *Dynamic submission volume* below). Override `--users` to target any other
+> headcount (e.g. `--users 10043` for a load-test build); on a freshly-cloned
+> repo with no `database.db`, it builds the whole target from a clean schema.
 
 ---
 
@@ -134,6 +144,39 @@ recent past, across 2024-01 → 2026-06), a cohort **active window**, a latent
 submission **budget**. Budgets are floor + a cohort-weighted share of the global
 "extra" pool, reconciled so **Σ budgets == the exact submission target** while
 honouring every cohort floor/cap.
+
+#### Dynamic submission volume (derived from live data)
+
+We usually **don't know** how many submissions the live instance carries, so the
+total is not hard-coded. When `config.SUBMISSION_TARGET is None` (the default),
+the generator reads the live counts via SQL —
+`SELECT COUNT(*) FROM submissions` / `SELECT COUNT(*) FROM users` — and gives the
+new accounts that **same average submissions-per-user density**:
+
+```
+new_submissions ≈ (USER_TARGET − existing_users) × (existing_subs / existing_users)
+```
+
+So a top-up reproduces whatever activity level the instance actually shows, the
+same way the rating band and leaderboard caps are already derived from live
+users. On a freshly-cloned / empty platform there is nothing to measure, so it
+falls back to `config.DEFAULT_SUBMISSION_DENSITY` (≈100/user).
+
+**The cohort activity ranges scale with the measured density too**
+(`scale_cohorts_to_density`). The five cohort floors/caps are calibrated for a
+~100-submissions-per-user platform; when the live density is different, every
+cohort's floor/cap is multiplied by `density / 100` so the population is rebuilt
+at the instance's *real* volume while each cohort keeps its **relative** size.
+That preserves the power-law shape (casual ≪ regular ≪ active ≪ competitive ≪
+legendary) — a low-activity instance (say 30/user) restores faithfully at
+30/user instead of being forced up to the design floors. Only the activity
+*magnitude* is rescaled; accuracy, contest affinity, lifecycle windows and the
+rating distribution are untouched. A tiny residual rounding drift is clamped into
+the band as a safety net (logged if it ever bites).
+
+Set `SUBMISSION_TARGET` to an int, or pass `--submissions N`, to pin an absolute
+total instead — that path keeps the original (unscaled) design cohorts and the
+strict floor/cap guard, and errors on an infeasible number.
 
 ### Problems & contests
 
@@ -390,9 +433,11 @@ mv database.db.new database.db            # atomic swap
 
 ## Tuning
 
-Edit `config.py` (or pass `--users/--submissions/--seed`). The budget allocator
-fails fast if a target is below the sum of cohort floors or above the sum of caps,
-so adjust floors/caps when changing the submission target. `selftest.py` is the
+Edit `config.py` (or pass `--users/--submissions/--seed`). By default the
+submission volume is derived from live data and clamped into the cohort band, so
+it can't be infeasible; when you instead **pin** an absolute `--submissions`
+total, the budget allocator fails fast if it is below the sum of cohort floors or
+above the sum of caps, so adjust floors/caps to match. `selftest.py` is the
 quickest way to confirm a tweak still satisfies every invariant before committing
 to a full multi-minute build.
 

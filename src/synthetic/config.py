@@ -21,8 +21,38 @@ from datetime import datetime, timezone
 # Final scale we are growing the platform to.  The generator is *additive*: it
 # tops an existing database up to these totals, or builds them from scratch on
 # a fresh install.
-USER_TARGET = 10_043
-SUBMISSION_TARGET = 1_006_809
+#
+# USER_TARGET is the platform's REAL pre-rollback headcount, so a top-up
+# restores the instance to the size it was before the database was reverted
+# (the common case: the site dropped from ~2,500 users to ~1,400 after a
+# snapshot restore, and we want the missing ~1,100 users back with authentic,
+# comprehensive histories -- not a shallow row dump).  The generator adds
+# exactly ``USER_TARGET - existing_users`` new accounts, so pointing it at a
+# live ~1,400-user database brings it back to 2,500.
+USER_TARGET = 2_500
+
+# SUBMISSION_TARGET = None  =>  DERIVE THE SUBMISSION VOLUME DYNAMICALLY FROM THE
+# LIVE DATABASE (via SQL) rather than hard-coding a number we cannot know ahead
+# of time.  On a top-up the generator measures the existing population's real
+# average submissions-per-user (SELECT COUNT(*) FROM submissions / COUNT(*) FROM
+# users) and gives the new accounts the SAME density, so the restored activity
+# matches whatever the instance actually looks like -- exactly like the way the
+# rating band and leaderboard caps are already derived from live data.  The
+# derived volume is feasibility-clamped into the cohort floor/cap band.
+#
+# Set this to an int (or pass ``--submissions N``) to instead pin an absolute
+# total -- useful for load-testing a far larger instance
+# (e.g. ``--users 10043 --submissions 1006809``); the pipeline is unchanged.
+SUBMISSION_TARGET = None
+
+# Submissions-per-user density the COHORTS floors/caps below are calibrated for
+# (also the design density of the load-test target, 1,006,809 / 10,043 ~=
+# 100/user).  Two roles: (1) the fallback density when the platform is empty and
+# there is nothing to measure; (2) the baseline for scale_cohorts_to_density --
+# in dynamic mode the cohort floors/caps are scaled by
+# (measured_density / DEFAULT_SUBMISSION_DENSITY) so the population is rebuilt at
+# the instance's real volume with its shape preserved.
+DEFAULT_SUBMISSION_DENSITY = 100
 
 # Deterministic output -- same seed => byte-identical database.
 RANDOM_SEED = 20260616
