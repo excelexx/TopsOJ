@@ -543,7 +543,7 @@
               "title": "Absolute value basics",
               "order": 1,
               "summary_md": "**Absolute value basics** builds distance intuition and clean case analysis.",
-              "content_md": "# Absolute value basics\n## Learning Goals\n- Interpret absolute value as distance.\n- Solve basic absolute value equations and inequalities.\n- Write simple piecewise definitions.\n\n## Intuition First\n|x| measures how far x is from 0. Distance is never negative.\n|x - h| measures distance from h.\n\n## Case Analysis Habit\nWhen you see |expression| = k, split into two cases: expression = k or expression = -k.\n\n## Pause & Predict\nIf |x| = 3, can x be 0? Can x be 5?\n\n## Common Mistakes\n- Forgetting the ± when solving |x| = k.\n- Trying to solve |x| = -3 (no solutions).\n- Mixing up the interval boundaries.\n\n## Problem Types to Add Later\n- Basic absolute value equations with integer solutions.\n- Inequalities that translate to intervals.\n- Piecewise definitions from absolute value.\n- Graph-reading: describe |x| from a plot.\n\n## Skill Labels\nabsolute-value, distance, cases, piecewise\n\n## Gatekeeper\nStudents should correctly split cases in 6/6 problems.",
+              "content_md": "# Absolute value basics\n## Learning Goals\n- Interpret absolute value as distance.\n- Solve basic absolute value equations and inequalities.\n- Write simple piecewise definitions.\n\n## Intuition First\n|x| measures how far x is from 0. Distance is never negative.\n|x - h| measures distance from h.\n\n## Case Analysis Habit\nWhen you see |expression| = k, split into two cases: expression = k or expression = -k.\n\n## Pause & Predict\nIf |x| = 3, can x be 0? Can x be 5?\n\n## Common Mistakes\n- Forgetting the Â± when solving |x| = k.\n- Trying to solve |x| = -3 (no solutions).\n- Mixing up the interval boundaries.\n\n## Problem Types to Add Later\n- Basic absolute value equations with integer solutions.\n- Inequalities that translate to intervals.\n- Piecewise definitions from absolute value.\n- Graph-reading: describe |x| from a plot.\n\n## Skill Labels\nabsolute-value, distance, cases, piecewise\n\n## Gatekeeper\nStudents should correctly split cases in 6/6 problems.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Algebra",
@@ -1036,7 +1036,7 @@
               "title": "Angles and lines overview",
               "order": 1,
               "summary_md": "**Angles and lines** builds diagram labeling, angle-relationship recognition, and clean equation setup.",
-              "content_md": "# Angles and lines\n## Learning Goals\n- Identify complementary, supplementary, vertical, and linear-pair angles.\n- Use parallel-line angle relationships correctly.\n- Translate a diagram into equations before solving.\n\n## Intuition First\nAngles are about **turning**. A straight line is a 180° turn, so a linear pair must add to 180°.\nParallel lines never meet, so corresponding directions match.\n\n## Diagram Habits\n1. Label all given angles clearly.\n2. Mark equal angles with matching symbols.\n3. Write the relationship in words before equations.\n\n## Pause & Predict\nIf two lines look parallel but are not marked, should you still use corresponding angles? No.\n\n## Common Mistakes\n- Using parallel-line rules without a parallel marking.\n- Mixing up vertical and adjacent angles.\n- Solving before labeling the diagram.\n\n## Problem Types to Add Later\n- Angle-chasing with transversals and parallel lines.\n- Linear pair and vertical angle identification.\n- Simple algebraic angle equations.\n- Error-checking: identify the false relationship.\n\n## Skill Labels\nangle-relationships, diagram-labeling, equation-setup\n\n## Gatekeeper\nReady when you can correctly name 8/10 angle relationships from a diagram.",
+              "content_md": "# Angles and lines\n## Learning Goals\n- Identify complementary, supplementary, vertical, and linear-pair angles.\n- Use parallel-line angle relationships correctly.\n- Translate a diagram into equations before solving.\n\n## Intuition First\nAngles are about **turning**. A straight line is a 180Â° turn, so a linear pair must add to 180Â°.\nParallel lines never meet, so corresponding directions match.\n\n## Diagram Habits\n1. Label all given angles clearly.\n2. Mark equal angles with matching symbols.\n3. Write the relationship in words before equations.\n\n## Pause & Predict\nIf two lines look parallel but are not marked, should you still use corresponding angles? No.\n\n## Common Mistakes\n- Using parallel-line rules without a parallel marking.\n- Mixing up vertical and adjacent angles.\n- Solving before labeling the diagram.\n\n## Problem Types to Add Later\n- Angle-chasing with transversals and parallel lines.\n- Linear pair and vertical angle identification.\n- Simple algebraic angle equations.\n- Error-checking: identify the false relationship.\n\n## Skill Labels\nangle-relationships, diagram-labeling, equation-setup\n\n## Gatekeeper\nReady when you can correctly name 8/10 angle relationships from a diagram.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Geometry",
@@ -1077,7 +1077,7 @@
               "title": "Triangle basics",
               "order": 1,
               "summary_md": "**Triangles** builds angle-sum fluency, classification accuracy, and cautious congruence reasoning.",
-              "content_md": "# Triangles\n## Learning Goals\n- Classify triangles by sides and angles.\n- Use triangle sum and exterior angle facts.\n- Apply congruence criteria carefully (SSS, SAS, ASA, AAS).\n\n## Intuition First\nTriangles are the simplest rigid shapes. Small changes in one side or angle change the whole triangle.\n\n## Reliable Steps\n1. Mark known sides/angles.\n2. Use triangle sum (180°) before anything else.\n3. For congruence, match corresponding parts explicitly.\n\n## Pause & Predict\nIf two angles in a triangle are 40° and 60°, what should the third be?\n\n## Common Mistakes\n- Using SSA as a congruence criterion.\n- Mixing up which sides/angles correspond.\n- Assuming a triangle is isosceles without markings.\n\n## Problem Types to Add Later\n- Angle sum and exterior angle problems.\n- Congruence identification drills.\n- Simple triangle classification tasks.\n- Error-checking: identify invalid congruence claims.\n\n## Skill Labels\ntriangle-sum, congruence, classification, diagram-accuracy\n\n## Gatekeeper\nStudents should correctly justify 6/8 triangle facts before moving on.",
+              "content_md": "# Triangles\n## Learning Goals\n- Classify triangles by sides and angles.\n- Use triangle sum and exterior angle facts.\n- Apply congruence criteria carefully (SSS, SAS, ASA, AAS).\n\n## Intuition First\nTriangles are the simplest rigid shapes. Small changes in one side or angle change the whole triangle.\n\n## Reliable Steps\n1. Mark known sides/angles.\n2. Use triangle sum (180Â°) before anything else.\n3. For congruence, match corresponding parts explicitly.\n\n## Pause & Predict\nIf two angles in a triangle are 40Â° and 60Â°, what should the third be?\n\n## Common Mistakes\n- Using SSA as a congruence criterion.\n- Mixing up which sides/angles correspond.\n- Assuming a triangle is isosceles without markings.\n\n## Problem Types to Add Later\n- Angle sum and exterior angle problems.\n- Congruence identification drills.\n- Simple triangle classification tasks.\n- Error-checking: identify invalid congruence claims.\n\n## Skill Labels\ntriangle-sum, congruence, classification, diagram-accuracy\n\n## Gatekeeper\nStudents should correctly justify 6/8 triangle facts before moving on.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Geometry",
@@ -1118,7 +1118,7 @@
               "title": "Quadrilaterals and polygons overview",
               "order": 1,
               "summary_md": "**Quadrilaterals and polygons** builds property recognition and angle-sum fluency.",
-              "content_md": "# Quadrilaterals and polygons\n## Learning Goals\n- Identify properties of common quadrilaterals.\n- Use interior and exterior angle sums.\n- Recognize hierarchy (e.g., square is a rectangle and a rhombus).\n\n## Intuition First\nA polygon’s angle sum grows predictably with sides. Think of adding one triangle at a time.\n\n## Reliable Steps\n1. Determine the number of sides.\n2. Use (n-2)·180° for interior sum.\n3. For regular polygons, divide by n.\n\n## Pause & Predict\nIf a polygon has 5 sides, should its interior sum be less or greater than 360°?\n\n## Common Mistakes\n- Using n·180° instead of (n-2)·180°.\n- Confusing interior and exterior angles.\n- Forgetting that a square inherits rectangle and rhombus properties.\n\n## Problem Types to Add Later\n- Interior/exterior angle sum calculations.\n- Regular polygon angle problems.\n- Property identification for quadrilaterals.\n- Error-checking: incorrect property statements.\n\n## Skill Labels\npolygon-sums, quadrilateral-properties, regular-polygons\n\n## Gatekeeper\nMove on when you can solve 6/8 angle-sum problems correctly.",
+              "content_md": "# Quadrilaterals and polygons\n## Learning Goals\n- Identify properties of common quadrilaterals.\n- Use interior and exterior angle sums.\n- Recognize hierarchy (e.g., square is a rectangle and a rhombus).\n\n## Intuition First\nA polygonâ€™s angle sum grows predictably with sides. Think of adding one triangle at a time.\n\n## Reliable Steps\n1. Determine the number of sides.\n2. Use (n-2)Â·180Â° for interior sum.\n3. For regular polygons, divide by n.\n\n## Pause & Predict\nIf a polygon has 5 sides, should its interior sum be less or greater than 360Â°?\n\n## Common Mistakes\n- Using nÂ·180Â° instead of (n-2)Â·180Â°.\n- Confusing interior and exterior angles.\n- Forgetting that a square inherits rectangle and rhombus properties.\n\n## Problem Types to Add Later\n- Interior/exterior angle sum calculations.\n- Regular polygon angle problems.\n- Property identification for quadrilaterals.\n- Error-checking: incorrect property statements.\n\n## Skill Labels\npolygon-sums, quadrilateral-properties, regular-polygons\n\n## Gatekeeper\nMove on when you can solve 6/8 angle-sum problems correctly.",
               "resources": [
                 {
                   "title": "AoPS Introduction to Geometry",
@@ -2364,7 +2364,7 @@
               "title": "Counting principles overview",
               "order": 1,
               "summary_md": "**Counting principles** builds systematic choice tracking and overcounting awareness.",
-              "content_md": "# Counting principles overview\n## Learning Goals\n- Apply the rule of product and the rule of sum.\n- Break problems into clear stages.\n- Recognize when counting overlaps.\n\n## Intuition First\nCounting is about **choices**. If you make independent choices, multiply. If you choose between options, add.\n\n## Reliable Steps\n1. Write the stages of the decision.\n2. Count choices for each stage.\n3. Multiply for sequential choices; add for alternatives.\n4. Check for double-counting with a small example.\n\n## Pause & Predict\nIf you can choose a shirt (3 ways) and pants (2 ways), is it 3+2 or 3×2?\n\n## Common Mistakes\n- Adding when stages are sequential.\n- Multiplying when options are alternatives.\n- Forgetting to exclude invalid choices.\n\n## Problem Types to Add Later\n- Two- and three-stage product rule problems.\n- Sum rule with disjoint cases.\n- Combined sum/product with clear cases.\n- Overcounting checks using small cases.\n\n## Skill Labels\nproduct-rule, sum-rule, casework, overcounting\n\n## Gatekeeper\nMove on when you can classify 8/10 problems as sum vs. product.",
+              "content_md": "# Counting principles overview\n## Learning Goals\n- Apply the rule of product and the rule of sum.\n- Break problems into clear stages.\n- Recognize when counting overlaps.\n\n## Intuition First\nCounting is about **choices**. If you make independent choices, multiply. If you choose between options, add.\n\n## Reliable Steps\n1. Write the stages of the decision.\n2. Count choices for each stage.\n3. Multiply for sequential choices; add for alternatives.\n4. Check for double-counting with a small example.\n\n## Pause & Predict\nIf you can choose a shirt (3 ways) and pants (2 ways), is it 3+2 or 3Ã—2?\n\n## Common Mistakes\n- Adding when stages are sequential.\n- Multiplying when options are alternatives.\n- Forgetting to exclude invalid choices.\n\n## Problem Types to Add Later\n- Two- and three-stage product rule problems.\n- Sum rule with disjoint cases.\n- Combined sum/product with clear cases.\n- Overcounting checks using small cases.\n\n## Skill Labels\nproduct-rule, sum-rule, casework, overcounting\n\n## Gatekeeper\nMove on when you can classify 8/10 problems as sum vs. product.",
               "resources": [
                 {
                   "title": "AoPS Counting & Probability",
@@ -2446,7 +2446,7 @@
               "title": "Introduction to combinations",
               "order": 1,
               "summary_md": "**Combinations (intro)** builds unordered selection intuition and connects to permutations.",
-              "content_md": "# Introduction to combinations\n## Learning Goals\n- Recognize unordered selections.\n- Connect combinations to permutations (divide by rearrangements).\n- Use small examples to verify.\n\n## Intuition First\nCombinations answer: how many groups, regardless of order.\nThink of choosing a team—order doesn’t matter.\n\n## Reliable Steps\n1. Decide that order does NOT matter.\n2. Use slot counting for permutations.\n3. Divide by the number of rearrangements.\n\n## Pause & Predict\nHow many 2-person teams can you make from A, B, C?\n\n## Common Mistakes\n- Counting AB and BA separately.\n- Dividing by the wrong factorial.\n- Switching to combinations too early without checking order.\n\n## Problem Types to Add Later\n- Small n choose k with explicit listing.\n- Combination vs permutation comparisons.\n- Simple selection problems (teams, committees).\n- Error-checking: identify overcounting.\n\n## Skill Labels\ncombinations, unordered, overcounting, choose-notation\n\n## Gatekeeper\nMove on when you can explain why order does not matter in 6/6 tasks.",
+              "content_md": "# Introduction to combinations\n## Learning Goals\n- Recognize unordered selections.\n- Connect combinations to permutations (divide by rearrangements).\n- Use small examples to verify.\n\n## Intuition First\nCombinations answer: how many groups, regardless of order.\nThink of choosing a teamâ€”order doesnâ€™t matter.\n\n## Reliable Steps\n1. Decide that order does NOT matter.\n2. Use slot counting for permutations.\n3. Divide by the number of rearrangements.\n\n## Pause & Predict\nHow many 2-person teams can you make from A, B, C?\n\n## Common Mistakes\n- Counting AB and BA separately.\n- Dividing by the wrong factorial.\n- Switching to combinations too early without checking order.\n\n## Problem Types to Add Later\n- Small n choose k with explicit listing.\n- Combination vs permutation comparisons.\n- Simple selection problems (teams, committees).\n- Error-checking: identify overcounting.\n\n## Skill Labels\ncombinations, unordered, overcounting, choose-notation\n\n## Gatekeeper\nMove on when you can explain why order does not matter in 6/6 tasks.",
               "resources": [
                 {
                   "title": "AoPS Counting & Probability",
@@ -2528,7 +2528,7 @@
               "title": "Complements and expected value basics",
               "order": 1,
               "summary_md": "**Complements & expected value (intro)** builds smart shortcuts and intuitive averages.",
-              "content_md": "# Complements and expected value basics\n## Learning Goals\n- Use complements to simplify probability.\n- Interpret expected value as a long-run average.\n- Keep computations simple and grounded.\n\n## Intuition First\nSometimes it’s easier to count what does NOT happen.\nExpected value is the average outcome if you repeat many times.\n\n## Reliable Steps\n1. Identify the complement event if it is easier to count.\n2. Use P(A) = 1 - P(not A).\n3. For expected value, multiply outcomes by probabilities and add.\n\n## Pause & Predict\nIf you have a 1/2 chance to win 10 and 1/2 chance to win 0, what is the expected value?\n\n## Common Mistakes\n- Using complements when events are not the opposite.\n- Forgetting probabilities must sum to 1.\n- Treating expected value as guaranteed outcome.\n\n## Problem Types to Add Later\n- Complement-based probability shortcuts.\n- Expected value with two or three outcomes.\n- Simple games with fair vs. unfair comparison.\n- Error-checking: probability totals and missing cases.\n\n## Skill Labels\ncomplements, expected-value, shortcut-counting\n\n## Gatekeeper\nStudents should justify complement use in 5/6 tasks.",
+              "content_md": "# Complements and expected value basics\n## Learning Goals\n- Use complements to simplify probability.\n- Interpret expected value as a long-run average.\n- Keep computations simple and grounded.\n\n## Intuition First\nSometimes itâ€™s easier to count what does NOT happen.\nExpected value is the average outcome if you repeat many times.\n\n## Reliable Steps\n1. Identify the complement event if it is easier to count.\n2. Use P(A) = 1 - P(not A).\n3. For expected value, multiply outcomes by probabilities and add.\n\n## Pause & Predict\nIf you have a 1/2 chance to win 10 and 1/2 chance to win 0, what is the expected value?\n\n## Common Mistakes\n- Using complements when events are not the opposite.\n- Forgetting probabilities must sum to 1.\n- Treating expected value as guaranteed outcome.\n\n## Problem Types to Add Later\n- Complement-based probability shortcuts.\n- Expected value with two or three outcomes.\n- Simple games with fair vs. unfair comparison.\n- Error-checking: probability totals and missing cases.\n\n## Skill Labels\ncomplements, expected-value, shortcut-counting\n\n## Gatekeeper\nStudents should justify complement use in 5/6 tasks.",
               "resources": [
                 {
                   "title": "AoPS Counting & Probability",
@@ -2549,7 +2549,7 @@
                     {
                       "id": "complements-expected-value-ps-p1",
                       "title": "Planned set",
-                      "prompt_md": "Outline problem types: complement shortcuts, expected value with 2–3 outcomes, simple fairness checks, missing-case checks.",
+                      "prompt_md": "Outline problem types: complement shortcuts, expected value with 2â€“3 outcomes, simple fairness checks, missing-case checks.",
                       "solution_md": "TBD - problem set will be authored later.",
                       "difficulty": "easy"
                     }
@@ -2767,7 +2767,7 @@
               "title": "Deliberate practice and review loops",
               "order": 1,
               "summary_md": "**Preparation & training** builds a realistic schedule with review loops and reflection.",
-              "content_md": "# Deliberate practice and review loops\n## Learning Goals\n- Design a weekly plan that balances new topics and review.\n- Track mistakes and convert them into drills.\n- Increase difficulty gradually without burnout.\n\n## Intuition First\nConsistency beats intensity. Small daily practice builds stronger memory than rare marathons.\n\n## Training Template\n- 2 days: new topic + easy problems.\n- 2 days: medium problems + review.\n- 1 day: mock contest + post-mortem.\n- 1 day: error log drills.\n\n## Pause & Predict\nIf you miss a week, should you double the next week? Probably not—return to routine.\n\n## Common Mistakes\n- Skipping review after contests.\n- Doing only easy or only hard problems.\n- Not tracking what went wrong.\n\n## Practice Types to Add Later\n- Build a 7-day plan with realistic hours.\n- Create an error log and follow-up tasks.\n- Plan a gradual difficulty ramp.\n\n## Skill Labels\ntraining-plan, review-loop, reflection, habit-building\n\n## Gatekeeper\nStudents should submit a weekly plan with 2 review sessions and 1 mock contest.",
+              "content_md": "# Deliberate practice and review loops\n## Learning Goals\n- Design a weekly plan that balances new topics and review.\n- Track mistakes and convert them into drills.\n- Increase difficulty gradually without burnout.\n\n## Intuition First\nConsistency beats intensity. Small daily practice builds stronger memory than rare marathons.\n\n## Training Template\n- 2 days: new topic + easy problems.\n- 2 days: medium problems + review.\n- 1 day: mock contest + post-mortem.\n- 1 day: error log drills.\n\n## Pause & Predict\nIf you miss a week, should you double the next week? Probably notâ€”return to routine.\n\n## Common Mistakes\n- Skipping review after contests.\n- Doing only easy or only hard problems.\n- Not tracking what went wrong.\n\n## Practice Types to Add Later\n- Build a 7-day plan with realistic hours.\n- Create an error log and follow-up tasks.\n- Plan a gradual difficulty ramp.\n\n## Skill Labels\ntraining-plan, review-loop, reflection, habit-building\n\n## Gatekeeper\nStudents should submit a weekly plan with 2 review sessions and 1 mock contest.",
               "resources": [
                 {
                   "title": "USACO Guide: Contest Basics",
@@ -3106,6 +3106,197 @@
                       "title": "Practice placeholder",
                       "prompt_md": "Solve a set of multi-step word problems.",
                       "solution_md": "Outline the translation to math and compute the answer.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "number-theory-foundations",
+        "name": "Number Theory Foundations",
+        "summary_md": "Build number sense with divisibility, primes, and modular arithmetic.",
+        "summary_html": "<p>Build number sense with divisibility, primes, and modular arithmetic.</p>",
+        "description_md": "## Goal\nDevelop foundational number theory skills for contest and problem solving.\n\n## Prerequisites\n- Comfort with basic arithmetic operations and integers.\n\n## Modules\n- Divisibility rules\n- Primes and composites\n- GCF and LCM\n- Remainders and modular arithmetic\n- Digits and base systems (intro)\n\n## Resources\n- AoPS Introduction to Number Theory\n- Brilliant: Basic Number Theory\n\n## Assessments\n- Module checks after each lesson\n- Mixed review quiz covering all topics\n\n## Problems\n- Placeholder: curated problem sets will be added.",
+        "description_html": "<h2>Goal</h2><p>Develop foundational number theory skills for contest and problem solving.</p><h2>Prerequisites</h2><ul><li>Comfort with basic arithmetic operations and integers.</li></ul><h2>Modules</h2><ul><li>Divisibility rules</li><li>Primes and composites</li><li>GCF and LCM</li><li>Remainders and modular arithmetic</li><li>Digits and base systems (intro)</li></ul><h2>Resources</h2><ul><li>AoPS Introduction to Number Theory</li><li>Brilliant: Basic Number Theory</li></ul><h2>Assessments</h2><ul><li>Module checks after each lesson</li><li>Mixed review quiz covering all topics</li></ul><h2>Problems</h2><ul><li>Placeholder: curated problem sets will be added.</li></ul>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "nt-foundations",
+          "title": "Number Theory Foundations",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "lesson-01",
+              "title": "Divisibility rules",
+              "order": 1,
+              "summary_md": "**Divisibility rules** builds key skills with guided examples and practice.",
+              "content_md": "# Divisibility rules\n## Key Ideas\n- Review common divisibility tests.\n- Apply rules to speed up factor checks.\n- Combine rules for composite divisibility.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-01-ps",
+                  "title": "Divisibility rules Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-01-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-02",
+              "title": "Primes and composites",
+              "order": 2,
+              "summary_md": "**Primes and composites** builds key skills with guided examples and practice.",
+              "content_md": "# Primes and composites\n## Key Ideas\n- Define prime, composite, and unit.\n- Use prime factorization to analyze numbers.\n- Recognize common prime patterns.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-02-ps",
+                  "title": "Primes and composites Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-02-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-03",
+              "title": "GCF and LCM",
+              "order": 3,
+              "summary_md": "**GCF and LCM** builds key skills with guided examples and practice.",
+              "content_md": "# GCF and LCM\n## Key Ideas\n- Relate GCF/LCM to prime factorizations.\n- Use the Euclidean algorithm for GCF.\n- Solve word problems with multiples.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-03-ps",
+                  "title": "GCF and LCM Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-03-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-04",
+              "title": "Remainders and modular arithmetic",
+              "order": 4,
+              "summary_md": "**Remainders and modular arithmetic** builds key skills with guided examples and practice.",
+              "content_md": "# Remainders and modular arithmetic\n## Key Ideas\n- Interpret remainders with modular notation.\n- Compute with congruences.\n- Use modular arithmetic in pattern problems.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-04-ps",
+                  "title": "Remainders and modular arithmetic Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-04-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lesson-05",
+              "title": "Digits and base systems (intro)",
+              "order": 5,
+              "summary_md": "**Digits and base systems (intro)** builds key skills with guided examples and practice.",
+              "content_md": "# Digits and base systems (intro)\n## Key Ideas\n- Review place value in different bases.\n- Convert between base ten and small bases.\n- Apply digit properties to divisibility checks.\n\n## Practice Focus\nUse the problems below to reinforce the lesson objectives.",
+              "resources": [
+                {
+                  "title": "AoPS Introduction to Number Theory",
+                  "type": "article",
+                  "url": "https://artofproblemsolving.com/store/book/intro-number-theory"
+                },
+                {
+                  "title": "Brilliant Basic Number Theory",
+                  "type": "interactive",
+                  "url": "https://brilliant.org/wiki/basic-number-theory/"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "lesson-05-ps",
+                  "title": "Digits and base systems (intro) Problem Set",
+                  "problems": [
+                    {
+                      "id": "lesson-05-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Problems placeholder.",
+                      "solution_md": "TBD.",
                       "difficulty": "easy"
                     }
                   ]
