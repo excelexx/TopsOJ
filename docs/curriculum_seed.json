@@ -3306,6 +3306,225 @@
           ]
         }
       ]
+    },
+    {
+      "schema_version": 1,
+      "course": {
+        "id": "math-contest-strategies-basic",
+        "name": "Math Contest Strategies (Basic)",
+        "summary_md": "Build foundational contest tactics for speed, accuracy, and smart guessing.",
+        "summary_html": "<p>Build foundational contest tactics for speed, accuracy, and smart guessing.</p>",
+        "description_md": "## Goal\nHelp students develop reliable contest strategies for AMC-style problems, balancing speed, accuracy, and reasoning.\n\n## Prerequisites\n- Comfort with pre-algebra and basic geometry.\n- Willingness to practice timed problem solving.\n\n## Modules\n1. Problem types overview\n2. Time management\n3. Estimation & reasonableness\n4. Answer choice strategies\n5. Error checking\n\n## Resources\n- AoPS AMC 8 Prep\n- AoPS Volume 1 (selected)\n\n## Assessments\n- Strategy warm-up quiz\n- Timed mini-mock\n- Post-session reflection checklist\n\n## Problems\nProblems are placeholders and should be replaced with contest items.",
+        "description_html": "<h2>Goal</h2><p>Help students develop reliable contest strategies for AMC-style problems, balancing speed, accuracy, and reasoning.</p><h2>Prerequisites</h2><ul><li>Comfort with pre-algebra and basic geometry.</li><li>Willingness to practice timed problem solving.</li></ul><h2>Modules</h2><ol><li>Problem types overview</li><li>Time management</li><li>Estimation &amp; reasonableness</li><li>Answer choice strategies</li><li>Error checking</li></ol><h2>Resources</h2><ul><li>AoPS AMC 8 Prep</li><li>AoPS Volume 1 (selected)</li></ul><h2>Assessments</h2><ul><li>Strategy warm-up quiz</li><li>Timed mini-mock</li><li>Post-session reflection checklist</li></ul><h2>Problems</h2><p>Problems are placeholders and should be replaced with contest items.</p>",
+        "public": true
+      },
+      "modules": [
+        {
+          "id": "problem-types-overview",
+          "title": "Problem types overview",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "pto-lesson-01",
+              "title": "Problem types overview",
+              "order": 1,
+              "summary_md": "**Problem types overview** highlights common AMC-style categories and how to recognize them quickly.",
+              "content_md": "# Problem types overview\n## Key Ideas\n- Identify common AMC-style problem categories.\n- Match problems to likely solution tools.\n- Build a quick classification checklist.\n\n## Practice Focus\nUse the problems below to practice rapid identification and first-step selection.",
+              "resources": [
+                {
+                  "title": "AoPS AMC 8 Prep",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/amc8"
+                },
+                {
+                  "title": "AoPS Volume 1 (selected)",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/aops-vol1"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "pto-lesson-01-ps",
+                  "title": "Problem types overview Problem Set",
+                  "problems": [
+                    {
+                      "id": "pto-lesson-01-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Placeholder problem for this lesson. Replace with a contest item.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "time-management",
+          "title": "Time management",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "tm-lesson-01",
+              "title": "Time management",
+              "order": 1,
+              "summary_md": "**Time management** builds a pacing plan for early, middle, and late contest sections.",
+              "content_md": "# Time management\n## Key Ideas\n- Set target times by problem block.\n- Decide when to skip and return.\n- Track time with checkpoints.\n\n## Practice Focus\nUse the problems below to rehearse pacing and skipping decisions.",
+              "resources": [
+                {
+                  "title": "AoPS AMC 8 Prep",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/amc8"
+                },
+                {
+                  "title": "AoPS Volume 1 (selected)",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/aops-vol1"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "tm-lesson-01-ps",
+                  "title": "Time management Problem Set",
+                  "problems": [
+                    {
+                      "id": "tm-lesson-01-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Placeholder problem for this lesson. Replace with a contest item.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "estimation-reasonableness",
+          "title": "Estimation & reasonableness",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "er-lesson-01",
+              "title": "Estimation & reasonableness",
+              "order": 1,
+              "summary_md": "**Estimation & reasonableness** trains quick approximation to eliminate unlikely answers.",
+              "content_md": "# Estimation & reasonableness\n## Key Ideas\n- Use bounds and rounding to estimate.\n- Check units and magnitudes.\n- Validate answers with quick sanity checks.\n\n## Practice Focus\nUse the problems below to practice estimating and verifying final answers.",
+              "resources": [
+                {
+                  "title": "AoPS AMC 8 Prep",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/amc8"
+                },
+                {
+                  "title": "AoPS Volume 1 (selected)",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/aops-vol1"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "er-lesson-01-ps",
+                  "title": "Estimation & reasonableness Problem Set",
+                  "problems": [
+                    {
+                      "id": "er-lesson-01-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Placeholder problem for this lesson. Replace with a contest item.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "answer-choice-strategies",
+          "title": "Answer choice strategies",
+          "order": 4,
+          "lessons": [
+            {
+              "id": "acs-lesson-01",
+              "title": "Answer choice strategies",
+              "order": 1,
+              "summary_md": "**Answer choice strategies** emphasizes plugging in, back-solving, and elimination.",
+              "content_md": "# Answer choice strategies\n## Key Ideas\n- Use plug-in and back-solve efficiently.\n- Eliminate answers with parity or bounds.\n- Track work to avoid misreads.\n\n## Practice Focus\nUse the problems below to practice multiple-choice tactics.",
+              "resources": [
+                {
+                  "title": "AoPS AMC 8 Prep",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/amc8"
+                },
+                {
+                  "title": "AoPS Volume 1 (selected)",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/aops-vol1"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "acs-lesson-01-ps",
+                  "title": "Answer choice strategies Problem Set",
+                  "problems": [
+                    {
+                      "id": "acs-lesson-01-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Placeholder problem for this lesson. Replace with a contest item.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "error-checking",
+          "title": "Error checking",
+          "order": 5,
+          "lessons": [
+            {
+              "id": "ec-lesson-01",
+              "title": "Error checking",
+              "order": 1,
+              "summary_md": "**Error checking** builds habits for catching arithmetic and logic slips.",
+              "content_md": "# Error checking\n## Key Ideas\n- Re-derive answers quickly.\n- Verify constraints and units.\n- Use alternative methods for confirmation.\n\n## Practice Focus\nUse the problems below to practice checking work before committing answers.",
+              "resources": [
+                {
+                  "title": "AoPS AMC 8 Prep",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/amc8"
+                },
+                {
+                  "title": "AoPS Volume 1 (selected)",
+                  "type": "book",
+                  "url": "https://artofproblemsolving.com/store/book/aops-vol1"
+                }
+              ],
+              "problem_sets": [
+                {
+                  "id": "ec-lesson-01-ps",
+                  "title": "Error checking Problem Set",
+                  "problems": [
+                    {
+                      "id": "ec-lesson-01-p1",
+                      "title": "Placeholder",
+                      "prompt_md": "Placeholder problem for this lesson. Replace with a contest item.",
+                      "solution_md": "TBD.",
+                      "difficulty": "easy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
