@@ -204,3 +204,18 @@ populated). Documented here for discoverability:
   SENTRY_TRACES_SAMPLE_RATE     Sentry trace sample rate (default 0.0).
   SENTRY_ENVIRONMENT            Sentry environment tag (default "production").
 """
+
+# Default settings for user interventions. These can be overridden at runtime
+# to provide a more customized experience for different intervention types.
+INTERVENTION_DEFAULTS = {
+    # Default length of an intervention session (minutes)
+    "duration": 10,
+    # Whether reminder notifications should be shown
+    "reminders": True,
+    # Intensity level can be low/medium/high
+    "intensity": "medium",
+    # Optional notes displayed with the intervention
+    "notes": "",
+    # Theme controls visual styling; sites may customize available themes
+    "theme": "default",
+}

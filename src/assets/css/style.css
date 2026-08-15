@@ -1100,6 +1100,11 @@ thead.table-dark th {
     transform: translateY(-50%);
 }
 
+/* Ensure intervention cards are of equal height so they appear uniform */
+.intervention-card {
+    height: 100%;
+}
+
 .homepage-layout-img {
     border: solid black 3px;
     max-width: calc(100% - 6px);
