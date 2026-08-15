@@ -16,10 +16,14 @@ def _tag_fallback(uid, exclude, limit):
     if limit <= 0:
         return []
 
-    exclude_clause = ""
+    # Problem ids are varchar(64) ("00_aime_II_p01"), not integers, so they
+    # cannot be coerced with int() to make them safe to interpolate -- that
+    # raised ValueError for every real id. Bind them as a parameter instead.
+    exclude = list(exclude)
+    exclude_clause = " AND p.id NOT IN (:exclude_ids)" if exclude else ""
+    params = {"uid": uid, "limit": limit}
     if exclude:
-        safe_ids = ",".join(str(int(pid)) for pid in exclude)
-        exclude_clause = f" AND p.id NOT IN ({safe_ids})"
+        params["exclude_ids"] = exclude
 
     query = (
         """
@@ -46,7 +50,7 @@ def _tag_fallback(uid, exclude, limit):
         """.format(exclude=exclude_clause)
     )
 
-    data = db.execute(query, uid=uid, limit=limit)
+    data = db.execute(query, **params)
     if data:
         return data
 
@@ -65,7 +69,7 @@ def _tag_fallback(uid, exclude, limit):
         LIMIT :limit
         """.format(exclude=exclude_clause)
     )
-    return db.execute(popular_query, uid=uid, limit=limit)
+    return db.execute(popular_query, **params)
 
 #Future optimization:
 #1. resolve the double for loop when calculating user similarity
