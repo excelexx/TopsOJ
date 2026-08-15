@@ -8,7 +8,12 @@ from synthetic import config, run, schema, scoring
 
 
 def test_synthetic_configuration_is_internally_consistent():
-    assert config.USER_TARGET > 0 and config.SUBMISSION_TARGET > config.USER_TARGET
+    assert config.USER_TARGET > 0
+    # SUBMISSION_TARGET is None when the volume is derived from the live
+    # database's real submissions-per-user density; an int pins an absolute total.
+    assert (config.SUBMISSION_TARGET is None
+            or config.SUBMISSION_TARGET > config.USER_TARGET)
+    assert config.DEFAULT_SUBMISSION_DENSITY > 0
     assert sum(group["fraction"] for group in config.COHORTS.values()) == 1.0
     assert config.COHORT_ORDER == list(config.COHORTS)
     assert len(config.PROBLEM_CATEGORIES) == len(config.CATEGORY_WEIGHTS)
