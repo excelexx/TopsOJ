@@ -131,6 +131,99 @@ a.tag-pill--action:focus-visible {
   background: transparent;
 }
 
+/* Suggestion rows -------------------------------------------------------
+   Every widget in the smart-suggestions modal lists problems, so they share
+   one row: the whole row is the link (it used to be a separate "View Problem"
+   button under each of twenty entries), with the metric held to the right. */
+.smart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.smart-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-2);
+  border-bottom: var(--border-thin) solid var(--structure-2);
+}
+
+.smart-row:last-child {
+  border-bottom: 0;
+}
+
+.smart-row__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  flex: 1 1 auto;
+}
+
+.smart-row__name {
+  font-weight: 700;
+  /* Contest problem names run long; keep the row one line rather than letting
+     a title wrap under the badge. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smart-row__meta {
+  font-size: var(--fs-875);
+  color: var(--text-muted);
+}
+
+.smart-row__link:hover .smart-row__name,
+.smart-row__link:focus-visible .smart-row__name {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.smart-row__badge {
+  flex: 0 0 auto;
+  font-size: var(--fs-75);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px var(--sp-2);
+  border: var(--border-thin) solid var(--structure);
+  background: var(--rose-50);
+  color: var(--structure);
+  white-space: nowrap;
+}
+
+.smart-row__badge--warn {
+  background: var(--rank-gold);
+}
+
+.smart-row--empty {
+  color: var(--text-muted);
+  font-size: var(--fs-875);
+  justify-content: flex-start;
+}
+
+.dark .smart-row {
+  border-bottom-color: rgba(244, 241, 234, 0.16);
+}
+
+.dark .smart-row__badge {
+  background: transparent;
+  border-color: rgba(244, 241, 234, 0.4);
+  color: #f4f1ea;
+}
+
+.dark .smart-row__link:hover .smart-row__name,
+.dark .smart-row__link:focus-visible .smart-row__name {
+  color: var(--rose);
+}
+
 .smart-widget__meta {
   font-size: var(--fs-875);
   color: var(--text-muted);

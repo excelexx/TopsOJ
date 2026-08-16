@@ -3096,8 +3096,11 @@ def problems():
 
     recommended_problems = []
     if session.get('user_id'):
+        # Same visibility the rest of this page applies, so a recommendation
+        # never points at a draft or someone else's private problem. Five to
+        # match the neighbouring widgets.
         recommended_problems = problem_recommend.fetch_user_interest(
-            session.get('user_id')
+            session.get('user_id'), k=5, org_ids=organizations
         )
 
     return render_template(

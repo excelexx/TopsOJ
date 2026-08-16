@@ -376,18 +376,17 @@
                     <div class="card smart-widget p-3">
                         <h5 class="mb-2">Popular Problems</h5>
                         <p class="smart-widget__meta mb-3">Trending practice picks from the past week.</p>
-                        <ul class="list-group list-group-flush">
+                        <ul class="smart-list">
                             {% for problem in top_5_problems %}
-                                <li class="list-group-item">
-                                    <div class="d-flex justify-content-between align-items-start">
-                                        <div>
-                                            <strong>{{ problem['name'] }}</strong>
-                                            <div class="smart-widget__meta">{{ problem['category'] }}</div>
-                                        </div>
-                                        <span class="badge bg-light text-dark">{{ problem['sols'] }} solves</span>
-                                    </div>
-                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--ghost mt-2">View Problem</a>
+                                <li class="smart-row">
+                                    <a class="smart-row__link" href="/problem/{{ problem['id'] }}">
+                                        <span class="smart-row__name">{{ problem['name'] }}</span>
+                                        <span class="smart-row__meta">{{ problem['category'] or 'Uncategorised' }}</span>
+                                    </a>
+                                    <span class="smart-row__badge">{{ problem['cnt'] }} solves</span>
                                 </li>
+                            {% else %}
+                                <li class="smart-row smart-row--empty">Nothing solved in the past week yet.</li>
                             {% endfor %}
                         </ul>
                     </div>
@@ -395,55 +394,57 @@
                         <h5 class="mb-2">Problems You Might Find Challenging</h5>
                         <p class="smart-widget__meta mb-3">Based on your recent activity and difficulty profile.</p>
                         {% if recommended_problems %}
-                            <ul class="list-group list-group-flush">
+                            <ul class="smart-list">
                                 {% for problem in recommended_problems %}
-                                    <li class="list-group-item">
-                                        <div class="d-flex justify-content-between align-items-start">
-                                            <div>
-                                                <strong>{{ problem['name'] }}</strong>
-                                                <div class="smart-widget__meta">Problem {{ problem['pid'] }}</div>
-                                            </div>
-                                        </div>
-                                        <a href="/problem/{{ problem['pid'] }}" class="btn btn-sm filter-btn filter-btn--ghost mt-2">View Problem</a>
+                                    <li class="smart-row">
+                                        <a class="smart-row__link" href="/problem/{{ problem['pid'] }}">
+                                            <span class="smart-row__name">{{ problem['name'] }}</span>
+                                            <span class="smart-row__meta">{{ problem['category'] or 'Uncategorised' }}</span>
+                                        </a>
+                                        <span class="smart-row__badge">{{ problem['point_value'] }} pts</span>
                                     </li>
                                 {% endfor %}
                             </ul>
+                        {% elif session.get("user_id") %}
+                            <p class="smart-widget__meta mb-0">
+                                Nothing to suggest yet &mdash; solve a few problems and
+                                recommendations will appear here.
+                            </p>
                         {% else %}
-                            <p class="text-muted mb-0">Log in and start doing problems to make this recommendation more accurate.</p>
+                            <p class="smart-widget__meta mb-0">Log in to get recommendations based on what you have solved.</p>
                         {% endif %}
                     </div>
                     <div class="card smart-widget p-3">
                         <h5 class="mb-2">Recently Added Problems</h5>
                         <p class="smart-widget__meta mb-3">Fresh additions to explore next.</p>
-                        <ul class="list-group list-group-flush">
+                        <ul class="smart-list">
                             {% for problem in recent_problems %}
-                                <li class="list-group-item">
-                                    <div class="d-flex justify-content-between align-items-start">
-                                        <div>
-                                            <strong>{{ problem['name'] }}</strong>
-                                            <div class="smart-widget__meta">{{ problem['category'] }}</div>
-                                        </div>
-                                    </div>
-                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--ghost mt-2">View Problem</a>
+                                <li class="smart-row">
+                                    <a class="smart-row__link" href="/problem/{{ problem['id'] }}">
+                                        <span class="smart-row__name">{{ problem['name'] }}</span>
+                                        <span class="smart-row__meta">{{ problem['category'] or 'Uncategorised' }}</span>
+                                    </a>
+                                    <span class="smart-row__badge">{{ problem['point_value'] }} pts</span>
                                 </li>
+                            {% else %}
+                                <li class="smart-row smart-row--empty">No problems available yet.</li>
                             {% endfor %}
                         </ul>
                     </div>
                     <div class="card smart-widget p-3">
                         <h5 class="mb-2">Most Sillied Problems</h5>
                         <p class="smart-widget__meta mb-3">Problems with the most first-try misses.</p>
-                        <ul class="list-group list-group-flush">
+                        <ul class="smart-list">
                             {% for problem in most_sillied_problems %}
-                                <li class="list-group-item">
-                                    <div class="d-flex justify-content-between align-items-start">
-                                        <div>
-                                            <strong>{{ problem['name'] }}</strong>
-                                            <div class="smart-widget__meta">{{ problem['category'] }}</div>
-                                        </div>
-                                        <span class="badge bg-warning text-dark">{{ problem['cnt'] }} first misses</span>
-                                    </div>
-                                    <a href="/problem/{{ problem['id'] }}" class="btn btn-sm filter-btn filter-btn--ghost mt-2">View Problem</a>
+                                <li class="smart-row">
+                                    <a class="smart-row__link" href="/problem/{{ problem['id'] }}">
+                                        <span class="smart-row__name">{{ problem['name'] }}</span>
+                                        <span class="smart-row__meta">{{ problem['category'] or 'Uncategorised' }}</span>
+                                    </a>
+                                    <span class="smart-row__badge smart-row__badge--warn">{{ problem['cnt'] }} misses</span>
                                 </li>
+                            {% else %}
+                                <li class="smart-row smart-row--empty">No first-try misses recorded yet.</li>
                             {% endfor %}
                         </ul>
                     </div>
