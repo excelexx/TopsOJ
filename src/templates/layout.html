@@ -8,6 +8,26 @@
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
+        <!-- Dark mode is applied by nav.js, which sits at the very bottom of
+             the body -- so every navigation used to paint a full white page
+             first and only then flip to dark. This runs before any stylesheet
+             or markup is parsed, so the browser never paints the light canvas.
+             It only marks <html>; nav.js still owns the body class and the
+             toggle. With no cookie set we follow the operating system. -->
+        <script>
+        (function () {
+            try {
+                var m = document.cookie.match(/(?:^|;\s*)darkMode=([^;]*)/);
+                var dark = m
+                    ? m[1] === "1"
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (dark) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (e) { /* cookies disabled: fall back to light */ }
+        })();
+        </script>
+
         <link href="{{ asset_url('/assets/css/bootstrap.min.css') }}" rel="stylesheet">
         <link href="{{ asset_url('/assets/css/style.css') }}" rel="stylesheet">
         <link href="/static/favicon.png" rel="icon">
@@ -43,7 +63,16 @@
           data-wrapped-available="{{ 1 if wrapped_available else 0 }}"
           data-wrapped-seen="{{ 1 if wrapped_seen else 0 }}"
           data-wrapped-year="{{ wrapped_year }}">
-        <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+        <script>
+        // Mirror the <html> theme decision onto <body> straight away. The body
+        // class is what every .dark rule keys off, and nav.js only runs after
+        // the whole page has been parsed.
+        if (document.documentElement.classList.contains("dark")) {
+            document.body.classList.add("dark");
+        }
+        </script>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
             <div class="container-fluid">
                 <a class="navbar-brand growable" href="/"><img src="/static/favicon.png" width="40" height="40" alt="TopsOJ" data-toggle="tooltip" title="Our logo is cool, right?"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -87,11 +116,13 @@
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
                             <li class="nav-li"><a class="nav-link" href="/admin/console">Admin Console</a></li>
                             {% endif %}
-                            <div class="form-check form-switch nav-link">
-                                <input class="form-check-input dark-toggle"
-                                       type="checkbox"
-                                       aria-label="Toggle dark mode">
-                            </div>
+                            <li class="nav-li">
+                                <div class="form-check form-switch nav-link">
+                                    <input class="form-check-input dark-toggle"
+                                           type="checkbox"
+                                           aria-label="Toggle dark mode">
+                                </div>
+                            </li>
                             {% if wrapped_release_enabled and wrapped_available %}
                             <li class="nav-li wrapped-orb-wrapper">
                                 <a class="wrapped-orb {% if wrapped_seen %}wrapped-orb--gentle{% endif %}" href="/year-in-review">
@@ -99,7 +130,7 @@
                                 </a>
                             </li>
                             {% endif %}
-                            <div class="dropdown">
+                            <li class="nav-li dropdown">
                                 <button class="btn dropdown-toggle" data-bs-toggle="dropdown"> Hello, <b>{{ session.username }}</b>.<span class="caret"></span></button>
                                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
                                     <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/users/{{ session.username }}/profile">Profile</a></li>
@@ -109,7 +140,7 @@
                                     <li class="nav-li"><div class="dropdown-divider"></div></li>
                                     <li class="nav-li"><a class="dropdown-item logout" href="/logout">Log Out</a></li>
                                 </ul>
-                            </div>
+                            </li>
                         </ul>
                     {% else %}
                         <ul class="navbar-nav me-auto">
@@ -126,7 +157,7 @@
                                     Info
                                 </a>
                                 <ul class="dropdown-menu" style="position: absolute; top: 100%; left: 0;">
-                                    <!-- 未登录状态：不包含 About 项 -->
+                                    <li><a class="dropdown-item" href="/about">About</a></li>
                                     <li><a class="dropdown-item" href="/team">Our Team</a></li>
                                     <li><a class="dropdown-item" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a></li>
                                     <li><a class="dropdown-item" href="/discordserver" target="_blank">Discord Server</a></li>
@@ -140,11 +171,13 @@
                             </li>
                         </ul>
                         <ul class="navbar-nav ms-auto">
-                            <div class="form-check form-switch nav-link">
-                                <input class="form-check-input dark-toggle"
-                                       type="checkbox"
-                                       aria-label="Toggle dark mode">
-                            </div>
+                            <li class="nav-li">
+                                <div class="form-check form-switch nav-link">
+                                    <input class="form-check-input dark-toggle"
+                                           type="checkbox"
+                                           aria-label="Toggle dark mode">
+                                </div>
+                            </li>
                             <li class="nav-li"><a class="nav-link" href="/register">Register</a></li>
                             <li class="nav-li"><a class="nav-link" href="/login">Log In</a></li>
                         </ul>
@@ -154,7 +187,7 @@
         </nav>
         <div class="con-stripe" aria-hidden="true"></div>
 
-        <main class="container">
+        <main class="container" id="main-content" tabindex="-1">
             {% if wrapped_pending %}
             <div class="wrapped-modal" id="wrapped-modal" role="dialog" aria-modal="true" aria-labelledby="wrapped-modal-title">
                 <div class="wrapped-modal__content">
@@ -230,7 +263,7 @@
         <footer>
             <div class="con-stripe" aria-hidden="true"></div>
             <p class="text-center" id="footer-text">
-                &copy; <span id="copyright-year"></span>, TopsOJ v24.6.1
+                &copy; <span id="copyright-year">2023 - {{ current_year }}</span>, TopsOJ v24.6.1
                 <a href="/terms">Terms of Service</a> &middot;
                 <a href="/privacy">Privacy Policy</a> &middot;
                 <a href="https://discord.gg/zUdmCWPT3f">Discord Server</a>
@@ -255,6 +288,7 @@
         <script src="{{ asset_url('/assets/js/grow.js') }}"></script>
         <script src="{{ asset_url('/assets/js/bootstrap.bundle.min.js') }}"></script>
         <script src="{{ asset_url('/assets/js/listformhandler.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/submitGuard.js') }}"></script>
         <script src="{{ asset_url('/assets/js/jquery.min.js') }}"></script>
         {# Plotly (~3.5MB) is only used by pages that include it themselves
            (e.g. the profile rating graph) — it is deliberately not loaded here. #}
@@ -277,11 +311,6 @@
         });
 
         window.onload = function() { renderLatex(); };
-
-        document.addEventListener('DOMContentLoaded', function () {
-            var currentYear = new Date().getFullYear();
-            document.getElementById('copyright-year').textContent = "2023 - "+currentYear;
-        });
 
         const wrappedModal = document.getElementById('wrapped-modal');
         const wrappedDismiss = document.getElementById('wrapped-modal-dismiss');
@@ -321,65 +350,57 @@
             });
         }
 
-        // Color usernames if they are rated
-        var usernames = document.querySelectorAll('.username');
-        usernames.forEach(function(username) {
-            rating = username.dataset.rating;
-            admin = username.dataset.admin;
-            if (admin == "1") {
-                html = username.innerHTML;
-                username.innerHTML = "<b><b>" + html + "</b></b>";
-                let anchor = username.querySelector('a');
-                anchor.innerText = "[ADM] " + anchor.innerText;
-                anchor.style.cssText = `
-                background: #f12711;
-                background: -webkit-linear-gradient(to right, #f5af19, #f12711);
-                background: linear-gradient(to right, #f5af19, #f12711);
-                -webkit-background-clip: text;
-                color: transparent;`;
-                anchor.title = "Admin";
-            } else if (rating != "None" && rating != null) {
-                rating = parseInt(rating);
-                html = username.innerHTML;
-                username.innerHTML = "<b><b>" + html + "</b></b>";
-                let anchor = username.querySelector('a'), css = "", title="";
-                if (rating <= 1000) {
-                    css += "color: #CD7F32!important";
-                    if (username.dataset.pre != "0") anchor.innerText = "[BRZ] " + anchor.innerText;
-                    title = "Bronze Rank"
-                } else if (rating <= 1200) {
-                    css += "color: #D6BD38!important";
-                    if (username.dataset.pre != "0") anchor.innerText = "[GLD] " + anchor.innerText;
-                    title = "Gold Rank"
-                } else if (rating <= 1400) {
-                    css += "color: #19BE67!important";
-                    if (username.dataset.pre != "0") anchor.innerText = "[EMR] " + anchor.innerText;
-                    title = "Emerald Rank"
-                } else if (rating <= 1600) {
-                    css += "color: #07B4B4!important";
-                    if (username.dataset.pre != "0") anchor.innerText = "[DIA] " + anchor.innerText;
-                    title = "Diamond Rank"
-                } else if (rating <= 1800) {
-                    css += "color: #2576F5!important;";
-                    if (username.dataset.pre != "0") anchor.innerText = "[SAP] " + anchor.innerText;
-                    title = "Sapphire Rank"
-                } else if (rating <= 2200) {
-                    css += "color: #DB5BFF!important;";
-                    if (username.dataset.pre != "0") anchor.innerText = "[CRY] " + anchor.innerText;
-                    title = "Crystal Rank"
-                } else if (rating <= 2600) {
-                    css += "color: #8B3DD9!important;";
-                    if (username.dataset.pre != "0") anchor.innerText = "[AMY] " + anchor.innerText;
-                    title = "Amethyst Rank"
-                } else {
-                    css += "color: black!important; text-shadow: -1px -1px 0 #ff0000, 1px -1px 0 #ff0000, -1px 1px 0 #ff0000, 1px 1px 0 #ff0000!important";
-                    if (username.dataset.pre != "0") anchor.innerText = "[OBS] " + anchor.innerText;
-                    title = "Obsidian Rank"
+        // Color usernames if they are rated.
+        //
+        // This used to write an inline style.cssText with hard-coded hexes
+        // onto every username, which pinned the colours to a single theme and
+        // meant the light-mode contrast failures (gold measured 1.88:1 on
+        // white) could not be corrected anywhere. It now applies the
+        // .username--<rank> classes, so style.css owns the palette and can
+        // give light and dark mode different, AA-passing values.
+        (function () {
+            var TIERS = [
+                { max: 1000, key: 'bronze',   tag: 'BRZ', title: 'Bronze Rank' },
+                { max: 1200, key: 'gold',     tag: 'GLD', title: 'Gold Rank' },
+                { max: 1400, key: 'emerald',  tag: 'EMR', title: 'Emerald Rank' },
+                { max: 1600, key: 'diamond',  tag: 'DIA', title: 'Diamond Rank' },
+                { max: 1800, key: 'sapphire', tag: 'SAP', title: 'Sapphire Rank' },
+                { max: 2200, key: 'crystal',  tag: 'CRY', title: 'Crystal Rank' },
+                { max: 2600, key: 'amethyst', tag: 'AMY', title: 'Amethyst Rank' },
+                { max: Infinity, key: 'obsidian', tag: 'OBS', title: 'Obsidian Rank' }
+            ];
+
+            document.querySelectorAll('.username').forEach(function (username) {
+                var anchor = username.querySelector('a');
+                // Some callers render a bare .username with no link inside;
+                // the old code assumed an anchor and threw, which aborted the
+                // loop and left every later username on the page uncoloured.
+                if (!anchor) return;
+
+                var isAdmin = username.dataset.admin === '1';
+                var rating = username.dataset.rating;
+                var showPrefix = username.dataset.pre !== '0';
+
+                if (isAdmin) {
+                    username.classList.add('username--admin', 'username--rated');
+                    if (showPrefix) anchor.textContent = '[ADM] ' + anchor.textContent;
+                    anchor.title = 'Admin';
+                    return;
                 }
-                anchor.style.cssText = css;
-                anchor.title = title;
-            }
-        });
+
+                if (rating === 'None' || rating == null || rating === '') return;
+                rating = parseInt(rating, 10);
+                if (isNaN(rating)) return;
+
+                var tier = TIERS.find(function (t) { return rating <= t.max; });
+                username.classList.add('username--' + tier.key, 'username--rated');
+                if (showPrefix) anchor.textContent = '[' + tier.tag + '] ' + anchor.textContent;
+                // The rank was only ever conveyed by colour plus a title
+                // tooltip, neither of which a screen reader announces.
+                anchor.title = tier.title;
+                anchor.setAttribute('aria-label', anchor.textContent + ' — ' + tier.title);
+            });
+        })();
     </script>
     </body>
 </html>

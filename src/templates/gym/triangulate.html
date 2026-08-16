@@ -4,7 +4,7 @@
 {% block active %}Math Gym{% endblock %}
 
 {% block preload %}
-<link href="/assets/css/pages/gym.css" rel="stylesheet">
+<link href="{{ asset_url('/assets/css/pages/gym.css') }}" rel="stylesheet">
 {% endblock %}
 
 {% block main %}
@@ -48,7 +48,7 @@
 <form method="post" id="game-submit">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 </form>
-<script src="/assets/js/triangulate.js"></script>
+<script src="{{ asset_url('/assets/js/triangulate.js') }}"></script>
 <script>
     // #start-game is a <div> the game script binds a click handler to;
     // mirror activation for keyboard users.

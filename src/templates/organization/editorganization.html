@@ -5,7 +5,7 @@
 
 {% block preload %}
 <link rel="preload" href="/api/organizations?id={{ data['id'] }}" as="fetch" crossorigin="anonymous">
-<link href="/assets/css/pages/admin-org.css" rel="stylesheet">
+<link href="{{ asset_url('/assets/css/pages/admin-org.css') }}" rel="stylesheet">
 {% endblock %}
 
 {% block main %}

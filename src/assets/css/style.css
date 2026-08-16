@@ -21,14 +21,25 @@
     --status-re: #6f42c1;
     --status-pending: #0dcaf0;
 
-    /* Rank colors */
-    --rank-bronze: #CD7F32;
-    --rank-gold: #D6BD38;
-    --rank-emerald: #19BE67;
-    --rank-diamond: #07B4B4;
-    --rank-sapphire: #2576F5;
-    --rank-crystal: #DB5BFF;
-    --rank-amethyst: #8B3DD9;
+    /* Rank colors (light mode).
+       The original values were picked to look like their gemstones on a dark
+       mock-up and were never rechecked against the white page they actually
+       ship on: gold measured 1.88:1, emerald 2.44:1 and diamond 2.56:1
+       against #fff, well under the 4.5:1 WCAG AA floor. Usernames are the
+       single most repeated element on rankings, scoreboards and submission
+       lists, so these are the darkest-hue-preserving variants that clear AA.
+       Ratios are quoted against #f9f9fa, the striped-row tint, which is the
+       lightest-text-on-darkest-ground case; every one is higher against a
+       plain white row. Dark mode keeps the bright gemstones -- see .dark. */
+    --rank-bronze: #9c6127;   /* 4.81:1 on a striped row, 5.06:1 on white */
+    --rank-gold: #7e6f21;     /* 4.77:1 / 5.02:1 */
+    --rank-emerald: #118045;  /* 4.75:1 / 5.00:1 */
+    --rank-diamond: #057c7c;  /* 4.77:1 / 5.02:1 */
+    --rank-sapphire: #226add; /* 4.78:1 / 5.03:1 */
+    --rank-crystal: #a344be;  /* 4.84:1 / 5.09:1 */
+    --rank-amethyst: #8B3DD9; /* 5.30:1 / 5.57:1 -- already passed */
+    --rank-obsidian: #000000;
+    --rank-obsidian-outline: #ff0000;
 
     /* Type scale */
     --fs-75: 0.75rem;
@@ -121,6 +132,22 @@
     --text-muted: var(--dark-muted);
     --focus-ring: var(--dark-focus, rgba(123, 215, 255, 0.35));
     --rose-50: #1a1320;
+
+    /* On the dark ground the original bright gemstone colours read well, so
+       they come back here; only sapphire and amethyst had to be lifted to
+       clear AA. Ratios are against #141925, the table row surface, which is
+       the tightest case. Obsidian was plain #000 in both themes -- 1.2:1 on
+       this ground, i.e. invisible apart from its red outline -- so it
+       inverts to a bright core with the same red halo. */
+    --rank-bronze: #CD7F32;   /* 5.59:1 on a dark table row */
+    --rank-gold: #D6BD38;     /* 9.36:1 */
+    --rank-emerald: #19BE67;  /* 7.20:1 */
+    --rank-diamond: #07B4B4;  /* 6.86:1 */
+    --rank-sapphire: #3882f6; /* 4.76:1 */
+    --rank-crystal: #DB5BFF;  /* 5.82:1 */
+    --rank-amethyst: #a66ae2; /* 4.84:1 */
+    --rank-obsidian: #f5f7ff;
+    --rank-obsidian-outline: #d10000;
 
     /* Structure flips bright so thick rules / hard shadows read on the
        dark navy ground. */
@@ -451,8 +478,10 @@ thead.table-dark th {
 
 /* =====================================================================
    UNIT 1 — RANK USERNAME COLOR CLASSES
-   Mirrors the layout.html runtime rank-coloring script (added as a
-   consistent CSS option; the script remains the source of truth).
+   These are now the source of truth. layout.html used to paint each
+   username with an inline style.cssText carrying hard-coded hexes, which
+   meant the colours could not respond to the theme and the light-mode
+   contrast failures could not be fixed in one place.
    ===================================================================== */
 .username--bronze a,
 .username--bronze { color: var(--rank-bronze) !important; }
@@ -470,9 +499,28 @@ thead.table-dark th {
 .username--amethyst { color: var(--rank-amethyst) !important; }
 .username--obsidian a,
 .username--obsidian {
-    color: #000 !important;
-    text-shadow: -1px -1px 0 #ff0000, 1px -1px 0 #ff0000,
-                 -1px 1px 0 #ff0000, 1px 1px 0 #ff0000 !important;
+    color: var(--rank-obsidian) !important;
+    text-shadow:
+        -1px -1px 0 var(--rank-obsidian-outline),
+         1px -1px 0 var(--rank-obsidian-outline),
+        -1px  1px 0 var(--rank-obsidian-outline),
+         1px  1px 0 var(--rank-obsidian-outline) !important;
+}
+
+/* The admin gradient is decorative; the underlying text still has to be
+   legible when a browser or extension drops background-clip: text. */
+.username--admin a,
+.username--admin {
+    color: var(--brand);
+    background: linear-gradient(to right, #f5af19, #f12711);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dark .username--admin a,
+.dark .username--admin {
+    color: #f5af19;
 }
 
 .homepage-main .hero-header {
@@ -2682,8 +2730,12 @@ input {
     box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.4);
 }
 
-/* Vertically center nav items once the navbar expands to a row */
-@media (min-width: 768px) {
+/* Vertically center nav items once the navbar expands to a row.
+   Must track the navbar-expand-* breakpoint in the templates: the bar was
+   navbar-expand-md, but eleven items need ~818px, so at exactly 768px the
+   row overflowed and every page scrolled sideways on a tablet. Expanding at
+   lg (992px) gives the row enough width; below that it is the hamburger. */
+@media (min-width: 992px) {
     .navbar-nav {
         align-items: center;
     }
@@ -2691,6 +2743,22 @@ input {
     .navbar-nav .nav-li {
         display: flex;
         align-items: center;
+    }
+}
+
+/* Once collapsed, the menu is a vertical stack: the auto margins Bootstrap
+   uses to push groups apart in a row would otherwise strand the account
+   controls, and a long menu needs to scroll rather than run off-screen. */
+@media (max-width: 991.98px) {
+    .navbar-collapse .navbar-nav.ms-auto,
+    .navbar-collapse .navbar-nav.me-auto {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .navbar-collapse {
+        max-height: 80vh;
+        overflow-y: auto;
     }
 }
 
@@ -3165,4 +3233,130 @@ a.con-card:hover,
     .btn:not(:disabled):hover,
     a.con-card:hover,
     .con-card--interactive:hover { transform: none; }
+}
+
+/* =====================================================================
+   UNIT 2 — SKIP LINK, RATED USERNAMES, SUBMIT GUARD, OVERFLOW GUARDS
+   ===================================================================== */
+
+/* ---- Skip to main content -------------------------------------------
+   The navbar carries up to fifteen links, so a keyboard or screen-reader
+   user had to traverse the whole masthead again on every single page
+   before reaching the content. Visually hidden until focused. */
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--brand);
+    color: #fff;
+    font-weight: 700;
+    border: var(--border-heavy) solid var(--structure);
+    /* Pulled out of view rather than display:none, so it stays focusable. */
+    transform: translateY(-150%);
+    transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+    color: #fff;
+}
+
+/* main is given tabindex="-1" so the skip link can move focus into it;
+   that makes it focusable by script, and the outline would otherwise be
+   drawn round the entire page. */
+main[tabindex="-1"]:focus {
+    outline: none;
+}
+
+/* ---- Rated usernames -------------------------------------------------
+   The rank script used to wrap each username in a doubled <b>; the weight
+   belongs here instead. */
+.username--rated {
+    font-weight: 700;
+}
+
+/* ---- Submit guard spinner -------------------------------------------- */
+.submit-guard__spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: submit-guard-spin 0.75s linear infinite;
+}
+
+@keyframes submit-guard-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---- Horizontal overflow guards --------------------------------------
+   Pagination is a flex row, and flex items refuse to shrink below their
+   content, so `overflow-x: auto` on .pagination never engaged: on a 375px
+   screen the bar measured 457px and dragged the whole document into a
+   horizontal scroll. Wrapping is the right behaviour for a page list --
+   the controls stay reachable without a sideways scroll. */
+.pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: var(--sp-1);
+    max-width: 100%;
+}
+
+.pagination-slot {
+    max-width: 100%;
+}
+
+/* Any table that opts into a scrolling wrapper must actually be bounded by
+   it; without max-width the wrapper is sized by the table's min-width and
+   the overflow escapes onto the page instead of scrolling inside. */
+.table-responsive,
+.problem-table-wrap,
+.flex-desktop-main {
+    max-width: 100%;
+}
+
+/* Default scroll affordance for wide tables that have no bespoke wrapper. */
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =====================================================================
+   UNIT 2 — REDUCED MOTION (global)
+   Only two hover transforms were being suppressed. The site also runs
+   background bubbles, the Wrapped orb, card lifts, the scoreboard
+   highlight pulse and around forty transitions, none of which honoured
+   the preference. Everything is collapsed to a single frame; transitions
+   are not removed outright so state changes still commit, they just do
+   so instantly.
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Purely decorative motion has no state to commit -- stop it dead. */
+    .bubbles,
+    .wrapped-orb,
+    .wrapped-modal__orb {
+        animation: none !important;
+    }
+
+    /* Hover lifts translate the element; keep the shadow, drop the travel. */
+    .btn:not(:disabled):hover,
+    a.con-card:hover,
+    .con-card--interactive:hover,
+    .growable:hover {
+        transform: none !important;
+    }
 }

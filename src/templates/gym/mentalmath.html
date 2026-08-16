@@ -4,7 +4,7 @@
 {% block active %}Math Gym{% endblock %}
 
 {% block preload %}
-<link href="/assets/css/pages/gym.css" rel="stylesheet">
+<link href="{{ asset_url('/assets/css/pages/gym.css') }}" rel="stylesheet">
 {% endblock %}
 
 {% block main %}
@@ -18,7 +18,7 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
 <h2 id="elapsed-time" class="gym-timer hidden"></h2>
-<div id="mentalmath"><table id="drills" class="table table-hover"></table></div>
+<div id="mentalmath" class="table-scroll"><table id="drills" class="table table-hover"></table></div>
 <button onclick="clearDrills();" class="btn btn-outline-secondary" id="clear-drills" style="display: none;">Clear Drills</button>
 <div id="info" class="gym-panel gym-panel--explain">
     <h3 class="gym-panel__title">What is this Drill?</h3>

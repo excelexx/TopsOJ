@@ -4,7 +4,7 @@
 {% block active %}Contests{% endblock %}
 
 {% block preload %}
-<link href="/assets/css/pages/contest.css" rel="stylesheet">
+<link href="{{ asset_url('/assets/css/pages/contest.css') }}" rel="stylesheet">
 <link rel="preload" href="/api/contests?id={{ data['id'] }}" as="fetch" crossorigin="anonymous">
 {% endblock %}
 

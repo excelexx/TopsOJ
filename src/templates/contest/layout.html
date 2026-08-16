@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block preload %}
-<link href="/assets/css/pages/contest.css" rel="stylesheet">
+<link href="{{ asset_url('/assets/css/pages/contest.css') }}" rel="stylesheet">
 {% endblock %}
 {% block post_main %}
 {% if time_left and not ended %}

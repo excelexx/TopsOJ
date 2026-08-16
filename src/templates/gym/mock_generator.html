@@ -1,6 +1,6 @@
 {% extends "layout.html" %} {% block title %}{{ mock_type }} Mock Generator{%
 endblock %} {% block active %}Mock Generator{% endblock %} {% block preload %}
-<link href="/assets/css/pages/gym.css" rel="stylesheet" />
+<link href="{{ asset_url('/assets/css/pages/gym.css') }}" rel="stylesheet" />
 {% endblock %} {% block main %}
 
 <div class="gym-head">

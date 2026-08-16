@@ -888,8 +888,25 @@ a.tag-pill--action:focus-visible {
     gap: var(--sp-6);
   }
 
+  /* .problem-layout sets align-items: flex-start so the sidebar does not
+     stretch to the table's height on desktop. Once the layout turns into a
+     column that same rule sizes each child to its max-content width on the
+     cross axis, so .problem-table-wrap grew to the table's 450px min-width
+     and pushed the document into a horizontal scroll on every phone.
+     Stretching is the correct cross-axis behaviour for the stacked form. */
+  .problem-layout {
+    align-items: stretch;
+  }
+
+  .problem-table-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
   .problem-sidebar {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     order: -1;
   }
 

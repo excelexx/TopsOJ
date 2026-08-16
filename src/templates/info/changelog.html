@@ -1,6 +1,6 @@
 {% extends "layout.html" %} {% block title %}Changelog{% endblock %} {% block
 active %}Changelog{% endblock %} {% block preload %}
-<link href="/assets/css/pages/changelog.css" rel="stylesheet" />
+<link href="{{ asset_url('/assets/css/pages/changelog.css') }}" rel="stylesheet" />
 {% endblock %} {% block main %}
 <div class="cl-page">
   <p class="cl-eyebrow">Release history</p>

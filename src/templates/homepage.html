@@ -8,19 +8,43 @@
         <title>TopsOJ</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/images/favicon.png" />
+        <!-- The landing page carries its own copy of the masthead and loads
+             nav.js at the very bottom, so it had the same flash of white as
+             layout.html did: this decides the theme before anything paints.
+             Keep in sync with the identical block in layout.html. -->
+        <script>
+        (function () {
+            try {
+                var m = document.cookie.match(/(?:^|;\s*)darkMode=([^;]*)/);
+                var dark = m
+                    ? m[1] === "1"
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (dark) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (e) { /* cookies disabled: fall back to light */ }
+        })();
+        </script>
+
         <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
-        <link href="/assets/css/style.css" rel="stylesheet">
-        <link href="assets/css/homepage_styles.css" rel="stylesheet" />
+        <link href="{{ asset_url('/assets/css/bootstrap.min.css') }}" rel="stylesheet">
+        <link href="{{ asset_url('/assets/css/style.css') }}" rel="stylesheet">
+        <link href="{{ asset_url('/assets/css/homepage_styles.css') }}" rel="stylesheet" />
         <link href="{{ asset_url('/assets/css/pages/contest-promo.css') }}" rel="stylesheet" />
-        <link href="assets/css/roboto.css" rel="stylesheet">
+        <link href="{{ asset_url('/assets/css/roboto.css') }}" rel="stylesheet">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <!-- Bootstrap icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
     </head>
     <body class="d-flex flex-column h-100">
-        <nav class="navbar navbar-expand-md navbar-dark bg-primary sticky-top">
+        <script>
+        if (document.documentElement.classList.contains("dark")) {
+            document.body.classList.add("dark");
+        }
+        </script>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
             <div class="container-fluid">
                 <a class="navbar-brand growable" href="/"><img src="/static/favicon.png" width="40" height="40" alt="TopsOJ home" data-toggle="tooltip" title="Our logo is cool, right?"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -58,11 +82,13 @@
                             {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
                             <li class="nav-li"><a class="nav-link" href="/admin/console">Admin Console</a></li>
                             {% endif %}
-                            <div class="form-check form-switch nav-link">
-                                <input class="form-check-input dark-toggle"
-                                       type="checkbox" aria-label="Toggle dark mode">
-                            </div>
-                            <div class="dropdown navbar-user-dropdown">
+                            <li class="nav-li">
+                                <div class="form-check form-switch nav-link">
+                                    <input class="form-check-input dark-toggle"
+                                           type="checkbox" aria-label="Toggle dark mode">
+                                </div>
+                            </li>
+                            <li class="nav-li dropdown navbar-user-dropdown">
                                 <button class="btn dropdown-toggle navbar-user-toggle" data-bs-toggle="dropdown"> Hello, <b>{{ session.username }}</b>.<span class="caret"></span></button>
                                 <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
                                     <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/users/{{ session.username }}/profile">Profile</a></li>
@@ -72,7 +98,7 @@
                                     <li class="nav-li"><div class="dropdown-divider"></div></li>
                                     <li class="nav-li"><a class="dropdown-item logout" href="/logout">Log Out</a></li>
                                 </ul>
-                            </div>
+                            </li>
                         </ul>
                     {% else %}
                         <ul class="navbar-nav me-auto">
@@ -97,10 +123,12 @@
                             </li>
                         </ul>
                         <ul class="navbar-nav ms-auto">
-                            <div class="form-check form-switch nav-link">
-                                <input class="form-check-input dark-toggle"
-                                       type="checkbox" aria-label="Toggle dark mode">
-                            </div>
+                            <li class="nav-li">
+                                <div class="form-check form-switch nav-link">
+                                    <input class="form-check-input dark-toggle"
+                                           type="checkbox" aria-label="Toggle dark mode">
+                                </div>
+                            </li>
                             <li class="nav-li"><a class="nav-link" href="/register">Register</a></li>
                             <li class="nav-li"><a class="nav-link" href="/login">Log In</a></li>
                         </ul>
@@ -119,7 +147,7 @@
             </a>
         </aside>
         {% endif %}
-        <main class="flex-shrink-0 homepage-main">
+        <main class="flex-shrink-0 homepage-main" id="main-content" tabindex="-1">
             <!-- Hero -->
             <header class="hero-header con-diagonal-b">
                 <div class="hero-header__accent" aria-hidden="true"></div>
@@ -400,7 +428,7 @@
         <footer class="home-footer py-4 mt-auto">
             <div class="container px-4 px-lg-5">
                 <div class="row align-items-center justify-content-between flex-column flex-sm-row gy-3">
-                    <div class="col-auto"><div class="small home-footer__copy">Copyright &copy; TopsOJ 2023-2026</div></div>
+                    <div class="col-auto"><div class="small home-footer__copy">Copyright &copy; TopsOJ 2023-{{ current_year }}</div></div>
                     <div class="col-auto home-footer__social">
                         <a href="https://www.youtube.com/@TopsOJ" target="_blank" aria-label="TopsOJ on YouTube">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16" aria-hidden="true">
@@ -433,19 +461,19 @@
                 </div>
             </div>
         </footer>
-        <script src="/assets/js/nav.js"></script>
-        <script src="/assets/js/renderKatex.js"></script>
-        <script src="/assets/js/convertMD.js"></script>
-        <script src="/assets/js/seeMore.js"></script>
-        <script src="/assets/js/newPagination.js"></script>
-        <script src="/assets/js/dateConvert.js"></script>
-        <script src="/assets/js/grow.js"></script>
-        <script src="/assets/js/bootstrap.bundle.min.js"></script>
-        <script src="/assets/js/listformhandler.js"></script>
-        <script src="/assets/js/jquery.min.js"></script>
+        <script src="{{ asset_url('/assets/js/nav.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/renderKatex.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/convertMD.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/seeMore.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/newPagination.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/dateConvert.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/grow.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/listformhandler.js') }}"></script>
+        <script src="{{ asset_url('/assets/js/jquery.min.js') }}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.4/purify.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/showdown/dist/showdown.min.js"></script>
-        <script src="assets/js/homepage_scripts.js"></script>
+        <script src="{{ asset_url('/assets/js/homepage_scripts.js') }}"></script>
         <script>
             $(function () {
                 $('[data-toggle="tooltip"]').tooltip()
