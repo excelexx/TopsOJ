@@ -1,3 +1,4 @@
+import re
 import json
 import os
 import shutil
@@ -44,7 +45,11 @@ def test_problem(client, database):
 
     result = client.get('/users/admin/profile')
     assert result.status_code == 200
-    assert b'1 point' in result.data
+    # The profile shows points as a figure now, not "<n> point" prose.
+    match = re.search(
+        rb'Points</div>\s*<div class="pf-figure__value">([\d,]+)</div>',
+        result.data)
+    assert match and match.group(1) == b'1'
 
     result = client.post('/problem/helloworldtesting/publish', follow_redirects=True)
     assert result.status_code == 200
@@ -101,7 +106,10 @@ def test_problem(client, database):
 
     result = client.get('/users/admin/profile')
     assert result.status_code == 200
-    assert b'2 points' in result.data
+    match = re.search(
+        rb'Points</div>\s*<div class="pf-figure__value">([\d,]+)</div>',
+        result.data)
+    assert match and match.group(1) == b'2'
 
     client.get('/logout')
 

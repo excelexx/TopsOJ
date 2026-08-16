@@ -1594,3 +1594,242 @@ body.dark .auth-link:focus-visible {
         transform: none !important;
     }
 }
+
+/* ==========================================================================
+   Profile (rebuilt)
+
+   The page used to open with a banner and an <h1> that said the same thing,
+   repeat the streak figures in both, and hide the core numbers behind a
+   collapsed "Basic Stats" accordion. It now leads with identity, then the four
+   figures that define a profile, then detail.
+   ========================================================================== */
+.pf-id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    padding-bottom: var(--sp-5);
+    border-bottom: var(--border-bold) solid var(--structure);
+}
+
+.pf-id__name {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, var(--fs-250));
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+/* layout.html's colouring script wraps the anchor; keep it from picking up
+   the default link underline. */
+.pf-id__name a {
+    text-decoration: none;
+}
+
+.pf-id__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-3);
+}
+
+.pf-tag {
+    font-size: var(--fs-75);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px var(--sp-2);
+    border: var(--border-thin) solid var(--structure-2);
+    color: var(--text-muted);
+}
+
+.pf-tag--link {
+    text-decoration: none;
+    border-color: var(--structure);
+    color: var(--structure);
+}
+
+.pf-tag--link:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #f4f1ea;
+}
+
+.pf-tag--admin {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #f4f1ea;
+}
+
+/* Rank chip, coloured by the tier passed in as --tier. */
+.pf-tier {
+    font-size: var(--fs-75);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px var(--sp-3);
+    border: var(--border-thick) solid var(--tier, var(--structure));
+    color: var(--tier, var(--structure));
+}
+
+.pf-tier--none {
+    border-color: var(--structure-2);
+    color: var(--text-muted);
+}
+
+.pf-id__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+.pf-btn {
+    font-size: var(--fs-875);
+    font-weight: 700;
+    padding: var(--sp-2) var(--sp-4);
+    border: var(--border-thick) solid var(--structure);
+    text-decoration: none;
+    box-shadow: var(--shadow-e1);
+    white-space: nowrap;
+}
+
+.pf-btn--solid {
+    background: var(--brand);
+    color: #f4f1ea;
+}
+
+.pf-btn--ghost {
+    background: transparent;
+    color: var(--structure);
+}
+
+.pf-btn:hover {
+    box-shadow: var(--shadow-hard);
+}
+
+.pf-btn--ghost:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #f4f1ea;
+}
+
+/* The four headline figures ------------------------------------------------ */
+.pf-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: var(--sp-4);
+    margin: var(--sp-6) 0;
+}
+
+.pf-figure {
+    border: var(--border-thick) solid var(--structure);
+    box-shadow: var(--shadow-hard);
+    background: var(--surface);
+    padding: var(--sp-4);
+}
+
+.pf-figure__label {
+    font-size: var(--fs-75);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+}
+
+.pf-figure__value {
+    font-size: var(--fs-200);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-top: var(--sp-1);
+    /* Tabular figures keep the four cards' numbers on one baseline grid. */
+    font-variant-numeric: tabular-nums;
+}
+
+.pf-figure__unit {
+    font-size: var(--fs-875);
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-left: var(--sp-1);
+}
+
+.pf-figure__note {
+    font-size: var(--fs-875);
+    color: var(--text-muted);
+    margin-top: var(--sp-2);
+}
+
+.pf-figure__track {
+    height: 6px;
+    background: var(--structure-2);
+    margin-top: var(--sp-3);
+}
+
+.pf-figure__bar {
+    height: 100%;
+    background: var(--tier, var(--brand));
+}
+
+/* Detail rows -------------------------------------------------------------- */
+.pf-detail {
+    border: var(--border-thin) solid var(--structure-2);
+    background: var(--surface);
+}
+
+.pf-detail__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: var(--border-thin) solid var(--structure-2);
+}
+
+.pf-detail__row:last-child {
+    border-bottom: 0;
+}
+
+.pf-detail__row span {
+    font-size: var(--fs-875);
+    color: var(--text-muted);
+}
+
+.pf-detail__row b {
+    font-weight: 700;
+    text-align: right;
+}
+
+@media (max-width: 575.98px) {
+    .pf-id__actions {
+        width: 100%;
+    }
+
+    .pf-btn {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}
+
+/* Dark mode ---------------------------------------------------------------- */
+.dark .pf-figure,
+.dark .pf-detail {
+    background: var(--dark-surface);
+}
+
+.dark .pf-id {
+    border-bottom-color: rgba(244, 241, 234, 0.4);
+}
+
+.dark .pf-btn--ghost {
+    color: #f4f1ea;
+    border-color: rgba(244, 241, 234, 0.5);
+}
+
+.dark .pf-tag,
+.dark .pf-detail__row,
+.dark .pf-figure__track {
+    border-color: rgba(244, 241, 234, 0.2);
+}
+
+.dark .pf-tag--link {
+    color: #f4f1ea;
+}

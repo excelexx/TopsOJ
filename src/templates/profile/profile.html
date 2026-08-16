@@ -9,98 +9,97 @@
 {% endblock %}
 
 {% block main %}
-<div class="profileDiv">
-    <div class="account-banner">
-        <div class="account-banner__content">
-            <div class="account-banner__title">{{ user_data["username"] }}</div>
-            <div class="account-banner__subtitle">TopsOJ profile overview</div>
+<div class="profileDiv pf">
+    <!-- Identity. One title, not a banner and an <h1> saying the same thing. -->
+    <header class="pf-id">
+        <div class="pf-id__main">
+            <h1 class="pf-id__name">
+                <span class="username" data-rating="{{ user_data["rating"] }}" data-admin="{{ user_data["admin"] }}" data-pre="0"><a href="#">{{ user_data["username"] }}</a></span>
+            </h1>
+            <div class="pf-id__tags">
+                {% if tier.code %}
+                <span class="pf-tier" style="--tier: {{ tier.colour }}">{{ tier.name }}</span>
+                {% else %}
+                <span class="pf-tier pf-tier--none">Unrated</span>
+                {% endif %}
+                {% if user_data["admin"] == 1 %}<span class="pf-tag pf-tag--admin">Admin</span>{% endif %}
+                <span class="pf-tag">Joined {{ user_data["join_date"] }}</span>
+                {% for org in organizations %}
+                <a class="pf-tag pf-tag--link" href="/organization/{{ org["id"] }}">{{ org["name"] }}</a>
+                {% endfor %}
+            </div>
         </div>
-        <div class="account-banner__meta">
-            <span>Current streak</span>
-            <strong>{{ user_data["streak"] }} {{ 'day' if user_data["streak"] == 1 else 'days' }}</strong>
-            <span class="account-banner__hint">Streak rank: #{{ user_data["streak_rank"] }}</span>
-            <span class="account-banner__hint">Restores: {{ user_data["streak_restores"] }}/2</span>
+        <div class="pf-id__actions">
+            {% if session.username == user_data["username"] or check_perm(["SUPERADMIN"]) %}
+            <a href="./profile/edit" class="pf-btn pf-btn--ghost">Edit profile</a>
+            {% endif %}
+            <a class="pf-btn pf-btn--ghost" href="./profile/userinfo">All stats</a>
+            <a class="pf-btn pf-btn--solid"
+               href={% if check_perm(["ADMIN", "SUPERADMIN"]) %}"/admin/submissions?username={{ user_data["username"] }}&problem_id=&correct="{% else %}"/submissions?username={{ user_data["username"] }}&problem_id=&correct="{% endif %}>
+                Submissions
+            </a>
         </div>
-    </div>
-    <div id="start" class="pf-heading">
-        <h1><span class="username" data-rating="{{ user_data["rating"] }}" data-admin="{{ user_data["admin"] }}"><a href="#">{{ user_data["username"] }}</a></span>'s Profile</h1>
-        {% if session.username == user_data["username"] or check_perm(["SUPERADMIN"]) %}
-        <a href="./profile/edit" class="pf-edit-link growable" aria-label="Edit profile">
-            <img src="/assets/images/pencil.svg"
-                onerror="this.src='/assets/images/pencil.png'"
-                alt="Edit profile"
-                class="icon svg-brand">
-        </a>
-        {% endif %}
-    </div>
-    <hr class="pf-divider">
-    <div class="pf-actions">
-        <a class="pf-action pf-action--primary growable"
-           href={% if check_perm(["ADMIN", "SUPERADMIN"]) %}
-                "/admin/submissions?username={{ user_data["username"] }}&problem_id=&correct="
-            {% else %}
-                "/submissions?username={{ user_data["username"] }}&problem_id=&correct="
-            {% endif %}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-            View {{ user_data["username"] }}'s submissions
-        </a>
-        <a class="pf-action pf-action--ghost growable"
-           href="./profile/userinfo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            All stats
-        </a>
-    </div>
-    <br>
-    {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
-        <details class="pf-section"><summary href="#admin_user_info" aria-expanded="false" aria-controls="admin_user_info" data-bs-toggle="collapse" role="button"><span>User Info [ADMIN ONLY]</span><svg class="pf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary></details>
-        <div class="collapse pf-section-body" id="admin_user_info">
-            <div class="pf-info-row"><b>Email</b><span>{{ user_data["email"] }}</span></div>
-            <div class="pf-info-row"><b>Banned</b><span>{{ user_data["banned"] == 1 }}</span></div>
-            <div class="pf-info-row"><b>Verified</b><span>{{ user_data["verified"] == 1 }}</span></div>
-        </div>
-    {% endif %}
+    </header>
 
-    <details class="pf-section"><summary href="#basic_stats" aria-expanded="false" aria-controls="basic_stats" data-bs-toggle="collapse" role="button"><span>Basic Stats</span><svg class="pf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary></details>
-    <div class="collapse pf-section-body" id="basic_stats">
-        <div class="pf-stats">
-            <div class="pf-stat" title="The date that {{ user_data["username"] }} joined TopsOJ.">
-                <div class="pf-stat__label">Joined</div><div class="pf-stat__value">{{ user_data["join_date"] }}</div>
+    <!-- The four figures that define a profile, shown outright rather than
+         hidden behind a collapsed "Basic Stats" accordion. -->
+    <section class="pf-figures" aria-label="Key statistics">
+        <div class="pf-figure">
+            <div class="pf-figure__label">Rating</div>
+            <div class="pf-figure__value">{{ user_data["rating"] if user_data["rating"] is not none else "&mdash;"|safe }}</div>
+            {% if tier_progress is not none %}
+            <div class="pf-figure__track" role="progressbar" aria-valuenow="{{ tier_progress }}" aria-valuemin="0" aria-valuemax="100"
+                 aria-label="Progress through {{ tier.name }}">
+                <div class="pf-figure__bar" style="width: {{ tier_progress }}%; --tier: {{ tier.colour }}"></div>
             </div>
-            <div class="pf-stat" title="The sum of the points from all the problems {{ user_data["username"]}} has solved.">
-                <div class="pf-stat__label">Points collected</div><div class="pf-stat__value">{{ user_data["total_points"] }} {{ 'point' if user_data["total_points"] == 1 else 'points' }}</div>
-            </div>
-            <div class="pf-stat" title="The rating of {{ user_data["username"] }}.">
-                <div class="pf-stat__label">Rating</div><div class="pf-stat__value">{{ user_data["rating"] }}</div>
-            </div>
-            <div class="pf-stat" title="The amount of problems {{ user_data["username"] }} has solved.">
-                <div class="pf-stat__label">Problems solved</div><div class="pf-stat__value">{{ user_data["problems_solved"] }} {{ 'problem' if user_data["problems_solved"] == 1 else 'problems' }}</div>
-            </div>
-            <div class="pf-stat" title="The current streak of {{ user_data["username"] }}.">
-                <div class="pf-stat__label">Current streak</div><div class="pf-stat__value">{{ user_data["streak"] }} {{ 'day' if user_data["streak"] == 1 else 'days' }}</div>
-            </div>
-            <div class="pf-stat" title="Rank among verified, non-banned users by current streak length.">
-                <div class="pf-stat__label">Streak rank</div><div class="pf-stat__value">#{{ user_data["streak_rank"] }}</div>
-            </div>
-            <div class="pf-stat" title="Monthly streak restores used to protect your streak after missed days.">
-                <div class="pf-stat__label">Streak restores</div><div class="pf-stat__value">{{ user_data["streak_restores"] }} / 2 this month</div>
-            </div>
-            <div class="pf-stat" title="The last day {{ user_data["username"] }} submitted a correct solution.">
-                <div class="pf-stat__label">Last streak day</div><div class="pf-stat__value">{{ user_data["streak_last_date"] or "—" }}</div>
-            </div>
-            <div class="pf-stat" title="Grace period where streaks won't reset even if days are missed.">
-                <div class="pf-stat__label">Grace period</div><div class="pf-stat__value">{% if user_data["streak_grace_active"] %}active until {{ user_data["streak_grace_end"] }}{% else %}ended on {{ user_data["streak_grace_end"] }}{% endif %}</div>
+            {% endif %}
+            <div class="pf-figure__note">
+                {% if next_tier %}{{ next_tier.needed }} to {{ next_tier.name }}{% elif tier.code %}{{ tier.name }}{% else %}Play a rated contest{% endif %}
             </div>
         </div>
-    </div>
-    {% if organizations %}
-        <div class="pf-orgs">
-            <b>Organizations:</b>
-            {% for org in organizations %}
-                <a href="/organization/{{ org["id"] }}" class="pf-org growable">{{ org["name"] }}</a>
-            {% endfor %}
+        <div class="pf-figure">
+            <div class="pf-figure__label">Points</div>
+            <div class="pf-figure__value">{{ "{:,}".format(user_data["total_points"] or 0) }}</div>
+            <div class="pf-figure__note">from solved problems</div>
         </div>
+        <div class="pf-figure">
+            <div class="pf-figure__label">Problems solved</div>
+            <div class="pf-figure__value">{{ "{:,}".format(user_data["problems_solved"] or 0) }}</div>
+            <div class="pf-figure__note">{{ category_breakdown|length }} categor{{ 'y' if category_breakdown|length == 1 else 'ies' }}</div>
+        </div>
+        <div class="pf-figure">
+            <div class="pf-figure__label">Current streak</div>
+            <div class="pf-figure__value">{{ user_data["streak"] }}<span class="pf-figure__unit">{{ 'day' if user_data["streak"] == 1 else 'days' }}</span></div>
+            <div class="pf-figure__note">rank #{{ user_data["streak_rank"] }}</div>
+        </div>
+    </section>
+
+    <!-- Streak detail lives here only. It used to appear in the banner and
+         again in Basic Stats, saying the same thing twice. -->
+    <section class="pf-detail" aria-label="Streak detail">
+        <div class="pf-detail__row"><span>Last solve</span><b>{{ user_data["streak_last_date"] or "&mdash;"|safe }}</b></div>
+        <div class="pf-detail__row"><span>Streak restores</span><b>{{ user_data["streak_restores"] }} of 2 this month</b></div>
+        <div class="pf-detail__row">
+            <span>Grace period</span>
+            <b>{% if user_data["streak_grace_active"] %}active until {{ user_data["streak_grace_end"] }}{% else %}ended {{ user_data["streak_grace_end"] }}{% endif %}</b>
+        </div>
+    </section>
+
+    {% if session.username == user_data["username"] or check_perm(["ADMIN", "SUPERADMIN"]) %}
+    <details class="pf-feat">
+        <summary>
+            <span class="pf-feat__title">Account details</span>
+            <svg class="pf-feat__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pf-feat__body">
+            <section class="pf-detail">
+                <div class="pf-detail__row"><span>Email</span><b>{{ user_data["email"] }}</b></div>
+                <div class="pf-detail__row"><span>Verified</span><b>{{ "Yes" if user_data["verified"] == 1 else "No" }}</b></div>
+                <div class="pf-detail__row"><span>Banned</span><b>{{ "Yes" if user_data["banned"] == 1 else "No" }}</b></div>
+            </section>
+        </div>
+    </details>
     {% endif %}
-    <hr class="pf-divider">
 
     <details class="pf-feat" open>
         <summary>

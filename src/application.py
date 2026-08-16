@@ -59,6 +59,7 @@ from services.submission_visibility import public_submission_predicate
 import problem_recommend
 import changelog_data
 import contest_promo
+import ratings
 from services import registration
 from services import site_config
 import mock_contests
@@ -3356,6 +3357,12 @@ def profile(username):
     return render_template(
         "profile/profile.html",
         user_data=user_info[0],
+        # The rank tiers used to exist only in layout.html's client-side
+        # username colouring, so a server-rendered profile could show the
+        # number but never name the rank.
+        tier=ratings.tier(user_info[0]["rating"]),
+        tier_progress=ratings.progress(user_info[0]["rating"]),
+        next_tier=ratings.next_tier(user_info[0]["rating"]),
         organizations=organizations,
         category_breakdown=category_breakdown,
         solved_problems=solved_problems,

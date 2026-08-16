@@ -1,5 +1,14 @@
 from helpers import create_jwt
 
+def _profile_points(body):
+    """The Points figure rendered on a profile page."""
+    import re
+    match = re.search(
+        rb'Points</div>\s*<div class="pf-figure__value">([\d,]+)</div>', body)
+    assert match, "profile did not render a Points figure"
+    return match.group(1)
+
+
 
 def test_pages(client, database):
     '''Test if all the normal pages are accessible.'''
@@ -125,8 +134,10 @@ def test_pages(client, database):
 
     result = client.get('/users/normal_user/profile')
     assert result.status_code == 200
-    assert b'User Info' in result.data
-    assert b'0 points' in result.data
+    # The private block is titled "Account details" since the profile rebuild,
+    # and points are shown as a figure rather than "<n> points" prose.
+    assert b'Account details' in result.data
+    assert _profile_points(result.data) == b'0'
 
     result = client.get('/rankings')
     assert result.status_code == 200
