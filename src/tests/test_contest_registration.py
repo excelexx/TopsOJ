@@ -233,3 +233,87 @@ def test_a_value_containing_a_comma_is_quoted_in_the_export(client, database):
 
 def test_the_promo_config_names_a_contest_to_file_registrations_under():
     assert contest_promo.PROMO["contest_id"]
+
+
+# ---------------------------------------------------------------------------
+# The team card must render real data
+#
+# layout.html does {% set team = namespace(flag=false) %} at top level, which
+# shadows a context variable called `team` in every child template. The page
+# passed `team=` and so rendered a Namespace: no team name, and role never
+# matched 'captain', so a captain was shown the member text and never got the
+# Confirm button. These pin the rendered output rather than the route's locals,
+# which is the only place that bug was visible.
+# ---------------------------------------------------------------------------
+def _team_block(client):
+    body = client.get("/summer/register").data.decode("utf-8", errors="replace")
+    start = body.find("Your team")
+    return body[start:start + 2000]
+
+
+def test_the_team_card_shows_the_team_name(client, database):
+    _user(database, 1, "u1")
+    _team(database, 10, 1, name="Team Rocket")
+    _member(database, 10, 1, "captain")
+    _login(client)
+    assert "Team Rocket" in _team_block(client)
+
+
+def test_a_captain_is_offered_the_confirm_button(client, database):
+    _user(database, 1, "u1")
+    _team(database, 10, 1)
+    _member(database, 10, 1, "captain")
+    _login(client)
+    block = _team_block(client)
+    assert "Confirm team entry" in block
+    assert "Your captain confirms" not in block
+
+
+def test_a_member_is_told_to_wait_for_the_captain(client, database):
+    _user(database, 1, "u1")
+    _user(database, 2, "u2")
+    _team(database, 10, 1)
+    _member(database, 10, 1, "captain")
+    _member(database, 10, 2, "member")
+    _login(client, "u2")
+    block = _team_block(client)
+    assert "Your captain confirms" in block
+    assert "Confirm team entry" not in block
+
+
+def test_solo_entry_is_still_explained(client, database):
+    _user(database, 1, "u1")
+    _login(client)
+    block = _team_block(client)
+    assert "Competing on your own is fine" in block
+
+
+def test_team_setup_happens_on_the_contest_page(client, database):
+    """The forms live here, not just a link to /teams."""
+    _user(database, 1, "u1")
+    _login(client)
+    block = _team_block(client)
+    assert 'name="name"' in block   # create a team
+    assert 'name="code"' in block   # join with a code
+
+
+def test_creating_a_team_returns_to_the_contest_page(client, database):
+    _user(database, 1, "u1")
+    _login(client)
+    resp = client.post("/teams", data={"name": "Team Rocket",
+                                       "next": "/summer/register"})
+    assert resp.status_code == 302
+    assert resp.headers["Location"].endswith("/summer/register")
+    assert database.execute("SELECT name FROM teams")[0]["name"] == "Team Rocket"
+
+
+def test_a_hostile_return_target_is_ignored(client, database):
+    """`next` must never carry someone off-site."""
+    _user(database, 1, "u1")
+    _login(client)
+    resp = client.post("/teams", data={"name": "Team Rocket",
+                                       "next": "//evil.example.com/x"})
+    assert resp.status_code == 302
+    assert "evil.example.com" not in resp.headers["Location"]
+    # Falls back to the teams dashboard (Flask renders it with a trailing slash).
+    assert resp.headers["Location"].rstrip("/").endswith("/teams")

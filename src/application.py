@@ -170,6 +170,16 @@ def mark_wrapped_seen(user_id, year):
 
 
 @app.context_processor
+def inject_current_year():
+    """Expose the current year so the footer can render it server-side.
+
+    It used to be filled in by JavaScript on DOMContentLoaded, which left a
+    visibly empty copyright line on every first paint.
+    """
+    return dict(current_year=datetime.now().year)
+
+
+@app.context_processor
 def inject_contest_promo():
     """Expose the contest promotion to every template.
 
@@ -3924,17 +3934,22 @@ def contest_registration():
         return redirect("/summer/register")
 
     entry = registration.registration_for(db, contest_id, user_id)
-    team = registration.active_team_for(db, user_id)
+    user_team = registration.active_team_for(db, user_id)
     readiness = None
     team_entry = None
-    if team:
-        readiness = registration.team_readiness(db, contest_id, team["id"])
-        team_entry = registration.team_registration(db, contest_id, team["id"])
+    if user_team:
+        readiness = registration.team_readiness(db, contest_id, user_team["id"])
+        team_entry = registration.team_registration(db, contest_id, user_team["id"])
     return render_template(
         "info/contest_register.html",
         promo=promo,
         entry=entry,
-        team=team,
+        # NOT `team`: layout.html does {% set team = namespace(...) %} at top
+        # level, which shadows any context variable of that name in every child
+        # template. Passing `team` here rendered a Namespace instead of the row,
+        # so the card showed no name and no captain ever matched role=='captain'
+        # -- captains could not confirm their team's entry.
+        user_team=user_team,
         readiness=readiness,
         team_entry=team_entry,
     )

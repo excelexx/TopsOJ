@@ -140,6 +140,20 @@ def _sensitive_gate(team_id, roles):
     return None
 
 
+def _return_to(default_endpoint="teams.dashboard"):
+    """Where to send the user after a team action.
+
+    The contest registration page hosts the create/join forms too, so it can
+    ask to be returned to it rather than dumping the user on /teams part-way
+    through signing up. Only same-site absolute paths are honoured -- never an
+    absolute URL and never "//host", which would be an open redirect.
+    """
+    target = (request.form.get("next") or "").strip()
+    if target.startswith("/") and not target.startswith("//"):
+        return target
+    return url_for(default_endpoint)
+
+
 @teams.route("", methods=["GET", "POST"])
 @teams.route("/", methods=["GET", "POST"])
 @limiter.limit("3 per day", methods=["POST"], key_func=_rate_key)
@@ -153,7 +167,7 @@ def dashboard():
         except (TeamError, InvalidTeamNameError, ValueError) as error:
             return _error_response(error)
         flash("Team created.", "success")
-        return redirect(url_for("teams.dashboard"))
+        return redirect(_return_to())
 
     try:
         context = service.dashboard(session["user_id"])
@@ -239,7 +253,7 @@ def join():
         f"{session['username']} joined your team with a join code.",
     )
     flash("You joined the team.", "success")
-    return redirect(url_for("teams.dashboard"))
+    return redirect(_return_to())
 
 
 @teams.post("/<int:team_id>/join-code")

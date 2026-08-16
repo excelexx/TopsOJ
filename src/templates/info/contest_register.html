@@ -136,19 +136,51 @@ preload %}
         <h2 class="btsp-section__title">Your team</h2>
         <div class="btsp-section__rule"></div>
 
-        {% if not team %}
+        {% if not user_team %}
         <p class="btsp-lead">
-          You are not on a team. That is fine &mdash; you can compete on your
-          own, and a solo entry needs nothing beyond the form.
+          Competing on your own is fine &mdash; a solo entry needs nothing
+          beyond the form on the left. To team up (1 to 4 people), do it right
+          here.
         </p>
-        <p class="btsp-lead">
-          To team up (up to 4 people), go to
-          <a href="/teams">My Teams</a> and create a team or join one with a
-          code.
-        </p>
+
+        <!-- These post to the same endpoints /teams uses and return here, so
+             signing up never sends someone off to another page mid-flow. -->
+        <form class="reg-form" method="POST" action="{{ url_for('teams.dashboard') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <input type="hidden" name="next" value="/summer/register" />
+          <label class="reg-field">
+            <span class="reg-field__label">Create a team</span>
+            <input class="form-control" type="text" name="name" minlength="3"
+                   maxlength="48" placeholder="Team name" required />
+            <span class="reg-field__hint">
+              You become captain and get a join code to share.
+            </span>
+          </label>
+          <button class="promo-btn promo-btn--solid reg-submit" type="submit">
+            Create team
+          </button>
+        </form>
+
+        <div class="reg-or"><span>or</span></div>
+
+        <form class="reg-form" method="POST" action="{{ url_for('teams.join') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <input type="hidden" name="next" value="/summer/register" />
+          <label class="reg-field">
+            <span class="reg-field__label">Join with a code</span>
+            <input class="form-control" type="text" name="code"
+                   placeholder="Join code" autocomplete="off" required />
+            <span class="reg-field__hint">
+              Ask your captain for the team's join code.
+            </span>
+          </label>
+          <button class="promo-btn promo-btn--ink reg-submit" type="submit">
+            Join team
+          </button>
+        </form>
         {% else %}
         <div class="promo-facts">
-          <div class="promo-facts__title">{{ team['name'] }}</div>
+          <div class="promo-facts__title">{{ user_team['name'] }}</div>
           {% for member in readiness['members'] %}
           <div class="promo-facts__row">
             <span class="promo-facts__label">{{ member['username'] }}</span>
@@ -163,7 +195,7 @@ preload %}
 
         {% if team_entry %}
         <p class="promo-note mt-4"><b>This team is entered.</b></p>
-        {% elif team['role'] == 'captain' %}
+        {% elif user_team['role'] == 'captain' %}
         <p class="btsp-lead mt-4">
           {% if readiness['missing'] %} Everyone should register before you
           confirm, so we have details for the whole team. You can still confirm

@@ -447,6 +447,26 @@
     border-color: var(--structure);
 }
 
+/* Separator between the two ways onto a team. */
+.reg-or {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin: var(--sp-5) 0;
+    color: var(--text-muted);
+    font-size: var(--fs-875);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.reg-or::before,
+.reg-or::after {
+    content: "";
+    flex: 1 1 auto;
+    height: var(--border-thin);
+    background: var(--structure-2);
+}
+
 .reg-submit {
     justify-self: start;
 }
