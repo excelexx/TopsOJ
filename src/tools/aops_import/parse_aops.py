@@ -40,6 +40,24 @@ _DROP_LINE = re.compile(
     re.I,
 )
 
+# The text of the solution link AoPS appends after each problem.
+_SOLUTION_LINK = re.compile(r'^solutions?(\s*\d+)?$', re.I)
+
+
+def _is_page_furniture(node):
+    """The navigation and copyright boxes that follow the last problem.
+
+    Nothing separates them from the final statement -- the next heading on the
+    page belongs to the site chrome -- so without this the last problem on
+    every paper swallowed the whole "See Also" rail and the MAA copyright line.
+    """
+    if node.tag == 'table' and 'wikitable' in node.classes:
+        return True
+    if node.tag == 'div' and 'print' in node.classes:
+        return True
+    return False
+
+
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 _STATIC_AOPS = os.path.join(_REPO_ROOT, 'data', 'static', 'aops')
 
@@ -203,6 +221,13 @@ class StatementRenderer:
             href = node.get('href')
             if not inner.strip():
                 return ''
+            # Every problem on a contest page is followed by a link to its own
+            # solution page. Its text is just "Solution", and it often shares a
+            # paragraph with the answer choices, so dropping wiki links to
+            # their text left that word sitting under the choices on the live
+            # site. The link is not part of the statement -- drop it whole.
+            if _SOLUTION_LINK.match(inner.strip()) and 'Problem' in href:
+                return ''
             # Wiki-internal links (solutions, "see also") lose their target;
             # external references keep it.
             if href.startswith('http') and 'artofproblemsolving.com/wiki' not in href:
@@ -302,7 +327,7 @@ def parse_problems(root, fetcher):
         renderer = StatementRenderer(fetcher)
         chunks = []
         for sibling in heading.siblings_after():
-            if sibling.tag in ('h1', 'h2'):
+            if sibling.tag in ('h1', 'h2') or _is_page_furniture(sibling):
                 break
             chunks.append(renderer.render(sibling))
         problems.append(
