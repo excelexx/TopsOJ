@@ -256,7 +256,9 @@
                 </div>
             </section>
 
-            <!-- Sponsors / partners section-->
+            <!-- Sponsors / partners section. Cards come from sponsors.py, the
+                 one file to edit to add or remove a sponsor. -->
+            {% if sponsors %}
             <section class="home-section home-section--divided">
                 <div class="container px-4 px-lg-5">
                     <div class="section-head">
@@ -266,25 +268,27 @@
                     </div>
 
                     <div class="row gx-5 justify-content-center">
+                        {% for sponsor in sponsors %}
+                        {% set logo_src = sponsor.logo if '://' in sponsor.logo else asset_url(sponsor.logo) %}
                         <div class="col-lg mb-4">
                             <div class="card sponsor-card h-100">
                                 <div class="card-body text-center p-4">
-                                    <a class="sponsor-img" target="_blank" href="https://www.3blue1brown.com/"><img src="https://yt3.googleusercontent.com/ytc/AIdro_nFzZFPLxPZRHcE3SSwzdrbuWqfoWYwLAu0_2iO6blQYAU=s900-c-k-c0x00ffffff-no-rj" alt="3Blue1Brown logo" class="img-fluid sponsor-logo" loading="lazy" decoding="async"></a>
-                                    <h5 class="sponsor-name mb-0">3Blue1Brown</h5>
+                                    <div class="sponsor-media">
+                                        <a class="sponsor-img" target="_blank" rel="noopener" href="{{ sponsor.url }}"><img src="{{ logo_src }}" alt="{{ sponsor.alt }}" class="img-fluid sponsor-logo sponsor-logo--{{ sponsor.logo_size }}" loading="lazy" decoding="async"></a>
+                                    </div>
+                                    <h5 class="sponsor-name">{{ sponsor.name }}</h5>
+                                    <div class="sponsor-tier">{{ sponsor.tier_label }}</div>
+                                    {% if sponsor.blurb %}
+                                    <p class="sponsor-blurb">{{ sponsor.blurb }}</p>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg mb-4">
-                            <div class="card sponsor-card h-100">
-                                <div class="card-body text-center p-4">
-                                    <a class="sponsor-img" target="_blank" href="https://www.ontariocmc.ca/"><img src="https://media.licdn.com/dms/image/v2/D4E0BAQFLJz4ktxFNBw/company-logo_200_200/company-logo_200_200/0/1705205818570/ontario_competitive_mathematics_committee_logo?e=2147483647&v=beta&t=s0ptYNZAAa2zn_yVNkYfGgnmhc7EvbKff995JSTg13A" alt="Ontario Competitive Mathematics Committee logo" class="img-fluid sponsor-logo" loading="lazy" decoding="async"></a>
-                                    <h5 class="sponsor-name mb-0">Ontario Competitive Mathematics Committee</h5>
-                                </div>
-                            </div>
-                        </div>
+                        {% endfor %}
                     </div>
                 </div>
             </section>
+            {% endif %}
 
             <!-- Testimonial section-->
             <section class="home-section home-section--divided">

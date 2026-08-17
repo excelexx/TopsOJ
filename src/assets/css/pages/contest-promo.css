@@ -389,6 +389,95 @@
 }
 
 /* ---------------------------------------------------------------------------
+ * Sponsors — the same list sponsors.py feeds the homepage, rendered flat here
+ * so it reads as a credit line under the contest rather than a second pitch.
+ * ------------------------------------------------------------------------- */
+.promo-sponsors {
+    list-style: none;
+    margin: var(--sp-6) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-6);
+    align-items: stretch;
+}
+
+/* A fixed basis rather than content width: sized to their own text the cards
+   come out ragged, which reads as broken once they stack on a phone. */
+.promo-sponsors__item {
+    flex: 0 1 220px;
+}
+
+.promo-sponsors__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-2);
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    padding: var(--sp-4);
+    border: var(--border-thick) solid var(--structure);
+    background: var(--surface);
+    height: 100%;
+    transition: box-shadow 0.2s ease;
+}
+
+.dark .promo-sponsors__link {
+    background: var(--dark-surface);
+}
+
+.promo-sponsors__link:hover,
+.promo-sponsors__link:focus-visible {
+    box-shadow: var(--sp-1) var(--sp-1) 0 var(--brand);
+    color: inherit;
+}
+
+/* Constant height band so names line up even though tiers size differently. */
+.promo-sponsors__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 72px;
+}
+
+.promo-sponsors__logo {
+    max-width: 180px;
+    width: auto;
+}
+
+.promo-sponsors__logo--lg {
+    max-height: 72px;
+}
+
+.promo-sponsors__logo--md {
+    max-height: 56px;
+}
+
+.promo-sponsors__logo--sm {
+    max-height: 44px;
+}
+
+.promo-sponsors__name {
+    font-weight: 700;
+    max-width: 22ch;
+}
+
+.promo-sponsors__tier {
+    font-size: var(--fs-75);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+}
+
+/* style.css paints every .dark span with the full-strength text colour and
+   marks it !important, which flattens this label into the name above it. */
+.dark .promo-sponsors__tier {
+    color: var(--dark-muted) !important;
+}
+
+/* ---------------------------------------------------------------------------
  * Registration form
  * ------------------------------------------------------------------------- */
 .reg-form {
@@ -487,6 +576,15 @@
     .promo-strip__inner {
         gap: var(--sp-2);
         padding: var(--sp-2) var(--sp-3);
+    }
+
+    /* One sponsor per row, each the full width of the column. */
+    .promo-sponsors {
+        gap: var(--sp-4);
+    }
+
+    .promo-sponsors__item {
+        flex-basis: 100%;
     }
 
     .promo-strip__text {

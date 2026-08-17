@@ -490,16 +490,63 @@ body {
     outline-color: var(--dark-link);
 }
 
+/* Logos are reserved a constant band of height so that the names below them
+   line up across the row even though tiers render at different sizes. Without
+   it a Bronze card's name floats halfway up its neighbors. */
+.sponsor-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    margin-bottom: var(--sp-4);
+}
+
 .sponsor-logo {
     max-height: 140px;
     width: auto;
     border-radius: 0;
-    margin-bottom: var(--sp-4);
+}
+
+/* Logo size is sold with the sponsorship tier -- see TIERS in sponsors.py,
+   which is what picks the modifier. Bronze buys a small logo, so honor that
+   here rather than giving every sponsor the same slot.
+
+   Both dimensions are capped. Square marks are limited by their height, but a
+   wide wordmark (the SOA lockup is 3.1:1) hits the card wall long before it
+   hits the height cap, which would leave the smallest tier drawn widest. */
+.sponsor-logo--lg {
+    max-height: 140px;
+    max-width: 260px;
+}
+
+.sponsor-logo--md {
+    max-height: 108px;
+    max-width: 236px;
+}
+
+.sponsor-logo--sm {
+    max-height: 84px;
+    max-width: 216px;
 }
 
 .sponsor-name {
     font-weight: 700;
-    margin-bottom: var(--sp-2);
+    margin-bottom: var(--sp-1);
+}
+
+.sponsor-tier {
+    color: var(--text-muted);
+    font-size: var(--fs-75);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+}
+
+.sponsor-blurb {
+    color: var(--text-muted);
+    font-size: var(--fs-100);
+    line-height: 1.6;
+    margin: var(--sp-3) 0 0;
 }
 
 .sponsor-desc {
@@ -547,6 +594,8 @@ body {
    .dark p with the full-strength text color. */
 .dark .homepage-main .feature-text,
 .dark .homepage-main .sponsor-desc,
+.dark .homepage-main .sponsor-tier,
+.dark .homepage-main .sponsor-blurb,
 .dark .homepage-main .testimonial-attrib {
     color: var(--dark-muted) !important;
 }

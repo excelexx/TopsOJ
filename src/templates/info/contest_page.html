@@ -133,6 +133,43 @@ block active %}{{ promo.name }}{% endblock %} {% block preload %}
     </div>
   </section>
   {% endif %}
+
+  <!-- Sponsors come from sponsors.py, the same list the homepage renders. -->
+  {% if sponsors %}
+  <section class="btsp-section">
+    <h2 class="btsp-section__title">Supported by</h2>
+    <div class="btsp-section__rule"></div>
+    <p class="btsp-lead">
+      {{ promo.name }} is free to enter because these organizations back it.
+    </p>
+    <ul class="promo-sponsors">
+      {% for sponsor in sponsors %}
+      {% set logo_src = sponsor.logo if '://' in sponsor.logo else
+      asset_url(sponsor.logo) %}
+      <li class="promo-sponsors__item">
+        <a
+          class="promo-sponsors__link"
+          href="{{ sponsor.url }}"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="promo-sponsors__media">
+            <img
+              class="promo-sponsors__logo promo-sponsors__logo--{{ sponsor.logo_size }}"
+              src="{{ logo_src }}"
+              alt="{{ sponsor.alt }}"
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="promo-sponsors__name">{{ sponsor.name }}</span>
+          <span class="promo-sponsors__tier">{{ sponsor.tier_label }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </div>
 
 {% if promo.starts_at_iso %}

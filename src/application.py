@@ -59,6 +59,7 @@ from services.submission_visibility import public_submission_predicate
 import problem_recommend
 import changelog_data
 import contest_promo
+import sponsors
 import ratings
 from services import registration
 from services import site_config
@@ -187,6 +188,17 @@ def inject_contest_promo():
     passed per-route. Returns None when the promotion is switched off.
     """
     return dict(promo=contest_promo.active(db))
+
+
+@app.context_processor
+def inject_sponsors():
+    """Expose the sponsor list to every template.
+
+    Both the homepage and the contest page render it, and neither is the only
+    caller, so this rides along on the context rather than being threaded
+    through each route.
+    """
+    return dict(sponsors=sponsors.active())
 
 
 @app.context_processor

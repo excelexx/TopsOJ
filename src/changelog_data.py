@@ -37,6 +37,13 @@ RELEASES = [
                 "items": [
                     {
                         "category": "Added",
+                        "text": "Welcomed the <a href=\"https://www.soa.org/\" target=\"_blank\" rel=\"noopener\">Society of Actuaries</a> as a Bronze sponsor of Summer Contest 2026.",
+                        "notes": [
+                            "Sponsors and partners now also appear on the Summer Contest page, and each logo is sized by sponsorship tier.",
+                        ],
+                    },
+                    {
+                        "category": "Added",
                         "text": "Added a self-service team dashboard where team accounts can manage members and settings.",
                         "notes": [],
                     },
