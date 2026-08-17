@@ -138,6 +138,18 @@ PROMO = {
             ),
         },
         {
+            "q": "What is a Junior team?",
+            "a": (
+                "A team where every member is in grade 10 or below competes in "
+                "the Junior division, which is scored for its own prizes "
+                "alongside the Open division. Nothing to apply for: give your "
+                "grade when you register and your team is placed "
+                "automatically. A team is Junior only once everyone on it has "
+                "registered, so an unregistered teammate leaves you in Open "
+                "until they fill the form in."
+            ),
+        },
+        {
             "q": "What are the prizes?",
             "a": (
                 "A $100 prize pool, plus free entry into a raffle for Art of "

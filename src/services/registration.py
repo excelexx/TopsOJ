@@ -23,6 +23,8 @@ tournament yet the confirmation is still recorded, and ``link_pending_teams``
 performs the linking once the tournament exists.
 """
 
+import re
+
 FIELDS = ("full_name", "school", "grade", "country", "prize_email",
           "discord_handle", "heard_from")
 
@@ -30,6 +32,159 @@ REQUIRED = ("full_name",)
 
 # Kept in step with the roster limit teams are built against.
 TEAM_LIMIT = 4
+
+# Divisions
+# ---------
+# A team competes in the Junior division when EVERY member is in grade 10 or
+# below; anyone higher, or any member whose grade we do not know, puts the team
+# in Open. Past contests already awarded separate "junior category" and "open
+# category" prizes by hand -- this is that same split, decided from the grades
+# people give at registration.
+JUNIOR_MAX_GRADE = 10
+
+# The grade answers offered on the form, and the grade level each one means.
+# ``None`` marks an answer that is not a school grade at all, which can never
+# be Junior. The label is what gets stored in the free-text ``grade`` column,
+# so the admin export stays readable and the value describes itself.
+GRADE_CHOICES = (
+    ("Grade 6 or below", 6),
+    ("Grade 7", 7),
+    ("Grade 8", 8),
+    ("Grade 9", 9),
+    ("Grade 10", 10),
+    ("Grade 11", 11),
+    ("Grade 12", 12),
+    ("University or above", None),
+    ("Other / not in school", None),
+)
+
+
+GRADE_LABELS = frozenset(label for label, _ in GRADE_CHOICES)
+
+
+def parse_grade(text):
+    """Grade level as an int, or None when it cannot be read confidently.
+
+    Handles the answers the form offers now plus the free text people gave
+    before it became a dropdown ("11", "Grade 7", "10th"). The first number in
+    1..12 wins, so a graduation year ("Class of 2028") reads as unknown rather
+    than as some grade.
+
+    Deliberately does NOT guess at "freshman"/"sophomore"/"junior"/"senior": a
+    "junior" is grade 11 in a US high school but 7-9 at a junior high, and
+    guessing wrong moves a team between prize categories.
+    """
+    if not text:
+        return None
+    lowered = str(text).strip().lower()
+    for label, level in GRADE_CHOICES:
+        if lowered == label.lower():
+            return level
+    for match in re.finditer(r"\d+", lowered):
+        value = int(match.group())
+        if 1 <= value <= 12:
+            return value
+    return None
+
+
+def grade_label(text):
+    """The dropdown answer matching a stored grade, or "" when none does.
+
+    Rows written before the field became a dropdown hold free text ("11"), so
+    the form preselects the equivalent answer instead of resetting to blank and
+    quietly losing what someone already told us.
+    """
+    if not text:
+        return ""
+    if text in GRADE_LABELS:
+        return text
+    level = parse_grade(text)
+    if level is None:
+        return ""
+    if level <= 6:
+        return GRADE_CHOICES[0][0]
+    for label, value in GRADE_CHOICES:
+        if value == level:
+            return label
+    return ""
+
+
+def grade_map(db, contest_id):
+    """Every registrant's parsed grade level for the contest, by user id."""
+    return {
+        row["user_id"]: parse_grade(row["grade"])
+        for row in db.execute(
+            "SELECT user_id, grade FROM contest_registrations WHERE contest_id=?",
+            contest_id)
+    }
+
+
+def division_for(db, contest_id, user_ids, grades=None):
+    """Which division these people compete in together.
+
+    Junior only when every one of them has registered AND gave a grade of
+    ``JUNIOR_MAX_GRADE`` or below. An unregistered or unreadable member leaves
+    the team in Open rather than claiming a category we cannot stand behind --
+    the team moves to Junior on its own once they fill the form in.
+    """
+    user_ids = list(user_ids)
+    result = {"division": "open", "is_junior": False, "grades": {},
+              "unknown": [], "above": []}
+    if not user_ids:
+        return result
+
+    if grades is None:
+        grades = grade_map(db, contest_id)
+    for user_id in user_ids:
+        level = grades.get(user_id)
+        result["grades"][user_id] = level
+        if level is None:
+            result["unknown"].append(user_id)
+        elif level > JUNIOR_MAX_GRADE:
+            result["above"].append(user_id)
+
+    if not result["unknown"] and not result["above"]:
+        result["division"] = "junior"
+        result["is_junior"] = True
+    return result
+
+
+def team_division(db, contest_id, team_id, grades=None):
+    """``division_for`` over a team's active roster, members included."""
+    members = active_members(db, team_id)
+    result = division_for(
+        db, contest_id, [m["user_id"] for m in members], grades)
+    result["members"] = members
+    return result
+
+
+def divisions_by_user(db, contest_id):
+    """Division name for everyone registered, keyed by user id.
+
+    Someone on a team takes their team's division; someone entering alone is
+    judged on their own grade, a solo entry being a team of one. Grades are
+    read once and passed down, so this stays a couple of queries rather than
+    one per registrant.
+    """
+    grades = grade_map(db, contest_id)
+    rows = db.execute(
+        "SELECT r.user_id, m.team_id FROM contest_registrations r "
+        "LEFT JOIN team_memberships m "
+        "  ON m.user_id = r.user_id AND m.status='active' "
+        "WHERE r.contest_id=?", contest_id)
+    by_team = {}
+    result = {}
+    for row in rows:
+        team_id = row["team_id"]
+        if team_id is None:
+            result[row["user_id"]] = division_for(
+                db, contest_id, [row["user_id"]], grades)["division"]
+            continue
+        if team_id not in by_team:
+            by_team[team_id] = team_division(
+                db, contest_id, team_id, grades)["division"]
+        result[row["user_id"]] = by_team[team_id]
+    return result
 
 
 class RegistrationError(Exception):
@@ -54,6 +209,16 @@ def validate(values):
     email = values.get("prize_email")
     if email and ("@" not in email or len(email) > 190):
         raise RegistrationError("That prize contact email does not look right.")
+    grade = values.get("grade")
+    if grade:
+        # Store the canonical answer rather than whatever arrived, so the
+        # column stays classifiable -- divisions are decided from this value.
+        # Normalising instead of rejecting keeps an unambiguous older answer
+        # ("11") working and files it as "Grade 11".
+        normalized = grade_label(grade)
+        if not normalized:
+            raise RegistrationError("Please choose your grade from the list.")
+        values["grade"] = normalized
     return values
 
 

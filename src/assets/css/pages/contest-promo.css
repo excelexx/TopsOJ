@@ -536,6 +536,50 @@
     border-color: var(--structure);
 }
 
+/* ---------------------------------------------------------------------------
+ * Division badge — Junior or Open, derived from the roster's grades. Junior is
+ * the noteworthy state, so it takes the brand fill and Open stays quiet: this
+ * is information, not a result, and Open must not read as a rejection.
+ * ------------------------------------------------------------------------- */
+.reg-division {
+    border: var(--border-thick) solid var(--structure);
+    padding: var(--sp-4);
+    margin-bottom: var(--sp-5);
+    background: var(--surface);
+}
+
+.dark .reg-division {
+    background: var(--dark-surface);
+}
+
+.reg-division__tag {
+    display: inline-block;
+    font-weight: 800;
+    font-size: var(--fs-75);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: var(--sp-1) var(--sp-3);
+    background: var(--structure-2);
+    color: var(--structure);
+}
+
+.reg-division--junior .reg-division__tag {
+    background: var(--brand);
+    color: #f4f1ea;
+}
+
+.reg-division__note {
+    margin: var(--sp-3) 0 0;
+    font-size: var(--fs-875);
+    color: var(--text-muted);
+}
+
+/* style.css repaints every .dark p at full strength, which would erase the
+   distinction between the tag and its explanation. */
+.dark .reg-division__note {
+    color: var(--dark-muted) !important;
+}
+
 /* Separator between the two ways onto a team. */
 .reg-or {
     display: flex;

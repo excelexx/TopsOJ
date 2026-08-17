@@ -58,15 +58,23 @@ preload %}
             />
           </label>
 
+          <!-- A fixed list, not free text: this answer decides which division
+               a team competes in, and "sophomore" or "Year 11" cannot be read
+               reliably enough to put a team in a prize category. -->
           <label class="reg-field">
             <span class="reg-field__label">Grade / year</span>
-            <input
-              class="form-control"
-              type="text"
-              name="grade"
-              maxlength="40"
-              value="{{ entry['grade'] if entry and entry['grade'] else '' }}"
-            />
+            <select class="form-control" name="grade">
+              <option value="">Prefer not to say</option>
+              {% for choice in grade_choices %}
+              {% set selected = 'selected' if choice == current_grade else '' %}
+              <option value="{{ choice }}" {{ selected }}>{{ choice }}</option>
+              {% endfor %}
+            </select>
+            <span class="reg-field__hint">
+              A team whose members are all in grade {{ junior_max_grade }} or
+              below competes in the Junior division. Leaving this blank means
+              the Open division.
+            </span>
           </label>
 
           <label class="reg-field">
@@ -213,6 +221,36 @@ preload %}
           Your captain confirms the team's entry once you have all registered.
         </p>
         {% endif %} {% endif %}
+
+        <!-- Division is worked out from the grades everyone gives, never set
+             by hand. Shown whether or not there is a team, because entering
+             alone is a team of one and lands in a division the same way. It
+             sits below the forms deliberately: it reports a state, and the
+             thing to do on this panel is join or confirm a team. -->
+        <div class="reg-division reg-division--{{ division['division'] }}">
+          <span class="reg-division__tag">
+            {{ "Junior division" if division['is_junior'] else "Open division" }}
+          </span>
+          <p class="reg-division__note">
+            {% if division['is_junior'] and user_team %}
+            Everyone on this team is in grade {{ junior_max_grade }} or below,
+            so you are entered as a Junior team automatically.
+            {% elif division['is_junior'] %}
+            You are in grade {{ junior_max_grade }} or below, so entering on
+            your own puts you in the Junior division automatically.
+            {% elif division['above'] %}
+            Someone here is above grade {{ junior_max_grade }}, so this entry
+            competes in the Open division.
+            {% elif user_team %}
+            This becomes a Junior team by itself once every member has
+            registered and all of them are in grade {{ junior_max_grade }} or
+            below.
+            {% else %}
+            Give your grade on the left and you move to the Junior division
+            automatically if you are in grade {{ junior_max_grade }} or below.
+            {% endif %}
+          </p>
+        </div>
       </section>
     </div>
   </div>

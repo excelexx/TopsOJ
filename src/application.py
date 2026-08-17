@@ -3952,10 +3952,19 @@ def contest_registration():
     if user_team:
         readiness = registration.team_readiness(db, contest_id, user_team["id"])
         team_entry = registration.team_registration(db, contest_id, user_team["id"])
+        division = registration.team_division(db, contest_id, user_team["id"])
+    else:
+        # Entering alone still competes as a team of one, so the same rule
+        # decides the division.
+        division = registration.division_for(db, contest_id, [user_id])
     return render_template(
         "info/contest_register.html",
         promo=promo,
         entry=entry,
+        division=division,
+        grade_choices=[label for label, _ in registration.GRADE_CHOICES],
+        current_grade=registration.grade_label(entry["grade"] if entry else None),
+        junior_max_grade=registration.JUNIOR_MAX_GRADE,
         # NOT `team`: layout.html does {% set team = namespace(...) %} at top
         # level, which shadows any context variable of that name in every child
         # template. Passing `team` here rendered a Namespace instead of the row,
@@ -4065,13 +4074,19 @@ def admin_registrations():
         return render_template("error/404.html"), 404
     contest_id = promo["contest_id"]
     rows = registration.all_registrations(db, contest_id)
+    # Which division each person ends up in, so prizes can be split by category
+    # without working it out from grades by hand.
+    divisions = registration.divisions_by_user(db, contest_id)
     if request.args.get("format") == "csv":
-        header = ("username", "full_name", "school", "grade", "country",
-                  "discord_handle", "prize_email", "heard_from", "team_name",
-                  "registered_at")
+        header = ("username", "full_name", "school", "grade", "division",
+                  "country", "discord_handle", "prize_email", "heard_from",
+                  "team_name", "registered_at")
         lines = [",".join(header)]
         for row in rows:
-            lines.append(",".join(_csv_cell(row[column]) for column in header))
+            lines.append(",".join(
+                _csv_cell(divisions.get(row["user_id"], "open")
+                          if column == "division" else row[column])
+                for column in header))
         newline = chr(13) + chr(10)
         return Response(
             newline.join(lines) + newline,
@@ -4083,6 +4098,7 @@ def admin_registrations():
         "admin/registrations.html",
         promo=promo,
         rows=rows,
+        divisions=divisions,
         summary=registration.summary(db, contest_id),
     )
 

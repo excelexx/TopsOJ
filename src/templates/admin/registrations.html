@@ -34,6 +34,7 @@ active %}Admin Console{% endblock %} {% block preload %}
           <th>Name</th>
           <th>School</th>
           <th>Grade</th>
+          <th>Division</th>
           <th>Country</th>
           <th>Discord</th>
           <th>Prize email</th>
@@ -53,6 +54,7 @@ active %}Admin Console{% endblock %} {% block preload %}
           <td>{{ row['full_name'] }}</td>
           <td>{{ row['school'] or '' }}</td>
           <td>{{ row['grade'] or '' }}</td>
+          <td>{{ divisions.get(row['user_id'], 'open') | capitalize }}</td>
           <td>{{ row['country'] or '' }}</td>
           <td>{{ row['discord_handle'] or '' }}</td>
           <td>{{ row['prize_email'] or '' }}</td>
