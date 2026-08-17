@@ -153,7 +153,9 @@ block active %}{{ promo.name }}{% endblock %} {% block preload %}
           target="_blank"
           rel="noopener"
         >
-          <span class="promo-sponsors__media">
+          {% set plate_class = ' promo-sponsors__media--plate' if sponsor.plate
+          else '' %}
+          <span class="promo-sponsors__media{{ plate_class }}">
             <img
               class="promo-sponsors__logo promo-sponsors__logo--{{ sponsor.logo_size }}"
               src="{{ logo_src }}"

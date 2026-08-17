@@ -30,6 +30,11 @@ Fields
     tier    A key of ``TIERS``. Unknown values fall back to ``partner``.
     blurb   Optional one-line message from the sponsor, shown under the name.
             Use their own approved wording. "" hides it.
+    plate   True when the logo is dark ink on a transparent background, which
+            would all but vanish against the dark-mode card. Those get a white
+            plate behind them in dark mode. Leave it off for a logo that
+            carries its own background (the 3Blue1Brown and OCMC marks are
+            fully opaque, so a plate would only box them in).
 
 Order in ``SPONSORS`` is the order shown -- there is deliberately no automatic
 ranking by tier, so the display order stays something a human decides.
@@ -72,6 +77,16 @@ SPONSORS = [
         "blurb": "",
     },
     {
+        "name": "Non-Trivial Fellowship",
+        "url": "https://www.non-trivial.org/",
+        "logo": "/assets/images/sponsors/non-trivial.svg",
+        "alt": "Non-Trivial",
+        "tier": "partner",
+        "blurb": "",
+        # Black wordmark on transparency.
+        "plate": True,
+    },
+    {
         # Bronze sponsor of Summer Contest 2026. Logo, link and wording all
         # supplied by the SOA (Sally Xu, August 2026); keep their key message
         # verbatim unless they send new copy.
@@ -81,6 +96,8 @@ SPONSORS = [
         "alt": "Society of Actuaries",
         "tier": "bronze",
         "blurb": "Empower Your Actuarial Journey.",
+        # Dark type on transparency; 73% of the file is transparent.
+        "plate": True,
     },
 ]
 
@@ -92,6 +109,7 @@ def _resolved(sponsor):
     resolved["tier_label"] = tier["label"]
     resolved["logo_size"] = tier["logo_size"]
     resolved.setdefault("blurb", "")
+    resolved["plate"] = bool(sponsor.get("plate"))
     return resolved
 
 

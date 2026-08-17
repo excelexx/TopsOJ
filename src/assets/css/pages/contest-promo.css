@@ -441,8 +441,16 @@
     min-height: 72px;
 }
 
+/* Same reason as the homepage: dark ink on transparency needs something to sit
+   on once the card goes dark. See `plate` in sponsors.py. */
+.dark .promo-sponsors__media--plate {
+    background: #ffffff;
+    padding: var(--sp-2) var(--sp-3);
+}
+
+/* min() with 100% so a wide wordmark cannot push past its card. */
 .promo-sponsors__logo {
-    max-width: 180px;
+    max-width: min(180px, 100%);
     width: auto;
 }
 
@@ -450,12 +458,16 @@
     max-height: 72px;
 }
 
+/* Shares of the card, so the tier difference survives a narrow column rather
+   than every wide logo clamping to the same width. */
 .promo-sponsors__logo--md {
     max-height: 56px;
+    max-width: min(180px, 85%);
 }
 
 .promo-sponsors__logo--sm {
     max-height: 44px;
+    max-width: min(180px, 72%);
 }
 
 .promo-sponsors__name {

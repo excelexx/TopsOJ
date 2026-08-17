@@ -471,6 +471,20 @@ body {
 }
 
 /* Sponsors */
+
+/* Auto-fitting columns so the section takes any number of sponsors without a
+   per-count class. min-width:0 on the items because a grid track defaults to
+   min-width:auto, which a 4167px-wide logo would happily blow past. */
+.sponsor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--sp-6);
+}
+
+.sponsor-grid > * {
+    min-width: 0;
+}
+
 .sponsor-img {
     display: inline-block;
     border-radius: 0;
@@ -484,6 +498,14 @@ body {
 .sponsor-img:focus-visible {
     outline: 3px solid var(--brand);
     outline-offset: 4px;
+}
+
+/* A logo that is dark ink on transparency is all but invisible against the
+   dark-mode card, so it gets a white plate to sit on -- see `plate` in
+   sponsors.py. Logos carrying their own background are left alone. */
+.dark .sponsor-img--plate {
+    background: #ffffff;
+    padding: var(--sp-3);
 }
 
 .dark .sponsor-img:focus-visible {
@@ -512,21 +534,27 @@ body {
    here rather than giving every sponsor the same slot.
 
    Both dimensions are capped. Square marks are limited by their height, but a
-   wide wordmark (the SOA lockup is 3.1:1) hits the card wall long before it
-   hits the height cap, which would leave the smallest tier drawn widest. */
+   wide wordmark (the SOA lockup is 3.1:1, Non-Trivial's 5.4:1) hits the card
+   wall long before it hits the height cap, which would leave the smallest tier
+   drawn widest.
+
+   Each width cap is min()'d with a share of the card. The absolute value alone
+   would override the img-fluid cap and spill a wide wordmark over the card
+   edge; a flat 100% alone would let every wide logo clamp to the same width
+   once the grid tightens, erasing the tier difference the package sells. */
 .sponsor-logo--lg {
     max-height: 140px;
-    max-width: 260px;
+    max-width: min(260px, 100%);
 }
 
 .sponsor-logo--md {
     max-height: 108px;
-    max-width: 236px;
+    max-width: min(236px, 85%);
 }
 
 .sponsor-logo--sm {
     max-height: 84px;
-    max-width: 216px;
+    max-width: min(216px, 72%);
 }
 
 .sponsor-name {

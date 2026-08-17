@@ -267,14 +267,20 @@
                         <p class="section-sub">We are deeply grateful for their invaluable support and collaboration.</p>
                     </div>
 
-                    <div class="row gx-5 justify-content-center">
+                    <!-- A grid rather than Bootstrap auto-columns: `col-lg`
+                         gives the last item a whole row to itself when the
+                         count does not divide evenly, so a fourth sponsor
+                         rendered as one full-width card. This lays any number
+                         of them out evenly and wraps on its own. -->
+                    <div class="sponsor-grid">
                         {% for sponsor in sponsors %}
                         {% set logo_src = sponsor.logo if '://' in sponsor.logo else asset_url(sponsor.logo) %}
-                        <div class="col-lg mb-4">
+                        <div>
                             <div class="card sponsor-card h-100">
                                 <div class="card-body text-center p-4">
+                                    {% set plate_class = ' sponsor-img--plate' if sponsor.plate else '' %}
                                     <div class="sponsor-media">
-                                        <a class="sponsor-img" target="_blank" rel="noopener" href="{{ sponsor.url }}"><img src="{{ logo_src }}" alt="{{ sponsor.alt }}" class="img-fluid sponsor-logo sponsor-logo--{{ sponsor.logo_size }}" loading="lazy" decoding="async"></a>
+                                        <a class="sponsor-img{{ plate_class }}" target="_blank" rel="noopener" href="{{ sponsor.url }}"><img src="{{ logo_src }}" alt="{{ sponsor.alt }}" class="img-fluid sponsor-logo sponsor-logo--{{ sponsor.logo_size }}" loading="lazy" decoding="async"></a>
                                     </div>
                                     <h5 class="sponsor-name">{{ sponsor.name }}</h5>
                                     <div class="sponsor-tier">{{ sponsor.tier_label }}</div>

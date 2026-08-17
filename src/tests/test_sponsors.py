@@ -83,3 +83,38 @@ def test_local_logos_are_served(client, database):
         if "://" in sponsor["logo"]:
             continue
         assert client.get(sponsor["logo"]).status_code == 200
+
+
+def test_every_sponsor_resolves_a_plate_flag():
+    for sponsor in sponsors.active():
+        assert sponsor["plate"] in (True, False)
+
+
+def test_a_dark_ink_logo_gets_a_plate_to_sit_on(client, database):
+    """Dark type on transparency all but vanishes on the dark-mode card."""
+    plated = [s for s in sponsors.active() if s["plate"]]
+    assert plated, "expected at least one logo needing a plate"
+
+    import contest_promo
+
+    assert "sponsor-img--plate" in _text(client.get("/"))
+    contest = _text(client.get(contest_promo.PROMO["page_path"]))
+    assert "promo-sponsors__media--plate" in contest
+
+
+def test_an_opaque_logo_is_left_without_a_plate():
+    """A mark carrying its own background would only get boxed in."""
+    by_name = {s["name"]: s for s in sponsors.active()}
+    assert by_name["3Blue1Brown"]["plate"] is False
+    assert by_name["Ontario Competitive Mathematics Committee"]["plate"] is False
+
+
+def test_non_trivial_is_credited_as_a_partner(client, database):
+    fellowship = next(
+        s for s in sponsors.active() if s["name"] == "Non-Trivial Fellowship")
+    assert fellowship["tier"] == "partner"
+    assert fellowship["url"] == "https://www.non-trivial.org/"
+    assert fellowship["plate"] is True
+
+    body = _text(client.get("/"))
+    assert "Non-Trivial Fellowship" in body
