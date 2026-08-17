@@ -8,7 +8,7 @@ pyjwt>=2.12.1
 requests>=2.34.2
 flask-limiter==4.1.1
 tzdata>=2026.3
-numpy>=1.26.4
+numpy>=2.5.2
 bleach>=6.0
 # Value-based answer comparison for free-response contests. services.answers
 # degrades to exact string matching if this is absent, so an existing install
