@@ -3949,10 +3949,13 @@ def contest_registration():
     user_team = registration.active_team_for(db, user_id)
     readiness = None
     team_entry = None
+    join_state = None
     if user_team:
         readiness = registration.team_readiness(db, contest_id, user_team["id"])
         team_entry = registration.team_registration(db, contest_id, user_team["id"])
         division = registration.team_division(db, contest_id, user_team["id"])
+        join_state = registration.team_join_state(
+            db, user_team["id"], user_team["role"])
     else:
         # Entering alone still competes as a team of one, so the same rule
         # decides the division.
@@ -3973,6 +3976,12 @@ def contest_registration():
         user_team=user_team,
         readiness=readiness,
         team_entry=team_entry,
+        # Captains assemble their roster from this page, so the join code lives
+        # here as well as on /teams -- being sent elsewhere to find it is what
+        # stranded them before.
+        join_state=join_state,
+        new_join_code=pop_new_join_code(),
+        sensitive_unlocked=password_confirmation_is_recent(),
     )
 
 

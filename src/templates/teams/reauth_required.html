@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}Confirm your password{% endblock %}
+
+{# Shown with a 428 when a sensitive team action is attempted without a recent
+   password confirmation. The status is the honest one and API clients rely on
+   it; this body exists so a captain who pressed a button on the team page is
+   not left on a bare white page with nowhere to go. #}
+{% block main %}
+<main class="container py-5" style="max-width: 36rem">
+    <h1 class="h2">Recent password confirmation required</h1>
+    <p class="lead">Sensitive team changes ask for your password again if you have
+        been signed in for a while. Confirm it once and you can make changes for the
+        next 15 minutes.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-primary" href="{{ url_for('teams.confirm_password', next=next_url) }}">Confirm password</a>
+        <a class="btn btn-outline-secondary" href="{{ next_url }}">Go back</a>
+    </div>
+</main>
+{% endblock %}

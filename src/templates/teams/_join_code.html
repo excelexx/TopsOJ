@@ -1,0 +1,64 @@
+{# Join-code panel, shared by the team dashboard and the contest registration
+   page. Both are places a captain stands while assembling a roster, and the
+   code has to be reachable from either -- keeping one partial means the two
+   cannot drift into telling captains different things.
+
+   Expects:
+     code_team         the team row (id, version). NOT `team`: layout.html
+                       sets a `team` namespace that would shadow it.
+     new_join_code     plaintext just minted, or None
+     join_code         the live code row (remaining_uses, expires_at), or None
+     open_slots        roster places still free
+     sensitive_unlocked  whether a recent password confirmation is on file
+     return_to         path to come back to after minting or revoking
+#}
+<div class="join-code">
+    {% if new_join_code %}
+    <div class="alert alert-success" role="status">
+        <strong>Share this code with your teammates.</strong>
+        <span class="d-block small mb-2">It is shown once. If you lose it, generate a new one below.</span>
+        <code class="join-code__value user-select-all d-block p-2 mb-2">{{ new_join_code }}</code>
+        <button class="btn btn-sm btn-outline-secondary js-copy-join-code" type="button" data-code="{{ new_join_code }}">Copy code</button>
+    </div>
+    {% endif %}
+
+    {% if open_slots < 1 %}
+    <p class="mb-0 text-muted">Your roster is full, so no join code is active. Remove a member to make room for someone else.</p>
+    {% else %}
+        {% if join_code %}
+        <p class="mb-2">
+            A code is active: it can be used <strong>{{ join_code.remaining_uses }}</strong>
+            more time{% if join_code.remaining_uses != 1 %}s{% endif %} and expires
+            <span class="dt">{{ join_code.expires_at }}</span>.
+        </p>
+        {% if not new_join_code %}
+        <p class="small text-muted mb-2">The code itself cannot be shown again. Generate a new one if you no longer have it &mdash; that replaces the old code.</p>
+        {% endif %}
+        {% else %}
+        <p class="mb-2">No join code is active, so nobody can join this team right now.</p>
+        {% endif %}
+
+        {% if sensitive_unlocked %}
+        <div class="d-flex flex-wrap gap-2">
+            <form method="post" action="{{ url_for('teams.create_join_code', team_id=code_team.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="version" value="{{ code_team.version }}">
+                <input type="hidden" name="next" value="{{ return_to }}">
+                <button class="btn btn-primary" type="submit">{{ "Generate a new code" if join_code else "Generate join code" }}</button>
+            </form>
+            {% if join_code %}
+            <form method="post" action="{{ url_for('teams.revoke_join_code', team_id=code_team.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="version" value="{{ code_team.version }}">
+                <input type="hidden" name="next" value="{{ return_to }}">
+                <button class="btn btn-outline-danger" type="submit">Revoke code</button>
+            </form>
+            {% endif %}
+        </div>
+        {% else %}
+        <a class="btn btn-primary" href="{{ url_for('teams.confirm_password', next=return_to) }}">Confirm your password to {{ "replace" if join_code else "generate" }} a code</a>
+        <p class="small text-muted mt-2 mb-0">Changing join codes asks for your password once every 15 minutes.</p>
+        {% endif %}
+    {% endif %}
+</div>
+<script src="{{ asset_url('/assets/js/joinCode.js') }}" defer></script>

@@ -13,6 +13,8 @@ import pytest
 from application import db
 from services.team_repository import TeamRepository
 from services.teams import (
+    MAX_CODE_LIFETIME,
+    _utc_timestamp,
     ForbiddenTeamAction,
     InvalidCredentialError,
     StaleTeamVersionError,
@@ -25,6 +27,10 @@ from services.teams import (
 
 PEPPER = "membership-pepper-0123456789"
 
+# Creating a team also issues the captain's first join code, in the same
+# transaction, so a freshly created team already has two audit rows.
+TEAM_CREATED_AUDIT = ["team.created", "join_code.created"]
+
 
 # ---------------------------------------------------------------------------
 # Fixtures and helpers
@@ -32,13 +38,15 @@ PEPPER = "membership-pepper-0123456789"
 
 
 def build_service(
-    repository, *, request_id="req-membership", network_digest="net-membership"
+    repository, *, request_id="req-membership", network_digest="net-membership",
+    **overrides
 ):
     return TeamService(
         repository,
         token_pepper=PEPPER,
         request_id_factory=lambda: request_id,
         network_digest_factory=lambda: network_digest,
+        **overrides,
     )
 
 
@@ -169,7 +177,7 @@ def test_audit_generates_a_request_id_when_the_factory_is_blank(database):
     team = blank.create_team(1, "Fallback Squad")
 
     rows = audit_rows(blank, team["id"])
-    assert [row["action"] for row in rows] == ["team.created"]
+    assert [row["action"] for row in rows] == TEAM_CREATED_AUDIT
     request_id = rows[0]["request_id"]
     assert len(request_id) == 32
     int(request_id, 16)  # a uuid4 hex fallback, not the empty factory value
@@ -498,7 +506,9 @@ def test_create_join_code_validates_lifetime_and_use_count(service):
         with pytest.raises(TeamStateError) as info:
             service.create_join_code(1, team["id"], expires_in=3600, uses=uses)
         assert "Invalid join-code use count." in str(info.value)
-    assert db.execute("SELECT COUNT(*) AS c FROM team_join_codes")[0]["c"] == 0
+    # Only the code minted with the team survives; every rejected call wrote
+    # nothing.
+    assert db.execute("SELECT COUNT(*) AS c FROM team_join_codes")[0]["c"] == 1
 
 
 def test_create_join_code_cannot_exceed_open_roster_slots(service):
@@ -527,7 +537,8 @@ def test_create_join_code_replaces_the_previous_live_code(service):
     with pytest.raises(InvalidCredentialError):
         service.join_with_code(2, first["code"])
     assert service.join_with_code(2, second["code"])["role"] == "member"
-    assert audit_actions(service, team["id"]).count("join_code.created") == 2
+    # One from create_team, plus the two issued here.
+    assert audit_actions(service, team["id"]).count("join_code.created") == 3
 
 
 def test_create_join_code_reports_an_existing_active_code(service):
@@ -539,7 +550,8 @@ def test_create_join_code_reports_an_existing_active_code(service):
     with pytest.raises(TeamStateError) as info:
         racing.create_join_code(1, team["id"], expires_in=3600, uses=1)
     assert "active join code" in str(info.value)
-    assert db.execute("SELECT COUNT(*) AS c FROM team_join_codes")[0]["c"] == 1
+    # The team's code and the one just issued; the racing call rolled back.
+    assert db.execute("SELECT COUNT(*) AS c FROM team_join_codes")[0]["c"] == 2
 
 
 def test_create_join_code_rejects_stale_versions_and_non_managers(service):
@@ -814,3 +826,27 @@ def test_rename_team_rejects_a_name_another_team_already_uses(service):
     assert "already in use" in str(info.value)
     assert team_row(second["id"])["name"] == "Beta Team"
     assert team_row(first["id"])["name"] == "Alpha Team"
+
+
+def test_create_team_still_works_when_code_settings_are_restrictive(database):
+    """Team creation must not fail because the join-code settings are odd.
+
+    The code rides along with the team; a use ceiling or a lifetime outside
+    the code rules is clamped rather than allowed to abort the creation the
+    captain actually asked for.
+    """
+    seed_user(1)
+    restrictive = build_service(
+        TeamRepository(db), code_lifetime=30 * 24 * 60 * 60, max_code_uses=1
+    )
+    team = restrictive.create_team(1, "Clamped Squad")
+    assert team["role"] == "captain"
+    assert team["join_code"]
+
+    row = db.execute(
+        "SELECT remaining_uses, expires_at FROM team_join_codes WHERE team_id=?",
+        team["id"],
+    )[0]
+    assert row["remaining_uses"] == 1  # clamped down to max_code_uses
+    # And clamped to the seven-day ceiling rather than the configured 30 days.
+    assert row["expires_at"] <= _utc_timestamp(MAX_CODE_LIFETIME)

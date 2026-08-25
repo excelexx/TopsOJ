@@ -661,6 +661,41 @@ def validate_session_account():
     return True
 
 
+NEW_JOIN_CODE_SESSION_KEY = "new_team_join_code"
+
+
+def stash_new_join_code(code):
+    """Hold a freshly minted join code for the next page render."""
+    if code:
+        session[NEW_JOIN_CODE_SESSION_KEY] = code
+
+
+def pop_new_join_code():
+    """Return the pending plaintext join code, clearing it.
+
+    Only a digest is stored, so this is the single opportunity to show the
+    value. Every page that can follow a mint must call this, or the captain
+    lands somewhere that quietly swallows their code.
+    """
+    return session.pop(NEW_JOIN_CODE_SESSION_KEY, None)
+
+
+def reauth_required_response(next_url=None):
+    """Send a browser somewhere useful when a sensitive action needs a password.
+
+    Answering a form post with a bare "Recent password confirmation required"
+    string left captains on a white page with no link and no back button --
+    the most common dead end in the team flow. The 428 is kept because it is
+    the honest status and API clients test for it; only the body gains a way
+    out.
+    """
+    if not is_safe_next_url(next_url or ""):
+        next_url = "/teams/"
+    return make_response(
+        render_template("teams/reauth_required.html", next_url=next_url), 428
+    )
+
+
 def password_confirmation_is_recent(max_age=None):
     confirmed_at = session.get("password_confirmed_at")
     if not isinstance(confirmed_at, (int, float)):
@@ -706,7 +741,7 @@ def recent_password_required(f):
         if not password_confirmation_is_recent():
             if request.path.startswith("/api/"):
                 return json_fail("Recent password confirmation required", 403)
-            return make_response("Recent password confirmation required", 428)
+            return reauth_required_response(request.full_path if request.method == "GET" else None)
         return f(*args, **kwargs)
 
     return decorated_function

@@ -11,6 +11,7 @@ from flask import (
     Blueprint,
     current_app,
     flash,
+    has_request_context,
     redirect,
     render_template,
     request,
@@ -26,6 +27,9 @@ from helpers import (
     is_safe_next_url,
     login_required,
     password_confirmation_is_recent,
+    pop_new_join_code,
+    reauth_required_response,
+    stash_new_join_code,
 )
 from services.team_repository import TeamRepository
 from services.team_security import InvalidTeamNameError, digest_network_value
@@ -117,6 +121,14 @@ def _notify_user(user_id, team_id, event, subject, message):
 
 
 def _error_response(error):
+    """Turn a domain error into a response.
+
+    A form that told us where it came from gets the message flashed and the
+    user sent back to it -- mistyping a join code should return you to the
+    page with the box on it, not strand you on a bare error string. Callers
+    that named no origin (API clients, direct posts, the tests) keep the plain
+    status-and-message contract.
+    """
     if isinstance(error, TeamNotFoundError):
         status = 404
     elif isinstance(error, (ForbiddenTeamAction, UserNotEligibleError)):
@@ -127,16 +139,30 @@ def _error_response(error):
         status = 400
     else:
         status = 400
+    # The status mapping above is pure, and callers outside a request rely on
+    # that; only the redirect half needs a live request.
+    origin = (
+        (request.form.get("next") or "").strip() if has_request_context() else ""
+    )
+    if is_safe_next_url(origin):
+        flash(str(error), "danger")
+        return redirect(origin)
     return str(error), status
 
 
 def _sensitive_gate(team_id, roles):
+    """Authorize a sensitive action, or hand back a response explaining why not.
+
+    Authorization runs before the password check so that a stranger poking at
+    another team's id cannot use the reauthentication prompt to learn the team
+    exists.
+    """
     try:
         _service().authorize(session["user_id"], team_id, roles)
     except TeamError as error:
         return _error_response(error)
     if not password_confirmation_is_recent():
-        return "Recent password confirmation required", 428
+        return reauth_required_response(_return_to())
     return None
 
 
@@ -149,7 +175,7 @@ def _return_to(default_endpoint="teams.dashboard"):
     absolute URL and never "//host", which would be an open redirect.
     """
     target = (request.form.get("next") or "").strip()
-    if target.startswith("/") and not target.startswith("//"):
+    if is_safe_next_url(target):
         return target
     return url_for(default_endpoint)
 
@@ -162,18 +188,22 @@ def dashboard():
     service = _service()
     if request.method == "POST":
         try:
-            service.create_team(session["user_id"], request.form.get("name"))
+            created = service.create_team(session["user_id"], request.form.get("name"))
             _sync_session_authorization()
         except (TeamError, InvalidTeamNameError, ValueError) as error:
             return _error_response(error)
-        flash("Team created.", "success")
+        # _sync_session_authorization regenerates the session, so the code has
+        # to be stashed after it or it is written into the session that was
+        # just thrown away.
+        stash_new_join_code(created.get("join_code"))
+        flash("Team created. Share the join code below with your teammates.", "success")
         return redirect(_return_to())
 
     try:
         context = service.dashboard(session["user_id"])
     except TeamError as error:
         return _error_response(error)
-    new_code = session.pop("new_team_join_code", None)
+    new_code = pop_new_join_code()
     template = "teams/dashboard.html" if context["team"] else "teams/no_team.html"
     if context["team"]:
         context["competition_team"] = context.pop("team")
@@ -185,7 +215,11 @@ def dashboard():
         mark_notifications_read(
             db, session["user_id"], [row["id"] for row in notifications])
     return render_template(
-        template, new_join_code=new_code, notifications=notifications, **context)
+        template,
+        new_join_code=new_code,
+        notifications=notifications,
+        sensitive_unlocked=password_confirmation_is_recent(),
+        **context)
 
 
 @teams.post("/<int:team_id>/invitations")
@@ -268,13 +302,13 @@ def create_join_code(team_id):
             session["user_id"],
             team_id,
             expires_in=request.form.get("expires_in") or None,
-            uses=request.form.get("uses") or 1,
+            uses=request.form.get("uses") or None,
             expected_version=_version(),
         )
     except (TeamError, ValueError) as error:
         return _error_response(error)
-    session["new_team_join_code"] = issued["code"]
-    return redirect(url_for("teams.dashboard"))
+    stash_new_join_code(issued["code"])
+    return redirect(_return_to())
 
 
 @teams.post("/<int:team_id>/join-code/revoke")
@@ -290,8 +324,8 @@ def revoke_join_code(team_id):
         )
     except TeamError as error:
         return _error_response(error)
-    flash("Join code revoked.", "success")
-    return redirect(url_for("teams.dashboard"))
+    flash("Join code revoked. Anyone still holding it can no longer join.", "success")
+    return redirect(_return_to())
 
 
 @teams.post("/<int:team_id>/members/<int:user_id>/role")

@@ -182,8 +182,13 @@ TEAM_REAUTH_SECONDS = _env_int("TOPSOJ_TEAM_REAUTH_SECONDS", 900)
 TEAM_INVITE_LIFETIME_SECONDS = _env_int(
     "TOPSOJ_TEAM_INVITE_LIFETIME_SECONDS", 7 * 24 * 60 * 60
 )
+# A week, matching the invitation lifetime and the service ceiling. Teams form
+# as soon as a contest is announced and finish assembling days later, so a
+# one-day code expired while it was still sitting in someone's group chat --
+# and an expired code simply stops appearing, giving the captain nothing to
+# explain why their teammates cannot get in.
 TEAM_JOIN_CODE_LIFETIME_SECONDS = _env_int(
-    "TOPSOJ_TEAM_JOIN_CODE_LIFETIME_SECONDS", 24 * 60 * 60
+    "TOPSOJ_TEAM_JOIN_CODE_LIFETIME_SECONDS", 7 * 24 * 60 * 60
 )
 TEAM_MAX_JOIN_CODE_USES = 4
 

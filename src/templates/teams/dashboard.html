@@ -12,11 +12,14 @@
 
     {% include "teams/_notifications.html" %}
 
-    {% if new_join_code %}
-    <aside class="alert alert-warning" role="status">
-        <strong>Copy this code now. It will not be shown again:</strong>
-        <code class="d-block mt-2 user-select-all">{{ new_join_code }}</code>
-    </aside>
+    {% if membership.role in ('captain', 'co_captain') %}
+    <section class="mb-5" aria-labelledby="join-code-title">
+        <h2 id="join-code-title" class="h3">Join code</h2>
+        <p class="text-muted">This is how teammates add themselves. Send it to them however you like.</p>
+        {% with code_team = competition_team, return_to = url_for('teams.dashboard') %}
+        {% include "teams/_join_code.html" %}
+        {% endwith %}
+    </section>
     {% endif %}
 
     <section aria-labelledby="roster-title">
@@ -53,31 +56,20 @@
     {% if membership.role in ('captain', 'co_captain') %}
     <section class="mt-5" aria-labelledby="manage-title">
         <h2 id="manage-title" class="h3">Manage</h2>
+        {% if sensitive_unlocked %}
+        <p class="text-muted">Sensitive controls are unlocked for the next 15 minutes.</p>
+        {% else %}
         <p><a href="{{ url_for('teams.confirm_password', next=url_for('teams.dashboard')) }}">Confirm your password</a> to unlock sensitive controls for 15 minutes.</p>
+        {% endif %}
         <div class="row g-4">
             <div class="col-lg-6"><div class="card h-100"><div class="card-body">
                 <h3 class="h5">Invite by username</h3>
+                <p class="text-muted small">An alternative to the join code, for teammates whose TopsOJ username you already know.</p>
                 <form method="post" action="{{ url_for('teams.invite', team_id=competition_team.id) }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}">
                     <label class="form-label" for="invite-username">Username</label><input class="form-control mb-3" id="invite-username" name="username" required>
                     <button class="btn btn-primary" type="submit">Invite</button>
                 </form>
-            </div></div></div>
-            <div class="col-lg-6"><div class="card h-100"><div class="card-body">
-                <h3 class="h5">Create join code</h3>
-                <form method="post" action="{{ url_for('teams.create_join_code', team_id=competition_team.id) }}">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}">
-                    <input type="hidden" name="expires_in" value="86400">
-                    <label class="form-label" for="code-uses">Uses</label><input class="form-control mb-3" id="code-uses" name="uses" type="number" min="1" max="{{ 4 - members|length }}" value="1">
-                    <button class="btn btn-outline-primary" type="submit">Create code</button>
-                </form>
-                {% if join_code %}
-                <p class="small mt-3">An active code has {{ join_code.remaining_uses }} use{% if join_code.remaining_uses != 1 %}s{% endif %} remaining. Its plaintext cannot be recovered.</p>
-                <form method="post" action="{{ url_for('teams.revoke_join_code', team_id=competition_team.id) }}">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ competition_team.version }}"><button class="btn btn-sm btn-outline-danger" type="submit">Revoke active code</button>
-                </form>
-                {% endif %}
-                <p class="small text-muted mt-3 mb-0">Sensitive controls require a recent password confirmation.</p>
             </div></div></div>
         </div>
         {% if invitations %}<div class="mt-4"><h3 class="h5">Pending invitations</h3><ul class="list-group">{% for invitation in invitations %}<li class="list-group-item">{{ invitation.target_username }} <span class="text-muted">expires {{ invitation.expires_at }}</span></li>{% endfor %}</ul></div>{% endif %}

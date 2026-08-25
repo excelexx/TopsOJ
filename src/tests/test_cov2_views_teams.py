@@ -441,7 +441,9 @@ def test_create_join_code_enforces_role_reauth_and_limits(client, database):
     login_as(client, 1)
     response = client.post(f"/teams/{team_id}/join-code")
     assert response.status_code == 428
-    assert response.data == b"Recent password confirmation required"
+    body = response.get_data(as_text=True)
+    assert "Recent password confirmation required" in body
+    assert "/teams/confirm-password" in body
 
     confirm_password(client)
     response = client.post(
@@ -454,7 +456,8 @@ def test_create_join_code_enforces_role_reauth_and_limits(client, database):
     )
     assert response.status_code == 409
     assert b"between 1 minute and 7 days" in response.data
-    assert db.execute("SELECT COUNT(*) AS c FROM team_join_codes")[0]["c"] == 0
+    # Only the code the team was created with; both rejected calls wrote nothing.
+    assert db.execute("SELECT COUNT(*) AS c FROM team_join_codes")[0]["c"] == 1
     with client.session_transaction() as state:
         assert "new_team_join_code" not in state
 
@@ -494,7 +497,7 @@ def test_revoke_join_code_requires_permission_and_current_version(client, databa
         ]["c"]
         == 0
     )
-    assert ("success", "Join code revoked.") in flashes(client)
+    assert ("success", "Join code revoked. Anyone still holding it can no longer join.") in flashes(client)
     assert "join_code.revoked" in audit_actions(team_id)
 
 
@@ -804,3 +807,100 @@ def test_confirm_password_rejects_a_wrong_password(client, database):
     )
     assert response.status_code == 302
     assert dashboard_target(response)
+
+
+# ---------------------------------------------------------------------------
+# a captain can reach a working join code from where they actually stand
+# ---------------------------------------------------------------------------
+def test_creating_a_team_hands_the_captain_a_usable_join_code(client, database):
+    """The bug this closes: teams were created with no code and no way to one.
+
+    Four of the seven teams made in the days before this was fixed never
+    issued a code at all, and their captains had no way to add anybody.
+    """
+    seed_user(1, "captain")
+    seed_user(2, "teammate")
+    login_as(client, 1)
+    team_id = create_team(client)
+
+    # The code exists in the database the moment the team does...
+    live = db.execute(
+        "SELECT remaining_uses FROM team_join_codes "
+        "WHERE team_id=? AND revoked_at IS NULL AND remaining_uses>0",
+        team_id,
+    )
+    assert len(live) == 1
+    # ...and covers every empty seat, so one code fills the roster.
+    assert live[0]["remaining_uses"] == 3
+    assert audit_actions(team_id) == ["team.created", "join_code.created"]
+
+    # The plaintext is shown once, on the page the captain is redirected to.
+    response = client.get("/teams/")
+    body = response.get_data(as_text=True)
+    assert "Share this code with your teammates" in body
+    code = body.split('class="join-code__value user-select-all d-block p-2 mb-2">')[1]
+    code = code.split("</code>")[0].strip()
+
+    # A second read does not repeat it -- storage keeps only a digest.
+    assert "Share this code with your teammates" not in client.get(
+        "/teams/"
+    ).get_data(as_text=True)
+
+    # And the code works.
+    login_as(client, 2)
+    assert client.post("/teams/join", data={"code": code}).status_code == 302
+    assert role_of(team_id, 2) == "member"
+
+
+def test_join_code_created_from_the_registration_page_returns_there(client, database):
+    """Minting a code must not dump a registering captain onto /teams."""
+    seed_user(1, "captain")
+    login_as(client, 1)
+    team_id = create_team(client)
+    confirm_password(client)
+
+    response = client.post(
+        f"/teams/{team_id}/join-code", data={"next": "/summer/register"}
+    )
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/summer/register")
+
+    # An off-site next is ignored rather than followed.
+    response = client.post(
+        f"/teams/{team_id}/join-code", data={"next": "//evil.example"}
+    )
+    assert response.status_code == 302
+    assert dashboard_target(response)
+
+
+def test_join_code_defaults_to_filling_the_open_roster_slots(client, database):
+    seed_user(1, "captain")
+    seed_user(2, "second")
+    login_as(client, 1)
+    team_id = create_team(client)
+    add_member(client, 1, team_id, 2, "second")
+
+    login_as(client, 1)
+    confirm_password(client)
+    assert client.post(f"/teams/{team_id}/join-code").status_code == 302
+    remaining = db.execute(
+        "SELECT remaining_uses FROM team_join_codes "
+        "WHERE team_id=? AND revoked_at IS NULL",
+        team_id,
+    )[0]["remaining_uses"]
+    assert remaining == 2
+
+
+def test_locked_sensitive_controls_offer_a_way_to_unlock_them(client, database):
+    """A locked page shows the password link instead of a button that 428s."""
+    seed_user(1, "captain")
+    login_as(client, 1)
+    create_team(client)
+
+    body = client.get("/teams/").get_data(as_text=True)
+    assert "Confirm your password to" in body
+    assert "Generate a new code" not in body
+
+    confirm_password(client)
+    body = client.get("/teams/").get_data(as_text=True)
+    assert "Generate a new code" in body

@@ -23,6 +23,10 @@ from services.teams import (
 
 ADMIN_ID = 90
 
+# Creating a team also issues the captain's first join code, in the same
+# transaction, so a freshly created team already has two audit rows.
+TEAM_CREATED_AUDIT = ["team.created", "join_code.created"]
+
 
 @pytest.fixture
 def service(database):
@@ -161,7 +165,7 @@ def test_admin_set_status_checks_permission_team_and_version(service):
         service.admin_set_status(
             admin_id, team["id"], "suspended", "abuse review", expected_version=99
         )
-    assert [row["action"] for row in audit_rows()] == ["team.created"]
+    assert [row["action"] for row in audit_rows()] == TEAM_CREATED_AUDIT
 
 
 def test_admin_suspension_revokes_join_codes_invitations_and_sessions(service):
@@ -218,7 +222,7 @@ def test_admin_set_status_rejects_a_no_op_transition(service):
     with pytest.raises(TeamStateError) as excinfo:
         service.admin_set_status(admin_id, team["id"], "active", "already active")
     assert "already has that status" in str(excinfo.value)
-    assert [row["action"] for row in audit_rows()] == ["team.created"]
+    assert [row["action"] for row in audit_rows()] == TEAM_CREATED_AUDIT
 
 
 def test_admin_archive_ends_memberships_and_cannot_be_restored(service):
@@ -597,7 +601,7 @@ def test_admin_link_legacy_history_rejects_an_unknown_legacy_identity(service):
     with pytest.raises(TeamStateError) as excinfo:
         service.admin_link_legacy_history(admin_id, team["id"], 777, "verified ownership")
     assert "That legacy team identity does not exist." in str(excinfo.value)
-    assert audit_rows(team["id"])[-1]["action"] == "team.created"
+    assert [row["action"] for row in audit_rows(team["id"])] == TEAM_CREATED_AUDIT
 
 
 def test_admin_link_legacy_history_reports_a_lost_link_race(service, monkeypatch):
@@ -612,7 +616,7 @@ def test_admin_link_legacy_history_reports_a_lost_link_race(service, monkeypatch
             admin_id, team["id"], legacy_id, "verified ownership"
         )
     assert "Legacy history could not be linked." in str(excinfo.value)
-    assert [row["action"] for row in audit_rows(team["id"])] == ["team.created"]
+    assert [row["action"] for row in audit_rows(team["id"])] == TEAM_CREATED_AUDIT
 
 
 def test_admin_link_legacy_history_links_and_relinks_without_moving_submissions(service):

@@ -51,6 +51,10 @@ class StaleTeamVersionError(TeamError):
     pass
 
 
+ROSTER_LIMIT = 4
+MAX_CODE_LIFETIME = 7 * 24 * 60 * 60
+
+
 def _utc_timestamp(seconds=0):
     value = datetime.now(timezone.utc) + timedelta(seconds=seconds)
     return value.strftime("%Y-%m-%d %H:%M:%S")
@@ -166,6 +170,36 @@ class TeamService:
             str(network_digest)[:128] if network_digest else None,
         )
 
+    def _issue_join_code(self, tx, team_id, actor_id, token, uses, expires_in=None):
+        """Replace the team's live code with a fresh one inside the caller's tx.
+
+        Callers validate ``uses`` against the open roster slots first; the
+        bounds here are the invariant the table itself relies on, repeated so a
+        new caller cannot write a code the join path would refuse to honour.
+        """
+        expires_in = self.code_lifetime if expires_in is None else int(expires_in)
+        if not 60 <= expires_in <= MAX_CODE_LIFETIME:
+            raise TeamStateError("Join-code expiry must be between 1 minute and 7 days.")
+        uses = int(uses)
+        if not 1 <= uses <= self.max_code_uses:
+            raise TeamStateError("Invalid join-code use count.")
+        tx.revoke_live_join_codes(team_id)
+        code_id = tx.create_join_code(
+            team_id,
+            actor_id,
+            self.digest_token(token),
+            _utc_timestamp(expires_in),
+            uses,
+        )
+        self._audit(
+            tx,
+            team_id,
+            actor_id,
+            "join_code.created",
+            after={"code_id": code_id, "uses": uses, "expires_in": expires_in},
+        )
+        return code_id
+
     @staticmethod
     def _result(team, role=None):
         result = dict(team)
@@ -174,7 +208,17 @@ class TeamService:
         return result
 
     def create_team(self, actor_id, name):
+        """Create a team and hand its captain a code that already works.
+
+        A team is useless until the captain can get their teammates onto it,
+        and the join code is the only thing they can paste into a Discord
+        thread. Minting it here -- same transaction, sized to fill the roster
+        -- means being handed a team and being able to use it are the same
+        step. Captains used to have to discover a separate control behind a
+        password prompt, and the evidence says most never did.
+        """
         display, normalized = normalize_team_name(name)
+        token = new_team_token()
         try:
             with self.repository.transaction() as tx:
                 self._require_eligible(tx, actor_id)
@@ -191,7 +235,23 @@ class TeamService:
                     subject_id=actor_id,
                     after={"name": display, "role": "captain"},
                 )
-                return self._result(tx.get_team(team_id), "captain")
+                # Clamped, not validated: a team must still be creatable if
+                # an operator configures a use ceiling or a lifetime the code
+                # rules would otherwise reject. The team is the thing being
+                # asked for; the code rides along with it.
+                self._issue_join_code(
+                    tx,
+                    team_id,
+                    actor_id,
+                    token,
+                    uses=max(1, min(ROSTER_LIMIT - 1, self.max_code_uses)),
+                    expires_in=min(max(int(self.code_lifetime), 60), MAX_CODE_LIFETIME),
+                )
+                result = self._result(tx.get_team(team_id), "captain")
+                # The only moment this plaintext exists. Storage keeps a
+                # digest, so an unread value here is gone for good.
+                result["join_code"] = token
+                return result
         except (AlreadyOnTeamError, DuplicateTeamNameError) as exc:
             raise TeamStateError(str(exc)) from exc
 
@@ -323,14 +383,17 @@ class TeamService:
                 else []
             )
             manager = membership["role"] in {"captain", "co_captain"}
+            members = tx.active_members(team["id"])
             return {
                 "team": dict(team),
                 "membership": dict(membership),
-                "members": tx.active_members(team["id"]),
+                "members": members,
                 "invitations": (
                     tx.pending_invitations_for_team(team["id"]) if manager else []
                 ),
                 "join_code": tx.active_join_code(team["id"]) if manager else None,
+                "open_slots": max(0, ROSTER_LIMIT - len(members)),
+                "roster_limit": ROSTER_LIMIT,
                 "audit_events": events,
             }
 
@@ -572,41 +635,36 @@ class TeamService:
         team_id,
         *,
         expires_in=None,
-        uses=1,
+        uses=None,
         expected_version=None,
     ):
+        """Issue a code for a team that already exists.
+
+        ``uses`` defaults to every open roster slot. A one-use default made a
+        captain mint a fresh code per teammate, and each new code silently
+        killed the one already sitting in their group chat.
+        """
         expires_in = self.code_lifetime if expires_in is None else int(expires_in)
-        uses = int(uses)
-        if not 60 <= expires_in <= 7 * 24 * 60 * 60:
+        if not 60 <= expires_in <= MAX_CODE_LIFETIME:
             raise TeamStateError("Join-code expiry must be between 1 minute and 7 days.")
-        if not 1 <= uses <= self.max_code_uses:
-            raise TeamStateError("Invalid join-code use count.")
+        if uses is not None:
+            uses = int(uses)
+            if not 1 <= uses <= self.max_code_uses:
+                raise TeamStateError("Invalid join-code use count.")
         token = new_team_token()
-        digest = self.digest_token(token)
         try:
             with self.repository.transaction() as tx:
                 team = self._require_team(tx, team_id)
                 self._require_version(team, expected_version)
                 self._require_role(tx, actor_id, team_id, {"captain", "co_captain"})
-                open_slots = 4 - tx.active_member_count(team_id)
-                if open_slots <= 0 or uses > open_slots:
+                open_slots = ROSTER_LIMIT - tx.active_member_count(team_id)
+                wanted = open_slots if uses is None else uses
+                if open_slots <= 0 or wanted > open_slots:
                     raise TeamStateError("The code exceeds the team's open roster slots.")
-                tx.revoke_live_join_codes(team_id)
-                code_id = tx.create_join_code(
-                    team_id,
-                    actor_id,
-                    digest,
-                    _utc_timestamp(expires_in),
-                    uses,
+                code_id = self._issue_join_code(
+                    tx, team_id, actor_id, token, uses=wanted, expires_in=expires_in
                 )
                 tx.touch_team(team_id)
-                self._audit(
-                    tx,
-                    team_id,
-                    actor_id,
-                    "join_code.created",
-                    after={"code_id": code_id, "uses": uses, "expires_in": expires_in},
-                )
                 return {"id": code_id, "code": token, "team_id": team_id}
         except ActiveJoinCodeError as exc:
             raise TeamStateError(str(exc)) from exc

@@ -201,6 +201,21 @@ preload %}
           {% endfor %}
         </div>
 
+        {# The captain's roster-building tools belong here, not only on /teams.
+           This is the page they are on when they need them, and being told to
+           go elsewhere to find a join code is what left teams stuck at one
+           member. #}
+        {% if join_state %}
+        <div class="reg-join-code mt-4">
+          <h3 class="h6 text-uppercase">Join code</h3>
+          {% with code_team = user_team, join_code = join_state['active'],
+                  open_slots = join_state['open_slots'],
+                  return_to = '/summer/register' %}
+          {% include "teams/_join_code.html" %}
+          {% endwith %}
+        </div>
+        {% endif %}
+
         {% if team_entry %}
         <p class="promo-note mt-4"><b>This team is entered.</b></p>
         {% elif user_team['role'] == 'captain' %}

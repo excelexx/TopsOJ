@@ -23,9 +23,10 @@
                 TopsOJ account and creates the team using the form below.</li>
             <li class="mb-2"><strong>Enter only a team name.</strong> This is the public team display
                 name—not an email address, username, or new login.</li>
-            <li class="mb-2"><strong>Add the other members.</strong> After creation, invite people by
-                their TopsOJ usernames or create a one-time join code. Each person must already have
-                or create their own personal TopsOJ account.</li>
+            <li class="mb-2"><strong>Add the other members.</strong> Creating the team gives you a
+                join code straight away &mdash; send it to your teammates, or invite them by their
+                TopsOJ usernames instead. Each person must already have or create their own personal
+                TopsOJ account.</li>
             <li class="mb-2"><strong>Have each member accept.</strong> Invited users sign in to their
                 own accounts, open the Teams page, and accept the invitation or enter the join code.</li>
             <li><strong>Review the roster.</strong> A team can contain up to four people total. The
@@ -42,6 +43,7 @@
                 <h2 id="create-team-title" class="h4">Create a team</h2>
                 <form method="post" action="{{ url_for('teams.dashboard') }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="next" value="{{ url_for('teams.dashboard') }}">
                     <label class="form-label" for="team-name">Team name</label>
                     <input class="form-control" id="team-name" name="name" required minlength="3" maxlength="48" aria-describedby="team-name-help">
                     <div id="team-name-help" class="form-text mb-3">Use your team's display name. Do not enter an email address.</div>
@@ -55,6 +57,7 @@
                 <p class="text-muted">Sign in to your personal account, then paste the code your captain gave you.</p>
                 <form method="post" action="{{ url_for('teams.join') }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="next" value="{{ url_for('teams.dashboard') }}">
                     <label class="form-label" for="join-code">Join code</label>
                     <input class="form-control mb-3" id="join-code" name="code" required autocomplete="off">
                     <button class="btn btn-outline-primary" type="submit">Join team</button>

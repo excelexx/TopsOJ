@@ -353,9 +353,20 @@ def _competition_team_error(error):
     return str(error), status
 
 
-def _admin_team_reauth():
+def _admin_team_reauth(team_id=None):
+    """Gate an admin team mutation behind a recent password confirmation.
+
+    Every one of these is posted from a plain form on the team detail page, so
+    a bare error string would leave the administrator on a white page exactly
+    the way it used to leave captains. Same 428, but with a way back.
+    """
     if not password_confirmation_is_recent():
-        return "Recent password confirmation required", 428
+        target = (
+            url_for("admin.competition_team_detail", team_id=team_id)
+            if team_id is not None
+            else "/admin/teams"
+        )
+        return reauth_required_response(target)
     return None
 
 
@@ -392,7 +403,7 @@ def competition_team_detail(team_id):
 @limiter.limit("30 per hour", key_func=_admin_team_rate_key)
 @admin_required
 def competition_team_status(team_id):
-    gate = _admin_team_reauth()
+    gate = _admin_team_reauth(team_id)
     if gate:
         return gate
     try:
@@ -410,7 +421,7 @@ def competition_team_status(team_id):
 @limiter.limit("30 per hour", key_func=_admin_team_rate_key)
 @admin_required
 def competition_team_rename(team_id):
-    gate = _admin_team_reauth()
+    gate = _admin_team_reauth(team_id)
     if gate:
         return gate
     try:
@@ -428,7 +439,7 @@ def competition_team_rename(team_id):
 @limiter.limit("30 per hour", key_func=_admin_team_rate_key)
 @admin_required
 def competition_team_captain(team_id):
-    gate = _admin_team_reauth()
+    gate = _admin_team_reauth(team_id)
     if gate:
         return gate
     try:
@@ -446,7 +457,7 @@ def competition_team_captain(team_id):
 @limiter.limit("30 per hour", key_func=_admin_team_rate_key)
 @admin_required
 def competition_team_add_member(team_id):
-    gate = _admin_team_reauth()
+    gate = _admin_team_reauth(team_id)
     if gate:
         return gate
     try:
@@ -464,7 +475,7 @@ def competition_team_add_member(team_id):
 @limiter.limit("30 per hour", key_func=_admin_team_rate_key)
 @admin_required
 def competition_team_remove_member(team_id, user_id):
-    gate = _admin_team_reauth()
+    gate = _admin_team_reauth(team_id)
     if gate:
         return gate
     try:
@@ -481,7 +492,7 @@ def competition_team_remove_member(team_id, user_id):
 @limiter.limit("20 per hour", key_func=_admin_team_rate_key)
 @admin_required
 def competition_team_legacy_link(team_id):
-    gate = _admin_team_reauth()
+    gate = _admin_team_reauth(team_id)
     if gate:
         return gate
     try:

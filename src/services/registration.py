@@ -279,11 +279,39 @@ def active_team_for(db, user_id):
     index uq_active_team_per_user), so this is unambiguous.
     """
     rows = db.execute(
-        "SELECT t.id, t.name, t.status, m.role FROM team_memberships m "
+        # t.version travels with the row so the registration page can post the
+        # same optimistic-locking token the team dashboard does.
+        "SELECT t.id, t.name, t.status, t.version, m.role FROM team_memberships m "
         "JOIN teams t ON t.id = m.team_id "
         "WHERE m.user_id=? AND m.status='active' LIMIT 1",
         user_id)
     return rows[0] if rows else None
+
+
+def team_join_state(db, team_id, role):
+    """What the registration page needs to show about a team's join code.
+
+    The registration panel is where captains actually stand when they need to
+    get teammates onto a roster, so it shows the same code state the team
+    dashboard does rather than sending them away to find it. Only a digest is
+    stored, so ``active`` describes the live code without ever carrying its
+    plaintext -- that arrives separately, from the mint that created it.
+    """
+    if role not in ("captain", "co_captain"):
+        return None
+    filled = db.execute(
+        "SELECT COUNT(*) AS c FROM team_memberships "
+        "WHERE team_id=? AND status='active'",
+        team_id)[0]["c"]
+    rows = db.execute(
+        "SELECT remaining_uses, expires_at FROM team_join_codes "
+        "WHERE team_id=? AND revoked_at IS NULL AND remaining_uses>0 "
+        "AND expires_at>datetime('now') ORDER BY id DESC LIMIT 1",
+        team_id)
+    return {
+        "active": rows[0] if rows else None,
+        "open_slots": max(0, TEAM_LIMIT - filled),
+    }
 
 
 def team_readiness(db, contest_id, team_id):

@@ -130,7 +130,10 @@ def test_recent_password_required_rejects_stale_confirmation(client, database):
         session["password_confirmed_at"] = time.time() - 10_000
         response = _guarded_view()
         assert response.status_code == 428
-        assert response.get_data(as_text=True) == "Recent password confirmation required"
+        # The status is the contract; the body is a page with a way out of it.
+        body = response.get_data(as_text=True)
+        assert "Recent password confirmation required" in body
+        assert "/teams/confirm-password" in body
 
 
 def test_recent_password_required_runs_view_after_fresh_confirmation(client, database):
