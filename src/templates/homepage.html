@@ -53,86 +53,42 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbar" data-active="">
-                    {% if session.user_id %}
-                        <ul class="navbar-nav me-auto">
-                            <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
-                            {% block contest_leaderboard %}{% endblock %}
-                            <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
-                            <li class="nav-li">
-                                <a id="help-dropdown-release" class="nav-link dropdown-toggle">Info</a>
-                                <div id="help-dropdown" class="dropdown-content">
-                                    <a class="nav-link" href="/about">About</a>
-                                    <a class="nav-link" href="/team">Our Team</a>
-                                    <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
-                                    <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
-                                    <a class="nav-link" href="/changelog">Changelog</a>
-                                    <a class="nav-link" href="/uptime" target="_blank">Server Uptime</a>
-                                    <span class="dropdown-section">Mobile App</span>
-                                    <a class="nav-link dropdown-subitem" href="https://apps.apple.com/kz/app/topsoj/id6758404876">iOS version</a>
-                                    <a class="nav-link dropdown-subitem" href="https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">Android version</a>
-                                </div>
-                            </li>
-                        </ul>
-                        <ul class="navbar-nav">
-                            {% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}
-                            <li class="nav-li"><a class="nav-link" href="/admin/console">Admin Console</a></li>
-                            {% endif %}
-                            <li class="nav-li">
-                                <div class="form-check form-switch nav-link">
-                                    <input class="form-check-input dark-toggle"
-                                           type="checkbox" aria-label="Toggle dark mode">
-                                </div>
-                            </li>
-                            <li class="nav-li dropdown navbar-user-dropdown">
-                                <button class="btn dropdown-toggle navbar-user-toggle" data-bs-toggle="dropdown"> Hello, <b>{{ session.username }}</b>.<span class="caret"></span></button>
-                                <ul class="dropdown-menu dropdown-menu-end animate" id="user-dropdown-menu">
-                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/users/{{ session.username }}/profile">Profile</a></li>
-                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/my-courses">My Courses</a></li>
-                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/users/{{ session.username }}/profile/edit">Edit Profile</a></li>
-                                    <li class="nav-li"><a class="dropdown-item text-decoration-none" href="/settings">Settings</a></li>
-                                    <li class="nav-li"><div class="dropdown-divider"></div></li>
-                                    <li class="nav-li"><a class="dropdown-item logout" href="/logout">Log Out</a></li>
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
+                        <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
+                        <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
+                        <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
+                        <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
+                        <li class="nav-li">
+                            <li class="nav-li dropdown" style="position: relative;">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                                    Info
+                                </a>
+                                <ul class="dropdown-menu" style="position: absolute; top: 100%; left: 0;">
+                                    <li><a class="dropdown-item" href="/about">About</a></li>
+                                    <li><a class="dropdown-item" href="/team">Our Team</a></li>
+                                    <li><a class="dropdown-item" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a></li>
+                                    <li><a class="dropdown-item" href="/discordserver" target="_blank">Discord Server</a></li>
+                                    <li><a class="dropdown-item" href="/changelog">Changelog</a></li>
+                                    <li><a class="dropdown-item" href="/uptime" target="_blank">Server Uptime</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h6 class="dropdown-header">Mobile App</h6></li>
+                                    <li><a class="dropdown-item" href="https://apps.apple.com/kz/app/topsoj/id6758404876">iOS version</a></li>
+                                    <li><a class="dropdown-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">Android version</a></li>
                                 </ul>
                             </li>
-                        </ul>
-                    {% else %}
-                        <ul class="navbar-nav me-auto">
-                            <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
-                            <li class="nav-li">
-                            <a id="help-dropdown-release" class="nav-link dropdown-toggle">Info</a>
-                                <div id="help-dropdown" class="dropdown-content">
-                                    <a class="nav-link" href="/team">Our Team</a>
-                                    <a class="nav-link" href="{% if check_perm(["ADMIN", "SUPERADMIN", "PROBLEM_MANAGER", "CONTENT_MANAGER"]) %}/admin{% endif %}/submissions">Submissions</a>
-                                    <a class="nav-link" href="/discordserver" target="_blank">Discord Server</a>
-                                    <a class="nav-link" href="/changelog">Changelog</a>
-                                    <a class="nav-link" href="/uptime" target="_blank">Server Uptime</a>
-                                    <span class="dropdown-section">Mobile App</span>
-                                    <a class="nav-link dropdown-subitem" href="https://apps.apple.com/kz/app/topsoj/id6758404876">iOS version</a>
-                                    <a class="nav-link dropdown-subitem" href="https://docs.google.com/forms/d/e/1FAIpQLSfaIO37FmNsAxCo2bAUb_c9letNHhNTKT810p7wDse8V0jGsg/viewform">Android version</a>
-                                </div>
-                            </li>
-                        </ul>
-                        <ul class="navbar-nav ms-auto">
-                            <li class="nav-li">
-                                <div class="form-check form-switch nav-link">
-                                    <input class="form-check-input dark-toggle"
-                                           type="checkbox" aria-label="Toggle dark mode">
-                                </div>
-                            </li>
-                            <li class="nav-li"><a class="nav-link" href="/register">Register</a></li>
-                            <li class="nav-li"><a class="nav-link" href="/login">Log In</a></li>
-                        </ul>
-                    {% endif %}
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-li">
+                            <div class="form-check form-switch nav-link">
+                                <input class="form-check-input dark-toggle"
+                                       type="checkbox" aria-label="Toggle dark mode">
+                            </div>
+                        </li>
+                        <li class="nav-li"><a class="nav-link" href="/register">Register</a></li>
+                        <li class="nav-li"><a class="nav-link" href="/login">Log In</a></li>
+                    </ul>
                 </div>
             </div>
         </nav>
