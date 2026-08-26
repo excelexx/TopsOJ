@@ -686,3 +686,32 @@
         transform: none;
     }
 }
+
+html.dark .promo-strip,
+html.dark .promo-strip__inner,
+html.dark .promo-strip__text{
+    color: #000000 !important;
+}
+
+html.dark .promo-facts {
+    background-color: #121212 !important;
+    border-color: #2a2a2a; 
+}
+
+html.dark .promo-btn--solid {
+    color: #ffffff !important;
+    background-color: var(--bs-primary, #0d6efd) !important;
+}
+
+html.dark .promo-btn--outline {
+    color: #ffffff !important;
+    background-color: var(--bs-primary, #0d6efd) !important;
+}
+
+html.dark .promo-strip__link {
+    color: #ffffff !important;
+}
+
+html.dark .promo-facts__title {
+    color: #7fd0ff !important;
+}
