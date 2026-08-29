@@ -379,6 +379,108 @@ def register_team(db, contest_id, team_id, actor_id):
     return "recorded"
 
 
+def registration_contest_for_tournament(db, tournament_id):
+    """The contest under this tournament that people register against.
+
+    A tournament holds several round contests, but sign-ups are filed under one
+    of them (Summer 2026 registers everyone against ``summer2026`` while the
+    rounds are ``summer2026-indiv`` and friends). Rather than hard-code that,
+    pick the linked contest that actually carries registrations.
+    """
+    rows = db.execute(
+        "SELECT tc.contest_id AS contest_id, COUNT(r.id) AS n "
+        "FROM tournament_contests tc "
+        "JOIN contest_registrations r ON r.contest_id = tc.contest_id "
+        "WHERE tc.tournament_id = ? "
+        "GROUP BY tc.contest_id ORDER BY n DESC LIMIT 1", tournament_id)
+    return rows[0]["contest_id"] if rows else None
+
+
+def _free_team_name(db, base):
+    """A display name close to ``base`` that no active team is using."""
+    from services.team_security import InvalidTeamNameError, normalize_team_name
+    candidates = [base, "%s (solo)" % base]
+    candidates += ["%s %d" % (base, n) for n in range(2, 12)]
+    for candidate in candidates:
+        try:
+            display, normalized = normalize_team_name(candidate)
+        except InvalidTeamNameError:
+            continue
+        taken = db.execute(
+            "SELECT 1 FROM teams WHERE normalized_name=? AND status!='archived'",
+            normalized)
+        if not taken:
+            return display, normalized
+    return None, None
+
+
+def autoenrol_contestant(db, contest_id, user_id):
+    """Get a registered contestant into a team contest they signed up for.
+
+    Registering for the contest is the act that says "I am competing". Two
+    things could still leave such a person locked out of the Team and Guts
+    rounds, both of which are pure paperwork rather than anything they did
+    wrong:
+
+    * they never created a team, even though the contest advertises that
+      "entering as a team of one is a normal way to take part"; or
+    * they are on a team whose captain never pressed *confirm entry*, so the
+      team was never linked to the tournament.
+
+    Both are settled here, at the moment they open the round. Doing it on entry
+    rather than pre-creating teams matters: one team per user is a database
+    constraint, so handing everyone a team of one in advance would have blocked
+    the people still meaning to join a friend's team.
+
+    Returns the team id they may now play as, or ``None`` when this does not
+    apply -- notably when they never registered, which is still refused. Never
+    raises: a caller that gets ``None`` falls back to refusing entry, the
+    previous behaviour.
+    """
+    try:
+        tournament_id = _tournament_for(db, contest_id)
+        if tournament_id is None:
+            return None
+        reg_contest = registration_contest_for_tournament(db, tournament_id)
+        if reg_contest is None or registration_for(db, reg_contest, user_id) is None:
+            # Not registered for this contest: nothing to infer, so refuse.
+            return None
+
+        existing = active_team_for(db, user_id)
+        if existing:
+            # They have a team; it just was never confirmed. Confirm and
+            # approve it exactly as register_team would have.
+            team_id = existing["id"]
+            members = active_members(db, team_id)
+            if not members or len(members) > TEAM_LIMIT:
+                return None
+        else:
+            row = db.execute("SELECT username FROM users WHERE id=?", user_id)
+            if not row:
+                return None
+            display, normalized = _free_team_name(db, row[0]["username"])
+            if display is None:
+                return None
+            team_id = db.execute(
+                "INSERT INTO teams (name, normalized_name, captain_user_id, "
+                "created_by_user_id) VALUES (?, ?, ?, ?)",
+                display, normalized, user_id, user_id)
+            db.execute(
+                "INSERT INTO team_memberships (team_id, user_id, role, "
+                "added_by_user_id) VALUES (?, ?, 'captain', ?)",
+                team_id, user_id, user_id)
+
+        if team_registration(db, reg_contest, team_id) is None:
+            db.execute(
+                "INSERT INTO contest_team_registrations "
+                "(contest_id, team_id, registered_by_user_id) VALUES (?, ?, ?)",
+                reg_contest, team_id, user_id)
+        _link_team_to_tournament(db, tournament_id, team_id)
+        return team_id
+    except Exception:
+        return None
+
+
 def link_pending_teams(db, contest_id):
     """Approve every already-confirmed team, once the tournament exists.
 

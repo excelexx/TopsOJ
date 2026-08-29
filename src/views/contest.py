@@ -15,6 +15,7 @@ from db import db
 from services.answers import answers_match
 from services.guts import compile_safe_guts_regex, get_guts_rules
 from services.legacy_identity import apply_legacy_names
+from services import registration
 from services.tournament_entries import (
     apply_team_names,
     approved_team_for,
@@ -122,9 +123,20 @@ def contest(contest_id):
             ["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"]):
         entry_team_id = approved_team_for(db, contest_id, session["user_id"])
         if entry_team_id is None:
+            # Registering is the act that says "I am competing", so paperwork
+            # alone must not lock a registered contestant out of two of the
+            # three rounds: give them a team of one if they never made a team,
+            # or confirm the team whose captain never pressed the button.
+            entry_team_id = registration.autoenrol_contestant(
+                db, contest_id, session["user_id"])
+        if entry_team_id is None:
+            # Still nothing: say what to actually do, rather than stating a
+            # requirement and leaving the contestant at a dead end.
             flash(
-                "This is a team contest. Your team must be approved for its "
-                "tournament before you can take part.", "danger")
+                "This is a team contest, so you need to be on a team that is "
+                "entered in the tournament. Register at /summer/register and "
+                "have your captain confirm the team — a team of one is fine.",
+                "danger")
             return redirect("/contests")
 
     # Ensure contest started or user is admin
