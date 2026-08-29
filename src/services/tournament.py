@@ -19,8 +19,15 @@ CATEGORIES = ("indiv", "team", "guts")
 
 
 def _multiplier(contest):
+    # `or 1` would turn a deliberate 0.0 into 1.0: a contest pinned to zero
+    # weight (a submission-test round, a registration placeholder) would then
+    # score at full weight and leak its points into the real standings. Only a
+    # missing/unparseable value falls back to 1.
+    value = contest.get("score_multiplier")
+    if value is None:
+        return 1
     try:
-        return float(contest.get("score_multiplier") or 1)
+        return float(value)
     except (TypeError, ValueError):
         return 1
 

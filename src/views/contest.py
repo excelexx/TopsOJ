@@ -677,6 +677,11 @@ def contest_problem(contest_id, problem_id):
     # check if problem is viewable if it is a guts contest
     style = contest_info[0]['style']  # already normalized (euclid -> full_solution) above
     if style == 'guts':
+        # Count the submissions of the *scoring principal*, not of the human
+        # browsing. In a team guts round every submission is stored against the
+        # team's principal, so testing session["user_id"] meant a set unlocked
+        # only for whichever member happened to be that principal -- everyone
+        # else stayed locked out of sets 2+ for the whole round.
         raw = db.execute(("SELECT DISTINCT required_id FROM contest_lock "
                                       "WHERE problem_id=:pid AND contest_id=:cid"),
                                       pid=problem_id, cid=contest_id)
@@ -685,7 +690,7 @@ def contest_problem(contest_id, problem_id):
                             "AND contest_id=:cid_query AND problem_id IN "
                             "(SELECT DISTINCT required_id FROM contest_lock WHERE "
                             "contest_id=:cid_req AND problem_id=:pid)"),
-                            uid=session["user_id"], cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]
+                            uid=uid, cid_query=contest_id, cid_req=contest_id, pid=problem_id)[0]["cnt"]
         if valid != len(requirements) and not check_perm(["ADMIN", "SUPERADMIN"]):
             flash('You have not solved the required problems to view this question!', 'danger')
             return redirect(f"/contest/{contest_id}")
