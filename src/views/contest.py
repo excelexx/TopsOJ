@@ -25,8 +25,8 @@ from services.tournament_entries import (
     scoring_principal,
 )
 from services.scoring import amc_score
-from services.styles import normalize_style
-from services.timeutils import format_hms
+from services.styles import normalize_style, uses_bulk_answer_flow
+from services.timeutils import format_hms, format_ms
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from werkzeug.utils import secure_filename
@@ -34,6 +34,60 @@ from werkzeug.utils import secure_filename
 
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
+
+def record_finish_time(contest_id, user_id):
+    """Stamp this entry's finish to the millisecond. Never raises.
+
+    Adding the column up-front and then writing is not reliable: SQLite caches a
+    connection's view of the schema, so after another process (or, in the test
+    suite, another test) recreates ``contest_users``, ``pragma_table_info`` can
+    still report a column that the real table no longer has. Write first and
+    repair on the actual failure instead of trusting the pre-check.
+
+    A failure here costs a hundredth-of-a-second tiebreak on one scoreboard row.
+    Letting it propagate would cost the contestant their whole submission, so it
+    is swallowed and logged.
+    """
+    stamp = ("UPDATE contest_users SET finished_at="
+             "strftime('%Y-%m-%d %H:%M:%f','now') "
+             "WHERE contest_id=:cid AND user_id=:uid")
+    try:
+        db.execute(stamp, cid=contest_id, uid=user_id)
+        return
+    except Exception:
+        pass
+    try:
+        ensure_finished_at_column()
+        db.execute(stamp, cid=contest_id, uid=user_id)
+    except Exception:
+        logger.warning(
+            f"could not record a finish time for user #{user_id} in "
+            f"contest {contest_id}; the scoreboard will fall back to lastAC",
+            extra={"section": "contest"})
+
+
+def ensure_finished_at_column():
+    """Lazily add ``contest_users.finished_at``.
+
+    ``lastAC`` is written with ``datetime('now')``, so it only resolves to whole
+    seconds -- fine for a multi-hour contest, useless for ranking a 10-minute
+    speed round where a hundred entrants land in the same second. This column
+    stores a millisecond-precision finish stamp instead.
+
+    Nullable with no default, so every historical row reads back NULL and the
+    scoreboard falls back to ``lastAC`` exactly as before. Mirrors the lazy
+    pattern in ``views/tournament.ensure_tournament_contest_columns``.
+
+    Deliberately re-checks every call rather than caching the answer in a module
+    global: the table is recreated between tests, so a cached "already added"
+    would be wrong for every case after the first, and the check is one PRAGMA
+    against an open connection. If ``contest_users`` does not exist yet, do
+    nothing -- whatever creates it will create the column too.
+    """
+    columns = {c["name"] for c in
+               db.execute("SELECT name FROM pragma_table_info('contest_users')")}
+    if columns and "finished_at" not in columns:
+        db.execute("ALTER TABLE contest_users ADD COLUMN finished_at text")
 
 
 def ensure_contest_freeze_column():
@@ -683,7 +737,9 @@ def contest_problem(contest_id, problem_id):
         flash("This contest has ended; submissions are closed.", "danger")
         return redirect(f"/contest/{contest_id}")
 
-    if contest_info[0]["style"] in ["amc", "aime"]:
+    # blitz answers every problem on the one page; there is no per-problem view
+    # to land on, and bouncing back keeps a stray deep link from costing time.
+    if contest_info[0]["style"] in ["amc", "aime", "blitz"]:
         return redirect(f"/contest/{contest_id}")
 
     # check if problem is viewable if it is a guts contest
@@ -906,7 +962,7 @@ def contest_problem(contest_id, problem_id):
         flash('You are disqualified from this contest', 'danger')
         return render_problem()
 
-    if contest_info[0]['style'] == 'standard' and not check[0]['file_submit']:
+    if uses_bulk_answer_flow(contest_info[0]['style']) and not check[0]['file_submit']:
         if request.method == "POST":
             ans = request.form.get("answer")
             if not ans or not verify_flag(ans):
@@ -1071,7 +1127,7 @@ def contest_preview(contest_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
-    if contest_info[0]['style'] != 'standard':
+    if not uses_bulk_answer_flow(contest_info[0]['style']):
         return redirect(f"/contest/{contest_id}")
 
     if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"],
@@ -1148,7 +1204,19 @@ def contest_preview(contest_id):
                                        cid=contest_id, uid=uid, pid=pid)
                             db.execute(("UPDATE contest_users SET lastAC=datetime('now'), points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
                                        cid=contest_id, points=flag_row['point_value'], uid=uid)
-            db.execute("UPDATE contest_users SET submitted=1 WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=uid)
+            db.execute("UPDATE contest_users SET submitted=1 "
+                       "WHERE contest_id=:cid AND user_id=:uid",
+                       cid=contest_id, uid=uid)
+            # Millisecond finish stamp, for contests ranked on speed. lastAC has
+            # only second resolution, which ties a whole field together on a
+            # ten-minute round.
+            #
+            # Written in its own statement, after the answers are safely graded
+            # and the entry is marked submitted, and swallowed on failure: this
+            # is a presentation detail for the scoreboard, and it must never be
+            # able to cost somebody the run they just typed.
+            if contest_info[0]["use_window_timer"]:
+                record_finish_time(contest_id, uid)
             session['drafts'].pop(contest_id, None)
             flash('All answers submitted.', 'success')
             return redirect(f"/contest/{contest_id}")
@@ -1156,8 +1224,27 @@ def contest_preview(contest_id):
             flash('Answers updated.', 'success')
             return redirect(f"/contest/{contest_id}/preview")
 
-    return render_template("contest/preview.html", contest_id=contest_id, problems=problem_ids, answers=answers,
-                           private=bool(contest_info[0]['private']), style=contest_info[0]['style'])
+    if normalize_style(contest_info[0]['style']) != 'blitz':
+        return render_template("contest/preview.html", contest_id=contest_id,
+                               problems=problem_ids, answers=answers,
+                               private=bool(contest_info[0]['private']),
+                               style=contest_info[0]['style'])
+
+    # The blitz clock is derived server-side and re-derived on every load, so a
+    # reload cannot reset it and no client/server clock sync is needed: the page
+    # is handed the elapsed seconds and simply ticks forward from there.
+    window = contest_info[0]['window_time_seconds'] or 0
+    elapsed = 0.0
+    if participant and participant[0]["end_time"]:
+        ends = datetime.strptime(participant[0]["end_time"],
+                                 "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        elapsed = window - (ends - datetime.now(timezone.utc)).total_seconds()
+    elapsed = min(max(elapsed, 0.0), float(window))
+    return render_template("contest/blitz.html", contest_id=contest_id,
+                           problems=problem_ids, answers=answers,
+                           private=bool(contest_info[0]['private']),
+                           style=contest_info[0]['style'],
+                           window_seconds=window, elapsed_seconds=round(elapsed, 2))
 
 @api.route('/<contest_id>/viewsub/<problem_id>')
 @login_required
@@ -1502,13 +1589,44 @@ def contest_scoreboard(contest_id):
     ended = contest_ended(end_time_contest)
 
     if contest_info[0]['use_window_timer'] and started:
-        end_time = db.execute("SELECT user_id, end_time FROM contest_users WHERE contest_id=:cid", cid=contest_id)
-        end_time = {row['user_id'] : datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) for row in end_time if row['end_time']}
-        
+        window = contest_info[0]['window_time_seconds']
+        rows = db.execute("SELECT user_id, end_time FROM contest_users "
+                          "WHERE contest_id=:cid", cid=contest_id)
+        end_time = {row['user_id']: datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) for row in rows if row['end_time']}
+        # Millisecond finish stamps, where a finalize recorded one. Read
+        # separately and tolerantly: a database that predates the column, or one
+        # whose schema this connection has a stale view of, simply ranks on
+        # lastAC the way it always did rather than failing the whole scoreboard.
+        finished_at = {}
+        try:
+            stamped = db.execute("SELECT user_id, finished_at FROM contest_users "
+                                 "WHERE contest_id=:cid AND finished_at IS NOT NULL",
+                                 cid=contest_id)
+        except Exception:
+            stamped = []
+        for row in stamped:
+            try:
+                finished_at[row['user_id']] = datetime.strptime(
+                    row['finished_at'], "%Y-%m-%d %H:%M:%S.%f"
+                ).replace(tzinfo=timezone.utc)
+            except (ValueError, TypeError):
+                pass
+
         for row in data:
-            if row['lastAC']:
+            # Prefer the millisecond stamp; fall back to second-resolution
+            # lastAC so contests that predate the column rank exactly as before.
+            stamp = finished_at.get(row['user_id'])
+            if stamp is not None:
+                elapsed = window - (end_time[row['user_id']] - stamp).total_seconds()
+                # end_time is stored to the second while the finish stamp has
+                # milliseconds, so the subtraction can drift a fraction past the
+                # cap. Clamp, or the board shows times like 10:00.14 on a ten
+                # minute contest.
+                row['time_taken'] = [min(float(window), max(0.0, round(elapsed, 2)))]
+                row['time_taken'].append(format_ms(row['time_taken'][0]))
+            elif row['lastAC']:
                 row['lastAC'] = datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-                row['time_taken'] = [int(contest_info[0]['window_time_seconds']-(end_time[row['user_id']] - row['lastAC']).total_seconds())]
+                row['time_taken'] = [int(window - (end_time[row['user_id']] - row['lastAC']).total_seconds())]
                 row['time_taken'].append(format_hms(row['time_taken'][0]))
             else:
                 row['time_taken'] = [0, "00:00:00"]

@@ -1,0 +1,169 @@
+{% extends "contest/layout.html" %}
+
+{% block preload %}
+{{ super() }}
+<link href="{{ asset_url('/assets/css/pages/blitz.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block title %}Blitz{% endblock %}
+{% block active %}Contests{% endblock %}
+
+{% block main %}
+<div class="blitz">
+  <div class="blitz-bar" role="status" aria-live="off">
+    <div class="blitz-bar-inner">
+      <span class="blitz-clock" id="blitz-clock">0:00.00</span>
+      <span class="blitz-progress"><span id="blitz-done">0</span>/{{ problems|length }} answered</span>
+      <button class="blitz-finish" type="submit" form="blitz-form" name="finalize" value="1">Finish</button>
+    </div>
+    <div class="blitz-track"><div class="blitz-fill" id="blitz-fill"></div></div>
+  </div>
+
+  <p class="blitz-hint">
+    <kbd>Enter</kbd> next &middot; <kbd>Shift</kbd>+<kbd>Enter</kbd> back &middot;
+    skipping is free &middot; every answer is a whole number
+  </p>
+
+  <form method="post" id="blitz-form" autocomplete="off">
+    {% for pid in problems %}
+      <div class="blitz-row" id="row-{{ pid }}">
+        <span class="blitz-num">{{ loop.index }}</span>
+        <div class="blitz-statement" id="problem-{{ pid }}"></div>
+        <input class="blitz-input" type="text" inputmode="numeric" pattern="[0-9]*"
+               name="{{ pid }}" id="in-{{ pid }}" value="{{ answers.get(pid, '') }}"
+               aria-label="Answer for problem {{ loop.index }}"
+               {% if loop.first %}autofocus{% endif %}>
+      </div>
+    {% endfor %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <button class="blitz-finish blitz-finish-end" type="submit" name="finalize" value="1">Finish</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+  const contestId = "{{ contest_id }}";
+  const problems  = {{ problems|tojson }};
+  const isPrivate = {{ 'true' if private else 'false' }};
+  const windowSec = {{ window_seconds }};
+  // Elapsed is computed server-side on every render, so a reload re-derives it
+  // rather than restarting the clock.
+  let elapsed     = {{ elapsed_seconds }};
+
+  const form   = document.getElementById("blitz-form");
+  const clock  = document.getElementById("blitz-clock");
+  const fill   = document.getElementById("blitz-fill");
+  const doneEl = document.getElementById("blitz-done");
+  const inputs = problems.map(pid => document.getElementById("in-" + pid));
+  const store  = "blitz:" + contestId;
+
+  /* ---- statements ------------------------------------------------------ */
+  problems.forEach(pid => {
+    fetch(`/api/contest${isPrivate ? 'private' : 'public'}/problem?cid=${contestId}&pid=${pid}`)
+      .then(r => r.json())
+      .then(b => {
+        if (b.status !== "success") return;
+        document.getElementById("problem-" + pid).innerHTML = b.data.description_html;
+        renderLatex();
+      })
+      .catch(() => {});
+  });
+
+  /* ---- local draft: a closed tab costs nothing ------------------------- */
+  function saveDraft() {
+    try {
+      const d = {};
+      problems.forEach((pid, i) => { if (inputs[i].value) d[pid] = inputs[i].value; });
+      localStorage.setItem(store, JSON.stringify(d));
+    } catch (e) { /* private window, blocked storage: not worth failing over */ }
+  }
+  function loadDraft() {
+    try {
+      const d = JSON.parse(localStorage.getItem(store) || "{}");
+      problems.forEach((pid, i) => { if (!inputs[i].value && d[pid]) inputs[i].value = d[pid]; });
+    } catch (e) { /* ignore */ }
+  }
+  loadDraft();
+
+  /* ---- progress -------------------------------------------------------- */
+  function refresh() {
+    let n = 0;
+    inputs.forEach(el => {
+      const filled = el.value.trim() !== "";
+      if (filled) n++;
+      el.closest(".blitz-row").classList.toggle("is-answered", filled);
+    });
+    doneEl.textContent = n;
+  }
+
+  /* ---- keyboard flow --------------------------------------------------- */
+  function focusFrom(i, back) {
+    const n = inputs.length;
+    if (back) {
+      for (let s = 1; s <= n; s++) {
+        const el = inputs[(i - s + n) % n];
+        if (el) { el.focus(); el.select(); return; }
+      }
+      return;
+    }
+    // forward: prefer the next *blank* box, so skipping costs nothing
+    for (let s = 1; s <= n; s++) {
+      const el = inputs[(i + s) % n];
+      if (el && el.value.trim() === "") { el.focus(); return; }
+    }
+    const el = inputs[(i + 1) % n];
+    if (el) { el.focus(); el.select(); }
+  }
+
+  inputs.forEach((el, i) => {
+    el.addEventListener("keydown", ev => {
+      if (ev.key !== "Enter") return;
+      // Never let Enter submit: in a speed contest that is an unrecoverable
+      // misfire. Finishing is always a deliberate click on Finish.
+      ev.preventDefault();
+      focusFrom(i, ev.shiftKey);
+    });
+    el.addEventListener("input", () => { refresh(); saveDraft(); });
+  });
+
+  form.addEventListener("submit", () => {
+    try { localStorage.removeItem(store); } catch (e) { /* ignore */ }
+  });
+
+  /* ---- clock ----------------------------------------------------------- */
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function render(t) {
+    const m = Math.floor(t / 60);
+    const s = t - m * 60;
+    clock.textContent = m + ":" + two(Math.floor(s)) + "." +
+      two(Math.floor((s - Math.floor(s)) * 100));
+    fill.style.width = Math.min(100, (t / windowSec) * 100) + "%";
+    if (t >= windowSec * 0.9) clock.classList.add("is-urgent");
+  }
+
+  let finished = false;
+  const started = performance.now();
+  const base = elapsed;
+  (function tick() {
+    const t = Math.min(base + (performance.now() - started) / 1000, windowSec);
+    render(t);
+    if (t >= windowSec && !finished) {
+      // Convenience only. The server rejects a late finalize independently.
+      finished = true;
+      inputs.forEach(el => el.readOnly = true);
+      const flag = document.createElement("input");
+      flag.type = "hidden"; flag.name = "finalize"; flag.value = "1";
+      form.appendChild(flag);
+      form.submit();
+      return;
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  refresh();
+  if (inputs[0]) inputs[0].focus();
+})();
+</script>
+{% endblock %}
