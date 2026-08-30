@@ -184,3 +184,45 @@ def test_float_scores_are_rounded():
         team_ids=[1], team_names={1: "A"}, team_members={1: [10, 20, 30]},
         contests=contests, points=points)
     assert board[0]["indiv_score"] == 10  # 30/3, no 9.99999 drift
+
+
+def test_disqualified_team_round_scores_zero_not_minus_a_million():
+    """-999999 is a disqualification marker, not a score.
+
+    Letting it through summed a team to roughly minus a million, which both
+    invented a nonsense total and pushed every other team's placing around it.
+    """
+    contests = [{"contest_id": "team1", "score_multiplier": 1}]
+    points = {("team1", 1): -999999}
+    board = compute_tournament_scoreboard(
+        team_ids=[1], team_names={1: "A"}, team_members={1: [10]},
+        contests=contests, points=points)
+    assert board[0]["team_score"] == 0
+    assert board[0]["total_score"] == 0
+
+
+def test_disqualified_member_is_left_out_of_the_individual_average():
+    """A disqualified member counts as absent, not as a zero.
+
+    Averaging them in as -999999 would wipe out the whole team; averaging them
+    in as 0 would still punish their teammates for someone else's conduct.
+    """
+    contests = [{"contest_id": "indiv1", "score_multiplier": 1}]
+    points = {("indiv1", 10): 80, ("indiv1", 20): -999999}
+    board = compute_tournament_scoreboard(
+        team_ids=[1], team_names={1: "A"}, team_members={1: [10, 20]},
+        contests=contests, points=points)
+    assert board[0]["indiv_score"] == 80
+
+
+def test_disqualification_in_one_round_leaves_the_others_standing():
+    """Organisers disqualify per round, so only that round is forfeited."""
+    contests = [{"contest_id": "team1", "score_multiplier": 1},
+                {"contest_id": "guts1", "score_multiplier": 1}]
+    points = {("team1", 1): -999999, ("guts1", 1): 250}
+    board = compute_tournament_scoreboard(
+        team_ids=[1], team_names={1: "A"}, team_members={1: [10]},
+        contests=contests, points=points)
+    assert board[0]["team_score"] == 0
+    assert board[0]["guts_score"] == 250
+    assert board[0]["total_score"] == 250
