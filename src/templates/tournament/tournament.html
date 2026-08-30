@@ -8,6 +8,17 @@
 {% endblock %}
 
 {% block main %}
+<style>
+  /* Podium tint. Colours are defined for light first and re-stated for dark,
+     so the row still reads on either theme rather than inheriting a light
+     wash onto a dark table. */
+  .tr-gold   { background: rgba(212, 175, 55, .16) !important; }
+  .tr-silver { background: rgba(160, 168, 178, .16) !important; }
+  .tr-bronze { background: rgba(176, 122, 74, .16) !important; }
+  .tr-gold td, .tr-silver td, .tr-bronze td { font-weight: 600; }
+  .tj-medal { margin-right: .35rem; }
+  .tj-total { font-variant-numeric: tabular-nums; }
+</style>
 <div class="ao-head">
     <h1>Tournament: {{ data['name'] }}</h1>
 </div>
@@ -26,15 +37,21 @@
                 </tr>
             </thead>
             <tbody>
-                {% for i in range(scoreboard | length) %}
-                <tr>
-                    <td class="num">{{ i+1 }}</td>
-                    <td>{{ scoreboard[i]['team_name'] }}</td>
-                    <td class="num">{{ scoreboard[i]['indiv_score'] }}</td>
-                    <td class="num">{{ scoreboard[i]['team_score'] }}</td>
-                    <td class="num">{{ scoreboard[i]['guts_score'] }}</td>
-                    <td class="num">{{ scoreboard[i]['bonus_score'] }}</td>
-                    <td class="num"><b>{{ scoreboard[i]['total_score'] }}</b></td>
+                {% for row in scoreboard %}
+                {# Rank comes from the scoring service, which gives tied teams the
+                   same placing. Numbering by loop position instead would split a
+                   tie and hand one of them a place they did not earn. #}
+                {% set rk = row['rank'] %}
+                {% set tone = 'tr-gold' if rk == 1 else ('tr-silver' if rk == 2 else ('tr-bronze' if rk == 3 else '')) %}
+                {% set medal = '🥇' if rk == 1 else ('🥈' if rk == 2 else ('🥉' if rk == 3 else '')) %}
+                <tr class="{{ tone }}">
+                    <td class="num">{{ rk }}</td>
+                    <td><span class="tj-medal">{{ medal }}</span>{{ row['team_name'] }}</td>
+                    <td class="num">{{ "%.1f"|format(row['indiv_score']) }}</td>
+                    <td class="num">{{ "%.1f"|format(row['team_score']) }}</td>
+                    <td class="num">{{ "%.1f"|format(row['guts_score']) }}</td>
+                    <td class="num">{{ "%.1f"|format(row['bonus_score']) }}</td>
+                    <td class="num tj-total"><b>{{ "%.1f"|format(row['total_score']) }}</b></td>
                 </tr>
                 {% else %}
                 <tr>
