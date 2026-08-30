@@ -75,6 +75,15 @@
       if (!isFinite(remaining) || remaining < 0) {
         clock.textContent = "--:--"; label.textContent = "no time limit"; return;
       }
+      // Opened after the close: the server would reject a finalize anyway, and
+      // firing one here would only replace the page with an error.
+      if (remaining === 0) {
+        clock.textContent = "0:00";
+        label.textContent = "this round has closed";
+        status.textContent = "";
+        document.getElementById("pv-submit").disabled = true;
+        return;
+      }
 
       function fmt(t) {
         const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
