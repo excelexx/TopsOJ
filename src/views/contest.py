@@ -1156,8 +1156,18 @@ def contest_preview(contest_id):
             flash('Answers updated.', 'success')
             return redirect(f"/contest/{contest_id}/preview")
 
+    # Count down from a server-computed remaining time rather than from the
+    # round's end timestamp: a contestant with a skewed clock would otherwise
+    # see the wrong time left and auto-submit at the wrong moment.
+    try:
+        round_end = datetime.strptime(
+            contest_info[0]['end'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        seconds_left = max(0, int((round_end - datetime.now(timezone.utc)).total_seconds()))
+    except (TypeError, ValueError):
+        seconds_left = -1
     return render_template("contest/preview.html", contest_id=contest_id, problems=problem_ids, answers=answers,
-                           private=bool(contest_info[0]['private']), style=contest_info[0]['style'])
+                           private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
+                           contest_end=contest_info[0]['end'], seconds_left=seconds_left)
 
 @api.route('/<contest_id>/viewsub/<problem_id>')
 @login_required
