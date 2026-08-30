@@ -892,6 +892,16 @@ def contest_problem(contest_id, problem_id):
         status code; the long, identical kwargs list previously appeared inline
         ~8 times. ``extra`` overrides any shared kwarg.
         """
+        # Seconds until the round closes, computed here rather than from the
+        # end timestamp in the browser: a contestant with a skewed clock would
+        # otherwise auto-submit at the wrong moment. -1 means no deadline.
+        try:
+            _round_end = datetime.strptime(
+                contest_info[0]['end'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+            seconds_left_contest = max(0, int(
+                (_round_end - datetime.now(timezone.utc)).total_seconds()))
+        except (TypeError, ValueError):
+            seconds_left_contest = -1
         kwargs = dict(
             has_contest_perms=has_contest_perms, data=check[0], ended=ended,
             username=session['username'], sub_lim=limit, show_verdict=show_verdict,
@@ -899,7 +909,8 @@ def contest_problem(contest_id, problem_id):
             can_next_set=can_next_set, can_prev_set=can_prev_set, nxt_set=nxt_set,
             prev_set=prev_set, time_left=time_left, end_time=end_time,
             last_sub=last_sub, saved_answer=saved_answer, private=private,
-            style=contest_info[0]['style'], private_org=private_org, org_name=org_name)
+            style=contest_info[0]['style'], private_org=private_org, org_name=org_name,
+            seconds_left_contest=seconds_left_contest)
         kwargs.update(extra)
         page = render_template("contest/contest_problem.html", **kwargs)
         return (page, status) if status else page

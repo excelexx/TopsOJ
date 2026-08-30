@@ -242,4 +242,30 @@
     });
 </script>
 {% endif %}
+{% if style == 'guts' and seconds_left_contest is defined and seconds_left_contest > 0 %}
+<script>
+(function () {
+  // Guts grades every answer the moment it is submitted and keeps no draft, so
+  // anything still sitting in the box when the round closes is simply lost.
+  // Send it a few seconds early: late enough not to pre-empt anyone still
+  // typing, early enough that the POST lands before submissions are refused.
+  // The count comes from the server, so a contestant with a wrong system clock
+  // does not fire at the wrong moment.
+  var secs = {{ seconds_left_contest }};
+  var input = document.getElementById("answer");
+  if (!input || !input.form) { return; }
+  var sent = false;
+  function sendNow() {
+    if (sent) { return; }
+    if (!input.value.trim()) { return; }   // nothing typed: nothing to rescue
+    sent = true;
+    var b = document.getElementById("submit");
+    if (b) { b.value = "Submitting..."; }
+    input.form.submit();
+  }
+  var FIRE_BEFORE_END = 10;
+  setTimeout(sendNow, Math.max(0, (secs - FIRE_BEFORE_END) * 1000));
+})();
+</script>
+{% endif %}
 {% endblock %}

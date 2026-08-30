@@ -18,6 +18,21 @@ anything else is "guts"; an id containing "bonus" sets the bonus flag).
 CATEGORIES = ("indiv", "team", "guts")
 
 
+DISQUALIFIED_POINTS = -999999
+
+
+def _is_disqualified(value):
+    """True when an entry carries the organiser's disqualification marker.
+
+    ``contest_users.points`` is set to -999999 to disqualify an entry. That is
+    a sentinel, not a score: summed into a tournament total it drags the team
+    to roughly minus a million and sorts them a long way below every honest
+    competitor. Treat it exactly as a missing entry instead -- excluded from an
+    individual average, zero for a team round -- so a disqualification removes
+    the result rather than inverting it.
+    """
+    return value is not None and value <= DISQUALIFIED_POINTS
+
 def _multiplier(contest):
     # `or 1` would turn a deliberate 0.0 into 1.0: a contest pinned to zero
     # weight (a submission-test round, a registration placeholder) would then
@@ -111,10 +126,13 @@ def compute_tournament_scoreboard(team_ids, team_names, team_members,
 
             if category == "indiv":
                 member_scores = [points[(contest_id, uid)] for uid in members
-                                 if (contest_id, uid) in points]
+                                 if (contest_id, uid) in points
+                                 and not _is_disqualified(points[(contest_id, uid)])]
                 value = sum(member_scores) / len(member_scores) if member_scores else 0
             else:
                 value = points.get((contest_id, team_id), 0)
+                if _is_disqualified(value):
+                    value = 0
 
             if is_bonus:
                 row["bonus_score"] += value * multiplier
