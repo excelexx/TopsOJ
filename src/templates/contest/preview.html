@@ -85,6 +85,11 @@
         return;
       }
 
+      function answerInputs() {
+        return problems.map(pid => form.querySelector('[name="' + pid + '"]'))
+                       .filter(Boolean);
+      }
+
       function fmt(t) {
         const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
         const p = n => (n < 10 ? "0" : "") + n;
@@ -135,7 +140,16 @@
         clock.classList.toggle("crit", remaining <= 60);
         if (remaining <= AUTO_AT) {
           label.textContent = "auto-submitting…";
-          if (dirty) { save("deadline").then(finalizeNow); } else { finalizeNow(); }
+          // On a team paper every member's browser reaches this moment at once,
+          // and the entry is graded from whichever POST lands first -- so a
+          // teammate who idly opened the page could submit their near-empty
+          // sheet over the scribe's. Go fullest-first, a fifth of a second
+          // apart, which still leaves every one of them inside the window.
+          const filled = answerInputs().filter(el => el.value.trim() !== "").length;
+          const go = () => {
+            if (dirty) { save("deadline").then(finalizeNow); } else { finalizeNow(); }
+          };
+          setTimeout(go, (problems.length - filled) * 200);
           return;
         }
         remaining -= 1;
