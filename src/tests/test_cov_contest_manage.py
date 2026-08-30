@@ -325,7 +325,7 @@ def test_expired_window_blocks_contest_view(client, database):
     assert b'timed window for this contest has expired' in resp.data
 
 
-def test_window_that_just_ran_out_renders_a_zeroed_timer(client, database):
+def test_window_that_ran_out_turns_the_participant_away(client, database):
     _add_user(database, 1, "alice")
     _add_contest(
         database,
@@ -335,8 +335,11 @@ def test_window_that_just_ran_out_renders_a_zeroed_timer(client, database):
         use_window_timer=1,
         window_time_seconds=3600,
     )
-    # end_time already passed, but by less than the window length, so the
-    # participant is still allowed in with a clamped 00:00:00 timer.
+    # The window closed a minute ago. This used to assert a 200 with a clamped
+    # timer, because the expiry test was
+    # `(now - end_time) > window_time_seconds` -- true only after a *second*
+    # full window, so a participant kept access for twice their allotted time.
+    # The check is now `now >= end_time`, so a closed window turns them away.
     database.execute(
         "INSERT INTO contest_users (contest_id, user_id, end_time) "
         "VALUES ('c1', 1, datetime('now', '-1 minute'))"
@@ -346,8 +349,7 @@ def test_window_that_just_ran_out_renders_a_zeroed_timer(client, database):
 
     resp = client.get('/contest/c1')
 
-    assert resp.status_code == 200
-    assert 'Your time window of 00:00:00 has started.' in resp.data.decode()
+    assert resp.status_code == 302
 
 
 def test_finalized_participant_cannot_reopen_contest(client, database):

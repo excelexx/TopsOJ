@@ -146,19 +146,31 @@
   let finished = false;
   const started = performance.now();
   const base = elapsed;
+
+  function finishNow() {
+    if (finished) return;
+    finished = true;
+    inputs.forEach(el => el.readOnly = true);
+    const flag = document.createElement("input");
+    flag.type = "hidden"; flag.name = "finalize"; flag.value = "1";
+    form.appendChild(flag);
+    form.submit();
+  }
+
+  // Fire the deadline from a timer, not from the animation loop.
+  // requestAnimationFrame does not run in a background tab, so a contestant who
+  // switched away would only auto-submit when they came back -- by then past
+  // the server's grace, losing everything they had typed. setTimeout still
+  // fires when hidden, so the submission goes out on time either way.
+  const msLeft = Math.max(0, (windowSec - base) * 1000);
+  setTimeout(finishNow, msLeft);
+
+  // The animation loop only paints the clock.
   (function tick() {
+    if (finished) return;
     const t = Math.min(base + (performance.now() - started) / 1000, windowSec);
     render(t);
-    if (t >= windowSec && !finished) {
-      // Convenience only. The server rejects a late finalize independently.
-      finished = true;
-      inputs.forEach(el => el.readOnly = true);
-      const flag = document.createElement("input");
-      flag.type = "hidden"; flag.name = "finalize"; flag.value = "1";
-      form.appendChild(flag);
-      form.submit();
-      return;
-    }
+    if (t >= windowSec) { finishNow(); return; }
     requestAnimationFrame(tick);
   })();
 
