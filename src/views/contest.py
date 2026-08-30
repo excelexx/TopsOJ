@@ -1300,7 +1300,8 @@ def contest_preview(contest_id):
                                private=bool(contest_info[0]['private']),
                                style=contest_info[0]['style'],
                                seconds_left=_preview_seconds_left(
-                                   contest_info[0], window))
+                                   contest_info[0], window),
+                               team_contest=bool(contest_info[0]['team_contest']))
 
     # The blitz clock is derived server-side and re-derived on every load, so a
     # reload cannot reset it and no client/server clock sync is needed: the page
