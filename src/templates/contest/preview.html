@@ -103,13 +103,19 @@
         return fetch(window.location.pathname, {
             method: "POST", body: new FormData(form), credentials: "same-origin"
           })
-          .then(() => {
+          .then(r => {
+            // fetch resolves on a 4xx, so without this an autosave that the
+            // server rejected still reported "Saved" and the contestant had no
+            // idea their answers were not landing.
+            if (!r.ok) throw new Error("rejected " + r.status);
             dirty = false;
             const now = new Date();
             status.textContent = "Saved " + now.toTimeString().slice(0, 8) +
               " — not submitted yet";
           })
-          .catch(() => { status.textContent = "Could not save — will retry"; });
+          .catch(() => {
+            status.textContent = "NOT saved — press Save Changes";
+          });
       }
 
       function finalizeNow() {
