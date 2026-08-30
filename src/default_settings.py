@@ -47,6 +47,13 @@ def _env_int(name, default):
 
 
 TEMPLATES_AUTO_RELOAD = True
+# Flask-WTF expires a CSRF token 3600s after the page that carried it was
+# rendered. Contest rounds run longer than that -- the Summer team round is
+# two hours -- so a contestant who loaded the paper and worked straight
+# through had their final submit rejected for a stale token. None drops the
+# age check only; the token is still bound to the session, so it dies with
+# the session like any other.
+WTF_CSRF_TIME_LIMIT = None
 SESSION_PERMANENT = False
 SESSION_TYPE = "filesystem"
 SESSION_COOKIE_SAMESITE = "Strict"
