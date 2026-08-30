@@ -1150,6 +1150,31 @@ def contest_problem(contest_id, problem_id):
         return redirect(f"/contest/{contest_id}/problem/{problem_id}")
 
 
+def _preview_seconds_left(contest, window):
+    """Seconds left on the preview page, or -1 when nothing is timing it.
+
+    The smaller of the round's own remaining time and, when one is running,
+    the contestant's personal window: whichever closes first is what ends
+    their paper. Computed here rather than from the end timestamp in the
+    browser, because a contestant whose system clock is wrong would otherwise
+    be shown the wrong time left and auto-submit at the wrong moment.
+    """
+    limits = []
+    try:
+        round_end = datetime.strptime(
+            contest['end'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        limits.append((round_end - datetime.now(timezone.utc)).total_seconds())
+    except (KeyError, TypeError, ValueError):
+        pass
+    if contest.get('use_window_timer') and window is not None:
+        remaining = getattr(window, 'remaining', None)
+        if remaining is not None:
+            limits.append(remaining)
+    if not limits:
+        return -1
+    return max(0, int(min(limits)))
+
+
 @api.route('/<contest_id>/preview', methods=["GET", "POST"])
 @login_required
 def contest_preview(contest_id):
@@ -1273,7 +1298,9 @@ def contest_preview(contest_id):
         return render_template("contest/preview.html", contest_id=contest_id,
                                problems=problem_ids, answers=answers,
                                private=bool(contest_info[0]['private']),
-                               style=contest_info[0]['style'])
+                               style=contest_info[0]['style'],
+                               seconds_left=_preview_seconds_left(
+                                   contest_info[0], window))
 
     # The blitz clock is derived server-side and re-derived on every load, so a
     # reload cannot reset it and no client/server clock sync is needed: the page

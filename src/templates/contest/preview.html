@@ -4,8 +4,35 @@
 {% block active %}Contests{% endblock %}
 
 {% block main %}
-<h1 class="mb-4">Preview Answers</h1>
-<form method="post">
+<style>
+  .pv-bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:1rem;
+    align-items:center;justify-content:space-between;padding:.6rem .9rem;margin-bottom:1rem;
+    border:1px solid var(--bs-border-color,#ccc);border-radius:.5rem;
+    background:var(--bs-body-bg,#fff)}
+  .pv-clock{font-variant-numeric:tabular-nums;font-size:1.45rem;font-weight:700}
+  .pv-clock.warn{color:#c77700}.pv-clock.crit{color:#c02626}
+  .pv-status{font-size:.9rem;opacity:.85}
+  .pv-note{font-size:.9rem;margin:.35rem 0 1rem}
+  .preview-problem{margin-bottom:1.1rem}
+</style>
+
+<h1 class="mb-3">Preview Answers</h1>
+
+<div class="pv-bar" id="pv-bar" data-secs="{{ seconds_left }}">
+  <div><span class="pv-clock" id="pv-clock">--:--</span>
+       <span class="pv-status" id="pv-left-label">left in this round</span></div>
+  <div class="pv-status" id="pv-status">Answers save automatically.</div>
+  <button class="btn btn-brand" type="submit" form="pv-form" name="finalize" value="1"
+          id="pv-submit">Submit All</button>
+</div>
+
+<p class="pv-note">
+  Your answers are saved as you type, but they are only <strong>graded</strong> once you press
+  <strong>Submit All</strong>. If you are still working when the clock runs out, we submit
+  whatever you have saved for you automatically.
+</p>
+
+<form method="post" id="pv-form">
     {% for pid in problems %}
         <div class="preview-problem">
             <div id="problem-{{ pid }}" class="mb-2"></div>
@@ -30,5 +57,81 @@
             renderLatex();
         });
     });
+
+    (function () {
+      const bar = document.getElementById("pv-bar");
+      const form = document.getElementById("pv-form");
+      const clock = document.getElementById("pv-clock");
+      const status = document.getElementById("pv-status");
+      const label = document.getElementById("pv-left-label");
+      // Seconds are computed on the server at render time, so a contestant with
+      // a wrong system clock still sees the true time remaining.
+      let remaining = parseInt(bar.dataset.secs, 10);
+      // Fire early: a submission that arrives after the round's end timestamp is
+      // rejected outright, and network latency is exactly when it would land late.
+      const AUTO_AT = 15;
+      let finalizing = false, dirty = false, timer = null;
+
+      if (!isFinite(remaining) || remaining < 0) {
+        clock.textContent = "--:--"; label.textContent = "no time limit"; return;
+      }
+
+      function fmt(t) {
+        const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+        const p = n => (n < 10 ? "0" : "") + n;
+        return h > 0 ? h + ":" + p(m) + ":" + p(s) : m + ":" + p(s);
+      }
+
+      function save(reason) {
+        if (finalizing) return Promise.resolve();
+        status.textContent = "Saving…";
+        return fetch(window.location.pathname, {
+            method: "POST", body: new FormData(form), credentials: "same-origin"
+          })
+          .then(() => {
+            dirty = false;
+            const now = new Date();
+            status.textContent = "Saved " + now.toTimeString().slice(0, 8) +
+              " — not submitted yet";
+          })
+          .catch(() => { status.textContent = "Could not save — will retry"; });
+      }
+
+      function finalizeNow() {
+        if (finalizing) return;
+        finalizing = true;
+        status.textContent = "Time is up — submitting your answers…";
+        const flag = document.createElement("input");
+        flag.type = "hidden"; flag.name = "finalize"; flag.value = "1";
+        form.appendChild(flag);
+        form.submit();
+      }
+
+      form.addEventListener("input", () => {
+        dirty = true;
+        clearTimeout(timer);
+        timer = setTimeout(() => save("idle"), 2500);
+      });
+      // A periodic save bounds how much a crashed tab or closed laptop can cost.
+      setInterval(() => { if (dirty) save("interval"); }, 20000);
+      form.addEventListener("submit", () => { finalizing = true; });
+
+      window.addEventListener("beforeunload", ev => {
+        if (dirty && !finalizing) { ev.preventDefault(); ev.returnValue = ""; }
+      });
+
+      (function tick() {
+        clock.textContent = fmt(Math.max(0, remaining));
+        clock.classList.toggle("warn", remaining <= 300 && remaining > 60);
+        clock.classList.toggle("crit", remaining <= 60);
+        if (remaining <= AUTO_AT) {
+          label.textContent = "auto-submitting…";
+          if (dirty) { save("deadline").then(finalizeNow); } else { finalizeNow(); }
+          return;
+        }
+        remaining -= 1;
+        setTimeout(tick, 1000);
+      })();
+    })();
 </script>
 {% endblock %}

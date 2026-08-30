@@ -54,6 +54,11 @@ SESSION_COOKIE_HTTPONLY = True
 # Use an absolute path for filesystem-backed sessions so cachelib can safely
 # create temporary files regardless of the process working directory.
 _DEFAULT_SESSION_DIR = os.path.join(os.path.dirname(__file__), "..", "session")
+# cachelib defaults this to 500. Once the session directory holds more files
+# than the threshold it evicts the oldest on every write, which during a
+# contest silently deletes the session of anyone still reading the paper --
+# taking session['drafts'] with it, so they finalize an empty answer sheet.
+SESSION_FILE_THRESHOLD = 100000
 SESSION_FILE_DIR = os.path.abspath(os.getenv("TOPSOJ_SESSION_DIR", _DEFAULT_SESSION_DIR))
 os.makedirs(SESSION_FILE_DIR, mode=0o770, exist_ok=True)
 
