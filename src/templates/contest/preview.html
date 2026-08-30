@@ -18,7 +18,7 @@
 
 <h1 class="mb-3">Preview Answers</h1>
 
-<div class="pv-bar" id="pv-bar" data-secs="{{ seconds_left }}">
+<div class="pv-bar" id="pv-bar" data-secs="{{ seconds_left }}" data-team="{{ 1 if team_contest else 0 }}">
   <div><span class="pv-clock" id="pv-clock">--:--</span>
        <span class="pv-status" id="pv-left-label">left in this round</span></div>
   <div class="pv-status" id="pv-status">Answers save automatically.</div>
@@ -66,6 +66,7 @@
       const label = document.getElementById("pv-left-label");
       // Seconds are computed on the server at render time, so a contestant with
       // a wrong system clock still sees the true time remaining.
+      const IS_TEAM = bar.dataset.team === "1";
       let remaining = parseInt(bar.dataset.secs, 10);
       // Fire early: a submission that arrives after the round's end timestamp is
       // rejected outright, and network latency is exactly when it would land late.
@@ -128,6 +129,18 @@
       });
       // A periodic save bounds how much a crashed tab or closed laptop can cost.
       setInterval(() => { if (dirty) save("interval"); }, 20000);
+      // Finalising ends the round -- on a team paper, for everybody on the team.
+      // The button sits in a sticky bar within thumb reach of the answer boxes,
+      // so it must not be one stray tap away from ending four people's contest.
+      document.querySelectorAll('button[name="finalize"]').forEach(btn => {
+        btn.addEventListener("click", ev => {
+          if (finalizing) return;
+          const msg = IS_TEAM
+            ? "Submit your team's answers now?\n\nThis ends the round for your whole team and cannot be undone."
+            : "Submit your answers now?\n\nThis ends the round for you and cannot be undone.";
+          if (!window.confirm(msg)) { ev.preventDefault(); ev.stopPropagation(); }
+        });
+      });
       form.addEventListener("submit", () => { finalizing = true; });
 
       window.addEventListener("beforeunload", ev => {

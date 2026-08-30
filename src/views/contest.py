@@ -1167,7 +1167,8 @@ def contest_preview(contest_id):
         seconds_left = -1
     return render_template("contest/preview.html", contest_id=contest_id, problems=problem_ids, answers=answers,
                            private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                           contest_end=contest_info[0]['end'], seconds_left=seconds_left)
+                           contest_end=contest_info[0]['end'], seconds_left=seconds_left,
+                           team_contest=bool(contest_info[0]['team_contest']))
 
 @api.route('/<contest_id>/viewsub/<problem_id>')
 @login_required
