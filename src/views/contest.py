@@ -262,11 +262,17 @@ def contest(contest_id):
         or check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"])
         or has_contest_perms(contest_id)
     )
+    # A team's solves and submissions are recorded against the team's scoring
+    # principal, not against whichever member pressed the button. Keying these
+    # on session["user_id"] shows every member who is not the principal an
+    # empty history -- and, on a guts paper, leaves them staring at a Set 2
+    # that their own team has already unlocked.
+    view_uid, _view_team = scoring_principal(db, contest_id, session["user_id"])
     solved_info = []
     if can_see_verdicts:
         solved_info = db.execute(
             "SELECT problem_id FROM contest_solved WHERE contest_id=:cid AND user_id=:uid",
-            cid=contest_id, uid=session["user_id"])
+            cid=contest_id, uid=view_uid)
 
     solved_data = set()
     for row in solved_info:
@@ -292,7 +298,7 @@ def contest(contest_id):
     # Fetch required data outside the loop
     contest_lock_data = db.execute("SELECT DISTINCT problem_id, required_id FROM contest_lock WHERE contest_id=:cid",
                                 cid=contest_id)
-    contest_user_submissions = set(val["problem_id"] for val in db.execute("SELECT DISTINCT problem_id FROM submissions WHERE user_id=:uid AND contest_id=:cid", uid=session["user_id"], cid=contest_id))
+    contest_user_submissions = set(val["problem_id"] for val in db.execute("SELECT DISTINCT problem_id FROM submissions WHERE user_id=:uid AND contest_id=:cid", uid=view_uid, cid=contest_id))
     requirements_by_problem = {}
     for req in contest_lock_data:
         requirements_by_problem.setdefault(req['problem_id'], []).append(req['required_id'])
