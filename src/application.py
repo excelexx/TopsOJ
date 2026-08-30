@@ -87,10 +87,22 @@ app = Flask(__name__)
 # backend (e.g. redis://host:6379) in multi-worker deployments so limits are
 # enforced globally. Read from the env here because the limiter is constructed
 # before app.config is populated.
+# Rate limiting can be switched off wholesale with TOPSOJ_RATELIMIT_ENABLED=0.
+# A contest room shares one NAT address, so a per-minute cap reads an entire
+# school as one client and locks all of them out at once. This must be set on
+# the constructor, not in default_settings: init_app snapshots the flag with
+# config.setdefault(), and app.config is not populated until further below.
+# Switching it off also removes login brute-force protection, so it is a
+# contest-day measure to be reverted afterwards, never a default.
+RATELIMIT_ENABLED = os.environ.get(
+    "TOPSOJ_RATELIMIT_ENABLED", "1"
+).strip().lower() not in ("0", "false", "no", "off")
+
 limiter = Limiter(
     get_remote_address,
     app=app,
     storage_uri=os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://"),
+    enabled=RATELIMIT_ENABLED,
 )
 
 # Load an optional deployment-specific settings.py first, then default_settings.
