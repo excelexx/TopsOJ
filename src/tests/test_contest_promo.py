@@ -84,10 +84,9 @@ def test_nav_label_falls_back_to_the_contest_name(monkeypatch):
 
 
 def test_nav_link_is_shown_to_logged_out_visitors_on_other_pages(client):
-    """The nav link is how the contest is found from anywhere on the site."""
+    """The nav link takes visitors directly to the finished contest's results."""
     body = _text(client.get("/changelog"))
-    assert _page() in body
-    assert contest_promo.PROMO["nav_label"] in body
+    assert 'href="/tournament/4">Summer Results</a>' in body
 
 
 def test_the_old_announced_url_still_reaches_the_contest(client):
