@@ -323,6 +323,10 @@ if SENTRY_DSN:
 
 # Configure flask-session
 Session(app)
+# Optional Redis session backend (set TOPSOJ_SESSION_REDIS_URL). Unset keeps the
+# filesystem backend above. See topsoj_sessions.py for the why.
+from topsoj_sessions import install_redis_sessions  # noqa: E402
+install_redis_sessions(app)
 
 # Configure flask-mail
 mail = Mail(app)
