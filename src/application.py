@@ -3049,21 +3049,35 @@ def problems():
     )
     all_tags = ["None"] + sorted([val['name'] for val in tags_raw])
     length = length[0]['cnt']
-    total_problems = db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0")[0][
-        'cnt'
-    ]
+    # Site-wide counters and widgets below are identical for every visitor and
+    # were ~60% of this page's time (full scans of submissions on every hit,
+    # mostly for crawlers). Share them per worker for a minute.
+    _STATS_TTL = 60
+    total_problems = query_cache.get_or_set(
+        "problems:total_problems", _STATS_TTL,
+        lambda: db.execute("SELECT COUNT(*) as cnt FROM problems WHERE draft=0")[0]['cnt'],
+    )
     public_stats_from = (
         " FROM submissions s LEFT JOIN contests visibility_contest "
         "ON visibility_contest.id=s.contest_id WHERE "
         + public_submission_predicate("s", "visibility_contest")
     )
-    submitted_problems = db.execute(
-        "SELECT COUNT(DISTINCT s.problem_id) AS cnt" + public_stats_from
-    )[0]['cnt']
-    submitted_users = db.execute(
-        "SELECT COUNT(DISTINCT s.user_id) AS cnt" + public_stats_from
-    )[0]['cnt']
-    subs = db.execute("SELECT COUNT(*) AS cnt" + public_stats_from)[0]['cnt']
+    submitted_problems = query_cache.get_or_set(
+        "problems:submitted_problems", _STATS_TTL,
+        lambda: db.execute(
+            "SELECT COUNT(DISTINCT s.problem_id) AS cnt" + public_stats_from
+        )[0]['cnt'],
+    )
+    submitted_users = query_cache.get_or_set(
+        "problems:submitted_users", _STATS_TTL,
+        lambda: db.execute(
+            "SELECT COUNT(DISTINCT s.user_id) AS cnt" + public_stats_from
+        )[0]['cnt'],
+    )
+    subs = query_cache.get_or_set(
+        "problems:subs", _STATS_TTL,
+        lambda: db.execute("SELECT COUNT(*) AS cnt" + public_stats_from)[0]['cnt'],
+    )
     empty_problems = total_problems - submitted_problems
     plb = points_lb if points_lb else 1
     pub = points_ub if points_ub else 10
@@ -3076,7 +3090,7 @@ def problems():
     )
 
     # Get top 5 problems by most recent submissions in the past 7 days
-    top_5_problems = db.execute(f"""
+    top_5_problems = query_cache.get_or_set("problems:top_5", _STATS_TTL, lambda: db.execute(f"""
         SELECT p.*, COUNT(*) AS cnt 
         FROM submissions s 
         LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
@@ -3086,7 +3100,7 @@ def problems():
         GROUP BY p.id 
         ORDER BY cnt DESC 
         LIMIT 5
-    """)
+    """))
 
     visibility_filter = ""
     visibility_args = []
@@ -3127,11 +3141,21 @@ def problems():
         ORDER BY cnt DESC
         LIMIT 5
     """
-    most_sillied_problems = db.execute(most_sillied_query, *visibility_args)
+    if visibility_args or visibility_filter != " AND (p.private=0)":
+        # Admins and organization members see a different problem set: never shared.
+        most_sillied_problems = db.execute(most_sillied_query, *visibility_args)
+    else:
+        most_sillied_problems = query_cache.get_or_set(
+            "problems:most_sillied:public", _STATS_TTL,
+            lambda: db.execute(most_sillied_query),
+        )
 
-    mobile_submit_count = db.execute(
-        "SELECT COUNT(*) AS cnt" + public_stats_from + " AND s.mobile=1"
-    )[0]['cnt']
+    mobile_submit_count = query_cache.get_or_set(
+        "problems:mobile_submit_count", _STATS_TTL,
+        lambda: db.execute(
+            "SELECT COUNT(*) AS cnt" + public_stats_from + " AND s.mobile=1"
+        )[0]['cnt'],
+    )
 
     recommended_problems = []
     if session.get('user_id'):
