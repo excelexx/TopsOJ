@@ -1014,104 +1014,111 @@ def pvp_leaderboard():
 # @api_login_required
 @csrf.exempt
 def get_problems():
-    # currently supported parameters:
-    # 1. title: string, could be null
-    # 2. page: int, could be null
-    # 3. solved: true/false, could be null (if not logged in: automatically null)
-    # 4. maxPoints: int, could be null, default 10, inclusive, should be between 1 and 10 inclusive
-    # 5. minPoints: int, could be null, default 1, inclusive, should be between 1 and 10 inclusive. If minPoints>maxPoints, minPoints = maxPoints
-
-    # return format:
-    '''
-    {
-        'status': 'success',
-        'data': {
-            'problems': [
-                {'id': 'helloworld', 'name': 'Hello, World!', 'solved': 1 or 0 or null when not loggin in, 'point_value': int},
-                ...
-            ],
-            'length': [{'cnt': 8346}]
-        }
-    }
-    '''
-
-    title = request.form.get("title")
-    page = request.form.get("page")
-    maxPoints = request.form.get("maxPoints")
-    minPoints = request.form.get("minPoints")
-
+    # 1. 解析基础分页与积分区间
     try:
-        page = int(page)
-        page = max(1, page)
-    except:
+        page = max(1, int(request.form.get("page", 1)))
+    except ValueError:
         page = 1
-    page = (page - 1) * 10
+    offset = (page - 1) * 10  # API 端规定每页 10 题
 
     try:
-        maxPoints = int(maxPoints)
-        maxPoints = min(10, max(1, maxPoints))
-    except:
+        maxPoints = min(10, max(1, int(request.form.get("maxPoints", 10))))
+    except ValueError:
         maxPoints = 10
 
     try:
-        minPoints = int(minPoints)
-        minPoints = min(maxPoints, max(1, minPoints))
-    except:
+        minPoints = min(maxPoints, max(1, int(request.form.get("minPoints", 1))))
+    except ValueError:
         minPoints = 1
 
-    solved = request.form.get("solved")
-    # none -> no limit, true -> only solved, false -> only unsolved
+    # 2. 解析高级过滤参数 (让 API 也支持所有网页端条件)
+    title = request.form.get("title")
+    category = request.form.get("category")
+    order_type = request.form.get("order")
+    silly = request.form.get("silly") == "true"
+    bookmarked = request.form.get("bookmarked") == "true"
+    
+    keywords_raw = request.form.get("keywords")
+    keywords = keywords_raw.split(" ") if keywords_raw else None
+
+    # 支持传递 JSON 格式的 tags 或 逗号分隔的字符串
+    tags_raw = request.form.get("tags")
+    tags = None
+    if tags_raw:
+        try:
+            tags = json.loads(tags_raw)
+        except json.JSONDecodeError:
+            tags = [t.strip() for t in tags_raw.split(",") if t.strip()]
+        if not tags or tags == ["None"]:
+            tags = None
+
+    # 3. 用户身份与状态解析
     user_id = get_user_id()
+    solved_raw = request.form.get("solved")
+    solved_status = None
+    
+    organizations = []
+    is_admin = False
+
     if user_id:
-        # user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
-        if solved == "true":
-            solved = True
-        elif solved == "false":
-            solved = False
-        else:
-            solved = None
-    else:
-        solved = None
+        if solved_raw == "true":
+            solved_status = True
+        elif solved_raw == "false":
+            solved_status = False
+            
+        organizations = [
+            row["org_id"] for row in db.execute(
+                "SELECT org_id FROM organization_members WHERE user_id=:uid",
+                uid=user_id,
+            )
+        ]
+        is_admin = check_perm(["ADMIN", "SUPERADMIN"])
 
-    count_query = "SELECT COUNT(*) AS cnt FROM problems p"
-    query = (
-        "SELECT id, name, point_value, (ps.problem_id IS NOT NULL) AS solved FROM problems p"
-        if user_id is not None
-        else "SELECT id, name, point_value FROM problems p"
+    # 4. 核心调用：复用通用过滤引擎
+    result = get_filtered_problems(
+        db=db,
+        problem_db=problem_db,
+        user_id=user_id,
+        is_admin=is_admin,
+        organizations=organizations,
+        offset=offset,
+        limit=10,  # 传入 API 专用的 10
+        silly=silly,
+        bookmarked=bookmarked,
+        keywords=keywords,
+        category=category,
+        title=title,
+        points_lb=minPoints,
+        points_ub=maxPoints,
+        tags=tags,
+        solved_status=solved_status,
+        order_type=order_type
     )
-    join_args = []
-    modifier = " WHERE (draft=0 AND private=0 AND point_value <= ? AND point_value >= ?"
-    args = [maxPoints, minPoints]
 
-    if user_id is not None:
-        count_query += (
-            " LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-        )
-        query += " LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-        join_args.append(user_id)
+    problems = result['data']
 
-    if solved is not None:
-        if solved:
-            modifier += " AND ps.problem_id IS NOT NULL"
-        else:
-            modifier += " AND ps.problem_id IS NULL"
+    # 5. 组装 API 特定返回值要求 (给问题对象打上 solved 标记: 1/0/null)
+    if user_id:
+        problem_ids = [p['id'] for p in problems]
+        user_solved = set()
+        if problem_ids:
+            user_solved = {
+                row['problem_id'] for row in db.execute(
+                    "SELECT problem_id FROM problem_solved WHERE user_id=:uid AND problem_id IN (:pids)",
+                    uid=user_id, pids=problem_ids
+                )
+            }
+        for p in problems:
+            p['solved'] = 1 if p['id'] in user_solved else 0
+    else:
+        for p in problems:
+            p['solved'] = None
 
-    if title:
-        modifier += " AND (LOWER(p.name) LIKE ? OR LOWER(p.id) LIKE ?)"
-        processed = '%' + title.lower() + '%'
-        args += [processed, processed]
-
-    query += modifier + ')'
-    count_query += modifier + ')'
-    query += " LIMIT 10 OFFSET ?"
-    args.append(page)
-
-    args = join_args + args
-
-    length = db.execute(count_query, *(args[:-1]))
-    problems = db.execute(query, *args)
-
-    returned = {'problems': problems, 'length': length}
+    # 返回固定格式
+    returned = {
+        'problems': problems,
+        'length': [{'cnt': result['total_count']}]
+    }
 
     return json_success(returned)
 
