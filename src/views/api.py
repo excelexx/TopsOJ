@@ -1031,7 +1031,7 @@ def get_problems():
     except ValueError:
         minPoints = 1
 
-    # 2. 解析高级过滤参数 (让 API 也支持所有网页端条件)
+    # 2. 解析高级过滤参数
     title = request.form.get("title")
     category = request.form.get("category")
     order_type = request.form.get("order")
@@ -1082,7 +1082,7 @@ def get_problems():
         is_admin=is_admin,
         organizations=organizations,
         offset=offset,
-        limit=10,  # 传入 API 专用的 10
+        limit=10, 
         silly=silly,
         bookmarked=bookmarked,
         keywords=keywords,
@@ -1097,7 +1097,7 @@ def get_problems():
 
     problems = result['data']
 
-    # 5. 组装 API 特定返回值要求 (给问题对象打上 solved 标记: 1/0/null)
+    # 5. 组装 API 特定返回值要求
     if user_id:
         problem_ids = [p['id'] for p in problems]
         user_solved = set()
@@ -1121,7 +1121,6 @@ def get_problems():
     }
 
     return json_success(returned)
-
 
 @api.route("/publicproblem")
 def public_problem():

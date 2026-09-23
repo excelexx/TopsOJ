@@ -121,15 +121,15 @@ def get_filtered_problems(
     points_ub: int | None = None,
     nosolve: bool = False,
     tags: list | None = None,
-    solved_status: bool | None = None,  # True: 仅已解, False: 仅未解, None: 全部
+    solved_status: bool | None = None,
     order_type: str | None = None
 ):
-    """
-    通用题库过滤引擎（支持 Web 和 API 端）
-    """
     args = []
     query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
-    count_query = "SELECT COUNT(*) AS cnt FROM problems p"
+    
+    # 【修复 2A】：使用 COUNT(DISTINCT p.id) 替代 COUNT(*) 防止 JOIN 产生的笛卡尔积导致总数虚高
+    count_query = "SELECT COUNT(DISTINCT p.id) AS cnt FROM problems p"
+    
     selectable_query = "SELECT DISTINCT p.id FROM problems p"
     CTE = []
     modifier = " WHERE (draft=0"
@@ -152,6 +152,13 @@ def get_filtered_problems(
 
     if keywords:
         problems = problem_ids_for_keywords(problem_db, keywords)
+        # 【修复 1】：如果关键词查不到任何题目，直接返回空结果，避免造成 p.id IN () 的 SQL 语法崩溃
+        if not problems:
+            return {
+                "data": [],
+                "total_count": 0,
+                "selectable_problems": []
+            }
         modifier += " AND p.id IN (?)"
         args.append(problems)
 
@@ -178,7 +185,6 @@ def get_filtered_problems(
         modifier += " AND t.name IN (?)"
         args.append(tags)
         
-    # 统一处理做题状态 (替代原本分散的 nosolve, clienthidesolves 和 api 的 solved)
     if solved_status is not None and user_id:
         CTE.insert(0, "user_solved AS (SELECT problem_id FROM problem_solved WHERE user_id=?)")
         args.insert(0, user_id)
@@ -188,7 +194,7 @@ def get_filtered_problems(
         
         if solved_status is True:
             modifier += " AND user_solved.problem_id IS NOT NULL"
-        else: # False
+        else:
             modifier += " AND user_solved.problem_id IS NULL"
 
     if nosolve:
@@ -288,7 +294,6 @@ def get_filtered_problems(
         "total_count": length,
         "selectable_problems": selectable_problems
     }
-
 
 def ensure_streak_columns(db):
     global _STREAK_COLUMNS_READY
