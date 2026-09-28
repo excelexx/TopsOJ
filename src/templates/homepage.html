@@ -96,10 +96,10 @@
         {% if promo %}
         <!-- Contest strip: above the hero so the contest is visible without scrolling -->
         <aside class="promo-strip">
-            <a class="promo-strip__inner" href="{{ promo.page_path }}">
-                <span class="promo-strip__flag">{{ promo.status_label }}</span>
-                <span class="promo-strip__text">{{ promo.name }} &mdash; {{ promo.tagline }}</span>
-                <span class="promo-strip__link">See details &amp; how to register &rarr;</span>
+            <a class="promo-strip__inner" href="/tournament/4">
+                <span class="promo-strip__flag">Contest closed</span>
+                <span class="promo-strip__text">{{ promo.name }} has wrapped up. Thanks to everyone who competed!</span>
+                <span class="promo-strip__link">View leaderboard results &rarr;</span>
             </a>
         </aside>
         {% endif %}

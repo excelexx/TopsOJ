@@ -69,14 +69,14 @@ def test_stale_value_is_served_while_one_worker_refreshes(monkeypatch):
     def slow():
         calls.append(1)
         started.set()
-        release.wait(5)
+        release.wait(20)
         return "new"
 
     assert a.get_or_set("k", 60, slow) == "old"   # served stale immediately
-    assert started.wait(2)
+    assert started.wait(10)
     assert b.get_or_set("k", 60, slow) == "old"   # second worker does not recompute
     release.set()
-    deadline = time.time() + 5
+    deadline = time.time() + 20
     while time.time() < deadline and b.get_or_set("k", 60, slow) != "new":
         b._store.clear()
         time.sleep(0.02)

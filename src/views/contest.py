@@ -25,8 +25,9 @@ from services.tournament_entries import (
     scoring_principal,
 )
 from services.scoring import amc_score
-from services.styles import normalize_style
-from services.timeutils import format_hms
+from services import contest_window
+from services.styles import normalize_style, uses_bulk_answer_flow
+from services.timeutils import format_hms, format_ms
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from werkzeug.utils import secure_filename
@@ -34,6 +35,91 @@ from werkzeug.utils import secure_filename
 
 api = Blueprint("contest", __name__)
 logger = logging.getLogger("TOPSOJ")
+
+def record_window_start(contest_id, user_id):
+    """Stamp when this entry's personal window opened. Never raises.
+
+    ``end_time`` alone forces every later question to reconstruct the start from
+    the *current* configured duration, so editing ``window_time_seconds``
+    mid-contest silently rewrites how long everyone already underway has had.
+    The start is the durable fact; record it, at millisecond resolution.
+    """
+    _stamp_column(contest_id, user_id, "started_at",
+                  "could not record a window start")
+
+
+def record_finish_time(contest_id, user_id):
+    """Stamp this entry's finish to the millisecond. Never raises.
+
+    Adding the column up-front and then writing is not reliable: SQLite caches a
+    connection's view of the schema, so after another process (or, in the test
+    suite, another test) recreates ``contest_users``, ``pragma_table_info`` can
+    still report a column that the real table no longer has. Write first and
+    repair on the actual failure instead of trusting the pre-check.
+
+    A failure here costs a hundredth-of-a-second tiebreak on one scoreboard row.
+    Letting it propagate would cost the contestant their whole submission, so it
+    is swallowed and logged.
+    """
+    _stamp_column(contest_id, user_id, "finished_at",
+                  "could not record a finish time")
+
+
+def _stamp_column(contest_id, user_id, column, complaint):
+    """Write ``now`` at millisecond resolution into ``column``. Never raises.
+
+    Writes first and repairs on the actual failure rather than trusting a
+    ``pragma_table_info`` pre-check: SQLite caches a connection's view of the
+    schema, so the pragma can report a column the live table no longer has.
+
+    Swallowed on failure by design. These stamps decide a tiebreak and a clock
+    display; letting one propagate would cost the contestant the run they just
+    typed, which is not a trade worth making.
+    """
+    sql = ("UPDATE contest_users SET %s=strftime('%%Y-%%m-%%d %%H:%%M:%%f','now') "
+           "WHERE contest_id=:cid AND user_id=:uid" % column)
+    try:
+        db.execute(sql, cid=contest_id, uid=user_id)
+        return
+    except Exception:
+        pass
+    try:
+        ensure_window_columns()
+        db.execute(sql, cid=contest_id, uid=user_id)
+    except Exception:
+        logger.warning(
+            f"{complaint} for user #{user_id} in contest {contest_id}",
+            extra={"section": "contest"})
+
+
+def ensure_window_columns():
+    """Lazily add the millisecond window stamps to ``contest_users``.
+
+    ``lastAC`` and ``end_time`` are written with ``datetime('now')``, so they
+    resolve only to whole seconds -- fine for a multi-hour contest, useless for
+    ranking a ten-minute speed round where a whole field lands in the same
+    second. ``started_at`` and ``finished_at`` carry milliseconds, and anchoring
+    on the start means elapsed time is one subtraction instead of a
+    reconstruction from the currently configured duration.
+
+    Both are nullable with no default, so every historical row reads back NULL
+    and falls back to the ``end_time``/``lastAC`` behaviour exactly as before.
+    Mirrors the lazy pattern in
+    ``views/tournament.ensure_tournament_contest_columns``.
+
+    Deliberately re-checks every call rather than caching the answer in a module
+    global: the table is recreated between tests, so a cached "already added"
+    would be wrong for every case after the first, and the check is one PRAGMA
+    against an open connection. If ``contest_users`` does not exist yet, do
+    nothing -- whatever creates it will create the columns too.
+    """
+    columns = {c["name"] for c in
+               db.execute("SELECT name FROM pragma_table_info('contest_users')")}
+    if not columns:
+        return
+    for name in ("started_at", "finished_at"):
+        if name not in columns:
+            db.execute("ALTER TABLE contest_users ADD COLUMN %s text" % name)
 
 
 def ensure_contest_freeze_column():
@@ -287,17 +373,16 @@ def contest(contest_id):
                     cid=contest_id, uid=session["user_id"], end_time=end_time, rating=rating)
         db.execute("UPDATE users SET contests_completed=contests_completed+1 WHERE id=?",
                 session["user_id"])
+        if contest_info[0]["use_window_timer"] and started:
+            record_window_start(contest_id, user_info[0]["user_id"]
+                                if user_info else session["user_id"])
         first_time = True
     elif contest_info[0]["use_window_timer"] and not ended:
-        end_time = datetime.strptime(user_info[0]["end_time"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-        current_time = datetime.now(timezone.utc)
-        duration_seconds = contest_info[0]['window_time_seconds']
-        if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+        win = contest_window.state(contest_info[0], user_info[0])
+        if win.expired and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
             flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
             return redirect("/contests")
-        time_remaining = (end_time-current_time).total_seconds()
-        time_left = time_remaining
-        debug(time_left)
+        time_left = win.remaining
     if len(user_info) != 0 and user_info[0]["submitted"] and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         flash("You have already submitted to this contest. You may no longer view this contest until it ends.", "danger")
         return redirect("/contests")
@@ -306,10 +391,12 @@ def contest(contest_id):
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id']) if contest_info[0]["use_window_timer"] else None
         if end_time:
             end_time = end_time[0]['end_time']
-        if time_left:
+        # Format unconditionally. The old `if time_left:` skipped this when the
+        # remaining time was exactly zero and leaked a raw float into the
+        # countdown widget; remaining is now clamped at zero, so that is
+        # reachable. No sign check is needed for the same reason.
+        if time_left != "":
             time_left = format_hms(time_left)
-            if time_left[0] == '-':
-                time_left = "00:00:00"
     else:
         time_left = ""
         end_time = ""
@@ -689,7 +776,9 @@ def contest_problem(contest_id, problem_id):
         flash("This contest has ended; submissions are closed.", "danger")
         return redirect(f"/contest/{contest_id}")
 
-    if contest_info[0]["style"] in ["amc", "aime"]:
+    # blitz answers every problem on the one page; there is no per-problem view
+    # to land on, and bouncing back keeps a stray deep link from costing time.
+    if contest_info[0]["style"] in ["amc", "aime", "blitz"]:
         return redirect(f"/contest/{contest_id}")
 
     # check if problem is viewable if it is a guts contest
@@ -854,24 +943,21 @@ def contest_problem(contest_id, problem_id):
         _end_rows = db.execute(
             "SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid",
             cid=contest_id, uid=session["user_id"])
-        end_t = _end_rows[0]['end_time'] if _end_rows else None
         time_left = 0
         if contest_info[0]["use_window_timer"]:
-            end_time = datetime.strptime(end_t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-            current_time = datetime.now(timezone.utc)
-            duration_seconds = contest_info[0]['window_time_seconds']
-            if (current_time - end_time).total_seconds() > duration_seconds and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
+            win = contest_window.state(contest_info[0],
+                                       _end_rows[0] if _end_rows else None)
+            if win.expired and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
                 flash("Your timed window for this contest has expired. You may no longer view this contest until it ends.", "danger")
                 return redirect("/contests")
-            else:
-                time_remaining = (end_time-current_time).total_seconds()
-                time_left = time_remaining
+            time_left = win.remaining
         end_time = db.execute("SELECT end_time FROM contest_users WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=session['user_id'])[0]['end_time'] if contest_info[0]["use_window_timer"] else None
 
-        if time_left:
+        # Format unconditionally; see the note in contest(). remaining is
+        # clamped at zero, so an expired window renders 00:00:00 rather
+        # than leaking a float or a negative duration.
+        if time_left != "":
             time_left = format_hms(time_left)
-            if time_left[0] == '-':
-                time_left = "00:00:00"
     else:
         time_left = ""
         end_time = ""
@@ -923,7 +1009,7 @@ def contest_problem(contest_id, problem_id):
         flash('You are disqualified from this contest', 'danger')
         return render_problem()
 
-    if contest_info[0]['style'] == 'standard' and not check[0]['file_submit']:
+    if uses_bulk_answer_flow(contest_info[0]['style']) and not check[0]['file_submit']:
         if request.method == "POST":
             ans = request.form.get("answer")
             if not ans or not verify_flag(ans):
@@ -1081,6 +1167,31 @@ def contest_problem(contest_id, problem_id):
         return redirect(f"/contest/{contest_id}/problem/{problem_id}")
 
 
+def _preview_seconds_left(contest, window):
+    """Seconds left on the preview page, or -1 when nothing is timing it.
+
+    The smaller of the round's own remaining time and, when one is running,
+    the contestant's personal window: whichever closes first is what ends
+    their paper. Computed here rather than from the end timestamp in the
+    browser, because a contestant whose system clock is wrong would otherwise
+    be shown the wrong time left and auto-submit at the wrong moment.
+    """
+    limits = []
+    try:
+        round_end = datetime.strptime(
+            contest['end'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        limits.append((round_end - datetime.now(timezone.utc)).total_seconds())
+    except (KeyError, TypeError, ValueError):
+        pass
+    if contest.get('use_window_timer') and window is not None:
+        remaining = getattr(window, 'remaining', None)
+        if remaining is not None:
+            limits.append(remaining)
+    if not limits:
+        return -1
+    return max(0, int(min(limits)))
+
+
 @api.route('/<contest_id>/preview', methods=["GET", "POST"])
 @login_required
 def contest_preview(contest_id):
@@ -1088,7 +1199,7 @@ def contest_preview(contest_id):
     if len(contest_info) != 1:
         return render_template("contest/contest_noexist.html"), 404
 
-    if contest_info[0]['style'] != 'standard':
+    if not uses_bulk_answer_flow(contest_info[0]['style']):
         return redirect(f"/contest/{contest_id}")
 
     if not can_view_private_entity(contest_info[0]["private"], contest_info[0]["private_org"],
@@ -1109,6 +1220,21 @@ def contest_preview(contest_id):
         flash("This contest submission is already final.", "danger")
         return redirect("/contests")
 
+    # This page shows the entire paper, so it is the one that most needs the
+    # window enforced -- and it was the one place that never checked. A
+    # contestant whose window had closed could keep reading, and keep sharing,
+    # every problem for as long as the contest stayed open.
+    window = contest_window.state(contest_info[0],
+                                  participant[0] if participant else None)
+    # Reads only. A POST arriving just after the close is a finalize that was
+    # already in flight, and it is handled by the `submittable` grace below --
+    # bouncing it here would throw away the contestant's answers for being a
+    # few hundred milliseconds late.
+    if request.method == "GET" and window.expired and not privileged:
+        flash("Your timed window for this contest has expired. You may no "
+              "longer view this contest until it ends.", "danger")
+        return redirect("/contests")
+
     problems = db.execute("SELECT problem_id FROM contest_problems WHERE contest_id=:cid AND draft=0 ORDER BY problem_id ASC", cid=contest_id)
     problem_ids = [row['problem_id'] for row in problems]
     answers = session.get('drafts', {}).get(contest_id, {})
@@ -1118,14 +1244,14 @@ def contest_preview(contest_id):
             flash("This contest has ended; answers can no longer be submitted.",
                   "danger")
             return redirect(f"/contest/{contest_id}")
-        if (not privileged and contest_info[0]["use_window_timer"]
-                and participant and participant[0]["end_time"]):
-            window_end = datetime.strptime(
-                participant[0]["end_time"], "%Y-%m-%d %H:%M:%S"
-            ).replace(tzinfo=timezone.utc)
-            if datetime.now(timezone.utc) >= window_end:
-                flash("Your contest window has ended.", "danger")
-                return redirect("/contests")
+        # `submittable` allows a few seconds past the close, unlike `expired`
+        # above. A client that auto-submits on the stroke of the deadline still
+        # has to cross the network, and refusing it would discard everything
+        # the contestant typed over a latency spike. The recorded finish time is
+        # clamped to the window, so the grace cannot improve a placing.
+        if not privileged and not window.submittable:
+            flash("Your contest window has ended.", "danger")
+            return redirect("/contests")
         session.setdefault('drafts', {}).setdefault(contest_id, {})
         for pid in problem_ids:
             session['drafts'][contest_id][pid] = request.form.get(pid, "").strip()
@@ -1165,7 +1291,19 @@ def contest_preview(contest_id):
                                        cid=contest_id, uid=uid, pid=pid)
                             db.execute(("UPDATE contest_users SET lastAC=datetime('now'), points=points+:points WHERE contest_id=:cid AND user_id=:uid"),
                                        cid=contest_id, points=flag_row['point_value'], uid=uid)
-            db.execute("UPDATE contest_users SET submitted=1 WHERE contest_id=:cid AND user_id=:uid", cid=contest_id, uid=uid)
+            db.execute("UPDATE contest_users SET submitted=1 "
+                       "WHERE contest_id=:cid AND user_id=:uid",
+                       cid=contest_id, uid=uid)
+            # Millisecond finish stamp, for contests ranked on speed. lastAC has
+            # only second resolution, which ties a whole field together on a
+            # ten-minute round.
+            #
+            # Written in its own statement, after the answers are safely graded
+            # and the entry is marked submitted, and swallowed on failure: this
+            # is a presentation detail for the scoreboard, and it must never be
+            # able to cost somebody the run they just typed.
+            if contest_info[0]["use_window_timer"]:
+                record_finish_time(contest_id, uid)
             session['drafts'].pop(contest_id, None)
             flash('All answers submitted.', 'success')
             return redirect(f"/contest/{contest_id}")
@@ -1173,19 +1311,24 @@ def contest_preview(contest_id):
             flash('Answers updated.', 'success')
             return redirect(f"/contest/{contest_id}/preview")
 
-    # Count down from a server-computed remaining time rather than from the
-    # round's end timestamp: a contestant with a skewed clock would otherwise
-    # see the wrong time left and auto-submit at the wrong moment.
-    try:
-        round_end = datetime.strptime(
-            contest_info[0]['end'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-        seconds_left = max(0, int((round_end - datetime.now(timezone.utc)).total_seconds()))
-    except (TypeError, ValueError):
-        seconds_left = -1
-    return render_template("contest/preview.html", contest_id=contest_id, problems=problem_ids, answers=answers,
-                           private=bool(contest_info[0]['private']), style=contest_info[0]['style'],
-                           contest_end=contest_info[0]['end'], seconds_left=seconds_left,
-                           team_contest=bool(contest_info[0]['team_contest']))
+    if normalize_style(contest_info[0]['style']) != 'blitz':
+        return render_template("contest/preview.html", contest_id=contest_id,
+                               problems=problem_ids, answers=answers,
+                               private=bool(contest_info[0]['private']),
+                               style=contest_info[0]['style'],
+                               seconds_left=_preview_seconds_left(
+                                   contest_info[0], window),
+                               team_contest=bool(contest_info[0]['team_contest']))
+
+    # The blitz clock is derived server-side and re-derived on every load, so a
+    # reload cannot reset it and no client/server clock sync is needed: the page
+    # is handed the elapsed seconds and simply ticks forward from there.
+    return render_template("contest/blitz.html", contest_id=contest_id,
+                           problems=problem_ids, answers=answers,
+                           private=bool(contest_info[0]['private']),
+                           style=contest_info[0]['style'],
+                           window_seconds=int(window.duration),
+                           elapsed_seconds=round(window.elapsed, 2))
 
 @api.route('/<contest_id>/viewsub/<problem_id>')
 @login_required
@@ -1530,19 +1673,37 @@ def contest_scoreboard(contest_id):
     ended = contest_ended(end_time_contest)
 
     if contest_info[0]['use_window_timer'] and started:
-        end_time = db.execute("SELECT user_id, end_time FROM contest_users WHERE contest_id=:cid", cid=contest_id)
-        end_time = {row['user_id'] : datetime.strptime(row['end_time'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) for row in end_time if row['end_time']}
-        
+        window = contest_info[0]['window_time_seconds']
+        # Entry rows, tolerantly: a database that predates finished_at, or one
+        # whose schema this connection has a stale view of, simply ranks on
+        # lastAC the way it always did rather than failing the whole scoreboard.
+        try:
+            rows = db.execute("SELECT user_id, end_time, started_at, finished_at "
+                              "FROM contest_users WHERE contest_id=:cid", cid=contest_id)
+        except Exception:
+            rows = db.execute("SELECT user_id, end_time FROM contest_users "
+                              "WHERE contest_id=:cid", cid=contest_id)
+        entries = {row['user_id']: row for row in rows}
+
         for row in data:
-            if row['lastAC']:
-                row['lastAC'] = datetime.strptime(row['lastAC'], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-                row['time_taken'] = [int(contest_info[0]['window_time_seconds']-(end_time[row['user_id']] - row['lastAC']).total_seconds())]
+            entry = entries.get(row['user_id'])
+            win = contest_window.state(contest_info[0], entry)
+            # Prefer the millisecond finish stamp; fall back to second-resolution
+            # lastAC so contests that predate the column rank exactly as before.
+            stamp = contest_window.parse(entry.get('finished_at')) if entry else None
+            elapsed = contest_window.finish_elapsed(contest_info[0], entry, stamp)
+            if elapsed is not None:
+                row['time_taken'] = [round(elapsed, 2)]
+                row['time_taken'].append(format_ms(row['time_taken'][0]))
+            elif row['lastAC']:
+                row['lastAC'] = contest_window.parse(row['lastAC'])
+                legacy = contest_window.finish_elapsed(contest_info[0], entry, row['lastAC'])
+                row['time_taken'] = [int(legacy if legacy is not None else 0)]
                 row['time_taken'].append(format_hms(row['time_taken'][0]))
             else:
                 row['time_taken'] = [0, "00:00:00"]
-            user_end_time = end_time[row['user_id']] if not ended else datetime.now(timezone.utc)
-            row['window_ended'] = user_end_time < datetime.now(timezone.utc) or ended
-            row['start_time'] = user_end_time - timedelta(seconds=contest_info[0]['window_time_seconds'])
+            row['window_ended'] = ended or win.expired
+            row['start_time'] = win.started_at
         data.sort(key=custom_sort)
     if check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER"]):
         hidden = db.execute(

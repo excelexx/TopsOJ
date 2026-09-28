@@ -617,20 +617,26 @@ def test_active_window_shows_remaining_time(client, database):
     assert re.fullmatch(r"(00:5\d:\d\d|01:00:00)", _timer_value(resp))
 
 
-def test_just_elapsed_window_is_floored_at_zero(client, database):
+def test_elapsed_window_blocks_the_problem_page(client, database):
+    """A closed window closes immediately, not after a second window's grace.
+
+    This previously asserted a 200: the expiry test was
+    ``(now - end_time) > window_time_seconds``, which only fires once a *second*
+    full window has passed, so a contestant kept reading for twice their
+    allotted time. The check is now ``now >= end_time``.
+    """
     _user(database)
     _contest(database, use_window_timer=1, window_time_seconds=7200)
     _problem(database)
     _login(client)
-    # end_time just passed but still inside the allowed window duration.
+    # The window closed ten seconds ago.
     database.execute(
         "INSERT INTO contest_users (contest_id, user_id, points, end_time) "
         "VALUES ('c1', 1, 0, datetime('now', '-10 seconds'))"
     )
 
     resp = client.get("/contest/c1/problem/p01")
-    assert resp.status_code == 200
-    assert _timer_value(resp) == "00:00:00"
+    assert resp.status_code == 302
 
 
 def test_ended_contest_shows_no_timer(client, database):

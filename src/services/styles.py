@@ -9,7 +9,23 @@ spot silently reintroduced the old behaviour.
 """
 
 # Canonical styles the application understands.
-CONTEST_STYLES = ("standard", "guts", "full_solution", "amc", "aime")
+#
+# ``blitz`` is a speed format: every problem on one page, no per-problem
+# submit, a personal window that counts up to a hard cap, and a scoreboard
+# ranked by score then finish time. It shares the ``standard`` entry,
+# draft-save and finalize machinery and differs only in presentation, so
+# anywhere that asks "is this the answer-everything-then-submit flow?" should
+# accept both -- use ``uses_bulk_answer_flow`` rather than testing for
+# ``standard`` by hand.
+CONTEST_STYLES = ("standard", "guts", "full_solution", "amc", "aime", "blitz")
+
+# Styles whose answers are typed on one page and graded in a single finalize.
+BULK_ANSWER_STYLES = ("standard", "blitz")
+
+
+def uses_bulk_answer_flow(style):
+    """True when this style answers every problem on one page, then finalizes."""
+    return normalize_style(style) in BULK_ANSWER_STYLES
 
 # Map of legacy/alias style names to their canonical equivalent.
 STYLE_ALIASES = {"euclid": "full_solution"}

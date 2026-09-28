@@ -2222,6 +2222,18 @@ input {
     box-shadow: none;
 }
 
+/* Bootstrap's placeholder and floating-label colors otherwise keep the light
+   palette. Use its variables so floating placeholders stay transparent. */
+.dark .form-control {
+    --bs-secondary-color: var(--dark-muted);
+}
+
+.dark .form-floating {
+    --bs-body-color-rgb: 245, 247, 255; /* Matches --dark-text. */
+    --bs-body-bg: var(--dark-surface);
+    --bs-secondary-bg: var(--dark-surface-2);
+}
+
 .dark .form-control:focus,
 .dark .form-select:focus {
     border-color: rgba(123, 215, 255, 0.65)!important;
@@ -2550,10 +2562,6 @@ input {
 
 .dark span {
     color: var(--dark-text)!important;
-}
-
-.dark ::placeholder:focus {
-    opacity: 1;
 }
 
 .dark .btn-outline-primary {
