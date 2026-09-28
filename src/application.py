@@ -1922,7 +1922,8 @@ def get_problem_name(problem_id):
 
 @app.route("/mathgym/potdrankings")
 def potd_rankings():
-    ranking_rows = db.execute(
+    # Global aggregate over every POTD solve (~0.4 s); identical for every viewer.
+    ranking_rows = query_cache.get_or_set("potd_rankings", 60, lambda: db.execute(
         (
             "SELECT u.id AS user_id, u.username, u.rating, u.admin, "
             "SUM(CASE WHEN ps.problem_id LIKE 'potd%' AND "
@@ -1937,7 +1938,7 @@ def potd_rankings():
             "GROUP BY u.id "
             "ORDER BY (one_pointers + 2 * two_pointers) DESC, most_recent_sub ASC"
         )
-    )
+    ))
     result_list = [
         {
             'username': row['username'],
@@ -3142,8 +3143,14 @@ def problems():
         LIMIT 5
     """
     if visibility_args or visibility_filter != " AND (p.private=0)":
-        # Admins and organization members see a different problem set: never shared.
-        most_sillied_problems = db.execute(most_sillied_query, *visibility_args)
+        # Admins and organization members see a different problem set, so the
+        # entry is keyed by exactly what shapes the query: the filter and the
+        # sorted org ids. Viewers with the same visibility share it.
+        _vis_key = repr((visibility_filter, sorted(visibility_args[0]) if visibility_args else ()))
+        most_sillied_problems = query_cache.get_or_set(
+            "problems:most_sillied:" + _vis_key, _STATS_TTL,
+            lambda: db.execute(most_sillied_query, *visibility_args),
+        )
     else:
         most_sillied_problems = query_cache.get_or_set(
             "problems:most_sillied:public", _STATS_TTL,
@@ -3623,6 +3630,48 @@ def editprofile(username):
     return redirect(f"/users/{username}/profile")
 
 
+def _weekly_ranked_points():
+    """The /rankings weekly board, ranked over every non-banned user.
+
+    Same query the page used to run per viewer with ``WHERE id = :user_id``,
+    computed once (shared, 60 s) for everyone. Only users with points are
+    stored: RANK() puts every NULL total last and tied, so a viewer without
+    points ranks ``len(scored) + 1``.
+    """
+    rows = db.execute(
+        f"""WITH RankedPoints AS (
+                        SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
+                               RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
+                        FROM users u
+                        LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
+                              FROM submissions s
+                              LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
+                              WHERE {public_submission_predicate('s', 'visibility_contest')}
+                              AND s.correct = 1
+                              AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
+                        LEFT JOIN problems p ON solved.problem_id = p.id
+                        WHERE u.banned = 0
+                        GROUP BY u.id, u.username, u.rating, u.admin
+                    )
+                    SELECT id, username, rating, admin, total_points, rank
+                    FROM RankedPoints WHERE total_points IS NOT NULL"""
+    )
+    return {row["id"]: row for row in rows}
+
+
+def _weekly_rank_row(user_id):
+    scored = query_cache.get_or_set("rankings:weekly_ranked", 60, _weekly_ranked_points)
+    row = scored.get(user_id)
+    if row is None:
+        user = db.execute(
+            "SELECT username, rating, admin FROM users WHERE id=? AND banned=0", user_id
+        )
+        if not user:
+            return []
+        row = dict(user[0], total_points=None, rank=len(scored) + 1)
+    return [{k: row[k] for k in ("username", "rating", "admin", "total_points", "rank")}]
+
+
 @app.route("/rankings")
 def rankings():
     ensure_streak_columns(db)
@@ -3749,7 +3798,7 @@ def rankings():
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
 
-    points_last_week = db.execute(f"""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
+    points_last_week = query_cache.get_or_set("rankings:points_last_week", 60, lambda: db.execute(f"""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
                          FROM users u
                          LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
                              FROM submissions s
@@ -3762,29 +3811,10 @@ def rankings():
                          GROUP BY u.username
                          ORDER BY total_points DESC
                          LIMIT 3;
-                         """)
+                         """))
 
     if session.get('username'):
-        user_points_last_week = db.execute(
-            f"""WITH RankedPoints AS (
-                            SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
-                                   RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
-                            FROM users u
-                            LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
-                                  FROM submissions s
-                                  LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
-                                  WHERE {public_submission_predicate('s', 'visibility_contest')}
-                                  AND s.correct = 1
-                                  AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
-                            LEFT JOIN problems p ON solved.problem_id = p.id
-                            WHERE u.banned = 0
-                            GROUP BY u.id, u.username, u.rating, u.admin
-                        )
-                        SELECT username, rating, admin, total_points, rank
-                        FROM RankedPoints
-                        WHERE id = :user_id""",
-            user_id=session.get('user_id'),
-        )
+        user_points_last_week = _weekly_rank_row(session.get('user_id'))
     else:
         user_points_last_week = []
 
@@ -4196,7 +4226,14 @@ def user_submissions():
         "LEFT JOIN contests visibility_contest "
         "ON visibility_contest.id=submissions.contest_id"
     )
-    length = db.execute("SELECT COUNT(*) AS cnt" + joins + where, *args)[0]["cnt"]
+    count_sql = "SELECT COUNT(*) AS cnt" + joins + where
+    if len(clauses) == 1:
+        # Unfiltered listing: a scan of every submission, identical for all.
+        length = query_cache.get_or_set(
+            "submissions:public_count", 60, lambda: db.execute(count_sql)[0]["cnt"]
+        )
+    else:
+        length = db.execute(count_sql, *args)[0]["cnt"]
 
     args.append(page)
     submissions = db.execute(

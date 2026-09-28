@@ -90,6 +90,14 @@ for _sql in (db, problem_db):
         _tune_sqlite(_sql)
     except Exception as e:  # never let connection tuning break startup
         sys.stderr.write(f"Failed to tune SQLite pragmas: {e}\n")
+    # Cached-parse, parameter-binding execute (see fastsql.py); ~20x less
+    # per-query overhead than cs50's. TOPSOJ_FAST_SQL=0 restores stock cs50.
+    if os.getenv("TOPSOJ_FAST_SQL", "1") != "0":
+        try:
+            import fastsql
+            fastsql.install(_sql)
+        except Exception as e:
+            sys.stderr.write(f"Failed to install fast SQL path: {e}\n")
     try:
         _guard_execute(_sql)
     except Exception as e:
@@ -150,6 +158,10 @@ def ensure_performance_indexes(sql):
         "ON contest_solved(contest_id, problem_id)",
         "CREATE INDEX IF NOT EXISTS idx_contest_solved_user "
         "ON contest_solved(contest_id, user_id, problem_id)",
+        # /rankings streak board: ORDER BY streak DESC, streak_last_date DESC
+        # read in index order instead of sorting every user.
+        "CREATE INDEX IF NOT EXISTS idx_users_streak "
+        "ON users(streak DESC, streak_last_date DESC)",
     )
     for statement in statements:
         try:
