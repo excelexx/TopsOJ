@@ -15,7 +15,7 @@
              alt="Solved" onerror="this.src='/assets/images/check.png'">
     {% endif %}
     <form method="post" action="/problem/{{data['id']}}/bookmark" class="bookmark-form">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() if session.get('user_id') else '' }}"/>
         <button type="submit" class="btn p-0 border-0 bg-transparent bookmark-btn"
                 title="click to {% if bookmarked %}un{% endif %}bookmark" data-toggle="tooltip">
             <img src="/assets/images/bookmark{% if bookmarked %}ed{% endif %}.svg"
@@ -58,7 +58,7 @@
     <div id="confirm" style="display: none;">
         <form method="post" action="">
             <input class="btn btn-danger" type="submit" value="">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() if session.get('user_id') else '' }}"/>
         </form>
     </div>
 {% endif %}
@@ -120,7 +120,7 @@
                    {% endif %}
                    required>
             <input {% if not team_account %}class="btn btn-brand problem-submit-button growable" type="submit" id="submit" value="Submit"{% endif %} {% if team_account %}class="btn btn-brand problem-submit-button growable problem-submit-button--disabled" type="button" title="You cannot submit as you are using a team account" data-toggle="tooltip" value="Cannot Submit"{% endif %}>
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() if session.get('user_id') else '' }}"/>
         </form>
 
         <!-- Engagement panel: difficulty rating, upvotes, issue report, and
@@ -347,7 +347,7 @@
     if (!panel) return;
     var base = "/problem/" + encodeURIComponent(panel.dataset.problemId);
     var loggedIn = panel.dataset.loggedIn === "1";
-    var csrf = "{{ csrf_token() }}";
+    var csrf = "{{ csrf_token() if session.get('user_id') else '' }}";
 
     function post(url, body) {
         return fetch(url, {

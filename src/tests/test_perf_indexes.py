@@ -59,6 +59,8 @@ def test_total_points_query_uses_index(database):
         detail = " ".join(str(row[-1]) for row in cur.fetchall())
     finally:
         raw.close()
-    # Using the index means SQLite avoids a temp B-tree sort for the ORDER BY.
-    assert "idx_users_total_points" in detail
+    # Using an index means SQLite avoids a temp B-tree sort for the ORDER BY.
+    # (idx_users_board_points, which also covers the verified/banned filter,
+    # is preferred over idx_users_total_points when both exist.)
+    assert ("idx_users_board_points" in detail) or ("idx_users_total_points" in detail)
     assert "USE TEMP B-TREE FOR ORDER BY" not in detail

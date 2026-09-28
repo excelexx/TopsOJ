@@ -4,6 +4,7 @@ import uuid
 import logging
 from application import csrf
 from application import limiter
+from services import ratelimit
 from flask_limiter.util import get_remote_address
 
 from helpers import *  # noqa
@@ -14,6 +15,7 @@ from zoneinfo import ZoneInfo
 import problem_recommend
 import zen
 from services.submission_visibility import public_submission_predicate
+from services.leaderboard import weekly_top
 
 api = Blueprint("api", __name__)
 
@@ -502,7 +504,10 @@ def annual_report(year):
 
 
 @api.route("/login", methods=["POST"])
-@limiter.limit("5 per 10 minutes")
+@limiter.limit(ratelimit.LOGIN_FAILURES_PER_ACCOUNT, key_func=ratelimit.login_attempt_key,
+               deduct_when=ratelimit.failed)
+@limiter.limit(ratelimit.LOGIN_FAILURES_PER_IP, key_func=ratelimit.ip_key,
+               deduct_when=ratelimit.failed)
 @csrf.exempt
 # must include in form:
 # 1. username
@@ -604,39 +609,14 @@ def weekly_leaderboard():
     if api_logged_in():
         uid = get_user_id()
         limit = 4
-    visibility = public_submission_predicate("s", "visibility_contest")
-    points_last_week = db.execute(
-        f"""
-                            SELECT * FROM (
-                                SELECT u.username, u.id, SUM(p.point_value) AS total_points,
-                                    RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS ranks 
-                                FROM users u
-                                LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
-                                    FROM submissions s
-                                    LEFT JOIN contests visibility_contest
-                                      ON visibility_contest.id=s.contest_id
-                                    WHERE {visibility}
-                                    AND s.correct = 1
-                                    AND s.date >= datetime('now', '-7 days')) solved
-                                  ON u.id = solved.user_id
-                                LEFT JOIN problems p ON solved.problem_id = p.id
-                                WHERE u.banned = 0 
-                                GROUP BY u.username
-                            ) AS user_rank
-                            WHERE (user_rank.ranks<=3 OR user_rank.id==:uid) 
-                            ORDER BY user_rank.ranks ASC
-                            LIMIT :limit
-                            """,
-        uid=uid,
-        limit=limit,
-    )
+    points_last_week = weekly_top(db, uid if uid != -1 else None, limit)
     leaderboard = []
     for row in points_last_week:
         leaderboard.append(
             {
                 "username": row["username"],
                 "total_points": row["total_points"],
-                "rank": row['ranks'],
+                "rank": row['rank'],
             }
         )
     return json_success({"leaderboard": leaderboard})

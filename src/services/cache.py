@@ -13,8 +13,13 @@ instance, redis://127.0.0.1:6379/1) there is a second, shared level:
   * only one worker computes a missing entry (a short Redis lock); the others
     wait briefly for its result instead of all running the same aggregate at
     once when the entry expires under load;
-  * an entry is never served older than its TTL: the worker-local copy
-    expires when the shared entry was *computed* + ttl, not when it was read.
+  * an entry is never served older than its TTL from the worker-local copy,
+    which expires when the shared entry was *computed* + ttl;
+  * stale-while-revalidate: once the shared entry is past its TTL, the worker
+    that wins the lock recomputes it in a background thread and everyone keeps
+    getting the previous value until the new one lands. Aggregates that take
+    seconds at scale therefore never hold up a request; only a completely
+    empty cache (first use, or Redis flushed) computes inline.
 
 Redis is an accelerator only. Any Redis error falls back to computing the
 value locally, so the site keeps working if the cache instance is down.
@@ -29,9 +34,12 @@ import uuid
 
 logger = logging.getLogger("TOPSOJ")
 
-_LOCK_TTL_MS = 30_000
-_WAIT_FOR_PEER_S = 2.0
+_LOCK_TTL_MS = 60_000
+_WAIT_FOR_PEER_S = 10.0  # only when the cache is empty: wait for the one computing it
 _RETRY_REDIS_AFTER_S = 30.0
+# How long past its TTL a shared entry may still be served while it refreshes.
+_STALE_FACTOR = 10
+_STALE_MIN_S = 600
 
 
 class TTLCache:
@@ -71,7 +79,39 @@ class TTLCache:
 
     def _shared_set(self, client, key, ttl, computed_at, value):
         data = pickle.dumps((computed_at, value), protocol=pickle.HIGHEST_PROTOCOL)
-        client.set(self._prefix + key, data, px=max(1, int(ttl * 1000)))
+        keep = ttl + max(ttl * _STALE_FACTOR, _STALE_MIN_S)
+        client.set(self._prefix + key, data, px=max(1, int(keep * 1000)))
+
+    def _refresh_in_background(self, client, key, ttl, producer, lock_key, token):
+        app = None
+        try:
+            from flask import current_app
+
+            app = current_app._get_current_object()
+        except Exception:
+            pass
+
+        def run():
+            try:
+                if app is not None:
+                    with app.app_context():
+                        value = producer()
+                else:
+                    value = producer()
+                computed_at = time.time()
+                self._shared_set(client, key, ttl, computed_at, value)
+                self._remember(key, ttl, computed_at, value)
+            except Exception as exc:
+                logger.warning("query cache: background refresh of %s failed: %s", key, exc,
+                               extra={"section": "perf"})
+            finally:
+                try:
+                    if client.get(lock_key) == token.encode():
+                        client.delete(lock_key)
+                except Exception:
+                    pass
+
+        threading.Thread(target=run, name=f"cache-refresh:{key}", daemon=True).start()
 
     def _remember(self, key, ttl, computed_at, value):
         remaining = ttl - (time.time() - computed_at)
@@ -102,11 +142,17 @@ class TTLCache:
 
         try:
             hit = self._shared_get(client, key)
-            if hit is not None:
-                self._remember(key, ttl, *hit)
-                return hit[1]
             token = uuid.uuid4().hex
             lock_key = self._prefix + "lock:" + key
+            if hit is not None:
+                computed_at, value = hit
+                if time.time() - computed_at < ttl:
+                    self._remember(key, ttl, computed_at, value)
+                    return value
+                # Stale: serve it, and let exactly one worker refresh it.
+                if client.set(lock_key, token, nx=True, px=_LOCK_TTL_MS):
+                    self._refresh_in_background(client, key, ttl, producer, lock_key, token)
+                return value
             owner = client.set(lock_key, token, nx=True, px=_LOCK_TTL_MS)
             if not owner:
                 deadline = time.monotonic() + _WAIT_FOR_PEER_S

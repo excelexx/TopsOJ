@@ -162,6 +162,17 @@ def ensure_performance_indexes(sql):
         # read in index order instead of sorting every user.
         "CREATE INDEX IF NOT EXISTS idx_users_streak "
         "ON users(streak DESC, streak_last_date DESC)",
+        # Leaderboards and profile ranks filter verified=1 AND banned=0 and
+        # order or count by one column; with these a page read or a rank is an
+        # index range, not a pass over every user.
+        "CREATE INDEX IF NOT EXISTS idx_users_board_points "
+        "ON users(verified, banned, total_points DESC)",
+        "CREATE INDEX IF NOT EXISTS idx_users_board_rating "
+        "ON users(verified, banned, rating DESC)",
+        "CREATE INDEX IF NOT EXISTS idx_users_board_streak "
+        "ON users(verified, banned, streak DESC, streak_last_date DESC)",
+        "CREATE INDEX IF NOT EXISTS idx_users_board_solved "
+        "ON users(verified, banned, problems_solved)",
     )
     for statement in statements:
         try:

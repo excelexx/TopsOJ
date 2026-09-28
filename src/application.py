@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 import random
 import math
 import quicksort
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode, urlsplit
 
 UTC = timezone.utc
 
@@ -36,7 +36,7 @@ from flask import (
 )
 from flask_mail import Mail
 from flask_session import Session
-from flask_wtf.csrf import CSRFProtect
+from flask_wtf.csrf import CSRFError, CSRFProtect
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from werkzeug.exceptions import HTTPException, InternalServerError, default_exceptions
@@ -48,7 +48,7 @@ from middlewares import ProxyFix
 from database_structure_indicator import *
 from services.answers import submission_is_correct, uses_math_answers
 from services.cache import query_cache
-from services.leaderboard import competition_rank
+from services.leaderboard import competition_rank, ranked_user_page, weekly_rank_row
 from services.mock import NO_ANSWER, plan_mock_save, ordered_answers
 from services.search import problem_ids_for_keywords, index_problem_keywords
 from services.problem_feedback import (
@@ -61,6 +61,7 @@ import changelog_data
 import contest_promo
 import sponsors
 import ratings
+from services import ratelimit
 from services import registration
 from services import site_config
 import mock_contests
@@ -99,10 +100,14 @@ RATELIMIT_ENABLED = os.environ.get(
 ).strip().lower() not in ("0", "false", "no", "off")
 
 limiter = Limiter(
-    get_remote_address,
+    ratelimit.client_key,
     app=app,
     storage_uri=os.environ.get("TOPSOJ_RATELIMIT_STORAGE_URI", "memory://"),
     enabled=RATELIMIT_ENABLED,
+    # If the counter store is unreachable, count in memory instead of failing
+    # every limited request with a 500.
+    swallow_errors=True,
+    in_memory_fallback_enabled=True,
 )
 
 # Load an optional deployment-specific settings.py first, then default_settings.
@@ -928,7 +933,10 @@ def dl_contest(contest_id, problem_id):
 
 
 @app.route("/login", methods=["GET", "POST"])
-@limiter.limit("5 per minute;40 per hour", methods=["POST"])
+@limiter.limit(ratelimit.LOGIN_FAILURES_PER_ACCOUNT, methods=["POST"],
+               key_func=ratelimit.login_attempt_key, deduct_when=ratelimit.failed)
+@limiter.limit(ratelimit.LOGIN_FAILURES_PER_IP, methods=["POST"],
+               key_func=ratelimit.ip_key, deduct_when=ratelimit.failed)
 def login():
     # Forget user id
     session.clear()
@@ -1017,7 +1025,7 @@ def logout():
 @app.route("/register", methods=["GET", "POST"])
 # Generous backstop behind the captcha: high enough not to block a classroom
 # registering from one shared/NAT IP, low enough to cap scripted abuse.
-@limiter.limit("50 per hour", methods=["POST"])
+@limiter.limit(ratelimit.REGISTRATIONS_PER_IP, methods=["POST"], key_func=ratelimit.ip_key)
 def register():
     if request.method == "GET":
         return render_template("auth/register.html", site_key=app.config['HCAPTCHA_SITE'])
@@ -1318,7 +1326,8 @@ def toggletimed():
 
 
 @app.route("/forgotpassword", methods=["GET", "POST"])
-@limiter.limit("10 per hour", methods=["POST"])
+@limiter.limit(ratelimit.RESETS_PER_ACCOUNT, methods=["POST"], key_func=ratelimit.reset_attempt_key)
+@limiter.limit(ratelimit.RESETS_PER_IP, methods=["POST"], key_func=ratelimit.ip_key)
 def forgotpassword():
     if request.method == "GET":
         return render_template(
@@ -1383,7 +1392,7 @@ def forgotpassword():
 
 
 @app.route('/resetpassword/<token>', methods=['GET', 'POST'])
-@limiter.limit("10 per hour", methods=["POST"])
+@limiter.limit(ratelimit.RESETS_PER_IP, methods=["POST"], key_func=ratelimit.ip_key)
 def reset_password_user(token):
     try:
         token = jwt.decode(token, app.config['SECRET_KEY'], algorithms=['HS256'])
@@ -1926,17 +1935,17 @@ def potd_rankings():
     ranking_rows = query_cache.get_or_set("potd_rankings", 60, lambda: db.execute(
         (
             "SELECT u.id AS user_id, u.username, u.rating, u.admin, "
-            "SUM(CASE WHEN ps.problem_id LIKE 'potd%' AND "
-            "(ps.problem_id LIKE '%normal' OR ps.problem_id GLOB '*[0-9]') "
+            "ps.one_pointers, ps.two_pointers, "
+            "COALESCE(s.most_recent_sub, '') AS most_recent_sub "
+            "FROM (SELECT user_id, "
+            "SUM(CASE WHEN problem_id LIKE '%normal' OR problem_id GLOB '*[0-9]' "
             "THEN 1 ELSE 0 END) AS one_pointers, "
-            "SUM(CASE WHEN ps.problem_id LIKE 'potd%' AND ps.problem_id LIKE '%challenge' "
-            "THEN 1 ELSE 0 END) AS two_pointers, "
-            "COALESCE(MAX(s.date), '') AS most_recent_sub "
-            "FROM users u "
-            "JOIN problem_solved ps ON ps.user_id = u.id AND ps.problem_id LIKE 'potd%' "
-            "LEFT JOIN submissions s ON s.user_id = u.id AND s.problem_id LIKE 'potd%' "
-            "GROUP BY u.id "
-            "ORDER BY (one_pointers + 2 * two_pointers) DESC, most_recent_sub ASC"
+            "SUM(CASE WHEN problem_id LIKE '%challenge' THEN 1 ELSE 0 END) AS two_pointers "
+            "FROM problem_solved WHERE problem_id LIKE 'potd%' GROUP BY user_id) ps "
+            "JOIN users u ON u.id = ps.user_id "
+            "LEFT JOIN (SELECT user_id, MAX(date) AS most_recent_sub FROM submissions "
+            "WHERE problem_id LIKE 'potd%' GROUP BY user_id) s ON s.user_id = ps.user_id "
+            "ORDER BY (ps.one_pointers + 2 * ps.two_pointers) DESC, most_recent_sub ASC"
         )
     ))
     result_list = [
@@ -3358,7 +3367,7 @@ def profile(username):
     user_info[0]["streak_restores"] = refresh_streak_restores(db, user_info[0]["id"])
     user_info[0]["streak_rank"] = db.execute(
         (
-            "SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
+            "SELECT COUNT(*)+1 AS cnt FROM users "
             "WHERE streak > :streak AND banned=0 AND verified=1"
         ),
         streak=user_info[0]["streak"],
@@ -3451,7 +3460,7 @@ def userinfo(username):
     user_info[0]["streak_restores"] = refresh_streak_restores(db, user_info[0]["id"])
     user_info[0]["streak_rank"] = db.execute(
         (
-            "SELECT COUNT(DISTINCT id)+1 AS cnt FROM users "
+            "SELECT COUNT(*)+1 AS cnt FROM users "
             "WHERE streak > :streak AND banned=0 AND verified=1"
         ),
         streak=user_info[0]["streak"],
@@ -3466,21 +3475,21 @@ def userinfo(username):
     )[0]["cnt"]
 
     better_points_users = db.execute(
-        "SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE total_points > (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1",
+        "SELECT COUNT(*)+1 AS cnt FROM users WHERE total_points > (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1",
         uid,
     )[0]['cnt']
     worse_points_users = db.execute(
-        "SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE total_points < (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1",
+        "SELECT COUNT(*) AS cnt FROM users WHERE total_points < (SELECT total_points FROM users WHERE id=?) AND banned=0 AND verified=1",
         uid,
     )[0]['cnt']
     total_points = better_points_users + worse_points_users
 
     better_solves_users = db.execute(
-        "SELECT COUNT(DISTINCT id)+1 AS cnt FROM users WHERE problems_solved > (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1",
+        "SELECT COUNT(*)+1 AS cnt FROM users WHERE problems_solved > (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1",
         uid,
     )[0]['cnt']
     worse_solves_users = db.execute(
-        "SELECT COUNT(DISTINCT id) AS cnt FROM users WHERE problems_solved < (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1",
+        "SELECT COUNT(*) AS cnt FROM users WHERE problems_solved < (SELECT problems_solved FROM users WHERE id=?) AND banned=0 AND verified=1",
         uid,
     )[0]['cnt']
     total_solves = better_solves_users + worse_solves_users
@@ -3630,48 +3639,6 @@ def editprofile(username):
     return redirect(f"/users/{username}/profile")
 
 
-def _weekly_ranked_points():
-    """The /rankings weekly board, ranked over every non-banned user.
-
-    Same query the page used to run per viewer with ``WHERE id = :user_id``,
-    computed once (shared, 60 s) for everyone. Only users with points are
-    stored: RANK() puts every NULL total last and tied, so a viewer without
-    points ranks ``len(scored) + 1``.
-    """
-    rows = db.execute(
-        f"""WITH RankedPoints AS (
-                        SELECT u.id, u.username, u.rating, u.admin, SUM(p.point_value) AS total_points,
-                               RANK() OVER (ORDER BY SUM(p.point_value) DESC) AS rank
-                        FROM users u
-                        LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
-                              FROM submissions s
-                              LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
-                              WHERE {public_submission_predicate('s', 'visibility_contest')}
-                              AND s.correct = 1
-                              AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
-                        LEFT JOIN problems p ON solved.problem_id = p.id
-                        WHERE u.banned = 0
-                        GROUP BY u.id, u.username, u.rating, u.admin
-                    )
-                    SELECT id, username, rating, admin, total_points, rank
-                    FROM RankedPoints WHERE total_points IS NOT NULL"""
-    )
-    return {row["id"]: row for row in rows}
-
-
-def _weekly_rank_row(user_id):
-    scored = query_cache.get_or_set("rankings:weekly_ranked", 60, _weekly_ranked_points)
-    row = scored.get(user_id)
-    if row is None:
-        user = db.execute(
-            "SELECT username, rating, admin FROM users WHERE id=? AND banned=0", user_id
-        )
-        if not user:
-            return []
-        row = dict(user[0], total_points=None, rank=len(scored) + 1)
-    return [{k: row[k] for k in ("username", "rating", "admin", "total_points", "rank")}]
-
-
 @app.route("/rankings")
 def rankings():
     ensure_streak_columns(db)
@@ -3718,26 +3685,25 @@ def rankings():
     # RANK() OVER computes the global, tie-aware rank over the whole filtered
     # set before LIMIT/OFFSET, so paginated rows still show their true rank and
     # equal scores share one (consistent with the weekly board / competition_rank).
-    leaderboard_points = db.execute(
-        f"SELECT *, RANK() OVER (ORDER BY total_points DESC) AS rank FROM users {modifier} ORDER BY total_points DESC LIMIT 30 OFFSET ?",
-        *args,
-        page,
+    # A username search is a LIKE scan; fetch its matches once for all boards.
+    matches = db.execute(f"SELECT * FROM users {modifier}", *args) if query else None
+    leaderboard_points = ranked_user_page(
+        db, "total_points", "total_points DESC", modifier, args, page, matches=matches
     )
 
     # Leaderboard ordered by rating
-    leaderboard_rating = db.execute(
-        f"SELECT *, RANK() OVER (ORDER BY rating DESC) AS rank FROM users {modifier} ORDER BY rating DESC LIMIT 30 OFFSET ?",
-        *args,
-        page,
+    leaderboard_rating = ranked_user_page(
+        db, "rating", "rating DESC", modifier, args, page, matches=matches
     )
 
-    leaderboard_streak = db.execute(
-        f"SELECT *, RANK() OVER (ORDER BY streak DESC) AS rank FROM users {modifier} ORDER BY streak DESC, streak_last_date DESC LIMIT 30 OFFSET ?",
-        *args,
-        page,
+    leaderboard_streak = ranked_user_page(
+        db, "streak", "streak DESC, streak_last_date DESC", modifier, args, page, matches=matches
     )
 
-    length = db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
+    length = (
+        len(matches) if matches is not None
+        else db.execute(f"SELECT COUNT(*) AS cnt FROM users {modifier}", *args)[0]["cnt"]
+    )
     banned_users = db.execute(
         "SELECT * FROM users WHERE verified=1 AND banned=1 ORDER BY total_points DESC"
     )
@@ -3814,7 +3780,7 @@ def rankings():
                          """))
 
     if session.get('username'):
-        user_points_last_week = _weekly_rank_row(session.get('user_id'))
+        user_points_last_week = weekly_rank_row(db, session.get('user_id'))
     else:
         user_points_last_week = []
 
@@ -3822,12 +3788,14 @@ def rankings():
     # it's correct even when they're not on the current page. Tie-aware RANK().
     user_overall_rank = None
     if session.get('user_id'):
+        # RANK() = 1 + verified, unbanned users with more points; an index
+        # range count instead of ranking the whole board.
         overall = db.execute(
-            """WITH Ranked AS (
-                   SELECT id, total_points,
-                          RANK() OVER (ORDER BY total_points DESC) AS rank
-                   FROM users WHERE verified=1 AND banned=0)
-               SELECT rank, total_points FROM Ranked WHERE id=:uid""",
+            """SELECT (SELECT COUNT(*) FROM users o
+                       WHERE o.verified=1 AND o.banned=0
+                       AND o.total_points > u.total_points) + 1 AS rank,
+                      u.total_points
+               FROM users u WHERE u.id=:uid AND u.verified=1 AND u.banned=0""",
             uid=session.get('user_id'),
         )
         if overall:
@@ -4392,6 +4360,23 @@ def errorhandler(e):
 
 for code in default_exceptions:
     app.errorhandler(code)(errorhandler)
+
+
+@app.errorhandler(CSRFError)
+def csrf_error(e):
+    """Send a logged-out visitor who posts a form to log in.
+
+    Pages a logged-out visitor reads carry no CSRF token, so nginx can serve one
+    shared copy of them (and crawlers no longer mint a session per page). Their
+    forms all need an account, so a missing token from someone without a
+    session means "log in first" -- the same redirect login_required gives.
+    Everyone else gets the normal 400.
+    """
+    if not session.get("user_id") and not request.path.startswith("/api/"):
+        referrer = urlsplit(request.referrer or "")
+        next_url = referrer.path if referrer.netloc == request.host and referrer.path else "/"
+        return redirect("/login-required?next=" + quote(next_url))
+    return errorhandler(e)
 
 
 @app.route("/teapot")
