@@ -208,7 +208,11 @@
             <!-- Custom spot for animated logo-->
             <section class="homepage-highlight">
                 <div class="container text-center">
-                    <img class="homepage-highlight__img" src="assets/images/topsoj_rounded_animated.gif" alt="TopsOJ animated logo" loading="lazy" decoding="async" />
+                    <picture>
+                        <!-- 440px animated WebP (~350 KB) for current browsers; the 2.6 MB GIF stays as the fallback. -->
+                        <source type="image/webp" srcset="assets/images/topsoj_rounded_animated.webp" />
+                        <img class="homepage-highlight__img" src="assets/images/topsoj_rounded_animated.gif" alt="TopsOJ animated logo" loading="lazy" decoding="async" />
+                    </picture>
                 </div>
             </section>
 
