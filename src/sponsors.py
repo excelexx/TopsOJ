@@ -87,6 +87,18 @@ SPONSORS = [
         "plate": True,
     },
     {
+        # Logo is AoPS's own wordmark (artofproblemsolving.com
+        # /assets/images/logos/aops-online.svg), hosted here like the others.
+        "name": "Art of Problem Solving",
+        "url": "https://artofproblemsolving.com/",
+        "logo": "/assets/images/sponsors/aops.svg",
+        "alt": "Art of Problem Solving",
+        "tier": "partner",
+        "blurb": "",
+        # Dark green wordmark on transparency.
+        "plate": True,
+    },
+    {
         # Bronze sponsor of Summer Contest 2026. Logo, link and wording all
         # supplied by the SOA (Sally Xu, August 2026); keep their key message
         # verbatim unless they send new copy.
