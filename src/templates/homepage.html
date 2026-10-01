@@ -46,13 +46,13 @@
         <a class="skip-link" href="#main-content">Skip to main content</a>
         <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
             <div class="container-fluid">
-                <a class="navbar-brand growable" href="/"><img src="/static/favicon.png" width="40" height="40" alt="TopsOJ home" data-toggle="tooltip" title="Our logo is cool, right?"></a>
+                <a class="navbar-brand growable" href="/"><img src="/static/favicon.png" width="40" height="40" alt="TopsOJ home"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false"
                         aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="collapse navbar-collapse" id="navbar" data-active="">
+                <div class="collapse navbar-collapse" id="navbar" data-active="Home">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-li"><a class="nav-link" href="/">Home</a></li>
                         <li class="nav-li"><a class="nav-link" href="/mathgym">Math Gym</a></li>
@@ -96,10 +96,10 @@
         {% if promo %}
         <!-- Contest strip: above the hero so the contest is visible without scrolling -->
         <aside class="promo-strip">
-            <a class="promo-strip__inner" href="/tournament/4">
-                <span class="promo-strip__flag">Contest closed</span>
-                <span class="promo-strip__text">{{ promo.name }} has wrapped up. Thanks to everyone who competed!</span>
-                <span class="promo-strip__link">View leaderboard results &rarr;</span>
+            <a class="promo-strip__inner" href="{{ promo.page_path }}">
+                <span class="promo-strip__flag">{{ promo.status_label }}</span>
+                <span class="promo-strip__text">{{ promo.name }}</span>
+                <span class="promo-strip__link">View contest details &rarr;</span>
             </a>
         </aside>
         {% endif %}
@@ -260,7 +260,7 @@
             <section class="home-section home-section--divided">
                 <div class="container px-4 px-lg-5">
                     <div class="section-head">
-                        <span class="con-eyebrow">Word On The Street</span>
+                        <span class="con-eyebrow">Community Feedback</span>
                         <h2 class="section-title display-heading">Testimonials</h2>
                         <p class="section-sub">Our reputation speaks for itself.</p>
                     </div>
@@ -272,7 +272,7 @@
                                     <div class="d-flex">
                                         <div class="flex-shrink-0"><i class="bi bi-chat-right-quote-fill testimonial-icon" aria-hidden="true"></i></div>
                                         <div class="ms-4">
-                                            <p class="testimonial-quote">"Instead of boringly grinding problems away on your own, TopsOJ lets you rise the ranks and track your progress &mdash; so that you never lose motivation! Also, games like Triangulate will ensure that your freehand geometry diagrams are near-perfect. Take that, IMO 2023 P2!"</p>
+                                            <p class="testimonial-quote">"Instead of boringly grinding problems away on your own, TopsOJ lets you rise the ranks and track your progress &mdash; so that you never lose motivation! Also, games like Triangulate will ensure that your freehand geometry diagrams are near-perfect."</p>
                                             <div class="testimonial-attrib">
                                                 &mdash; Ming Yang
                                                 <span class="testimonial-sep">/</span>
@@ -382,7 +382,7 @@
                         <div class="d-flex align-items-center justify-content-between flex-column flex-xl-row text-center text-xl-start">
                             <div class="mb-4 mb-xl-0">
                                 <span class="con-eyebrow home-cta__eyebrow">Get Started</span>
-                                <div class="home-cta__title display-heading">The new way to grind math, delivered to you.</div>
+                                <div class="home-cta__title display-heading">Build your math skills with TopsOJ.</div>
                                 <div class="home-cta__sub">Sign up and create a FREE account!</div>
                             </div>
                             <div class="ms-xl-4 home-cta__action">

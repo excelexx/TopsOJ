@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 
-{% block title %}TopsOJ Wrapped {{ report_year }}{% endblock %}
+{% block title %}TopsOJ Year in Review {{ report_year }}{% endblock %}
 
 {% block preload %}
 <link href="{{ asset_url('/assets/css/annual_report.css') }}" rel="stylesheet">
@@ -21,9 +21,9 @@
 
     <section class="yr-hero glass-panel" aria-live="polite">
         <div>
-            <div class="eyebrow">TopsOJ Wrapped {{ report_year }}</div>
+            <div class="eyebrow">TopsOJ Year in Review {{ report_year }}</div>
             <h1>Welcome back, {{ session.username }}.</h1>
-            <p id="yr-subtitle">We stitched together your boldest wins, toughest battles, and most glittering streaks.</p>
+            <p id="yr-subtitle">Review your problem-solving progress, contest results, and practice activity.</p>
             <div class="hero-actions">
                 <button class="btn btn-primary" type="button" id="yr-share">Copy Summary</button>
             </div>
@@ -50,39 +50,39 @@
             <div class="metric-card">
                 <div class="metric-label">Points Collected</div>
                 <div class="metric-value" id="metric-points">--</div>
-                <div class="metric-sub" id="metric-points-note">Sharpening the scoreboard.</div>
+                <div class="metric-sub" id="metric-points-note">Loading your points...</div>
             </div>
             <div class="metric-card">
-                <div class="metric-label">Days Activated</div>
+                <div class="metric-label">Active Days</div>
                 <div class="metric-value" id="metric-days">--</div>
-                <div class="metric-sub" id="metric-days-note">Tracking your momentum.</div>
+                <div class="metric-sub" id="metric-days-note">Loading your activity...</div>
                 <div class="radial-meter" id="momentum-meter"><span id="momentum-score">--</span></div>
-                <p class="text-center" id="momentum-label">Charging...</p>
-                <p class="text-center" id="text">Charging...</p>
+                <p class="text-center" id="momentum-label">Loading...</p>
+                <p class="text-center" id="text">Loading...</p>
             </div>
         </div>
     </section>
 
     <div id="yr-loading" class="glass-panel yr-loading">
         <h2>Loading your year in review...</h2>
-        <p>Charging the glassmorphic engines and calculating your glow.</p>
+        <p>Calculating your practice and contest statistics.</p>
     </div>
 
     <div id="yr-inactive" class="glass-panel yr-inactive yr-hidden">
-        <h2>No Wrapped for this year</h2>
-        <p>You were inactive this year, so there isn't a TopsOJ Wrapped to show yet. Jump back in and we'll be ready for the next one!</p>
+        <h2>No activity recorded for this year</h2>
+        <p>You were inactive this year, so there isn't a TopsOJ Year in Review to show yet. Solve practice problems to start tracking your progress.</p>
         <a class="btn btn-primary mt-3" href="/problems">Start Solving</a>
     </div>
 
     <section id="yr-content" class="yr-hidden">
         <div class="yr-grid">
             <div class="yr-card">
-                <h3 id="descriptor-title">Your Solver Persona</h3>
-                <p id="descriptor-body">Crunching your vibe...</p>
+                <h3 id="descriptor-title">Your Practice Summary</h3>
+                <p id="descriptor-body">Summarizing your activity...</p>
                 <div class="tag-cloud" id="descriptor-tags"></div>
             </div>
             <div class="yr-card">
-                <h3>Top Percentile Power</h3>
+                <h3>Your Percentile Rankings</h3>
                 <p>When it comes to problems solved and points gained, you stood above the crowd.</p>
                 <div class="progress-track">
                     <div class="progress-bar" id="solved-percent-bar"></div>
@@ -93,7 +93,7 @@
                 </div>
                 <p class="mt-2"><strong id="points-percent">--</strong> of users earned fewer points than you.</p>
                 <div class="glass-divider"></div>
-                <p class="mb-0">You’re building your own era on TopsOJ. Keep stacking highlights.</p>
+                <p class="mb-0">Keep practicing to build on your progress.</p>
             </div>
             <div class="yr-card">
                 <h3>Most Attempted Challenge</h3>
@@ -121,7 +121,7 @@
                     <h4>Most active day</h4>
                     <p><span id="active-date">--</span></p>
                     <p><strong id="active-date-solved">--</strong> solves, <strong id="active-date-points">--</strong> points</p>
-                    <p>You were really on the grind that day</p>
+                    <p>This was your most active day.</p>
                 </div>
                 <div class="timeline-chip">
                     <h4>Most active month</h4>
@@ -148,13 +148,13 @@
                     <h4>Earliest win</h4>
                     <p><span id="earliest-submit">--</span></p>
                     <p id="earliest-problem">--</p>
-                    <p>That's an early hit!</p>
+                    <p>Your earliest recorded submission.</p>
                 </div>
             </div>
         </div>
 
         <div class="yr-footer">
-            <p id="wrap-summary">Preparing your wrapped summary...</p>
+            <p id="wrap-summary">Preparing your year-in-review summary...</p>
         </div>
     </section>
 </div>
@@ -175,25 +175,25 @@
 
     const badgeForSolved = (count) => {
         if (count >= 1200) {
-            return { title: "Legendary Problem Conqueror", tags: ["Boss-level consistency", "All-out grind", "Stacked W streak"] };
+            return { title: "Experienced Problem Solver", tags: ["Consistent practice", "Sustained effort", "Strong results"] };
         }
         if (count >= 800) {
-            return { title: "Relentless Solver", tags: ["Heavy volume", "High discipline", "Momentum merchant"] };
+            return { title: "Relentless Solver", tags: ["Heavy volume", "High discipline", "Regular practice"] };
         }
         if (count >= 500) {
             return { title: "Precision Pace Setter", tags: ["Smart efficiency", "Tactical streaks", "Problem hunter"] };
         }
         if (count >= 200) {
-            return { title: "Rising Strategist", tags: ["Growth arc", "Intentional practice", "Momentum builder"] };
+            return { title: "Rising Strategist", tags: ["Steady progress", "Intentional practice", "Momentum builder"] };
         }
-        return { title: "Curious Challenger", tags: ["Exploration mode", "First sparks", "Story just starting"] };
+        return { title: "Curious Challenger", tags: ["Exploration mode", "Building foundations", "Getting started"] };
     };
 
     const momentumLabel = (intensity) => {
-        if (intensity >= 45) return "Galaxy-bright momentum";
-        if (intensity >= 30) return "Steady cosmic drift";
-        if (intensity >= 15) return "Momentum warming up";
-        return "Every journey starts small — next year is yours";
+        if (intensity >= 45) return "Very frequent practice";
+        if (intensity >= 30) return "Frequent practice";
+        if (intensity >= 15) return "Regular practice";
+        return "Occasional practice";
     };
 
     const formatPercent = (value) => `${Math.round(value * 100)}%`;
@@ -286,7 +286,7 @@
 
             const solverBadge = badgeForSolved(data["problem solved"]);
             document.getElementById("descriptor-title").textContent = solverBadge.title;
-            document.getElementById("descriptor-body").textContent = `You solved ${data["problem solved"]} problems and stacked ${data["point gained"]} points. That is a signature run.`;
+            document.getElementById("descriptor-body").textContent = `You solved ${data["problem solved"]} problems and earned ${data["point gained"]} points.`;
             descriptorTags.innerHTML = "";
             solverBadge.tags.forEach((tag) => {
                 const span = document.createElement("span");
@@ -343,17 +343,17 @@
                 document.getElementById("rating-contest").textContent = data["highest rating contest name"] || "--";
                 document.getElementById("rating-ranking").textContent = `#${data["highest rating ranking"]}`;
             } else {
-                document.getElementById("rating-line").textContent = "Unrated this year. Next contest, next glow-up.";
+                document.getElementById("rating-line").textContent = "No rated contest results recorded this year.";
                 document.getElementById("rating-contest").textContent = "--";
                 document.getElementById("rating-ranking").textContent = "--";
             }
 
             if (data["# of contest participated"] > 0) {
-                document.getElementById("contest-line").textContent = `You jumped into ${data["# of contest participated"]} contests.`;
+                document.getElementById("contest-line").textContent = `You participated in ${data["# of contest participated"]} contests.`;
                 document.getElementById("contest-ranking").textContent = `#${data["highest contest ranking"]}`;
                 document.getElementById("contest-name").textContent = data["highest ranking contest name"] || "--";
             } else {
-                document.getElementById("contest-line").textContent = "No contest runs this year. The arena awaits.";
+                document.getElementById("contest-line").textContent = "No contest participation recorded this year.";
                 document.getElementById("contest-ranking").textContent = "--";
                 document.getElementById("contest-name").textContent = "--";
             }
@@ -393,14 +393,14 @@
                 el.textContent = "No early submission highlight logged.";
             }
 
-            const summary = `TopsOJ Wrapped ${year}: ${solverBadge.title}. ${data["problem solved"]} problems solved, ${data["point gained"]} points, ${data["days spent"]} active days. Peak rating ${data["highest rating"] > 0 ? data["highest rating"] : "unrated"}.`;
+            const summary = `TopsOJ Year in Review ${year}: ${solverBadge.title}. ${data["problem solved"]} problems solved, ${data["point gained"]} points, ${data["days spent"]} active days. Peak rating ${data["highest rating"] > 0 ? data["highest rating"] : "unrated"}.`;
             document.getElementById("wrap-summary").textContent = summary;
             loadingEl.classList.add("yr-hidden");
             contentEl.classList.remove("yr-hidden");
             observeElements();
         })
         .catch(() => {
-            loadingEl.querySelector("h2").textContent = "Unable to load your Wrapped right now.";
+            loadingEl.querySelector("h2").textContent = "Unable to load your year in review right now.";
             loadingEl.querySelector("p").textContent = "Please refresh or try again later.";
         });
 

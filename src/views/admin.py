@@ -1189,14 +1189,14 @@ def release_wrapped():
     os.makedirs(os.path.dirname(release_file), exist_ok=True)
     if os.path.exists(release_file):
         os.remove(release_file)
-        flash("TopsOJ Wrapped has been hidden from users.", "warning")
+        flash("TopsOJ Year in Review has been hidden from users.", "warning")
         action = "disabled"
     else:
         write_file(release_file, datetime.utcnow().isoformat())
-        flash("TopsOJ Wrapped is now live for users.", "success")
+        flash("TopsOJ Year in Review is now live for users.", "success")
         action = "enabled"
 
-    logger.info((f"TopsOJ Wrapped {action} by user #{session['user_id']} "
+    logger.info((f"TopsOJ Year in Review {action} by user #{session['user_id']} "
                  f"({session['username']})"), extra={"section": "admin"})
     return redirect("/admin/console")
 

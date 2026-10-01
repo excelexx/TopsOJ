@@ -60,7 +60,7 @@ so markup in them will be escaped rather than executed.
 """
 
 # Master switch. False removes the promotion from every surface.
-ENABLED = True
+ENABLED = False
 
 PROMO = {
     "eyebrow": "Flagship Contest",

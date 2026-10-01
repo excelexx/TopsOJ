@@ -25,6 +25,12 @@ FORM = {
 }
 
 
+@pytest.fixture(autouse=True)
+def active_promotion(monkeypatch, database):
+    """These tests exercise an explicitly enabled promotion."""
+    monkeypatch.setattr(contest_promo, "ENABLED", True)
+
+
 def _user(database, user_id, username, admin=0):
     database.execute(
         "INSERT INTO users (id, username, password, email, verified, admin) "

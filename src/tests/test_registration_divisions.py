@@ -7,12 +7,19 @@ claiming Junior wrongly costs someone else a prize.
 """
 
 import pytest
+import contest_promo
 from services import registration
 
 PW_HASH = ("pbkdf2:sha256:150000$XoLKRd3I$2dbdacb6a37de2168298e419c6c54e768d2"
            "42aee475aadf1fa9e6c30aa02997f")  # 'CTFOJadmin'
 
 CONTEST = "summer2026"
+
+
+@pytest.fixture(autouse=True)
+def active_promotion(monkeypatch, database):
+    """These tests exercise an explicitly enabled promotion."""
+    monkeypatch.setattr(contest_promo, "ENABLED", True)
 
 
 def _user(database, user_id, username, admin=0):

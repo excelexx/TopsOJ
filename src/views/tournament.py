@@ -7,6 +7,7 @@ from helpers import *  # noqa
 from db import db
 from services.legacy_identity import legacy_display_names
 from services.tournament import compute_tournament_scoreboard
+from services import site_config
 
 api = Blueprint("tournament", __name__)
 
@@ -205,6 +206,11 @@ def resolve_user_inputs(inputs, lookup, id_set, require_team_prefix=False):
 
 @api.route("/<tournament_id>")
 def tournament(tournament_id):
+    archived = site_config.get(db, "archived_tournaments", [])
+    if (isinstance(archived, list)
+            and str(tournament_id) in {str(value) for value in archived}
+            and not check_perm(["ADMIN", "SUPERADMIN", "CONTENT_MANAGER", "SITE_TESTER"])):
+        return render_template("error/404.html"), 404
     data = db.execute("SELECT * FROM tournaments WHERE id=?", tournament_id)
     if len(data)==0:
         flash("Tournament not exists","danger")

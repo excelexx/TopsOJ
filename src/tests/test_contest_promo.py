@@ -6,9 +6,16 @@ these tests pin the public surfaces: the logged-out homepage and the contest
 page itself.
 """
 
+import pytest
 import html
 
 import contest_promo
+
+
+@pytest.fixture(autouse=True)
+def active_promotion(monkeypatch, database):
+    """These tests exercise an explicitly enabled promotion."""
+    monkeypatch.setattr(contest_promo, "ENABLED", True)
 
 
 def _page():
@@ -84,9 +91,9 @@ def test_nav_label_falls_back_to_the_contest_name(monkeypatch):
 
 
 def test_nav_link_is_shown_to_logged_out_visitors_on_other_pages(client):
-    """The nav link takes visitors directly to the finished contest's results."""
+    """The nav link uses the active promotion configuration."""
     body = _text(client.get("/changelog"))
-    assert 'href="/tournament/4">Summer Results</a>' in body
+    assert 'href="/summer">Summer Contest</a>' in body
 
 
 def test_the_old_announced_url_still_reaches_the_contest(client):

@@ -80,7 +80,7 @@
     {% endif %}
     {% if check_perm(["SUPERADMIN"]) %}
     <section class="ao-tile">
-        <h2 class="ao-tile-title">TopsOJ Wrapped Control Room</h2>
+        <h2 class="ao-tile-title">TopsOJ Year in Review Control Room</h2>
         <p class="ao-tile-desc">Release the annual year-in-review experience and preview your own.</p>
         <p class="ao-tile-desc mb-2">
             Status:
@@ -94,12 +94,12 @@
             <form action="/admin/wrapped/release" method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                 {% if release_enabled %}
-                    <button type="submit" class="btn btn-sm btn-outline-danger">Hide TopsOJ Wrapped</button>
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Hide TopsOJ Year in Review</button>
                 {% else %}
-                    <button type="submit" class="btn btn-sm btn-outline-success">Release TopsOJ Wrapped</button>
+                    <button type="submit" class="btn btn-sm btn-outline-success">Release TopsOJ Year in Review</button>
                 {% endif %}
             </form>
-            <a class="btn btn-sm btn-outline-brand" href="/year-in-review?preview=1" role="button">Preview My Wrapped</a>
+            <a class="btn btn-sm btn-outline-brand" href="/year-in-review?preview=1" role="button">Preview My Year in Review</a>
         </div>
     </section>
     {% endif %}

@@ -60,13 +60,17 @@ for (let toggle of document.querySelectorAll(".dark-toggle")) {
 (function() {
     const navbar = document.getElementById("navbar");
     if (!navbar) return;
-    const txt = navbar.getAttribute("data-active");
-    if (!txt) return;
-    // A page whose {% block active %} text matches no nav item used to throw
-    // on the null singleNodeValue, which aborted the rest of this file.
-    const match = document.evaluate(
-        "//*[text()=$t]".replace("$t", JSON.stringify(txt).replace(/"/g, "'")),
-        navbar, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null
-    ).singleNodeValue;
-    if (match) match.classList.add("active");
+    const label = (navbar.getAttribute("data-active") || "").trim();
+    const links = navbar.querySelectorAll("a.nav-link");
+    let selected = false;
+    for (const link of links) {
+        const active = !selected && !!label && link.textContent.trim() === label;
+        link.classList.toggle("active", active);
+        if (active) {
+            link.setAttribute("aria-current", "page");
+            selected = true;
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    }
 })();

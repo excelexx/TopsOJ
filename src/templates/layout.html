@@ -74,7 +74,7 @@
         <a class="skip-link" href="#main-content">Skip to main content</a>
         <nav class="navbar navbar-expand-lg navbar-dark bg-primary" style="position: relative; z-index: 99999;">
             <div class="container-fluid">
-                <a class="navbar-brand growable" href="/"><img src="/static/favicon.png" width="40" height="40" alt="TopsOJ" data-toggle="tooltip" title="Our logo is cool, right?"></a>
+                <a class="navbar-brand growable" href="/"><img src="/static/favicon.png" width="40" height="40" alt="TopsOJ home"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false"
                         aria-label="Toggle navigation">
@@ -90,7 +90,7 @@
                             {% if session.user_id %}<li class="nav-li"><a class="nav-link" href="/my-courses">My Courses</a></li>{% endif %}
                             <li class="nav-li"><a class="nav-link" href="/mathgym/mockgenerator">Mock Generator</a></li>
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
-                            {% if promo %}<li class="nav-li"><a class="nav-link nav-link--promo" href="/tournament/4">Summer Results</a></li>{% endif %}
+                            {% if promo %}<li class="nav-li"><a class="nav-link" href="{{ promo.page_path }}">{{ promo.nav_label }}</a></li>{% endif %}
                             <li class="nav-li"><a class="nav-link" href="/teams">My Team</a></li>
                             {% block contest_leaderboard %}{% endblock %}
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
@@ -126,7 +126,7 @@
                             {% if wrapped_release_enabled and wrapped_available %}
                             <li class="nav-li wrapped-orb-wrapper">
                                 <a class="wrapped-orb {% if wrapped_seen %}wrapped-orb--gentle{% endif %}" href="/year-in-review">
-                                    Wrapped
+                                    Year in Review
                                 </a>
                             </li>
                             {% endif %}
@@ -149,7 +149,7 @@
                             <li class="nav-li"><a class="nav-link" href="/problems">Practice</a></li>
                             <li class="nav-li"><a class="nav-link" href="/courses">Courses</a></li>
                             <li class="nav-li"><a class="nav-link" href="/contests">Contests</a></li>
-                            {% if promo %}<li class="nav-li"><a class="nav-link nav-link--promo" href="/tournament/4">Summer Results</a></li>{% endif %}
+                            {% if promo %}<li class="nav-li"><a class="nav-link" href="{{ promo.page_path }}">{{ promo.nav_label }}</a></li>{% endif %}
                             <li class="nav-li"><a class="nav-link" href="/rankings">Rankings</a></li>
                             <li class="nav-li dropdown" style="position: relative; z-index: 99999;">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
@@ -191,11 +191,11 @@
             <div class="wrapped-modal" id="wrapped-modal" role="dialog" aria-modal="true" aria-labelledby="wrapped-modal-title">
                 <div class="wrapped-modal__content">
                     <span class="wrapped-modal__orb"></span>
-                    <div class="wrapped-modal__badge">TopsOJ Wrapped</div>
+                    <div class="wrapped-modal__badge">TopsOJ Year in Review</div>
                     <h2 id="wrapped-modal-title">Your year, distilled.</h2>
                     <p>Crystal-clear highlights, momentum arcs, and your signature solver persona—crafted into a premium recap.</p>
                     <div class="wrapped-modal__actions">
-                        <a class="btn btn-primary" href="/year-in-review">See my Wrapped</a>
+                        <a class="btn btn-primary" href="/year-in-review">See my Year in Review</a>
                         <button class="btn btn-outline-light" type="button" id="wrapped-modal-dismiss">Not now</button>
                     </div>
                 </div>

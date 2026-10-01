@@ -3,7 +3,7 @@
 Covers the admin console button logic, the problem-todo queue, the global
 submission log and its filters, the user search, the issue-report triage
 endpoint, the announcement create/edit/delete validation paths, the homepage
-editor + preview fallbacks, and the TopsOJ Wrapped release toggle.
+editor + preview fallbacks, and the TopsOJ Year in Review release toggle.
 
 Every test asserts on observable behaviour: status codes, redirect targets,
 rendered page content, JSON payloads, or the on-disk/database state the route
@@ -117,13 +117,13 @@ def test_console_reflects_wrapped_release_state(client, database, tmp_path, monk
     )
 
     resp = client.get("/admin/console")
-    assert b"Release TopsOJ Wrapped" in resp.data
+    assert b"Release TopsOJ Year in Review" in resp.data
 
     release_file.parent.mkdir(parents=True, exist_ok=True)
     release_file.write_text("2026-01-01T00:00:00")
 
     resp = client.get("/admin/console")
-    assert b"Hide TopsOJ Wrapped" in resp.data
+    assert b"Hide TopsOJ Year in Review" in resp.data
 
 
 # ---------------------------------------------------------------------------
@@ -785,10 +785,10 @@ def test_release_wrapped_toggles_the_flag_file(client, database, tmp_path, monke
     followed = client.post("/admin/wrapped/release", follow_redirects=True)
     # Second POST hides it again.
     assert followed.status_code == 200
-    assert b"TopsOJ Wrapped has been hidden from users." in followed.data
+    assert b"TopsOJ Year in Review has been hidden from users." in followed.data
     assert not release_file.exists()
     # The console now offers the release button again.
-    assert b"Release TopsOJ Wrapped" in followed.data
+    assert b"Release TopsOJ Year in Review" in followed.data
 
 
 def test_release_wrapped_flashes_success_on_enable(
@@ -804,8 +804,8 @@ def test_release_wrapped_flashes_success_on_enable(
     resp = client.post("/admin/wrapped/release", follow_redirects=True)
 
     assert resp.status_code == 200
-    assert b"TopsOJ Wrapped is now live for users." in resp.data
-    assert b"Hide TopsOJ Wrapped" in resp.data
+    assert b"TopsOJ Year in Review is now live for users." in resp.data
+    assert b"Hide TopsOJ Year in Review" in resp.data
 
 
 def test_release_wrapped_is_superadmin_only(client, database, tmp_path, monkeypatch):

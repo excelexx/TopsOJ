@@ -1859,30 +1859,6 @@ input:-webkit-autofill:active{
     transition: color 0.2s ease;
 }
 
-/* Contest promotion link — the nav is maroon, so a cream chip is what reads as
-   "new" here rather than another colour. Defined in style.css (not the page CSS)
-   because the nav renders on every page. */
-.nav-link--promo {
-    color: var(--structure) !important;
-    background: #f4f1ea;
-    font-weight: 800;
-    padding-left: var(--sp-3) !important;
-    padding-right: var(--sp-3) !important;
-    margin: 0 var(--sp-2);
-    box-shadow: 3px 3px 0 rgba(28, 26, 23, 0.55);
-}
-
-.nav-link--promo:hover,
-.nav-link--promo:focus-visible {
-    color: var(--brand-darker) !important;
-    background: var(--rose);
-}
-
-/* The shared underline sweep would cut through the chip. */
-.nav-link--promo:not(.dropdown-toggle)::after {
-    display: none;
-}
-
 .navbar-nav .nav-link.active {
     font-weight: bold;
     color: white !important;

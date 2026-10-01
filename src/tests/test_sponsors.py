@@ -6,9 +6,17 @@ size modifier its tier resolves to are worth pinning. Neither surface is behind
 a login, so these all run logged out.
 """
 
+import pytest
+import contest_promo
 import html
 
 import sponsors
+
+
+@pytest.fixture(autouse=True)
+def active_promotion(monkeypatch, database):
+    """These tests exercise an explicitly enabled promotion."""
+    monkeypatch.setattr(contest_promo, "ENABLED", True)
 
 
 def _text(response):
