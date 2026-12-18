@@ -229,26 +229,27 @@ def get_filtered_problems(
         selectable_query = string_CTE + selectable_query
 
     # 2. 排序
+    order_clause = None
     if order_type:
         reverse = order_type[0] == '-'
-        if reverse:
-            order_type = order_type[1:]
-        if order_type == "name":
-            query += " ORDER BY p.name"
-        elif order_type == "category":
-            query += " ORDER BY category"
-        elif order_type == "points":
-            query += " ORDER BY p.point_value"
-        elif order_type == "solves":
-            query += " ORDER BY sols"
-        elif order_type == "upvotes":
+        order_key = order_type[1:] if reverse else order_type
+        if order_key == "name":
+            order_clause = "ORDER BY p.name"
+        elif order_key == "category":
+            order_clause = "ORDER BY category"
+        elif order_key == "points":
+            order_clause = "ORDER BY p.point_value"
+        elif order_key == "solves":
+            order_clause = "ORDER BY sols"
+        elif order_key == "upvotes":
             ensure_problem_upvotes_table(db)
-            query += " ORDER BY (SELECT COUNT(*) FROM problem_upvotes WHERE problem_id=p.id)"
-        elif order_type == "difficulty":
+            order_clause = "ORDER BY (SELECT COUNT(*) FROM problem_upvotes WHERE problem_id=p.id)"
+        elif order_key == "difficulty":
             ensure_difficulty_votes_table(db)
-            query += " ORDER BY (SELECT AVG(difficulty) FROM problem_difficulty_votes WHERE problem_id=p.id)"
-        query += " DESC" if reverse else " ASC"
-    else:
+            order_clause = "ORDER BY (SELECT AVG(difficulty) FROM problem_difficulty_votes WHERE problem_id=p.id)"
+        if order_clause:
+            query += f" {order_clause} {'DESC' if reverse else 'ASC'}"
+    if not order_clause:
         query += " ORDER BY p.id ASC"
 
     # 3. 执行

@@ -217,7 +217,7 @@ def inject_sponsors():
 def inject_wrapped_context():
     release_enabled = annual_report_release_enabled()
     eligible = False
-    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2026)
     if session.get("user_id") and release_enabled:
         eligible = session.get("wrapped_eligible")
         if eligible is None:
@@ -695,7 +695,7 @@ def clock_tool():
 @app.route("/year-in-review")
 @login_required
 def year_in_review():
-    year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    year = app.config.get("ANNUAL_REPORT_YEAR", 2026)
     preview = request.args.get("preview") == "1"
     if not preview and not annual_report_release_enabled():
         return redirect("/")
@@ -974,7 +974,7 @@ def login():
     session["perms"] = set([x["perm_id"] for x in perms])
     session["auth_version"] = rows[0].get("auth_version", 1)
     app.session_interface.regenerate(session)
-    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2026)
     seen_wrapped = user_has_seen_wrapped(rows[0]["id"], report_year)
     session["wrapped_seen"] = seen_wrapped
     session["wrapped_pending"] = not seen_wrapped
@@ -1127,7 +1127,7 @@ def confirm_register(token):
     session["perms"] = set([x["perm_id"] for x in perms])
     session["auth_version"] = user.get("auth_version", 1)
     app.session_interface.regenerate(session)
-    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2026)
     seen_wrapped = user_has_seen_wrapped(user["id"], report_year)
     session["wrapped_seen"] = seen_wrapped
     session["wrapped_pending"] = not seen_wrapped

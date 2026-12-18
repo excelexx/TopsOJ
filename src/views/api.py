@@ -7,7 +7,7 @@ from application import limiter
 from flask_limiter.util import get_remote_address
 
 from helpers import *  # noqa
-from db import db
+from db import db, problem_db
 from datetime import datetime, timezone
 from collections import defaultdict
 from zoneinfo import ZoneInfo
@@ -181,7 +181,7 @@ def api_documentation():
 def annual_report(year):
     time_zone = "America/New_York"
     uid = get_user_id()
-    supported_years = ["2025", "2024"]
+    supported_years = ["2026", "2025", "2024"]
     if year in supported_years:
         year = int(year)
     else:
@@ -1032,25 +1032,35 @@ def get_problems():
         minPoints = 1
 
     # 2. 解析高级过滤参数
-    title = request.form.get("title")
-    category = request.form.get("category")
-    order_type = request.form.get("order")
+    title = request.form.get("title") or None
+    category = request.form.get("category") or None
+    order_type = request.form.get("order") or None
     silly = request.form.get("silly") == "true"
     bookmarked = request.form.get("bookmarked") == "true"
-    
+
     keywords_raw = request.form.get("keywords")
-    keywords = keywords_raw.split(" ") if keywords_raw else None
+    keywords = (keywords_raw.split() or None) if keywords_raw else None
 
     # 支持传递 JSON 格式的 tags 或 逗号分隔的字符串
     tags_raw = request.form.get("tags")
     tags = None
     if tags_raw:
+        parsed_tags = None
         try:
-            tags = json.loads(tags_raw)
+            parsed_tags = json.loads(tags_raw)
         except json.JSONDecodeError:
-            tags = [t.strip() for t in tags_raw.split(",") if t.strip()]
-        if not tags or tags == ["None"]:
+            parsed_tags = None
+        if isinstance(parsed_tags, str):
+            parsed_tags = [parsed_tags]
+        if parsed_tags is None:
+            parsed_tags = [t.strip() for t in tags_raw.split(",") if t.strip()]
+        if not isinstance(parsed_tags, list):
+            return json_fail("Invalid tags filter", 400)
+        parsed_tags = [t.strip() for t in parsed_tags if isinstance(t, str) and t.strip()]
+        if not parsed_tags or parsed_tags == ["None"]:
             tags = None
+        else:
+            tags = parsed_tags
 
     # 3. 用户身份与状态解析
     user_id = get_user_id()
@@ -1072,7 +1082,7 @@ def get_problems():
                 uid=user_id,
             )
         ]
-        is_admin = check_perm(["ADMIN", "SUPERADMIN"])
+        is_admin = api_perm(["ADMIN", "SUPERADMIN"])
 
     # 4. 核心调用：复用通用过滤引擎
     result = get_filtered_problems(

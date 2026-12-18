@@ -155,7 +155,7 @@ INSTANCER_HOST = _env_str("TOPSOJ_INSTANCER_HOST", "http://ctfoj.instancer:8080"
 ANNUAL_REPORT_YEAR controls which year is shown in the TopsOJ Wrapped experience.
 ANNUAL_REPORT_RELEASE_FILE stores a flag file that indicates the feature is live.
 """
-ANNUAL_REPORT_YEAR = 2025
+ANNUAL_REPORT_YEAR = 2026
 ANNUAL_REPORT_RELEASE_FILE = "metadata/annual_report_release.txt"
 
 """
