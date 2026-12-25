@@ -222,7 +222,7 @@ def inject_sponsors():
 def inject_wrapped_context():
     release_enabled = annual_report_release_enabled()
     eligible = False
-    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2026)
     if session.get("user_id") and release_enabled:
         eligible = session.get("wrapped_eligible")
         if eligible is None:
@@ -704,7 +704,7 @@ def clock_tool():
 @app.route("/year-in-review")
 @login_required
 def year_in_review():
-    year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    year = app.config.get("ANNUAL_REPORT_YEAR", 2026)
     preview = request.args.get("preview") == "1"
     if not preview and not annual_report_release_enabled():
         return redirect("/")
@@ -986,7 +986,7 @@ def login():
     session["perms"] = set([x["perm_id"] for x in perms])
     session["auth_version"] = rows[0].get("auth_version", 1)
     app.session_interface.regenerate(session)
-    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2026)
     seen_wrapped = user_has_seen_wrapped(rows[0]["id"], report_year)
     session["wrapped_seen"] = seen_wrapped
     session["wrapped_pending"] = not seen_wrapped
@@ -1139,7 +1139,7 @@ def confirm_register(token):
     session["perms"] = set([x["perm_id"] for x in perms])
     session["auth_version"] = user.get("auth_version", 1)
     app.session_interface.regenerate(session)
-    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2025)
+    report_year = app.config.get("ANNUAL_REPORT_YEAR", 2026)
     seen_wrapped = user_has_seen_wrapped(user["id"], report_year)
     session["wrapped_seen"] = seen_wrapped
     session["wrapped_pending"] = not seen_wrapped
@@ -2678,34 +2678,18 @@ app.jinja_env.globals.update(problems_url=problems_url)
 
 @app.route('/problems')
 def problems():
-    silly = request.args.get("silly", default="false")
-    if silly == 'true':
-        silly = True
-    else:
-        silly = False
+    silly = request.args.get("silly", default="false") == 'true'
+    bookmarked = request.args.get("bookmarked", default="false") == 'true'
 
-    bookmarked = request.args.get("bookmarked", default="false")
-    if bookmarked == 'true':
-        bookmarked = True
-    else:
-        bookmarked = False
-
-    keywords = request.args.get("keywords", default="")
-    original = keywords
+    keywords_str = request.args.get("keywords", default="")
+    original = keywords_str
+    keywords_list = keywords_str.split(" ") if keywords_str.strip() else None
 
     page = (parse_page(request.args.get("page")) - 1) * 50
 
-    category = request.args.get("category")
-    if not category:
-        category = None
+    category = request.args.get("category") or None
+    title = request.args.get("title") or None
 
-    title = request.args.get("title")
-    if not title:
-        title = None
-
-    # A half-open range is a normal thing for a user to ask for, so fill in the
-    # missing side from the slider bounds instead of rejecting the request. A
-    # non-numeric bound used to raise ValueError here and return a 500.
     points_ub = request.args.get("pub")
     points_lb = request.args.get("plb")
     if not points_ub and not points_lb:
@@ -2723,9 +2707,6 @@ def problems():
         if points_lb > points_ub:
             points_lb, points_ub = points_ub, points_lb
 
-    # The filter form submits one `tags` pair per checked box, so a plain
-    # getlist() is the common case. Single-value links stay on the older
-    # JSON / comma-separated path so bookmarks and saved filters keep working.
     tag_values = request.args.getlist("tags")
     if len(tag_values) > 1:
         parsed_tags = [tag.strip() for tag in tag_values if tag.strip()]
@@ -2752,17 +2733,11 @@ def problems():
             else:
                 tags = parsed_tags
 
-    nosolve = request.args.get("nosolves")
-    if not nosolve:
-        nosolve = None
-    else:
-        nosolve = bool(nosolve)
+    # 保存用于前端UI的状态
+    selected_tags = set(tags) if tags else set()
 
-    clienthidesolves = request.args.get("clienthidesolves")
-    if not clienthidesolves:
-        clienthidesolves = None
-    else:
-        clienthidesolves = bool(clienthidesolves)
+    nosolve = bool(request.args.get("nosolves"))
+    clienthidesolves = bool(request.args.get("clienthidesolves"))
 
     user_data_filters = {
         "bookmarked": bookmarked,
@@ -2773,22 +2748,7 @@ def problems():
         flash("You need to log in to use user-specific filters.", "danger")
         return redirect("/login")
 
-    order_type = request.args.get("order")
-    if not order_type:
-        order_type = None
-
-    solved_data = (
-        db.execute(
-            "SELECT problem_id FROM problem_solved WHERE user_id=:uid",
-            uid=session["user_id"],
-        )
-        if session.get("user_id")
-        else []
-    )
-    solved = set()
-    selected_tags = set()
-    for row in solved_data:
-        solved.add(row["problem_id"])
+    order_type = request.args.get("order") or None
 
     organizations = {
         row["org_id"]
@@ -2798,212 +2758,54 @@ def problems():
         )
     }
 
-    # create query
-    args = []
-    query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
-    count_query = "SELECT COUNT(*) AS cnt FROM problems p"
-    selectable_query = "SELECT DISTINCT p.id FROM problems p"
-    CTE = []
-    modifier = " WHERE (draft=0"
+    # 1. 明确定义 is_admin 
+    is_admin = check_perm(["ADMIN", "SUPERADMIN"])
 
-    if silly:
-        CTE.insert(
-            0,
-            """wrong AS (
-                SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date
-                FROM submissions
-                GROUP BY user_id, problem_id)""",
+    # 将网页端的 clienthidesolves 映射为通用 API 的 solved_status
+    solved_status = None
+    if clienthidesolves:
+        solved_status = False
+
+    # 调用通用查询函数
+    result = get_filtered_problems(
+        db=db,
+        problem_db=problem_db,
+        user_id=session.get("user_id"),
+        is_admin=is_admin,
+        organizations=list(organizations),
+        offset=page,
+        limit=50,  # Web 端固定每页 50 题
+        silly=silly,
+        bookmarked=bookmarked,
+        keywords=keywords_list if keywords_list else None,
+        category=category,
+        title=title,
+        points_lb=points_lb,
+        points_ub=points_ub,
+        tags=tags,
+        nosolve=nosolve,            # 传回“全站无人解出”的参数
+        solved_status=solved_status, # “当前用户未解出”的状态
+        order_type=order_type
+    )
+    
+    data = result['data']
+    length = result['total_count'] # 这里已经是整数了
+    selectable_problems = result['selectable_problems']
+
+    # An empty result set renders the template's empty state. Redirecting here
+    # would loop forever on /problems itself when nothing is visible.
+
+    # ========= 注意：这里删除了原来一大段重复获取 tag/diff 的 db.execute 代码，因为封装好的函数里已经做了 =========
+
+    solved_data = (
+        db.execute(
+            "SELECT problem_id FROM problem_solved WHERE user_id=:uid",
+            uid=session["user_id"],
         )
-        query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
-        count_query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
-        selectable_query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
-        args.append(session['user_id'])
-        modifier += " AND wrong.correct=0 AND wrong.user_id=?"
-
-    if bookmarked:
-        CTE.insert(
-            0,
-            """bm AS (
-                SELECT pid FROM bookmarks WHERE uid=?)""",
-        )
-        query += " INNER JOIN bm ON bm.pid=p.id"
-        count_query += " INNER JOIN bm ON bm.pid=p.id"
-        selectable_query += " INNER JOIN bm ON bm.pid=p.id"
-        args.insert(0, session['user_id'])
-
-    if keywords != "":
-        original = keywords
-        keywords = keywords.split(" ")
-
-        # Case-insensitive keyword match (keywords are stored verbatim), matching
-        # the title search below which also LOWER()s both sides.
-        problems = problem_ids_for_keywords(problem_db, keywords)
-
-        modifier += " AND p.id IN (?)"
-        args.append(problems)
-
-    if category is not None:
-        modifier += " AND category=?"
-        args.append(category)
-    if title is not None:
-        modifier += " AND (LOWER(p.name) LIKE ? OR LOWER(p.id) LIKE ?)"
-        processed = '%' + title.lower() + '%'
-        args += [processed, processed]
-    if points_ub is not None and points_lb is not None:
-        modifier += " AND p.point_value BETWEEN ? AND ?"
-        args += [points_lb, points_ub]
-    if tags is not None:
-        query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
-        query += " LEFT JOIN tags t ON pt.tag_id = t.id"
-        count_query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
-        count_query += " LEFT JOIN tags t ON pt.tag_id = t.id"
-        selectable_query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
-        selectable_query += " LEFT JOIN tags t ON pt.tag_id = t.id"
-        modifier += " AND t.name IN (?)"
-        args.append(tags)
-        selected_tags = set(tags)
-    if nosolve is not None and nosolve:
-        count_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
-        selectable_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
-        modifier += " AND problem_solved.problem_id IS NULL"
-    if clienthidesolves is not None and clienthidesolves:
-        CTE.insert(
-            0,
-            """user_solved AS (
-                        SELECT * FROM problem_solved WHERE user_id=?)""",
-        )
-        args.insert(0, session['user_id'])
-        count_query += " LEFT JOIN user_solved ON user_solved.problem_id=p.id"
-        query += " LEFT JOIN user_solved ON user_solved.problem_id=p.id"
-        selectable_query += " LEFT JOIN user_solved ON user_solved.problem_id=p.id"
-        modifier += " AND user_solved.problem_id IS NULL"
-
-    if not check_perm(["ADMIN", "SUPERADMIN"]):
-        modifier += " AND (p.private=0"
-        if organizations:
-            modifier += " OR p.private_org IN (?))"
-            args.append(list(organizations))
-        else:
-            modifier += ")"
-
-    query += modifier + ')'
-    count_query += modifier + ')'
-    selectable_query += modifier + ')'
-    query += " GROUP BY p.id"
-    string_CTE = "WITH"
-
-    if len(CTE) > 0:
-        for i in CTE:
-            string_CTE += ' ' + i
-            if i != CTE[-1]:
-                string_CTE += ','
-            string_CTE += ' '
-        count_query = string_CTE + count_query
-        query = string_CTE + query
-        selectable_query = string_CTE + selectable_query
-
-    if order_type:
-        reverse = order_type[0] == '-'
-        if reverse:
-            order_type = order_type[1:]
-        if order_type == "name":
-            query += " ORDER BY p.name"
-        elif order_type == "category":
-            query += " ORDER BY category"
-        elif order_type == "points":
-            query += " ORDER BY p.point_value"
-        elif order_type == "solves":
-            query += " ORDER BY sols"
-        elif order_type == "upvotes":
-            # Top-rated sort. Correlated subquery (not a JOIN) so it can't
-            # fan out the existing COUNT(sols) aggregate; use order=-upvotes
-            # for most-upvoted first.
-            ensure_problem_upvotes_table(db)
-            query += (
-                " ORDER BY (SELECT COUNT(*) FROM problem_upvotes WHERE problem_id=p.id)"
-            )
-        elif order_type == "difficulty":
-            # Community difficulty; order=-difficulty for hardest first
-            # (unrated problems sort last under DESC).
-            ensure_difficulty_votes_table(db)
-            query += (
-                " ORDER BY (SELECT AVG(difficulty) FROM "
-                "problem_difficulty_votes WHERE problem_id=p.id)"
-            )
-        query += " DESC" if reverse else " ASC"
-    else:
-        reverse = False
-        query += " ORDER BY p.id ASC"
-
-    selectable_problems = [row['id'] for row in db.execute(selectable_query, *args)]
-
-    query += " LIMIT 50 OFFSET ?"
-    paged_args = list(args)
-    paged_args.append(page)
-    data = db.execute(query, *paged_args)
-    length = db.execute(count_query, *args)
-
-    # Dead guard: db.execute() returns a list of row dicts, so this compares a
-    # list against an int and is never true (further down the same list is
-    # unpacked with length[0]['cnt']). An empty result set is handled by the
-    # template's empty state instead.
-    if length == 0:  # pragma: no cover
-        flash('No such problems exist.', 'warning')
-        return redirect("/problems")
-
-    if data:
-        problem_ids = [row['id'] for row in data]
-        tag_rows = db.execute(
-            (
-                "SELECT pt.problem_id, t.name FROM problem_tags pt "
-                "JOIN tags t ON pt.tag_id = t.id "
-                "WHERE pt.problem_id IN (?)"
-            ),
-            problem_ids,
-        )
-        tag_map = {}
-        for row in tag_rows:
-            tag_map.setdefault(row['problem_id'], []).append(row['name'])
-
-        # Batch-fetch community difficulty (avg + count) and like counts for the
-        # page's rows so the listing can show/sort them without an N+1.
-        ensure_difficulty_votes_table(db)
-        ensure_problem_upvotes_table(db)
-        diff_map = {
-            r['problem_id']: (r['avg'], r['cnt'])
-            for r in db.execute(
-                (
-                    "SELECT problem_id, AVG(difficulty) AS avg, COUNT(*) AS cnt "
-                    "FROM problem_difficulty_votes WHERE problem_id IN (?) "
-                    "GROUP BY problem_id"
-                ),
-                problem_ids,
-            )
-        }
-        upvote_map = {
-            r['problem_id']: r['cnt']
-            for r in db.execute(
-                (
-                    "SELECT problem_id, COUNT(*) AS cnt FROM problem_upvotes "
-                    "WHERE problem_id IN (?) GROUP BY problem_id"
-                ),
-                problem_ids,
-            )
-        }
-        for row in data:
-            row['tags'] = sorted(tag_map.get(row['id'], []))
-            avg, cnt = diff_map.get(row['id'], (None, 0))
-            row['difficulty_avg'] = round(avg, 1) if avg is not None else None
-            row['difficulty_count'] = cnt
-            row['upvotes'] = upvote_map.get(row['id'], 0)
-    # Unreachable body: this branch is only taken when `data` is falsy, i.e.
-    # an empty list, so iterating it can never yield a row.
-    else:  # pragma: no cover
-        for row in data:
-            row['tags'] = []
-            row['difficulty_avg'] = None
-            row['difficulty_count'] = 0
-            row['upvotes'] = 0
+        if session.get("user_id")
+        else []
+    )
+    solved = {row["problem_id"] for row in solved_data}
 
     categories = db.execute(
         "SELECT DISTINCT category FROM problems WHERE draft=0 OR private_org IN (?)",
@@ -3012,53 +2814,35 @@ def problems():
     categories.sort(key=lambda x: x['category'])
 
     is_ongoing_contest = False
-    if check_perm(["ADMIN", "SUPERADMIN"]):
+    if is_admin:
         is_ongoing_contest = len(
             db.execute(
-                (
-                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-                    "start <= datetime('now') ORDER BY end DESC"
-                )
+                "SELECT id AS n FROM contests WHERE end > datetime('now') AND start <= datetime('now') ORDER BY end DESC"
             )
         )
     else:
-        org_ids = [
-            row["org_id"]
-            for row in db.execute(
-                "SELECT org_id FROM organization_members WHERE user_id=:uid",
-                uid=session.get("user_id", 0),
-            )
-        ]
+        org_ids = list(organizations)
         is_ongoing_contest = len(
             db.execute(
-                (
-                    "SELECT id AS n FROM contests WHERE end > datetime('now') AND "
-                    "start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC"
-                ),
+                "SELECT id AS n FROM contests WHERE end > datetime('now') AND start <= datetime('now') AND (private = 0 OR private_org IN (:orgs)) ORDER BY end DESC",
                 orgs=org_ids,
             )
         )
 
     attempted = (
         db.execute(
-            "SELECT DISTINCT problem_id FROM submissions WHERE correct=0 "
-            "AND user_id=:uid",
+            "SELECT DISTINCT problem_id FROM submissions WHERE correct=0 AND user_id=:uid",
             uid=session["user_id"],
         )
         if session.get("user_id")
         else []
     )
-    incorrect = set(
-        [val['problem_id'] for val in attempted if val['problem_id'] not in solved]
-    )
+    incorrect = {val['problem_id'] for val in attempted if val['problem_id'] not in solved}
+    
     tags_raw = db.execute(
-        (
-            "SELECT DISTINCT tags.name FROM tags "
-            "JOIN problem_tags ON tags.id = problem_tags.tag_id;"
-        )
+        "SELECT DISTINCT tags.name FROM tags JOIN problem_tags ON tags.id = problem_tags.tag_id;"
     )
     all_tags = ["None"] + sorted([val['name'] for val in tags_raw])
-    length = length[0]['cnt']
     # Site-wide counters and widgets below are identical for every visitor and
     # were ~60% of this page's time (full scans of submissions on every hit,
     # mostly for crawlers). Share them per worker for a minute.
@@ -3091,6 +2875,7 @@ def problems():
     empty_problems = total_problems - submitted_problems
     plb = points_lb if points_lb else 1
     pub = points_ub if points_ub else 10
+    
     show_tags = (
         db.execute(
             "SELECT show_global_tags FROM users WHERE id=:uid", uid=session["user_id"]
@@ -3114,7 +2899,7 @@ def problems():
 
     visibility_filter = ""
     visibility_args = []
-    if not check_perm(["ADMIN", "SUPERADMIN"]):
+    if not is_admin:
         visibility_filter = " AND (p.private=0"
         if organizations:
             visibility_filter += " OR p.private_org IN (?))"
@@ -3128,11 +2913,6 @@ def problems():
     )
     recent_problems = db.execute(recent_problems_query, *visibility_args)
 
-    # Single-pass first-attempt lookup: with a lone MIN() aggregate, SQLite
-    # takes the bare s.correct from the row holding the minimum, i.e. the
-    # user's first submission. The former self-join re-scanned the whole CTE
-    # per incorrect submission (O(N*M)), which stalled this page for minutes
-    # once submissions grew past ~100k rows.
     most_sillied_query = f"""
         WITH first_attempts AS (
             SELECT s.problem_id, s.user_id, MIN(s.rowid) AS first_rowid,
@@ -3175,9 +2955,6 @@ def problems():
 
     recommended_problems = []
     if session.get('user_id'):
-        # Same visibility the rest of this page applies, so a recommendation
-        # never points at a draft or someone else's private problem. Five to
-        # match the neighbouring widgets.
         recommended_problems = problem_recommend.fetch_user_interest(
             session.get('user_id'), k=5, org_ids=organizations
         )
@@ -3188,9 +2965,6 @@ def problems():
         data=data,
         solved=solved,
         length=-(-length // 50),
-        # How many problems the active filters actually matched. total_problems
-        # is the site-wide count and does not move when a filter is applied, so
-        # using it for "total results" reported 13k matches on a 5-row page.
         matching_problems=length,
         mobile_submit_count=mobile_submit_count,
         categories=categories,
@@ -3211,10 +2985,6 @@ def problems():
         points_min=POINTS_MIN,
         points_max=POINTS_MAX,
         sort_options=PROBLEM_SORT_OPTIONS,
-        # Echoed back so the filter form can re-check its own boxes without JS.
-        # Read from request.args rather than order_type: the latter has already
-        # had its leading "-" stripped while building the ORDER BY clause, so it
-        # no longer carries the sort direction the form needs to re-select.
         order=request.args.get("order"),
         silly=silly,
         bookmarked=bookmarked,

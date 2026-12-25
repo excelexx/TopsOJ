@@ -656,6 +656,49 @@ def _index_target_table(statement: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# problemdatabase.db (keyword search index)
+# ---------------------------------------------------------------------------
+# services/search.py looks keywords up with
+#     SELECT DISTINCT problem_id FROM problems WHERE LOWER(keyword) IN (?)
+# The plain idx_keyword index on (keyword) cannot serve LOWER(keyword), so that
+# query full-scans problemdatabase.db. This expression index turns it into an
+# index search without touching the table.
+PROBLEM_DB_KEYWORD_INDEX = "idx_problems_lower_keyword_problem_id"
+PROBLEM_DB_KEYWORD_INDEX_SQL = (
+    f"CREATE INDEX IF NOT EXISTS {PROBLEM_DB_KEYWORD_INDEX} "
+    "ON problems (LOWER(keyword), problem_id)"
+)
+
+
+def plan_and_apply_problem_db(conn: sqlite3.Connection, dry_run: bool) -> List[str]:
+    """Add the case-insensitive keyword index to problemdatabase.db."""
+    if not table_exists(conn, "problems"):
+        return []
+    if index_exists(conn, PROBLEM_DB_KEYWORD_INDEX):
+        return []
+    if not dry_run:
+        conn.execute(PROBLEM_DB_KEYWORD_INDEX_SQL)
+        conn.execute("ANALYZE problems")
+    return [f"problemdatabase: create index {PROBLEM_DB_KEYWORD_INDEX}"]
+
+
+def _run_migration(database: Path, planner, dry_run: bool) -> List[str]:
+    conn = connect(database)
+    try:
+        changes = planner(conn, dry_run=dry_run)
+        if dry_run:
+            conn.rollback()
+        else:
+            conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+    return changes
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 def parse_args(argv=None) -> argparse.Namespace:
@@ -668,6 +711,9 @@ def parse_args(argv=None) -> argparse.Namespace:
                    help="Skip the confirmation prompt.")
     p.add_argument("--dry-run", action="store_true",
                    help="Report what would change without writing anything.")
+    p.add_argument("--problem-database", type=Path, default=None,
+                   help="Path to problemdatabase.db (default: problemdatabase.db "
+                        "next to --database; skipped when absent)")
     p.add_argument("--no-backup", action="store_true",
                    help="Do NOT snapshot the database before migrating "
                         "(default: a *.bak-<timestamp> copy is created first).")
@@ -698,18 +744,20 @@ def main(argv=None) -> int:
         else:
             print("No backup created (database missing or empty).")
 
-    conn = connect(args.database)
-    try:
-        changes = plan_and_apply(conn, dry_run=args.dry_run)
-        if args.dry_run:
-            conn.rollback()
-        else:
-            conn.commit()
-    except Exception:
-        conn.rollback()
-        raise
-    finally:
-        conn.close()
+    changes = _run_migration(args.database, plan_and_apply, args.dry_run)
+
+    problem_db = args.problem_database or args.database.parent / "problemdatabase.db"
+    if problem_db.exists() and problem_db.resolve() != args.database.resolve():
+        pending = _run_migration(problem_db, plan_and_apply_problem_db, True)
+        if pending and not args.dry_run:
+            if not args.no_backup:
+                pdb_backup = backup_database(problem_db)
+                if pdb_backup:
+                    print(f"Backup created: {pdb_backup}")
+            pending = _run_migration(problem_db, plan_and_apply_problem_db, False)
+        changes += pending
+    elif args.problem_database is not None:
+        raise SystemExit(f"Problem database not found: {problem_db}")
 
     verb = "Would apply" if args.dry_run else "Applied"
     if changes:

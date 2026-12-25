@@ -127,3 +127,56 @@ def test_migration_script_entrypoint(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", [migrate.__file__, "--database", str(missing), "--yes"])
     with pytest.raises(SystemExit):
         runpy.run_path(migrate.__file__, run_name="__main__")
+
+
+def _make_problem_db(path):
+    conn = sqlite3.connect(path)
+    conn.execute("CREATE TABLE problems (problem_id INTEGER, keyword TEXT)")
+    conn.execute("CREATE INDEX idx_keyword ON problems(keyword)")
+    conn.executemany("INSERT INTO problems VALUES (?, ?)", [(1, "Triangle"), (2, "circle")])
+    conn.commit()
+    conn.close()
+
+
+def test_main_adds_keyword_index_to_sibling_problem_db_idempotently(tmp_path, capsys):
+    main_db = tmp_path / "database.db"
+    sqlite3.connect(main_db).close()
+    pdb = tmp_path / "problemdatabase.db"
+    _make_problem_db(pdb)
+
+    assert migrate.main(["--database", str(main_db), "--yes", "--no-backup"]) == 0
+    conn = sqlite3.connect(pdb)
+    assert migrate.index_exists(conn, migrate.PROBLEM_DB_KEYWORD_INDEX)
+    plan = conn.execute(
+        "EXPLAIN QUERY PLAN SELECT DISTINCT problem_id FROM problems WHERE LOWER(keyword) IN (?)",
+        ("triangle",),
+    ).fetchall()
+    assert any(migrate.PROBLEM_DB_KEYWORD_INDEX in str(row) for row in plan)
+    conn.close()
+
+    # The full schema migration still runs on database.db.
+    conn = sqlite3.connect(main_db)
+    assert migrate.table_exists(conn, "pvp_user")
+    conn.close()
+
+    capsys.readouterr()
+    migrate.main(["--database", str(main_db), "--dry-run"])
+    assert "already up to date" in capsys.readouterr().out
+
+
+def test_problem_db_dry_run_does_not_create_index(tmp_path):
+    pdb = tmp_path / "problemdatabase.db"
+    _make_problem_db(pdb)
+    conn = migrate.connect(pdb)
+    assert migrate.plan_and_apply_problem_db(conn, dry_run=True)
+    assert not migrate.index_exists(conn, migrate.PROBLEM_DB_KEYWORD_INDEX)
+    conn.close()
+
+
+def test_main_without_problem_db_only_migrates_main_db(tmp_path):
+    main_db = tmp_path / "database.db"
+    sqlite3.connect(main_db).close()
+    assert migrate.main(["--database", str(main_db), "--yes", "--no-backup"]) == 0
+    assert not (tmp_path / "problemdatabase.db").exists()
+    with pytest.raises(SystemExit):
+        migrate.main(["--database", str(main_db), "--yes", "--problem-database", str(tmp_path / "nope.db")])

@@ -8,7 +8,7 @@ from services import ratelimit
 from flask_limiter.util import get_remote_address
 
 from helpers import *  # noqa
-from db import db
+from db import db, problem_db
 from datetime import datetime, timezone
 from collections import defaultdict
 from zoneinfo import ZoneInfo
@@ -183,7 +183,7 @@ def api_documentation():
 def annual_report(year):
     time_zone = "America/New_York"
     uid = get_user_id()
-    supported_years = ["2025", "2024"]
+    supported_years = ["2026", "2025", "2024"]
     if year in supported_years:
         year = int(year)
     else:
@@ -994,107 +994,125 @@ def pvp_leaderboard():
 # @api_login_required
 @csrf.exempt
 def get_problems():
-    # currently supported parameters:
-    # 1. title: string, could be null
-    # 2. page: int, could be null
-    # 3. solved: true/false, could be null (if not logged in: automatically null)
-    # 4. maxPoints: int, could be null, default 10, inclusive, should be between 1 and 10 inclusive
-    # 5. minPoints: int, could be null, default 1, inclusive, should be between 1 and 10 inclusive. If minPoints>maxPoints, minPoints = maxPoints
-
-    # return format:
-    '''
-    {
-        'status': 'success',
-        'data': {
-            'problems': [
-                {'id': 'helloworld', 'name': 'Hello, World!', 'solved': 1 or 0 or null when not loggin in, 'point_value': int},
-                ...
-            ],
-            'length': [{'cnt': 8346}]
-        }
-    }
-    '''
-
-    title = request.form.get("title")
-    page = request.form.get("page")
-    maxPoints = request.form.get("maxPoints")
-    minPoints = request.form.get("minPoints")
-
+    # 1. 解析基础分页与积分区间
     try:
-        page = int(page)
-        page = max(1, page)
-    except:
+        page = max(1, int(request.form.get("page", 1)))
+    except ValueError:
         page = 1
-    page = (page - 1) * 10
+    offset = (page - 1) * 10  # API 端规定每页 10 题
 
     try:
-        maxPoints = int(maxPoints)
-        maxPoints = min(10, max(1, maxPoints))
-    except:
+        maxPoints = min(10, max(1, int(request.form.get("maxPoints", 10))))
+    except ValueError:
         maxPoints = 10
 
     try:
-        minPoints = int(minPoints)
-        minPoints = min(maxPoints, max(1, minPoints))
-    except:
+        minPoints = min(maxPoints, max(1, int(request.form.get("minPoints", 1))))
+    except ValueError:
         minPoints = 1
 
-    solved = request.form.get("solved")
-    # none -> no limit, true -> only solved, false -> only unsolved
+    # 2. 解析高级过滤参数
+    title = request.form.get("title") or None
+    category = request.form.get("category") or None
+    order_type = request.form.get("order") or None
+    silly = request.form.get("silly") == "true"
+    bookmarked = request.form.get("bookmarked") == "true"
+
+    keywords_raw = request.form.get("keywords")
+    keywords = (keywords_raw.split() or None) if keywords_raw else None
+
+    # 支持传递 JSON 格式的 tags 或 逗号分隔的字符串
+    tags_raw = request.form.get("tags")
+    tags = None
+    if tags_raw:
+        parsed_tags = None
+        try:
+            parsed_tags = json.loads(tags_raw)
+        except json.JSONDecodeError:
+            parsed_tags = None
+        if isinstance(parsed_tags, str):
+            parsed_tags = [parsed_tags]
+        if parsed_tags is None:
+            parsed_tags = [t.strip() for t in tags_raw.split(",") if t.strip()]
+        if not isinstance(parsed_tags, list):
+            return json_fail("Invalid tags filter", 400)
+        parsed_tags = [t.strip() for t in parsed_tags if isinstance(t, str) and t.strip()]
+        if not parsed_tags or parsed_tags == ["None"]:
+            tags = None
+        else:
+            tags = parsed_tags
+
+    # 3. 用户身份与状态解析
     user_id = get_user_id()
+    solved_raw = request.form.get("solved")
+    solved_status = None
+    
+    organizations = []
+    is_admin = False
+
     if user_id:
-        # user_data=db.execute("SELECT * FROM users WHERE id = ?", user_id)[0]
-        if solved == "true":
-            solved = True
-        elif solved == "false":
-            solved = False
-        else:
-            solved = None
-    else:
-        solved = None
+        if solved_raw == "true":
+            solved_status = True
+        elif solved_raw == "false":
+            solved_status = False
+            
+        organizations = [
+            row["org_id"] for row in db.execute(
+                "SELECT org_id FROM organization_members WHERE user_id=:uid",
+                uid=user_id,
+            )
+        ]
+        is_admin = api_perm(["ADMIN", "SUPERADMIN"])
 
-    count_query = "SELECT COUNT(*) AS cnt FROM problems p"
-    query = (
-        "SELECT id, name, point_value, (ps.problem_id IS NOT NULL) AS solved FROM problems p"
-        if user_id is not None
-        else "SELECT id, name, point_value FROM problems p"
+    # 4. 核心调用：复用通用过滤引擎
+    result = get_filtered_problems(
+        db=db,
+        problem_db=problem_db,
+        user_id=user_id,
+        is_admin=is_admin,
+        organizations=organizations,
+        offset=offset,
+        limit=10, 
+        silly=silly,
+        bookmarked=bookmarked,
+        keywords=keywords,
+        category=category,
+        title=title,
+        points_lb=minPoints,
+        points_ub=maxPoints,
+        tags=tags,
+        solved_status=solved_status,
+        order_type=order_type
     )
-    join_args = []
-    modifier = " WHERE (draft=0 AND private=0 AND point_value <= ? AND point_value >= ?"
-    args = [maxPoints, minPoints]
 
-    if user_id is not None:
-        count_query += (
-            " LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-        )
-        query += " LEFT JOIN problem_solved ps ON ps.problem_id=p.id AND ps.user_id=?"
-        join_args.append(user_id)
+    # Public contract: only id, name and point_value (plus solved when logged
+    # in). get_filtered_problems returns full rows, which include the answer.
+    problems = [
+        {'id': p['id'], 'name': p['name'], 'point_value': p['point_value']}
+        for p in result['data']
+    ]
 
-    if solved is not None:
-        if solved:
-            modifier += " AND ps.problem_id IS NOT NULL"
-        else:
-            modifier += " AND ps.problem_id IS NULL"
+    # 5. 组装 API 特定返回值要求
+    if user_id:
+        problem_ids = [p['id'] for p in problems]
+        user_solved = set()
+        if problem_ids:
+            user_solved = {
+                row['problem_id'] for row in db.execute(
+                    "SELECT problem_id FROM problem_solved WHERE user_id=:uid AND problem_id IN (:pids)",
+                    uid=user_id, pids=problem_ids
+                )
+            }
+        for p in problems:
+            p['solved'] = 1 if p['id'] in user_solved else 0
 
-    if title:
-        modifier += " AND (LOWER(p.name) LIKE ? OR LOWER(p.id) LIKE ?)"
-        processed = '%' + title.lower() + '%'
-        args += [processed, processed]
-
-    query += modifier + ')'
-    count_query += modifier + ')'
-    query += " LIMIT 10 OFFSET ?"
-    args.append(page)
-
-    args = join_args + args
-
-    length = db.execute(count_query, *(args[:-1]))
-    problems = db.execute(query, *args)
-
-    returned = {'problems': problems, 'length': length}
+    # 返回固定格式
+    returned = {
+        'problems': problems,
+        'length': [{'cnt': result['total_count']}]
+    }
 
     return json_success(returned)
-
 
 @api.route("/publicproblem")
 def public_problem():

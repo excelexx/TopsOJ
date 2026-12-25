@@ -20,6 +20,12 @@ from services.answers import (
     submission_is_correct,
     uses_math_answers,
 )
+from services.problem_feedback import (
+    ensure_problem_upvotes_table,
+    ensure_difficulty_votes_table,
+)
+from services.search import problem_ids_for_keywords, index_problem_keywords
+
 
 from flask import (
     redirect,
@@ -98,6 +104,197 @@ def get_submission_lock_message(returned):
         )
     return message
 
+def get_filtered_problems(
+    db, 
+    problem_db, 
+    user_id: int | None, 
+    is_admin: bool, 
+    organizations: list, 
+    offset: int = 0,
+    limit: int = 50,
+    silly: bool = False,
+    bookmarked: bool = False,
+    keywords: list | None = None,
+    category: str | None = None,
+    title: str | None = None,
+    points_lb: int | None = None,
+    points_ub: int | None = None,
+    nosolve: bool = False,
+    tags: list | None = None,
+    solved_status: bool | None = None,
+    order_type: str | None = None
+):
+    args = []
+    query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+    
+    # 【修复 2A】：使用 COUNT(DISTINCT p.id) 替代 COUNT(*) 防止 JOIN 产生的笛卡尔积导致总数虚高
+    count_query = "SELECT COUNT(DISTINCT p.id) AS cnt FROM problems p"
+    
+    selectable_query = "SELECT DISTINCT p.id FROM problems p"
+    CTE = []
+    modifier = " WHERE (draft=0"
+
+    # 1. 组合过滤条件
+    if silly and user_id:
+        CTE.insert(0, """wrong AS (SELECT user_id, problem_id, correct, submitted, MIN(date) AS min_date FROM submissions GROUP BY user_id, problem_id)""")
+        query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
+        count_query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
+        selectable_query += " LEFT JOIN wrong ON p.id=wrong.problem_id"
+        args.append(user_id)
+        modifier += " AND wrong.correct=0 AND wrong.user_id=?"
+
+    if bookmarked and user_id:
+        CTE.insert(0, "bm AS (SELECT pid FROM bookmarks WHERE uid=?)")
+        query += " INNER JOIN bm ON bm.pid=p.id"
+        count_query += " INNER JOIN bm ON bm.pid=p.id"
+        selectable_query += " INNER JOIN bm ON bm.pid=p.id"
+        args.insert(0, user_id)
+
+    if keywords:
+        problems = problem_ids_for_keywords(problem_db, keywords)
+        # 【修复 1】：如果关键词查不到任何题目，直接返回空结果，避免造成 p.id IN () 的 SQL 语法崩溃
+        if not problems:
+            return {
+                "data": [],
+                "total_count": 0,
+                "selectable_problems": []
+            }
+        modifier += " AND p.id IN (?)"
+        args.append(problems)
+
+    if category is not None:
+        modifier += " AND category=?"
+        args.append(category)
+        
+    if title is not None:
+        modifier += " AND (LOWER(p.name) LIKE ? OR LOWER(p.id) LIKE ?)"
+        processed = '%' + title.lower() + '%'
+        args += [processed, processed]
+        
+    if points_ub is not None and points_lb is not None:
+        modifier += " AND p.point_value BETWEEN ? AND ?"
+        args += [points_lb, points_ub]
+        
+    if tags is not None:
+        query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
+        query += " LEFT JOIN tags t ON pt.tag_id = t.id"
+        count_query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
+        count_query += " LEFT JOIN tags t ON pt.tag_id = t.id"
+        selectable_query += " LEFT JOIN problem_tags pt ON p.id = pt.problem_id"
+        selectable_query += " LEFT JOIN tags t ON pt.tag_id = t.id"
+        modifier += " AND t.name IN (?)"
+        args.append(tags)
+        
+    if solved_status is not None and user_id:
+        CTE.insert(0, "user_solved AS (SELECT problem_id FROM problem_solved WHERE user_id=?)")
+        args.insert(0, user_id)
+        count_query += " LEFT JOIN user_solved ON user_solved.problem_id=p.id"
+        query += " LEFT JOIN user_solved ON user_solved.problem_id=p.id"
+        selectable_query += " LEFT JOIN user_solved ON user_solved.problem_id=p.id"
+        
+        if solved_status is True:
+            modifier += " AND user_solved.problem_id IS NOT NULL"
+        else:
+            modifier += " AND user_solved.problem_id IS NULL"
+
+    if nosolve:
+        count_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+        selectable_query += " LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
+        modifier += " AND problem_solved.problem_id IS NULL"
+
+    # 权限过滤
+    if not is_admin:
+        modifier += " AND (p.private=0"
+        if organizations:
+            modifier += " OR p.private_org IN (?))"
+            args.append(list(organizations))
+        else:
+            modifier += ")"
+
+    query += modifier + ')'
+    count_query += modifier + ')'
+    selectable_query += modifier + ')'
+    query += " GROUP BY p.id"
+    
+    # 拼接 CTE
+    string_CTE = "WITH"
+    if len(CTE) > 0:
+        for i in CTE:
+            string_CTE += ' ' + i
+            if i != CTE[-1]:
+                string_CTE += ','
+            string_CTE += ' '
+        count_query = string_CTE + count_query
+        query = string_CTE + query
+        selectable_query = string_CTE + selectable_query
+
+    # 2. 排序
+    order_clause = None
+    if order_type:
+        reverse = order_type[0] == '-'
+        order_key = order_type[1:] if reverse else order_type
+        if order_key == "name":
+            order_clause = "ORDER BY p.name"
+        elif order_key == "category":
+            order_clause = "ORDER BY category"
+        elif order_key == "points":
+            order_clause = "ORDER BY p.point_value"
+        elif order_key == "solves":
+            order_clause = "ORDER BY sols"
+        elif order_key == "upvotes":
+            ensure_problem_upvotes_table(db)
+            order_clause = "ORDER BY (SELECT COUNT(*) FROM problem_upvotes WHERE problem_id=p.id)"
+        elif order_key == "difficulty":
+            ensure_difficulty_votes_table(db)
+            order_clause = "ORDER BY (SELECT AVG(difficulty) FROM problem_difficulty_votes WHERE problem_id=p.id)"
+        if order_clause:
+            query += f" {order_clause} {'DESC' if reverse else 'ASC'}"
+    if not order_clause:
+        query += " ORDER BY p.id ASC"
+
+    # 3. 执行
+    selectable_problems = [row['id'] for row in db.execute(selectable_query, *args)]
+
+    query += " LIMIT ? OFFSET ?"
+    paged_args = list(args)
+    paged_args.extend([limit, offset])
+    
+    data = db.execute(query, *paged_args)
+    length = db.execute(count_query, *args)[0]['cnt']
+
+    # 4. 获取附加数据（批量避免 N+1）
+    if data:
+        problem_ids = [row['id'] for row in data]
+        
+        tag_rows = db.execute(
+            "SELECT pt.problem_id, t.name FROM problem_tags pt JOIN tags t ON pt.tag_id = t.id WHERE pt.problem_id IN (?)",
+            problem_ids,
+        )
+        tag_map = {}
+        for row in tag_rows:
+            tag_map.setdefault(row['problem_id'], []).append(row['name'])
+
+        ensure_difficulty_votes_table(db)
+        ensure_problem_upvotes_table(db)
+        
+        diff_map = {r['problem_id']: (r['avg'], r['cnt']) for r in db.execute("SELECT problem_id, AVG(difficulty) AS avg, COUNT(*) AS cnt FROM problem_difficulty_votes WHERE problem_id IN (?) GROUP BY problem_id", problem_ids)}
+        upvote_map = {r['problem_id']: r['cnt'] for r in db.execute("SELECT problem_id, COUNT(*) AS cnt FROM problem_upvotes WHERE problem_id IN (?) GROUP BY problem_id", problem_ids)}
+        
+        for row in data:
+            row['tags'] = sorted(tag_map.get(row['id'], []))
+            avg, cnt = diff_map.get(row['id'], (None, 0))
+            row['difficulty_avg'] = round(avg, 1) if avg is not None else None
+            row['difficulty_count'] = cnt
+            row['upvotes'] = upvote_map.get(row['id'], 0)
+    else:
+        for row in data:
+            row.update({'tags': [], 'difficulty_avg': None, 'difficulty_count': 0, 'upvotes': 0})
+
+    return {
+        "data": data,
+        "total_count": length,
+        "selectable_problems": selectable_problems
+    }
 
 def ensure_streak_columns(db):
     global _STREAK_COLUMNS_READY

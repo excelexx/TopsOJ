@@ -745,3 +745,15 @@ def test_problem_answer_validates_id_and_returns_the_flag(client, database):
     assert _message(unknown) == "Problem not found"
 
     assert _data(client.get("/api/problemanswer?id=p1")) == {"answer": "s3cret"}
+
+
+def test_problems_api_never_returns_answers_or_internal_columns(client, database):
+    _seed_catalog(database)
+    for response in (
+        client.post("/api/problems"),
+        client.post("/api/problems", data={"order": "-points", "title": "Question"}),
+    ):
+        for row in _data(response)["problems"]:
+            assert "flag" not in row
+            assert "flag_hint" not in row
+            assert set(row) <= {"id", "name", "point_value", "solved"}

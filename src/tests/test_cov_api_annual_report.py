@@ -188,7 +188,7 @@ def test_annual_report_requires_login(client, database):
 def test_annual_report_rejects_unsupported_years(client, database):
     _add_user(database, 1, "alice")
     _login(client, "alice")
-    for year in ("2023", "2026", "abc", "20250"):
+    for year in ("2023", "2027", "abc", "20250"):
         resp, payload = _report(client, year)
         assert resp.status_code == 400, year
         assert payload["status"] == "fail"
@@ -214,6 +214,31 @@ def test_annual_report_accepts_2024_and_scopes_to_that_year(client, database):
     assert data["point gained"] == 20
     assert data["most active month"] == 8
     assert data["# solved by month"] == [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+
+
+def test_annual_report_accepts_2026_and_scopes_to_that_year(client, database):
+    """2026 is the current wrap year and must not see 2025 activity."""
+    _add_user(database, 1, "alice")
+    _add_problem(database, "p1", "Problem One", 10)
+    _add_problem(database, "p2", "Problem Two", 20)
+    _add_submission(database, 1, "p1", "2025-11-20 15:00:00")
+    # 2026-01-01 04:00Z is 2025-12-31 23:00 ET -> before the 2026 window.
+    _add_submission(database, 1, "p1", "2026-01-01 04:00:00")
+    _add_submission(database, 1, "p2", "2026-12-20 15:00:00")
+    _login(client, "alice")
+
+    resp, payload = _report(client, 2026)
+    assert resp.status_code == 200
+    data = payload["data"]
+    assert data["problem solved"] == 1
+    assert data["point gained"] == 20
+    assert data["most active month"] == 12
+
+
+def test_default_annual_report_year_is_2026():
+    import default_settings
+
+    assert default_settings.ANNUAL_REPORT_YEAR == 2026
 
 
 # ---------------------------------------------------------------------------
