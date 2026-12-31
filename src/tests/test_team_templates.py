@@ -1,7 +1,7 @@
 import time
 
 from application import db
-from test_team_routes import PASSWORD, login_as, seed_user
+from test_team_routes import login_as, seed_user
 
 
 def test_team_creation_explains_that_team_email_is_not_needed(client, database):
@@ -13,7 +13,9 @@ def test_team_creation_explains_that_team_email_is_not_needed(client, database):
     assert response.status_code == 200
     assert b"Do not create a team email" in response.data
     assert b"do not share passwords" in response.data
-    assert b"invite people by" in response.data
+    guide = " ".join(response.get_data(as_text=True).split())
+    assert "join code" in guide
+    assert "invite them by their TopsOJ usernames" in guide
     assert b"up to four" in response.data
 
 
