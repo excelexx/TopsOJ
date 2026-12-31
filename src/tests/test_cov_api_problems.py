@@ -11,6 +11,10 @@ import json
 import os
 
 from helpers import USER_PERM, sha256sum
+from services.problem_feedback import (
+    ensure_difficulty_votes_table,
+    ensure_problem_upvotes_table,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -150,6 +154,75 @@ def test_problems_anonymous_defaults_hide_draft_and_private(client, database):
     assert "hiddenpriv" not in _ids(data)
     # Anonymous callers get no solved column at all.
     assert set(data["problems"][0]) == {"id", "name", "point_value"}
+
+
+def test_problems_api_skips_html_only_queries(client, database, monkeypatch):
+    _seed_catalog(database)
+    import views.api as api_views
+
+    statements = []
+    execute = api_views.db.execute
+
+    def record_execute(sql, *args, **kwargs):
+        statements.append(str(sql))
+        return execute(sql, *args, **kwargs)
+
+    monkeypatch.setattr(api_views.db, "execute", record_execute)
+
+    data = _data(client.post("/api/problems"))
+
+    assert _count(data) == 12
+    assert _ids(data) == [f"q{index:02d}" for index in range(1, 11)]
+    assert set(data["problems"][0]) == {"id", "name", "point_value"}
+    assert sum("from problems p" in statement.lower() for statement in statements) == 2
+    assert not any(
+        statement.startswith("SELECT DISTINCT p.id FROM problems p")
+        for statement in statements
+    )
+    assert not any(
+        statement.startswith("SELECT pt.problem_id, t.name FROM problem_tags")
+        for statement in statements
+    )
+    assert not any(
+        "FROM problem_difficulty_votes WHERE problem_id IN" in statement
+        for statement in statements
+    )
+    assert not any(
+        "FROM problem_upvotes WHERE problem_id IN" in statement
+        for statement in statements
+    )
+
+
+def test_problems_api_preserves_tags_and_aggregate_sorting(client, database):
+    _seed_catalog(database)
+    database.execute("INSERT INTO tags (id, name) VALUES (1, 'calculus')")
+    database.execute(
+        "INSERT INTO problem_tags (tag_id, problem_id) VALUES (1, 'q03'), (1, 'q09')"
+    )
+    ensure_difficulty_votes_table(database)
+    ensure_problem_upvotes_table(database)
+    database.execute(
+        "INSERT INTO problem_difficulty_votes "
+        "(problem_id, user_id, difficulty) VALUES ('q12', 1, 5), ('q11', 1, 1)"
+    )
+    database.execute(
+        "INSERT INTO problem_upvotes (problem_id, user_id) "
+        "VALUES ('q12', 1), ('q12', 2), ('q11', 1)"
+    )
+
+    tagged = _data(
+        client.post("/api/problems", data={"tags": json.dumps(["calculus"])})
+    )
+    assert _ids(tagged) == ["q03", "q09"]
+    assert _count(tagged) == 2
+
+    upvoted = _data(client.post("/api/problems", data={"order": "-upvotes"}))
+    assert _ids(upvoted)[:2] == ["q12", "q11"]
+    assert _count(upvoted) == 12
+
+    difficult = _data(client.post("/api/problems", data={"order": "-difficulty"}))
+    assert _ids(difficult)[:2] == ["q12", "q11"]
+    assert _count(difficult) == 12
 
 
 def test_problems_paging_and_invalid_page_falls_back_to_first(client, database):
