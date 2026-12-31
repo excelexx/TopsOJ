@@ -361,17 +361,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for i in range(points_last_week | length) %}
-                        <tr class="{% if i + 1 <= 3 %}lb-rank-{{ i + 1 }}{% endif %}">
-                            <td>{{ i + 1 }}</td>
-                            <td class="username" data-rating="{{ points_last_week[i]["rating"] }}" data-admin="{{ points_last_week[i]["admin"] }}"><a href="/users/{{ points_last_week[i]["username"] }}/profile">{{ points_last_week[i]["username"] }}</a></td>
-                            <td class="cell-num">{{ points_last_week[i]["total_points"] }}</td>
+                    {% for row in points_last_week %}
+                        <tr class="lb-rank-{{ row.rank }}">
+                            <td>{{ row.rank }}</td>
+                            <td class="username" data-rating="{{ row.rating }}"
+                                data-admin="{{ row.admin }}">
+                                <a href="/users/{{ row.username }}/profile">{{ row.username }}</a>
+                            </td>
+                            <td class="cell-num">{{ row.total_points }}</td>
                         </tr>
                     {% endfor %}
                     {% if not points_last_week %}
                         <tr><td colspan="3"><div class="lb-empty" style="padding: 24px 8px;">No points earned this week yet.</div></td></tr>
                     {% endif %}
-                    {% if yes_login %}
+                    {% if user_points_last_week and user_points_last_week[0].total_points is not none
+                          and user_points_last_week[0].rank > 3 %}
                     <tr>
                         <td>--</td>
                         <td>--</td>
