@@ -31,6 +31,7 @@ import pickle
 import threading
 import time
 import uuid
+from contextlib import suppress
 
 logger = logging.getLogger("TOPSOJ")
 
@@ -82,6 +83,11 @@ class TTLCache:
         keep = ttl + max(ttl * _STALE_FACTOR, _STALE_MIN_S)
         client.set(self._prefix + key, data, px=max(1, int(keep * 1000)))
 
+    @staticmethod
+    def _release_lock(client, lock_key, token):
+        if client.get(lock_key) == token.encode():
+            client.delete(lock_key)
+
     def _refresh_in_background(self, client, key, ttl, producer, lock_key, token):
         app = None
         try:
@@ -105,11 +111,8 @@ class TTLCache:
                 logger.warning("query cache: background refresh of %s failed: %s", key, exc,
                                extra={"section": "perf"})
             finally:
-                try:
-                    if client.get(lock_key) == token.encode():
-                        client.delete(lock_key)
-                except Exception:
-                    pass
+                with suppress(Exception):
+                    self._release_lock(client, lock_key, token)
 
         threading.Thread(target=run, name=f"cache-refresh:{key}", daemon=True).start()
 
@@ -140,6 +143,7 @@ class TTLCache:
                 self._store[key] = (self._clock() + ttl, value)
             return value
 
+        owner = False
         try:
             hit = self._shared_get(client, key)
             token = uuid.uuid4().hex
@@ -149,11 +153,20 @@ class TTLCache:
                 if time.time() - computed_at < ttl:
                     self._remember(key, ttl, computed_at, value)
                     return value
-                # Stale: serve it, and let exactly one worker refresh it.
-                if client.set(lock_key, token, nx=True, px=_LOCK_TTL_MS):
-                    self._refresh_in_background(client, key, ttl, producer, lock_key, token)
-                return value
             owner = client.set(lock_key, token, nx=True, px=_LOCK_TTL_MS)
+            if owner:
+                # A peer may have filled the entry and released its lock since our read.
+                latest = self._shared_get(client, key)
+                if latest is not None and time.time() - latest[0] < ttl:
+                    self._remember(key, ttl, *latest)
+                    with suppress(Exception):
+                        self._release_lock(client, lock_key, token)
+                    return latest[1]
+            if hit is not None:
+                # Stale: serve it, and let exactly one worker refresh it.
+                if owner:
+                    self._refresh_in_background(client, key, ttl, producer, lock_key, token)
+                return hit[1]
             if not owner:
                 deadline = time.monotonic() + _WAIT_FOR_PEER_S
                 while time.monotonic() < deadline:
@@ -163,6 +176,9 @@ class TTLCache:
                         self._remember(key, ttl, *hit)
                         return hit[1]
         except Exception as exc:  # Redis trouble never breaks a page
+            if owner:
+                with suppress(Exception):
+                    self._release_lock(client, lock_key, token)
             self._redis_failed(exc)
             client = None
             owner = False
@@ -175,7 +191,7 @@ class TTLCache:
             try:
                 self._shared_set(client, key, ttl, computed_at, value)
                 if owner:
-                    client.delete(lock_key)
+                    self._release_lock(client, lock_key, token)
             except Exception as exc:
                 self._redis_failed(exc)
         return value

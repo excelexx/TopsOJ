@@ -2,7 +2,8 @@
 import threading
 import time
 
-from services import cache as cache_mod
+import pytest
+
 from services.cache import TTLCache
 
 
@@ -62,7 +63,8 @@ def test_stale_value_is_served_while_one_worker_refreshes(monkeypatch):
     import pickle
     computed_at, value = pickle.loads(raw[0])
     fake.data["topsoj:qc:k"] = (pickle.dumps((computed_at - 120, value)), raw[1])
-    a._store.clear(); b._store.clear()
+    a._store.clear()
+    b._store.clear()
 
     started, release, calls = threading.Event(), threading.Event(), []
 
@@ -82,6 +84,53 @@ def test_stale_value_is_served_while_one_worker_refreshes(monkeypatch):
         time.sleep(0.02)
     assert b.get_or_set("k", 60, slow) == "new"
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("stale", [False, True], ids=["cold", "stale"])
+def test_worker_rechecks_after_a_peer_finishes_before_locking(stale, monkeypatch):
+    fake = FakeRedis()
+    worker, peer = _cache(fake), _cache(fake)
+    calls = []
+    lock_attempts = []
+    if stale:
+        worker._shared_set(fake, "k", 60, time.time() - 120, "old")
+
+    # A peer publishes between this worker's first read and its lock attempt.
+    original_set = fake.set
+
+    def finish_then_lock(key, value, nx=False, px=None):
+        if nx:
+            lock_attempts.append(key)
+            peer._shared_set(fake, "k", 60, time.time(), "fresh")
+        return original_set(key, value, nx=nx, px=px)
+
+    monkeypatch.setattr(fake, "set", finish_then_lock)
+    monkeypatch.setattr(
+        worker, "_refresh_in_background", lambda *args: calls.append("refresh")
+    )
+    assert worker.get_or_set("k", 60, lambda: calls.append("produce")) == "fresh"
+    assert calls == []
+    assert "topsoj:qc:lock:k" not in fake.data
+    fake.delete("topsoj:qc:k")
+    assert worker.get_or_set("k", 60, lambda: "missing") == "fresh"
+    assert lock_attempts == ["topsoj:qc:lock:k"]
+
+
+def test_worker_falls_back_if_recheck_fails_after_locking(monkeypatch):
+    fake = FakeRedis()
+    worker = _cache(fake)
+    original_get = fake.get
+
+    def fail_recheck(key):
+        if key == "topsoj:qc:k" and original_get("topsoj:qc:lock:k") is not None:
+            raise ConnectionError("recheck failed")
+        return original_get(key)
+
+    monkeypatch.setattr(fake, "get", fail_recheck)
+    assert worker.get_or_set("k", 60, lambda: "local") == "local"
+    assert worker.get_or_set("k", 60, lambda: "unexpected") == "local"
+    assert "topsoj:qc:k" not in fake.data
+    assert "topsoj:qc:lock:k" not in fake.data
 
 
 def test_redis_outage_falls_back_to_local(monkeypatch):
