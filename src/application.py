@@ -3953,6 +3953,10 @@ def user_submissions():
         clauses.append("submissions.problem_id=?")
         args.append(escape_bind_colons(query.get("problem_id")))
 
+    if query.get("contest_id"):
+        clauses.append("submissions.contest_id=?")
+        args.append(escape_bind_colons(query.get("contest_id")))
+
     if query.get("correct"):
         clauses.append("submissions.correct=?")
         args.append(query.get("correct") == "AC")
@@ -3973,12 +3977,15 @@ def user_submissions():
     else:
         length = db.execute(count_sql, *args)[0]["cnt"]
 
+    # Multiple submissions can have the same timestamp. Keep their page order stable.
+    direction = "ASC" if query.get("order") == "oldest" else "DESC"
     args.append(page)
     submissions = db.execute(
         "SELECT submissions.*,users.username,users.rating,users.admin"
         + joins
         + where
-        + " ORDER BY submissions.date ASC LIMIT 50 OFFSET ?",
+        + f" ORDER BY submissions.date {direction}, submissions.id {direction}"
+        + " LIMIT 50 OFFSET ?",
         *args,
     )
 

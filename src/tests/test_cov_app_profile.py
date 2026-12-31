@@ -9,6 +9,8 @@ visibility predicate that hides rows belonging to a running contest with a
 hidden scoreboard.
 """
 
+import re
+
 import pytest
 
 # 'CTFOJadmin' - same fixed hash the rest of the suite logs in with.
@@ -628,6 +630,52 @@ def test_submissions_paginates_in_blocks_of_fifty(client, database):
     assert junk.count("status-chip status-chip--") == 50
 
 
+def test_submissions_show_latest_first_and_keep_tied_pages_stable(client, database):
+    _add_user(database, 1, "alice")
+    _add_problem(database, "p1")
+    for sid in range(1, 53):
+        database.execute(
+            "INSERT INTO submissions (id, date, user_id, problem_id, correct) "
+            "VALUES (?, ?, 1, 'p1', 1)",
+            sid,
+            "2025-12-30 12:00:00" if sid == 52 else "2025-12-31 12:00:00",
+        )
+
+    def ids(query):
+        body = client.get("/submissions" + query).get_data(as_text=True)
+        return [int(value) for value in re.findall(r"<td>([0-9]+)</td>", body)]
+
+    newest = list(range(51, 0, -1)) + [52]
+    assert ids("") + ids("?page=2") == newest
+    assert ids("?order=oldest") + ids("?order=oldest&page=2") == newest[::-1]
+    assert ids("?order=other") == newest[:50]
+
+
+def test_submissions_filter_a_contest_before_counting_pages(client, database):
+    _seed_submissions(database)
+    _add_contest(database, "spring", scoreboard_visible=1)
+    _add_contest(database, "autumn", scoreboard_visible=1)
+    for uid, contest, correct in [
+        (1, "spring", 1), (1, "spring", 0), (2, "spring", 1), (1, "autumn", 1),
+    ]:
+        database.execute(
+            "INSERT INTO submissions (user_id, problem_id, contest_id, correct) "
+            "VALUES (?, 'p1', ?, ?)",
+            uid, contest, correct,
+        )
+    body = client.get(
+        "/submissions?contest_id=spring&username=alice&correct=AC&order=oldest"
+    ).get_data(as_text=True)
+    assert body.count("status-chip status-chip--") == 1
+    assert "/contest/spring-p1" in body
+    assert 'name="contest_id"' in body
+    assert 'value="oldest" selected' in " ".join(body.split())
+    empty = client.get("/submissions?contest_id=missing").get_data(as_text=True)
+    assert 'data-pages="0"' in empty
+    assert "No submissions yet" in empty
+    assert 'value="missing"' not in empty
+
+
 def _add_contest(database, cid, *, scoreboard_visible, end="+1 hour"):
     database.execute(
         "INSERT INTO contests (id, name, start, end, scoreboard_visible) VALUES "
@@ -658,6 +706,10 @@ def test_submissions_hide_rows_from_a_live_hidden_scoreboard_contest(client, dat
     _seed_submissions(database)
     _add_contest(database, "live", scoreboard_visible=0)
     _contest_submission(database, "live")
+
+    filtered = client.get("/submissions?contest_id=live")
+    assert b'data-pages="0"' in filtered.data
+    assert b"status-chip status-chip--" not in filtered.data
 
     anon = client.get("/submissions")
     assert anon.status_code == 200

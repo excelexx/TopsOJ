@@ -190,30 +190,40 @@
     <div class="subs-filter">
         <div class="card sticky">
             <h3>Filter Submissions</h3>
-            <form>
+            <form method="get">
+                {% for field, label in [
+                    ("username", "Username"),
+                    ("problem_id", "Problem ID"),
+                    ("contest_id", "Contest ID")
+                ] %}
                 <div class="form-floating">
-                    <input class="form-control mb-3"
-                           id="username"
-                           name="username"
-                           placeholder="Filter by username">
-                    <label for="username">Username</label>
+                    <input class="form-control mb-3" id="{{ field }}" name="{{ field }}"
+                           placeholder="{{ label }}">
+                    <label for="{{ field }}">{{ label }}</label>
                 </div>
+                {% endfor %}
                 <div class="form-floating">
-                    <input class="form-control mb-3"
-                           id="problem_id"
-                           name="problem_id"
-                           placeholder="Filter by problem ID">
-                    <label for="problem_id">Problem ID</label>
-                </div>
-                <div class="form-floating">
-                    <select class="form-control form-select mb-3" id="correct" name="correct">
+                    <select class="form-select mb-3" id="correct" name="correct">
                         <option value="">All</option>
-                        <option value="AC">AC</option>
-                        <option value="WA">WA</option>
+                        {% for verdict in ("AC", "WA") %}
+                        <option value="{{ verdict }}"
+                            {% if request.args.get('correct') == verdict %}selected{% endif %}
+                        >{{ verdict }}</option>
+                        {% endfor %}
                     </select>
                     <label for="correct">Status</label>
                 </div>
-                <input class="btn btn-primary fw-bold" type="submit" value="Filter!">
+                <div class="form-floating">
+                    <select class="form-select mb-3" id="order" name="order">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest"
+                            {% if request.args.get('order') == 'oldest' %}selected{% endif %}
+                        >Oldest first</option>
+                    </select>
+                    <label for="order">Order</label>
+                </div>
+                <input class="btn btn-primary fw-bold" type="submit" value="Filter">
+                <a class="btn btn-link" href="{{ url_for('user_submissions') }}">Reset</a>
             </form>
         </div>
     </div>
@@ -221,18 +231,9 @@
 {% endblock %}
 {% block script %}
 <script>
-    var queryStrings = new URL(window.location.href).searchParams;
-    if (queryStrings.get("username") != null) {
-        document.querySelector("#username").setAttribute("value", queryStrings.get("username"));
-    }
-    if (queryStrings.get("problem_id") != null) {
-        document.querySelector("#problem_id").setAttribute("value", queryStrings.get("problem_id"));
-    }
-    if (queryStrings.get("contest_id") != null) {
-        document.querySelector("#contest_id")?.setAttribute("value", queryStrings.get("contest_id"));
-    }
-    if (queryStrings.get("correct") != null) {
-        document.querySelector("#correct").value = queryStrings.get("correct");
+    const filters = new URLSearchParams(window.location.search);
+    for (const input of document.querySelectorAll(".subs-filter input[name]")) {
+        input.value = filters.get(input.name) ?? "";
     }
 </script>
 {% endblock %}
