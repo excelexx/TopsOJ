@@ -2,8 +2,13 @@ from flask import Blueprint, redirect, current_app as app, request, session
 import os
 import uuid
 import logging
-from application import csrf
-from application import limiter
+from application import (
+    ANNUAL_REPORT_TIME_ZONE,
+    annual_report_date_filter,
+    annual_report_sql_window,
+    csrf,
+    limiter,
+)
 from services import ratelimit
 from flask_limiter.util import get_remote_address
 
@@ -175,13 +180,22 @@ def api_documentation():
     return redirect("https://github.com/jdabtieu/TOPSOJ/wiki/TOPSOJ-API")
 
 
+def _annual_report_timestamp(column):
+    """Make supported UTC timestamp spellings comparable within the report."""
+    value = f"replace(replace(rtrim({column}, 'Z'), '+00:00', ''), 'T', ' ')"
+    return (
+        f"CASE WHEN length({value}) = 16 THEN {value} || ':00' "
+        f"WHEN instr({value}, '.') > 0 THEN rtrim(rtrim({value}, '0'), '.') "
+        f"ELSE {value} END"
+    )
+
+
 @api.route("/annualreport/<year>")
 @limiter.limit("10 per 10 minutes")
 @csrf.exempt
 @api_login_required
 # all time are eastern time
 def annual_report(year):
-    time_zone = "America/New_York"
     uid = get_user_id()
     supported_years = ["2026", "2025", "2024"]
     if year in supported_years:
@@ -189,15 +203,10 @@ def annual_report(year):
     else:
         return json_fail("Invalid year", 400)
 
-    # construct time range
-    eastern = ZoneInfo(time_zone)
-
-    start_eastern = datetime(year, 1, 1, 0, 0, 0, tzinfo=eastern)
-
-    end_eastern = datetime(year, 12, 31, 23, 59, 0, tzinfo=eastern)
-
-    start_date = start_eastern.astimezone(timezone.utc)
-    end_date = end_eastern.astimezone(timezone.utc)
+    window = annual_report_sql_window(year)
+    eastern = ZoneInfo(ANNUAL_REPORT_TIME_ZONE)
+    submission_in_year = annual_report_date_filter("s.date")
+    contest_in_year = annual_report_date_filter("contests.end")
 
     # count # of user with activity in the report window
     visibility = public_submission_predicate("s", "visibility_contest")
@@ -207,10 +216,9 @@ def annual_report(year):
         FROM submissions s
         LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
         WHERE {visibility} AND s.correct = 1
-          AND s.date >= :start_date AND s.date <= :end_date
+          AND {submission_in_year}
         """,
-        start_date=start_date,
-        end_date=end_date,
+        **window,
     )[0]["total"]
 
     # final response form
@@ -274,8 +282,7 @@ def annual_report(year):
                 WHERE
                     {visibility}
                     AND s.correct = 1
-                    AND s.date >= :start_date
-                    AND s.date <= :end_date
+                    AND {submission_in_year}
                 GROUP BY user_id, problem_id
             ),
             per_user AS (
@@ -296,9 +303,8 @@ def annual_report(year):
             FROM per_user)
             SELECT * FROM ans WHERE user_id = :uid
                """,
-        start_date=start_date,
-        end_date=end_date,
         uid=uid,
+        **window,
     )
 
     if len(a) > 0:
@@ -312,33 +318,28 @@ def annual_report(year):
     # 2. submission by day & month
 
     a = db.execute(
-        f"""SELECT MIN(s.date) AS date, s.problem_id, p.point_value, p.name, s.contest_id
+        f"""SELECT MIN({_annual_report_timestamp('s.date')}) AS date,
+                    s.problem_id, p.point_value, p.name, s.contest_id
                    FROM submissions AS s
                    LEFT JOIN problems AS p ON p.id = s.problem_id
                    LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
-                   WHERE {visibility} AND s.date>=? AND s.date<=?
-                     AND s.user_id=? AND s.correct = 1
+                   WHERE {visibility} AND {submission_in_year}
+                     AND s.user_id=:uid AND s.correct = 1
                    GROUP BY problem_id""",
-        start_date,
-        end_date,
-        uid,
+        uid=uid,
+        **window,
     )
 
     solve_day = {}
     point_day = {}
     solve_month = {}
     point_month = {}
-    utc_tz = ZoneInfo("UTC")
 
     minn = 24 * 60 * 60  # number of seconds
 
     for row in a:
-        dt_str = row['date']
-        dt_utc = datetime.fromisoformat(
-            dt_str.replace('Z', '+00:00') if 'Z' in dt_str else dt_str
-        )  # Handle possible UTC suffix
-        dt_utc = dt_utc.replace(tzinfo=utc_tz)  # set as UTC
-        dt_et = dt_utc.astimezone(eastern)  # shift to ET
+        dt_utc = datetime.fromisoformat(row['date']).replace(tzinfo=timezone.utc)
+        dt_et = dt_utc.astimezone(eastern)
         time_et = dt_et.isoformat()
         time_et = datetime.fromisoformat(time_et).time()  # get time
         tm = f"{time_et.hour}:{time_et.minute:02d}"
@@ -389,17 +390,16 @@ def annual_report(year):
     # 3. most attempted problem
 
     a = db.execute(
-        """
+        f"""
                     SELECT s.problem_id, p.name, COUNT() AS cnt 
                     FROM submissions AS s LEFT JOIN problems AS p ON p.id = s.problem_id 
-                    WHERE s.contest_id IS NULL AND s.user_id = :uid AND s.date>=:start_date AND s.date<=:end_date
+                    WHERE s.contest_id IS NULL AND s.user_id = :uid AND {submission_in_year}
                     GROUP BY s.problem_id
                     ORDER BY cnt DESC
                     LIMIT 1
                    """,
         uid=uid,
-        start_date=start_date,
-        end_date=end_date,
+        **window,
     )
     if len(a) > 0:
         a = a[0]
@@ -413,13 +413,13 @@ def annual_report(year):
     # 4. rankings
     # find max rating
     a = db.execute(
-        """SELECT contest_id, rating, date, id FROM rating_updates 
-                   WHERE date>=:start_date AND date<=:end_date AND user_id = :uid
+        f"""SELECT contest_id, rating, {_annual_report_timestamp('date')} AS rated_at
+                   FROM rating_updates
+                   WHERE {annual_report_date_filter('date')} AND user_id = :uid
                    ORDER BY rating DESC
                    LIMIT 1""",
-        start_date=start_date,
-        end_date=end_date,
         uid=uid,
+        **window,
     )
     if len(a) > 0:
         a = a[0]
@@ -430,13 +430,16 @@ def annual_report(year):
         )[0]['name']
 
         ans['highest rating ranking'] = db.execute(
-            """
-            WITH latest AS (
+            f"""
+            WITH normalized AS (
+                SELECT user_id, rating, {_annual_report_timestamp('date')} AS date
+                FROM rating_updates
+            ), latest AS (
                 SELECT ru.user_id, ru.rating
-                FROM rating_updates ru
+                FROM normalized ru
                 JOIN (
                     SELECT user_id, MAX(date) AS max_date
-                    FROM rating_updates
+                    FROM normalized
                     WHERE date <= :current
                     GROUP BY user_id
                 ) t
@@ -448,7 +451,7 @@ def annual_report(year):
             SELECT * FROM cach WHERE user_id = :uid
             
         """,
-            current=a['date'],
+            current=a['rated_at'],
             uid=uid,
         )[0]['rank']
 
@@ -457,19 +460,18 @@ def annual_report(year):
 
     # 5. contests
     a = db.execute(
-        """SELECT user_id, contest_id FROM contest_users 
+        f"""SELECT user_id, contest_id FROM contest_users
                    JOIN contests ON contests.id = contest_users.contest_id
-                   WHERE contests.end>=:start_date AND contests.end<=:end_date AND user_id = :uid AND contest_users.hidden = 0
+                   WHERE {contest_in_year} AND user_id = :uid AND contest_users.hidden = 0
                    """,
         uid=uid,
-        start_date=start_date,
-        end_date=end_date,
+        **window,
     )
 
     if len(a) > 0:
         ans['# of contest participated'] = len(a)
         b = db.execute(
-            """
+            f"""
             WITH ranked AS (
                 SELECT
                     user_id,
@@ -480,7 +482,7 @@ def annual_report(year):
                         ORDER BY points DESC
                     ) AS rank_in_contest
                 FROM contest_users JOIN contests ON contests.id = contest_users.contest_id
-                WHERE hidden = 0 AND contests.end>=:start_date AND contests.end<=:end_date
+                WHERE hidden = 0 AND {contest_in_year}
             )
             SELECT
                 contest_id,
@@ -491,8 +493,7 @@ def annual_report(year):
             LIMIT 1;
         """,
             user_id=uid,
-            start_date=start_date,
-            end_date=end_date,
+            **window,
         )
         ans['highest contest ranking'] = b[0]['rank_in_contest']
         ans['highest ranking contest id'] = b[0]['contest_id']

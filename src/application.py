@@ -14,6 +14,7 @@ import quicksort
 from urllib.parse import quote, urlencode, urlsplit
 
 UTC = timezone.utc
+ANNUAL_REPORT_TIME_ZONE = "America/New_York"
 
 import warnings
 
@@ -145,24 +146,48 @@ def annual_report_release_enabled():
 
 
 def annual_report_window(year):
-    eastern = ZoneInfo("America/New_York")
-    start_eastern = datetime(year, 1, 1, 0, 0, 0, tzinfo=eastern)
-    end_eastern = datetime(year, 12, 31, 23, 59, 0, tzinfo=eastern)
-    return start_eastern.astimezone(timezone.utc), end_eastern.astimezone(timezone.utc)
+    """Return UTC bounds for the half-open Eastern calendar year."""
+    eastern = ZoneInfo(ANNUAL_REPORT_TIME_ZONE)
+    start = datetime(year, 1, 1, tzinfo=eastern)
+    end = datetime(year + 1, 1, 1, tzinfo=eastern)
+    return start.astimezone(UTC), end.astimezone(UTC)
+
+
+def annual_report_sql_window(year):
+    start, end = annual_report_window(year)
+    day = timedelta(days=1)
+    return {
+        "first_day": start.date().isoformat(),
+        "after_first_day": (start.date() + day).isoformat(),
+        "end_day": end.date().isoformat(),
+        "after_end_day": (end.date() + day).isoformat(),
+        "start_minute": start.strftime("%H:%M"),
+        "end_minute": end.strftime("%H:%M"),
+    }
+
+
+def annual_report_date_filter(column):
+    # The stored timestamps are UTC text. Keep the date range indexable and
+    # compare the clock only on the boundary dates, where both cutoffs are exact
+    # minutes. The timestamp separator and fractional precision can vary.
+    return (
+        f"{column} >= :first_day AND {column} < :after_end_day "
+        f"AND ({column} >= :after_first_day OR substr({column}, 12, 5) >= :start_minute) "
+        f"AND ({column} < :end_day OR substr({column}, 12, 5) < :end_minute)"
+    )
 
 
 def user_has_annual_report(user_id, year):
     if not user_id:
         return False
-    start_date, end_date = annual_report_window(year)
     rows = db.execute(
         (
             "SELECT COUNT(DISTINCT problem_id) AS cnt FROM submissions "
-            "WHERE correct = 1 AND user_id = ? AND date >= ? AND date <= ?"
+            "WHERE correct = 1 AND user_id = :user_id "
+            f"AND {annual_report_date_filter('date')}"
         ),
-        user_id,
-        start_date,
-        end_date,
+        user_id=user_id,
+        **annual_report_sql_window(year),
     )
     return rows and rows[0]["cnt"] > 0
 

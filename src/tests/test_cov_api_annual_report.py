@@ -437,27 +437,88 @@ def test_annual_report_unrated_solver_with_visible_contest(client, database):
 
 
 def test_annual_report_window_edges_are_eastern_time(client, database):
-    """The window is [Jan 1 00:00 ET, Dec 31 23:59 ET], not UTC midnight."""
+    """The report includes the full Eastern calendar year."""
     _add_user(database, 1, "alice")
-    _add_problem(database, "p1", "Problem One", 10)
-    _add_problem(database, "p2", "Problem Two", 20)
-    _add_problem(database, "p3", "Problem Three", 30)
-    # 2025-01-01 04:00Z == 2024-12-31 23:00 ET -> excluded.
-    _add_submission(database, 1, "p1", "2025-01-01 04:00:00")
-    # 2025-01-01 05:30Z == 2025-01-01 00:30 ET -> included.
-    _add_submission(database, 1, "p2", "2025-01-01 05:30:00")
-    # 2026-01-01 04:00Z == 2025-12-31 23:00 ET -> included.
-    _add_submission(database, 1, "p3", "2026-01-01 04:00:00")
+    _add_user(database, 2, "bob")
+    for problem_id, points, timestamp in (
+        ("before", 100, "2025-01-01T04:59:59.999999Z"),
+        ("first", 10, "2025-01-01T05:00Z"),
+        ("previous-day", 20, "2025-12-30 17:00:00"),
+        ("last", 30, "2026-01-01T04:59:59.999999Z"),
+        ("next-year", 200, "2026-01-01 05:00:00"),
+        ("after", 300, "2026-01-01T05:00:00.000001Z"),
+    ):
+        _add_problem(database, problem_id, problem_id, points)
+        _add_submission(database, 1, problem_id, timestamp)
+    # A later solve with a different separator must not replace the midnight AC.
+    _add_submission(database, 1, "first", "2025-01-01 06:30:00")
+    _add_submission(database, 1, "last", "2026-01-01 04:59:57.5", correct=0)
+    _add_submission(database, 1, "last", "2026-01-01 04:59:59.5", correct=0)
+    _add_submission(database, 1, "last", "2026-01-01T05:00Z", correct=0)
+    _add_submission(database, 2, "next-year", "2026-01-01 05:00:00")
     _login(client, "alice")
 
     resp, payload = _report(client)
     assert resp.status_code == 200
     data = payload["data"]
-    assert data["problem solved"] == 2
-    assert data["point gained"] == 50
-    assert data["days spent"] == 2
-    assert data["# solved by month"] == [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
-    assert data["earliest submission"] == "0:30"
+    assert data["problem solved"] == 3
+    assert data["problem solved %"] == 0
+    assert data["point gained"] == 60
+    assert data["days spent"] == 3
+    assert data["# solved by month"] == [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+    assert data["earliest submission"] == "0:00"
+    assert data["earliest submit problem id"] == "first"
+    assert data["most attempted problem id"] == "last"
+    assert data["# of attempts on most attempted problem"] == 3
+
+
+def test_annual_report_contests_and_ratings_use_the_eastern_window(client, database):
+    _add_user(database, 1, "alice")
+    _add_user(database, 2, "bob")
+    _add_user(database, 3, "carol")
+    _add_problem(database, "practice", "Practice", 10)
+    _add_submission(database, 1, "practice", "2025-07-03 12:00:00")
+    for contest_id, ends, rating in (
+        ("prior", "2025-01-01T04:59:59.999999Z", 2500),
+        ("first", "2025-01-01T05:00Z", 1500),
+        ("last", "2026-01-01T04:59:59.999999Z", 1800),
+        ("next", "2026-01-01 05:00:00", 3000),
+    ):
+        _add_contest(database, contest_id, contest_id, "2024-12-01 12:00:00", ends)
+        database.execute(
+            "INSERT INTO contest_users(contest_id, user_id, points) VALUES(?, 1, 10)",
+            contest_id,
+        )
+        database.execute(
+            "INSERT INTO rating_updates(user_id, contest_id, rating, date) "
+            "VALUES(1, ?, ?, ?)",
+            contest_id,
+            rating,
+            ends,
+        )
+    database.execute(
+        "INSERT INTO contest_users(contest_id, user_id, points) VALUES('first', 2, 20)"
+    )
+    # Bob's next-year update must not affect the ranking at Alice's 2025 peak.
+    database.execute(
+        "INSERT INTO rating_updates(user_id, contest_id, rating, date) "
+        "VALUES(2, 'next', 2000, '2026-01-01 05:00:00')"
+    )
+    # A rating already held at the start of 2025 still counts for that snapshot.
+    database.execute(
+        "INSERT INTO rating_updates(user_id, contest_id, rating, date) "
+        "VALUES(3, 'prior', 2000, '2025-01-01 04:59:59')"
+    )
+    _login(client, "alice")
+
+    resp, payload = _report(client)
+    assert resp.status_code == 200
+    data = payload["data"]
+    assert data["# of contest participated"] == 2
+    assert data["highest ranking contest id"] == "last"
+    assert data["highest rating"] == 1800
+    assert data["highest rating contest id"] == "last"
+    assert data["highest rating ranking"] == 2
 
 
 def test_annual_report_missing_problem_metadata_scores_zero(client, database):
