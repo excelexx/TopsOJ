@@ -614,8 +614,9 @@ def test_parse_expiration_normalises_to_utc():
 def test_annual_report_window_covers_a_full_eastern_year():
     start, end = application.annual_report_window(2025)
     assert start == datetime(2025, 1, 1, 5, 0, tzinfo=timezone.utc)  # EST is UTC-5
-    assert end == datetime(2026, 1, 1, 4, 59, tzinfo=timezone.utc)
-    assert start.astimezone(ZoneInfo("America/New_York")).hour == 0
+    assert end == datetime(2026, 1, 1, 5, 0, tzinfo=timezone.utc)
+    eastern = ZoneInfo("America/New_York")
+    assert start.astimezone(eastern).hour == end.astimezone(eastern).hour == 0
 
 
 def test_annual_report_release_is_gated_on_the_flag_file(monkeypatch, tmp_path):
@@ -663,6 +664,28 @@ def test_user_has_annual_report_counts_only_in_window_solves(client, database):
     assert application.user_has_annual_report(1, REPORT_YEAR)
     # Another user's solve must not count.
     assert not application.user_has_annual_report(2, REPORT_YEAR)
+
+
+@pytest.mark.parametrize(
+    ("timestamp", "eligible"),
+    (
+        ("2025-01-01T04:59:59.999999Z", False),
+        ("2025-01-01 05:00:00", True),
+        ("2026-01-01 04:59:59.999999", True),
+        ("2026-01-01 05:00:00", False),
+        ("2026-01-01T05:00:00.000001Z", False),
+    ),
+)
+def test_user_has_annual_report_uses_eastern_midnight_edges(
+    client, database, timestamp, eligible
+):
+    make_user(database, 1, "solver")
+    database.execute(
+        "INSERT INTO submissions(date, user_id, problem_id, correct) VALUES(?, 1, 'p1', 1)",
+        timestamp,
+    )
+
+    assert application.user_has_annual_report(1, REPORT_YEAR) is eligible
 
 
 def test_wrapped_seen_marker_is_per_user_and_idempotent(monkeypatch, tmp_path):
