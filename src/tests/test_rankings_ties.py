@@ -51,3 +51,49 @@ def test_overall_rank_banner_hidden_when_anonymous(client, database):
     _seed(database)
     body = client.get("/rankings").data.decode()
     assert "Your overall standing:" not in body
+
+
+def test_overall_rank_uses_the_full_field_when_filtering(client, database):
+    _seed(database)
+    client.post('/login', data={'username': 'charlie', 'password': 'CTFOJadmin'})
+    body = client.get("/rankings?q=alpha").get_data(as_text=True)
+    assert "<b>#3</b> of 5" in " ".join(body.split())
+
+
+def test_weekly_board_keeps_ties_at_the_podium_cutoff(client, database):
+    _seed(database)
+    for uid, points in enumerate([10, 10, 5, 5, 1], start=1):
+        pid = f"p{uid}"
+        database.execute(
+            "INSERT INTO problems (id, name, point_value, category, flag) "
+            "VALUES (?, ?, ?, 'general', 'answer')",
+            pid, pid, points,
+        )
+        database.execute(
+            "INSERT INTO submissions (date, user_id, problem_id, correct) "
+            "VALUES (datetime('now'), ?, ?, 1)",
+            uid, pid,
+        )
+
+    body = client.get("/rankings").get_data(as_text=True)
+    podium = body.split('id="recent-points-lb"', 1)[1].split("</table>", 1)[0]
+    assert podium.count('lb-rank-1') == 2
+    assert podium.count('lb-rank-3') == 2
+    assert 'lb-rank-2' not in podium
+    assert ">delta<" in podium
+    assert ">echo<" not in podium
+
+    for viewer in ("delta", "echo"):
+        client.post('/login', data={'username': viewer, 'password': 'CTFOJadmin'})
+        body = client.get("/rankings").get_data(as_text=True)
+        weekly = body.split('id="recent-points-lb"', 1)[1].split("</table>", 1)[0]
+        assert weekly.count(f">{viewer}<") == 1
+        client.get("/logout")
+
+
+def test_weekly_board_is_empty_without_scored_solves(client, database):
+    _seed(database)
+    body = client.get("/rankings").get_data(as_text=True)
+    podium = body.split('id="recent-points-lb"', 1)[1].split("</table>", 1)[0]
+    assert "No points earned this week yet." in podium
+    assert ">None<" not in podium

@@ -48,7 +48,9 @@ from middlewares import ProxyFix
 from database_structure_indicator import *
 from services.answers import submission_is_correct, uses_math_answers
 from services.cache import query_cache
-from services.leaderboard import competition_rank, ranked_user_page, weekly_rank_row
+from services.leaderboard import (
+    competition_rank, ranked_user_page, weekly_board, weekly_rank_row,
+)
 from services.mock import NO_ANSWER, plan_mock_save, ordered_answers
 from services.search import problem_ids_for_keywords, index_problem_keywords
 from services.problem_feedback import (
@@ -3534,20 +3536,11 @@ def rankings():
         flash('No such users exist.', 'warning')
         return redirect(url_for("rankings"))
 
-    points_last_week = query_cache.get_or_set("rankings:points_last_week", 60, lambda: db.execute(f"""SELECT u.username, u.rating, u.admin, SUM(p.point_value) AS total_points
-                         FROM users u
-                         LEFT JOIN (SELECT DISTINCT s.problem_id, s.user_id
-                             FROM submissions s
-                             LEFT JOIN contests visibility_contest ON visibility_contest.id=s.contest_id
-                             WHERE {public_submission_predicate('s', 'visibility_contest')}
-                             AND s.correct = 1
-                             AND s.date >= datetime('now', '-7 days')) solved ON u.id = solved.user_id
-                         LEFT JOIN problems p ON solved.problem_id = p.id
-                         WHERE u.banned = 0
-                         GROUP BY u.username
-                         ORDER BY total_points DESC
-                         LIMIT 3;
-                         """))
+    # A row limit cuts off ties. Use the same scored rows as the viewer's rank.
+    points_last_week = sorted(
+        (row for row in weekly_board(db).values() if row["rank"] <= 3),
+        key=lambda row: (row["rank"], row["id"]),
+    )
 
     if session.get('username'):
         user_points_last_week = weekly_rank_row(db, session.get('user_id'))
@@ -3569,10 +3562,16 @@ def rankings():
             uid=session.get('user_id'),
         )
         if overall:
+            # The search changes the page count, not the population being ranked.
+            total_users = length
+            if query:
+                total_users = db.execute(
+                    "SELECT COUNT(*) AS cnt FROM users WHERE verified=1 AND banned=0"
+                )[0]["cnt"]
             user_overall_rank = {
                 "rank": overall[0]["rank"],
                 "total_points": overall[0]["total_points"],
-                "total_users": length,
+                "total_users": total_users,
             }
 
     return render_template(
