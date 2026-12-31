@@ -122,7 +122,8 @@ def get_filtered_problems(
     nosolve: bool = False,
     tags: list | None = None,
     solved_status: bool | None = None,
-    order_type: str | None = None
+    order_type: str | None = None,
+    include_browser_data: bool = True,
 ):
     args = []
     query = "SELECT p.*, COUNT(DISTINCT problem_solved.user_id) AS sols FROM problems p LEFT JOIN problem_solved ON p.id=problem_solved.problem_id"
@@ -253,7 +254,11 @@ def get_filtered_problems(
         query += " ORDER BY p.id ASC"
 
     # 3. 执行
-    selectable_problems = [row['id'] for row in db.execute(selectable_query, *args)]
+    selectable_problems = []
+    if include_browser_data:
+        selectable_problems = [
+            row['id'] for row in db.execute(selectable_query, *args)
+        ]
 
     query += " LIMIT ? OFFSET ?"
     paged_args = list(args)
@@ -263,7 +268,7 @@ def get_filtered_problems(
     length = db.execute(count_query, *args)[0]['cnt']
 
     # 4. 获取附加数据（批量避免 N+1）
-    if data:
+    if data and include_browser_data:
         problem_ids = [row['id'] for row in data]
         
         tag_rows = db.execute(
@@ -286,10 +291,6 @@ def get_filtered_problems(
             row['difficulty_avg'] = round(avg, 1) if avg is not None else None
             row['difficulty_count'] = cnt
             row['upvotes'] = upvote_map.get(row['id'], 0)
-    else:
-        for row in data:
-            row.update({'tags': [], 'difficulty_avg': None, 'difficulty_count': 0, 'upvotes': 0})
-
     return {
         "data": data,
         "total_count": length,

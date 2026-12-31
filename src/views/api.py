@@ -1082,7 +1082,8 @@ def get_problems():
         points_ub=maxPoints,
         tags=tags,
         solved_status=solved_status,
-        order_type=order_type
+        order_type=order_type,
+        include_browser_data=False,
     )
 
     # Public contract: only id, name and point_value (plus solved when logged
